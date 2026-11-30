@@ -234,7 +234,27 @@ fi
 # 4. Zip
 ZIP_PATH="${DIST_DIR}/${SLUG}-${VERSION}.zip"
 cd "${DIST_DIR}"
-zip -rq "${ZIP_PATH}" "${SLUG}/"
+# zip(1) stores tiny files such as the index.php "Silence is golden" stubs
+# uncompressed, which leaves plain PHP readable inside the archive and gets the
+# upload blocked by the store firewall. Deflate every entry instead.
+python3 - "${ZIP_PATH}" "${SLUG}" <<'PY'
+import os
+import sys
+import zipfile
+
+out, root = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    for folder, dirs, files in os.walk(root):
+        dirs.sort()
+        for name in sorted(files):
+            path = os.path.join(folder, name)
+            zf.write(path, path)
+PY
+if [ "$(LC_ALL=C grep -a -c '<?php' "${ZIP_PATH}" || true)" != "0" ]; then
+  echo "  FAIL: plain-text PHP found inside the zip (an entry was stored uncompressed)." >&2
+  rm -f "${ZIP_PATH}"
+  exit 33
+fi
 
 # 4.1. Zip-content assertion — the 1.1.0 zip-leak guard, verified.
 # Excludes can silently rot (a rename, a new submodule path, an rsync flag
