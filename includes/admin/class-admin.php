@@ -23,6 +23,7 @@ class Admin {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_location_help' ) );
 		// Menu hubs: related screens share one menu item and a tab row.
 		Admin_Hubs::init();
+		List_Screen_Header::init();
 		// Hide third-party admin notices on Listora admin pages to keep the
 		// interface focused on Listora content. Fires very early so that every
 		// plugin's notice hook gets removed before it runs.
@@ -161,6 +162,15 @@ class Admin {
 	}
 
 	/**
+	 * The admin stylesheet. One registration for the Listora screens and the Dashboard widget.
+	 *
+	 * @return void
+	 */
+	private function enqueue_admin_style() {
+		wp_enqueue_style( 'listora-admin', WB_LISTORA_PLUGIN_URL . 'assets/css/admin.css', array(), WB_LISTORA_VERSION );
+	}
+
+	/**
 	 * Enqueue admin CSS and JS assets on Listora pages.
 	 *
 	 * @param string $hook_suffix The current admin page hook suffix.
@@ -174,12 +184,7 @@ class Admin {
 		$version    = WB_LISTORA_VERSION;
 
 		// Styles.
-		wp_enqueue_style(
-			'listora-admin',
-			$plugin_url . 'assets/css/admin.css',
-			array(),
-			$version
-		);
+		$this->enqueue_admin_style();
 
 		wp_enqueue_style(
 			'listora-icons',
@@ -859,6 +864,9 @@ class Admin {
 			sprintf( __( '%s Overview', 'wb-listora' ), wb_listora_brand_name() ),
 			array( $this, 'render_dashboard_widget' )
 		);
+
+		// The widget lives on the WordPress Dashboard, which is not a Listora screen, so it brings its own styles.
+		$this->enqueue_admin_style();
 	}
 
 	/**
@@ -882,7 +890,7 @@ class Admin {
 
 		$pending_total = $review_pending + $claims_pending;
 
-		echo '<div class="listora-glance-grid">';
+		echo '<div class="wb-listora-admin"><div class="listora-glance-grid">';
 		printf(
 			'<div class="listora-glance-tile"><strong>%s</strong><span>%s</span></div>',
 			esc_html( number_format_i18n( $published ) ),
@@ -912,7 +920,7 @@ class Admin {
 			esc_url( admin_url( 'admin.php?page=listora' ) ),
 			esc_html__( 'View Full Dashboard', 'wb-listora' )
 		);
-		echo '</p>';
+		echo '</p></div>';
 	}
 
 	/**

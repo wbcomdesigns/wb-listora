@@ -9,12 +9,16 @@
 
 /* ─── Design Tokens ─── */
 
-.wb-listora-admin {
+.wb-listora-admin,
+.listora-admin-screen {
 	--listora-bg: var(--listora-bg-elevated);
 	--listora-bg-tertiary: var(--listora-admin-bg-tertiary);
 	--listora-text: var(--listora-wp-admin-text-strong);
 	--listora-text-secondary: var(--listora-wp-admin-text-disabled);
 	--listora-text-tertiary: var(--listora-fg-faint);
+	/* In wp-admin the accent is the site's admin colour; the theme colour chain behind --listora-primary is for the frontend. */
+	--listora-primary: var(--wp-admin-theme-color, #2271b1);
+	--listora-primary-hover: var(--wp-admin-theme-color-darker-10, #135e96);
 	--listora-accent: var(--listora-primary);
 	--listora-accent-hover: var(--listora-primary-hover);
 	--listora-warn: var(--listora-warning);
@@ -1228,7 +1232,9 @@ a.listora-stat-card:focus-visible {
 	overflow: hidden;
 }
 
-.listora-table thead th {
+.listora-table thead th,
+.listora-admin-screen .wp-list-table thead th,
+.listora-admin-screen .wp-list-table tfoot th {
 	padding: 10px 16px;
 	text-align: left;
 	font-weight: 600;
@@ -1845,4 +1851,54 @@ a.listora-stat-card:focus-visible {
 	display: block;
 	line-height: 1.8;
 	white-space: nowrap;
+}
+
+/* ─── WordPress list screens: Listings, Pricing Plans, taxonomies ───
+ * Core draws the table and its controls; the Listora header (List_Screen_Header) carries the title
+ * and the primary action, and these rules bring the rest to the size and shape used everywhere else. */
+
+.listora-list-screen-header {
+	margin-block-start: 20px;
+	margin-inline-end: 20px;
+}
+
+.listora-admin-screen #wpbody-content .wrap > h1,
+.listora-admin-screen #wpbody-content .wrap > .page-title-action {
+	display: none;
+}
+
+.listora-admin-screen .wp-list-table thead th a,
+.listora-admin-screen .wp-list-table tfoot th a {
+	color: inherit;
+}
+
+/* ─── One control size in wp-admin ───
+ * Buttons sit on the 34px admin floor with the token radius; fields are 40px with the same radius.
+ * WordPress's own buttons and fields on Listora screens follow, so no screen shows a second size.
+ * The `.wp-admin` prefix outranks the per-tab rules in admin/settings.css. */
+
+.wp-admin .wb-listora-admin :is(.button, .button-primary, .button-secondary),
+.wp-admin.listora-admin-screen .wrap :is(.button, .button-primary, .button-secondary),
+.wp-admin.listora-admin-screen .tablenav .button {
+	min-height: 34px;
+	padding: 0 12px;
+	line-height: 32px;
+	border-radius: var(--listora-radius-md);
+}
+
+.wp-admin .wb-listora-admin .listora-btn {
+	min-height: 34px;
+	padding-block: 6px;
+	border-radius: var(--listora-radius-md);
+}
+
+.wp-admin .wb-listora-admin :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], input[type="password"], select),
+.wp-admin.listora-admin-screen .wrap :is(input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], select) {
+	min-height: 40px;
+	border-radius: var(--listora-radius-md);
+}
+
+/* Cards stacked straight under the page wrapper keep one gap between them. */
+.wrap.wb-listora-admin > .listora-card + .listora-card {
+	margin-block-start: 1.25rem;
 }
