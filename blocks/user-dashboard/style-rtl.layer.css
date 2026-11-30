@@ -2198,8 +2198,13 @@
 	flex-wrap: wrap;
 	gap: var(--listora-space-2) var(--listora-space-4);
 	margin-block-end: var(--listora-space-4);
-	/* Keep the title clear of the absolutely-positioned close button. */
-	padding-inline-end: var(--listora-space-6);
+	/* Keep the title and the action clear of the absolutely-positioned close button. */
+	padding-inline-end: calc(var(--listora-tap-target) + var(--listora-space-4));
+}
+
+/* One action at a time: while the form is open, its own Save button is the action. */
+.listora-dashboard__services-panel:has(.listora-dashboard__service-form:not([hidden])) .listora-dashboard__add-service-btn {
+	display: none;
 }
 
 .listora-dashboard__services-header h4 {
@@ -2225,6 +2230,27 @@
 
 .listora-dashboard__service-form-grid .listora-submission__field--full {
 	grid-column: 1 / -1;
+}
+
+/* Categories reads as a field like the others: the label above, the choices in one wrapped row, no fieldset frame. */
+.listora-dashboard__service-cats {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.listora-dashboard__service-cats legend {
+	padding: 0;
+	margin-block-end: var(--listora-space-2);
+}
+
+.listora-dashboard__service-cats .listora-submission__checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--listora-space-2);
+	margin-inline-end: var(--listora-space-4);
+	margin-block-end: var(--listora-space-2);
 }
 
 /* Card 10350405749 — frontend photo picker, mirrors the admin metabox's
@@ -2292,12 +2318,29 @@
 	flex-shrink: 0;
 }
 
-.listora-dashboard__service-title {
+.listora-dashboard__service-text {
 	flex: 1 1 auto;
 	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-1);
+}
+
+.listora-dashboard__service-title {
 	font-weight: var(--listora-weight-medium);
 	color: var(--listora-fg-default);
 	overflow-wrap: anywhere;
+}
+
+.listora-dashboard__service-desc {
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+.listora-dashboard__service-cat-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-1);
 }
 
 .listora-dashboard__service-price,

@@ -2896,3 +2896,39 @@ if ( ! function_exists( 'wb_listora_automation_payload_user' ) ) {
 		return \WBListora\Automation\Payload::user( $user_id );
 	}
 }
+
+if ( ! function_exists( 'wb_listora_service_price_label' ) ) {
+
+	/**
+	 * A service's price as the member reads it: "From $35", "$35/hr", "Free", "Contact for price".
+	 *
+	 * The one place a service price is worded, so the listing page and the owner's services list agree.
+	 * The amount goes through wb_listora_format_currency(), so symbol, position and precision follow the site currency.
+	 *
+	 * @param array<string, mixed> $service Service row (price, price_type).
+	 * @return string Empty when the service has no price to show.
+	 */
+	function wb_listora_service_price_label( array $service ): string {
+		$type = (string) ( $service['price_type'] ?? 'fixed' );
+		if ( 'free' === $type ) {
+			return __( 'Free', 'wb-listora' );
+		}
+		if ( 'contact' === $type ) {
+			return __( 'Contact for price', 'wb-listora' );
+		}
+		if ( ! isset( $service['price'] ) || '' === $service['price'] ) {
+			return '';
+		}
+
+		$amount = wb_listora_format_currency( (float) $service['price'], '', false, false );
+		if ( 'starting_from' === $type ) {
+			/* translators: %s: price with currency symbol, e.g. $35 */
+			return sprintf( __( 'From %s', 'wb-listora' ), $amount );
+		}
+		if ( 'hourly' === $type ) {
+			/* translators: %s: price with currency symbol, e.g. $35 */
+			return sprintf( __( '%s/hr', 'wb-listora' ), $amount );
+		}
+		return $amount;
+	}
+}

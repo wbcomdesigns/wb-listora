@@ -667,7 +667,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<button type="button" class="listora-btn listora-btn--primary listora-btn--sm" data-wp-on--click="actions.saveService">
 						<?php esc_html_e( 'Save Service', 'wb-listora' ); ?>
 					</button>
-					<button type="button" class="listora-btn listora-btn--text listora-btn--sm" data-wp-on--click="actions.toggleServiceForm">
+					<button type="button" class="listora-btn listora-btn--secondary listora-btn--sm" data-wp-on--click="actions.toggleServiceForm">
 						<?php esc_html_e( 'Cancel', 'wb-listora' ); ?>
 					</button>
 				</div>
@@ -676,6 +676,11 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 			<?php
 			$dash_services = \WBListora\Core\Services::get_services( $svc_listing->ID );
 			if ( ! empty( $dash_services ) ) :
+				// One query for every service's categories, grouped by service.
+				$dash_svc_terms = array();
+				foreach ( (array) wp_get_object_terms( wp_list_pluck( $dash_services, 'id' ), 'listora_service_cat', array( 'fields' => 'all_with_object_id' ) ) as $dash_svc_term ) {
+					$dash_svc_terms[ (int) $dash_svc_term->object_id ][] = $dash_svc_term->name;
+				}
 				?>
 			<div class="listora-dashboard__services-list">
 				<?php foreach ( $dash_services as $dash_svc ) : ?>
@@ -692,10 +697,22 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<?php if ( $dash_svc_img ) : ?>
 					<img src="<?php echo esc_url( $dash_svc_img ); ?>" alt="<?php echo esc_attr( $dash_svc['title'] ); ?>" class="listora-dashboard__service-thumb" width="40" height="40" loading="lazy" />
 					<?php endif; ?>
-					<span class="listora-dashboard__service-title"><?php echo esc_html( $dash_svc['title'] ); ?></span>
-					<?php if ( null !== $dash_svc['price'] && '' !== $dash_svc['price'] ) : ?>
-						<?php // Currency from the site setting, not a literal `$` — matches the listing-detail services tab. ?>
-					<span class="listora-dashboard__service-price"><?php echo esc_html( wb_listora_format_currency( (float) $dash_svc['price'], '', false, false ) ); ?></span>
+					<div class="listora-dashboard__service-text">
+						<span class="listora-dashboard__service-title"><?php echo esc_html( $dash_svc['title'] ); ?></span>
+						<?php if ( ! empty( $dash_svc['description'] ) ) : ?>
+						<span class="listora-dashboard__service-desc"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( (string) $dash_svc['description'] ), 14 ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( ! empty( $dash_svc_terms[ (int) $dash_svc['id'] ] ) ) : ?>
+						<span class="listora-dashboard__service-cat-list">
+							<?php foreach ( $dash_svc_terms[ (int) $dash_svc['id'] ] as $dash_svc_cat_name ) : ?>
+							<span class="listora-badge listora-badge--default"><?php echo esc_html( $dash_svc_cat_name ); ?></span>
+							<?php endforeach; ?>
+						</span>
+						<?php endif; ?>
+					</div>
+					<?php $dash_svc_price = wb_listora_service_price_label( $dash_svc ); ?>
+					<?php if ( '' !== $dash_svc_price ) : ?>
+					<span class="listora-dashboard__service-price"><?php echo esc_html( $dash_svc_price ); ?></span>
 					<?php endif; ?>
 					<?php if ( ! empty( $dash_svc['duration_minutes'] ) ) : ?>
 					<span class="listora-dashboard__service-duration">
