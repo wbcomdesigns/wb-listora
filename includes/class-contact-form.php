@@ -292,13 +292,16 @@ class Contact_Form {
 			);
 		}
 
-		wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS, true );
-		wb_listora_window_counter( $listing_key, DAY_IN_SECONDS, true );
-
+		// A listing whose author account is gone has nobody to receive the message.
+		// That is a state of the listing, not a server fault, and it must not use up
+		// the sender's or the listing's allowance.
 		$owner = get_user_by( 'id', (int) $post->post_author );
 		if ( ! $owner ) {
-			return new \WP_Error( 'listora_no_owner', __( 'Unable to contact this listing owner.', 'wb-listora' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'listora_no_owner', __( 'This listing cannot receive messages right now.', 'wb-listora' ), array( 'status' => 409 ) );
 		}
+
+		wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS, true );
+		wb_listora_window_counter( $listing_key, DAY_IN_SECONDS, true );
 
 		/*
 		 * A block has to stop the MESSAGE, not just the content — otherwise the
