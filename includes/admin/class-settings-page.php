@@ -151,6 +151,24 @@ class Settings_Page {
 	}
 
 	/**
+	 * The values each fixed-choice setting may hold, keyed by setting.
+	 *
+	 * The one list the sanitizer checks, so the settings screen, the REST route and the settings
+	 * import all refuse a value the screen never offered. Map providers come from the registry
+	 * because an add-on can register more.
+	 *
+	 * @return array<string, string[]>
+	 */
+	public static function allowed_choices() {
+		return array(
+			'distance_unit'              => array( 'km', 'mi' ),
+			'moderation'                 => array( 'manual', 'auto_approve' ),
+			'unverified_listings_action' => array( 'trash', 'delete' ),
+			'map_provider'               => array_map( 'strval', array_keys( \WBListora\Core\Map_Provider_Registry::all() ) ),
+		);
+	}
+
+	/**
 	 * Sanitize settings on save.
 	 *
 	 * @param array $input Raw input.
@@ -159,6 +177,7 @@ class Settings_Page {
 	public static function sanitize( $input ) {
 		$defaults = wb_listora_get_default_settings();
 		$old      = get_option( self::OPTION_KEY, array() );
+		$choices  = self::allowed_choices();
 
 		// Start from existing values so unsubmitted keys (e.g. booleans on
 		// tabs that weren't the one just saved) keep their current value.
@@ -199,6 +218,9 @@ class Settings_Page {
 				}
 			} elseif ( is_float( $default ) ) {
 				$sanitized[ $key ] = (float) $value;
+			} elseif ( isset( $choices[ $key ] ) ) {
+				// A setting with a fixed set of values only ever holds one of them; the REST route and the settings import share this sanitizer.
+				$sanitized[ $key ] = is_scalar( $value ) && in_array( (string) $value, $choices[ $key ], true ) ? (string) $value : $default;
 			} elseif ( 'map_tile_url' === $key ) {
 				/*
 				 * A tile template, not an ordinary URL: the {z}/{x}/{y}
