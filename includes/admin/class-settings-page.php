@@ -271,7 +271,15 @@ class Settings_Page {
 
 		// Who can add listings; Capabilities::on_settings_saved() applies it to the roles.
 		if ( isset( $input['submission_roles'] ) ) {
-			$sanitized['submission_roles'] = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] );
+			$posted_roles = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] );
+			$default      = \WBListora\Core\Capabilities::default_submission_roles();
+			sort( $posted_roles );
+			sort( $default );
+			// Saving this tab without changing the roles must not narrow submission: any member can add
+			// listings until the owner picks different roles.
+			if ( isset( $old['submission_roles'] ) || $posted_roles !== $default ) {
+				$sanitized['submission_roles'] = $posted_roles;
+			}
 		} elseif ( isset( $old['submission_roles'] ) ) {
 			$sanitized['submission_roles'] = $old['submission_roles'];
 		}
@@ -1095,7 +1103,7 @@ class Settings_Page {
 											</label>
 										<?php endforeach; ?>
 									</div>
-									<p class="description"><?php esc_html_e( 'Members with any ticked role can open Add Listing and upload photos. Tick roles that other plugins add, such as WooCommerce Customer or a marketplace Vendor. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Until you change these, every logged-in member can open Add Listing and upload photos, whatever their role. Change the ticks to limit it to those roles; roles added by other plugins, such as WooCommerce Customer, are listed here. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
 								</fieldset>
 							</td>
 						</tr>
