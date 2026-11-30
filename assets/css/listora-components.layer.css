@@ -263,6 +263,13 @@
 	border-radius: var(--listora-radius-md);
 }
 
+/* One gap between the fields, the same on a listing page, a sidebar and a theme template. */
+.listora-contact-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-4);
+}
+
 /* The sidebar column's own gap spaces its cards. */
 .listora-detail__sidebar .listora-contact-form {
 	margin-block-start: 0;

@@ -442,33 +442,33 @@ class Contact_Form {
 				data-wp-on--submit="actions.submitContactForm"
 				data-wp-context='<?php echo esc_attr( $context ); ?>'
 			>
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-name' ); ?>">
+				<div class="listora-form-field">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-name' ); ?>">
 						<?php esc_html_e( 'Your name', 'wb-listora' ); ?> *
 					</label>
 					<?php // A member is not asked for what the site already knows; they can still change it. ?>
-					<input type="text" id="<?php echo esc_attr( $uid . '-name' ); ?>" name="name" class="listora-input" autocomplete="name" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>" required />
+					<input type="text" id="<?php echo esc_attr( $uid . '-name' ); ?>" name="name" class="listora-form-field__input" autocomplete="name" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>" required />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-email' ); ?>">
+				<div class="listora-form-field">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-email' ); ?>">
 						<?php esc_html_e( 'Your email', 'wb-listora' ); ?> *
 					</label>
-					<input type="email" id="<?php echo esc_attr( $uid . '-email' ); ?>" name="email" class="listora-input" autocomplete="email" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
+					<input type="email" id="<?php echo esc_attr( $uid . '-email' ); ?>" name="email" class="listora-form-field__input" autocomplete="email" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-phone' ); ?>">
+				<div class="listora-form-field">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-phone' ); ?>">
 						<?php esc_html_e( 'Phone (optional)', 'wb-listora' ); ?>
 					</label>
-					<input type="tel" id="<?php echo esc_attr( $uid . '-phone' ); ?>" name="phone" class="listora-input" autocomplete="tel" />
+					<input type="tel" id="<?php echo esc_attr( $uid . '-phone' ); ?>" name="phone" class="listora-form-field__input" autocomplete="tel" />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-message' ); ?>">
+				<div class="listora-form-field">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-message' ); ?>">
 						<?php esc_html_e( 'Message', 'wb-listora' ); ?> *
 					</label>
-					<textarea id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" class="listora-input" rows="4" required></textarea>
+					<textarea class="listora-form-field__textarea" id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" rows="4" required></textarea>
 				</div>
 
 				<div style="position:absolute;inset-inline-start:-9999px;" aria-hidden="true"><?php // Logical side: a physical left offset widens an RTL page by 10,000px. ?>
