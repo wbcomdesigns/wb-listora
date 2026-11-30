@@ -251,6 +251,12 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 		$categories   = $data['categories'] ?? array();
 		$features     = $data['features'] ?? array();
 
+		// Refuse a bad condition before anything is written: a half-saved type is worse than a refused one.
+		$condition_error = self::validate_conditions( $field_groups );
+		if ( $condition_error ) {
+			return $condition_error;
+		}
+
 		// Create or update the taxonomy term.
 		$term       = term_exists( $slug, 'listora_listing_type' );
 		$is_default = null !== $is_default ? $is_default : ( $term && (bool) get_term_meta( (int) ( is_array( $term ) ? $term['term_id'] : $term ), '_listora_is_default', true ) );
@@ -630,6 +636,68 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 		$this->flush();
 
 		return $result;
+	}
+
+	/**
+	 * Check every field's "show only when" condition in a type being saved.
+	 *
+	 * One condition per field: another field of the same type, an operator Field::check_conditional()
+	 * knows, and a plain value. A field that waits on itself, or two fields that wait on each other,
+	 * could never be shown, so they are refused.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array $field_groups Field groups as sent by the editor or REST.
+	 * @return \WP_Error|null
+	 */
+	public static function validate_conditions( array $field_groups ) {
+		$operators = array( 'equals', 'not_equals', 'contains', 'not_contains', 'empty', 'not_empty', 'greater_than', 'less_than' );
+		$keys      = array();
+		$waits_on  = array();
+
+		foreach ( $field_groups as $group ) {
+			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
+				if ( isset( $field['key'] ) ) {
+					$keys[ (string) $field['key'] ] = true;
+				}
+			}
+		}
+
+		foreach ( $field_groups as $group ) {
+			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
+				$cond = $field['conditional'] ?? null;
+				if ( empty( $cond ) ) {
+					continue;
+				}
+				$key    = (string) ( $field['key'] ?? '' );
+				$source = is_array( $cond ) ? (string) ( $cond['field'] ?? '' ) : '';
+				$op     = is_array( $cond ) ? (string) ( $cond['operator'] ?? 'equals' ) : '';
+				$value  = is_array( $cond ) ? ( $cond['value'] ?? '' ) : null;
+
+				if ( '' === $source || ! isset( $keys[ $source ] ) || $source === $key || ! in_array( $op, $operators, true ) || ! is_scalar( $value ) ) {
+					return new \WP_Error(
+						'listora_condition_invalid',
+						/* translators: %s: field key */
+						sprintf( __( 'The condition on the field "%s" is not valid: pick another field of this type, and an operator and value that go with it.', 'wb-listora' ), $key ),
+						array( 'status' => 400 )
+					);
+				}
+				$waits_on[ $key ] = $source;
+			}
+		}
+
+		foreach ( $waits_on as $key => $source ) {
+			if ( ( $waits_on[ $source ] ?? '' ) === $key ) {
+				return new \WP_Error(
+					'listora_condition_loop',
+					/* translators: 1,2: field keys */
+					sprintf( __( 'The fields "%1$s" and "%2$s" each wait for the other, so neither could ever be shown.', 'wb-listora' ), $key, $source ),
+					array( 'status' => 400 )
+				);
+			}
+		}
+
+		return null;
 	}
 
 	/**

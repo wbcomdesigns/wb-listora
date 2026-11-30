@@ -518,6 +518,8 @@
 		}
 		editor.appendChild( checks );
 
+		editor.appendChild( renderConditionEditor( field ) );
+
 		// Schema property.
 		editor.appendChild( fieldInput( __( 'Schema.org property', 'wb-listora' ), field.schema_prop || '', function ( val ) {
 			field.schema_prop = val;
@@ -534,6 +536,111 @@
 		} ) );
 
 		return editor;
+	}
+
+	/**
+	 * "Show this field only when": one condition on another field that has answers to pick from
+	 * (select, radio, multiselect, checkbox). The member never sees this control; the form, the
+	 * listing page and the server all read the stored condition. Operators and answers are chosen,
+	 * never typed.
+	 */
+	var conditionSourceTypes = { select: 1, radio: 1, multiselect: 1, checkbox: 1 };
+
+	function conditionSources( field ) {
+		var out = [];
+		fieldGroups.forEach( function ( group ) {
+			( group.fields || [] ).forEach( function ( f ) {
+				if ( f !== field && f.key && conditionSourceTypes[ f.type ] ) {
+					out.push( f );
+				}
+			} );
+		} );
+		return out;
+	}
+
+	function conditionOperators( source ) {
+		if ( 'checkbox' === source.type ) {
+			return [ [ 'not_empty', __( 'is ticked', 'wb-listora' ) ], [ 'empty', __( 'is not ticked', 'wb-listora' ) ] ];
+		}
+		if ( 'multiselect' === source.type ) {
+			return [ [ 'contains', __( 'includes', 'wb-listora' ) ], [ 'not_contains', __( 'does not include', 'wb-listora' ) ] ];
+		}
+		return [ [ 'equals', __( 'is', 'wb-listora' ) ], [ 'not_equals', __( 'is not', 'wb-listora' ) ] ];
+	}
+
+	function selectWith( choices, current, onChange, label ) {
+		var sel = el( 'select', { className: 'listora-select', 'aria-label': label } );
+		choices.forEach( function ( c ) {
+			var o = el( 'option', { value: c[ 0 ] } );
+			o.textContent = c[ 1 ];
+			o.selected = String( c[ 0 ] ) === String( current );
+			sel.appendChild( o );
+		} );
+		sel.addEventListener( 'change', function () {
+			onChange( this.value );
+			markDirty();
+		} );
+		return sel;
+	}
+
+	function renderConditionEditor( field ) {
+		var wrap = el( 'div', { className: 'listora-meta-field listora-field-editor__condition' } );
+		var lbl = el( 'label' );
+		lbl.textContent = __( 'Show this field only when', 'wb-listora' );
+		wrap.appendChild( lbl );
+
+		var sources = conditionSources( field );
+		var cond = field.conditional && 'object' === typeof field.conditional ? field.conditional : null;
+		var source = cond ? sources.filter( function ( f ) { return f.key === cond.field; } )[ 0 ] : null;
+		var row = el( 'div', { className: 'listora-field-editor__condition-row' } );
+
+		function rebuild() {
+			var fresh = renderConditionEditor( field );
+			wrap.parentNode.replaceChild( fresh, wrap );
+		}
+
+		var sourceChoices = [ [ '', __( 'Always show it', 'wb-listora' ) ] ].concat( sources.map( function ( f ) { return [ f.key, f.label || f.key ]; } ) );
+		row.appendChild( selectWith( sourceChoices, cond ? cond.field : '', function ( key ) {
+			var chosen = sources.filter( function ( f ) { return f.key === key; } )[ 0 ];
+			if ( ! chosen ) {
+				field.conditional = null;
+			} else {
+				var first = conditionOperators( chosen )[ 0 ][ 0 ];
+				var opts = Array.isArray( chosen.options ) ? chosen.options : [];
+				var firstVal = opts.length ? ( 'object' === typeof opts[ 0 ] ? opts[ 0 ].value : opts[ 0 ] ) : '';
+				field.conditional = { field: key, operator: first, value: 'checkbox' === chosen.type ? '' : firstVal };
+			}
+			rebuild();
+		}, __( 'Field to watch', 'wb-listora' ) ) );
+
+		if ( cond && ! source ) {
+			// The watched field was removed or is not a choice field: say so, and the field stays visible on the form.
+			var warn = el( 'p', { className: 'description listora-field-editor__condition-warn' } );
+			warn.textContent = __( 'The field this waits for is gone, so this field is always shown. Pick another field, or choose "Always show it".', 'wb-listora' );
+			wrap.appendChild( row );
+			wrap.appendChild( warn );
+			return wrap;
+		}
+
+		if ( source ) {
+			row.appendChild( selectWith( conditionOperators( source ), cond.operator, function ( op ) {
+				field.conditional.operator = op;
+			}, __( 'Condition', 'wb-listora' ) ) );
+			if ( 'checkbox' !== source.type ) {
+				var answers = ( Array.isArray( source.options ) ? source.options : [] ).map( function ( o ) {
+					return 'object' === typeof o ? [ o.value, o.label || o.value ] : [ o, o ];
+				} );
+				row.appendChild( selectWith( answers, cond.value, function ( val ) {
+					field.conditional.value = val;
+				}, __( 'Answer', 'wb-listora' ) ) );
+			}
+		}
+
+		wrap.appendChild( row );
+		var help = el( 'p', { className: 'description' } );
+		help.textContent = __( 'Members see the field only when the answer matches. Only fields with answers to choose from can be watched.', 'wb-listora' );
+		wrap.appendChild( help );
+		return wrap;
 	}
 
 	function renderOptionsEditor( field ) {
@@ -897,6 +1004,7 @@
 				clean.placeholder = f.placeholder || '';
 				clean.description = f.description || '';
 				clean.options = f.options || [];
+				clean.conditional = f.conditional && f.conditional.field ? f.conditional : null;
 				clean.order = fIdx;
 				return clean;
 			} );

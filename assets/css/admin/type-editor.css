@@ -616,3 +616,20 @@ button.listora-action-link {
 .listora-editor-pickers .listora-card {
 	margin: 0;
 }
+
+/* ── "Show this field only when" ── */
+
+.listora-field-editor__condition-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-2, 8px);
+}
+
+.listora-field-editor__condition-row .listora-select {
+	flex: 1 1 10rem;
+	min-width: 0;
+}
+
+.listora-field-editor__condition-warn {
+	color: var(--listora-warning-fg, #8a4b00);
+}

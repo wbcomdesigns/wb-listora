@@ -3037,16 +3037,21 @@ function evaluateConditionals( form ) {
 			// CSS.escape, querySelector throws SyntaxError on those names.
 			const triggerName = 'meta_' + condition.field;
 			let triggerInput = null;
+			let groupInputs = [];
 			try {
 				triggerInput = form.querySelector( `[name="${ CSS.escape( triggerName ) }"]` );
+				// A multiple-choice field posts as meta_key[]: its answer is the list of ticked boxes.
+				groupInputs = Array.from( form.querySelectorAll( `[name="${ CSS.escape( triggerName + '[]' ) }"]` ) );
 			} catch ( _err ) {
 				return;
 			}
-			if ( ! triggerInput ) return;
+			if ( ! triggerInput && ! groupInputs.length ) return;
 
 			// Get the current value of the trigger field.
 			let currentValue = '';
-			if ( triggerInput.type === 'checkbox' ) {
+			if ( ! triggerInput ) {
+				currentValue = groupInputs.filter( ( i ) => i.checked || i.selected ).map( ( i ) => i.value );
+			} else if ( triggerInput.type === 'checkbox' ) {
 				currentValue = triggerInput.checked ? '1' : '';
 			} else if ( triggerInput.type === 'radio' ) {
 				let checked = null;
@@ -3102,10 +3107,12 @@ function evaluateCondition( actual, operator, target ) {
 			return actual !== target;
 		case 'contains':
 			return actual.includes( target );
+		case 'not_contains':
+			return ! actual.includes( target );
 		case 'not_empty':
-			return actual !== '' && actual !== null && actual !== undefined;
+			return actual !== '' && actual !== null && actual !== undefined && ! ( Array.isArray( actual ) && ! actual.length );
 		case 'empty':
-			return actual === '' || actual === null || actual === undefined;
+			return actual === '' || actual === null || actual === undefined || ( Array.isArray( actual ) && ! actual.length );
 		case 'greater_than':
 			return parseFloat( actual ) > parseFloat( target );
 		case 'less_than':
@@ -3146,41 +3153,19 @@ function clearHiddenConditionalFields( formEl ) {
  */
 function initConditionalFieldWatchers() {
 	document.querySelectorAll( '.listora-submission__form' ).forEach( ( form ) => {
-		const conditionalFields = form.querySelectorAll( '[data-listora-condition]' );
-		const triggerFieldNames = new Set();
+		// One listener on the form, not one per trigger field: a type's fields are mounted from a
+		// template after the member picks the type, so a listener bound to the fields at load
+		// would never see them and a hidden field would stay shown.
+		if ( ! form.dataset.listoraCondWatch ) {
+			form.dataset.listoraCondWatch = '1';
+			form.addEventListener( 'change', () => evaluateConditionals( form ) );
+			form.addEventListener( 'input', () => evaluateConditionals( form ) );
+		}
 
-		// Collect all trigger field names.
-		conditionalFields.forEach( ( wrapper ) => {
-			try {
-				const condition = JSON.parse( wrapper.dataset.listoraCondition );
-				if ( condition && condition.field ) {
-					triggerFieldNames.add( 'meta_' + condition.field );
-				}
-			} catch {
-				// Invalid JSON — skip.
-			}
-		} );
-
-		// Attach event listeners to trigger fields. Field names with brackets
-		// (e.g. nested array notation) need CSS.escape — without it
-		// querySelectorAll throws SyntaxError and watcher setup aborts.
-		triggerFieldNames.forEach( ( name ) => {
-			let inputs;
-			try {
-				inputs = form.querySelectorAll( `[name="${ CSS.escape( name ) }"]` );
-			} catch ( _err ) {
-				return;
-			}
-			inputs.forEach( ( input ) => {
-				input.addEventListener( 'change', () => evaluateConditionals( form ) );
-				input.addEventListener( 'input', () => evaluateConditionals( form ) );
-			} );
-		} );
-
-		// Run initial evaluation.
 		evaluateConditionals( form );
 	} );
 }
+
 
 // Initialize conditional field watchers when the DOM is ready.
 if ( document.readyState === 'loading' ) {

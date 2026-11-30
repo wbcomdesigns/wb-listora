@@ -1595,6 +1595,29 @@ class Submission_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Every field's value as this request leaves it: the value sent, else the one already stored.
+	 * What a field's condition is judged against, for both the required check and the write.
+	 *
+	 * @param \WBListora\Core\Listing_Type $type    Listing type.
+	 * @param WP_REST_Request               $request Request.
+	 * @param int                           $post_id Existing listing, or 0.
+	 * @return array<string, mixed>
+	 */
+	private function field_values( $type, $request, $post_id ) {
+		$params = $request->get_params();
+		$values = array();
+		foreach ( $type->get_all_fields() as $field ) {
+			$key = $field->get_key();
+			if ( array_key_exists( 'meta_' . $key, $params ) ) {
+				$values[ $key ] = $params[ 'meta_' . $key ];
+			} elseif ( $post_id ) {
+				$values[ $key ] = \WBListora\Core\Meta_Handler::get_value( $post_id, $key );
+			}
+		}
+		return $values;
+	}
+
+	/**
 	 * Refuse a submission that leaves out a field its listing type requires.
 	 *
 	 * The form marks these fields required in HTML, which no REST caller (the app, an import, an
@@ -1615,15 +1638,7 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		$params = $request->get_params();
-		$values = array();
-		foreach ( $type->get_all_fields() as $field ) {
-			$key = $field->get_key();
-			if ( array_key_exists( 'meta_' . $key, $params ) ) {
-				$values[ $key ] = $params[ 'meta_' . $key ];
-			} elseif ( $post_id ) {
-				$values[ $key ] = \WBListora\Core\Meta_Handler::get_value( $post_id, $key );
-			}
-		}
+		$values = $this->field_values( $type, $request, $post_id );
 
 		$is_empty = static fn( $v ) => null === $v || '' === $v || array() === $v || ( is_string( $v ) && '' === trim( $v ) );
 
@@ -1673,9 +1688,18 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		$all_params = $request->get_params();
+		$values     = $this->field_values( $type, $request, (int) $post_id );
 
 		foreach ( $type->get_all_fields() as $field ) {
 			$param_key = 'meta_' . $field->get_key();
+
+			// A field its condition hides holds no value: a stale answer to a question the form no
+			// longer asks (a Rent price on a listing switched to Sale) would otherwise stay on the
+			// listing, in search and in the API.
+			if ( ! $field->check_conditional( $values ) ) {
+				delete_post_meta( $post_id, WB_LISTORA_META_PREFIX . $field->get_key() );
+				continue;
+			}
 
 			if ( ! isset( $all_params[ $param_key ] ) ) {
 				continue;

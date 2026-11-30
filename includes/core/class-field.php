@@ -288,6 +288,11 @@ class Field {
 					return in_array( $target, $actual, true );
 				}
 				return false !== strpos( (string) $actual, (string) $target );
+			case 'not_contains':
+				if ( is_array( $actual ) ) {
+					return ! in_array( $target, $actual, true );
+				}
+				return false === strpos( (string) $actual, (string) $target );
 			case 'not_empty':
 				return ! empty( $actual );
 			case 'empty':
