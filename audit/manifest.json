@@ -1,5 +1,14 @@
 {
   "$schema": "https://wpmediaverse.com/schemas/wp-plugin-manifest-v2.json",
+  "public_contracts": {
+    "Space_Listings_Model": {
+      "file": "includes/core/class-space-listings-model.php",
+      "consumer": "BuddyNext Listora bridge (buddynext-pro ListoraBridge, ListoraSpaceShowcase)",
+      "methods": ["for_member", "statuses_for", "status_for", "approved_spaces_for_listing", "approved_listing_ids", "approved_count", "pending", "pending_count_for_user", "remove_all_for_space"],
+      "bound": "approved_listing_ids returns at most MAX_IDS_PER_CALL (500); page with limit and offset",
+      "test": "tests/integration/SpaceListingsContractTest.php"
+    }
+  },
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",

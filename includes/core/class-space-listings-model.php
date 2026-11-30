@@ -27,6 +27,13 @@ class Space_Listings_Model {
 	const STATUS_APPROVED = 'approved';
 
 	/**
+	 * Most ids one call returns. approved_listing_ids() with no limit used to read every approved
+	 * link of a Space; a Space with tens of thousands of businesses made that one query and one
+	 * array. Callers that need more page with `$limit` and `$offset`.
+	 */
+	const MAX_IDS_PER_CALL = 500;
+
+	/**
 	 * Table name.
 	 *
 	 * @return string
@@ -150,9 +157,11 @@ class Space_Listings_Model {
 	 * Approved listing ids for a space, newest first - the showcase set.
 	 *
 	 * @param int $space_id Space id.
-	 * @param int $limit    Max rows (0 = all).
+	 * @param int $limit    Max rows. 0, or more than MAX_IDS_PER_CALL, returns MAX_IDS_PER_CALL.
 	 * @param int $offset   Page offset.
 	 * @return int[]
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function approved_listing_ids( $space_id, $limit = 0, $offset = 0 ) {
 		return self::ids_by_status( $space_id, self::STATUS_APPROVED, (int) $limit, (int) $offset );
@@ -166,6 +175,8 @@ class Space_Listings_Model {
 	 *                       counting callers only - the REST queue always pages).
 	 * @param int $offset    Rows to skip.
 	 * @return array<int,array{listing_id:int,submitted_by:int,created_at:string}>
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function pending( $space_id, int $per_page = 0, int $offset = 0 ) {
 		global $wpdb;
@@ -236,6 +247,8 @@ class Space_Listings_Model {
 	 *
 	 * @param int $space_id Space id.
 	 * @return int
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function approved_count( $space_id ) {
 		global $wpdb;
@@ -263,6 +276,8 @@ class Space_Listings_Model {
 	 * @param int $space_id Space id.
 	 * @param int $user_id  Submitter.
 	 * @return int
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function pending_count_for_user( $space_id, $user_id ) {
 		global $wpdb;
@@ -290,6 +305,8 @@ class Space_Listings_Model {
 	 * @param int $space_id   Space id.
 	 * @param int $listing_id Listing id.
 	 * @return string 'pending' | 'approved' | ''.
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function status_for( $space_id, $listing_id ) {
 		global $wpdb;
@@ -407,6 +424,8 @@ class Space_Listings_Model {
 	 *
 	 * @param int $listing_id Listing id.
 	 * @return int[]
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function approved_spaces_for_listing( $listing_id ) {
 		global $wpdb;
@@ -448,6 +467,8 @@ class Space_Listings_Model {
 	 *
 	 * @param int $space_id Space id.
 	 * @return int Rows removed.
+	 *
+	 * @since 1.8.0 Public contract BuddyNext calls; pinned by tests/integration/SpaceListingsContractTest.php.
 	 */
 	public static function remove_all_for_space( $space_id ) {
 		global $wpdb;
@@ -464,7 +485,7 @@ class Space_Listings_Model {
 	 *
 	 * @param int    $space_id Space id.
 	 * @param string $status   Row status.
-	 * @param int    $limit    Max rows (0 = all).
+	 * @param int    $limit    Max rows; 0 or more than MAX_IDS_PER_CALL returns MAX_IDS_PER_CALL.
 	 * @param int    $offset   Offset.
 	 * @return int[]
 	 */
@@ -477,30 +498,19 @@ class Space_Listings_Model {
 		$table = self::table();
 
 		// Only published listings, the same rule approved_count() and for_member() use, so a page of ids, the total and the page count cannot disagree.
-		// Two literal queries rather than one assembled string, so each is
-		// prepared in full and nothing reaches prepare() as a variable.
+		// One literal query, prepared in full, so nothing reaches prepare() as a variable.
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- {$table} is the plugin's own prefixed table name.
-		if ( $limit > 0 ) {
-			$ids = $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT s.listing_id FROM {$table} s INNER JOIN {$wpdb->posts} p ON p.ID = s.listing_id WHERE s.space_id = %d AND s.status = %s AND p.post_type = %s AND p.post_status = 'publish' ORDER BY s.updated_at DESC, s.id DESC LIMIT %d OFFSET %d",
-					$space_id,
-					$status,
-					'listora_listing',
-					(int) $limit,
-					max( 0, (int) $offset )
-				)
-			);
-		} else {
-			$ids = $wpdb->get_col(
-				$wpdb->prepare(
-					"SELECT s.listing_id FROM {$table} s INNER JOIN {$wpdb->posts} p ON p.ID = s.listing_id WHERE s.space_id = %d AND s.status = %s AND p.post_type = %s AND p.post_status = 'publish' ORDER BY s.updated_at DESC, s.id DESC",
-					$space_id,
-					$status,
-					'listora_listing'
-				)
-			);
-		}
+		$limit = $limit > 0 ? min( (int) $limit, self::MAX_IDS_PER_CALL ) : self::MAX_IDS_PER_CALL;
+		$ids   = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT s.listing_id FROM {$table} s INNER JOIN {$wpdb->posts} p ON p.ID = s.listing_id WHERE s.space_id = %d AND s.status = %s AND p.post_type = %s AND p.post_status = 'publish' ORDER BY s.updated_at DESC, s.id DESC LIMIT %d OFFSET %d",
+				$space_id,
+				$status,
+				'listora_listing',
+				$limit,
+				max( 0, (int) $offset )
+			)
+		);
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		return array_map( 'intval', (array) $ids );
