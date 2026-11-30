@@ -816,6 +816,13 @@ class Submission_Controller extends WP_REST_Controller {
 			}
 		}
 
+		if ( 'draft' !== $status ) {
+			$listora_required_check = $this->missing_required_fields( $request, $type_slug );
+			if ( is_wp_error( $listora_required_check ) ) {
+				return $listora_required_check;
+			}
+		}
+
 		// Terms of Service. A draft is exempt: it publishes nothing, so consent
 		// is not due yet, and the checkbox lives on the wizard's LAST step. With
 		// the gate applied to drafts, every autosave fired while the member was
@@ -1304,6 +1311,18 @@ class Submission_Controller extends WP_REST_Controller {
 		$saving_as_draft      = ( 'draft' === $request->get_param( 'status' ) );
 		$is_submit_transition = $was_draft && ! $saving_as_draft;
 
+		if ( ! $saving_as_draft ) {
+			$listora_required_check = $this->missing_required_fields(
+				$request,
+				(string) ( wp_get_object_terms( $post_id, 'listora_listing_type', array( 'fields' => 'slugs' ) )[0] ?? '' ),
+				(int) $post_id,
+				$is_submit_transition
+			);
+			if ( is_wp_error( $listora_required_check ) ) {
+				return $listora_required_check;
+			}
+		}
+
 		if ( $was_draft ) {
 			$update_data['post_status'] = $saving_as_draft
 				? 'draft'
@@ -1573,6 +1592,69 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		return $duplicates;
+	}
+
+	/**
+	 * Refuse a submission that leaves out a field its listing type requires.
+	 *
+	 * The form marks these fields required in HTML, which no REST caller (the app, an import, an
+	 * integration) is bound by, so the rule is enforced here once for create and update. A field a
+	 * condition hides is not required, judged by Field::check_conditional() like the form. Drafts are
+	 * never checked: a draft may be incomplete.
+	 *
+	 * @param WP_REST_Request $request  Request.
+	 * @param string          $type_slug Listing type slug.
+	 * @param int             $post_id   Existing listing, or 0 for a new one. A value already stored counts as given.
+	 * @param bool            $all       True to require every field (a submission); false to refuse only a field the request itself empties (an edit of a live listing, so a legacy listing is not locked out of unrelated edits).
+	 * @return WP_Error|null
+	 */
+	private function missing_required_fields( $request, $type_slug, $post_id = 0, $all = true ) {
+		$type = $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null;
+		if ( ! $type ) {
+			return null;
+		}
+
+		$params = $request->get_params();
+		$values = array();
+		foreach ( $type->get_all_fields() as $field ) {
+			$key = $field->get_key();
+			if ( array_key_exists( 'meta_' . $key, $params ) ) {
+				$values[ $key ] = $params[ 'meta_' . $key ];
+			} elseif ( $post_id ) {
+				$values[ $key ] = \WBListora\Core\Meta_Handler::get_value( $post_id, $key );
+			}
+		}
+
+		$is_empty = static fn( $v ) => null === $v || '' === $v || array() === $v || ( is_string( $v ) && '' === trim( $v ) );
+
+		$missing = array();
+		foreach ( $type->get_all_fields() as $field ) {
+			$key = $field->get_key();
+			if ( ! $field->is_required() || ! $field->check_conditional( $values ) ) {
+				continue;
+			}
+			$sent = array_key_exists( 'meta_' . $key, $params );
+			if ( ! $all && ! $sent ) {
+				continue;
+			}
+			if ( $is_empty( $values[ $key ] ?? null ) ) {
+				$missing[ $key ] = $field->get_label();
+			}
+		}
+
+		if ( ! $missing ) {
+			return null;
+		}
+
+		return new WP_Error(
+			'listora_required_fields',
+			/* translators: %s: comma-separated field labels. */
+			sprintf( __( 'Please fill in: %s.', 'wb-listora' ), implode( ', ', $missing ) ),
+			array(
+				'status' => 400,
+				'fields' => array_keys( $missing ),
+			)
+		);
 	}
 
 	/**
