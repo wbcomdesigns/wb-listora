@@ -1452,16 +1452,27 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			event.preventDefault();
 			event.stopPropagation();
 
+			await actions.toggleFavoriteFor( getContext().listingId, event.target );
+		},
+
+		// The one favourite toggle: the card button's directive and cards added after page load both end here.
+		async toggleFavoriteFor( listingId, target ) {
 			if ( ! state.isLoggedIn ) {
 				actions.goToLogin();
 				return;
 			}
 
-			const ctx = getContext();
-			const listingId = ctx.listingId;
 			const idx = state.favorites.indexOf( listingId );
 			// On the dashboard Favorites tab an unsaved listing leaves the list.
-			const favCard = event.target.closest?.( '#dash-panel-favorites .listora-card' );
+			const favCard = target.closest?.( '#dash-panel-favorites .listora-card' );
+			// Cards added after the page was hydrated have no directives, so their button is updated by hand.
+			const appended = target.closest?.( '.listora-favorite-btn[data-listora-appended]' );
+			const showSaved = ( saved ) => {
+				if ( appended ) {
+					appended.classList.toggle( 'is-favorited', saved );
+					appended.setAttribute( 'aria-pressed', saved ? 'true' : 'false' );
+				}
+			};
 
 			// Optimistic update.
 			if ( idx > -1 ) {
@@ -1471,6 +1482,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			} else {
 				state.favorites = [ ...state.favorites, listingId ];
 			}
+			showSaved( idx < 0 );
 
 			try {
 				if ( idx > -1 ) {
@@ -1505,6 +1517,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 						( id ) => id !== listingId
 					);
 				}
+				showSaved( idx > -1 );
 				if ( window.listoraToast ) {
 					window.listoraToast(
 						isAbortError( error )
