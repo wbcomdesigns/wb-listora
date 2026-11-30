@@ -2385,6 +2385,22 @@ if ( ! function_exists( 'wb_listora_members_blocked' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_is_settings_tab' ) ) {
+
+	/**
+	 * Whether the current request is Settings on the given tab. An action notice shows only on the tab
+	 * where its fix lives, so it does not follow the owner through every other tab. No `tab` means General.
+	 *
+	 * @param string $tab Settings tab id.
+	 * @return bool
+	 */
+	function wb_listora_is_settings_tab( $tab ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+		$current = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+		return $tab === $current;
+	}
+}
+
 if ( ! function_exists( 'wb_listora_is_admin_screen' ) ) {
 
 	/**

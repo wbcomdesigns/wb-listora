@@ -202,7 +202,7 @@ class Menu_Prompt {
 		 * to menu" / "Create" actions and the Pages table, so it is where the
 		 * owner can act on the notice.
 		 */
-		if ( ! $screen || self::SETTINGS_SCREEN_ID !== $screen->id ) {
+		if ( ! $screen || self::SETTINGS_SCREEN_ID !== $screen->id || ! wb_listora_is_settings_tab( 'general' ) ) {
 			return;
 		}
 
