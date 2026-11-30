@@ -44,13 +44,14 @@
 	margin-inline-start: 4px;
 	font-size: 11px;
 	font-weight: 600;
-	background: var(--listora-bg-tertiary);
+	/* A tint of the text colour, so the pill shows on the grey page as well as on white. */
+	background: color-mix(in srgb, var(--listora-fg-muted) 16%, transparent);
 	border-radius: 10px;
 	color: var(--listora-fg-muted);
 }
 
 .listora-filter-tab.is-active .listora-filter-tab__count {
-	background: rgba(34, 113, 177, 0.1);
+	background: color-mix(in srgb, var(--listora-accent) 14%, transparent);
 	color: var(--listora-accent);
 }
 
