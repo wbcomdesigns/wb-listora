@@ -3781,7 +3781,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 
 	const notice = document.createElement( 'p' );
 	notice.className = 'listora-submission__duplicate-review-notice';
-	notice.textContent = 'If your business is different from all listings above, you can submit it. We\'ll keep both.';
+	notice.textContent = t( 'jsDuplicateNotice', 'If your listing is different from all listings above, you can submit it. We\'ll keep both.' );
 	panel.appendChild( notice );
 
 	// Confirm checkbox.
@@ -3863,7 +3863,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	// Make the panel an accessible region with a focusable target so focus
 	// can move into it without trapping mouse users.
 	panel.setAttribute( 'role', 'region' );
-	panel.setAttribute( 'aria-label', 'Duplicate listing review' );
+	panel.setAttribute( 'aria-label', t( 'jsDuplicateLabel', 'Duplicate listing review' ) );
 	if ( ! panel.hasAttribute( 'tabindex' ) ) panel.setAttribute( 'tabindex', '-1' );
 	panel.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 	// Defer focus until after scroll so the heading is in view.
@@ -3909,7 +3909,7 @@ function buildDuplicateCard( dup ) {
 	title.href = dup.url || '#';
 	title.target = '_blank';
 	title.rel = 'noopener noreferrer';
-	title.textContent = dup.title || 'Untitled listing';
+	title.textContent = dup.title || t( 'jsUntitledListing', 'Untitled listing' );
 	body.appendChild( title );
 
 	const meta = document.createElement( 'div' );

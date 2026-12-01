@@ -722,6 +722,9 @@ function wb_listora_get_default_settings() {
 		'default_country'                => '',
 		'default_city'                   => '',
 		'listing_slug'                   => 'listing',
+		// What the site calls a listing (Settings > General); words only, never the slug.
+		'label_singular'                 => 'Listing',
+		'label_plural'                   => 'Listings',
 		// Pagination mode for listing-grid block. Free renders 'pagination'
 		// (numbered) by default; Pro's Infinite_Scroll feature adds 'load_more'
 		// and 'infinite_scroll'. The key must be declared here — Settings_Page::sanitize()
@@ -1691,6 +1694,9 @@ function wb_listora_init() {
 	if ( ! wb_listora_check_requirements() ) {
 		return;
 	}
+
+	// Before post types register, so their labels carry the owner's word.
+	\WBListora\Core\Listing_Words::init();
 
 	// Initialize the main plugin instance.
 	\WBListora\Plugin::instance();

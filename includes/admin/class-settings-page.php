@@ -287,9 +287,9 @@ class Settings_Page {
 		if ( isset( $input['reviews'] ) && is_array( $input['reviews'] ) ) {
 			$reviews_raw          = $input['reviews'];
 			$sanitized['reviews'] = array(
-				'auto_approve'    => ! empty( $reviews_raw['auto_approve'] ),
-				'min_length'      => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
-				'allow_reply'     => ! empty( $reviews_raw['allow_reply'] ),
+				'auto_approve' => ! empty( $reviews_raw['auto_approve'] ),
+				'min_length'   => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
+				'allow_reply'  => ! empty( $reviews_raw['allow_reply'] ),
 			);
 		} elseif ( isset( $old['reviews'] ) ) {
 			$sanitized['reviews'] = $old['reviews'];
@@ -985,6 +985,8 @@ class Settings_Page {
 				</table>
 			</section>
 
+			<?php self::render_listing_words_section( $s, $opt ); ?>
+
 			<?php Pages_Settings::render_section(); ?>
 
 			<section class="listora-settings-block">
@@ -1062,6 +1064,72 @@ class Settings_Page {
 
 		</div>
 		<?php
+	}
+
+	/**
+	 * "What you call listings": the owner's word, with where it shows.
+	 *
+	 * The swap is paused here so this section keeps saying "listing".
+	 *
+	 * @param array  $s   Saved settings.
+	 * @param string $opt Option key for field names.
+	 */
+	private static function render_listing_words_section( array $s, string $opt ): void {
+		\WBListora\Core\Listing_Words::$paused = true;
+		$one                                   = trim( (string) ( $s['label_singular'] ?? '' ) );
+		$many                                  = trim( (string) ( $s['label_plural'] ?? '' ) );
+		$show1                                 = '' === $one ? \WBListora\Core\Listing_Words::DEFAULT_ONE : $one;
+		$show2                                 = '' === $many ? \WBListora\Core\Listing_Words::DEFAULT_MANY : $many;
+		$lower2                                = mb_strtolower( $show2 );
+		$samples                               = array(
+			/* translators: %s: the singular word, e.g. Business. */
+			__( 'Button', 'wb-listora' )           => sprintf( __( 'Add %s', 'wb-listora' ), $show1 ),
+			/* translators: %s: the plural word, e.g. Businesses. */
+			__( 'Member dashboard', 'wb-listora' ) => sprintf( __( 'My %s', 'wb-listora' ), $show2 ),
+			__( 'Admin menu', 'wb-listora' )       => $show2,
+			/* translators: %s: the plural word in lower case, e.g. businesses. */
+			__( 'Search', 'wb-listora' )           => sprintf( __( 'Search %s…', 'wb-listora' ), $lower2 ),
+			/* translators: %s: the singular word in lower case, e.g. business. */
+			__( 'Emails', 'wb-listora' )           => sprintf( __( 'Your %s was approved', 'wb-listora' ), mb_strtolower( $show1 ) ),
+		);
+		?>
+		<section class="listora-settings-block">
+			<div class="listora-settings-block__head">
+				<h3 class="listora-settings-block__title"><?php esc_html_e( 'What you call listings', 'wb-listora' ); ?></h3>
+				<p class="listora-settings-block__desc"><?php esc_html_e( 'Use the word your visitors use: Businesses, Jobs, Properties, Places. Only the words change: page addresses and saved links stay the same.', 'wb-listora' ); ?></p>
+			</div>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<tr>
+						<th scope="row"><label for="label_singular"><?php esc_html_e( 'One', 'wb-listora' ); ?></label></th>
+						<td>
+							<input type="text" id="label_singular" name="<?php echo esc_attr( $opt ); ?>[label_singular]" value="<?php echo esc_attr( $one ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_ONE ); ?>" class="regular-text" />
+							<p class="description"><?php esc_html_e( 'The word for one, as in "Add Listing".', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="label_plural"><?php esc_html_e( 'Many', 'wb-listora' ); ?></label></th>
+						<td>
+							<input type="text" id="label_plural" name="<?php echo esc_attr( $opt ); ?>[label_plural]" value="<?php echo esc_attr( $many ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_MANY ); ?>" class="regular-text" />
+							<p class="description"><?php esc_html_e( 'Defaults: Listing / Listings. Clear both to go back. On a translated site, only text still in English changes.', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Where it changes', 'wb-listora' ); ?></th>
+						<td>
+							<ul class="listora-words-preview">
+								<?php foreach ( $samples as $where => $text ) : ?>
+									<li><span class="description"><?php echo esc_html( $where ); ?></span><br /><strong><?php echo esc_html( $text ); ?></strong></li>
+								<?php endforeach; ?>
+							</ul>
+							<p class="description"><?php esc_html_e( 'Shown with your saved words. Save to see a change here.', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+		<?php
+		\WBListora\Core\Listing_Words::$paused = false;
 	}
 
 	private static function render_submissions_tab() {
