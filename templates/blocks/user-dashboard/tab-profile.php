@@ -165,6 +165,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 			$notification_groups   = array(
 				'listing'  => __( 'My listings', 'wb-listora' ),
 				'draft'    => __( 'My listings', 'wb-listora' ),
+				'weekly'   => __( 'My listings', 'wb-listora' ),
 				'review'   => __( 'Reviews', 'wb-listora' ),
 				'claim'    => __( 'Claims', 'wb-listora' ),
 				'credits'  => __( 'Credits and plans', 'wb-listora' ),

@@ -207,6 +207,7 @@ class CLI_Commands extends \WP_CLI_Command {
 			'claim_rejected',
 			'draft_reminder',
 			'review_reminder',
+			'weekly_summary',
 			'listing_verify_email',
 		);
 

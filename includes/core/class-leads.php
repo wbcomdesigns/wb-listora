@@ -230,6 +230,26 @@ class Leads {
 	}
 
 	/**
+	 * An owner's unanswered leads since a time: how many, and the newest one.
+	 *
+	 * @param int    $owner_id Owner user ID.
+	 * @param string $after    UTC 'Y-m-d H:i:s'.
+	 * @return array{count: int, latest: array<string, mixed>|null}
+	 */
+	public static function waiting( int $owner_id, string $after ): array {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table, idx_owner_created.
+		$count  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE owner_id = %d AND created_at >= %s AND replied_at IS NULL", $owner_id, $after ) );
+		$latest = $count ? $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE owner_id = %d AND created_at >= %s AND replied_at IS NULL ORDER BY created_at DESC LIMIT 1", $owner_id, $after ), ARRAY_A ) : null;
+		// phpcs:enable
+		return array(
+			'count'  => $count,
+			'latest' => $latest ? self::shape( $latest ) : null,
+		);
+	}
+
+	/**
 	 * Longest reply accepted, in characters.
 	 */
 	const MAX_REPLY = 5000;

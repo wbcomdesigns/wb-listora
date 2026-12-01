@@ -43,6 +43,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 			'review_received'       => __( 'New review on my listing', 'wb-listora' ),
 			'review_reply'          => __( 'Owner replied to my review', 'wb-listora' ),
 			'review_reminder'       => __( 'Reminders to reply to reviews', 'wb-listora' ),
+			'weekly_summary'        => __( 'Weekly summary of how my listings did', 'wb-listora' ),
 			'review_helpful'        => __( 'My review reaches a helpful-vote milestone', 'wb-listora' ),
 			'draft_reminder'        => __( 'Reminders to finish my draft listings', 'wb-listora' ),
 			'claim_approved'        => __( 'My claim was approved', 'wb-listora' ),

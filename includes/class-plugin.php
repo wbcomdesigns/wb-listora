@@ -1028,6 +1028,7 @@ final class Plugin {
 		new Workflow\Status_Manager();
 		new Workflow\Expiration_Cron();
 		new Workflow\Notifications();
+		Workflow\Weekly_Summary::init();
 		new Workflow\Email_Verification();
 
 		// Carries the submission return URL across a WooCommerce checkout so a

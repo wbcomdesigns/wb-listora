@@ -60,6 +60,7 @@ class Unsubscribe_Controller {
 				'listing_expiring_soon',
 				'review_helpful',
 				'review_reminder',
+				'weekly_summary',
 			)
 		);
 	}
@@ -258,6 +259,7 @@ class Unsubscribe_Controller {
 			'listing_expiring_soon' => __( 'Listing expiration reminder', 'wb-listora' ),
 			'review_helpful'        => __( 'Helpful-vote milestone', 'wb-listora' ),
 			'review_reminder'       => __( 'Review reply reminder', 'wb-listora' ),
+			'weekly_summary'        => __( 'Weekly summary', 'wb-listora' ),
 		);
 
 		return $labels[ $event ] ?? $event;
