@@ -546,8 +546,26 @@
 	 */
 	var conditionSourceTypes = { select: 1, radio: 1, multiselect: 1, checkbox: 1 };
 
+	// The listing's category, as a source: its answers are the categories ticked for this type
+	// (all categories when none are ticked), read from the Categories picker on this screen.
+	var CATEGORY_SOURCE = '_category';
+
+	function categorySource() {
+		var boxes = document.querySelectorAll( '#listora-type-categories input[type="checkbox"]:not([data-listora-picker-only])' );
+		var ticked = Array.prototype.filter.call( boxes, function ( b ) { return b.checked; } );
+		var list = ticked.length ? ticked : Array.prototype.slice.call( boxes );
+		return {
+			key: CATEGORY_SOURCE,
+			type: 'category',
+			label: __( 'Category', 'wb-listora' ),
+			options: list.map( function ( b ) {
+				return { value: b.value, label: ( b.parentNode.textContent || '' ).trim() };
+			} ),
+		};
+	}
+
 	function conditionSources( field ) {
-		var out = [];
+		var out = [ categorySource() ];
 		fieldGroups.forEach( function ( group ) {
 			( group.fields || [] ).forEach( function ( f ) {
 				if ( f !== field && f.key && conditionSourceTypes[ f.type ] ) {
@@ -562,7 +580,7 @@
 		if ( 'checkbox' === source.type ) {
 			return [ [ 'not_empty', __( 'is ticked', 'wb-listora' ) ], [ 'empty', __( 'is not ticked', 'wb-listora' ) ] ];
 		}
-		if ( 'multiselect' === source.type ) {
+		if ( 'multiselect' === source.type || 'category' === source.type ) {
 			return [ [ 'contains', __( 'includes', 'wb-listora' ) ], [ 'not_contains', __( 'does not include', 'wb-listora' ) ] ];
 		}
 		return [ [ 'equals', __( 'is', 'wb-listora' ) ], [ 'not_equals', __( 'is not', 'wb-listora' ) ] ];
@@ -638,7 +656,7 @@
 
 		wrap.appendChild( row );
 		var help = el( 'p', { className: 'description' } );
-		help.textContent = __( 'Members see the field only when the answer matches. Only fields with answers to choose from can be watched.', 'wb-listora' );
+		help.textContent = __( 'Members see the field only when the answer matches. You can watch the listing\'s category, or a field with answers to choose from. A listing in a subcategory counts as in its parent category.', 'wb-listora' );
 		wrap.appendChild( help );
 		return wrap;
 	}

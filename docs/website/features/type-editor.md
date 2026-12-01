@@ -69,7 +69,7 @@ Fields are organised in groups. A group is a section on the form, such as Contac
 | **Searchable** | The field's value is searched by keyword search. |
 | **Filterable** | The field appears as a filter in the search block. |
 | **Show on Card** | The field's value appears on the listing card. |
-| **Show this field only when** | Shows the field only when another field of the same type has the answer you pick, for example Repeat Until only when Repeat is not Does not repeat. You choose the field, "is" or "is not" ("includes" for multi-select, "is ticked" for a checkbox) and the answer from a list; nothing is typed. Members never see this control. Only fields with answers to choose from (select, radio, multi-select, checkbox) can be watched. A field that is hidden is not required, and any value it held is cleared when the listing is saved. |
+| **Show this field only when** | Shows the field only when another field of the same type has the answer you pick, for example Repeat Until only when Repeat is not Does not repeat. You choose the field, "is" or "is not" ("includes" for multi-select, "is ticked" for a checkbox) and the answer from a list; nothing is typed. Members never see this control. You can also watch the listing's **Category** ("includes" or "does not include" one of the categories ticked for the type); a listing in a subcategory counts as in its parent. Otherwise only fields with answers to choose from (select, radio, multi-select, checkbox) can be watched. A field that is hidden is not required, and any value it held is cleared when the listing is saved. |
 
 Deleting a field removes it from the form. Values already saved on listings stay in the database, so adding the same field back brings them back.
 

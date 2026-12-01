@@ -674,7 +674,14 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 				$op     = is_array( $cond ) ? (string) ( $cond['operator'] ?? 'equals' ) : '';
 				$value  = is_array( $cond ) ? ( $cond['value'] ?? '' ) : null;
 
-				if ( '' === $source || ! isset( $keys[ $source ] ) || $source === $key || ! in_array( $op, $operators, true ) || ! is_scalar( $value ) ) {
+				// Category: "includes" / "does not include" one category that exists.
+				$is_category = Field::CATEGORY_SOURCE === $source;
+				$category_ok = $is_category && in_array( $op, array( 'contains', 'not_contains' ), true ) && is_scalar( $value ) && term_exists( (int) $value, 'listora_listing_cat' );
+				if ( $is_category && ! $category_ok ) {
+					$source = '';
+				}
+
+				if ( ! $is_category && ( '' === $source || ! isset( $keys[ $source ] ) || $source === $key || ! in_array( $op, $operators, true ) || ! is_scalar( $value ) ) || '' === $source ) {
 					return new \WP_Error(
 						'listora_condition_invalid',
 						/* translators: %s: field key */

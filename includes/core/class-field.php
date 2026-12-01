@@ -261,6 +261,45 @@ class Field {
 	}
 
 	/**
+	 * The condition source that means "the listing's category" rather than a field. Field keys are
+	 * [a-z0-9_] typed by the owner; a leading underscore is never generated from a label.
+	 */
+	const CATEGORY_SOURCE = '_category';
+
+	/**
+	 * A listing's categories as a condition reads them: each category id and every parent above it,
+	 * as strings, so "Category includes Restaurants" also holds for a listing in Restaurants > Italian.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int[] $term_ids Category term ids.
+	 * @return string[]
+	 */
+	public static function category_condition_values( array $term_ids ): array {
+		$out = array();
+		foreach ( array_filter( array_map( 'intval', $term_ids ) ) as $id ) {
+			$out[] = (string) $id;
+			foreach ( get_ancestors( $id, 'listora_listing_cat', 'taxonomy' ) as $parent ) {
+				$out[] = (string) $parent;
+			}
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
+	 * Category condition values for a stored listing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $post_id Listing id.
+	 * @return string[]
+	 */
+	public static function category_condition_values_for( int $post_id ): array {
+		$ids = wp_get_object_terms( $post_id, 'listora_listing_cat', array( 'fields' => 'ids' ) );
+		return is_wp_error( $ids ) ? array() : self::category_condition_values( $ids );
+	}
+
+	/**
 	 * Check if condition is met for rendering.
 	 *
 	 * @param array $values All field values for the listing.
@@ -285,12 +324,12 @@ class Field {
 				return $actual !== $target;
 			case 'contains':
 				if ( is_array( $actual ) ) {
-					return in_array( $target, $actual, true );
+					return in_array( (string) $target, array_map( 'strval', $actual ), true );
 				}
 				return false !== strpos( (string) $actual, (string) $target );
 			case 'not_contains':
 				if ( is_array( $actual ) ) {
-					return ! in_array( $target, $actual, true );
+					return ! in_array( (string) $target, array_map( 'strval', $actual ), true );
 				}
 				return false === strpos( (string) $actual, (string) $target );
 			case 'not_empty':

@@ -162,6 +162,8 @@ $related_count = $attributes['relatedCount'] ?? 3;
 $registry   = \WBListora\Core\Listing_Type_Registry::instance();
 $type       = $registry->get_for_post( $post_id );
 $meta       = \WBListora\Core\Meta_Handler::get_visible_values( $post_id );
+// Category is a condition source too: a field can show only for listings in a given category.
+$meta[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( (int) $post_id );
 $type_name  = $type ? $type->get_name() : '';
 $type_color = $type ? $type->get_color() : '#0073aa';
 

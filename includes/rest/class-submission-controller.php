@@ -1614,6 +1614,13 @@ class Submission_Controller extends WP_REST_Controller {
 				$values[ $key ] = \WBListora\Core\Meta_Handler::get_value( $post_id, $key );
 			}
 		}
+
+		// The category the request sets, else the one stored.
+		$cats = $this->resolve_category_terms( $request, (int) $post_id );
+		$values[ \WBListora\Core\Field::CATEGORY_SOURCE ] = null !== $cats
+			? \WBListora\Core\Field::category_condition_values( (array) $cats )
+			: ( $post_id ? \WBListora\Core\Field::category_condition_values_for( (int) $post_id ) : array() );
+
 		return $values;
 	}
 
