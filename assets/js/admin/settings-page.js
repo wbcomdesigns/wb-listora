@@ -171,6 +171,32 @@
 		} );
 	};
 
+	// Features saves through its own form, so its reset re-posts that form with a reset flag; the
+	// server puts every toggle back to its default.
+	window.listoraResetFeatures = function ( button ) {
+		var form = button && button.closest ? button.closest( 'form' ) : null;
+		if ( ! form || typeof window.listoraConfirm !== 'function' ) {
+			return;
+		}
+		window.listoraConfirm( {
+			title:        t( 'resetTitle', 'Reset %s?' ).replace( '%s', button.getAttribute( 'data-tab-label' ) || '' ),
+			message:      t( 'resetFeaturesMessage', 'Every feature goes back to its default: some that you turned off will switch on, and some you turned on will switch off. Your other tabs keep their settings.' ),
+			confirmLabel: t( 'resetConfirm', 'Reset this tab' ),
+			tone:         'danger',
+		} ).then( function ( ok ) {
+			if ( ! ok ) {
+				return;
+			}
+			var flag   = document.createElement( 'input' );
+			flag.type  = 'hidden';
+			flag.name  = 'listora_reset_features';
+			flag.value = '1';
+			form.appendChild( flag );
+			// requestSubmit fires the submit event, which clears the unsaved-changes guard.
+			form.requestSubmit();
+		} );
+	};
+
 	window.listoraExportSettings = function () {
 		if ( ! window.wp || ! window.wp.apiFetch ) {
 			return;

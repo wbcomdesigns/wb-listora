@@ -725,6 +725,7 @@ class Assets {
 						'resetTitle'           => __( 'Reset %s?', 'wb-listora' ),
 						'resetMessage'         => __( 'Everything on this tab goes back to its default. Your other tabs keep their settings. This cannot be undone.', 'wb-listora' ),
 						'resetConfirm'         => __( 'Reset this tab', 'wb-listora' ),
+						'resetFeaturesMessage' => __( 'Every feature goes back to its default: some that you turned off will switch on, and some you turned on will switch off. Your other tabs keep their settings.', 'wb-listora' ),
 						'resetFailed'          => __( 'Reset failed:', 'wb-listora' ),
 						'previewFailed'        => __( 'Could not load the preview.', 'wb-listora' ),
 						'exportFailed'         => __( 'Export failed:', 'wb-listora' ),
