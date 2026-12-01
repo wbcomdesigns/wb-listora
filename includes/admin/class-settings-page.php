@@ -1420,11 +1420,15 @@ class Settings_Page {
 										</optgroup>
 									<?php endforeach; ?>
 								</select>
+								<p class="description"><?php esc_html_e( 'Pick the email you want to see, exactly as it is sent with your current settings and template.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="listora-notification-test-recipient"><?php esc_html_e( 'Send to', 'wb-listora' ); ?></label></th>
-							<td><input type="email" id="listora-notification-test-recipient" class="regular-text" value="<?php echo esc_attr( $default_test ); ?>" /></td>
+							<td>
+								<input type="email" id="listora-notification-test-recipient" class="regular-text" value="<?php echo esc_attr( $default_test ); ?>" />
+								<p class="description"><?php esc_html_e( 'The test copy goes only to this address, filled with sample listing details. Nobody else receives it.', 'wb-listora' ); ?></p>
+							</td>
 						</tr>
 						<tr>
 							<th scope="row"><span aria-hidden="true">&nbsp;</span></th>
