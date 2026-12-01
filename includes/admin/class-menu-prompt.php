@@ -25,10 +25,8 @@ defined( 'ABSPATH' ) || exit;
 class Menu_Prompt {
 
 	/**
-	 * The one screen this prompt belongs on.
-	 *
-	 * `listora` (the parent menu slug) + `_page_` + the submenu slug, which is
-	 * how WordPress builds a submenu screen id.
+	 * The Settings screen id (`listora` + `_page_` + submenu slug). The offer
+	 * no longer shows there; kept because Pro's Feature_Pages_Notice and tests read it.
 	 */
 	const SETTINGS_SCREEN_ID = 'listora_page_listora-settings';
 
@@ -63,7 +61,7 @@ class Menu_Prompt {
 			return array();
 		}
 
-		$known = self::known_page_ids();
+		$known   = self::known_page_ids();
 		$targets = array();
 
 		foreach ( $locations as $menu_id ) {
@@ -206,30 +204,7 @@ class Menu_Prompt {
 			);
 		}
 
-		if ( get_user_meta( get_current_user_id(), self::META_DISMISSED, true ) ) {
-			return;
-		}
-
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-
-		/*
-		 * The Settings screen ONLY, matched exactly (a "listora" substring would
-		 * match every listing and taxonomy screen too). Settings holds the "Add
-		 * to menu" / "Create" actions and the Pages table, so it is where the
-		 * owner can act on the notice.
-		 */
-		if ( ! $screen || self::SETTINGS_SCREEN_ID !== $screen->id || ! wb_listora_is_settings_tab( 'general' ) ) {
-			return;
-		}
-
-		$missing = self::unlinked_pages();
-		if ( empty( $missing ) ) {
-			return;
-		}
-
-		echo '<div class="notice notice-info listora-notice">';
-		self::render_offer( $missing, 'settings' );
-		echo '</div>';
+		// The offer itself is a Dashboard "Getting Started" item (Admin::get_onboarding_checklist()), not a notice.
 	}
 
 	/**

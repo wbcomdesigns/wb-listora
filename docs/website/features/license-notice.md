@@ -18,10 +18,10 @@ The **Enter License Key** link opens **Listora → Settings → License**.
 |--------|-----------|
 | **Plugins** screen | Always shown while there is no valid license. |
 | **Listora → Settings → License** | Always shown while there is no valid license. |
-| Other Listora screens | Shown until you click **Dismiss**. |
-| Any other WordPress admin screen | Not shown. |
+| **Listora → Dashboard** | Shown until you click **Dismiss**. |
+| Other Listora screens and the rest of WordPress admin | Not shown, so it never sits above your settings. |
 
-**Dismiss** hides the notice on the other Listora screens for you only. Other administrators still see it until they dismiss it too. It never goes away on the **Plugins** screen or the **License** tab, so you always find it where you manage plugins and the key.
+**Dismiss** hides the notice on the Listora Dashboard for you only. Other administrators still see it until they dismiss it too. It never goes away on the **Plugins** screen or the **License** tab, so you always find it where you manage plugins and the key.
 
 Once the site has a valid license, the notice stops showing everywhere.
 

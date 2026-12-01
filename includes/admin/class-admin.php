@@ -1041,6 +1041,21 @@ class Admin {
 			),
 		);
 
+		// Directory pages nothing links to: shown until they are in a menu or
+		// the owner says No thanks (remembered per user). The offer is the
+		// same one the setup wizard's last step shows.
+		if ( current_user_can( 'edit_theme_options' ) && ! get_user_meta( get_current_user_id(), Menu_Prompt::META_DISMISSED, true ) ) {
+			$unlinked = Menu_Prompt::unlinked_pages();
+			$items[]  = array(
+				'label'   => __( 'Directory pages in your menu', 'wb-listora' ),
+				'done'    => empty( $unlinked ),
+				'icon'    => 'menu',
+				'actions' => static function () use ( $unlinked ) {
+					Menu_Prompt::render_offer( $unlinked, 'dashboard' );
+				},
+			);
+		}
+
 		/**
 		 * Filter the setup checklist on the Listora dashboard.
 		 *
@@ -1072,10 +1087,12 @@ class Admin {
 			}
 
 			$clean[] = array(
-				'label' => (string) $item['label'],
-				'done'  => ! empty( $item['done'] ),
-				'icon'  => isset( $item['icon'] ) ? (string) $item['icon'] : 'circle',
-				'url'   => isset( $item['url'] ) ? (string) $item['url'] : '',
+				'label'   => (string) $item['label'],
+				'done'    => ! empty( $item['done'] ),
+				'icon'    => isset( $item['icon'] ) ? (string) $item['icon'] : 'circle',
+				'url'     => isset( $item['url'] ) ? (string) $item['url'] : '',
+				// Optional callable that prints the item's own buttons, shown until it is done.
+				'actions' => isset( $item['actions'] ) && is_callable( $item['actions'] ) ? $item['actions'] : null,
 			);
 		}
 
@@ -1146,7 +1163,8 @@ class Admin {
 		// Checklist items.
 		echo '<ul class="listora-onboarding__list">';
 		foreach ( $checklist as $item ) {
-			$done_class = $item['done'] ? 'listora-onboarding__item--done' : '';
+			$has_actions = ! $item['done'] && $item['actions'];
+			$done_class  = $item['done'] ? 'listora-onboarding__item--done' : ( $has_actions ? 'listora-onboarding__item--has-actions' : '' );
 			echo '<li class="listora-onboarding__item ' . esc_attr( $done_class ) . '">';
 
 			echo '<span class="listora-onboarding__check">';
@@ -1163,6 +1181,12 @@ class Admin {
 				echo '<a href="' . esc_url( $item['url'] ) . '" class="listora-onboarding__item-label">' . esc_html( $item['label'] ) . '</a>';
 			} else {
 				echo '<span class="listora-onboarding__item-label">' . esc_html( $item['label'] ) . '</span>';
+			}
+
+			if ( $has_actions ) {
+				echo '<div class="listora-onboarding__item-actions">';
+				call_user_func( $item['actions'] );
+				echo '</div>';
 			}
 
 			echo '</li>';
