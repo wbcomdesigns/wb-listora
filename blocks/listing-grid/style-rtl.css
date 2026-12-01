@@ -186,11 +186,13 @@
 	}
 }
 
-@container listora-grid (max-width: 768px) {
+@container listora-grid (max-width: 600px) {
 	.listora-grid:not(.listora-grid--list) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
 
+@container listora-grid (max-width: 768px) {
 	/* List stays a row with a smaller thumbnail; stacking it made List look
 	   exactly like Grid, so the toggle seemed to do nothing. */
 	.listora-grid.listora-grid--list .listora-card__media {
@@ -220,11 +222,13 @@
 	}
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
 	.listora-grid:not(.listora-grid--list) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
 
+@media (max-width: 768px) {
 	.listora-grid.listora-grid--list .listora-card__media {
 		width: 7rem;
 	}
