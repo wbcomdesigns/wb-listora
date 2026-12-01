@@ -1044,6 +1044,20 @@ class Setup_Wizard {
 			</div>
 		</div>
 
+		<?php
+		// Last step: offer to put the new pages in the theme's menu. Nothing changes without the click.
+		$listora_unlinked = current_user_can( 'edit_theme_options' ) && ! get_user_meta( get_current_user_id(), Menu_Prompt::META_DISMISSED, true )
+			? Menu_Prompt::unlinked_pages()
+			: array();
+		if ( $listora_unlinked ) :
+			?>
+			<div class="listora-card listora-wizard__menu-offer">
+				<div class="listora-card__body">
+					<?php Menu_Prompt::render_offer( $listora_unlinked, 'dashboard' ); ?>
+				</div>
+			</div>
+		<?php endif; ?>
+
 		<form class="listora-wizard-done-form" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=listora-setup&step=done' ) ); ?>">
 			<?php wp_nonce_field( 'listora_wizard', 'listora_wizard_nonce' ); ?>
 			<input type="hidden" name="listora_wizard_step" value="done" />
