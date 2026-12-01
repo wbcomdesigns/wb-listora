@@ -780,3 +780,58 @@ button.listora-action-link:hover {
 	gap: 8px 12px;
 	margin: 0 0 16px;
 }
+
+/* Leads drawer: contact facts, the message, the reply and the reply box. */
+.listora-lead-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	margin: 0 0 16px;
+}
+
+.listora-lead-facts dt {
+	font-weight: 600;
+	color: var(--listora-fg-muted);
+}
+
+.listora-lead-facts dd {
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.listora-lead-heading {
+	display: block;
+	margin: 16px 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.listora-lead-quote {
+	margin: 0;
+	padding: 10px 14px;
+	border-inline-start: 3px solid var(--listora-border, var(--listora-wp-admin-border));
+	background: var(--listora-bg-muted);
+	border-radius: 4px;
+	white-space: normal;
+}
+
+.listora-lead-quote--reply {
+	border-inline-start-color: var(--listora-primary);
+}
+
+.listora-lead-reply textarea {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+	.listora-lead-facts {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+
+	.listora-lead-facts dd {
+		margin-block-end: 8px;
+	}
+}

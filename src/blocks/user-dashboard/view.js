@@ -971,3 +971,57 @@ if ( document.readyState === 'loading' ) {
 } else {
 	refreshCreditsBalanceAfterCheckout();
 }
+
+/*
+ * Leads tab: send a reply from the site (POST /leads/{id}/reply).
+ *
+ * Delegated, so it covers every lead card on the page with one listener.
+ */
+document.addEventListener( 'submit', async ( event ) => {
+	const form = event.target.closest?.( '.listora-dashboard__lead-reply-form' );
+	if ( ! form ) {
+		return;
+	}
+	event.preventDefault();
+
+	const row = form.closest( '[data-listora-lead]' );
+	const field = form.querySelector( 'textarea' );
+	const error = form.querySelector( '.listora-dashboard__lead-error' );
+	const button = form.querySelector( 'button[type="submit"]' );
+	const showError = ( text ) => {
+		error.textContent = text;
+		error.hidden = false;
+	};
+
+	error.hidden = true;
+	button.disabled = true;
+	try {
+		const response = await fetch( form.dataset.restUrl, {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': form.dataset.restNonce || '' },
+			body: JSON.stringify( { reply: field.value } ),
+		} );
+		const data = await response.json().catch( () => ( {} ) );
+		if ( ! response.ok ) {
+			showError( data.message || t( 'jsLeadReplyFailed', 'The reply could not be sent. Try again, or reply from your own email.' ) );
+			return;
+		}
+		const sent = row.querySelector( '[data-listora-lead-sent]' );
+		row.querySelector( '[data-listora-lead-sent-text]' ).textContent = data.reply;
+		sent.hidden = false;
+		const status = row.querySelector( '[data-listora-lead-status]' );
+		status.textContent = form.dataset.sentText;
+		status.classList.replace( 'listora-badge--warning', 'listora-badge--success' );
+		field.value = '';
+		const details = form.closest( 'details' );
+		const summary = details.querySelector( 'summary' );
+		summary.textContent = summary.dataset.againText || summary.textContent;
+		details.open = false;
+		window.listoraToast?.( t( 'jsLeadReplySent', 'Reply sent.' ), 'success' );
+	} catch ( e ) {
+		showError( t( 'jsLeadReplyFailed', 'The reply could not be sent. Try again, or reply from your own email.' ) );
+	} finally {
+		button.disabled = false;
+	}
+} );

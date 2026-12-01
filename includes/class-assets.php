@@ -344,6 +344,8 @@ class Assets {
 				'jsDuplicateNotice'          => __( 'If your listing is different from all listings above, you can submit it. We\'ll keep both.', 'wb-listora' ),
 				'jsDuplicateLabel'           => __( 'Duplicate listing review', 'wb-listora' ),
 				'jsUntitledListing'          => __( 'Untitled listing', 'wb-listora' ),
+				'jsLeadReplySent'            => __( 'Reply sent.', 'wb-listora' ),
+				'jsLeadReplyFailed'          => __( 'The reply could not be sent. Try again, or reply from your own email.', 'wb-listora' ),
 				'jsSubmitAnyway'             => __( 'Submit anyway', 'wb-listora' ),
 				'jsExplainDifferent'         => __( 'Briefly explain how it\'s different', 'wb-listora' ),
 				'jsVerifyTitle'              => __( 'Almost there — verify your email', 'wb-listora' ),

@@ -95,6 +95,9 @@ class Leads {
 			phone       varchar(50) NOT NULL DEFAULT '',
 			message     text NOT NULL,
 			created_at  datetime NOT NULL,
+			reply       text DEFAULT NULL,
+			replied_at  datetime DEFAULT NULL,
+			replied_by  bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			KEY idx_owner_created (owner_id, created_at),
 			KEY idx_listing_created (listing_id, created_at),
@@ -227,6 +230,84 @@ class Leads {
 	}
 
 	/**
+	 * Longest reply accepted, in characters.
+	 */
+	const MAX_REPLY = 5000;
+
+	/**
+	 * Email a reply to the person who sent the lead, and keep it on the lead.
+	 *
+	 * The one path for every surface: the admin Leads drawer, the member
+	 * dashboard and POST /leads/{id}/reply.
+	 *
+	 * @param int    $id      Lead ID.
+	 * @param string $reply   Reply text.
+	 * @param int    $user_id Who is replying.
+	 * @return array<string, mixed>|\WP_Error The updated lead.
+	 */
+	public static function reply( int $id, string $reply, int $user_id ) {
+		global $wpdb;
+		$lead = self::get( $id );
+		if ( ! $lead ) {
+			return new \WP_Error( 'listora_lead_not_found', __( 'This lead no longer exists.', 'wb-listora' ), array( 'status' => 404 ) );
+		}
+		if ( ! self::user_can_manage( $lead, $user_id ) ) {
+			return new \WP_Error( 'listora_lead_forbidden', __( 'Only the listing owner can reply to this lead.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+		$reply = trim( sanitize_textarea_field( $reply ) );
+		if ( '' === $reply ) {
+			return new \WP_Error( 'listora_lead_reply_empty', __( 'Write a reply first.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
+		if ( mb_strlen( $reply ) > self::MAX_REPLY ) {
+			/* translators: %s: maximum number of characters. */
+			return new \WP_Error( 'listora_lead_reply_long', sprintf( __( 'Keep the reply under %s characters.', 'wb-listora' ), number_format_i18n( self::MAX_REPLY ) ), array( 'status' => 400 ) );
+		}
+		if ( ! is_email( (string) $lead['email'] ) ) {
+			return new \WP_Error( 'listora_lead_no_email', __( 'This lead has no valid email address to reply to.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
+
+		/**
+		 * Send a lead reply. Free's Notifications sends it; return true once sent.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool                 $sent    Whether it was sent. Default false.
+		 * @param array<string, mixed> $lead    Lead.
+		 * @param string               $reply   Reply text.
+		 * @param int                  $user_id Who replied.
+		 */
+		if ( ! apply_filters( 'wb_listora_send_lead_reply', false, $lead, $reply, $user_id ) ) {
+			return new \WP_Error( 'listora_lead_reply_not_sent', __( 'The reply could not be sent. Check Tools > Email Log, or reply from your own email.', 'wb-listora' ), array( 'status' => 502 ) );
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin table write.
+		$wpdb->update(
+			self::table(),
+			array(
+				'reply'      => $reply,
+				'replied_at' => current_time( 'mysql', true ),
+				'replied_by' => $user_id,
+			),
+			array( 'id' => $id ),
+			array( '%s', '%s', '%d' ),
+			array( '%d' )
+		);
+
+		/**
+		 * After a reply to a lead was sent and saved.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param int    $id      Lead ID.
+		 * @param string $reply   Reply text.
+		 * @param int    $user_id Who replied.
+		 */
+		do_action( 'wb_listora_lead_replied', $id, $reply, $user_id );
+
+		return self::get( $id ) ?? $lead;
+	}
+
+	/**
 	 * Whether a user may read or delete a lead: its listing's owner, or a site manager.
 	 *
 	 * @param array<string, mixed> $lead    Lead.
@@ -321,7 +402,7 @@ class Leads {
 	 */
 	public static function export( $email, $page = 1 ) {
 		global $wpdb;
-		$table = self::table();
+		$table  = self::table();
 		$sender = self::sender_id( (string) $email );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table, idx_email.
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE email = %s OR ( sender_id > 0 AND sender_id = %d ) ORDER BY id ASC LIMIT 100 OFFSET %d", (string) $email, $sender, ( max( 1, (int) $page ) - 1 ) * 100 ), ARRAY_A );
@@ -413,6 +494,10 @@ class Leads {
 			'message'       => (string) $row['message'],
 			'created_at'    => gmdate( 'Y-m-d\TH:i:s\Z', (int) strtotime( $row['created_at'] . ' UTC' ) ),
 			'created_local' => get_date_from_gmt( (string) $row['created_at'] ),
+			// The latest reply sent from the site; every send is also in the Email Log.
+			'reply'         => (string) ( $row['reply'] ?? '' ),
+			'replied_at'    => empty( $row['replied_at'] ) ? '' : gmdate( 'Y-m-d\TH:i:s\Z', (int) strtotime( $row['replied_at'] . ' UTC' ) ),
+			'replied_by'    => (int) ( $row['replied_by'] ?? 0 ),
 		);
 	}
 }

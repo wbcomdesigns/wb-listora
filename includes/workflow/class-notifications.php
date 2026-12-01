@@ -161,6 +161,7 @@ class Notifications {
 		add_action( 'wb_listora_listing_pending_admin', array( $this, 'listing_pending_admin' ), 10, 1 );
 		add_action( 'wb_listora_listing_reported', array( $this, 'listing_reported' ), 10, 3 );
 		add_action( 'wb_listora_after_contact_form_submit', array( $this, 'lead_received' ), 10, 2 );
+		add_filter( 'wb_listora_send_lead_reply', array( $this, 'lead_reply' ), 10, 4 );
 
 		// Reviews. Submission only notifies immediately when auto-approve made
 		// the review live on the spot; a pending one waits for the moderation
@@ -972,6 +973,44 @@ class Notifications {
 	}
 
 	/**
+	 * Mail an owner's (or a site manager's) reply to the person who sent a lead.
+	 *
+	 * Always sent: the owner pressed Send, so there is no notification toggle.
+	 * Hooked to the `wb_listora_send_lead_reply` filter that Leads::reply() asks.
+	 *
+	 * @param bool                 $sent       Whether an earlier listener sent it.
+	 * @param array<string, mixed> $lead       Lead (Leads::get()).
+	 * @param string               $reply      Reply text.
+	 * @param int                  $replier_id Who pressed Send.
+	 * @return bool Whether wp_mail() accepted it.
+	 */
+	public function lead_reply( $sent, $lead, $reply, $replier_id ) {
+		if ( $sent ) {
+			return true;
+		}
+		$post  = get_post( (int) $lead['listing_id'] );
+		$owner = $post ? get_userdata( (int) $post->post_author ) : false;
+		if ( ! $post || ! is_email( (string) $lead['email'] ) ) {
+			return false;
+		}
+		return $this->send(
+			(string) $lead['email'],
+			'lead_reply',
+			array(
+				'listing_title' => $post->post_title,
+				'listing_url'   => (string) get_permalink( $post ),
+				'sender_name'   => (string) $lead['name'],
+				'message'       => (string) $lead['message'],
+				'reply_text'    => (string) $reply,
+				'owner_name'    => $owner ? $owner->display_name : '',
+				'owner_email'   => $owner ? $owner->user_email : '',
+				'replier_id'    => (int) $replier_id,
+				'post_id'       => (int) $post->ID,
+			)
+		);
+	}
+
+	/**
 	 * Listing reported - tell the people who can actually act on it.
 	 *
 	 * Recipients are users who can already moderate listings. The listing's
@@ -1369,6 +1408,7 @@ class Notifications {
 	 * @param string $to    Recipient email.
 	 * @param string $event Event key (used for subject/template).
 	 * @param array  $vars  Template variables.
+	 * @return bool Whether wp_mail() accepted it (false when a filter stopped it).
 	 */
 	private function send( $to, $event, array $vars = array() ) {
 		/**
@@ -1380,7 +1420,7 @@ class Notifications {
 		 * @param string $to    Recipient email address.
 		 */
 		if ( ! apply_filters( 'wb_listora_send_notification', true, $event, $vars, $to ) ) {
-			return;
+			return false;
 		}
 
 		$message = $this->build_message( $to, $event, $vars );
@@ -1434,6 +1474,8 @@ class Notifications {
 				'error'     => $success ? '' : ( $mail_error ?: __( 'wp_mail() returned false.', 'wb-listora' ) ),
 			)
 		);
+
+		return $success;
 	}
 
 	/**
@@ -1574,6 +1616,23 @@ class Notifications {
 		$from_name = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( $from_name, ENT_QUOTES ) );
 		if ( $from_name && $from_address && is_email( $from_address ) ) {
 			$headers[] = sprintf( 'From: %s <%s>', $from_name, $from_address );
+		}
+
+		// A reply to a lead comes from "{listing} via {site}"; the visitor's answer goes to the owner.
+		if ( 'lead_reply' === $event ) {
+			$via = str_replace(
+				array( "\r", "\n" ),
+				'',
+				/* translators: 1: listing title, 2: site name. */
+				wp_specialchars_decode( sprintf( __( '%1$s via %2$s', 'wb-listora' ), (string) ( $vars['listing_title'] ?? '' ), $site_name ), ENT_QUOTES )
+			);
+			if ( $from_address && is_email( $from_address ) ) {
+				$headers   = array_values( array_filter( $headers, static fn( $h ) => 0 !== stripos( $h, 'From:' ) ) );
+				$headers[] = sprintf( 'From: %s <%s>', $via, $from_address );
+			}
+			if ( is_email( (string) ( $vars['owner_email'] ?? '' ) ) ) {
+				$headers[] = sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n" ), '', (string) ( $vars['owner_name'] ?? '' ) ), (string) $vars['owner_email'] );
+			}
 		}
 
 		// The owner replies straight to the person who wrote.
@@ -1762,6 +1821,8 @@ class Notifications {
 		$title = $vars['listing_title'] ?? '';
 
 		$subjects = array(
+			/* translators: %s: listing title */
+			'lead_reply'            => sprintf( __( 'Re: your message to %s', 'wb-listora' ), $title ),
 			'lead_received'         => sprintf(
 				/* translators: 1: sender name, 2: listing title */
 				__( 'New message from %1$s about %2$s', 'wb-listora' ),
@@ -1854,6 +1915,7 @@ class Notifications {
 		// All events with dedicated template files.
 		$templated_events = array(
 			'lead_received',
+			'lead_reply',
 			'listing_reported',
 			'listing_submitted',
 			'listing_approved',

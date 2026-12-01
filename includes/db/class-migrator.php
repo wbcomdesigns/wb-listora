@@ -93,6 +93,7 @@ class Migrator {
 			'1.9.1.20' => array( __CLASS__, 'migrate_1_9_1_20' ),
 			'1.9.1.21' => array( __CLASS__, 'migrate_1_9_1_21' ),
 			'1.9.1.22' => array( __CLASS__, 'migrate_1_9_1_22' ),
+			'1.9.1.23' => array( __CLASS__, 'migrate_1_9_1_8' ), // Leads: reply, replied_at, replied_by columns (dbDelta adds them).
 		);
 	}
 

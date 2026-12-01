@@ -1071,7 +1071,7 @@ class Settings_Page {
 	 *
 	 * The swap is paused here so this section keeps saying "listing".
 	 *
-	 * @param array  $s   Saved settings.
+	 * @param array<string, mixed> $s   Saved settings.
 	 * @param string $opt Option key for field names.
 	 */
 	private static function render_listing_words_section( array $s, string $opt ): void {
