@@ -113,7 +113,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 			}
 		}
 
-		echo '<div class="listora-submission__field' . esc_attr( $hidden_class ) . '" ' . $style . $condition_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $style is pre-built with esc_attr(), $condition_attr is pre-built with esc_attr().
+		echo '<div class="listora-submission__field' . esc_attr( $hidden_class ) . '" data-listora-field-key="' . esc_attr( $key ) . '" ' . $style . $condition_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $style is pre-built with esc_attr(), $condition_attr is pre-built with esc_attr().
 		// A checkbox IS its own label, so no heading above it (it would repeat
 		// the label and its for= would point at nothing).
 		if ( ! in_array( $type, array( 'checkbox', 'toggle' ), true ) ) {

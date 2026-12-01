@@ -39,23 +39,23 @@ class Submission_Controller extends WP_REST_Controller {
 					'permission_callback' => array( $this, 'submit_listing_permissions' ),
 					'args'                => array(
 						// Text the route reads; declared so a list is refused (Request_Shape_Guard).
-						'title'         => array(
+						'title'                   => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'description'   => array(
+						'description'             => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'website'       => array(
+						'website'                 => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'listora_nonce' => array(
+						'listora_nonce'           => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'listing_type'  => array(
+						'listing_type'            => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
@@ -236,15 +236,15 @@ class Submission_Controller extends WP_REST_Controller {
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'agree_terms' => array(
+						'agree_terms'   => array(
 							'type'              => 'boolean',
 							'sanitize_callback' => 'rest_sanitize_boolean',
 						),
-						'features'    => array(
+						'features'      => array(
 							'required' => false,
 						),
 						// Complete category set; see the /submit route.
-						'categories'  => array(
+						'categories'    => array(
 							'required' => false,
 						),
 					) + Request_Shape_Guard::single_value_args(
@@ -821,6 +821,10 @@ class Submission_Controller extends WP_REST_Controller {
 			if ( is_wp_error( $listora_required_check ) ) {
 				return $listora_required_check;
 			}
+			$listora_plan_check = $this->plan_limits_error( $request, 0 );
+			if ( $listora_plan_check ) {
+				return $listora_plan_check;
+			}
 		}
 
 		// Terms of Service. A draft is exempt: it publishes nothing, so consent
@@ -1321,6 +1325,10 @@ class Submission_Controller extends WP_REST_Controller {
 			if ( is_wp_error( $listora_required_check ) ) {
 				return $listora_required_check;
 			}
+			$listora_plan_check = $this->plan_limits_error( $request, (int) $post_id );
+			if ( $listora_plan_check ) {
+				return $listora_plan_check;
+			}
 		}
 
 		if ( $was_draft ) {
@@ -1625,6 +1633,45 @@ class Submission_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * The plan a submission is on: the one picked now, else the listing's own.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param int             $post_id Listing, or 0 for a new one.
+	 * @return int
+	 */
+	private function plan_id( $request, int $post_id ): int {
+		$picked = absint( $request->get_param( 'plan_id' ) );
+		return $picked ? $picked : ( $post_id ? (int) get_post_meta( $post_id, '_listora_plan_id', true ) : 0 );
+	}
+
+	/**
+	 * Refuse photos or a description over the plan's limits (Entitlements::check()).
+	 *
+	 * Counts only what this request changes: an edit that leaves the photos
+	 * alone is not refused for photos a bigger plan allowed earlier.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param int             $post_id Listing, or 0 for a new one.
+	 * @return WP_Error|null
+	 */
+	private function plan_limits_error( $request, int $post_id ): ?WP_Error {
+		$plan_id = $this->plan_id( $request, $post_id );
+		if ( ! $plan_id ) {
+			return null;
+		}
+		$gallery  = $request->get_param( 'gallery' );
+		$featured = $request->get_param( 'featured_image' );
+		$photos   = null;
+		if ( null !== $gallery || null !== $featured ) {
+			$featured_count = null !== $featured ? ( absint( $featured ) ? 1 : 0 ) : ( $post_id && has_post_thumbnail( $post_id ) ? 1 : 0 );
+			$gallery_count  = null !== $gallery ? count( wp_parse_id_list( $gallery ) ) : ( $post_id ? count( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'gallery', array() ) ) : 0 );
+			$photos         = $featured_count + $gallery_count;
+		}
+		$description = $request->get_param( 'description' );
+		return \WBListora\Core\Entitlements::check( $plan_id, $photos, null === $description ? null : (string) $description );
+	}
+
+	/**
 	 * Refuse a submission that leaves out a field its listing type requires.
 	 *
 	 * The form marks these fields required in HTML, which no REST caller (the app, an import, an
@@ -1651,6 +1698,10 @@ class Submission_Controller extends WP_REST_Controller {
 			}
 		}
 		$missing = $type->missing_required_fields( $this->field_values( $type, $request, $post_id ), $all ? null : $sent );
+		// A field the plan hides is not asked for.
+		foreach ( \WBListora\Core\Entitlements::locked( \WBListora\Core\Entitlements::for_plan( $this->plan_id( $request, (int) $post_id ) ), array_keys( $missing ) ) as $locked ) {
+			unset( $missing[ $locked ] );
+		}
 
 		if ( ! $missing ) {
 			return null;

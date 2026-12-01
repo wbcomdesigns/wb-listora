@@ -1392,7 +1392,7 @@ if ( ! function_exists( 'wb_listora_prepare_card_data' ) ) {
 			'id'          => $post_id,
 			'title'       => wb_listora_decode_text( $post->post_title ),
 			'link'        => get_permalink( $post_id ),
-			'excerpt'     => wb_listora_decode_text( get_the_excerpt( $post ) ),
+			'excerpt'     => \WBListora\Core\Entitlements::excerpt( (int) $post_id, wb_listora_decode_text( get_the_excerpt( $post ) ) ),
 			'type'        => $type ? array(
 				'slug'   => $type->get_slug(),
 				'name'   => $type->get_name(),

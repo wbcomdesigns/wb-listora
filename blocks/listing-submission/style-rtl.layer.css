@@ -1353,7 +1353,8 @@
 
 /* ─── Conditional Fields ─── */
 
-.listora-submission__field--conditional-hidden {
+.listora-submission__field--conditional-hidden,
+.listora-submission__field--plan-locked {
 	display: none !important;
 }
 

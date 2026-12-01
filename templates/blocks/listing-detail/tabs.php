@@ -130,7 +130,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 	<div role="tabpanel" data-listora-panel="overview" id="panel-overview<?php echo esc_attr( $id_suffix ); ?>" aria-labelledby="tab-overview<?php echo esc_attr( $id_suffix ); ?>" class="listora-detail__panel">
 		<?php if ( $post->post_content ) : ?>
 		<div class="listora-detail__description listora-prose" itemprop="description">
-			<?php echo wp_kses_post( apply_filters( 'the_content', $post->post_content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter. ?>
+			<?php echo wp_kses_post( \WBListora\Core\Entitlements::description( (int) $post->ID, apply_filters( 'the_content', $post->post_content ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter; the plan may cut the description for display. ?>
 		</div>
 		<?php endif; ?>
 

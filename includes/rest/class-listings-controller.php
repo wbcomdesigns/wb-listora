@@ -779,6 +779,16 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// Add all listora meta in a clean format.
 		$data['listora_meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post->ID, 'rest' );
 
+		// The description as the listing's plan shows it; editors keep the full text.
+		if ( ! wb_listora_user_can_edit_listing( $post->ID ) ) {
+			if ( isset( $data['content']['rendered'] ) ) {
+				$data['content']['rendered'] = \WBListora\Core\Entitlements::description( (int) $post->ID, (string) $data['content']['rendered'] );
+			}
+			if ( isset( $data['excerpt']['rendered'] ) && \WBListora\Core\Entitlements::for_listing( (int) $post->ID )['max_description'] > 0 ) {
+				$data['excerpt']['rendered'] = wpautop( esc_html( \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( (string) $data['excerpt']['rendered'] ) ) ) );
+			}
+		}
+
 		// Add rating from search index — only when the Reviews feature is on,
 		// so headless / mobile clients don't render ratings the admin turned off.
 		global $wpdb;
@@ -891,7 +901,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		$data = array(
 			'id'             => $post->ID,
 			'title'          => wb_listora_decode_text( $post->post_title ),
-			'excerpt'        => wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ), // Plain text: decoded markup never reaches a client as a tag.
+			'excerpt'        => \WBListora\Core\Entitlements::excerpt( $post_id, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
 			'status'         => $post->post_status,
 			'author_id'      => (int) $post->post_author,
 			'date'           => $post->post_date,
@@ -905,6 +915,10 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// Full content only in detail mode — cuts card payload by 10–50 KB.
 		if ( ! $card_mode ) {
 			$data['content'] = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+			// Editors get the full text for the edit form; everyone else what the plan shows.
+			if ( ! wb_listora_user_can_edit_listing( $post_id ) ) {
+				$data['content'] = \WBListora\Core\Entitlements::description( $post_id, $data['content'] );
+			}
 		}
 
 		// --- Listing type ---

@@ -122,7 +122,7 @@ class Schema_Generator {
 			? $this->post->post_excerpt
 			: wp_trim_words( wp_strip_all_tags( strip_shortcodes( $this->post->post_content ) ), 55, '' );
 		if ( $excerpt ) {
-			$data['description'] = wp_strip_all_tags( $excerpt );
+			$data['description'] = \WBListora\Core\Entitlements::excerpt( (int) $this->post->ID, wp_strip_all_tags( $excerpt ) );
 		}
 
 		// Image.
@@ -568,7 +568,7 @@ class Schema_Generator {
 		}
 
 		$title     = $post->post_title;
-		$desc      = wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 );
+		$desc      = \WBListora\Core\Entitlements::excerpt( (int) $post_id, wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 ) );
 		$url       = get_permalink( $post_id );
 		$image_url = get_the_post_thumbnail_url( $post_id, 'large' );
 

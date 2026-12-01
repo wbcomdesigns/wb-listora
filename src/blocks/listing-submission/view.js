@@ -3365,12 +3365,46 @@ function initCreditBannerWatchers() {
 			const target = event.target;
 			if ( target && target.name === 'plan_id' ) {
 				updateCreditBanner( form );
+				applyPlanFields( form, target );
 			}
 		} );
+
+		const picked = form.querySelector( 'input[name="plan_id"]:checked' );
+		if ( picked ) {
+			applyPlanFields( form, picked );
+		}
 
 		// A plan's price changed without a new selection (Pro's coupon). The
 		// single-form layout shows the banner all along, so it must follow.
 		form.addEventListener( 'listora:plan-cost-change', () => updateCreditBanner( form ) );
+	} );
+}
+
+/**
+ * Hide the fields the picked plan does not show on the listing.
+ *
+ * The plan radio carries `data-plan-fields` (the field keys it shows) only when
+ * the plan limits them; without it every field shows. A hidden field is not
+ * required, like a field a condition hides; the server applies the same rule.
+ *
+ * @param {HTMLElement}      form  Submission form.
+ * @param {HTMLInputElement} radio Picked plan radio.
+ */
+function applyPlanFields( form, radio ) {
+	const raw = radio.dataset.planFields;
+	const allowed = raw ? JSON.parse( raw ) : null;
+	form.querySelectorAll( '[data-listora-field-key]' ).forEach( ( wrapper ) => {
+		const locked = Array.isArray( allowed ) && ! allowed.includes( wrapper.dataset.listoraFieldKey );
+		wrapper.classList.toggle( 'listora-submission__field--plan-locked', locked );
+		wrapper.querySelectorAll( locked ? '[required]' : '[data-listora-plan-required]' ).forEach( ( input ) => {
+			if ( locked ) {
+				input.dataset.listoraPlanRequired = '1';
+				input.removeAttribute( 'required' );
+			} else {
+				delete input.dataset.listoraPlanRequired;
+				input.setAttribute( 'required', 'required' );
+			}
+		} );
 	} );
 }
 
