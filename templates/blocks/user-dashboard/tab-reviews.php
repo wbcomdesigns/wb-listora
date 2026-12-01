@@ -10,6 +10,7 @@
  * @var int   $user_id          Current user ID.
  * @var array $user_reviews     Reviews written by the user.
  * @var array $reviews_received Reviews received on user's listings.
+ * @var array $review_share     "Get more reviews" data per published listing (Review_Share::card_data()).
  * @var array $view_data        Full view data array.
  */
 
@@ -38,6 +39,12 @@ $listora_review_status_labels = array(
 do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 ?>
 <div role="tabpanel" id="dash-panel-reviews" aria-labelledby="dash-tab-reviews" class="listora-dashboard__panel" hidden>
+
+	<?php
+	if ( ! empty( $view_data['review_share'] ) ) {
+		wb_listora_get_template( 'blocks/user-dashboard/review-share.php', array( 'review_share' => $view_data['review_share'] ) );
+	}
+	?>
 
 	<?php if ( ! empty( $user_reviews ) ) : ?>
 	<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Reviews I\'ve Written', 'wb-listora' ); ?></h3>

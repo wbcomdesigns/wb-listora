@@ -106,11 +106,11 @@ $dashboard_type_args = wb_listora_listing_type_query_args( $dashboard_type );
 
 $stats_data = \WBListora\Core\Dashboard_Data::stats( $user_id, $dashboard_type );
 
-$stat_published      = $stats_data['published'];
-$stat_pending        = $stats_data['pending'];
-$stat_expired        = $stats_data['expired'];
-$stat_draft          = $stats_data['draft'];
-$stat_total          = $stats_data['total'];
+$stat_published = $stats_data['published'];
+$stat_pending   = $stats_data['pending'];
+$stat_expired   = $stats_data['expired'];
+$stat_draft     = $stats_data['draft'];
+$stat_total     = $stats_data['total'];
 // Everything not live yet (in review, waiting on an email check, or held for credits), so the tile
 // agrees with the sidebar total and with the next-step lines.
 $stat_waiting        = $stat_pending + (int) $stats_data['verification'] + (int) $stats_data['paused'];
@@ -1047,6 +1047,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'reviews_received_page'  => $reviews_received_page,
 				'reviews_received_total' => $reviews_received_total,
 				'reviews_received_pages' => $reviews_received_pages,
+				'review_share'           => \WBListora\Core\Review_Share::card_data( $user_id ),
 			);
 			$reviews_view_data['view_data'] = $reviews_view_data;
 			wb_listora_get_template( 'blocks/user-dashboard/tab-reviews.php', $reviews_view_data );

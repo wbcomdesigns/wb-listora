@@ -480,6 +480,28 @@ async function runListingAction( event, ctx, spec ) {
 	}
 }
 
+/**
+ * Copy text to the clipboard and say so; older browsers use a hidden field.
+ *
+ * @param {string} text Text to copy.
+ */
+function copyText( text ) {
+	const copied = () => window.listoraToast?.( listoraI18n.linkCopied || 'Link copied!', 'success' );
+	if ( navigator.clipboard?.writeText ) {
+		navigator.clipboard.writeText( text ).then( copied ).catch( () => {} );
+		return;
+	}
+	const field = document.createElement( 'textarea' );
+	field.value = text;
+	field.style.position = 'fixed';
+	field.style.opacity = '0';
+	document.body.appendChild( field );
+	field.select();
+	document.execCommand( 'copy' );
+	field.remove();
+	copied();
+}
+
 const { state, actions, callbacks } = store( 'listora/directory', {
 	state: {
 		// ─── Search ───
@@ -1807,22 +1829,25 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				// No share sheet on this browser (desktop Firefox): copy the
 				// link. Do not open a 'share' modal here: it has no markup,
 				// and would lock page scroll with nothing on screen.
-				const url = ctx.listingUrl || window.location.href;
-				const copied = () => window.listoraToast?.( listoraI18n.linkCopied || 'Link copied!', 'success' );
-				if ( navigator.clipboard?.writeText ) {
-					navigator.clipboard.writeText( url ).then( copied ).catch( () => {} );
-				} else {
-					const field = document.createElement( 'textarea' );
-					field.value = url;
-					field.style.position = 'fixed';
-					field.style.opacity = '0';
-					document.body.appendChild( field );
-					field.select();
-					document.execCommand( 'copy' );
-					field.remove();
-					copied();
-				}
+				copyText( ctx.listingUrl || window.location.href );
 			}
+		},
+
+		// Dashboard Reviews tab, "Get more reviews": pick a listing.
+		chooseReviewShareListing( event ) {
+			const ctx = getContext();
+			const data = event.target.selectedOptions[ 0 ]?.dataset;
+			if ( ! data ) {
+				return;
+			}
+			ctx.shareUrl = data.url;
+			ctx.shareQr = data.qr;
+			ctx.sharePrint = data.print;
+			ctx.shareStats = data.stats;
+		},
+
+		copyReviewShareLink() {
+			copyText( getContext().shareUrl );
 		},
 
 		showClaimModal( event ) {

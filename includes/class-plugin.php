@@ -355,6 +355,7 @@ final class Plugin {
 
 		// Capability-checked delivery for claim proof documents.
 		Core\Claim_Proofs::init();
+		Core\Review_Share::init();
 
 		// Every Listora Site Health check, registered from one place.
 		Core\Site_Health::init();
