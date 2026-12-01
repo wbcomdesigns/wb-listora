@@ -620,7 +620,9 @@ class Field {
 	public function sanitize_map_location( $value ) {
 		if ( is_string( $value ) ) {
 			$decoded = json_decode( $value, true );
-			$value   = is_array( $decoded ) ? $decoded : array();
+			// Plain text ("12 Harbour Road, Dublin" from a CSV cell) is the street address; turning it
+			// into an empty location dropped every imported address.
+			$value = is_array( $decoded ) ? $decoded : ( '' !== trim( $value ) ? array( 'address' => $value ) : array() );
 		}
 		if ( ! is_array( $value ) ) {
 			return array();

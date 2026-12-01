@@ -1644,25 +1644,13 @@ class Submission_Controller extends WP_REST_Controller {
 			return null;
 		}
 
-		$params = $request->get_params();
-		$values = $this->field_values( $type, $request, $post_id );
-
-		$is_empty = static fn( $v ) => null === $v || '' === $v || array() === $v || ( is_string( $v ) && '' === trim( $v ) );
-
-		$missing = array();
-		foreach ( $type->get_all_fields() as $field ) {
-			$key = $field->get_key();
-			if ( ! $field->is_required() || ! $field->check_conditional( $values ) ) {
-				continue;
-			}
-			$sent = array_key_exists( 'meta_' . $key, $params );
-			if ( ! $all && ! $sent ) {
-				continue;
-			}
-			if ( $is_empty( $values[ $key ] ?? null ) ) {
-				$missing[ $key ] = $field->get_label();
+		$sent = array();
+		foreach ( array_keys( $request->get_params() ) as $param ) {
+			if ( 0 === strpos( (string) $param, 'meta_' ) ) {
+				$sent[] = substr( (string) $param, 5 );
 			}
 		}
+		$missing = $type->missing_required_fields( $this->field_values( $type, $request, $post_id ), $all ? null : $sent );
 
 		if ( ! $missing ) {
 			return null;

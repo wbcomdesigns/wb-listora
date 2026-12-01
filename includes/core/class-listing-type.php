@@ -182,6 +182,49 @@ class Listing_Type implements Listing_Type_Interface {
 	}
 
 	/**
+	 * Required fields left empty in these values, skipping a field its condition hides.
+	 * The one rule the submit/update endpoint and every importer apply.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array         $values Field key => value, plus Field::CATEGORY_SOURCE.
+	 * @param string[]|null $only   Check only these keys (an edit that sends some fields), or null for all.
+	 * @return array<string, string> Missing field key => label.
+	 */
+	public function missing_required_fields( array $values, ?array $only = null ): array {
+		$missing = array();
+		foreach ( $this->get_all_fields() as $field ) {
+			$key = $field->get_key();
+			if ( ! $field->is_required() || ( null !== $only && ! in_array( $key, $only, true ) ) || ! $field->check_conditional( $values ) ) {
+				continue;
+			}
+			if ( self::is_blank( $values[ $key ] ?? null ) ) {
+				$missing[ $key ] = $field->get_label();
+			}
+		}
+		return $missing;
+	}
+
+	/**
+	 * Whether a stored value says nothing: null, blank text, or an array whose every part is blank (a
+	 * location saved with no address, city or coordinates).
+	 *
+	 * @param mixed $v Value.
+	 * @return bool
+	 */
+	private static function is_blank( $v ): bool {
+		if ( is_array( $v ) ) {
+			foreach ( $v as $part ) {
+				if ( ! self::is_blank( $part ) ) {
+					return false;
+				}
+			}
+			return true;
+		}
+		return null === $v || ( is_string( $v ) && '' === trim( $v ) );
+	}
+
+	/**
 	 * Get a specific field by key.
 	 *
 	 * @param string $key Field key.

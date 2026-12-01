@@ -517,6 +517,11 @@ class Background_Import {
 			$seen[ $hash ] = (int) $post_id;
 			$created[]     = (int) $post_id;
 			++$imported;
+
+			$missing = wb_listora_import_hold_incomplete( (int) $post_id, (string) $type_slug );
+			if ( $missing ) {
+				self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
+			}
 		}
 
 		// Persist the advanced cursor + idempotency map BEFORE returning so a
