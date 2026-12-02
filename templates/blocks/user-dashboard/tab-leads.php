@@ -42,6 +42,10 @@ defined( 'ABSPATH' ) || exit;
 				'icon'        => 'message-square',
 				'title'       => $listing_id ? __( 'No messages for this listing yet', 'wb-listora' ) : __( 'No messages yet', 'wb-listora' ),
 				'description' => __( 'When someone uses the contact form on your listing, their message lands here and in your inbox.', 'wb-listora' ),
+				'cta'         => array(
+					'label' => __( 'View my listings', 'wb-listora' ),
+					'url'   => add_query_arg( 'tab', 'listings', wb_listora_get_dashboard_url() ),
+				),
 			)
 		);
 		?>
