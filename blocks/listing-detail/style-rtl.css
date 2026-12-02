@@ -52,7 +52,7 @@
 	display: grid;
 	grid-template-columns: 2fr minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: 1fr 1fr;
-	height: 420px;
+	height: 360px;
 	gap: 4px;
 }
 
@@ -99,6 +99,9 @@
 /* Legacy gallery layout (fallback) */
 .listora-detail__gallery-main {
 	aspect-ratio: 16/9;
+	width: 100%;
+	/* One photo is as tall as the mosaic (360px), so the title stays near the first screen. */
+	max-height: 360px;
 	overflow: hidden;
 	background: var(--listora-bg-muted);
 }
@@ -106,6 +109,7 @@
 .listora-detail__gallery-image {
 	width: 100%;
 	height: 100%;
+	max-height: 360px;
 	object-fit: cover;
 	cursor: zoom-in;
 }
