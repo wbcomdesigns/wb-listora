@@ -64,8 +64,9 @@ class Listing_Words {
 	}
 
 	/**
-	 * Replace whole words only; never inside a slug, path or key
-	 * ("/listing/", "listing-category", "listora_listing" stay).
+	 * Replace whole words only; never inside a slug, path, key or placeholder
+	 * ("/listing/", "listing-category", "listora_listing", "{listings}", "%listing%",
+	 * "listing.created", "?x=listing" stay). "a listing" follows the new word: "an event".
 	 *
 	 * @param string $text Translated text.
 	 * @return string
@@ -75,8 +76,16 @@ class Listing_Words {
 			return $text;
 		}
 		return (string) preg_replace_callback(
-			'~(?<![/\-_\w])(Listings|listings|Listing|listing)(?![/\-_\w])~',
-			static fn( $m ) => self::$map[ $m[1] ],
+			'~(\b[Aa] )?(?<![/\-_\w{%=])(?<!=["\'])(?<!\w\.)(Listings|listings|Listing|listing)(?![/\-_\w}%=]|\.\w)~',
+			static function ( $m ) {
+				$word    = self::$map[ $m[2] ];
+				$article = $m[1];
+				// "Event", "Ad", "Hour" take "an"; "Unit", "Euro deal", "One-off" keep "a".
+				if ( '' !== $article && preg_match( '/^(?!eu|one|uni|use|usu)([aeiou]|hour|honou?r)/i', $word ) ) {
+					$article = $article[0] . 'n ';
+				}
+				return $article . $word;
+			},
 			$text
 		);
 	}
