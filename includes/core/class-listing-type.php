@@ -207,13 +207,17 @@ class Listing_Type implements Listing_Type_Interface {
 
 	/**
 	 * Whether a stored value says nothing: null, blank text, or an array whose every part is blank (a
-	 * location saved with no address, city or coordinates).
+	 * location saved with no address, city or coordinates, or with only the empty 0, 0 pair).
 	 *
 	 * @param mixed $v Value.
 	 * @return bool
 	 */
 	private static function is_blank( $v ): bool {
 		if ( is_array( $v ) ) {
+			// 0, 0 is what a client sends when it has no position, not a place.
+			if ( isset( $v['lat'], $v['lng'] ) && 0.0 === (float) $v['lat'] && 0.0 === (float) $v['lng'] ) {
+				unset( $v['lat'], $v['lng'] );
+			}
 			foreach ( $v as $part ) {
 				if ( ! self::is_blank( $part ) ) {
 					return false;
