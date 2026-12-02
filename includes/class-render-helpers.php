@@ -222,6 +222,7 @@ if ( ! function_exists( 'wb_listora_render_admin_header' ) ) {
 	 *     `title` (required, nothing prints when empty), `icon` (Lucide name),
 	 *     `description` (optional line under the title), `actions` (optional
 	 *     callback that echoes already-escaped action buttons).
+	 *     Pass `header_end` false on a core screen that prints its own `wp-header-end` marker.
 	 * @return void
 	 */
 	function wb_listora_render_admin_header( array $args ): void {
@@ -247,7 +248,9 @@ if ( ! function_exists( 'wb_listora_render_admin_header' ) ) {
 				</div>
 			<?php endif; ?>
 		</div>
+		<?php if ( $args['header_end'] ?? true ) : ?>
 		<hr class="wp-header-end">
+		<?php endif; ?>
 		<?php
 	}
 }

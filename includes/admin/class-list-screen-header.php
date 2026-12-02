@@ -88,6 +88,8 @@ class List_Screen_Header {
 				'title'       => $title,
 				'icon'        => $icon,
 				'description' => $description,
+				// Core's list screen prints its own marker; a second one makes core copy every notice.
+				'header_end'  => false,
 				'actions'     => static function () use ( $action, $url ) {
 					echo '<a class="listora-btn listora-btn--primary" href="' . esc_url( $url ) . '">' . esc_html( $action ) . '</a>';
 				},
