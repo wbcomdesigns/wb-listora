@@ -77,3 +77,11 @@ body.wp-theme-buddyx-pro .entry-content .listora-page--booking {
 html:root :is(.listora-quick-view-btn, .listora-compare-btn, .listora-needs__pill, .listora-detail__tab, .listora-detail__tabs) {
 	border-radius: var(--listora-button-radius);
 }
+
+/* The theme already spaces its page title; Listora adds nothing above its first block. */
+body[class*="wp-theme-reign"] .entry-content > .listora-page,
+body.wp-theme-buddyx .entry-content > .listora-page,
+body.wp-theme-buddyx-pro .entry-content > .listora-page {
+	padding-block-start: 0;
+	margin-block-start: 0;
+}
