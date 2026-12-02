@@ -326,7 +326,7 @@ add_action(
 				'default_slug'    => 'listings',
 				'default_title'   => __( 'Directory', 'wb-listora' ),
 				'default_block'   => 'listora/listing-grid',
-				'default_content' => "<!-- wp:listora/listing-search /-->\n\n<!-- wp:listora/listing-map {\"height\":\"350px\"} /-->\n\n<!-- wp:listora/listing-grid {\"columns\":3} /-->",
+				'default_content' => "<!-- wp:listora/listing-search /-->\n\n<!-- wp:listora/listing-map {\"height\":\"350px\",\"showNearMe\":false} /-->\n\n<!-- wp:listora/listing-grid {\"columns\":3} /-->",
 				'option_key'      => 'wb_listora_directory_page_id',
 				'owner'           => 'free',
 				'menu_candidate'  => true,

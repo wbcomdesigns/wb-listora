@@ -20,6 +20,23 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 
+<?php if ( ! empty( $start_closed ) ) : ?>
+	<?php // view.js moves this onto the Filters row (or the result count row), so it takes no row of its own. ?>
+<button
+	type="button"
+	class="listora-btn listora-btn--secondary listora-map-toggle"
+	aria-expanded="false"
+	aria-controls="<?php echo esc_attr( $map_element_id ); ?>"
+	data-show="<?php esc_attr_e( 'Show map', 'wb-listora' ); ?>"
+	data-hide="<?php esc_attr_e( 'Hide map', 'wb-listora' ); ?>"
+>
+	<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+		<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><path d="M9 3v15M15 6v15"></path>
+	</svg>
+	<span class="listora-map-toggle__label"><?php esc_html_e( 'Show map', 'wb-listora' ); ?></span>
+</button>
+<?php endif; ?>
+
 <div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
 	<a href="#listora-after-map" class="listora-sr-only listora-sr-only--focusable">
 		<?php esc_html_e( 'Skip map, go to listing results', 'wb-listora' ); ?>

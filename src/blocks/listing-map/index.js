@@ -85,6 +85,15 @@ registerBlockType( metadata.name, {
 							onChange={ ( showNearMe ) => setAttributes( { showNearMe } ) }
 						/>
 						<ToggleControl
+							label={ __( 'Start with the map closed', 'wb-listora' ) }
+							help={ __(
+								'Visitors open it with a Show map button beside Filters.',
+								'wb-listora'
+							) }
+							checked={ !! attributes.startClosed }
+							onChange={ ( startClosed ) => setAttributes( { startClosed } ) }
+						/>
+						<ToggleControl
 							label={ __( 'Show Fullscreen', 'wb-listora' ) }
 							checked={ attributes.showFullscreen }
 							onChange={ ( showFullscreen ) => setAttributes( { showFullscreen } ) }

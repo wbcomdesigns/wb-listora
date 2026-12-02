@@ -535,7 +535,7 @@
 .listora-card__actions {
 	display: flex;
 	align-items: center;
-	gap: var(--listora-space-2, 0.5rem);
+	gap: var(--listora-space-1, 0.25rem);
 	flex-wrap: wrap;
 	margin-block-start: auto;
 	padding-block-start: var(--listora-space-3, 0.75rem);

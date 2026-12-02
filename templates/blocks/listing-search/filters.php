@@ -126,41 +126,42 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 	 * allowlist means everywhere else.
 	 */
 	$listora_feature_allowlist = wb_listora_get_feature_filter_map();
+
+	// Every feature in use, most-used first; the first few show, the rest sit behind "Show all".
+	$filter_features = wb_listora_get_terms_for_listing_type(
+		'listora_listing_feature',
+		$listing_type ?: ( $url_type ?? '' ),
+		array(
+			'hide_empty' => true,
+			'orderby'    => 'count',
+			'order'      => 'DESC',
+		)
+	);
+	/**
+	 * Filter: how many feature checkboxes show before "Show all features".
+	 *
+	 * @since 1.9.1
+	 *
+	 * @param int $visible Number shown up front.
+	 */
+	// A chosen type offers only the features it uses (or its "selected only" list).
+	$listora_filter_type = (string) ( $listing_type ?: ( $url_type ?? '' ) );
+	if ( '' !== $listora_filter_type && isset( $listora_feature_allowlist[ $listora_filter_type ] ) ) {
+		$listora_type_feature_ids = array_map( 'intval', $listora_feature_allowlist[ $listora_filter_type ] );
+		$filter_features          = array_values(
+			array_filter(
+				$filter_features,
+				static function ( $term ) use ( $listora_type_feature_ids ) {
+					return in_array( (int) $term->term_id, $listora_type_feature_ids, true );
+				}
+			)
+		);
+	}
 	?>
-	<div class="listora-search__filter-group" data-listora-feature-allowlist="<?php echo esc_attr( (string) wp_json_encode( $listora_feature_allowlist ) ); ?>">
+	<div class="listora-search__filter-group"<?php echo $filter_features ? '' : ' hidden'; ?> data-listora-feature-allowlist="<?php echo esc_attr( (string) wp_json_encode( $listora_feature_allowlist ) ); ?>">
 		<span class="listora-search__filter-label"><?php esc_html_e( 'Features', 'wb-listora' ); ?></span>
 		<div class="listora-search__filter-checkboxes">
 			<?php
-			// Every feature in use, most-used first; the first few show, the rest sit behind "Show all".
-			$filter_features = wb_listora_get_terms_for_listing_type(
-				'listora_listing_feature',
-				$listing_type ?: ( $url_type ?? '' ),
-				array(
-					'hide_empty' => true,
-					'orderby'    => 'count',
-					'order'      => 'DESC',
-				)
-			);
-			/**
-			 * Filter: how many feature checkboxes show before "Show all features".
-			 *
-			 * @since 1.9.1
-			 *
-			 * @param int $visible Number shown up front.
-			 */
-			// A chosen type offers only the features it uses (or its "selected only" list).
-			$listora_filter_type = (string) ( $listing_type ?: ( $url_type ?? '' ) );
-			if ( '' !== $listora_filter_type && isset( $listora_feature_allowlist[ $listora_filter_type ] ) ) {
-				$listora_type_feature_ids = array_map( 'intval', $listora_feature_allowlist[ $listora_filter_type ] );
-				$filter_features          = array_values(
-					array_filter(
-						$filter_features,
-						static function ( $term ) use ( $listora_type_feature_ids ) {
-							return in_array( (int) $term->term_id, $listora_type_feature_ids, true );
-						}
-					)
-				);
-			}
 			$listora_features_visible = max( 1, (int) apply_filters( 'wb_listora_search_features_visible', 8 ) );
 			$listora_feature_chunks   = array( array_slice( $filter_features, 0, $listora_features_visible ), array_slice( $filter_features, $listora_features_visible ) );
 			foreach ( $listora_feature_chunks as $listora_chunk_index => $listora_chunk ) :

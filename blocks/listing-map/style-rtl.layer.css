@@ -307,4 +307,31 @@
 		text-align: center;
 	}
 }
+
+
+/* "Start with the map closed". */
+.listora-map-wrapper.is-closed {
+	display: none;
+}
+
+.listora-map-toggle {
+	margin-inline-start: auto;
+}
+
+/* Phone: the icon alone, so it stays on the Filters row; the words remain for screen readers. */
+@media (max-width: 480px) {
+
+	.listora-search__actions-row:has(.listora-map-toggle) {
+		column-gap: var(--listora-space-2);
+	}
+
+	.listora-map-toggle__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
 }
