@@ -46,7 +46,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 			<?php
 			printf(
 				/* translators: %s: listing title */
-				esc_html__( 'Thanks for submitting your listing "%s". One last step — please confirm your email address so we can publish it.', 'wb-listora' ),
+				esc_html__( 'Thanks for submitting your listing "%s". One last step: please confirm your email address so we can publish it.', 'wb-listora' ),
 				'<strong style="color:' . esc_attr( $colors['text'] ) . ';">' . esc_html( $listing_title ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			);
 			?>
@@ -85,7 +85,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 			);
 			?>
 			<br />
-			<?php esc_html_e( 'If you did not submit this listing, ignore this email — no account changes will be made.', 'wb-listora' ); ?>
+			<?php esc_html_e( 'If you did not submit this listing, ignore this email. No account changes will be made.', 'wb-listora' ); ?>
 		</p>
 	</td>
 </tr>
