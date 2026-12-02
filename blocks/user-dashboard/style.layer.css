@@ -990,6 +990,12 @@
 .listora-dashboard__profile-actions {
 	display: flex;
 	justify-content: flex-end;
+	/* The form is several screens long: Save stays in reach. */
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	padding-block: var(--listora-space-3);
+	background: var(--listora-bg-base);
 }
 
 /* Generic dashboard content card — used by Analytics + any other Pro tab
@@ -1004,6 +1010,28 @@
 }
 
 @media (max-width: 640px) {
+	/* Add Listing on its own row, the two quieter actions share the next. */
+	.listora-dashboard__header-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: 100%;
+	}
+
+	.listora-dashboard__header-actions > :first-child {
+		grid-column: 1 / -1;
+	}
+
+	.listora-dashboard__listing-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: 100%;
+	}
+
+	.listora-dashboard__listing-actions .listora-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
 	.listora-dashboard__profile-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

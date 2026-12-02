@@ -475,7 +475,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 				<?php // Every row action says what it does; a wrench alone does not. ?>
 				<?php if ( $dash_svc_on ) : ?>
 				<button type="button"
-					class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action listora-dashboard__services-toggle"
+					class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action listora-dashboard__services-toggle"
 					data-wp-on--click="actions.toggleDashServices"
 					<?php echo wp_interactivity_data_wp_context( array( 'servicesListingId' => $listing->ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>>
 					<?php echo \WBListora\Core\Lucide_Icons::render( 'wrench', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
@@ -493,13 +493,13 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 				$listora_listing_is_viewable = in_array( $listing->post_status, array( 'publish' ), true );
 				?>
 				<?php if ( $listora_listing_is_viewable ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action">
+				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action">
 					<?php echo \WBListora\Core\Lucide_Icons::render( 'eye', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 					<?php esc_html_e( 'View', 'wb-listora' ); ?>
 				</a>
 				<?php endif; ?>
 				<div class="listora-dashboard__menu-wrap" data-wp-interactive="listora/directory">
-					<button type="button" class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action" data-wp-on--click="actions.toggleListingMenu" aria-haspopup="menu">
+					<button type="button" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action" data-wp-on--click="actions.toggleListingMenu" aria-haspopup="menu">
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'more-vertical', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php esc_html_e( 'More', 'wb-listora' ); ?>
 					</button>

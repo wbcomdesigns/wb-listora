@@ -68,7 +68,7 @@ Check every item on every surface where it appears; this is the MICRO_CHECKS swe
 
 **Login modal (S15)** `#listora-login-modal`: title and description set by `state.loginModalTitle|Desc` per triggering action, "Log in", "Create account" (filterable URL).
 
-**Mobile bar (S16)** `.listora-detail__mobile-bar`: "Call" (`tel:`, only with phone), "Visit" (only with website), Save.
+**Mobile bar (S16)** `.listora-detail__mobile-bar`: only on a listing with a phone or website: "Call" (`tel:`, only with phone), "Visit" (only with website), Save.
 
 **Related (S17)** `section.listora-detail__related` > "Related Listings" `.listora-detail__related-grid[role=list]` of cards.
 

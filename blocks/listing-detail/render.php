@@ -1062,7 +1062,8 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	</div>
 	<?php endif; ?>
 
-	<?php // ─── Mobile Sticky Bar ─── ?>
+	<?php // ─── Mobile Sticky Bar ─── Only for Call or Visit: a lone Save covered content and repeats the one above. ?>
+	<?php if ( $phone || $website ) : ?>
 	<div class="listora-detail__mobile-bar">
 		<?php if ( $phone ) : ?>
 		<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="listora-btn listora-btn--primary">
@@ -1081,6 +1082,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		</button>
 		<?php endif; ?>
 	</div>
+	<?php endif; ?>
 
 </div>
 
