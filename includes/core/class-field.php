@@ -267,6 +267,67 @@ class Field {
 	const CATEGORY_SOURCE = '_category';
 
 	/**
+	 * Field types a condition can watch: they have answers to pick from.
+	 */
+	const CONDITION_SOURCE_TYPES = array( 'select', 'radio', 'multiselect', 'checkbox' );
+
+	/**
+	 * Set when the stored condition can no longer be answered; the field then always shows.
+	 *
+	 * @var bool
+	 */
+	private $condition_broken = false;
+
+	/**
+	 * Whether a condition can still be answered: the category exists, or the watched field has
+	 * answers to pick from and the answer is one of them. One rule for saving and for showing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<string,mixed>      $condition { field, operator, value }.
+	 * @param array<string,mixed>|null $source    Props of the watched field, or null when there is none.
+	 * @return bool
+	 */
+	public static function condition_is_answerable( array $condition, ?array $source ): bool {
+		$value = $condition['value'] ?? '';
+		if ( ! is_scalar( $value ) ) {
+			return false;
+		}
+		if ( self::CATEGORY_SOURCE === ( $condition['field'] ?? '' ) ) {
+			return (bool) term_exists( (int) $value, 'listora_listing_cat' );
+		}
+		$type = (string) ( $source['type'] ?? '' );
+		if ( ! in_array( $type, self::CONDITION_SOURCE_TYPES, true ) ) {
+			return false;
+		}
+		if ( 'checkbox' === $type || in_array( $condition['operator'] ?? 'equals', array( 'empty', 'not_empty' ), true ) ) {
+			return true;
+		}
+		return in_array( (string) $value, array_column( self::normalize_options( $source['options'] ?? array() ), 'value' ), true );
+	}
+
+	/**
+	 * Stop applying the stored condition. The stored value is kept so the editor can show it.
+	 *
+	 * @since 2.1.3
+	 */
+	public function ignore_condition(): void {
+		$this->condition_broken = true;
+	}
+
+	/**
+	 * The condition that applies to this field, or null when there is none to apply.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public function get_condition(): ?array {
+		$condition = $this->props['conditional'];
+		return ( ! $this->condition_broken && ! empty( $condition ) && is_array( $condition ) ) ? $condition : null;
+	}
+
+	/**
 	 * A listing's categories as a condition reads them: each category id and every parent above it,
 	 * as strings, so "Category includes Restaurants" also holds for a listing in Restaurants > Italian.
 	 *
@@ -306,9 +367,9 @@ class Field {
 	 * @return bool
 	 */
 	public function check_conditional( array $values ) {
-		$condition = $this->props['conditional'];
+		$condition = $this->get_condition();
 
-		if ( empty( $condition ) || ! is_array( $condition ) ) {
+		if ( null === $condition ) {
 			return true;
 		}
 
@@ -506,7 +567,11 @@ class Field {
 	 * @return array
 	 */
 	public function to_array() {
-		return Default_Text::walk( $this->props );
+		$props = Default_Text::walk( $this->props );
+		if ( $this->condition_broken ) {
+			$props['conditional_broken'] = true; // Apps reading the type must show this field.
+		}
+		return $props;
 	}
 
 	// ─── Sanitize helpers ───

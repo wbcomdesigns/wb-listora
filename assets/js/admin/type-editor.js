@@ -634,7 +634,7 @@
 		if ( cond && ! source ) {
 			// The watched field was removed or is not a choice field: say so, and the field stays visible on the form.
 			var warn = el( 'p', { className: 'description listora-field-editor__condition-warn' } );
-			warn.textContent = __( 'The field this waits for is gone, so this field is always shown. Pick another field, or choose "Always show it".', 'wb-listora' );
+			warn.textContent = __( 'The field this waits for is gone or has no answers to choose from, so this field is always shown. Pick another field, or choose "Always show it".', 'wb-listora' );
 			wrap.appendChild( row );
 			wrap.appendChild( warn );
 			return wrap;
@@ -648,9 +648,29 @@
 				var answers = ( Array.isArray( source.options ) ? source.options : [] ).map( function ( o ) {
 					return 'object' === typeof o ? [ o.value, o.label || o.value ] : [ o, o ];
 				} );
+				var has = function ( o ) { return String( o[ 0 ] ) === String( cond.value ); };
+				if ( 'category' === source.type && ! answers.some( has ) ) {
+					// A category not ticked for this type still exists: offer it by name.
+					var box = document.querySelector( '#listora-type-categories input[type="checkbox"][value="' + parseInt( cond.value, 10 ) + '"]' );
+					if ( box ) {
+						answers.push( [ box.value, ( box.parentNode.textContent || '' ).trim() ] );
+					}
+				}
+				var gone = ! answers.some( has );
+				if ( gone ) {
+					answers.unshift( [ cond.value, __( 'Pick an answer', 'wb-listora' ) ] );
+				}
 				row.appendChild( selectWith( answers, cond.value, function ( val ) {
 					field.conditional.value = val;
+					rebuild();
 				}, __( 'Answer', 'wb-listora' ) ) );
+				if ( gone ) {
+					var lost = el( 'p', { className: 'description listora-field-editor__condition-warn' } );
+					lost.textContent = __( 'The answer this waits for was removed, so this field is always shown. Pick another answer, or choose "Always show it".', 'wb-listora' );
+					wrap.appendChild( row );
+					wrap.appendChild( lost );
+					return wrap;
+				}
 			}
 		}
 

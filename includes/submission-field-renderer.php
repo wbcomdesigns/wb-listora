@@ -100,11 +100,11 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 		$style = '100' !== $width ? 'style="width:' . esc_attr( $width ) . '%"' : '';
 
 		// Conditional field support — add data attribute and hidden class if has condition.
-		$conditional    = $field->get( 'conditional' );
+		$conditional    = $field->get_condition();
 		$condition_attr = '';
 		$hidden_class   = '';
 
-		if ( ! empty( $conditional ) && is_array( $conditional ) ) {
+		if ( null !== $conditional ) {
 			$condition_json = (string) wp_json_encode( $conditional );
 			$condition_attr = ' data-listora-condition="' . esc_attr( $condition_json ) . '"';
 			// Start hidden — JS will evaluate and show if condition is met.

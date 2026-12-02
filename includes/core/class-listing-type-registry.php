@@ -652,13 +652,13 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 	 */
 	public static function validate_conditions( array $field_groups ) {
 		$operators = array( 'equals', 'not_equals', 'contains', 'not_contains', 'empty', 'not_empty', 'greater_than', 'less_than' );
-		$keys      = array();
+		$fields    = array();
 		$waits_on  = array();
 
 		foreach ( $field_groups as $group ) {
 			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
 				if ( isset( $field['key'] ) ) {
-					$keys[ (string) $field['key'] ] = true;
+					$fields[ (string) $field['key'] ] = $field;
 				}
 			}
 		}
@@ -672,35 +672,37 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 				$key    = (string) ( $field['key'] ?? '' );
 				$source = is_array( $cond ) ? (string) ( $cond['field'] ?? '' ) : '';
 				$op     = is_array( $cond ) ? (string) ( $cond['operator'] ?? 'equals' ) : '';
-				$value  = is_array( $cond ) ? ( $cond['value'] ?? '' ) : null;
 
-				// Category: "includes" / "does not include" one category that exists.
+				// Category: "includes" / "does not include"; otherwise another field with answers.
 				$is_category = Field::CATEGORY_SOURCE === $source;
-				$category_ok = $is_category && in_array( $op, array( 'contains', 'not_contains' ), true ) && is_scalar( $value ) && term_exists( (int) $value, 'listora_listing_cat' );
-				if ( $is_category && ! $category_ok ) {
-					$source = '';
-				}
-
-				if ( ! $is_category && ( '' === $source || ! isset( $keys[ $source ] ) || $source === $key || ! in_array( $op, $operators, true ) || ! is_scalar( $value ) ) || '' === $source ) {
+				$allowed     = $is_category ? array( 'contains', 'not_contains' ) : $operators;
+				if ( '' === $source || $source === $key || ! in_array( $op, $allowed, true ) || ! Field::condition_is_answerable( $cond, $fields[ $source ] ?? null ) ) {
 					return new \WP_Error(
 						'listora_condition_invalid',
 						/* translators: %s: field key */
-						sprintf( __( 'The condition on the field "%s" is not valid: pick another field of this type, and an operator and value that go with it.', 'wb-listora' ), $key ),
+						sprintf( __( 'The condition on the field "%s" is not valid: watch the category or another field with answers to choose from, and pick one of those answers.', 'wb-listora' ), $key ),
 						array( 'status' => 400 )
 					);
 				}
-				$waits_on[ $key ] = $source;
+				if ( ! $is_category ) {
+					$waits_on[ $key ] = $source;
+				}
 			}
 		}
 
+		// A loop of any length would leave every field in it hidden for good.
 		foreach ( $waits_on as $key => $source ) {
-			if ( ( $waits_on[ $source ] ?? '' ) === $key ) {
-				return new \WP_Error(
-					'listora_condition_loop',
-					/* translators: 1,2: field keys */
-					sprintf( __( 'The fields "%1$s" and "%2$s" each wait for the other, so neither could ever be shown.', 'wb-listora' ), $key, $source ),
-					array( 'status' => 400 )
-				);
+			$seen = array();
+			for ( $next = $source; null !== $next && ! isset( $seen[ $next ] ); $next = $waits_on[ $next ] ?? null ) {
+				if ( (string) $next === (string) $key ) {
+					return new \WP_Error(
+						'listora_condition_loop',
+						/* translators: 1,2: field keys */
+						sprintf( __( 'The fields "%1$s" and "%2$s" wait for each other, directly or through other fields, so neither could ever be shown.', 'wb-listora' ), $key, $source ),
+						array( 'status' => 400 )
+					);
+				}
+				$seen[ $next ] = true;
 			}
 		}
 

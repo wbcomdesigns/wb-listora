@@ -42,6 +42,13 @@ class Listing_Type implements Listing_Type_Interface {
 	private $field_groups = array();
 
 	/**
+	 * Whether unanswerable field conditions were already set aside.
+	 *
+	 * @var bool
+	 */
+	private $conditions_checked = false;
+
+	/**
 	 * Default properties.
 	 *
 	 * @var array
@@ -160,11 +167,43 @@ class Listing_Type implements Listing_Type_Interface {
 	}
 
 	/**
+	 * A removed field or answer must never hide a field from everyone: drop its rule at read time.
+	 */
+	private function ignore_unanswerable_conditions(): void {
+		$fields = array();
+		foreach ( $this->field_groups as $group ) {
+			foreach ( $group->get_fields() as $field ) {
+				$fields[ $field->get_key() ] = $field;
+			}
+		}
+		foreach ( $fields as $field ) {
+			$condition = $field->get_condition();
+			if ( null === $condition ) {
+				continue;
+			}
+			$source = $fields[ (string) ( $condition['field'] ?? '' ) ] ?? null;
+			if ( ! Field::condition_is_answerable(
+				$condition,
+				$source ? array(
+					'type'    => $source->get( 'type' ),
+					'options' => $source->get( 'options' ),
+				) : null
+			) ) {
+				$field->ignore_condition();
+			}
+		}
+	}
+
+	/**
 	 * Get all field groups.
 	 *
 	 * @return Field_Group[]
 	 */
 	public function get_field_groups() {
+		if ( ! $this->conditions_checked ) {
+			$this->conditions_checked = true;
+			$this->ignore_unanswerable_conditions();
+		}
 		return $this->field_groups;
 	}
 
@@ -175,7 +214,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 */
 	public function get_all_fields() {
 		$fields = array();
-		foreach ( $this->field_groups as $group ) {
+		foreach ( $this->get_field_groups() as $group ) {
 			$fields = array_merge( $fields, $group->get_fields() );
 		}
 		return $fields;
@@ -235,7 +274,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 * @return Field|null
 	 */
 	public function get_field( $key ) {
-		foreach ( $this->field_groups as $group ) {
+		foreach ( $this->get_field_groups() as $group ) {
 			$field = $group->get_field( $key );
 			if ( $field ) {
 				return $field;
@@ -251,7 +290,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 */
 	public function get_filterable_fields() {
 		$fields = array();
-		foreach ( $this->field_groups as $group ) {
+		foreach ( $this->get_field_groups() as $group ) {
 			$fields = array_merge( $fields, $group->get_filterable_fields() );
 		}
 		return $fields;
@@ -264,7 +303,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 */
 	public function get_searchable_fields() {
 		$fields = array();
-		foreach ( $this->field_groups as $group ) {
+		foreach ( $this->get_field_groups() as $group ) {
 			$fields = array_merge( $fields, $group->get_searchable_fields() );
 		}
 		return $fields;
@@ -277,7 +316,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 */
 	public function get_card_fields() {
 		$fields = array();
-		foreach ( $this->field_groups as $group ) {
+		foreach ( $this->get_field_groups() as $group ) {
 			$fields = array_merge( $fields, $group->get_card_fields() );
 		}
 		return $fields;
@@ -418,7 +457,7 @@ class Listing_Type implements Listing_Type_Interface {
 					function ( $group ) {
 						return $group->to_array();
 					},
-					$this->field_groups
+					$this->get_field_groups()
 				),
 			)
 		);
