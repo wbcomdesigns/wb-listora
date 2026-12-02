@@ -703,7 +703,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'tab'  => 'leads',
 			);
 		}
-		$listora_stat_unreplied = wb_listora_review_replies_enabled() ? \WBListora\Core\Dashboard_Data::count_reviews_unreplied( $user_id ) : 0;
+		$listora_stat_unreplied = ! empty( $show_reviews ) && wb_listora_review_replies_enabled() ? \WBListora\Core\Dashboard_Data::count_reviews_unreplied( $user_id ) : 0;
 		if ( $listora_stat_unreplied > 0 ) {
 			$listora_todos[] = array(
 				'text' => sprintf( /* translators: %d: number of reviews */ _n( '%d review of your listings has no reply', '%d reviews of your listings have no reply', $listora_stat_unreplied, 'wb-listora' ), $listora_stat_unreplied ),
