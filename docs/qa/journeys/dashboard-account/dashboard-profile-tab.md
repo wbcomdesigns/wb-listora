@@ -37,7 +37,7 @@ The Profile tab saves name, phone, website, bio, social links and email-notifica
 
 ### 1. Open the Profile tab
 - **Action**: `$DASH/?tab=profile`.
-- **Expect**: `#dash-tab-profile` has `aria-selected="true"`; `#dash-panel-profile` visible. `form.listora-dashboard__profile-form` with `#listora-display-name`, `#listora-email`, `#listora-first-name`, `#listora-last-name`, `#listora-phone` (hint "Private — not shown publicly on your listings."), `#listora-website`, `#listora-bio` (`name="description"`), one `#listora-social-<platform>` input per platform, toggles `input[name^="notification_prefs["]`, button `button[name="listora_update_profile"]` "Save Changes". A "Profile photo" block with a "Change photo" link and the hint "Managed by Gravatar, the profile photo service WordPress uses." No file input.
+- **Expect**: `#dash-tab-profile` has `aria-selected="true"`; `#dash-panel-profile` visible. `form.listora-dashboard__profile-form` with `#listora-display-name`, `#listora-email`, `#listora-first-name`, `#listora-last-name`, `#listora-phone` (hint "Private. Not shown on your listings."), `#listora-website`, `#listora-bio` (`name="description"`), one `#listora-social-<platform>` input per platform, toggles `input[name^="notification_prefs["]`, button `button[name="listora_update_profile"]` "Save Changes". A "Profile photo" block with a "Change photo" link and the hint "Managed by Gravatar, the profile photo service WordPress uses." No file input.
 - **Read-back**: n/a (no write).
 
 ### 2. Edit and save
