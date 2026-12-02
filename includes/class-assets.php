@@ -65,10 +65,28 @@ class Assets {
 			WB_LISTORA_VERSION
 		);
 
+		/**
+		 * Whether Listora takes borders, corner radius, button size and page
+		 * edges from the active theme.
+		 *
+		 * Return false to restore Listora's own look from before 2.1.3.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool $follow Default true.
+		 */
+		$follow_theme = (bool) apply_filters( 'wb_listora_follow_theme_style', true );
+		wp_register_style(
+			'listora-theme',
+			$follow_theme ? WB_LISTORA_PLUGIN_URL . 'assets/css/listora-theme.css' : false,
+			array( 'listora-components' ),
+			WB_LISTORA_VERSION
+		);
+
 		wp_register_style(
 			'listora-base',
 			WB_LISTORA_PLUGIN_URL . 'assets/css/listora-base.css',
-			array( 'listora-components', 'listora-isolation' ),
+			array( 'listora-components', 'listora-theme', 'listora-isolation' ),
 			WB_LISTORA_VERSION
 		);
 
@@ -103,6 +121,7 @@ class Assets {
 			'buddyx'      => 'buddyx',     // BuddyX free bridge.
 			'buddyx-pro'  => 'buddyx-pro', // Dedicated BuddyX Pro 5.1.0 bridge.
 			'reign-theme' => 'reign',      // Reign bridge (light + dark-scheme).
+			'reign'       => 'reign',      // Reign, installed under its short folder name.
 		);
 
 		/**

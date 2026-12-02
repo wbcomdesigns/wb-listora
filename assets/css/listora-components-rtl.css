@@ -2140,6 +2140,12 @@ body.listora-modal-open {
 	min-height: var(--listora-tap-target, 40px);
 }
 
+/* Only the heart stays round; labelled and field controls take the theme's button corner. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn,
+.listora-search__near-me.listora-search__near-me {
+	border-radius: var(--listora-button-radius, 6px);
+}
+
 .listora-card .listora-favorite-btn:hover,
 .listora-card .listora-quick-view-btn:hover {
 	background: var(--listora-primary-fill, var(--listora-primary));

@@ -138,7 +138,7 @@
 	padding: 0;
 	background-color: transparent;
 	border: 0;
-	border-radius: 50%;
+	border-radius: var(--listora-button-radius, 6px);
 	color: var(--listora-fg-faint);
 	transition:
 		color var(--listora-transition-fast),
