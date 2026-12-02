@@ -679,8 +679,8 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 				if ( '' === $source || $source === $key || ! in_array( $op, $allowed, true ) || ! Field::condition_is_answerable( $cond, $fields[ $source ] ?? null ) ) {
 					return new \WP_Error(
 						'listora_condition_invalid',
-						/* translators: %s: field key */
-						sprintf( __( 'The condition on the field "%s" is not valid: watch the category or another field with answers to choose from, and pick one of those answers.', 'wb-listora' ), $key ),
+						/* translators: %s: field name */
+						sprintf( __( 'The condition on the field "%s" is not valid: watch the category or another field with answers to choose from, and pick one of those answers.', 'wb-listora' ), $field['label'] ?? $key ),
 						array( 'status' => 400 )
 					);
 				}
@@ -697,8 +697,8 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 				if ( (string) $next === (string) $key ) {
 					return new \WP_Error(
 						'listora_condition_loop',
-						/* translators: 1,2: field keys */
-						sprintf( __( 'The fields "%1$s" and "%2$s" wait for each other, directly or through other fields, so neither could ever be shown.', 'wb-listora' ), $key, $source ),
+						/* translators: 1,2: field names */
+						sprintf( __( 'The fields "%1$s" and "%2$s" wait for each other, directly or through other fields, so neither could ever be shown.', 'wb-listora' ), $fields[ $key ]['label'] ?? $key, $fields[ $source ]['label'] ?? $source ),
 						array( 'status' => 400 )
 					);
 				}
