@@ -101,7 +101,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 					autocomplete="tel"
 					placeholder="<?php esc_attr_e( 'e.g. +1 415 555 0123', 'wb-listora' ); ?>"
 					value="<?php echo esc_attr( $listora_phone ); ?>" />
-				<p class="listora-submission__hint"><?php esc_html_e( 'Private — not shown publicly on your listings.', 'wb-listora' ); ?></p>
+				<p class="listora-submission__hint"><?php esc_html_e( 'Private. Not shown on your listings.', 'wb-listora' ); ?></p>
 			</div>
 
 			<div class="listora-submission__field">
@@ -128,7 +128,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 		<?php if ( ! empty( $listora_platforms ) ) : ?>
 		<div class="listora-dashboard__profile-section">
 			<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Social Links', 'wb-listora' ); ?></h3>
-			<p class="listora-dashboard__section-desc"><?php esc_html_e( 'Optional — paste the URL for any platforms you want to surface on your public profile. Leave blank to omit.', 'wb-listora' ); ?></p>
+			<p class="listora-dashboard__section-desc"><?php esc_html_e( 'Optional. Add the links you want on your public profile.', 'wb-listora' ); ?></p>
 			<div class="listora-dashboard__profile-grid">
 				<?php
 				foreach ( $listora_platforms as $platform_slug => $platform_label ) :

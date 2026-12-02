@@ -769,6 +769,9 @@ a.listora-btn--text:hover {
 /* ─── Listora Page Templates ─── */
 
 .listora-single-wrap {
+	/* Themes put this in a flex row, where auto margins shrink it to its content. */
+	box-sizing: border-box;
+	width: 100%;
 	max-width: 1200px;
 	margin: 0 auto;
 	padding: var(--wp--preset--spacing--40, 2rem) var(--wp--preset--spacing--30, 1.5rem);

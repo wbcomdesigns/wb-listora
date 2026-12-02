@@ -2832,3 +2832,41 @@
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+/* Profile: one level of panels. A grid or an empty state inside a section is
+ * content of that section, not a second box. */
+.listora-dashboard__profile-section .listora-dashboard__profile-grid {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.listora-dashboard__blocked .listora-card--empty {
+	min-height: 0;
+	border: 0;
+	background: none;
+}
+
+.listora-dashboard__blocked .listora-card--empty .listora-empty {
+	padding-block: var(--listora-space-4);
+}
+
+/* Notification groups sit side by side where there is room. */
+.listora-dashboard__profile-section:has(> .listora-dashboard__notification-group) {
+	columns: 2 20rem;
+	column-gap: var(--listora-space-8);
+}
+
+.listora-dashboard__profile-section:has(> .listora-dashboard__notification-group) > :not(.listora-dashboard__notification-group) {
+	column-span: all;
+}
+
+.listora-dashboard__profile-section > .listora-dashboard__notification-group {
+	break-inside: avoid;
+}
+
+.listora-dashboard__profile-grid :is(.listora-submission__hint, .listora-submission__field-desc) {
+	margin: var(--listora-space-1) 0 0;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}

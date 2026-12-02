@@ -53,6 +53,13 @@
 	padding: 0 var(--listora-space-4);
 }
 
+/* The page column already spaces the step bar from the form, and the first step
+ * starts on the form's edge. */
+.listora-submission .listora-submission__progress {
+	margin-block-end: 0;
+	padding-inline: 0;
+}
+
 .listora-submission__step-indicator {
 	display: flex;
 	flex-direction: column;

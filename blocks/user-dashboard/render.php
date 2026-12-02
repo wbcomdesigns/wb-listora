@@ -166,40 +166,12 @@ if ( ! in_array( $listings_filter, array( 'all', 'active', 'expiring', 'expired'
 
 $listings_filter_args = array();
 if ( 'all' !== $listings_filter ) {
-	// Stored expiry dates are UTC, so the window is built on the UTC clock.
-	$listings_window_start = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
-	$listings_window_end   = gmdate( 'Y-m-d H:i:s', time() + (int) wb_listora_get_setting( 'renewal_window_days', 7 ) * DAY_IN_SECONDS );
-
 	if ( 'expired' === $listings_filter ) {
 		$listings_filter_args = array( 'post_status' => array( 'listora_expired' ) );
 	} else {
-		// One expiring set for both filters, by ID: published listings with a
-		// date in the window that can actually expire (Status_Manager rule), so
-		// a free directory's classified listing is never "expiring", and a
-		// listing is never under both Active and Expiring soon.
-		$listings_expiring_args = array(
-			'post_type'        => 'listora_listing',
-			'author'           => $user_id,
-			'post_status'      => 'publish',
-			'fields'           => 'ids',
-			'posts_per_page'   => -1, // Bounded by author and a days-wide renewal window.
-			'no_found_rows'    => true,
-			'suppress_filters' => false,
-			'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- meta_key is indexed; bounded by post_author.
-				array(
-					'key'     => '_listora_expiration_date',
-					'value'   => array( $listings_window_start, $listings_window_end ),
-					'compare' => 'BETWEEN',
-					'type'    => 'DATETIME',
-				),
-			),
-		);
-
-		if ( isset( $dashboard_type_args['tax_query'] ) ) {
-			$listings_expiring_args['tax_query'] = $dashboard_type_args['tax_query']; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- bounded by post_author.
-		}
-
-		$listings_expiring_ids = array_values( array_filter( array_map( 'intval', get_posts( $listings_expiring_args ) ), array( \WBListora\Workflow\Status_Manager::class, 'listing_expires' ) ) );
+		// One expiring set for both filters, by ID, so a listing is never under
+		// both Active and Expiring soon.
+		$listings_expiring_ids = \WBListora\Core\Dashboard_Data::expiring_listing_ids( $user_id, $dashboard_type_args );
 
 		$listings_filter_args = 'expiring' === $listings_filter
 			? array(
@@ -714,6 +686,39 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 					array(
 						'tab'             => 'listings',
 						'listings_status' => 'pending',
+					),
+					$stats_base
+				),
+				'tab'  => 'listings',
+			);
+		}
+		// Someone is waiting on the member: an enquiry or a review with no reply.
+		$listora_stat_leads = \WBListora\Core\Leads_Dashboard_Tab::visible_to( $user_id )
+			? \WBListora\Core\Leads::waiting( $user_id, '1970-01-01 00:00:00', gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) )['count']
+			: 0;
+		if ( $listora_stat_leads > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of messages */ _n( '%d message is waiting for your reply', '%d messages are waiting for your reply', $listora_stat_leads, 'wb-listora' ), $listora_stat_leads ),
+				'href' => add_query_arg( 'tab', 'leads', $stats_base ),
+				'tab'  => 'leads',
+			);
+		}
+		$listora_stat_unreplied = wb_listora_review_replies_enabled() ? \WBListora\Core\Dashboard_Data::count_reviews_unreplied( $user_id ) : 0;
+		if ( $listora_stat_unreplied > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of reviews */ _n( '%d review of your listings has no reply', '%d reviews of your listings have no reply', $listora_stat_unreplied, 'wb-listora' ), $listora_stat_unreplied ),
+				'href' => add_query_arg( 'tab', 'reviews', $stats_base ),
+				'tab'  => 'reviews',
+			);
+		}
+		$listora_stat_expiring = wb_listora_feature_enabled( 'renewal' ) ? count( \WBListora\Core\Dashboard_Data::expiring_listing_ids( $user_id, $dashboard_type_args ) ) : 0;
+		if ( $listora_stat_expiring > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of listings */ _n( '%d listing expires soon', '%d listings expire soon', $listora_stat_expiring, 'wb-listora' ), $listora_stat_expiring ),
+				'href' => add_query_arg(
+					array(
+						'tab'             => 'listings',
+						'listings_filter' => 'expiring',
 					),
 					$stats_base
 				),
