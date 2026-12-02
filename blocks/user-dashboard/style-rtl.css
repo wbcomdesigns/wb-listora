@@ -580,9 +580,8 @@
 	gap: var(--listora-space-4);
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 	transition: box-shadow var(--listora-transition-base);
 	animation: listora-fadeInUp 0.3s both;
 	animation-delay: calc(var(--row-index, 0) * 0.05s);
@@ -881,9 +880,8 @@
 .listora-dashboard__review-row {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 /* The row itself stays full width to match every other dashboard tab's
@@ -1000,9 +998,8 @@
 .listora-dashboard__analytics-card {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 @media (max-width: 640px) {
@@ -1054,7 +1051,6 @@
 	color: var(--listora-fg-default);
 	background: var(--listora-bg-elevated);
 	border: 1px solid var(--listora-border-default);
-	box-shadow: var(--listora-shadow-sm);
 	overflow: hidden;
 	animation: listora-fadeInScale 0.35s ease;
 }
@@ -1133,7 +1129,7 @@
 }
 
 .listora-dashboard__balance-number {
-	font-size: clamp(2.5rem, 6vw, 3.75rem);
+	font-size: 2rem;
 	font-weight: var(--listora-weight-bold);
 	font-family: var(--listora-card-title-font);
 	letter-spacing: -0.02em;
@@ -1734,10 +1730,6 @@
 
 	.listora-dashboard__favorites-grid {
 		--listora-grid-columns: 1 !important;
-	}
-
-	.listora-dashboard__balance-number {
-		font-size: 2.25rem;
 	}
 
 	.listora-dashboard__credit-pack {

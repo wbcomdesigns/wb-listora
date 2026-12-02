@@ -285,7 +285,8 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			// someone who can fix it reads owner wording; members never do.
 			$listora_empty = array( 'icon' => 'credit-card' );
 			if ( current_user_can( 'manage_listora_settings' ) && 'ready' !== $listora_state && '' !== ( $listora_monetization['owner_message'] ?? '' ) ) {
-				$listora_empty['title'] = $listora_monetization['owner_message'];
+				$listora_empty['title']       = __( 'Set up credit sales', 'wb-listora' );
+				$listora_empty['description'] = $listora_monetization['owner_message'];
 				if ( '' !== ( $listora_monetization['fix_url'] ?? '' ) ) {
 					$listora_empty['cta'] = array(
 						'label' => $listora_monetization['fix_label'],
