@@ -30,7 +30,9 @@
  * intentional" rather than "broken / empty". Subtle entrance rise
  * fades the surface in over 220ms — respects prefers-reduced-motion. */
 .listora-card--empty {
-	min-height: 280px;
+	/* One height for every empty surface, flat: it is a message, not an object. */
+	min-height: 320px;
+	box-shadow: none;
 	align-items: center;
 	justify-content: center;
 }
