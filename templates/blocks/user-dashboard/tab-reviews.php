@@ -52,6 +52,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 		<?php foreach ( $user_reviews as $review ) : ?>
 	<div class="listora-dashboard__review-row">
 		<div class="listora-dashboard__review-header">
+			<div class="listora-dashboard__review-meta">
 			<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
 			<?php
 			// Link the listing title to the single listing so the reviewer
@@ -70,6 +71,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 				<?php endif; ?>
 			</span>
 			<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+			</div>
 			<?php if ( isset( $review['status'], $listora_review_status_labels[ $review['status'] ] ) ) : ?>
 			<span class="listora-dashboard__status <?php echo esc_attr( $listora_review_status_labels[ $review['status'] ]['class'] ); ?>"><?php echo esc_html( $listora_review_status_labels[ $review['status'] ]['label'] ); ?></span>
 			<?php endif; ?>

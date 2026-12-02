@@ -56,6 +56,14 @@ html:root :is(input.listora-input, select.listora-input, .listora-submission__fi
 	padding-block: 0;
 }
 
+/* A single need is a full page like a listing, so it starts on the same edge. */
+body[class*="wp-theme-reign"] .listora-need-detail,
+body.wp-theme-buddyx .listora-need-detail,
+body.wp-theme-buddyx-pro .listora-need-detail {
+	max-width: 100%;
+	margin-inline: 0;
+}
+
 /* ─── Page edges ───
  * Reign, BuddyX and BuddyX Pro already give content a centred column with a
  * gutter, so Listora adds no second inset: blocks line up with the page title
