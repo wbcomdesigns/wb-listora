@@ -11,6 +11,8 @@ declare( strict_types=1 );
 namespace Wbcom\Credits\Adapters;
 
 use Wbcom\Credits\Gateways\Processed_Events;
+use Wbcom\Credits\Gateways\Transaction_Log;
+use Wbcom\Credits\Money;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,6 +23,23 @@ defined( 'ABSPATH' ) || exit;
  * @since 1.0.0
  */
 final class WooCommerceAdapter implements AdapterInterface {
+
+	/**
+	 * Single cron event that records orders credited before 1.13.6.
+	 *
+	 * @since 1.13.6
+	 */
+	public const BACKFILL_HOOK = 'wbcom_credits_woo_sales_backfill';
+
+	private const BACKFILL_BATCH = 50;
+
+	/**
+	 * Order marker => adapter id, for each kind of credited Woo order.
+	 */
+	private const BACKFILL_PASSES = array(
+		array( '_wbcom_credits_processed', 'woocommerce', 'woo:order:' ),
+		array( '_wbcom_sub_credits_processed', 'woo_subscriptions', 'woosub:order:' ),
+	);
 
 	/**
 	 * Consuming plugin slug.
@@ -72,6 +91,8 @@ final class WooCommerceAdapter implements AdapterInterface {
 		// all its credits.
 		add_action( 'woocommerce_order_refunded', array( $this, 'on_order_refunded' ), 10, 2 );
 		add_action( 'woocommerce_order_status_cancelled', array( $this, 'on_order_cancelled' ), 10 );
+
+		add_action( self::BACKFILL_HOOK, array( $this, 'backfill_sales' ), 10, 3 );
 
 		// While the consumer has selling switched off, its credit products
 		// cannot be bought: no Add to cart, and WooCommerce drops one already
@@ -260,6 +281,7 @@ final class WooCommerceAdapter implements AdapterInterface {
 			// What this order granted, in ledger units, so a refund revokes
 			// exactly that even if the mapping changes later.
 			$order->update_meta_data( $this->granted_meta_key(), $total_credits );
+			self::record_sale( $this->slug, $order, $this->get_id(), $total_credits );
 		}
 
 		// Keep the legacy meta flag as a human-readable marker for support /
@@ -290,6 +312,9 @@ final class WooCommerceAdapter implements AdapterInterface {
 		if ( ! $order ) {
 			return;
 		}
+
+		// The money goes back whether or not any credits are left to take.
+		self::sync_sale_refund( $this->slug, $order, false );
 
 		$granted = $this->granted_credits( $order );
 		if ( $granted <= 0 ) {
@@ -330,6 +355,8 @@ final class WooCommerceAdapter implements AdapterInterface {
 			return;
 		}
 
+		self::sync_sale_refund( $this->slug, $order, true );
+
 		$granted = $this->granted_credits( $order );
 		if ( $granted <= 0 ) {
 			return;
@@ -349,6 +376,136 @@ final class WooCommerceAdapter implements AdapterInterface {
 			),
 			'woo:cancel:' . (int) $order_id
 		);
+	}
+
+	/**
+	 * Record the money an order took for credits in the gateway log, so
+	 * {@see \Wbcom\Credits\Credits::gateway_revenue()} counts it. Only the
+	 * lines that sell this consumer's credits count (tax included), not the
+	 * rest of the cart. Safe to call twice for one order.
+	 *
+	 * @since 1.13.6
+	 *
+	 * @param string    $slug       Consumer slug.
+	 * @param \WC_Order $order      Paid order.
+	 * @param string    $adapter_id 'woocommerce' or 'woo_subscriptions'.
+	 * @param int       $credits    Ledger units the order granted.
+	 * @return void
+	 */
+	public static function record_sale( string $slug, $order, string $adapter_id, int $credits ): void {
+		$session = 'woo:order:' . (int) $order->get_id();
+		if ( Transaction_Log::find_checkout( $slug, 'woocommerce', $session ) ) {
+			return;
+		}
+
+		$registry = new AdapterRegistry( $slug, (string) ( \Wbcom\Credits\Registry::instance()->get( $slug )['prefix'] ?? $slug ) );
+		$currency = (string) $order->get_currency();
+		$amount   = 0.0;
+		$tax      = 0.0;
+		foreach ( $order->get_items() as $item ) {
+			if ( $registry->lookup_credits( $adapter_id, $item->get_product_id() ) > 0 ) {
+				$amount += (float) $item->get_total() + (float) $item->get_total_tax();
+				$tax    += (float) $item->get_total_tax();
+			}
+		}
+		// An older order whose product has since been unmapped.
+		if ( $amount <= 0 ) {
+			$amount = (float) $order->get_total();
+		}
+		if ( $amount <= 0 ) {
+			return;
+		}
+
+		$paid = $order->get_date_paid();
+		$time = $paid instanceof \DateTimeInterface ? $paid->getTimestamp() : strtotime( (string) $paid . ' UTC' );
+
+		Transaction_Log::insert_checkout(
+			array(
+				'slug'         => $slug,
+				'gateway'      => 'woocommerce',
+				'session_id'   => $session,
+				'event_id'     => $session,
+				'user_id'      => (int) $order->get_customer_id(),
+				'credits'      => $credits,
+				'amount_cents' => Money::to_minor( $amount, $currency ),
+				'tax_cents'    => Money::to_minor( $tax, $currency ),
+				'currency'     => $currency,
+				'ledger_id'    => 0,
+				'created_at'   => gmdate( 'Y-m-d H:i:s', $time ? $time : time() ),
+			)
+		);
+	}
+
+	/**
+	 * Bring a recorded sale's refunded amount up to what the order shows. A
+	 * partial refund counts in proportion to the order, like the credits do.
+	 *
+	 * @since 1.13.6
+	 *
+	 * @param string    $slug      Consumer slug.
+	 * @param \WC_Order $order     Order.
+	 * @param bool      $cancelled A cancelled order counts as fully returned.
+	 * @return void
+	 */
+	private static function sync_sale_refund( string $slug, $order, bool $cancelled ): void {
+		$row = Transaction_Log::find_checkout( $slug, 'woocommerce', 'woo:order:' . (int) $order->get_id() );
+		if ( ! $row ) {
+			return;
+		}
+
+		$total  = (float) $order->get_total();
+		$share  = $cancelled || $total <= 0 ? 1.0 : min( 1.0, (float) $order->get_total_refunded() / $total );
+		$target = (int) round( (int) $row['amount_cents'] * $share );
+		$delta  = $target - (int) ( $row['refunded_cents'] ?? 0 );
+
+		if ( $delta > 0 ) {
+			Transaction_Log::add_refunded_amount( $slug, (int) $row['id'], $delta );
+		}
+	}
+
+	/**
+	 * Record, in batches, the orders credited before sales were logged.
+	 *
+	 * @since 1.13.6
+	 *
+	 * @param string $slug Consumer slug.
+	 * @param int    $pass Index into BACKFILL_PASSES.
+	 * @param int    $page 1-based page.
+	 * @return void
+	 */
+	public function backfill_sales( $slug, $pass = 0, $page = 1 ): void {
+		if ( $slug !== $this->slug || ! isset( self::BACKFILL_PASSES[ $pass ] ) || ! function_exists( 'wc_get_orders' ) ) {
+			return;
+		}
+
+		list( $marker, $adapter_id, $event ) = self::BACKFILL_PASSES[ $pass ];
+
+		$orders = wc_get_orders(
+			array(
+				'type'         => 'shop_order',
+				'limit'        => self::BACKFILL_BATCH,
+				'page'         => (int) $page,
+				'orderby'      => 'ID',
+				'order'        => 'ASC',
+				'meta_key'     => $marker, // phpcs:ignore WordPress.DB.SlowDBQuery -- one-time batched backfill.
+				'meta_compare' => 'EXISTS',
+			)
+		);
+
+		foreach ( $orders as $order ) {
+			// The marker is shared by every consumer; the claim is per slug.
+			if ( ! $order->get_date_paid() || ! Processed_Events::exists( $slug, 'adapter:' . $adapter_id, $event . (int) $order->get_id() ) ) {
+				continue;
+			}
+			self::record_sale( $slug, $order, $adapter_id, (int) $order->get_meta( $this->granted_meta_key() ) );
+			self::sync_sale_refund( $slug, $order, 'cancelled' === $order->get_status() );
+		}
+
+		if ( count( $orders ) === self::BACKFILL_BATCH ) {
+			wp_schedule_single_event( time() + 30, self::BACKFILL_HOOK, array( $slug, (int) $pass, (int) $page + 1 ) );
+		} elseif ( isset( self::BACKFILL_PASSES[ $pass + 1 ] ) ) {
+			wp_schedule_single_event( time() + 30, self::BACKFILL_HOOK, array( $slug, (int) $pass + 1, 1 ) );
+		}
 	}
 
 	/**

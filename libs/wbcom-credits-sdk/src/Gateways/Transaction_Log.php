@@ -203,7 +203,7 @@ final class Transaction_Log {
 	 *     slug:string, gateway:string, session_id:string, event_id:string,
 	 *     user_id:int, credits:int, amount_cents:int, currency:string, ledger_id:int,
 	 *     payment_intent?:string, subtotal_cents?:int, discount_cents?:int,
-	 *     tax_cents?:int, coupon?:string, billing?:array<string, mixed>
+	 *     tax_cents?:int, coupon?:string, billing?:array<string, mixed>, created_at?:string
 	 * } $row Row data.
 	 * @return int Newly inserted row id (0 on failure).
 	 */
@@ -229,7 +229,7 @@ final class Transaction_Log {
 				'tax_cents'      => (int) ( $row['tax_cents'] ?? 0 ),
 				'coupon'         => strtoupper( (string) ( $row['coupon'] ?? '' ) ),
 				'billing'        => empty( $row['billing'] ) ? null : wp_json_encode( $row['billing'] ),
-				'created_at'     => gmdate( 'Y-m-d H:i:s' ), // UTC, see Ledger::insert().
+				'created_at'     => (string) ( $row['created_at'] ?? gmdate( 'Y-m-d H:i:s' ) ), // UTC, see Ledger::insert().
 			),
 			array( '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%d', '%s', '%d', '%d', '%d', '%d', '%s', '%s', '%s' )
 		);
@@ -436,7 +436,8 @@ final class Transaction_Log {
 	 *
 	 * Counts checkout rows only (a refund is already folded into the checkout's
 	 * `refunded_cents`, so adding refund rows would count it twice). WooCommerce
-	 * orders are not in this log; the host's own payments table has those.
+	 * orders that sold credits are checkout rows with gateway `woocommerce`
+	 * (since 1.13.6), so a host must not add them again.
 	 *
 	 * @since 1.13.0
 	 *

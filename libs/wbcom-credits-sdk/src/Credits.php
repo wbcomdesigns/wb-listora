@@ -784,8 +784,8 @@ final class Credits {
 	 * Money the built-in gateways (Stripe, PayPal) took for a consumer, by currency.
 	 *
 	 * For an owner-facing revenue figure: purchases less refunds, in one query,
-	 * so a host never reads the gateway log itself. WooCommerce orders are not
-	 * included (the host's own orders hold those).
+	 * so a host never reads the gateway log itself. WooCommerce orders that
+	 * sold credits are included since 1.13.6.
 	 *
 	 * @since 1.13.0
 	 *
