@@ -51,7 +51,7 @@ Visitors plan around the calendar; an event on the wrong day or an arrow that do
 
 ### 5. Empty month and clamping
 - **Action**: open `$CAL_URL?cal_year=<Y+1>&cal_month=6` (a month with no events).
-- **Expect**: heading "June <Y+1>"; `.listora-calendar__empty` (`role="status"`) reads "No events in June <Y+1>."; the grid still renders. `cal_year=3000&cal_month=13` shows "December 2100".
+- **Expect**: heading "June <Y+1>"; `.listora-calendar__empty` (`role="status"`) reads "No events in June <Y+1>"; the grid still renders. `cal_year=3000&cal_month=13` shows "December 2100".
 - **Positive control**: step 2 shows tiles for the same block in a month that has events.
 
 ### 6. Click-through
@@ -92,7 +92,7 @@ Visitors plan around the calendar; an event on the wrong day or an arrow that do
 ## Pass criteria
 1. Month grid with today highlighted renders for guests.
 2. Single, multi-day and weekly events appear on exactly the computed days; recurring occurrences are virtual (one post).
-3. Next/Previous change `cal_year`/`cal_month` and the heading; an empty month says "No events in <Month Year>."
+3. Next/Previous change `cal_year`/`cal_month` and the heading; an empty month says "No events in <Month Year>"
 4. Tile links to the listing; the Directory date filter matches.
 5. Event time and day are identical across timezones; non-published events never appear.
 6. Agenda is visible on phones; no horizontal scroll.

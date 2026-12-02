@@ -49,7 +49,7 @@ When Pro is active two Free surfaces change: the Migration tab is removed from t
 **S7 Progress widget**: `__label` (icon + `__text`), `__track[role=progressbar][aria-valuenow][aria-label]`, `__bar` (inline-size), `__stats` with `__count`; end states add `.is-done` or `.is-failed`; failed adds `ul.__log` (last ~10 messages) and `a.__as-link` ("View Action Scheduler"); done adds `a.__view-link` ("View Listings") after the status span.
 
 **S8 Directory**: result count heading, card grid with image, title, type badge, address; newest sort; Features filter list per type (owned by `directory-search`; here: values must come from the import).
-**S9 Calendar**: month header, `.listora-calendar__cell` day cells with events, `.listora-calendar__empty[role=status]` ("No events in <month year>.") must be absent.
+**S9 Calendar**: month header, `.listora-calendar__cell` day cells with events, `.listora-calendar__empty[role=status]` ("No events in <month year>") must be absent.
 **S10 Login**: `#login_error` message for a bad demo password.
 **S11-S13**: no UI; run by the API and CLI journeys.
 

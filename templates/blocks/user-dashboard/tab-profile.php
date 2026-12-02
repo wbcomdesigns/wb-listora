@@ -239,7 +239,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 		wb_listora_render_empty_state(
 			array(
 				'icon'        => 'shield-check',
-				'title'       => __( 'You have not blocked anyone.', 'wb-listora' ),
+				'title'       => __( 'No blocked members', 'wb-listora' ),
 				'description' => __( 'You can block a member from any review they have written.', 'wb-listora' ),
 				'attrs'       => 'data-listora-blocked-empty' . ( empty( $listora_blocked ) ? '' : ' hidden' ),
 			)

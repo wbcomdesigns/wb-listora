@@ -301,15 +301,8 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					'label' => __( 'Visit Store', 'wb-listora' ),
 					'url'   => $credit_purchase_url,
 				);
-			} elseif ( 'no_packs' === $listora_state ) {
-				$listora_empty['title']       = __( 'Credits are not on sale yet', 'wb-listora' );
-				$listora_empty['description'] = __( 'This site has not put any credit packs on sale. Check back soon.', 'wb-listora' );
-			} elseif ( 'needs_gateway' === $listora_state ) {
-				$listora_empty['title']       = __( 'Checkout is unavailable right now', 'wb-listora' );
-				$listora_empty['description'] = __( 'Credits cannot be purchased at the moment. Please try again later.', 'wb-listora' );
 			} else {
-				$listora_empty['title']       = __( 'Credits are not available', 'wb-listora' );
-				$listora_empty['description'] = __( 'This site does not sell credits.', 'wb-listora' );
+				$listora_empty += wb_listora_credits_unavailable_text( (string) $listora_state );
 			}
 			wb_listora_render_empty_state( $listora_empty );
 			?>

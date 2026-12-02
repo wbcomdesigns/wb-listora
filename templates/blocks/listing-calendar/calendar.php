@@ -148,7 +148,7 @@ defined( 'ABSPATH' ) || exit;
 		array(
 			'icon'  => 'calendar',
 			/* translators: %s: month and year, e.g. "September 2026" */
-			'title' => sprintf( __( 'No events in %s.', 'wb-listora' ), $month_name ),
+			'title' => sprintf( __( 'No events in %s', 'wb-listora' ), $month_name ),
 			'class' => 'listora-calendar__empty',
 			'attrs' => 'role="status"',
 		)

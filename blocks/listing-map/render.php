@@ -281,7 +281,7 @@ if ( ! $listora_map_configured ) {
 		wb_listora_render_empty_state(
 			array(
 				'icon'               => 'map',
-				'title'              => __( 'The map is not available.', 'wb-listora' ),
+				'title'              => __( 'Map not available', 'wb-listora' ),
 				'description'        => __( 'No map tile source is set, so there is nothing to draw. Choose one to switch the map on.', 'wb-listora' ),
 				'cta'                => array(
 					'label' => __( 'Open Map settings', 'wb-listora' ),
