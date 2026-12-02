@@ -436,6 +436,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			</div>
 
 			<?php
+			wb_listora_credit_prime_paid( (array) $credit_ledger );
 			foreach ( $credit_ledger as $row_index => $entry ) :
 				$entry      = (array) $entry;
 				$entry_type = wb_listora_credit_entry_kind( $entry );

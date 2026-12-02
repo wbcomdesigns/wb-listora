@@ -730,6 +730,11 @@ function wb_listora_credit_entry_kind( $entry ): string {
 		$reason = wb_listora_credit_legacy_reason( (string) ( $entry['note'] ?? '' ) );
 	}
 
+	// A top-up that a payment produced (the payment webhook writes those) is a purchase.
+	if ( 'topup' === $reason && wb_listora_credit_topup_was_paid( (int) ( $entry['id'] ?? 0 ) ) ) {
+		return 'purchase';
+	}
+
 	switch ( $reason ) {
 		case 'purchase':
 		case 'topup':
@@ -760,6 +765,50 @@ function wb_listora_credit_entry_kind( $entry ): string {
 }
 
 /**
+ * Whether a payment produced this ledger row. Pass a list's rows to
+ * wb_listora_credit_prime_paid() first, so a page costs one query.
+ *
+ * @since 2.1.3
+ *
+ * @param int   $ledger_id Row to ask about.
+ * @param int[] $prime     More rows to look up in the same query.
+ * @return bool
+ */
+function wb_listora_credit_topup_was_paid( int $ledger_id, array $prime = array() ): bool {
+	static $paid = array();
+	global $wpdb;
+
+	$ids = array_values( array_diff( array_filter( array_unique( array_map( 'intval', array_merge( $prime, array( $ledger_id ) ) ) ) ), array_keys( $paid ) ) );
+	if ( $ids ) {
+		$paid += array_fill_keys( $ids, false );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- indexed lookup, cached for the request; placeholders match $ids.
+		foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT ledger_id FROM %i WHERE ledger_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', array_merge( array( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'payments' ), $ids ) ) ) as $found ) {
+			$paid[ (int) $found ] = true;
+		}
+	}
+
+	return ! empty( $paid[ $ledger_id ] );
+}
+
+/**
+ * Look up, in one query, which of a list's ledger rows a payment produced.
+ *
+ * @since 2.1.3
+ *
+ * @param array<int, mixed> $rows Ledger rows.
+ * @return void
+ */
+function wb_listora_credit_prime_paid( array $rows ): void {
+	$ids = array_map(
+		static function ( $row ) {
+			return (int) ( ( (array) $row )['id'] ?? 0 );
+		},
+		$rows
+	);
+	wb_listora_credit_topup_was_paid( 0, $ids );
+}
+
+/**
  * SQL for wb_listora_credit_entry_kind(), to filter, count and sum ledger
  * rows by what they are.
  *
@@ -774,7 +823,9 @@ function wb_listora_credit_entry_kind( $entry ): string {
  * @return string SQL expression giving a key of wb_listora_credit_entry_types().
  */
 function wb_listora_credit_kind_sql( string $alias = 'l' ): string {
-	$a      = preg_replace( '/[^a-z0-9_]/i', '', $alias );
+	global $wpdb;
+	$a        = preg_replace( '/[^a-z0-9_]/i', '', $alias );
+	$payments = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'payments';
 	$reason = "( CASE WHEN {$a}.reason <> '' THEN {$a}.reason"
 		. " WHEN TRIM( {$a}.note ) IN ( 'Hold released', 'Hold released on approval' ) THEN 'hold_release'"
 		. " WHEN TRIM( {$a}.note ) = 'Credits held' THEN 'hold'"
@@ -784,7 +835,8 @@ function wb_listora_credit_kind_sql( string $alias = 'l' ): string {
 		. " ELSE '' END )";
 
 	return "( CASE {$reason}"
-		. " WHEN 'purchase' THEN 'purchase' WHEN 'topup' THEN 'topup' WHEN 'hold' THEN 'hold'"
+		. " WHEN 'purchase' THEN 'purchase' WHEN 'hold' THEN 'hold'"
+		. " WHEN 'topup' THEN ( CASE WHEN EXISTS ( SELECT 1 FROM {$payments} p WHERE p.ledger_id = {$a}.id ) THEN 'purchase' ELSE 'topup' END )"
 		. " WHEN 'hold_release' THEN 'hold_release' WHEN 'expiry' THEN 'expiry'"
 		. " WHEN 'spend' THEN 'deduction' WHEN 'admin_adjust' THEN 'adjustment'"
 		. " WHEN 'refund' THEN 'refund' WHEN 'gateway_refund' THEN 'refund' WHEN 'admin_refund' THEN 'refund' WHEN 'hold_refund' THEN 'refund'"
