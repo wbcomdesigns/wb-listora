@@ -44,6 +44,52 @@ class Entitlements {
 	 */
 	public static function init(): void {
 		add_filter( 'wb_listora_visible_meta', array( __CLASS__, 'filter_visible_meta' ), 5, 3 );
+		// Core's own doors to the description: REST (wp/v2 and Listora's controller, which extends it) and feeds.
+		add_filter( 'rest_prepare_listora_listing', array( __CLASS__, 'filter_rest' ), 10, 2 );
+		add_filter( 'the_content_feed', array( __CLASS__, 'filter_feed_content' ) );
+		add_filter( 'the_excerpt_rss', array( __CLASS__, 'filter_feed_excerpt' ) );
+	}
+
+	/**
+	 * The description in a REST response as the plan shows it; editors keep the full text.
+	 *
+	 * @param \WP_REST_Response $response Response.
+	 * @param \WP_Post          $post     Listing.
+	 * @return \WP_REST_Response
+	 */
+	public static function filter_rest( $response, $post ) {
+		if ( wb_listora_user_can_edit_listing( (int) $post->ID ) || self::for_listing( (int) $post->ID )['max_description'] <= 0 ) {
+			return $response;
+		}
+		$data = $response->get_data();
+		if ( isset( $data['content']['rendered'] ) ) {
+			$data['content']['rendered'] = self::description( (int) $post->ID, (string) $data['content']['rendered'] );
+		}
+		if ( isset( $data['excerpt']['rendered'] ) ) {
+			$data['excerpt']['rendered'] = wpautop( esc_html( self::excerpt( (int) $post->ID, wp_strip_all_tags( (string) $data['excerpt']['rendered'] ) ) ) );
+		}
+		$response->set_data( $data );
+		return $response;
+	}
+
+	/**
+	 * A listing's full text in a feed, as the plan shows it.
+	 *
+	 * @param string $content Content.
+	 * @return string
+	 */
+	public static function filter_feed_content( $content ) {
+		return 'listora_listing' === get_post_type() ? self::description( (int) get_the_ID(), (string) $content ) : $content;
+	}
+
+	/**
+	 * A listing's summary in a feed, as the plan shows it.
+	 *
+	 * @param string $excerpt Excerpt.
+	 * @return string
+	 */
+	public static function filter_feed_excerpt( $excerpt ) {
+		return 'listora_listing' === get_post_type() ? self::excerpt( (int) get_the_ID(), wp_strip_all_tags( (string) $excerpt ) ) : $excerpt;
 	}
 
 	/**

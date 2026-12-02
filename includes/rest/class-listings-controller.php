@@ -265,17 +265,17 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					'callback'            => array( $this, 'get_listing' ),
 					'permission_callback' => '__return_true',
 					'args'                => array(
-						'id'          => array(
+						'id'              => array(
 							'type'     => 'integer',
 							'required' => true,
 						),
-						'fields'      => array(
+						'fields'          => array(
 							'type'        => 'string',
 							'default'     => 'detail',
 							'enum'        => array( 'card', 'detail' ),
 							'description' => __( 'Response detail level. "card" returns a minimal payload for list views; "detail" returns the full object (default).', 'wb-listora' ),
 						),
-						'image_sizes' => array(
+						'image_sizes'     => array(
 							'type'        => 'string',
 							'default'     => '',
 							'description' => __( 'Comma-separated list of image sizes to include (thumbnail,medium,large,full). Empty returns all four.', 'wb-listora' ),
@@ -779,16 +779,6 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// Add all listora meta in a clean format.
 		$data['listora_meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post->ID, 'rest' );
 
-		// The description as the listing's plan shows it; editors keep the full text.
-		if ( ! wb_listora_user_can_edit_listing( $post->ID ) ) {
-			if ( isset( $data['content']['rendered'] ) ) {
-				$data['content']['rendered'] = \WBListora\Core\Entitlements::description( (int) $post->ID, (string) $data['content']['rendered'] );
-			}
-			if ( isset( $data['excerpt']['rendered'] ) && \WBListora\Core\Entitlements::for_listing( (int) $post->ID )['max_description'] > 0 ) {
-				$data['excerpt']['rendered'] = wpautop( esc_html( \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( (string) $data['excerpt']['rendered'] ) ) ) );
-			}
-		}
-
 		// Add rating from search index — only when the Reviews feature is on,
 		// so headless / mobile clients don't render ratings the admin turned off.
 		global $wpdb;
@@ -866,7 +856,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// via the public single endpoint — the verification handler has its
 		// own friendly URL.
 		if ( 'publish' !== $post->post_status ) {
-			$current_user      = get_current_user_id();
+			$current_user = get_current_user_id();
 			// A visitor's id is 0, like an imported listing's author, so 0 owns nothing.
 			$is_owner_view     = ( $current_user && (int) $post->post_author === $current_user ) || wb_listora_user_can_moderate_listings();
 			$is_pending_verify = 'pending_verification' === $post->post_status;
@@ -1932,11 +1922,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		$renewal_setting = (int) wb_listora_get_setting( 'default_renewal_duration_days', 0 );
 		$default_cost    = (int) wb_listora_get_setting( 'default_renewal_credit_cost', 0 );
-		$window_days        = (int) wb_listora_get_setting( 'renewal_window_days', 7 );
+		$window_days     = (int) wb_listora_get_setting( 'renewal_window_days', 7 );
 
-		$plan_id       = (int) get_post_meta( $post_id, '_listora_plan_id', true );
-		$plan_name     = '';
-		$cost          = $default_cost;
+		$plan_id   = (int) get_post_meta( $post_id, '_listora_plan_id', true );
+		$plan_name = '';
+		$cost      = $default_cost;
 		// The plan's own duration wins; then Renewal duration; 0 there means
 		// the standard period (type, then Default expiration), and 0 all the
 		// way down means the listing no longer expires. No hardcoded 365.

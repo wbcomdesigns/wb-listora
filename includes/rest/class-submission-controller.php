@@ -1318,7 +1318,7 @@ class Submission_Controller extends WP_REST_Controller {
 		if ( ! $saving_as_draft ) {
 			$listora_required_check = $this->missing_required_fields(
 				$request,
-				(string) ( wp_get_object_terms( $post_id, 'listora_listing_type', array( 'fields' => 'slugs' ) )[0] ?? '' ),
+				(string) \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id )?->get_slug(),
 				(int) $post_id,
 				$is_submit_transition
 			);
@@ -1647,8 +1647,9 @@ class Submission_Controller extends WP_REST_Controller {
 	/**
 	 * Refuse photos or a description over the plan's limits (Entitlements::check()).
 	 *
-	 * Counts only what this request changes: an edit that leaves the photos
-	 * alone is not refused for photos a bigger plan allowed earlier.
+	 * Only new content is refused. The edit form sends every photo and the description on each
+	 * save, so what is already stored is not counted again: after a move to a smaller plan the
+	 * owner can still fix a typo, and the extra stays hidden.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @param int             $post_id Listing, or 0 for a new one.
@@ -1663,11 +1664,22 @@ class Submission_Controller extends WP_REST_Controller {
 		$featured = $request->get_param( 'featured_image' );
 		$photos   = null;
 		if ( null !== $gallery || null !== $featured ) {
-			$featured_count = null !== $featured ? ( absint( $featured ) ? 1 : 0 ) : ( $post_id && has_post_thumbnail( $post_id ) ? 1 : 0 );
-			$gallery_count  = null !== $gallery ? count( wp_parse_id_list( $gallery ) ) : ( $post_id ? count( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'gallery', array() ) ) : 0 );
-			$photos         = $featured_count + $gallery_count;
+			$old_featured = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+			$old_gallery  = $post_id ? wp_parse_id_list( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'gallery', array() ) ) : array();
+			$new_featured = null !== $featured ? absint( $featured ) : $old_featured;
+			$new_gallery  = null !== $gallery ? wp_parse_id_list( $gallery ) : $old_gallery;
+			$added        = array_diff( array_filter( array_merge( array( $new_featured ), $new_gallery ) ), array_merge( array( $old_featured ), $old_gallery ) );
+			if ( $added ) {
+				$photos = ( $new_featured ? 1 : 0 ) + count( $new_gallery );
+			}
 		}
 		$description = $request->get_param( 'description' );
+		if ( null !== $description && $post_id ) {
+			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) );
+			if ( $plain( $description ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
+				$description = null;
+			}
+		}
 		return \WBListora\Core\Entitlements::check( $plan_id, $photos, null === $description ? null : (string) $description );
 	}
 
