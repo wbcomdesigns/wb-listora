@@ -436,8 +436,6 @@
 
 .listora-detail__title {
 	font-family: var(--listora-card-title-font);
-	font-size: var(--wp--preset--font-size--x-large, 2rem);
-	font-weight: var(--listora-weight-bold);
 	line-height: 1.2;
 	letter-spacing: -0.02em;
 	margin: 0 0 0.3rem;
@@ -765,7 +763,6 @@
 	border: var(--listora-card-border);
 	border-radius: var(--listora-radius-lg);
 	padding: var(--listora-space-4);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-detail__contact-card h3,

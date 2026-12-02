@@ -962,9 +962,9 @@
 	gap: var(--listora-space-4);
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
+
 }
 
 .listora-dashboard__profile-grid .listora-submission__field--full {
@@ -976,9 +976,8 @@
 .listora-dashboard__profile-section {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-dashboard__profile-section-title {
@@ -2388,9 +2387,8 @@
 .listora-dashboard__section {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-dashboard__section-desc {

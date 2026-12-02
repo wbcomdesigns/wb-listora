@@ -49,6 +49,15 @@ html:root .listora-btn:not(.listora-btn--icon) {
 	border-radius: var(--listora-button-radius);
 }
 
+/* ─── One field height: the same 40px as buttons ─── */
+
+html:root :is(input.listora-input, select.listora-input, .listora-submission__field input, .listora-submission__field select, .listora-needs input.listora-needs__search-input, .listora-needs select.listora-needs__select, .listora-post-need input, .listora-post-need select):not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"], [type="hidden"], .listora-tags-input__input) {
+	box-sizing: border-box;
+	height: 40px;
+	min-height: 40px;
+	padding-block: 0;
+}
+
 /* ─── Page edges ───
  * Reign, BuddyX and BuddyX Pro already give content a centred column with a
  * gutter, so Listora adds no second inset: blocks line up with the page title
@@ -76,7 +85,7 @@ body.wp-theme-buddyx-pro .entry-content .listora-page--booking {
 }
 
 /* Controls that drew their own pill follow the button corner. Chips and badges stay pills. */
-html:root :is(.listora-quick-view-btn, .listora-compare-btn, .listora-needs__pill, .listora-detail__tab, .listora-detail__tabs) {
+html:root :is(.listora-quick-view-btn, .listora-compare-btn, .listora-needs__pill, .listora-detail__tab, .listora-detail__tabs, .listora-analytics-detail__period-btn) {
 	border-radius: var(--listora-button-radius);
 }
 

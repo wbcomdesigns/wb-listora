@@ -11,7 +11,6 @@
 	border-radius: var(--listora-radius-xl);
 	overflow: hidden;
 	border: var(--listora-card-border);
-	box-shadow: var(--listora-shadow-sm);
 	/* Own stacking context so the z-index:1000 used by the Near Me /
 	   Search-this-area buttons (so they sit above Leaflet's tile + marker
 	   panes) does NOT escape this wrapper and punch through theme sticky
