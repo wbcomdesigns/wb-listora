@@ -1058,11 +1058,10 @@ class Setup_Wizard {
 			</div>
 		<?php endif; ?>
 
-		<form class="listora-wizard-done-form" method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=listora-setup&step=done' ) ); ?>">
-			<?php wp_nonce_field( 'listora_wizard', 'listora_wizard_nonce' ); ?>
-			<input type="hidden" name="listora_wizard_step" value="done" />
+		<?php // render() already wraps every step in the wizard form (nonce, step=done); a form here would be dropped by the browser. ?>
+		<div class="listora-wizard-done-form">
 			<button type="submit" class="listora-btn wp-element-button"><?php esc_html_e( 'Go to Dashboard', 'wb-listora' ); ?></button>
-		</form>
+		</div>
 		<?php
 	}
 
