@@ -130,21 +130,27 @@ class Weekly_Summary {
 			if ( $owner_id <= 0 || get_user_meta( $owner_id, self::SENT_META, true ) === $weeks['this_to'] ) {
 				continue;
 			}
-			$summary = self::summary( $owner_id, $weeks );
-			if ( ! $summary['active'] ) {
-				continue;
+			// One owner's failure (a mailer that throws, bad data) must not cost the rest of the batch their email.
+			try {
+				$summary = self::summary( $owner_id, $weeks );
+				if ( ! $summary['active'] ) {
+					continue;
+				}
+				$summary['weeks'] = $weeks;
+				/**
+				 * An owner's weekly summary is ready to mail. Notifications sends it.
+				 *
+				 * @since 2.1.3
+				 *
+				 * @param int                 $owner_id Owner.
+				 * @param array<string,mixed> $summary  Weekly_Summary::summary().
+				 */
+				do_action( 'wb_listora_weekly_summary_due', $owner_id, $summary );
+				update_user_meta( $owner_id, self::SENT_META, $weeks['this_to'] );
+			} catch ( \Throwable $e ) {
+				// Not marked as sent, so a re-run tries this owner again.
+				error_log( sprintf( 'WB Listora weekly summary failed for user %d: %s', $owner_id, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the only trace an unattended job leaves.
 			}
-			$summary['weeks'] = $weeks;
-			/**
-			 * An owner's weekly summary is ready to mail. Notifications sends it.
-			 *
-			 * @since 2.1.3
-			 *
-			 * @param int                 $owner_id Owner.
-			 * @param array<string,mixed> $summary  Weekly_Summary::summary().
-			 */
-			do_action( 'wb_listora_weekly_summary_due', $owner_id, $summary );
-			update_user_meta( $owner_id, self::SENT_META, $weeks['this_to'] );
 		}
 	}
 
@@ -263,7 +269,7 @@ class Weekly_Summary {
 				)
 			)['total'],
 		);
-		$out['waiting'] = Leads::waiting( $owner_id, $weeks['this_from_utc'] );
+		$out['waiting'] = Leads::waiting( $owner_id, $weeks['this_from_utc'], $weeks['this_to_utc'] );
 		$out['reviews'] = array(
 			'count' => (int) ( $review['n'] ?? 0 ),
 			'avg'   => round( (float) ( $review['avg_rating'] ?? 0 ), 1 ),
