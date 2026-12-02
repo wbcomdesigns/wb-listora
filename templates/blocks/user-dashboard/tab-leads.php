@@ -71,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 				<p class="listora-dashboard__lead-message"><?php echo esc_html( $lead['message'] ); ?></p>
 
 				<div class="listora-dashboard__lead-sent" data-listora-lead-sent <?php echo '' === $lead['reply'] ? 'hidden' : ''; ?>>
-					<span class="listora-dashboard__lead-sent-label"><?php esc_html_e( 'Your reply', 'wb-listora' ); ?></span>
+					<span class="listora-dashboard__lead-sent-label"><?php echo esc_html( $lead['replied_by'] && get_current_user_id() !== $lead['replied_by'] ? __( 'Reply from the site team', 'wb-listora' ) : __( 'Your reply', 'wb-listora' ) ); ?></span>
 					<p class="listora-dashboard__lead-message" data-listora-lead-sent-text><?php echo esc_html( $lead['reply'] ); ?></p>
 				</div>
 

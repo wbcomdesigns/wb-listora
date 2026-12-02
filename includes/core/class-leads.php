@@ -286,6 +286,15 @@ class Leads {
 			return new \WP_Error( 'listora_lead_no_email', __( 'This lead has no valid email address to reply to.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 
+		// A reply is email from this site to an address a visitor typed. Site managers are trusted.
+		if ( ! user_can( $user_id, 'manage_listora_settings' ) ) {
+			$limit = \WBListora\Rate_Limiter::check_target( 'lead_reply_address', (string) $lead['email'], $user_id );
+			$limit = is_wp_error( $limit ) ? $limit : \WBListora\Rate_Limiter::check( 'lead_reply', $user_id );
+			if ( is_wp_error( $limit ) ) {
+				return new \WP_Error( 'listora_lead_reply_limit', __( 'You have sent too many replies for now. Try again tomorrow, or reply from your own email.', 'wb-listora' ), (array) $limit->get_error_data() );
+			}
+		}
+
 		/**
 		 * Send a lead reply. Free's Notifications sends it; return true once sent.
 		 *
@@ -428,31 +437,44 @@ class Leads {
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE email = %s OR ( sender_id > 0 AND sender_id = %d ) ORDER BY id ASC LIMIT 100 OFFSET %d", (string) $email, $sender, ( max( 1, (int) $page ) - 1 ) * 100 ), ARRAY_A );
 		$data = array();
 		foreach ( (array) $rows as $row ) {
+			$reply  = empty( $row['replied_at'] ) ? array() : array(
+				array(
+					'name'  => __( 'Reply sent to you', 'wb-listora' ),
+					'value' => (string) $row['reply'],
+				),
+				array(
+					'name'  => __( 'Replied', 'wb-listora' ),
+					'value' => get_date_from_gmt( (string) $row['replied_at'] ),
+				),
+			);
 			$data[] = array(
 				'group_id'    => 'wb-listora-leads',
 				'group_label' => sprintf( /* translators: %s: product name */ __( '%s contact messages', 'wb-listora' ), wb_listora_brand_name() ),
 				'item_id'     => 'wb-listora-lead-' . (int) $row['id'],
-				'data'        => array(
+				'data'        => array_merge(
 					array(
-						'name'  => __( 'Listing', 'wb-listora' ),
-						'value' => get_the_title( (int) $row['listing_id'] ),
+						array(
+							'name'  => __( 'Listing', 'wb-listora' ),
+							'value' => get_the_title( (int) $row['listing_id'] ),
+						),
+						array(
+							'name'  => __( 'Name', 'wb-listora' ),
+							'value' => $row['name'],
+						),
+						array(
+							'name'  => __( 'Phone', 'wb-listora' ),
+							'value' => $row['phone'],
+						),
+						array(
+							'name'  => __( 'Message', 'wb-listora' ),
+							'value' => $row['message'],
+						),
+						array(
+							'name'  => __( 'Sent', 'wb-listora' ),
+							'value' => get_date_from_gmt( (string) $row['created_at'] ),
+						),
 					),
-					array(
-						'name'  => __( 'Name', 'wb-listora' ),
-						'value' => $row['name'],
-					),
-					array(
-						'name'  => __( 'Phone', 'wb-listora' ),
-						'value' => $row['phone'],
-					),
-					array(
-						'name'  => __( 'Message', 'wb-listora' ),
-						'value' => $row['message'],
-					),
-					array(
-						'name'  => __( 'Sent', 'wb-listora' ),
-						'value' => get_date_from_gmt( (string) $row['created_at'] ),
-					),
+					$reply
 				),
 			);
 		}
