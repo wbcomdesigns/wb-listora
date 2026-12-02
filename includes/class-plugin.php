@@ -312,6 +312,7 @@ final class Plugin {
 		// REST gate and one capability filter rather than editing ~45
 		// permission callbacks, so an endpoint added later cannot escape it.
 		( new Core\Member_Suspension() )->init();
+		( new Core\Abilities() )->init();
 
 		// Member-to-member blocking. Separate from suspension on purpose: this
 		// is one member choosing not to see another, not the owner silencing
