@@ -58,6 +58,13 @@ html:root :is(input.listora-input, select.listora-input, .listora-submission__fi
 	padding-block: 0;
 }
 
+/* An empty state is a message: no lift, also on hover. */
+html:root .listora-card.listora-card--empty,
+html:root .listora-card.listora-card--empty:hover {
+	box-shadow: none;
+	transform: none;
+}
+
 /* ─── Page edges ───
  * Reign, BuddyX and BuddyX Pro already give content a centred column with a
  * gutter, so Listora adds no second inset: blocks line up with the page title
