@@ -23,6 +23,11 @@ defined( 'ABSPATH' ) || exit;
 class Listing_Data_Eraser {
 
 	/**
+	 * Attachment meta marking a file Listora uploaded for a listing.
+	 */
+	const UPLOAD_META = '_listora_listing_upload';
+
+	/**
 	 * Free-owned tables (without the listora_ prefix) that carry a
 	 * listing_id column and hold listing DATA (not index rows).
 	 *
@@ -326,8 +331,11 @@ class Listing_Data_Eraser {
 
 		$deleted = array();
 
+		$owner = (int) get_post_field( 'post_author', $post_id );
+
 		foreach ( $ids as $attachment_id ) {
-			if ( self::attachment_used_elsewhere( $attachment_id, $post_id ) ) {
+			// When in doubt, keep the file: a leftover can be removed by hand, a deleted one is gone.
+			if ( ! self::uploaded_for_listing( $attachment_id, $post_id, $owner ) || self::attachment_used_elsewhere( $attachment_id, $post_id ) ) {
 				continue;
 			}
 
@@ -349,13 +357,43 @@ class Listing_Data_Eraser {
 	}
 
 	/**
-	 * Is this attachment still used by a listing other than the one going away?
+	 * Whether a file was uploaded for this listing, so it may go with it.
 	 *
-	 * Checks both places a listing can reference an image: `_thumbnail_id`, and
-	 * the gallery meta, which stores a serialized array of IDs. The gallery
-	 * lookup is a LIKE against the serialized form — crude, but it errs toward
-	 * KEEPING an image, and the cost of a false positive (one file survives) is
-	 * far smaller than a false negative (a live listing loses its photo).
+	 * The listing's owner must have uploaded it, and either Listora took the
+	 * upload (the member uploader or an import, marked UPLOAD_META) or the owner
+	 * has no Media Library of their own and the file belongs to no other post.
+	 * A file picked from the Media Library is never deleted.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $attachment_id Attachment.
+	 * @param int $post_id       Listing being deleted.
+	 * @param int $owner         Listing author.
+	 * @return bool
+	 */
+	private static function uploaded_for_listing( int $attachment_id, int $post_id, int $owner ): bool {
+		$file = get_post( $attachment_id );
+		if ( ! $file || 'attachment' !== $file->post_type || $owner <= 0 || (int) $file->post_author !== $owner ) {
+			return false;
+		}
+		if ( $file->post_parent && (int) $file->post_parent !== $post_id ) {
+			return false;
+		}
+		$ours = '' !== (string) get_post_meta( $attachment_id, self::UPLOAD_META, true )
+			// Member uploads have carried this since 2.1.2.
+			|| '' !== (string) get_post_meta( $attachment_id, \WBListora\Plugin::MEMBER_MEDIA_META, true );
+		return $ours || ! user_can( $owner, 'upload_files' );
+	}
+
+	/**
+	 * Is this attachment used by anything other than the listing going away?
+	 *
+	 * Looks at post, user and term meta (a plain id, a comma list or a serialized
+	 * list), at content that shows the image, and at options (logo, site icon,
+	 * widgets). Every match errs toward keeping the file.
+	 *
+	 * Ponytail: the content and meta searches scan; they run only for files that
+	 * passed uploaded_for_listing(), on permanent delete.
 	 *
 	 * @since 1.7.0
 	 *
@@ -366,40 +404,36 @@ class Listing_Data_Eraser {
 	private static function attachment_used_elsewhere( $attachment_id, $exclude_id ) {
 		global $wpdb;
 
-		$as_thumbnail = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->postmeta} pm
-				 INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				 WHERE pm.meta_key = '_thumbnail_id'
-				   AND pm.meta_value = %s
-				   AND pm.post_id != %d
-				   AND p.post_type = 'listora_listing'",
-				(string) $attachment_id,
-				$exclude_id
-			)
-		);
+		$id     = (string) (int) $attachment_id;
+		$serial = '%' . $wpdb->esc_like( 'i:' . $id . ';' ) . '%';
+		$quoted = '%' . $wpdb->esc_like( '"' . $id . '"' ) . '%';
+		$list   = 'FIND_IN_SET( %s, meta_value ) > 0 OR meta_value LIKE %s OR meta_value LIKE %s';
 
-		if ( $as_thumbnail > 0 ) {
-			return true;
-		}
+		// The file's path without its extension also matches every resized copy.
+		$path  = (string) get_post_meta( (int) $attachment_id, '_wp_attached_file', true );
+		$stem  = '' !== $path ? '%' . $wpdb->esc_like( preg_replace( '/\.[^.\/]+$/', '', $path ) ) . '%' : '';
+		$class = '%' . $wpdb->esc_like( 'wp-image-' . $id . '"' ) . '%';
+		$next  = '%' . $wpdb->esc_like( 'wp-image-' . $id . ' ' ) . '%';
 
-		// Same key Meta_Handler::get_value() builds: prefix + field name.
-		$gallery_key = WB_LISTORA_META_PREFIX . 'gallery';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $list is a fixed fragment with its own placeholders.
+		$used = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE post_id NOT IN ( %d, %d ) AND meta_key NOT IN ( '_wp_attachment_metadata', '_wp_attachment_backup_sizes', '_edit_last', '_edit_lock' ) AND ( {$list} ) LIMIT 1", $exclude_id, $attachment_id, $id, $serial, $quoted ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->usermeta} WHERE {$list} LIMIT 1", $id, $serial, $quoted ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->termmeta} WHERE {$list} LIMIT 1", $id, $serial, $quoted ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE ID <> %d AND post_parent <> %d AND post_type NOT IN ( 'revision', 'attachment' ) AND ( post_content LIKE %s OR post_content LIKE %s OR post_content LIKE %s ) LIMIT 1", $exclude_id, $exclude_id, $class, $next, '' !== $stem ? $stem : $class ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE ( option_name IN ( 'site_icon', 'site_logo' ) AND option_value = %s ) OR ( option_name LIKE %s AND option_value LIKE %s ) LIMIT 1", $id, $wpdb->esc_like( 'widget_' ) . '%', '' !== $stem ? $stem : $class ) )
+			|| (int) get_theme_mod( 'custom_logo' ) === (int) $attachment_id;
+		// phpcs:enable
 
-		$in_gallery = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->postmeta} pm
-				 INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-				 WHERE pm.meta_key = %s
-				   AND pm.post_id != %d
-				   AND p.post_type = 'listora_listing'
-				   AND pm.meta_value LIKE %s",
-				$gallery_key,
-				$exclude_id,
-				'%i:' . $wpdb->esc_like( (string) $attachment_id ) . ';%'
-			)
-		);
-
-		return $in_gallery > 0;
+		/**
+		 * Whether a file about to be deleted with a listing is in use somewhere
+		 * Listora cannot see, such as a plugin's own table. Return true to keep it.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool $used          Whether Listora found a use.
+		 * @param int  $attachment_id Attachment.
+		 * @param int  $exclude_id    Listing being deleted.
+		 */
+		return (bool) apply_filters( 'wb_listora_attachment_in_use', $used, (int) $attachment_id, (int) $exclude_id );
 	}
 }

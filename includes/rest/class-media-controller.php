@@ -118,6 +118,9 @@ class Media_Controller extends WP_REST_Controller {
 			return $id;
 		}
 
+		// Uploaded for a listing, so it may be removed with that listing.
+		update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
+
 		if ( ! current_user_can( 'edit_others_posts' ) ) {
 			wb_listora_mark_member_media( $id );
 		}

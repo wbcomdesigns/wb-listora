@@ -175,6 +175,8 @@ function wb_listora_sideload_listing_image( string $url, int $post_id, string $n
 	$id = media_handle_sideload( $file_array, $post_id, null, array( 'post_author' => (int) get_post_field( 'post_author', $post_id ) ) );
 	if ( is_wp_error( $id ) ) {
 		wp_delete_file( $tmp );
+	} else {
+		update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
 	}
 
 	return $id;
