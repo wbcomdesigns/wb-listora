@@ -61,6 +61,14 @@ body.wp-theme-buddyx-pro .listora-page {
 	padding-inline: 0;
 }
 
+/* Blocks with their own reading width fill the theme column too, so every page starts on one edge. */
+body[class*="wp-theme-reign"] .entry-content :is(.listora-page:not(.listora-page--booking), .listora-calendar, .listora-dashboard),
+body.wp-theme-buddyx .entry-content :is(.listora-page:not(.listora-page--booking), .listora-calendar, .listora-dashboard),
+body.wp-theme-buddyx-pro .entry-content :is(.listora-page:not(.listora-page--booking), .listora-calendar, .listora-dashboard) {
+	max-width: 100%;
+	margin-inline: 0;
+}
+
 body[class*="wp-theme-reign"] .entry-content .listora-page--booking,
 body.wp-theme-buddyx .entry-content .listora-page--booking,
 body.wp-theme-buddyx-pro .entry-content .listora-page--booking {

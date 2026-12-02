@@ -565,7 +565,11 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			$listora_dash_heading = $listora_dash_labels[ $default_tab ] ?? __( 'Dashboard', 'wb-listora' );
 			?>
 			<div class="listora-dashboard__heading-group">
-			<h1 class="listora-dashboard__title" data-listora-dash-heading>
+			<?php
+			// A block theme prints the page title above the block; do not show the same words twice.
+			$listora_page_title = wp_is_block_theme() && is_page() ? wp_specialchars_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES ) : '';
+			?>
+			<h1 class="listora-dashboard__title<?php echo $listora_page_title === $listora_dash_heading ? ' is-page-title' : ''; ?>" data-listora-dash-heading data-page-title="<?php echo esc_attr( $listora_page_title ); ?>">
 				<?php echo esc_html( $listora_dash_heading ); ?>
 			</h1>
 			<p class="listora-dashboard__greeting">

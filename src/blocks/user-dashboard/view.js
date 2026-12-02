@@ -103,6 +103,10 @@ function activateDashTab( dashboard, tabId, syncUrl ) {
 			const heading = dashboard.querySelector( '[data-listora-dash-heading]' );
 			if ( heading ) {
 				heading.textContent = tabLabel;
+				heading.classList.toggle(
+					'is-page-title',
+					tabLabel === heading.dataset.pageTitle
+				);
 			}
 		}
 	}

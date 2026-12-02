@@ -2804,3 +2804,13 @@
 .listora-dashboard__sidebar {
 	box-shadow: none;
 }
+
+/* The page already shows these words as its title; kept for screen readers. */
+.listora-dashboard__title.is-page-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
