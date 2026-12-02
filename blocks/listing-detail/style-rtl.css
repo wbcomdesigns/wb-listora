@@ -2110,7 +2110,8 @@
  * there is more) instead of wrapping into a three-row block.
  * ──────────────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-	.listora-detail__actions .listora-detail__action--save {
+	/* Only where the bottom bar carries Save; without the bar this is the one Save. */
+	.listora-detail:has(.listora-detail__mobile-bar) .listora-detail__actions .listora-detail__action--save {
 		display: none;
 	}
 }
