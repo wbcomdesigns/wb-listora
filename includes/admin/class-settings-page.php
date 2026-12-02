@@ -270,7 +270,14 @@ class Settings_Page {
 		}
 
 		// Who can add listings; Capabilities::on_settings_saved() applies it to the roles.
-		if ( isset( $input['submission_roles'] ) ) {
+		if ( isset( $input['submission_who'] ) ) {
+			// The screen says which it is, so even the five standard roles can be a restriction.
+			unset( $sanitized['submission_roles'] );
+			if ( 'roles' === $input['submission_who'] ) {
+				$sanitized['submission_roles'] = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] ?? array() );
+			}
+		} elseif ( isset( $input['submission_roles'] ) ) {
+			// REST and import send only the list.
 			$posted_roles = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] );
 			$default      = \WBListora\Core\Capabilities::default_submission_roles();
 			sort( $posted_roles );
@@ -1146,6 +1153,7 @@ class Settings_Page {
 		$social_enabled = $s['social_platforms'] ?? null;
 		$social_all_on  = ! is_array( $social_enabled );
 		$submit_roles   = \WBListora\Core\Capabilities::submission_roles();
+		$submit_narrow  = isset( $s['submission_roles'] );
 		?>
 		<div class="listora-settings-pane">
 
@@ -1160,7 +1168,18 @@ class Settings_Page {
 							<th scope="row"><?php esc_html_e( 'Who can add listings', 'wb-listora' ); ?></th>
 							<td>
 								<fieldset>
-									<legend class="screen-reader-text"><?php esc_html_e( 'Roles that can add listings', 'wb-listora' ); ?></legend>
+									<legend class="screen-reader-text"><?php esc_html_e( 'Who can add listings', 'wb-listora' ); ?></legend>
+									<div class="listora-field-group">
+										<label>
+											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="any" <?php checked( ! $submit_narrow ); ?> />
+											<strong><?php esc_html_e( 'Any logged-in member', 'wb-listora' ); ?></strong>
+											<span class="listora-field-group__hint"> — <?php esc_html_e( 'whatever their role, including roles added by other plugins.', 'wb-listora' ); ?></span>
+										</label>
+										<label>
+											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="roles" <?php checked( $submit_narrow ); ?> />
+											<strong><?php esc_html_e( 'Only these roles', 'wb-listora' ); ?></strong>
+										</label>
+									</div>
 									<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[submission_roles][]" value="" />
 									<div class="listora-field-group">
 										<?php foreach ( wp_roles()->get_names() as $role_slug => $role_label ) : ?>
@@ -1171,7 +1190,7 @@ class Settings_Page {
 											</label>
 										<?php endforeach; ?>
 									</div>
-									<p class="description"><?php esc_html_e( 'Until you change these, every logged-in member can open Add Listing and upload photos, whatever their role. Change the ticks to limit it to those roles; roles added by other plugins, such as WooCommerce Customer, are listed here. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
+									<p class="description"><?php esc_html_e( 'The ticked roles apply when "Only these roles" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
 								</fieldset>
 							</td>
 						</tr>

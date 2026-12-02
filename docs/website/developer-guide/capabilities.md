@@ -140,7 +140,7 @@ Capabilities::user_can( Capabilities::CAP_MANAGE_TYPES, $user_id );
 
 ### Add caps to a custom role
 
-To let a role add listings, tick it under **Settings > Submissions > Who can add listings** (since 2.1.2). Saving grants or removes `submit_listora_listing` on each role, through the admin form, `POST /listora/v1/settings` with `submission_roles`, or any write of the `wb_listora_settings` option that carries that key. Code like the example below is only needed for the other caps.
+Any logged-in member can add listings until the owner picks **Only these roles** under **Settings > Submissions > Who can add listings**; to let a role add listings then, tick it there (since 2.1.2). Saving grants or removes `submit_listora_listing` on each role, through the admin form, `POST /listora/v1/settings` with `submission_roles`, or any write of the `wb_listora_settings` option that carries that key. Code like the example below is only needed for the other caps.
 
 ```php
 add_action( 'init', function () {
