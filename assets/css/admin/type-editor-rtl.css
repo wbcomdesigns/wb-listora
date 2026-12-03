@@ -631,5 +631,5 @@ button.listora-action-link {
 }
 
 .listora-field-editor__condition-warn {
-	color: var(--listora-warning-fg, #8a4b00);
+	color: var(--listora-warning-fg);
 }
