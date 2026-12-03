@@ -1030,13 +1030,15 @@
 		flex-basis: 100%;
 	}
 
+	/* A label too long to sit beside its icon moves under it and keeps whole words. */
 	.listora-dashboard__stat {
-		gap: var(--listora-space-3);
-		overflow-wrap: anywhere;
+		flex-wrap: wrap;
+		gap: var(--listora-space-2) var(--listora-space-3);
+		overflow-wrap: break-word;
 	}
 
 	.listora-dashboard__stat > * {
-		min-width: 0;
+		max-width: 100%;
 	}
 
 	.listora-dashboard__listing-actions {

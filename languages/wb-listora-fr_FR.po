@@ -2351,14 +2351,14 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:32
 msgid "Sell more than credits"
-msgstr "Vendre plus que des Credits"
+msgstr "Vendre plus que des crédits"
 
 #: includes/admin/class-credits-settings-tab.php:33
 msgid ""
 "Pro adds pricing plans, coupons, credit packs, webhooks, and full transaction"
 " history."
 msgstr ""
-"Pro ajoute des plans tarifaires, des coupons, des packs de Credits, des "
+"Pro ajoute des plans tarifaires, des coupons, des packs de crédits, des "
 "webhooks et un historique complet des transactions."
 
 #: includes/admin/class-credits-settings-tab.php:35
@@ -2379,7 +2379,7 @@ msgstr "Journal des transactions + outils de remboursement"
 
 #: includes/admin/class-credits-settings-tab.php:65
 msgid "Credit Costs"
-msgstr "Coûts des Credits"
+msgstr "Coûts en crédits"
 
 #: includes/admin/class-credits-settings-tab.php:66
 msgid ""
@@ -2398,7 +2398,7 @@ msgstr "Coût de soumission d'une annonce"
 #: includes/admin/class-credits-settings-tab.php:135
 #: includes/admin/class-settings-page.php:1075
 msgid "credits"
-msgstr "Credits"
+msgstr "crédits"
 
 #: includes/admin/class-credits-settings-tab.php:83
 msgid ""
@@ -2465,7 +2465,7 @@ msgid ""
 "Email the user when their credit balance drops below this amount. Set to 0 to"
 " disable."
 msgstr ""
-"Envoyer un e-mail à l'utilisateur quand son solde de Credits tombe au-dessous"
+"Envoyer un e-mail à l'utilisateur quand son solde de crédits tombe au-dessous"
 " de ce montant. Réglez sur 0 pour désactiver."
 
 #: includes/admin/class-credits-settings-tab.php:140
@@ -2567,7 +2567,7 @@ msgstr "oui"
 #: includes/admin/class-credits-settings-tab.php:201
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
-"Utilisateur WordPress auquel les Credits sont ajoutés (correspondance par "
+"Utilisateur WordPress auquel les crédits sont ajoutés (correspondance par "
 "e-mail)."
 
 #: includes/admin/class-credits-settings-tab.php:202
@@ -2584,7 +2584,7 @@ msgid ""
 "your Credit Rate setting). At least one must be > 0."
 msgstr ""
 "`credits` = nombre exact à ajouter. `amount` = valeur en devise (multipliée "
-"par votre paramètre Taux des Credits). Au moins un doit être > 0."
+"par votre paramètre Taux des crédits). Au moins l'un des deux doit être > 0."
 
 #: includes/admin/class-credits-settings-tab.php:203
 #: includes/admin/class-credits-settings-tab.php:204
@@ -2779,7 +2779,7 @@ msgstr "Afficher le journal des transactions"
 
 #: includes/admin/class-credits-settings-tab.php:265
 msgid "Per-user credit ledger with filters and CSV export."
-msgstr "Journal des Credits par utilisateur avec filtres et export CSV."
+msgstr "Journal des crédits par utilisateur avec filtres et export CSV."
 
 #: includes/admin/class-credits-settings-tab.php:270
 msgid "The transaction log appears here once monetization is turned on."
@@ -2953,7 +2953,7 @@ msgstr "affiche « Vous avez atteint votre limite » et arrête la soumission."
 
 #: includes/admin/class-credits-settings-tab.php:547
 msgid "Allow with credit cost"
-msgstr "Autoriser avec un coût en Credits"
+msgstr "Autoriser avec un coût en crédits"
 
 #: includes/admin/class-credits-settings-tab.php:548
 msgid "user pays the credit cost below for each additional listing."
@@ -6392,8 +6392,9 @@ msgid ""
 "Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) "
 "override this per plan."
 msgstr ""
-"Coût des Credits par défaut pour les renouvellements. Réglez sur 0 pour les "
-"renouvellements gratuits. Les plans (Pro) substituent cette valeur par plan."
+"Coût en crédits par défaut pour les renouvellements. Réglez sur 0 pour les "
+"renouvellements gratuits. Les plans (Pro) remplacent cette valeur pour chaque"
+" plan."
 
 #. translators: %s: the singular word, e.g. Business.
 #: includes/admin/class-settings-page.php:1104

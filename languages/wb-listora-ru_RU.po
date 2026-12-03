@@ -5035,7 +5035,7 @@ msgid ""
 "of the data you already have."
 msgstr ""
 "Pro расширяет Free двусторонней торговой площадкой, монетизацией через "
-"Credits, многокритериальными отзывами с фото, Google Maps, быстрым "
+"кредиты, многокритериальными отзывами с фото, Google Maps, быстрым "
 "просмотром, сравнением объявлений, интеграцией с BuddyPress, журналами "
 "аудита, исходящими вебхуками и многим другим - и всё это поверх уже имеющихся"
 " у вас данных."
@@ -5077,7 +5077,7 @@ msgstr ""
 
 #: includes/admin/class-pro-promotion.php:298
 msgid "Credit-based monetization"
-msgstr "Монетизация на основе Credits"
+msgstr "Монетизация на основе кредитов"
 
 #: includes/admin/class-pro-promotion.php:299
 msgid ""
