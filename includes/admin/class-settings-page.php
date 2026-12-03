@@ -169,6 +169,27 @@ class Settings_Page {
 	}
 
 	/**
+	 * A fixed-choice setting: the value sent when it is one of the choices, else the owner's
+	 * stored choice, else the default. A typo in an integration or import file changes nothing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param mixed    $value    Value sent.
+	 * @param string[] $choices  Allowed values.
+	 * @param mixed    $stored   Value currently stored, or null.
+	 * @param mixed    $fallback Default value.
+	 * @return string
+	 */
+	public static function choice( $value, array $choices, $stored, $fallback ): string {
+		foreach ( array( $value, $stored ) as $candidate ) {
+			if ( is_scalar( $candidate ) && in_array( (string) $candidate, $choices, true ) ) {
+				return (string) $candidate;
+			}
+		}
+		return (string) $fallback;
+	}
+
+	/**
 	 * Sanitize settings on save.
 	 *
 	 * @param array $input Raw input.
@@ -220,7 +241,7 @@ class Settings_Page {
 				$sanitized[ $key ] = (float) $value;
 			} elseif ( isset( $choices[ $key ] ) ) {
 				// A setting with a fixed set of values only ever holds one of them; the REST route and the settings import share this sanitizer.
-				$sanitized[ $key ] = is_scalar( $value ) && in_array( (string) $value, $choices[ $key ], true ) ? (string) $value : $default;
+				$sanitized[ $key ] = self::choice( $value, $choices[ $key ], $old[ $key ] ?? null, $default );
 			} elseif ( 'map_tile_url' === $key ) {
 				/*
 				 * A tile template, not an ordinary URL: the {z}/{x}/{y}

@@ -3897,7 +3897,7 @@
         "string $tab_id",
         "string $section"
       ],
-      "where": "includes/admin/class-settings-page.php:597",
+      "where": "includes/admin/class-settings-page.php:618",
       "purpose": "Filter the per-tab/per-section documentation URL surfaced by settings doc buttons.",
       "consumed_by": []
     },
@@ -6454,7 +6454,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/admin/class-settings-page.php:930",
+      "where": "includes/admin/class-settings-page.php:951",
       "purpose": "Extra rows under Settings > General > Basics (Pro adds Pagination style)",
       "consumed_by": [
         {
@@ -6471,7 +6471,7 @@
       "args_signature": [
         "mixed($groups) $groups"
       ],
-      "where": "includes/admin/class-settings-page.php:513",
+      "where": "includes/admin/class-settings-page.php:534",
       "purpose": "Settings and configuration",
       "consumed_by": [
         {
@@ -6493,7 +6493,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/admin/class-settings-page.php:631",
+      "where": "includes/admin/class-settings-page.php:652",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -6510,7 +6510,7 @@
       "args_signature": [
         "int $tab_id"
       ],
-      "where": "includes/admin/class-settings-page.php:814",
+      "where": "includes/admin/class-settings-page.php:835",
       "purpose": "Settings tab content",
       "consumed_by": [
         {
@@ -6552,7 +6552,7 @@
         "mixed $group",
         "mixed $tab"
       ],
-      "where": "includes/admin/class-settings-page.php:843",
+      "where": "includes/admin/class-settings-page.php:864",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -6569,7 +6569,7 @@
       "args_signature": [
         "mixed($tabs) $tabs"
       ],
-      "where": "includes/admin/class-settings-page.php:549",
+      "where": "includes/admin/class-settings-page.php:570",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -7287,7 +7287,7 @@
       "args_signature": [
         "string $reason"
       ],
-      "where": "includes/admin/class-settings-page.php:1026",
+      "where": "includes/admin/class-settings-page.php:1047",
       "purpose": "Name of the feature that turned expiration on.",
       "consumed_by": [
         {
