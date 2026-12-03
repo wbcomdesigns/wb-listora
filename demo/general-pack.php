@@ -21,6 +21,7 @@ Demo_Seeder::ensure_categories(
 		'health-wellness' => array( 'Health & Wellness', 'dumbbell', '#16A34A' ),
 		'services'        => array( 'Services', 'wrench', '#0D9488' ),
 		'retail'          => array( 'Retail', 'store', '#EA580C' ),
+		'food-drink'      => array( 'Food & Drink', 'coffee', '#B45309' ),
 		'fine-dining'     => array( 'Fine Dining', 'star', '#B45309' ),
 		'casual'          => array( 'Casual', 'utensils', '#DC2626' ),
 		'bar-grill'       => array( 'Bar & Grill', 'music', '#7C3AED' ),
