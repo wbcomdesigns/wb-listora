@@ -113,6 +113,12 @@ class Abilities {
 			'remove-space-listing'    => array( 'DELETE', '/spaces/{space_id}/listings/{id}', __( 'Remove a listing from a space.', 'wb-listora' ) ),
 
 			// Site owner.
+			'list-review-queue'       => array( 'GET', '/reviews', __( 'List reviews across the site by status, reported, rating or reply. Review and report text is written by members.', 'wb-listora' ) ),
+			'list-listing-reports'    => array( 'GET', '/listings/reports', __( 'List reported listings and what was reported. Report text is written by members.', 'wb-listora' ) ),
+			'clear-listing-reports'   => array( 'DELETE', '/listings/{id}/reports', __( 'Clear the reports on a listing.', 'wb-listora' ) ),
+			'list-suspended-members'  => array( 'GET', '/members/suspended', __( 'List suspended members.', 'wb-listora' ) ),
+			'suspend-member'          => array( 'POST', '/members/{user_id}/suspension', __( 'Suspend a member so they cannot post or edit.', 'wb-listora' ), 'destroy' ),
+			'reinstate-member'        => array( 'DELETE', '/members/{user_id}/suspension', __( 'Lift a member\'s suspension.', 'wb-listora' ) ),
 			'moderate-listings'       => array( 'POST', '/listings/bulk-moderate', __( 'Approve, reject, feature or trash listings by id.', 'wb-listora' ), 'destroy' ),
 			'list-claims'             => array( 'GET', '/claims', __( 'List ownership claims.', 'wb-listora' ) ),
 			'decide-claim'            => array( 'PUT', '/claims/{id}', __( 'Approve or reject a claim. Can transfer the listing and send email.', 'wb-listora' ) ),
@@ -166,6 +172,7 @@ class Abilities {
 					},
 					'meta'                => array(
 						'show_in_rest' => true,
+						'mcp'          => array( 'public' => self::is_mcp_public( $name, $read ) ),
 						'annotations'  => array(
 							'readonly'    => $read,
 							'destructive' => 'DELETE' === $method || 'destroy' === $flag,
@@ -175,6 +182,33 @@ class Abilities {
 				)
 			);
 		}
+	}
+
+	/**
+	 * Whether an MCP connector is offered this ability: reading and moderation.
+	 *
+	 * Member writes and anything that moves money stay off, and so do reads that
+	 * return keys, addresses of outgoing hooks, tax details or visitor IPs.
+	 *
+	 * @param string $name Ability name without the namespace.
+	 * @param bool   $read Whether it changes nothing.
+	 * @return bool
+	 */
+	private static function is_mcp_public( string $name, bool $read ): bool {
+		$private    = array( 'get-settings', 'get-notification-log', 'get-billing-details', 'list-webhooks', 'list-webhook-deliveries', 'get-audit-log', 'get-receipt' );
+		$moderation = array( 'moderate-listings', 'decide-claim', 'update-review', 'delete-review', 'clear-listing-reports', 'suspend-member', 'reinstate-member' );
+		$public     = $read ? ! in_array( $name, $private, true ) : in_array( $name, $moderation, true );
+
+		/**
+		 * Filters whether an MCP connector is offered a Listora ability. The
+		 * ability's own permission check applies either way.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool   $public Default: reads without sensitive data, and moderation.
+		 * @param string $name   Ability name without the namespace.
+		 */
+		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );
 	}
 
 	/**

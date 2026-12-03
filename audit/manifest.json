@@ -35,6 +35,12 @@
   "rest": {
     "namespace": "listora/v1",
     "endpoints": [
+      {"route": "/listora/v1/reviews", "methods": ["GET"], "handler": "Moderation_Controller::get_review_queue", "permission": "moderate_listora_reviews", "purpose": "Site-wide review queue: status, reported, rating, reply, search; paged"},
+      {"route": "/listora/v1/listings/reports", "methods": ["GET"], "handler": "Moderation_Controller::get_listing_reports", "permission": "edit_others_listora_listings", "purpose": "Reported listings with their reports; paged"},
+      {"route": "/listora/v1/listings/(?P<id>[\\d]+)/reports", "methods": ["DELETE"], "handler": "Moderation_Controller::clear_listing_reports", "permission": "edit_others_listora_listings + edit_post", "purpose": "Clear the reports on a listing"},
+      {"route": "/listora/v1/members/suspended", "methods": ["GET"], "handler": "Moderation_Controller::get_suspended", "permission": "User_Moderation::can_moderate", "purpose": "Suspended members with reason and date; paged"},
+      {"route": "/listora/v1/members/(?P<user_id>[\\d]+)/suspension", "methods": ["POST"], "handler": "Moderation_Controller::suspend", "permission": "User_Moderation::can_moderate + can_target", "purpose": "Suspend a member"},
+      {"route": "/listora/v1/members/(?P<user_id>[\\d]+)/suspension", "methods": ["DELETE"], "handler": "Moderation_Controller::reinstate", "permission": "User_Moderation::can_moderate + can_target", "purpose": "Reinstate a member"},
       {
         "route": "/listora/v1/listings",
         "methods": [

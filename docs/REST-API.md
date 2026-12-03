@@ -138,6 +138,16 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 `features[]`, `min_rating`, `sort`, `page`, `per_page`, `date_filter`,
 `date_from`, `date_to`.
 
+### Moderation
+
+| Method | Path | Purpose | Auth |
+|---|---|---|---|
+| GET | `/reviews` | Review queue (`status`, `reported`, `rating`, `reply`, `search`) | review moderator |
+| GET | `/listings/reports` | Reported listings and their reports | listing staff |
+| DELETE | `/listings/{id}/reports` | Clear a listing's reports | listing staff |
+| GET | `/members/suspended` | Suspended members | review moderator |
+| POST, DELETE | `/members/{user_id}/suspension` | Suspend or reinstate a member | review moderator |
+
 ### Reviews
 
 | Method | Path | Purpose | Auth |

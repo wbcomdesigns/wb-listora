@@ -763,6 +763,7 @@ final class Plugin {
 			new REST\Import_Export_Controller(),
 			new REST\Services_Controller(),
 			new REST\Leads_Controller(),
+			new REST\Moderation_Controller(),
 			new REST\Media_Controller(),
 			// Self-serve account lifecycle: POST /me/deactivate, POST
 			// /me/reactivate, DELETE /me. Apple App Store Guideline 5.1.1(v)
