@@ -118,7 +118,8 @@ class JsonImporterTest extends WP_UnitTestCase {
 		$posts = get_posts(
 			array(
 				'post_type'   => 'listora_listing',
-				'post_status' => 'publish',
+				// A row missing a required field is kept as a draft.
+				'post_status' => 'any',
 				'numberposts' => 10,
 			)
 		);

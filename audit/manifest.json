@@ -1659,7 +1659,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/listing-card/card.php:66",
+      "where": "templates/blocks/listing-card/card.php:83",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },

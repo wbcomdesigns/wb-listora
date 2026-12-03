@@ -759,7 +759,7 @@ class Assets {
 						'selectJsonFile'       => __( 'Please select a JSON file first.', 'wb-listora' ),
 						'invalidJson'          => __( 'Invalid JSON file.', 'wb-listora' ),
 						'replaceTitle'         => __( 'Replace current settings?', 'wb-listora' ),
-						'replaceMessage'       => __( 'Your current settings will be overwritten with values from the imported file.', 'wb-listora' ),
+						'replaceMessage'       => __( 'Settings in the file will replace your current ones. Anything the file does not include stays as it is.', 'wb-listora' ),
 						'replaceConfirm'       => __( 'Replace settings', 'wb-listora' ),
 						'migStarting'          => __( 'Starting...', 'wb-listora' ),
 						'migMigrating'         => __( 'Migrating...', 'wb-listora' ),

@@ -320,7 +320,7 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_after_card` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card.php:68` | - |
+| `wb_listora_after_card` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card.php:83` | - |
 | `wb_listora_after_card_actions` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card-actions.php:41` | - |
 | `wb_listora_after_card_content` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card-content.php:166` | - |
 | `wb_listora_after_categories_grid` | action | mixed($attributes) $attributes | `blocks/listing-categories/render.php:203` | - |

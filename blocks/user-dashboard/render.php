@@ -1096,7 +1096,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'reviews_received_page'  => $reviews_received_page,
 				'reviews_received_total' => $reviews_received_total,
 				'reviews_received_pages' => $reviews_received_pages,
-				'review_share'           => \WBListora\Core\Review_Share::card_data( $user_id ),
+				'review_share'           => \WBListora\Core\Review_Share::card_data( $user_id, $dashboard_type_args ),
 			);
 			$reviews_view_data['view_data'] = $reviews_view_data;
 			wb_listora_get_template( 'blocks/user-dashboard/tab-reviews.php', $reviews_view_data );

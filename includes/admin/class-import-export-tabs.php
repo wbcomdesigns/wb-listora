@@ -69,7 +69,7 @@ class Import_Export_Tabs {
 							<span class="listora-impex__card-icon"><i data-lucide="upload"></i></span>
 							<h4 class="listora-impex__card-title"><?php esc_html_e( 'Import Settings', 'wb-listora' ); ?></h4>
 						</div>
-						<p class="listora-impex__card-desc"><?php esc_html_e( 'Upload a JSON file to replace current settings. Only files from this plugin version.', 'wb-listora' ); ?></p>
+						<p class="listora-impex__card-desc"><?php esc_html_e( 'Upload a JSON file. Settings in the file replace your current ones; anything it does not include stays as it is.', 'wb-listora' ); ?></p>
 						<div class="listora-impex__field">
 							<input type="file" id="listora-import-file" accept=".json" />
 						</div>

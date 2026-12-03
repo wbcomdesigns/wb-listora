@@ -55,7 +55,10 @@ class MemberMediaTest extends WP_UnitTestCase {
 		remove_role( 'listora_none' );
 		add_role( 'listora_none', 'None', array( 'read' => true ) );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'listora_none' ) ) );
+		// Any member may submit unless the site keeps submission to the ticked roles.
+		add_filter( 'wb_listora_any_member_can_submit', '__return_false' );
 		$this->assertSame( 403, rest_do_request( $request )->get_status() );
+		remove_filter( 'wb_listora_any_member_can_submit', '__return_false' );
 		remove_role( 'listora_none' );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );

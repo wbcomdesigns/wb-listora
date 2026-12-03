@@ -136,9 +136,12 @@ class UninstallTest extends WP_UnitTestCase {
 				),
 			)
 		);
-		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		// Only a file the owner uploaded for the listing goes with it.
+		$owner   = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $owner ) );
 		wp_set_object_terms( $listing, 'qa-boat', 'listora_listing_type' );
-		$file = self::factory()->attachment->create( array( 'post_mime_type' => 'application/pdf', 'file' => 'brochure.pdf' ) );
+		$file = self::factory()->attachment->create( array( 'post_mime_type' => 'application/pdf', 'file' => 'brochure.pdf', 'post_author' => $owner ) );
+		update_post_meta( $file, \WBListora\Plugin::MEMBER_MEDIA_META, 1 );
 		update_post_meta( $listing, '_listora_brochure', $file );
 		restore_current_blog();
 

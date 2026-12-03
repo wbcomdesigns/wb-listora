@@ -66,19 +66,19 @@ class Review_Share {
 	/**
 	 * Everything the dashboard card needs, one entry per published listing.
 	 *
-	 * @param int $user_id Owner.
+	 * @param int                  $user_id   Owner.
+	 * @param array<string, mixed> $type_args Query args of a dashboard pinned to one listing type.
 	 * @return array<int, array{title: string, url: string, qr: string, print: string, stats: string}> Empty when reviews are off or the member owns no published listing.
 	 */
-	public static function card_data( int $user_id ): array {
+	public static function card_data( int $user_id, array $type_args = array() ): array {
 		if ( ! $user_id || ! wb_listora_feature_enabled( 'reviews' ) ) {
 			return array();
 		}
-		$ids = get_posts(
-			array(
+		$posts = get_posts(
+			$type_args + array(
 				'post_type'              => 'listora_listing',
 				'post_status'            => 'publish',
 				'author'                 => $user_id,
-				'fields'                 => 'ids',
 				'posts_per_page'         => self::MAX_LISTINGS,
 				'orderby'                => 'date',
 				'order'                  => 'DESC',
@@ -86,13 +86,13 @@ class Review_Share {
 				'update_post_term_cache' => false,
 			)
 		);
+		$ids   = array_map( 'intval', wp_list_pluck( $posts, 'ID' ) );
 		if ( ! $ids ) {
 			return array();
 		}
 		$ratings = Listing_Data::get_rating_summaries( $ids );
 		$out     = array();
 		foreach ( $ids as $id ) {
-			$id    = (int) $id;
 			$count = $ratings[ $id ]['review_count'];
 			$stats = $count
 				/* translators: 1: number of reviews, 2: average rating, e.g. 4.5. */

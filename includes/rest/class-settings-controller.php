@@ -864,12 +864,13 @@ class Settings_Controller extends WP_REST_Controller {
 		$defaults = wb_listora_get_default_settings();
 		$stored   = (array) get_option( 'wb_listora_settings', array() );
 		$choices  = \WBListora\Admin\Settings_Page::allowed_choices();
-		$clean    = array();
+		// Start from what the site has: the file changes what it includes and nothing else.
+		$clean = $stored;
 
 		// Only import keys that exist in defaults (type-safe).
 		foreach ( $defaults as $key => $default ) {
 			if ( ! array_key_exists( $key, $imported ) ) {
-				$clean[ $key ] = $default;
+				$clean[ $key ] = $stored[ $key ] ?? $default;
 				continue;
 			}
 
