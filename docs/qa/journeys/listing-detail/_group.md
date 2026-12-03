@@ -7,6 +7,8 @@ site_profile: required
 ---
 # Listing detail: what an agent checks here
 
+> Since 2.1.3 the listing action row is Contact owner, Directions, Save, Share and **More**; Claim, Report and Add to Compare are inside More (`.listora-detail__more`). See runbook D.listing-actions.
+
 ## Scope
 Covers the page rendered by the Listing Detail block (`blocks/listing-detail/render.php`, `templates/blocks/listing-detail/gallery.php`, `tabs.php`, `sidebar.php`) on `$SITE_URL/listing/{listing}/`, its IAPI actions in `src/interactivity/store.js` (`switchTab`, `toggleFavorite`, `shareDialog`, `openLightbox`, `openReportModal`, `submitReport`, `showClaimModal`, `submitClaim`, `featureListing`, `toggleServiceDesc`) and the `/listings/{id}/detail` REST payload that carries the same field values.
 

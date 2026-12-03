@@ -1891,7 +1891,9 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				return;
 			}
 			state.activeModal = name;
-			state._modalTrigger = document.activeElement || null;
+			// A button inside the listing's "More" menu is hidden once the menu closes: return focus to "More".
+			const trigger = document.activeElement || null;
+			state._modalTrigger = trigger?.closest?.( '.listora-detail__more' )?.querySelector( 'summary' ) || trigger;
 			document.body.style.overflow = 'hidden';
 
 			// Trap Tab inside the dialog.

@@ -340,7 +340,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_card_view_data` | filter | mixed($card_data) $card_data, int $post_id, WP_Post\|int $post | `includes/class-template-helpers.php:1436` | - |
 | `wb_listora_category_card_data` | filter | array, mixed($cat) $cat | `templates/blocks/listing-categories/categories.php:78` | - |
 | `wb_listora_dashboard_period_cards` | filter | array $cards | `includes/admin/class-admin.php:1450` | `wb-listora-pro` |
-| `wb_listora_detail_actions` | action | int $post_id | `blocks/listing-detail/render.php:613` | `wb-listora-pro` |
+| `wb_listora_detail_actions` | action | int $post_id | `blocks/listing-detail/render.php:613` | - |
+| `wb_listora_detail_more_actions` | action | int $post_id | `blocks/listing-detail/render.php` | `wb-listora-pro` |
 | `wb_listora_detail_main_end` | action | int $post_id, string $type_slug | `blocks/listing-detail/render.php:776` | - |
 | `wb_listora_detail_owner_bar_actions` | action | mixed $breadcrumbs, mixed $i, mixed $crumb | `blocks/listing-detail/render.php:418` | - |
 | `wb_listora_detail_tabs_view_data` | filter | mixed($tabs_view_data) $tabs_view_data, int $post_id | `blocks/listing-detail/render.php:762` | - |

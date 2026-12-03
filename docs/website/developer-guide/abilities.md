@@ -13,7 +13,7 @@ Since 2.1.3 Listora registers WordPress Abilities in the `listora` category, so 
 
 ## MCP connectors
 
-An ability marked `meta.mcp.public` is offered to MCP connectors. Listora marks reading and moderation abilities. Member writes and anything that spends, adds or refunds credits are not marked, and neither are reads that return keys, webhook addresses, billing details, the audit log, the email log or receipts. The permission check applies either way.
+An ability marked `meta.mcp.public` is offered to MCP connectors. Listora marks reading and moderation abilities. Other member changes and anything that spends, adds or refunds credits are not marked (editing and deleting a review are, as moderation; a member can run those on their own review), and neither are reads that return keys, webhook addresses, billing details, the audit log, the email log or receipts. The permission check applies either way.
 
 ```php
 // Keep suspension out of MCP on this site.

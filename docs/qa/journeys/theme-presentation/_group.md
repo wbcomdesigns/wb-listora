@@ -7,6 +7,8 @@ site_profile: required
 ---
 # Theme presentation: what an agent checks here
 
+> Since 2.1.3 the listing action row is Contact owner, Directions, Save, Share and **More**; Claim, Report and Add to Compare are inside More (`.listora-detail__more`). See runbook D.listing-actions.
+
 ## Scope
 Covers how Listora CSS is delivered and how it looks across themes, colour modes, widths and RTL: linked layered sheets, `@layer listora` / `listora-overrides`, theme isolation and opt-out, brand colour and AA text contrast, `color-scheme` on native controls, 40px tap targets, the overlay inventory (open, fit, close, focus trap), RTL twin files, versioned block styles.
 Does NOT cover: the content or flow inside an overlay (listing-detail owns Claim/Report/Login behaviour, reviews owns report-a-review, dashboard-account owns Renew/Services, browse-blocks owns quick view and the Pro buttons); Pro-owned button and empty-state rules (Pro `_group.md`); map tiles (map); wp-admin screen layout beyond the overlays and the admin 34px floor (admin-listings, settings-setup).

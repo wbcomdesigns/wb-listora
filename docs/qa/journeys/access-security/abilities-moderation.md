@@ -17,7 +17,7 @@ themes: []
 # An assistant can moderate end to end, and only moderate
 
 ## Why
-The owner's assistant finds what needs attention and acts on it. It must never do more than the signed-in user, and an MCP connector is offered no member write and nothing that moves credits.
+The owner's assistant finds what needs attention and acts on it. It must never do more than the signed-in user, and an MCP connector is offered moderation writes only (review edit and delete among them, which a member can also run on their own review) and nothing that moves credits.
 
 ## Steps
 
