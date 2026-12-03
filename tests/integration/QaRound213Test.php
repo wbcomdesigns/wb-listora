@@ -63,4 +63,23 @@ class QaRound213Test extends WP_UnitTestCase {
 		$this->assertLessThanOrEqual( 21, mb_strlen( get_the_excerpt( $id ) ) );
 		remove_filter( 'wb_listora_plan_entitlements', $limit );
 	}
+
+	public function test_a_card_without_a_photo_wears_its_type() {
+		$id    = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		$types = \WBListora\Core\Listing_Type_Registry::instance()->get_all();
+		wp_set_object_terms( $id, reset( $types )->get_slug(), 'listora_listing_type' );
+		$data = wb_listora_prepare_card_data( $id );
+		$this->assertNotEmpty( $data['type']['icon'] );
+
+		$html = do_blocks( '<!-- wp:listora/listing-card {"listingId":' . $id . '} /-->' );
+		$this->assertStringContainsString( 'listora-card__media--blank', $html );
+		$this->assertStringNotContainsString( 'itemprop="image"', $html );
+
+		$own = static function () {
+			return 'http://example.org/own-placeholder.png';
+		};
+		add_filter( 'wb_listora_placeholder_url', $own );
+		$this->assertStringNotContainsString( 'listora-card__media--blank', do_blocks( '<!-- wp:listora/listing-card {"listingId":' . $id . '} /-->' ), 'A site\'s own placeholder is kept.' );
+		remove_filter( 'wb_listora_placeholder_url', $own );
+	}
 }

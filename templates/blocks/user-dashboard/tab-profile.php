@@ -126,8 +126,18 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 		</div>
 
 		<?php if ( ! empty( $listora_platforms ) ) : ?>
-		<div class="listora-dashboard__profile-section">
-			<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Social Links', 'wb-listora' ); ?></h3>
+			<?php
+			// The occasional parts fold to one row each; their fields still submit with the form.
+			/* translators: 1: filled links, 2: all links. */
+			$listora_added = __( '%1$s of %2$s added', 'wb-listora' );
+			$listora_set   = count( array_filter( array_intersect_key( $listora_social_links, $listora_platforms ) ) );
+			?>
+		<details class="listora-dashboard__profile-section listora-dashboard__fold" data-fold-count="<?php echo esc_attr( $listora_added ); ?>">
+			<summary>
+				<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Social Links', 'wb-listora' ); ?></h3>
+				<span class="listora-dashboard__fold-state"><?php echo esc_html( sprintf( $listora_added, number_format_i18n( $listora_set ), number_format_i18n( count( $listora_platforms ) ) ) ); ?></span>
+				<svg class="listora-dashboard__fold-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+			</summary>
 			<p class="listora-dashboard__section-desc"><?php esc_html_e( 'Optional. Add the links you want on your public profile.', 'wb-listora' ); ?></p>
 			<div class="listora-dashboard__profile-grid">
 				<?php
@@ -150,18 +160,31 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 					</div>
 				<?php endforeach; ?>
 			</div>
-		</div>
+		</details>
 		<?php endif; ?>
 
-		<div class="listora-dashboard__profile-section">
-			<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Email Notifications', 'wb-listora' ); ?></h3>
+		<?php
+		$listora_events = \WBListora\REST\Dashboard_Controller::member_notification_events();
+		$listora_on     = 0;
+		foreach ( array_keys( $listora_events ) as $listora_event ) {
+			$listora_on += '0' === get_user_meta( $user_id, '_listora_notify_' . $listora_event, true ) ? 0 : 1;
+		}
+		/* translators: 1: switches on, 2: all switches. */
+		$listora_on_label = __( '%1$s of %2$s on', 'wb-listora' );
+		?>
+		<details id="listora-notifications" class="listora-dashboard__profile-section listora-dashboard__fold" data-fold-count="<?php echo esc_attr( $listora_on_label ); ?>">
+			<summary>
+				<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Email Notifications', 'wb-listora' ); ?></h3>
+				<span class="listora-dashboard__fold-state"><?php echo esc_html( sprintf( $listora_on_label, number_format_i18n( $listora_on ), number_format_i18n( count( $listora_events ) ) ) ); ?></span>
+				<svg class="listora-dashboard__fold-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+			</summary>
 
 			<?php
 			/*
 			 * Grouped by the event key's prefix, so a Pro event added through
 			 * the filter lands in the right group without a second registry.
 			 */
-			$notification_events   = \WBListora\REST\Dashboard_Controller::member_notification_events();
+			$notification_events   = $listora_events;
 			$notification_groups   = array(
 				'listing'  => __( 'My listings', 'wb-listora' ),
 				'draft'    => __( 'My listings', 'wb-listora' ),
@@ -205,7 +228,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 				<?php endforeach; ?>
 			</fieldset>
 			<?php endforeach; ?>
-		</div>
+		</details>
 
 	<?php
 	/*
@@ -228,8 +251,12 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 	}
 	?>
 	<?php // Namespace must match the store: `listora/directory`, not `listora`. ?>
-	<div class="listora-dashboard__section listora-dashboard__blocked" data-wp-interactive="listora/directory">
-		<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Blocked Members', 'wb-listora' ); ?></h3>
+	<details class="listora-dashboard__section listora-dashboard__blocked listora-dashboard__fold" data-wp-interactive="listora/directory">
+		<summary>
+			<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Blocked Members', 'wb-listora' ); ?></h3>
+			<span class="listora-dashboard__fold-state" data-none="<?php esc_attr_e( 'None', 'wb-listora' ); ?>"><?php echo esc_html( $listora_blocked ? number_format_i18n( count( $listora_blocked ) ) : __( 'None', 'wb-listora' ) ); ?></span>
+			<svg class="listora-dashboard__fold-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+		</summary>
 		<p class="listora-dashboard__section-desc">
 			<?php esc_html_e( 'You will not see their reviews, and they cannot contact you. Blocking works in both directions.', 'wb-listora' ); ?>
 		</p>
@@ -287,7 +314,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
-	</div>
+	</details>
 
 		<div class="listora-dashboard__profile-actions">
 			<button type="submit" name="listora_update_profile" class="listora-btn listora-btn--primary">

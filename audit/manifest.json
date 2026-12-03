@@ -1692,7 +1692,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/listing-card/card-image.php:100",
+      "where": "templates/blocks/listing-card/card-image.php:110",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -1865,7 +1865,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/user-dashboard/tab-profile.php:298",
+      "where": "templates/blocks/user-dashboard/tab-profile.php:327",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2666,7 +2666,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/listing-card/card-image.php:42",
+      "where": "templates/blocks/listing-card/card-image.php:47",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },

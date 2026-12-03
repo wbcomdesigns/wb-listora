@@ -2158,7 +2158,11 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				// server-computed figure left to go stale.
 				if ( row ) {
 					const list = row.parentElement;
+					const fold = list.closest( '.listora-dashboard__fold' )?.querySelector( '.listora-dashboard__fold-state' );
 					row.remove();
+					if ( fold ) {
+						fold.textContent = list.children.length || fold.dataset.none;
+					}
 
 					// Unblocking the LAST member: show the server-rendered empty state.
 					if ( list && ! list.children.length ) {

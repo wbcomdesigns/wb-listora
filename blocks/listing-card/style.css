@@ -543,3 +543,22 @@
 	flex: 0 0 auto;
 }
 
+
+/* A listing with no photo wears its type: tint and icon instead of a grey box. */
+.listora-card__media--blank .listora-card__image-link {
+	position: relative;
+	background: color-mix(in srgb, var(--listora-blank-color, var(--listora-primary)) 12%, var(--listora-bg-elevated));
+}
+
+.listora-card__media--blank .listora-card__image {
+	visibility: hidden;
+}
+
+.listora-card__blank-icon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--listora-blank-color, var(--listora-primary));
+}

@@ -1567,7 +1567,7 @@ class Notifications {
 		// when the recipient isn't a known user (or the event isn't
 		// marketing), fall back to the dashboard preferences page.
 		$dashboard_url   = function_exists( 'wb_listora_get_dashboard_url' )
-			? wb_listora_get_dashboard_url( 'profile' )
+			? add_query_arg( 'tab', 'profile', wb_listora_get_dashboard_url() ) . '#listora-notifications'
 			: home_url( '/' );
 		$unsubscribe_url = $dashboard_url;
 		if ( $is_marketing && class_exists( '\\WBListora\\REST\\Unsubscribe_Controller' ) ) {

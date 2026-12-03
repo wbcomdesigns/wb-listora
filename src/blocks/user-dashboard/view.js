@@ -189,6 +189,32 @@ store( 'listora/directory', {
 			const dashboard = document.querySelector( '.listora-dashboard' );
 			if ( ! dashboard ) return;
 
+			// Folded profile parts: keep each row's summary current, open a part holding a field
+			// the browser refuses, and open the part a link points at (#listora-notifications).
+			const recount = ( event ) => {
+				const fold = event.target.closest?.( '.listora-dashboard__fold[data-fold-count]' );
+				if ( ! fold ) return;
+				const fields = [ ...fold.querySelectorAll( 'input' ) ];
+				const used = fields.filter( ( f ) => ( 'checkbox' === f.type ? f.checked : f.value.trim() ) ).length;
+				fold.querySelector( '.listora-dashboard__fold-state' ).textContent = fold.dataset.foldCount
+					.replace( '%1$s', used )
+					.replace( '%2$s', fields.length );
+			};
+			dashboard.addEventListener( 'change', recount );
+			dashboard.addEventListener(
+				'invalid',
+				( event ) => {
+					const fold = event.target.closest( '.listora-dashboard__fold' );
+					if ( fold ) fold.open = true;
+				},
+				true
+			);
+			const linked = window.location.hash.startsWith( '#listora-' ) && document.getElementById( window.location.hash.slice( 1 ) );
+			if ( linked && linked.classList.contains( 'listora-dashboard__fold' ) ) {
+				linked.open = true;
+				window.setTimeout( () => linked.scrollIntoView( { block: 'start' } ), 300 );
+			}
+
 			// Restore tab from URL — `?tab=...` query first (the
 			// post-reply submitReply redirect path, the share-a-link
 			// path), falling back to `#hash` for legacy bookmarks.

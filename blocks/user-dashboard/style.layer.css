@@ -2925,4 +2925,49 @@
 .listora-dashboard__review-row {
 	scroll-margin-block-start: 7rem;
 }
+
+/* Profile: social links, email switches and blocked members fold to one row each. */
+.listora-dashboard__fold > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--listora-space-3);
+	min-height: 44px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.listora-dashboard__fold > summary::-webkit-details-marker {
+	display: none;
+}
+
+.listora-dashboard__fold > summary .listora-dashboard__section-title {
+	margin: 0;
+}
+
+.listora-dashboard__fold-state {
+	margin-inline-start: auto;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+.listora-dashboard__fold-chevron {
+	flex: 0 0 18px;
+}
+
+.listora-dashboard__fold[open] > summary {
+	margin-block-end: var(--listora-space-3);
+}
+
+.listora-dashboard__fold[open] > summary .listora-dashboard__fold-chevron {
+	transform: rotate(180deg);
+}
+
+.listora-dashboard__profile-section.listora-dashboard__fold,
+.listora-dashboard__section.listora-dashboard__fold {
+	padding-block: var(--listora-space-2);
+}
+
+#listora-notifications {
+	scroll-margin-block-start: 7rem;
+}
 }
