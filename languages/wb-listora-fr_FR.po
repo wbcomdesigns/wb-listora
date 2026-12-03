@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T13:58:56+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:41:20+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -662,7 +662,7 @@ msgstr "Aperçu"
 #: blocks/user-dashboard/render.php:41
 #: includes/admin/class-health-check.php:455
 #: includes/admin/class-setup-wizard.php:712
-#: includes/page-registry-helpers.php:357
+#: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr "Mon tableau de bord"
 
@@ -701,7 +701,7 @@ msgstr "Bonjour, %s !"
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:39
 #: includes/admin/class-setup-wizard.php:707
-#: includes/page-registry-helpers.php:342
+#: includes/page-registry-helpers.php:346
 msgid "Add Listing"
 msgstr "Ajouter une annonce"
 
@@ -1238,7 +1238,7 @@ msgstr "Démarrer la configuration"
 #: includes/admin/class-admin.php:756 includes/admin/class-admin.php:1128
 #: includes/admin/class-admin.php:1148
 #: includes/admin/class-pro-promotion.php:925
-#: includes/page-registry-helpers.php:255
+#: includes/page-registry-helpers.php:258
 msgid "Dismiss"
 msgstr "Ignorer"
 
@@ -3762,7 +3762,7 @@ msgstr ""
 
 #: includes/admin/class-health-check.php:447
 #: includes/admin/class-settings-page.php:442
-#: includes/page-registry-helpers.php:327
+#: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
 msgstr "Répertoire"
@@ -4155,35 +4155,29 @@ msgid "a former user"
 msgstr "un ancien utilisateur"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Reply to %s"
 msgstr "Répondre à %s"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Send another reply to %s"
 msgstr "Envoyer une autre réponse à %s"
 
 #. translators: 1: listing title, 2: site name, 3: visitor name.
-#: includes/admin/class-leads-page.php:333
+#: includes/admin/class-leads-page.php:332
 #, php-format
 msgid ""
-"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it goes to the "
-"listing owner's email."
+"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it comes to your"
+" email, so they will see your email address."
 msgstr ""
-"Envoyé depuis votre site en tant que \"%1$s via %2$s\". Lorsque %3$s répond, "
-"la réponse arrive à l’adresse e-mail du propriétaire de l’annonce."
+"Envoyé depuis votre site sous le nom « %1$s via %2$s ». La réponse de %3$s "
+"arrivera dans votre messagerie : cette personne verra donc votre adresse "
+"e-mail."
 
-#: includes/admin/class-leads-page.php:334
-msgid ""
-"This listing has no owner account, so answers come back to the site address."
-msgstr ""
-"Cette annonce n’a pas de compte propriétaire, les réponses reviennent donc à "
-"l’adresse du site."
-
-#: includes/admin/class-leads-page.php:335
+#: includes/admin/class-leads-page.php:333
 #: templates/blocks/user-dashboard/tab-leads.php:90
 msgid "Send reply"
 msgstr "Envoyer la réponse"
@@ -7013,17 +7007,17 @@ msgid "Directory Home"
 msgstr "Accueil du répertoire"
 
 #: includes/admin/class-setup-wizard.php:731
-#: includes/page-registry-helpers.php:379
+#: includes/page-registry-helpers.php:383
 msgid "Browse Categories"
 msgstr "Parcourir les catégories"
 
 #: includes/admin/class-setup-wizard.php:732
-#: includes/page-registry-helpers.php:394
+#: includes/page-registry-helpers.php:398
 msgid "Featured Listings"
 msgstr "Annonces en vedette"
 
 #: includes/admin/class-setup-wizard.php:733
-#: includes/page-registry-helpers.php:409
+#: includes/page-registry-helpers.php:413
 msgid "Events Calendar"
 msgstr "Calendrier des événements"
 
@@ -14000,13 +13994,13 @@ msgid "Media galleries and DMs around your listings."
 msgstr "Galeries de médias et messages directs autour de vos annonces."
 
 #. translators: %s: product name (white-label aware).
-#: includes/page-registry-helpers.php:246
+#: includes/page-registry-helpers.php:249
 #, php-format
 msgid "%s is set up."
 msgstr "%s est configuré."
 
 #. translators: %d: number of Listora pages
-#: includes/page-registry-helpers.php:250
+#: includes/page-registry-helpers.php:253
 #, php-format
 msgid "%d page is mapped - review or remap on Settings > General > Pages."
 msgid_plural ""
@@ -14018,21 +14012,21 @@ msgstr[1] ""
 "%d pages sont associées : vérifiez-les ou réassociez-les dans Réglages > "
 "Général > Pages."
 
-#: includes/page-registry-helpers.php:254
+#: includes/page-registry-helpers.php:257
 msgid "Review pages"
 msgstr "Examiner les pages"
 
-#: includes/page-registry-helpers.php:334
+#: includes/page-registry-helpers.php:338
 msgid "Public directory landing page - search, map, and listing grid."
 msgstr ""
 "Page d'accueil du répertoire public - recherche, carte et grille d'annonces."
 
-#: includes/page-registry-helpers.php:349
+#: includes/page-registry-helpers.php:353
 msgid "Frontend listing submission wizard for end users."
 msgstr ""
 "Assistant de soumission d'annonces frontend pour les utilisateurs finaux."
 
-#: includes/page-registry-helpers.php:364
+#: includes/page-registry-helpers.php:368
 msgid ""
 "Logged-in user dashboard - listings, reviews, favorites, credits, and profile"
 " tabs."
@@ -14040,15 +14034,15 @@ msgstr ""
 "Tableau de bord utilisateur connecté - annonces, avis, favoris, crédits et "
 "onglets de profil."
 
-#: includes/page-registry-helpers.php:386
+#: includes/page-registry-helpers.php:390
 msgid "Browse the directory by category."
 msgstr "Parcourir l'annuaire par catégorie."
 
-#: includes/page-registry-helpers.php:401
+#: includes/page-registry-helpers.php:405
 msgid "Showcase of featured listings."
 msgstr "Vitrine des annonces en vedette."
 
-#: includes/page-registry-helpers.php:416
+#: includes/page-registry-helpers.php:420
 msgid "Calendar view of listings with dates."
 msgstr "Affichage calendrier des annonces avec leurs dates."
 
@@ -14151,19 +14145,19 @@ msgstr "Collection"
 msgid "%s Favorites"
 msgstr "Favoris de %s"
 
-#: includes/query-helpers.php:177
+#: includes/query-helpers.php:191
 #: includes/rest/class-reviews-controller.php:1193
 #: includes/rest/class-reviews-controller.php:1274
 msgid "Review not found."
 msgstr "Avis introuvable."
 
-#: includes/query-helpers.php:180
+#: includes/query-helpers.php:194
 #: includes/rest/class-reviews-controller.php:1121
 #: includes/rest/class-reviews-controller.php:1140
 msgid "Reviews are currently disabled on this site."
 msgstr "Les avis sont actuellement désactivés sur ce site."
 
-#: includes/query-helpers.php:183
+#: includes/query-helpers.php:197
 msgid "This review is not published yet."
 msgstr "Cet avis n'est pas encore publié."
 

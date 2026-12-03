@@ -10,12 +10,12 @@ Insert a Categories block on any page to give visitors a beautiful, image-and-ic
 
 A directory homepage often needs a "browse" surface in addition to a search surface. The Categories block is that - a row or grid of category tiles that visitors click to jump into a pre-filtered listing view.
 
-Each tile shows:
+Each category is a compact row: the icon, then the name over one line with the listing count and the listing type that uses the category most. A category with an image keeps a taller picture card.
 
 - **The category icon** (Lucide icon, configurable per category in the admin)
 - **The category name** (taxonomy term)
-- **A colored tint** sourced from the category's `--cat-color` (set per term in the admin) - tile background is a soft 10% tint of the color; on hover the tile lifts with a `-2px` translate and a primary border (matches the modernized card surface).
-- **The listing count** in that category - server-rendered so accurate at page load. Tiles are ordered by that count, busiest first.
+- **A colored tint** behind the icon, from the category's color (set per term in the admin). The row is flat until hovered, then lifts.
+- **The listing count** in that category, rendered on the server. Categories are ordered by that count, busiest first.
 - **An empty-state path** - when a tile has zero listings, it links to the directory home instead of an empty results page.
 
 Hook surface for developers:

@@ -25,11 +25,13 @@ The User Dashboard gives listing owners a self-service frontend panel to manage 
 
 ### For end users (visitor/user-facing)
 
-Log in and go to the Dashboard page. The navigation on the left (a row of tabs on small screens) is grouped:
+Log in and go to the Dashboard page. The navigation on the left is grouped as below. On an upright tablet it narrows to a slim rail. On a phone it becomes one row that names the current section; tap it to open the whole list and pick another.
+
+The groups are:
 
 | Group | Tabs |
 |---|---|
-| **Listings** | **Overview**, **My Listings**, **Reviews**, **My Claims** |
+| **Listings** | **Overview**, **My Listings**, **Reviews**, **My Claims**, **Leads** (see [Contact Form](contact-form.md)) |
 | **Marketplace** | **Favorites**, plus Pro tabs such as My Needs |
 | **Account** | **Credits** (when available), **Profile** |
 
@@ -37,14 +39,18 @@ Each item is a real link, so a member can bookmark a tab or open it in a new tab
 
 #### Overview tab
 
-**Next steps** comes first. It lists what the member can act on right now, each as a link that opens the right place:
+**Next steps** comes first. It lists what the member can act on right now, each as a link that opens the right place, such as:
 
 - listings that are paused and need credits to go live
 - listings waiting for the member to verify their email
 - listings awaiting review by the site team
-- expired listings that can be renewed
+- messages waiting for a reply
+- reviews on their listings with no reply
+- listings that expire soon, and expired listings that can be renewed
 - claims awaiting a decision
 - a low credit balance
+
+With nothing waiting, it says **You are all caught up. Nothing is waiting for you.** A member who has nothing yet sees one panel instead, **Add your first listing**, with an **Add Listing** button.
 
 Below it are clickable stat cards:
 
@@ -56,7 +62,9 @@ Below it are clickable stat cards:
 | **Saved** | Favorited listings |
 | **Claims** | Claims made, with how many are pending |
 
-Clicking a card opens the matching tab. When the site limits listings per role, a **Your Listings** panel shows the member's limit and how many they have left.
+Clicking a card opens the matching tab. Below the cards, **Your listings** shows the member's latest listings with **Edit** and **View**, and **Latest reviews** shows the newest reviews on them with a **Reply** link that opens the reply box. Each has **View all**.
+
+ When the site limits listings per role, a **Your Listings** panel shows the member's limit and how many they have left.
 
 #### My Listings tab
 
@@ -71,6 +79,7 @@ Clicking a card opens the matching tab. When the site limits listings per role, 
 
 #### Reviews tab
 
+- **Get more reviews** gives owners a review link and a printable QR card. See [Reviews System](reviews-system.md#get-more-reviews).
 - **Reviews I've Written** lists the member's own reviews. A review that is still waiting is labelled **Awaiting approval**, and one the site team did not publish is labelled **Not published**. Reviews marked as spam are not listed.
 - **Reviews on My Listings** lists reviews left on the member's listings. Click **Reply** to answer one, or **Edit reply** to change an answer. The reply button follows **Settings > Reviews > Enable replies**.
 - The count on the **Reviews** card and tab matches the reviews listed here, and the mobile app shows the same number.
@@ -108,6 +117,7 @@ The tab appears when the site sells credits, and also stays for any member who h
 
 - **Profile photo** shows the member's photo with a **Change photo** button. WordPress draws the photo from Gravatar, or from the community profile when BuddyPress is active, so the button opens whichever one owns it in a new tab. There is no separate upload here.
 - Update display name, email, name, phone (private, never shown on listings), website and bio. Changes apply to the WordPress user account.
+- **Social Links**, **Email Notifications** and **Blocked Members** are folded to one row each, showing how many links are added, how many emails are on and how many members are blocked. Click a row to open it.
 - **Social Links** adds the platforms you want to show.
 - **Email Notifications** has one switch per email, grouped as **My listings**, **Reviews**, **Claims**, **Credits and plans** and **Needs**. Everything is on until the member switches it off. Click **Save Changes** to apply.
 - **Blocked Members** lists members the member has blocked, with an **Unblock** button.

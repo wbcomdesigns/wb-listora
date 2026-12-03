@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T13:58:56+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:41:20+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -641,7 +641,7 @@ msgstr "プレビュー"
 #: blocks/user-dashboard/render.php:41
 #: includes/admin/class-health-check.php:455
 #: includes/admin/class-setup-wizard.php:712
-#: includes/page-registry-helpers.php:357
+#: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr "マイダッシュボード"
 
@@ -680,7 +680,7 @@ msgstr "こんにちは、%sさん！"
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:39
 #: includes/admin/class-setup-wizard.php:707
-#: includes/page-registry-helpers.php:342
+#: includes/page-registry-helpers.php:346
 msgid "Add Listing"
 msgstr "リスティングを追加"
 
@@ -1191,7 +1191,7 @@ msgstr "セットアップを開始"
 #: includes/admin/class-admin.php:756 includes/admin/class-admin.php:1128
 #: includes/admin/class-admin.php:1148
 #: includes/admin/class-pro-promotion.php:925
-#: includes/page-registry-helpers.php:255
+#: includes/page-registry-helpers.php:258
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -3480,7 +3480,7 @@ msgstr "cronフック%1$sがスケジュールされていません。再登録�
 
 #: includes/admin/class-health-check.php:447
 #: includes/admin/class-settings-page.php:442
-#: includes/page-registry-helpers.php:327
+#: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
 msgstr "ディレクトリ"
@@ -3841,31 +3841,27 @@ msgid "a former user"
 msgstr "退会したユーザー"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Reply to %s"
 msgstr "%sさんに返信"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Send another reply to %s"
 msgstr "%sさんに別の返信を送る"
 
 #. translators: 1: listing title, 2: site name, 3: visitor name.
-#: includes/admin/class-leads-page.php:333
+#: includes/admin/class-leads-page.php:332
 #, php-format
 msgid ""
-"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it goes to the "
-"listing owner's email."
-msgstr "サイトから「%1$s via %2$s」として送信されます。%3$sさんが返答すると、掲載オーナーのメールアドレスに届きます。"
+"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it comes to your"
+" email, so they will see your email address."
+msgstr ""
+"サイトから「%1$s via %2$s」として送信されます。%3$sからの返信はあなたのメールに届くため、あなたのメールアドレスが表示されます。"
 
-#: includes/admin/class-leads-page.php:334
-msgid ""
-"This listing has no owner account, so answers come back to the site address."
-msgstr "この掲載にはオーナーのアカウントがないため、返答はサイトのアドレスに届きます。"
-
-#: includes/admin/class-leads-page.php:335
+#: includes/admin/class-leads-page.php:333
 #: templates/blocks/user-dashboard/tab-leads.php:90
 msgid "Send reply"
 msgstr "返信を送信"
@@ -6403,17 +6399,17 @@ msgid "Directory Home"
 msgstr "ディレクトリホーム"
 
 #: includes/admin/class-setup-wizard.php:731
-#: includes/page-registry-helpers.php:379
+#: includes/page-registry-helpers.php:383
 msgid "Browse Categories"
 msgstr "カテゴリーを参照"
 
 #: includes/admin/class-setup-wizard.php:732
-#: includes/page-registry-helpers.php:394
+#: includes/page-registry-helpers.php:398
 msgid "Featured Listings"
 msgstr "注目の掲載"
 
 #: includes/admin/class-setup-wizard.php:733
-#: includes/page-registry-helpers.php:409
+#: includes/page-registry-helpers.php:413
 msgid "Events Calendar"
 msgstr "イベントカレンダー"
 
@@ -13077,46 +13073,46 @@ msgid "Media galleries and DMs around your listings."
 msgstr "リスティングに関するメディアギャラリーとDMです。"
 
 #. translators: %s: product name (white-label aware).
-#: includes/page-registry-helpers.php:246
+#: includes/page-registry-helpers.php:249
 #, php-format
 msgid "%s is set up."
 msgstr "%sのセットアップが完了しています。"
 
 #. translators: %d: number of Listora pages
-#: includes/page-registry-helpers.php:250
+#: includes/page-registry-helpers.php:253
 #, php-format
 msgid "%d page is mapped - review or remap on Settings > General > Pages."
 msgid_plural ""
 "%d pages are mapped - review or remap on Settings > General > Pages."
 msgstr[0] "%dページがマッピングされています。「設定 > 一般 > ページ」で確認または再マッピングしてください。"
 
-#: includes/page-registry-helpers.php:254
+#: includes/page-registry-helpers.php:257
 msgid "Review pages"
 msgstr "ページを確認"
 
-#: includes/page-registry-helpers.php:334
+#: includes/page-registry-helpers.php:338
 msgid "Public directory landing page - search, map, and listing grid."
 msgstr "公開ディレクトリのランディングページ - 検索、地図、リスティンググリッド。"
 
-#: includes/page-registry-helpers.php:349
+#: includes/page-registry-helpers.php:353
 msgid "Frontend listing submission wizard for end users."
 msgstr "エンドユーザー向けのフロントエンドリスティング投稿ウィザードです。"
 
-#: includes/page-registry-helpers.php:364
+#: includes/page-registry-helpers.php:368
 msgid ""
 "Logged-in user dashboard - listings, reviews, favorites, credits, and profile"
 " tabs."
 msgstr "ログインユーザー向けダッシュボード - リスティング、レビュー、お気に入り、クレジット、プロフィールタブ。"
 
-#: includes/page-registry-helpers.php:386
+#: includes/page-registry-helpers.php:390
 msgid "Browse the directory by category."
 msgstr "カテゴリーごとにディレクトリを参照します。"
 
-#: includes/page-registry-helpers.php:401
+#: includes/page-registry-helpers.php:405
 msgid "Showcase of featured listings."
 msgstr "注目の掲載を紹介します。"
 
-#: includes/page-registry-helpers.php:416
+#: includes/page-registry-helpers.php:420
 msgid "Calendar view of listings with dates."
 msgstr "日付付きの掲載をカレンダーで表示します。"
 
@@ -13206,19 +13202,19 @@ msgstr "コレクション"
 msgid "%s Favorites"
 msgstr "%s お気に入り"
 
-#: includes/query-helpers.php:177
+#: includes/query-helpers.php:191
 #: includes/rest/class-reviews-controller.php:1193
 #: includes/rest/class-reviews-controller.php:1274
 msgid "Review not found."
 msgstr "レビューが見つかりません。"
 
-#: includes/query-helpers.php:180
+#: includes/query-helpers.php:194
 #: includes/rest/class-reviews-controller.php:1121
 #: includes/rest/class-reviews-controller.php:1140
 msgid "Reviews are currently disabled on this site."
 msgstr "このサイトでは現在レビュー機能が無効になっています。"
 
-#: includes/query-helpers.php:183
+#: includes/query-helpers.php:197
 msgid "This review is not published yet."
 msgstr "このレビューはまだ公開されていません。"
 

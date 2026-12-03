@@ -34,6 +34,8 @@ Each row shows:
 | **Listing expired** | Listing owner | The listing expires. |
 | **Expiration reminder** | Listing owner | Shortly before the listing expires. |
 | **Listing renewed** | Listing owner | The listing is renewed. |
+| **New message from a visitor** | Listing owner | Someone sends the [contact form](../features/contact-form.md). |
+| **Weekly summary** | Listing owner | Monday morning, after a week with activity. See [Weekly summary](#weekly-summary). |
 | **Draft reminder** | Listing owner | A draft was left unfinished. |
 | **New review received** | Listing owner | Someone reviews the listing. |
 | **Owner replied to review** | Reviewer | The owner answers their review. |
@@ -43,6 +45,17 @@ Each row shows:
 | **Claim approved** | Claimant | Their claim is accepted. |
 | **Claim rejected** | Claimant | Their claim is turned down. |
 | **Verify email to publish** | Submitter | Sent only on the email verification path. |
+
+## Weekly summary
+
+Listing owners get one email on Monday morning (site time) about their published listings. It is on by default.
+
+- It compares the last seven days with the week before: views, leads and new reviews, and contact clicks when they are recorded (WB Listora Pro with Analytics on).
+- It quotes the newest message still waiting for a reply, with a button to answer it in the dashboard.
+- An owner with a single listing that has fewer than 5 photos also gets a tip to add more.
+- A week with no views, clicks, leads or reviews sends nothing.
+
+Switch it off for the whole site with **Weekly summary** in the list. An owner stops it with **Stop weekly emails** in the email, or with **Weekly summary of how my listings did** under **Email Notifications** on their dashboard **Profile** tab.
 
 ## Turn an email off
 
@@ -89,7 +102,7 @@ Every tab saves everything on it with one **Save Changes** button, including the
 
 Members see their own list of emails under **Email Notifications** on the **Profile** tab of their dashboard, grouped as My listings, Reviews, Claims, Credits and plans, and Needs. A member who switches an email off stops getting it. See [User Dashboard](../features/user-dashboard.md).
 
-The nudge emails (**Draft reminder**, **Expiration reminder**, **Helpful-vote milestone** and **Reply reminder**) also carry a one-click unsubscribe link in the footer. The link works without signing in and cannot be forged. Developers can change the list with the `wb_listora_unsubscribable_events` filter.
+The nudge emails (**Draft reminder**, **Expiration reminder**, **Helpful-vote milestone**, **Reply reminder** and **Weekly summary**) also carry a one-click unsubscribe link in the footer. The link works without signing in and cannot be forged. Developers can change the list with the `wb_listora_unsubscribable_events` filter.
 
 ## Listing reports
 

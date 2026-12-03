@@ -74,7 +74,8 @@ From **My Listings**, click **Manage Services** to add, edit, or delete services
 
 - Set **Moderation mode** to **Manual review** for public directories. This prevents spam and low-quality listings from going live automatically.
 - Use **Allowed types** to restrict submissions to specific types. For example, a restaurant directory should only allow the **Restaurant** type.
-- Fields per listing type: the wizard shows the fields of the type chosen in the first step (e.g., a "Cuisines" field only appears for the Restaurant type). Showing or hiding a field by category or by another field's value is not supported.
+- Fields per listing type: the wizard shows the fields of the type chosen in the first step (e.g., a "Cuisines" field only appears for the Restaurant type). A field can also be shown only for chosen categories or answers: set **Show this field only when** in the [Listing Type editor](type-editor.md). A hidden field is not required.
+- Pro pricing plans can limit photos, description length and shown fields. See [Plan limits](pricing-plans.md#plan-limits).
 - The draggable map pin on the address field lets submitters fine-tune their precise location on the map.
 
 ## Common issues

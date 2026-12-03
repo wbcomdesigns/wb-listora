@@ -10,9 +10,10 @@ Submitting a listing requires a signed-in account. Visitors who are not signed i
 
 ## Who can add listings
 
-Tick every role whose members may add listings. Out of the box that is Administrator, Editor, Author, Contributor and Subscriber. Roles that other plugins add show in the same list, so on a shop or marketplace you can tick **Customer** (WooCommerce) or **Vendor** (Dokan and similar). A member with any ticked role can open Add Listing and upload photos. Administrators can always add listings.
+- **Any logged-in member** (until you narrow it): whatever their role, including roles added by other plugins.
+- **Only these roles**: tick every role whose members may add listings. Roles that other plugins add show in the same list, so on a shop or marketplace you can tick **Customer** (WooCommerce) or **Vendor** (Dokan and similar). Administrators can always add listings.
 
-The ticked roles then appear under **Credits > Limits**, where you set how many listings each may add. Re-activating the plugin keeps your choice.
+A member who may add listings can open Add Listing and upload photos, and with Pro Needs on, post a need. Roles that can add listings appear under **Credits > Limits**, where you set how many each may add. Re-activating the plugin keeps your choice.
 
 ## Moderation
 

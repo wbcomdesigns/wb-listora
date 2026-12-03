@@ -57,6 +57,18 @@ If your review is waiting for approval, the listing tells you: **You have alread
 
 Moderators can set a review date when they add a review in wp-admin. The `wb_listora_review_insert_data` filter adjusts the row before it is saved.
 
+## Get more reviews
+
+An owner with a published listing sees a **Get more reviews** card on **Dashboard > Reviews** while reviews are on.
+
+1. With more than one listing, pick it under **Listing**.
+2. Under **Your review link**, click **Copy link** and send it to customers who have visited. It opens the review form on the listing; they sign in or create an account to post.
+3. Click **Print QR card** for a card with the listing name and a QR code that opens the same link, ready for a table, receipt or counter.
+
+Nothing is emailed on the owner's behalf, and the usual review rules apply: one review per member, your moderation setting, and no reviewing your own listing.
+
+A listing type with **Reviews enabled** off shows no ratings.
+
 ## Tips
 
 - Each member can review a listing once, so repeat submissions cannot inflate a rating.

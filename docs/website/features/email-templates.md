@@ -1,6 +1,6 @@
 # Email Templates
 
-> **Availability:** Free + Pro. Free ships a template for every Free email (claims, listings, reviews and reminders). Pro adds templates for credits, needs and responses, leads, saved-search alerts, the digest and moderator reassignment. The full lists are at the end of this section.
+> **Availability:** Free + Pro. Free ships a template for every Free email (claims, listings, reviews, contact messages and replies, reminders and the weekly summary). Pro adds templates for credits, needs and responses, leads, saved-search alerts, the digest and moderator reassignment. The full lists are at the end of this section.
 >
 > One Free template, **Listing Verify Email**, is configurable but cannot currently send: its only trigger is the guest-submission email-verification path, which has been switched off since guest submission was removed. It is listed in the Email Templates screen and can be previewed and test-sent, but no listing on any install reaches the state that fires it. So every other Free template can reach a customer, and this one cannot.
 
@@ -22,7 +22,7 @@ Plugins that hardcode emails ship inconsistent designs across notifications. Lis
 
 The Free templates (in `wb-listora/templates/emails/`):
 
-`claim-approved`, `claim-rejected`, `claim-submitted`, `draft-reminder`, `listing-approved`, `listing-expired`, `listing-expiring-soon`, `listing-pending-admin`, `listing-rejected`, `listing-renewed`, `listing-reported`, `listing-submitted`, `listing-verify-email`, `review-helpful`, `review-received`, `review-reminder`, `review-reply`.
+`claim-approved`, `claim-rejected`, `claim-submitted`, `draft-reminder`, `lead-received`, `lead-reply`, `listing-approved`, `listing-expired`, `listing-expiring-soon`, `listing-pending-admin`, `listing-rejected`, `listing-renewed`, `listing-reported`, `listing-submitted`, `listing-verify-email`, `review-helpful`, `review-received`, `review-reminder`, `review-reply`, `weekly-summary`.
 
 Pro adds (in `wb-listora-pro/templates/emails/`):
 

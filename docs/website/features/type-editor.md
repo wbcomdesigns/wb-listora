@@ -65,7 +65,7 @@ Fields are organised in groups. A group is a section on the form, such as Contac
 | **Type** | The kind of input: text, number, select, date, business hours, gallery, map location, and so on. |
 | **Placeholder** and **Help text** | Hints shown on the form. |
 | **Options** | The choices, for choice fields. |
-| **Required** | The form will not submit without it. |
+| **Required** | A listing cannot be saved without it, from the form or through the API. Imported rows that miss it are kept as drafts. |
 | **Searchable** | The field's value is searched by keyword search. |
 | **Filterable** | The field appears as a filter in the search block. |
 | **Show on Card** | The field's value appears on the listing card. |
@@ -95,7 +95,7 @@ Each card has one search box (**Find a category** or **Find a feature**) and a *
 | **Slug** | Generated from the name and cannot be changed after the type is created. |
 | **Icon** and **Color** | Shown on cards, chips and map pins. The icon picker offers the icons the front end can draw. |
 | **Schema.org Type** | The type search engines see in the listing's structured data. Pick the closest match. |
-| **Map enabled**, **Reviews enabled**, **Frontend submission**, **Services enabled** | Turn those features on or off for this type. Saved services are hidden, not deleted, when you turn services off. |
+| **Map enabled**, **Reviews enabled**, **Frontend submission**, **Services enabled** | Turn those features on or off for this type. With reviews off, listings of the type show no ratings. Saved services are hidden, not deleted, when you turn services off. |
 | **Default for new submissions** | Pre-selects this type on the Add Listing form. Only one type is the default at a time, so turning it on here turns it off elsewhere. Ignored if Frontend submission is off. |
 | **Listing expires after (days)** | 0 means never. |
 

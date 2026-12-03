@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T13:58:56+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:41:20+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -659,7 +659,7 @@ msgstr "Önizleme"
 #: blocks/user-dashboard/render.php:41
 #: includes/admin/class-health-check.php:455
 #: includes/admin/class-setup-wizard.php:712
-#: includes/page-registry-helpers.php:357
+#: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr "Panom"
 
@@ -698,7 +698,7 @@ msgstr "Merhaba, %s!"
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:39
 #: includes/admin/class-setup-wizard.php:707
-#: includes/page-registry-helpers.php:342
+#: includes/page-registry-helpers.php:346
 msgid "Add Listing"
 msgstr "İlan Ekle"
 
@@ -1225,7 +1225,7 @@ msgstr "Kurulumu Başlat"
 #: includes/admin/class-admin.php:756 includes/admin/class-admin.php:1128
 #: includes/admin/class-admin.php:1148
 #: includes/admin/class-pro-promotion.php:925
-#: includes/page-registry-helpers.php:255
+#: includes/page-registry-helpers.php:258
 msgid "Dismiss"
 msgstr "Kapat"
 
@@ -3694,7 +3694,7 @@ msgstr ""
 
 #: includes/admin/class-health-check.php:447
 #: includes/admin/class-settings-page.php:442
-#: includes/page-registry-helpers.php:327
+#: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
 msgstr "Dizin"
@@ -4083,33 +4083,28 @@ msgid "a former user"
 msgstr "eski bir kullanıcı"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Reply to %s"
 msgstr "%s kullanıcısını yanıtla"
 
 #. translators: %s: visitor name.
-#: includes/admin/class-leads-page.php:329
+#: includes/admin/class-leads-page.php:328
 #, php-format
 msgid "Send another reply to %s"
 msgstr "%s kullanıcısına bir yanıt daha gönder"
 
 #. translators: 1: listing title, 2: site name, 3: visitor name.
-#: includes/admin/class-leads-page.php:333
+#: includes/admin/class-leads-page.php:332
 #, php-format
 msgid ""
-"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it goes to the "
-"listing owner's email."
+"Sent from your site as \"%1$s via %2$s\". When %3$s answers, it comes to your"
+" email, so they will see your email address."
 msgstr ""
-"Sitenizden \"%1$s via %2$s\" olarak gönderilir. %3$s yanıt verdiğinde, yanıt "
-"ilan sahibinin e-postasına gider."
+"Sitenizden \"%1$s via %2$s\" olarak gönderilir. %3$s yanıtladığında "
+"e-postanıza gelir, bu nedenle e-posta adresiniz görünür."
 
-#: includes/admin/class-leads-page.php:334
-msgid ""
-"This listing has no owner account, so answers come back to the site address."
-msgstr "Bu ilanın sahip hesabı yok, bu yüzden yanıtlar site adresine gelir."
-
-#: includes/admin/class-leads-page.php:335
+#: includes/admin/class-leads-page.php:333
 #: templates/blocks/user-dashboard/tab-leads.php:90
 msgid "Send reply"
 msgstr "Yanıtı gönder"
@@ -6874,17 +6869,17 @@ msgid "Directory Home"
 msgstr "Dizin Giriş Sayfası"
 
 #: includes/admin/class-setup-wizard.php:731
-#: includes/page-registry-helpers.php:379
+#: includes/page-registry-helpers.php:383
 msgid "Browse Categories"
 msgstr "Kategorilere Göz At"
 
 #: includes/admin/class-setup-wizard.php:732
-#: includes/page-registry-helpers.php:394
+#: includes/page-registry-helpers.php:398
 msgid "Featured Listings"
 msgstr "Öne Çıkarılmış İlanlar"
 
 #: includes/admin/class-setup-wizard.php:733
-#: includes/page-registry-helpers.php:409
+#: includes/page-registry-helpers.php:413
 msgid "Events Calendar"
 msgstr "Etkinlik Takvimi"
 
@@ -13801,13 +13796,13 @@ msgid "Media galleries and DMs around your listings."
 msgstr "Listelelerinizin etrafındaki medya galerileri ve DM'ler."
 
 #. translators: %s: product name (white-label aware).
-#: includes/page-registry-helpers.php:246
+#: includes/page-registry-helpers.php:249
 #, php-format
 msgid "%s is set up."
 msgstr "%s kuruldu."
 
 #. translators: %d: number of Listora pages
-#: includes/page-registry-helpers.php:250
+#: includes/page-registry-helpers.php:253
 #, php-format
 msgid "%d page is mapped - review or remap on Settings > General > Pages."
 msgid_plural ""
@@ -13819,20 +13814,20 @@ msgstr[1] ""
 "%d sayfa eşleştirildi - Ayarlar > Genel > Sayfalar bölümünden gözden geçirin "
 "veya yeniden eşleştirin."
 
-#: includes/page-registry-helpers.php:254
+#: includes/page-registry-helpers.php:257
 msgid "Review pages"
 msgstr "Sayfaları gözden geçiriniz"
 
-#: includes/page-registry-helpers.php:334
+#: includes/page-registry-helpers.php:338
 msgid "Public directory landing page - search, map, and listing grid."
 msgstr ""
 "Halka açık rehber açılış sayfası - arama, harita ve listeleme ızgarası."
 
-#: includes/page-registry-helpers.php:349
+#: includes/page-registry-helpers.php:353
 msgid "Frontend listing submission wizard for end users."
 msgstr "Son kullanıcılar için ön uç listeleme gönderme sihirbazı."
 
-#: includes/page-registry-helpers.php:364
+#: includes/page-registry-helpers.php:368
 msgid ""
 "Logged-in user dashboard - listings, reviews, favorites, credits, and profile"
 " tabs."
@@ -13840,15 +13835,15 @@ msgstr ""
 "Oturum açmış kullanıcı panosu - listeleme, inceleme, sık kullanılanlar, "
 "krediler ve profil sekmeleri."
 
-#: includes/page-registry-helpers.php:386
+#: includes/page-registry-helpers.php:390
 msgid "Browse the directory by category."
 msgstr "Dizine kategoriye göre göz atın."
 
-#: includes/page-registry-helpers.php:401
+#: includes/page-registry-helpers.php:405
 msgid "Showcase of featured listings."
 msgstr "Öne çıkarılmış ilanların vitrini."
 
-#: includes/page-registry-helpers.php:416
+#: includes/page-registry-helpers.php:420
 msgid "Calendar view of listings with dates."
 msgstr "Tarihli ilanların takvim görünümü."
 
@@ -13945,19 +13940,19 @@ msgstr "Koleksiyon"
 msgid "%s Favorites"
 msgstr "%s Favorileri"
 
-#: includes/query-helpers.php:177
+#: includes/query-helpers.php:191
 #: includes/rest/class-reviews-controller.php:1193
 #: includes/rest/class-reviews-controller.php:1274
 msgid "Review not found."
 msgstr "Değerlendirme bulunamadı."
 
-#: includes/query-helpers.php:180
+#: includes/query-helpers.php:194
 #: includes/rest/class-reviews-controller.php:1121
 #: includes/rest/class-reviews-controller.php:1140
 msgid "Reviews are currently disabled on this site."
 msgstr "Değerlendirmeler şu anda bu sitede devre dışı bırakılmıştır."
 
-#: includes/query-helpers.php:183
+#: includes/query-helpers.php:197
 msgid "This review is not published yet."
 msgstr "Bu yorum henüz yayımlanmadı."
 

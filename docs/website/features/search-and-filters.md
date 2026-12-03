@@ -64,6 +64,7 @@ WB Listora's search system lets visitors find listings by keyword, type, categor
 ## Tips
 
 - Add the **Listing Map** block alongside the grid to let users see results geographically while filtering - the map updates with the same filters.
+- To keep results at the top of the page, select the map block and switch on **Start with the map closed**. Visitors open it with **Show map** beside **Filters**.
 - The geo-radius filter only activates once the user enters a location or clicks Near Me. Without a location, the radius slider is hidden.
 - For event directories, the date filter is specific to the **Event** listing type. Configure date fields in **Listora → Listing Types → Event**.
 - Saved Searches (Pro) let logged-in users save any filter combination and receive email alerts when new matching listings are published. See [Saved Searches](saved-searches.md).

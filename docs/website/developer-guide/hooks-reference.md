@@ -251,7 +251,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_captcha_bypass` | filter | mixed($bypass) $bypass, mixed($provider) $provider | `includes/class-captcha.php:160` | - |
 | `wb_listora_is_member_suspended` | filter | _(none)_ | `includes/core/class-member-suspension.php:88` | - |
 | `wb_listora_member_blocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:214` | - |
-| `wb_listora_member_can_feature` | filter | bool $allowed, int $listing_id, int $user_id | `includes/query-helpers.php:245` | - |
+| `wb_listora_member_can_feature` | filter | bool $allowed, int $listing_id, int $user_id | `includes/query-helpers.php:259` | - |
 | `wb_listora_member_notification_events` | filter | array $events | `includes/rest/class-dashboard-controller.php:64` | `wb-listora-pro` |
 | `wb_listora_member_profile_url` | filter | mixed $user_profile_url, mixed $user_id, mixed $review_data, mixed $row, mixed $user | `includes/rest/class-reviews-controller.php:413` | `wb-listora-pro` |
 | `wb_listora_member_suspended` | action | _(none)_ | `includes/core/class-member-suspension.php:232` | - |
@@ -308,7 +308,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_page_mapping_forgotten` | action | string $key, int $post_id | `includes/core/class-page-registry.php:286` | - |
 | `wb_listora_page_url` | filter | mixed $url, mixed $key, mixed $args, mixed $id, mixed $out | `includes/core/class-page-registry.php:206` | - |
 | `wb_listora_privacy_erase_per_page` | filter | int $per_page, string $email_address, int $page | `includes/privacy/class-privacy-eraser.php:80` | - |
-| `wb_listora_register_pages` | action | _(none)_ | `includes/page-registry-helpers.php:430` | `wb-listora-pro` |
+| `wb_listora_register_pages` | action | _(none)_ | `includes/page-registry-helpers.php:434` | `wb-listora-pro` |
 | `wb_listora_settings_general_rows` | action | _(none)_ | `includes/admin/class-settings-page.php:941` | `wb-listora-pro` |
 | `wb_listora_settings_nav_groups` | filter | mixed($groups) $groups | `includes/admin/class-settings-page.php:524` | `wb-listora-pro` |
 | `wb_listora_settings_skip_form_tabs` | filter | array | `includes/admin/class-settings-page.php:642` | `wb-listora-pro` |
@@ -466,7 +466,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_layered_style_bases` | filter | string[] $bases | `includes/core/class-theme-defenses.php:230` | `wb-listora-pro` |
 | `wb_listora_lead_recorded` | action | int $listing_id | `includes/features/class-analytics-lite.php:132` | - |
 | `wb_listora_lead_replied` | action | _(none)_ | `includes/core/class-leads.php:344` | - |
-| `wb_listora_login_url` | filter | string $url | `includes/query-helpers.php:269` | - |
+| `wb_listora_login_url` | filter | string $url | `includes/query-helpers.php:283` | - |
 | `wb_listora_max_hours_slots` | filter | int 3 | `includes/search/class-search-indexer.php:750` | - |
 | `wb_listora_migrated_hours_unreadable` | action | int $post_id, mixed $value, string $source_slug | `includes/import-export/class-migration-base.php:502` | - |
 | `wb_listora_monetization_status` | filter | (, a, r, r, a, y, , $, s, t, a, t, u, s, ) | `includes/class-template-helpers.php:868` | `wb-listora-pro` |
@@ -510,9 +510,9 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_term_archive_intro` | filter | string $intro, WP_Term $term | `includes/core/class-term-archives.php:183` | - |
 | `wb_listora_theme_bridges` | filter | mixed $bridges, mixed $bridge_slug, mixed $child_theme, mixed $active_theme, mixed $bridge_path | `includes/class-assets.php:135` | - |
 | `wb_listora_theme_isolation` | filter | bool $enabled | `includes/core/class-theme-defenses.php:114` | - |
-| `wb_listora_trust_proxy_headers` | filter | bool | `includes/query-helpers.php:295` | - |
+| `wb_listora_trust_proxy_headers` | filter | bool | `includes/query-helpers.php:309` | - |
 | `wb_listora_trusted_package_hosts` | filter | string[] $hosts, string $package | `includes/integrations/class-companion-installer.php:225` | - |
-| `wb_listora_trusted_proxy_hops` | filter | int $hops | `includes/query-helpers.php:306` | - |
+| `wb_listora_trusted_proxy_hops` | filter | int $hops | `includes/query-helpers.php:320` | - |
 | `wb_listora_unsubscribable_events` | filter | string[] $events | `includes/rest/class-unsubscribe-controller.php:56` | - |
 | `wb_listora_unsubscribe_url` | filter | string $url, int $user_id, string $event | `includes/rest/class-unsubscribe-controller.php:104` | - |
 | `wb_listora_upgrade_url` | filter | mixed($default) $default | `includes/class-template-helpers.php:1005` | - |

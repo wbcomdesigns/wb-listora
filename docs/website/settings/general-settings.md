@@ -1,6 +1,6 @@
 # General Settings
 
-Open **Listora > Settings > General**. The tab has two blocks, **Basics** and **Listing Lifecycle**.
+Open **Listora > Settings > General**. The tab holds **Basics**, **What you call listings** and **Listing Lifecycle**.
 
 ![Settings General - admin UI screenshot (1.0.5)](../images/settings-general.webp)
 
@@ -15,6 +15,19 @@ Open **Listora > Settings > General**. The tab has two blocks, **Basics** and **
 | **Currency** | The symbol shown with prices and price ranges on cards and listing pages. |
 | **Currency symbol position** | Before the amount ($15) or after it (15,000₩). Applies to the currency chosen above. |
 | **Distance unit** | **Kilometers (km)** or **Miles (mi)**, used for the distance on cards and in search results. |
+
+## What you call listings
+
+Use the word your visitors use: Businesses, Jobs, Properties, Places.
+
+| Setting | What it does |
+|---|---|
+| **One** | The word for one, as in "Add Listing". |
+| **Many** | The word for more than one, as in "My Listings". |
+
+The defaults are Listing and Listings. Clear both fields to go back. **Where it changes** shows sample wording with your saved words: the add button, the member dashboard, the admin menu, search and emails.
+
+Only the words in Listora and Listora Pro change. Page addresses, saved links and stored data stay the same. On a translated site, only text still in English changes.
 
 ## Listing Lifecycle
 

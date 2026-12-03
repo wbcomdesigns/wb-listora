@@ -17,6 +17,7 @@ Each plan is a **`listora_plan`** post, so you manage plans in the WordPress adm
 - **Listing duration** - how many days the listing stays live before it expires.
 - **Listing types and categories** - which parts of the directory the plan is offered for.
 - **Featured placement** - whether the listing is marked Featured while it is on the plan.
+- **Limits** - how many photos, how long a description and which fields a listing on the plan shows.
 - **What's included** - the points shown on the plan card.
 
 ## How charging works
@@ -71,9 +72,25 @@ Administrators and moderators are not held to this. If you want authors to publi
    - **Badge Text** - a short label on the plan card, such as "Most Popular" or "Best Value".
    - **Listing placement** - **Mark listings bought on this plan as Featured** marks listings on this plan as Featured. This is enforced when the plan is activated.
    - **What's included** - one point per line. Each line shows on the plan card with the duration and the Featured placement that Listora adds itself. Listora does not enforce these points, so list only what you really provide.
+   - **What this plan includes** - the limits Listora enforces. See [Plan limits](#plan-limits).
 4. Click **Publish**.
 
 The Pricing Plans list shows each plan's cost, duration, what it includes, the types it covers, how many listings use it, and whether it is **On sale** or **Not on sale**.
+
+### Plan limits
+
+Under **What this plan includes** in the plan editor:
+
+| Setting | What it does |
+|---|---|
+| **Photos** | The most photos a listing on the plan may have, cover photo included. Leave empty for no limit. |
+| **Description length** | The most characters in the description. Leave empty for no limit. |
+| **Fields this plan shows** | Unticked fields are hidden on the form for this plan and kept off the listing page and the API. Everything is ticked on a new plan, so nothing changes until you untick. |
+
+- The limits apply on the submission form, when a listing is edited and through the API. Content over a limit is refused with a message that names the plan and the limit.
+- Limits hide and never delete. A listing moved to a smaller plan keeps its extra photos, text and field values, and shows them again on a plan that allows them.
+- A plan card states its limits, for example **Up to 5 photos**, **Description up to 500 characters** and **Shows** with the field names.
+- A listing with no plan, or a plan with nothing set, has no limits.
 
 ### Taking a plan off sale
 
@@ -88,7 +105,7 @@ Click **Sell again** to offer it once more.
 ### As a member: picking a plan
 
 1. Start a listing at the Add Listing page.
-2. On the **Choose your plan** step, you see the plans offered for the type you picked. Each card shows its cost in credits (or **Free**), how long the listing stays live, and what is included.
+2. On the **Choose your plan** step, you see the plans offered for the type you picked. Each card shows its cost in credits (or **Free**), how long the listing stays live, and what is included, with any [plan limits](#plan-limits).
 3. Pick a plan. The picked card shows a check mark.
 4. Continue and submit. The credits are taken when you submit.
 

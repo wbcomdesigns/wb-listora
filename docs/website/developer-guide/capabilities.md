@@ -39,6 +39,8 @@ Custom caps for the plugin's own admin surfaces. Each is exposed as a `Capabilit
 
 ## Default role assignments
 
+Since 2.1.3 deleting another member's listing needs `delete_others_listora_listings` everywhere, including the REST API and bulk moderation. Editors and Listora Moderators do not have it; grant it to a role that should.
+
 Activate the plugin and these caps are added to each role automatically (full grid at `includes/core/class-capabilities.php:get_caps_map()`).
 
 | Role | Listing CRUD | Settings | Reviews | Claims | Types | Submit | Notes |

@@ -33,7 +33,7 @@ Turning Needs on or off refreshes the site's addresses for you. You do not need 
 
 ### For members (posting a need)
 
-1. Open the **Post a Need** page and sign in if asked.
+1. Open the **Post a Need** page and sign in if asked. Members who may add listings (see **Who can add listings** in [Submission Settings](../settings/submission-settings.md)) can post a need; others are told before the form.
 2. Fill in the form:
    - **Title** - a short description of what you need.
    - **Description** - the details, timing and any limits.
@@ -44,7 +44,7 @@ Turning Needs on or off refreshes the site's addresses for you. You do not need 
    - **Budget Range** - a minimum and a maximum, plus a unit: **Fixed price**, **Per hour**, **Per visit**, **Per day**, **Per night**, **Per week** or **Per month**. Use **Per night** for stays and **Per visit** for a service charged each time it is done. Amounts use your site's currency symbol.
    - **Deadline** - the date you need it by.
    - **Urgency** - **Flexible**, **Normal** or **Urgent**.
-3. Click **Submit Need**. The request waits for review and appears on the Browse Needs page once approved.
+3. Click **Submit Need**. By default the request waits for review and appears on the Browse Needs page once approved.
 
 The **Budget Range** and **Deadline** fields are on by default. You can hide either one in the Post a Need block's settings in the block editor.
 
@@ -111,6 +111,8 @@ A request's location is turned into map coordinates when the member submits the 
 A daily job expires open requests that are past their deadline, and requests with no deadline once they are older than the setting above. When a request expires or is closed, its waiting quotes are closed, and the buyer and the businesses that quoted are told.
 
 ### For site owners (moderating needs)
+
+Under **Listora > Settings > Credits > Needs**, **New requests** decides what happens first: **Review each request first** (default) or **Publish right away**, which tells matching businesses at once.
 
 Go to **Listora → Moderation → Needs**. The screen uses the shared admin table. The views are **All**, **Awaiting review**, **Open** and **Closed**. The screen opens on **Awaiting review** when requests are waiting and on **Open** otherwise. It has a search box and a sortable **Posted** column. The tiles show how many requests are waiting, open and closed, how many quotes were sent and the share of decided quotes that were accepted.
 

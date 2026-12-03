@@ -321,7 +321,6 @@ class Leads_Page {
 		}
 
 		$field = 'listora-lead-reply-' . (int) $lead['id'];
-		$owner = get_userdata( (int) get_post_field( 'post_author', (int) $lead['listing_id'] ) );
 		$html .= '<form class="listora-lead-reply" method="post" action="' . esc_url( $action ) . '">'
 			. '<input type="hidden" name="action" value="wb_listora_leads"><input type="hidden" name="do" value="reply"><input type="hidden" name="id" value="' . esc_attr( (string) $lead['id'] ) . '">'
 			. wp_nonce_field( 'wb_listora_leads', '_wpnonce', true, false )
@@ -330,8 +329,7 @@ class Leads_Page {
 			. '<textarea id="' . esc_attr( $field ) . '" name="reply" rows="6" required maxlength="' . esc_attr( (string) Leads::MAX_REPLY ) . '" class="large-text"></textarea>'
 			. '<p class="description">'
 			/* translators: 1: listing title, 2: site name, 3: visitor name. */
-			. esc_html( sprintf( __( 'Sent from your site as "%1$s via %2$s". When %3$s answers, it goes to the listing owner\'s email.', 'wb-listora' ), $lead['listing_title'], wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $lead['name'] ) )
-			. ( $owner ? '' : ' ' . esc_html__( 'This listing has no owner account, so answers come back to the site address.', 'wb-listora' ) )
+			. esc_html( sprintf( __( 'Sent from your site as "%1$s via %2$s". When %3$s answers, it comes to your email, so they will see your email address.', 'wb-listora' ), $lead['listing_title'], wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $lead['name'] ) )
 			. '</p><p><button type="submit" class="listora-btn listora-btn--primary">' . esc_html__( 'Send reply', 'wb-listora' ) . '</button></p></form>';
 
 		return $html;

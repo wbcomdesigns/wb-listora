@@ -77,10 +77,12 @@ See [Featured Listings](featured-listings.md) for how featuring and its expiry w
 
 Trashed listings disappear from the directory but stay recoverable for 30 days via WP Admin → Listings → Trash. After 30 days WordPress permanently deletes them.
 
+A member deletes only their own listings. Deleting someone else's needs the `delete_others_listora_listings` capability, which administrators have and Editors and Moderators do not.
+
 ### Report a listing (any logged-in visitor)
 
 1. Open any listing detail page.
-2. Click **Report** in the action bar.
+2. Open **More** and click **Report**.
 3. Pick a reason (spam, inappropriate, wrong category, duplicate, etc.) and optionally add a note.
 4. Submit. Listing owner is NOT notified. The report enters the admin Reports queue (Listora → Reports).
 

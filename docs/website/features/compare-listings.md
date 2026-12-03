@@ -27,7 +27,7 @@ The feature is a self-contained system:
 1. **Enable the feature:** Listora → Settings → Features → **Comparison** (default: on since 1.1.0 - turn it off if you don't want this UX).
 2. **Verify the auto-created page:** WP Admin → Pages → look for **Compare Listings**. The activator ensures it exists with the `listora-pro/comparison` block. If it's missing or has the wrong block, click **Pages → Add New**, title it "Compare Listings", and insert the block manually.
 3. **Customize what gets compared** (optional): in the block editor, select the Comparison block and use Inspector → Field Groups to toggle which sections appear (Core, Pricing, Features, Ratings, Services, Hours).
-4. **Confirm the Compare button is showing on listings:** visit a listing card in your directory; the "Compare" toggle should appear in the card-actions row.
+4. **Confirm the Compare button is showing on listings:** visit a listing card in your directory; the "Compare" toggle should appear in the card-actions row. On the listing page it is **Add to Compare** under **More**.
 
 ### As a visitor - compare two listings
 

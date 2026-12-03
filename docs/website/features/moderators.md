@@ -60,6 +60,8 @@ The list paginates and searches across all users, so it stays usable on a site w
 | View analytics | No |
 | Manage other moderators | No |
 
+Since 2.1.3 only someone who may delete other members' listings can delete them, including through the REST API and bulk moderation. Out of the box that is administrators: Listora Moderators and WordPress Editors cannot. To let a role do it, grant it the `delete_others_listora_listings` capability. See [Capabilities](../developer-guide/capabilities.md).
+
 Moderators reach the Needs screen from **Listora → Moderation → Needs**. See [Needs Marketplace](needs-marketplace.md).
 
 **Round-robin assignment:** When a listing, review or claim is submitted, it is assigned to the next active moderator in the rotation. Paused moderators are skipped.

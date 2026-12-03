@@ -66,6 +66,8 @@ X-Listora-Signature: sha256=5e3a7c…
 }
 ```
 
+**One currency.** A payment in a currency other than the site's (**Settings > General > Currency**) is refused and not credited. A request that names no currency is read as the site currency.
+
 ## Settings & options
 
 | Setting | Location | Default | Notes |
