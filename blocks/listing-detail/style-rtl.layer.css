@@ -2134,7 +2134,7 @@
 	.listora-detail__tabs .listora-detail__tab {
 		flex: 1 1 auto;
 		justify-content: center;
-		padding-inline: 0.75rem;
+		padding-inline: 0.5rem;
 	}
 }
 

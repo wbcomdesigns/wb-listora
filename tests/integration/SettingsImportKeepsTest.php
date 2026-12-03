@@ -72,4 +72,34 @@ class SettingsImportKeepsTest extends WP_UnitTestCase {
 			$this->assertEquals( $value, $after[ $key ], $key );
 		}
 	}
+
+	/**
+	 * Every setting with a fixed list of values, and the tile placeholder, through both REST doors.
+	 */
+	public function test_wrong_values_keep_the_owners_choices() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$chosen = array(
+			'currency_position'             => 'after',
+			'captcha_provider'              => 'recaptcha_v3',
+			'listing_limits_period'         => 'calendar_month',
+			'listing_beyond_limit_behavior' => 'credits',
+			'map_tile_url'                  => 'https://tiles.example.com/{z}/{x}/{y}.png',
+		);
+		$wrong  = array_fill_keys( array_keys( $chosen ), 'zzbogus' );
+
+		$wrong['map_tile_url'] = 'https://tiles.example.com/{z}/{x}/{y}.png?key=YOUR_KEY';
+
+		foreach ( array( array( 'PUT', '/listora/v1/settings', $wrong ), array( 'POST', '/listora/v1/settings/import', array( 'settings' => $wrong ) ) ) as $call ) {
+			update_option( 'wb_listora_settings', $chosen );
+			$request = new WP_REST_Request( $call[0], $call[1] );
+			$request->set_header( 'content-type', 'application/json' );
+			$request->set_body( wp_json_encode( $call[2] ) );
+			$this->assertSame( 200, rest_do_request( $request )->get_status(), $call[1] );
+
+			$saved = get_option( 'wb_listora_settings' );
+			foreach ( $chosen as $key => $value ) {
+				$this->assertSame( $value, $saved[ $key ], $call[1] . ' ' . $key );
+			}
+		}
+	}
 }

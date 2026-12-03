@@ -161,10 +161,14 @@ class Settings_Page {
 	 */
 	public static function allowed_choices() {
 		return array(
-			'distance_unit'              => array( 'km', 'mi' ),
-			'moderation'                 => array( 'manual', 'auto_approve' ),
-			'unverified_listings_action' => array( 'trash', 'delete' ),
-			'map_provider'               => array_map( 'strval', array_keys( \WBListora\Core\Map_Provider_Registry::all() ) ),
+			'distance_unit'                 => array( 'km', 'mi' ),
+			'moderation'                    => array( 'manual', 'auto_approve' ),
+			'unverified_listings_action'    => array( 'trash', 'delete' ),
+			'currency_position'             => array( 'before', 'after' ),
+			'captcha_provider'              => array( 'none', 'recaptcha_v2', 'recaptcha_v3', 'cloudflare_turnstile' ),
+			'listing_limits_period'         => array( 'lifetime', 'calendar_month', 'rolling_30d' ),
+			'listing_beyond_limit_behavior' => array( 'block', 'credits' ),
+			'map_provider'                  => array_map( 'strval', array_keys( \WBListora\Core\Map_Provider_Registry::all() ) ),
 		);
 	}
 
@@ -252,11 +256,14 @@ class Settings_Page {
 				$sanitized[ $key ] = wb_listora_sanitize_tile_url( $value );
 				// A keyed preset saved with its placeholder would load no tile.
 				if ( false !== strpos( $sanitized[ $key ], 'YOUR_KEY' ) ) {
-					add_settings_error(
-						'wb_listora_settings',
-						'listora_tile_key_missing',
-						__( 'Map tile URL not saved: replace YOUR_KEY with the key from your tile provider.', 'wb-listora' )
-					);
+					// Only the settings screen has a place for the notice; REST has no such function.
+					if ( function_exists( 'add_settings_error' ) ) {
+						add_settings_error(
+							'wb_listora_settings',
+							'listora_tile_key_missing',
+							__( 'Map tile URL not saved: replace YOUR_KEY with the key from your tile provider.', 'wb-listora' )
+						);
+					}
 					$sanitized[ $key ] = (string) ( $old[ $key ] ?? '' );
 				}
 			} elseif ( 'map_tile_attribution' === $key ) {
@@ -389,26 +396,6 @@ class Settings_Page {
 			}
 		} elseif ( isset( $old['listing_limits_default'] ) ) {
 			$sanitized['listing_limits_default'] = $old['listing_limits_default'];
-		}
-
-		// Limit period — whitelist to known values, preserve when saving other tabs.
-		if ( isset( $input['listing_limits_period'] ) ) {
-			$period                             = sanitize_key( (string) $input['listing_limits_period'] );
-			$sanitized['listing_limits_period'] = in_array( $period, array( 'lifetime', 'calendar_month', 'rolling_30d' ), true )
-				? $period
-				: 'lifetime';
-		} elseif ( isset( $old['listing_limits_period'] ) ) {
-			$sanitized['listing_limits_period'] = $old['listing_limits_period'];
-		}
-
-		// Beyond-limit behavior — whitelist.
-		if ( isset( $input['listing_beyond_limit_behavior'] ) ) {
-			$behavior                                   = sanitize_key( (string) $input['listing_beyond_limit_behavior'] );
-			$sanitized['listing_beyond_limit_behavior'] = in_array( $behavior, array( 'block', 'credits' ), true )
-				? $behavior
-				: 'block';
-		} elseif ( isset( $old['listing_beyond_limit_behavior'] ) ) {
-			$sanitized['listing_beyond_limit_behavior'] = $old['listing_beyond_limit_behavior'];
 		}
 
 		// Legal / App Store links — the generic string loop above would run

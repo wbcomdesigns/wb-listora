@@ -421,7 +421,7 @@
 	.listora-grid.listora-grid--list .listora-card__actions {
 		display: grid;
 		/* Two across, one when the text column is too narrow for both labels. */
-		grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
 		gap: var(--listora-space-1);
 	}
 
