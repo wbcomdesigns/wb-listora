@@ -296,7 +296,7 @@ class Unsubscribe_Controller {
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="robots" content="noindex,nofollow" />
 	<title><?php echo esc_html( $title ); ?> — <?php echo esc_html( $site_name ); ?></title>
-	<style>
+		<?php ob_start(); ?>
 		body { margin: 0; padding: 0; background: #f0f0f1; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif; color: #1e1e1e; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 		.card { background: #fff; border-radius: 12px; max-width: 480px; width: 92%; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
 		.icon { font-size: 56px; line-height: 1; color: <?php echo esc_attr( $icon_color ); ?>; margin-bottom: 1rem; }
@@ -308,7 +308,12 @@ class Unsubscribe_Controller {
 		.btn:hover { opacity: 0.9; }
 		.muted { color: #757575; font-size: 0.85rem; margin-top: 1.5rem; }
 		@media (max-width: 480px) { .card { padding: 2rem 1.25rem; } h1 { font-size: 1.25rem; } }
-	</style>
+		<?php
+		// A standalone page without wp_head: the rules are registered and printed here.
+		wp_register_style( 'listora-unsubscribe-page', false, array(), WB_LISTORA_VERSION );
+		wp_add_inline_style( 'listora-unsubscribe-page', (string) ob_get_clean() );
+		wp_print_styles( 'listora-unsubscribe-page' );
+		?>
 </head>
 <body>
 	<main class="card" role="main">

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:26:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -183,7 +183,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:372
 #: blocks/user-dashboard/render.php:462
 #: includes/admin/class-listing-columns.php:630
-#: includes/helpers.php:650
+#: includes/helpers.php:667
 #: templates/blocks/user-dashboard/tab-listings.php:139
 msgid "Expired"
 msgstr ""
@@ -647,7 +647,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366
+#: includes/db/class-migrator.php:367
 #: assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr ""
@@ -2433,7 +2433,7 @@ msgid "Unix seconds inside the payload (separate from the header). Lets you sign
 msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:211
-#: includes/helpers.php:862
+#: includes/helpers.php:879
 msgid "Stripe"
 msgstr ""
 
@@ -2454,7 +2454,7 @@ msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:219
-#: includes/helpers.php:863
+#: includes/helpers.php:880
 msgid "PayPal"
 msgstr ""
 
@@ -4314,7 +4314,7 @@ msgid "Map each Listora-managed page to a WordPress page. Listora sets up the co
 msgstr ""
 
 #: includes/admin/class-pages-settings.php:62
-#: includes/helpers.php:1079
+#: includes/helpers.php:1096
 #: includes/workflow/class-notifications.php:941
 msgid "Unknown"
 msgstr ""
@@ -9757,8 +9757,8 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1521
 #: includes/core/class-listing-type-defaults.php:1636
 #: includes/core/class-listing-type-defaults.php:1772
-#: includes/db/class-migrator.php:325
-#: includes/db/class-migrator.php:372
+#: includes/db/class-migrator.php:326
+#: includes/db/class-migrator.php:373
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
 msgstr ""
@@ -10021,7 +10021,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1520
 #: includes/core/class-listing-type-defaults.php:1635
 #: includes/core/class-listing-type-defaults.php:1771
-#: includes/db/class-migrator.php:371
+#: includes/db/class-migrator.php:372
 msgid "Photo Gallery"
 msgstr ""
 
@@ -10523,7 +10523,7 @@ msgid "Salary Min"
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:1007
-#: includes/db/class-migrator.php:663
+#: includes/db/class-migrator.php:664
 msgid "Salary"
 msgstr ""
 
@@ -11731,156 +11731,156 @@ msgstr ""
 msgid "&larr; Back to Service Categories"
 msgstr ""
 
-#: includes/helpers.php:622
+#: includes/helpers.php:639
 msgid "Top-up"
 msgstr ""
 
-#: includes/helpers.php:626
+#: includes/helpers.php:643
 msgid "Refund"
 msgstr ""
 
-#: includes/helpers.php:630
+#: includes/helpers.php:647
 msgid "On hold"
 msgstr ""
 
-#: includes/helpers.php:634
-#: includes/helpers.php:911
+#: includes/helpers.php:651
+#: includes/helpers.php:928
 msgid "Hold released"
 msgstr ""
 
-#: includes/helpers.php:638
+#: includes/helpers.php:655
 msgid "Spent"
 msgstr ""
 
-#: includes/helpers.php:642
+#: includes/helpers.php:659
 msgid "Purchase"
 msgstr ""
 
-#: includes/helpers.php:646
+#: includes/helpers.php:663
 msgid "Adjustment"
 msgstr ""
 
-#: includes/helpers.php:864
+#: includes/helpers.php:881
 msgid "WooCommerce"
 msgstr ""
 
-#: includes/helpers.php:865
+#: includes/helpers.php:882
 msgid "Paid Memberships Pro"
 msgstr ""
 
-#: includes/helpers.php:866
+#: includes/helpers.php:883
 msgid "MemberPress"
 msgstr ""
 
-#: includes/helpers.php:867
+#: includes/helpers.php:884
 msgid "WooCommerce Memberships"
 msgstr ""
 
-#: includes/helpers.php:868
+#: includes/helpers.php:885
 msgid "WooCommerce Subscriptions"
 msgstr ""
 
-#: includes/helpers.php:902
+#: includes/helpers.php:919
 msgid "Credits purchased"
 msgstr ""
 
-#: includes/helpers.php:904
+#: includes/helpers.php:921
 msgid "Credits added"
 msgstr ""
 
-#: includes/helpers.php:906
+#: includes/helpers.php:923
 msgid "Adjusted by an administrator"
 msgstr ""
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 #, php-format
 msgid "Held for %s"
 msgstr ""
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 msgid "Credits held"
 msgstr ""
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 #, php-format
 msgid "Spent on %s"
 msgstr ""
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 msgid "Credits spent"
 msgstr ""
 
-#: includes/helpers.php:916
+#: includes/helpers.php:933
 msgid "Unused credits expired"
 msgstr ""
 
-#: includes/helpers.php:918
+#: includes/helpers.php:935
 msgid "Refunded by an administrator"
 msgstr ""
 
-#: includes/helpers.php:922
+#: includes/helpers.php:939
 msgid "Refunded"
 msgstr ""
 
 #. translators: %s: listing or need.
-#: includes/helpers.php:1019
+#: includes/helpers.php:1036
 #, php-format
 msgid "a removed %s"
 msgstr ""
 
-#: includes/helpers.php:1047
+#: includes/helpers.php:1064
 msgid "Listing created"
 msgstr ""
 
-#: includes/helpers.php:1048
+#: includes/helpers.php:1065
 msgid "Listing updated"
 msgstr ""
 
-#: includes/helpers.php:1049
+#: includes/helpers.php:1066
 msgid "Listing deleted"
 msgstr ""
 
-#: includes/helpers.php:1050
+#: includes/helpers.php:1067
 msgid "Listing published"
 msgstr ""
 
-#: includes/helpers.php:1051
+#: includes/helpers.php:1068
 msgid "Listing claimed"
 msgstr ""
 
-#: includes/helpers.php:1052
+#: includes/helpers.php:1069
 msgid "Listing featured"
 msgstr ""
 
-#: includes/helpers.php:1053
+#: includes/helpers.php:1070
 msgid "Listing paused"
 msgstr ""
 
-#: includes/helpers.php:1054
+#: includes/helpers.php:1071
 msgid "Review posted"
 msgstr ""
 
-#: includes/helpers.php:1055
+#: includes/helpers.php:1072
 msgid "Review approved"
 msgstr ""
 
-#: includes/helpers.php:1056
+#: includes/helpers.php:1073
 msgid "Review rejected"
 msgstr ""
 
-#: includes/helpers.php:1057
+#: includes/helpers.php:1074
 msgid "Review deleted"
 msgstr ""
 
-#: includes/helpers.php:1058
+#: includes/helpers.php:1075
 msgid "Claim updated"
 msgstr ""
 
-#: includes/helpers.php:1059
+#: includes/helpers.php:1076
 msgid "Test email"
 msgstr ""
 
@@ -13461,7 +13461,7 @@ msgstr ""
 msgid "Review reply reminder"
 msgstr ""
 
-#: includes/rest/class-unsubscribe-controller.php:319
+#: includes/rest/class-unsubscribe-controller.php:324
 #: templates/emails/parts/footer.php:44
 msgid "Manage email preferences"
 msgstr ""

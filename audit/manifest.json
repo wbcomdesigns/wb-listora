@@ -3412,7 +3412,7 @@
       "args_signature": [
         "array $types"
       ],
-      "where": "includes/helpers.php:663",
+      "where": "includes/helpers.php:680",
       "purpose": "Label and sign per credit ledger entry type (member history, Pro Transactions)",
       "consumed_by": [],
       "since": "1.9.0"
@@ -4113,7 +4113,7 @@
       "args_signature": [
         "array<string,string> $labels"
       ],
-      "where": "includes/helpers.php:1073",
+      "where": "includes/helpers.php:1090",
       "purpose": "Readable label per event or action key (Email, Audit and Webhooks screens)",
       "consumed_by": [
         {
@@ -4664,7 +4664,7 @@
         "string $name",
         "int $post_id"
       ],
-      "where": "includes/helpers.php:532",
+      "where": "includes/helpers.php:549",
       "purpose": "Public owner name shown for a listing ('' hides it).",
       "since": "1.8.0",
       "consumed_by": []
@@ -4678,7 +4678,7 @@
         "int $post_id",
         "int $author"
       ],
-      "where": "includes/helpers.php:567",
+      "where": "includes/helpers.php:584",
       "purpose": "URL the public owner name links to (author archive by default, '' for no link).",
       "since": "1.8.0",
       "consumed_by": []
@@ -7040,7 +7040,7 @@
       "args_signature": [
         "array $labels"
       ],
-      "where": "includes/helpers.php:878",
+      "where": "includes/helpers.php:895",
       "purpose": "Filters the credit gateway/adapter label map (gateway_id => translated label) used by the credit history and receipts; covers PayPal, WooCommerce, PMPro, MemberPress, WooCommerce Memberships and Subscriptions.",
       "consumed_by": []
     },
@@ -7053,7 +7053,7 @@
         "string $reason",
         "string $reference"
       ],
-      "where": "includes/helpers.php:884",
+      "where": "includes/helpers.php:953",
       "purpose": "Filters the translated line for a credit ledger reason this plugin does not recognize (for example one Pro adds); return an empty string to fall back to the row note.",
       "consumed_by": [
         {
@@ -7179,7 +7179,7 @@
         "WP_User $user",
         "int $post_id"
       ],
-      "where": "includes/helpers.php:518",
+      "where": "includes/helpers.php:535",
       "purpose": "Show first+last name when a member never chose a display name; default hides the Listed by row (1.9.1, card 10355779437)",
       "consumed_by": []
     },
@@ -7237,7 +7237,7 @@
       "args_signature": [
         "string $name"
       ],
-      "where": "includes/helpers.php:1174",
+      "where": "includes/helpers.php:1197",
       "purpose": "Product name in admin notices; Pro White Label fills it (1.9.1, card 10360532091)",
       "consumed_by": [
         "wb-listora-pro"
@@ -7270,7 +7270,7 @@
       "args_signature": [
         "bool $enabled"
       ],
-      "where": "includes/helpers.php:1158",
+      "where": "includes/helpers.php:1175",
       "purpose": "Whether listings expire after their plan or type duration.",
       "consumed_by": [
         {

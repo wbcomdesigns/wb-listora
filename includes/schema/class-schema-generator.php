@@ -819,7 +819,7 @@ class Schema_Generator {
 			$breadcrumb_data['itemListElement'][] = $el;
 		}
 
-		echo '<script type="application/ld+json">' . wp_json_encode( $breadcrumb_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
+		wp_print_inline_script_tag( (string) wp_json_encode( $breadcrumb_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ), array( 'type' => 'application/ld+json' ) );
 	}
 
 	/**

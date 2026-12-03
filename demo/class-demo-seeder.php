@@ -259,6 +259,7 @@ class Demo_Seeder {
 			array(
 				'ID'            => $post_id,
 				'post_status'   => 'publish',
+				// time-ok: WordPress requires post_date in the site's zone beside post_date_gmt.
 				'post_date'     => get_date_from_gmt( $date_gmt ),
 				'post_date_gmt' => $date_gmt,
 				'edit_date'     => true,

@@ -1949,7 +1949,7 @@ class Admin {
 				'author'  => $author,
 				'rating'  => $stars,
 				'status'  => '<span class="listora-badge ' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span>',
-				'date'    => esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $rev['created_at'] ) ) ),
+				'date'    => esc_html( wb_listora_date_label( (string) $rev['created_at'], '' ) ),
 			),
 			'actions' => $actions,
 			'detail'  => $this->review_detail( $rev, $stars, $reported ),
@@ -1988,7 +1988,7 @@ class Admin {
 				$reporter = get_userdata( (int) ( $report['user_id'] ?? 0 ) );
 				$html    .= '<li>' . esc_html( ucfirst( str_replace( '_', ' ', (string) ( $report['reason'] ?? '' ) ) ) );
 				$html    .= ! empty( $report['details'] ) ? ': ' . esc_html( (string) $report['details'] ) : '';
-				$html    .= '<br><span class="listora-muted">' . esc_html( $reporter ? $reporter->display_name : __( 'Deleted user', 'wb-listora' ) ) . ' &middot; ' . esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) ( $report['date'] ?? '' ) ) ) ) . '</span></li>';
+				$html    .= '<br><span class="listora-muted">' . esc_html( $reporter ? $reporter->display_name : __( 'Deleted user', 'wb-listora' ) ) . ' &middot; ' . esc_html( wb_listora_date_label( (string) ( $report['date'] ?? '' ), '' ) ) . '</span></li>';
 			}
 			$html .= '</ul>';
 		}
@@ -2349,7 +2349,7 @@ class Admin {
 				'claimant' => $claimant,
 				'proof'    => '' !== $proof ? '<span class="listora-clamp">' . esc_html( wp_trim_words( $proof, 18 ) ) . '</span>' . ( $files ? '<br><span class="listora-muted">' . esc_html( sprintf( /* translators: %d: number of files. */ _n( '%d document', '%d documents', count( $files ), 'wb-listora' ), count( $files ) ) ) . '</span>' : '' ) : '<span class="listora-muted">' . esc_html__( 'None given', 'wb-listora' ) . '</span>',
 				'status'   => '<span class="listora-badge ' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span>',
-				'date'     => esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $claim['created_at'] ) ) ),
+				'date'     => esc_html( wb_listora_date_label( (string) $claim['created_at'], '' ) ),
 			),
 			'actions' => $actions,
 			'detail'  => $this->claim_detail( $claim, $proof, $files, $others ),
@@ -2398,7 +2398,7 @@ class Admin {
 		} else {
 			$html .= '<ul class="listora-claim-history">';
 			foreach ( array_slice( $others, 0, 10 ) as $other ) {
-				$html .= '<li>' . esc_html( $other['listing_title'] ? (string) $other['listing_title'] : '#' . $other['listing_id'] ) . ' &middot; ' . esc_html( ucfirst( (string) $other['status'] ) ) . ' &middot; ' . esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $other['created_at'] ) ) ) . '</li>';
+				$html .= '<li>' . esc_html( $other['listing_title'] ? (string) $other['listing_title'] : '#' . $other['listing_id'] ) . ' &middot; ' . esc_html( ucfirst( (string) $other['status'] ) ) . ' &middot; ' . esc_html( wb_listora_date_label( (string) $other['created_at'], '' ) ) . '</li>';
 			}
 			$html .= '</ul>';
 			if ( count( $others ) > 10 ) {

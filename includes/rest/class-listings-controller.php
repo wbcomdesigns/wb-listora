@@ -1703,7 +1703,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					: sprintf(
 						/* translators: %s: expiration date */
 						__( 'Your listing is now featured until %s.', 'wb-listora' ),
-						wp_date( get_option( 'date_format' ), (int) $until )
+						wb_listora_date_label( (int) $until, '' )
 					),
 			),
 			200
@@ -2231,7 +2231,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			array(
 				'renewed'          => true,
 				'new_expiry'       => $new_expiry_local,
-				'new_expiry_human' => $new_expiry_ts ? wp_date( get_option( 'date_format' ), $new_expiry_ts ) : '',
+				'new_expiry_human' => $new_expiry_ts ? wb_listora_date_label( (int) $new_expiry_ts, '' ) : '',
 				'credits_deducted' => $credits_deducted,
 				'balance'          => $balance_after,
 				'renewal_count'    => $count + 1,
@@ -2240,7 +2240,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					? sprintf(
 						/* translators: %s: new expiration date */
 						__( 'Listing renewed until %s.', 'wb-listora' ),
-						wp_date( get_option( 'date_format' ), $new_expiry_ts )
+						wb_listora_date_label( (int) $new_expiry_ts, '' )
 					)
 					: __( 'Listing renewed. It no longer expires.', 'wb-listora' ),
 			),

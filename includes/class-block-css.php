@@ -39,8 +39,15 @@ class Block_CSS {
 		if ( ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 			$css = '@layer listora{' . $css . '}';
 		}
+		// Printed in place, one handle per call so a block repeated on a page prints each time.
+		static $printed = 0;
+		$handle         = 'listora-block-' . sanitize_key( (string) $unique_id ) . '-' . ( ++$printed );
+		wp_register_style( $handle, false, array(), WB_LISTORA_VERSION );
 		// Attribute values land in the CSS, so a '<' could close the style tag.
-		return '<style>' . str_replace( '<', '', $css ) . '</style>';
+		wp_add_inline_style( $handle, str_replace( '<', '', $css ) );
+		ob_start();
+		wp_print_styles( $handle );
+		return (string) ob_get_clean();
 	}
 
 	/**

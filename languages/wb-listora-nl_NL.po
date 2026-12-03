@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:26:33+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -28,8 +28,8 @@ msgstr "https://wbcomdesigns.com/downloads/listora/"
 #. Description of the plugin
 #: wb-listora.php
 msgid ""
-"The complete WordPress directory plugin. Create any type of listing directory"
-" - business, restaurant, hotel, real estate, jobs, events, and more."
+"The complete WordPress directory plugin. Create any type of listing "
+"directory - business, restaurant, hotel, real estate, jobs, events, and more."
 msgstr ""
 "De complete WordPress-directoryplug-in. Maak elk type directorymap - "
 "bedrijven, restaurants, hotels, onroerend goed, banen, evenementen en meer."
@@ -173,7 +173,7 @@ msgid "Awaiting credits"
 msgstr "Wachten op credits"
 
 #: blocks/listing-detail/render.php:372 blocks/user-dashboard/render.php:462
-#: includes/admin/class-listing-columns.php:630 includes/helpers.php:650
+#: includes/admin/class-listing-columns.php:630 includes/helpers.php:667
 #: templates/blocks/user-dashboard/tab-listings.php:139
 msgid "Expired"
 msgstr "Verlopen"
@@ -359,8 +359,8 @@ msgstr "Bewijsdocument uploaden"
 
 #: blocks/listing-detail/render.php:1042
 msgid ""
-"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP or"
-" PDF, max 5 MB)."
+"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
+"or PDF, max 5 MB)."
 msgstr ""
 "Bedrijfsvergunning, energierekening of officieel document (JPEG, PNG, GIF, "
 "WebP of PDF, max. 5 MB)."
@@ -497,12 +497,10 @@ msgstr "A tot Z"
 msgid "Nearest"
 msgstr "Dichtstbijzijnde"
 
-#. translators: %d: listing ID, used as an alt-text and title fallback for an
-#. untitled listing
+#. translators: %d: listing ID, used as an alt-text and title fallback for an untitled listing
 #. translators: %d: source listing id
 #. translators: %d: listing ID.
-#. translators: %d: listing ID, used as an alt-text fallback for an untitled
-#. listing
+#. translators: %d: listing ID, used as an alt-text fallback for an untitled listing
 #: blocks/listing-map/render.php:144
 #: includes/import-export/class-migration-base.php:263
 #: includes/privacy/class-privacy-exporter.php:494
@@ -555,8 +553,8 @@ msgstr "Nieuwe vermeldingen zijn gesloten"
 
 #: blocks/listing-submission/render.php:151
 msgid ""
-"This directory is not accepting new listings at the moment. Existing listings"
-" are unaffected."
+"This directory is not accepting new listings at the moment. Existing "
+"listings are unaffected."
 msgstr ""
 "Deze directory accepteert momenteel geen nieuwe vermeldingen. Bestaande "
 "vermeldingen blijven ongewijzigd."
@@ -582,9 +580,9 @@ msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
 msgstr ""
-"Je account heeft geen toestemming om vermeldingen toe te voegen op deze site."
-" Denk je dat dit wel zou moeten kunnen? Neem dan contact op met de eigenaar "
-"van de site."
+"Je account heeft geen toestemming om vermeldingen toe te voegen op deze "
+"site. Denk je dat dit wel zou moeten kunnen? Neem dan contact op met de "
+"eigenaar van de site."
 
 #: blocks/listing-submission/render.php:233
 msgid "You cannot add listings"
@@ -609,8 +607,9 @@ msgid ""
 "You are seeing this because no listing type has frontend submission enabled. "
 "Turn it on for at least one type under Listora → Listing Types."
 msgstr ""
-"Je ziet dit omdat geen vermeldingstype frontend-inzending heeft ingeschakeld."
-" Schakel het in voor minstens één type onder Listora → Vermeldingstypen."
+"Je ziet dit omdat geen vermeldingstype frontend-inzending heeft "
+"ingeschakeld. Schakel het in voor minstens één type onder Listora → "
+"Vermeldingstypen."
 
 #: blocks/listing-submission/render.php:330
 #: includes/admin/class-listing-columns.php:176
@@ -647,7 +646,7 @@ msgstr "Details"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
+#: includes/db/class-migrator.php:367 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Media"
 
@@ -964,8 +963,8 @@ msgstr ""
 
 #: blocks/user-dashboard/render.php:1024
 msgid ""
-"You have reached your listing limit for the last 30 days. Older listings will"
-" roll off the window soon."
+"You have reached your listing limit for the last 30 days. Older listings "
+"will roll off the window soon."
 msgstr ""
 "Je hebt je limiet voor de laatste 30 dagen bereikt. Oudere vermeldingen "
 "rollen binnenkort uit het venster."
@@ -1712,8 +1711,8 @@ msgid_plural ""
 "%s reviews were already in that state or no longer exist (perhaps changed in "
 "another tab or by another moderator) and were left as they were."
 msgstr[0] ""
-"%s beoordeling had die status al of bestaat niet meer (misschien gewijzigd in"
-" een ander tabblad of door een andere moderator) en is ongewijzigd gelaten."
+"%s beoordeling had die status al of bestaat niet meer (misschien gewijzigd "
+"in een ander tabblad of door een andere moderator) en is ongewijzigd gelaten."
 msgstr[1] ""
 "%s beoordelingen hadden die status al of bestaan niet meer (misschien "
 "gewijzigd in een ander tabblad of door een andere moderator) en zijn "
@@ -1741,8 +1740,8 @@ msgstr "Gemeld"
 
 #: includes/admin/class-admin.php:1939
 msgid ""
-"The review and its owner reply are removed for good. Rejecting hides a review"
-" and can be undone."
+"The review and its owner reply are removed for good. Rejecting hides a "
+"review and can be undone."
 msgstr ""
 "De beoordeling en de reactie van de eigenaar worden definitief verwijderd. "
 "Afwijzen verbergt een beoordeling en kan ongedaan worden gemaakt."
@@ -1872,8 +1871,8 @@ msgstr[1] "%s opeisingen verwijderd."
 #: includes/admin/class-admin.php:2233
 #, php-format
 msgid ""
-"%s claim was already decided (perhaps in another tab or by another moderator)"
-" and was left as it was."
+"%s claim was already decided (perhaps in another tab or by another "
+"moderator) and was left as it was."
 msgid_plural ""
 "%s claims were already decided (perhaps in another tab or by another "
 "moderator) and were left as they were."
@@ -1891,8 +1890,8 @@ msgid ""
 "%s claim was skipped: that listing already has an approved claim. Reject or "
 "reverse it first."
 msgid_plural ""
-"%s claims were skipped: those listings already have an approved claim. Reject"
-" or reverse it first."
+"%s claims were skipped: those listings already have an approved claim. "
+"Reject or reverse it first."
 msgstr[0] ""
 "%s opeising is overgeslagen: die vermelding heeft al een goedgekeurde "
 "opeising. Wijs die eerst af of draai die terug."
@@ -1939,8 +1938,8 @@ msgid ""
 "\"%1$s\" will be taken back from %2$s and returned to %3$s. %2$s is told the "
 "claim was rejected."
 msgstr ""
-"\"%1$s\" wordt teruggenomen van %2$s en teruggegeven aan %3$s. %2$s krijgt te"
-" horen dat de opeising is afgewezen."
+"\"%1$s\" wordt teruggenomen van %2$s en teruggegeven aan %3$s. %2$s krijgt "
+"te horen dat de opeising is afgewezen."
 
 #: includes/admin/class-admin.php:2333
 msgid "you"
@@ -2065,8 +2064,8 @@ msgstr "Laat leden zich aanmelden bij de app met hun WordPress-wachtwoord"
 
 #: includes/admin/class-advanced-settings-tab.php:73
 msgid ""
-"When this is off, the app sends members to the site to sign in instead. Their"
-" existing app sign-ins keep working either way."
+"When this is off, the app sends members to the site to sign in instead. "
+"Their existing app sign-ins keep working either way."
 msgstr ""
 "Wanneer dit uit staat, stuurt de app leden naar de site om zich aan te "
 "melden. Hun bestaande app-aanmeldingen werken hoe dan ook."
@@ -2077,9 +2076,9 @@ msgstr "Mobiele app: juridische links"
 
 #: includes/admin/class-advanced-settings-tab.php:84
 msgid ""
-"Only needed if you publish the Listora mobile app. The app shows these links,"
-" and the app stores ask for them. Your privacy policy comes from Settings > "
-"Privacy."
+"Only needed if you publish the Listora mobile app. The app shows these "
+"links, and the app stores ask for them. Your privacy policy comes from "
+"Settings > Privacy."
 msgstr ""
 "Alleen nodig als je de Listora-app voor mobiel publiceert. De app toont deze "
 "links en de appstores vragen erom. Je privacybeleid komt uit Instellingen > "
@@ -2100,8 +2099,8 @@ msgstr "Pagina geselecteerd maar niet gepubliceerd."
 msgid ""
 "\"%1$s\" is not public yet, so the app has no privacy policy to link to. %2$s"
 msgstr ""
-"\"%1$s\" is nog niet openbaar, dus de app heeft geen privacybeleid om naar te"
-" linken. %2$s"
+"\"%1$s\" is nog niet openbaar, dus de app heeft geen privacybeleid om naar "
+"te linken. %2$s"
 
 #: includes/admin/class-advanced-settings-tab.php:105
 #: includes/admin/class-advanced-settings-tab.php:165
@@ -2155,8 +2154,8 @@ msgid ""
 "to submit a listing, and the mobile app links to the same page."
 msgstr ""
 "Kies de voorwaardenpagina die deze site al heeft. Leden moeten deze "
-"voorwaarden accepteren om een vermelding in te dienen en de mobiele app linkt"
-" naar dezelfde pagina."
+"voorwaarden accepteren om een vermelding in te dienen en de mobiele app "
+"linkt naar dezelfde pagina."
 
 #: includes/admin/class-advanced-settings-tab.php:173
 msgid "Or an external URL"
@@ -2164,8 +2163,8 @@ msgstr "Of een externe URL"
 
 #: includes/admin/class-advanced-settings-tab.php:176
 msgid ""
-"Only needed if your terms live outside this site. The selected page wins when"
-" both are set."
+"Only needed if your terms live outside this site. The selected page wins "
+"when both are set."
 msgstr ""
 "Alleen nodig als je voorwaarden buiten deze site staan. De geselecteerde "
 "pagina gaat voor als beide zijn ingesteld."
@@ -2179,9 +2178,9 @@ msgid ""
 "Optional. Rules for reviews and user submissions - strengthens the user-"
 "generated-content story at app review."
 msgstr ""
-"Optioneel. Regels voor beoordelingen en gebruikersinzendingen - versterkt het"
-" verhaal over door gebruikers gegenereerde inhoud bij de beoordeling van de "
-"app."
+"Optioneel. Regels voor beoordelingen en gebruikersinzendingen - versterkt "
+"het verhaal over door gebruikers gegenereerde inhoud bij de beoordeling van "
+"de app."
 
 #: includes/admin/class-advanced-settings-tab.php:187
 msgid "Abuse contact email"
@@ -2322,8 +2321,8 @@ msgid ""
 "privacy tools. Use the core Export / Erase Personal Data screens to fulfill "
 "GDPR data requests - plugin data is included automatically."
 msgstr ""
-"%s registreert zijn vermeldingen, beoordelingen, favorieten en opeisingen bij"
-" de privacytools van WordPress. Gebruik de standaardschermen Persoonlijke "
+"%s registreert zijn vermeldingen, beoordelingen, favorieten en opeisingen "
+"bij de privacytools van WordPress. Gebruik de standaardschermen Persoonlijke "
 "gegevens exporteren / wissen om GDPR-gegevensverzoeken af te handelen - "
 "plugingegevens worden automatisch meegenomen."
 
@@ -2333,8 +2332,8 @@ msgstr "Meer verkopen dan credits"
 
 #: includes/admin/class-credits-settings-tab.php:33
 msgid ""
-"Pro adds pricing plans, coupons, credit packs, webhooks, and full transaction"
-" history."
+"Pro adds pricing plans, coupons, credit packs, webhooks, and full "
+"transaction history."
 msgstr ""
 "Pro voegt abonnementen, coupons, creditpakketten, webhooks en volledige "
 "transactiegeschiedenis toe."
@@ -2383,8 +2382,8 @@ msgid ""
 "Charged when submitting a standard listing without a paid plan. Set to 0 for "
 "free submissions."
 msgstr ""
-"Berekend bij inzending van een standaardaanbieding zonder betaald abonnement."
-" Stel op 0 in voor gratis inzendingen."
+"Berekend bij inzending van een standaardaanbieding zonder betaald "
+"abonnement. Stel op 0 in voor gratis inzendingen."
 
 #: includes/admin/class-credits-settings-tab.php:87
 msgid "Featured upgrade cost"
@@ -2426,9 +2425,9 @@ msgstr "Betalingswebhook"
 
 #: includes/admin/class-credits-settings-tab.php:119
 msgid ""
-"Endpoint your payment provider POSTs to when a customer completes a purchase."
-" Listora verifies the HMAC signature, credits the matching user, and writes a"
-" transaction ledger row."
+"Endpoint your payment provider POSTs to when a customer completes a "
+"purchase. Listora verifies the HMAC signature, credits the matching user, "
+"and writes a transaction ledger row."
 msgstr ""
 "Eindpunt waarop je betalingsprovider POSTs wanneer een klant een aankoop "
 "voltooit. Listora verifieert de HMAC-handtekening, crediteert de "
@@ -2440,11 +2439,11 @@ msgstr "Waarschuwing laag saldo"
 
 #: includes/admin/class-credits-settings-tab.php:136
 msgid ""
-"Email the user when their credit balance drops below this amount. Set to 0 to"
-" disable."
+"Email the user when their credit balance drops below this amount. Set to 0 "
+"to disable."
 msgstr ""
-"E-mail de gebruiker wanneer hun creditsaldo onder dit bedrag daalt. Stel op 0"
-" in om uit te schakelen."
+"E-mail de gebruiker wanneer hun creditsaldo onder dit bedrag daalt. Stel op "
+"0 in om uit te schakelen."
 
 #: includes/admin/class-credits-settings-tab.php:140
 msgid "Webhook URL"
@@ -2457,11 +2456,11 @@ msgstr "Kopiëren"
 
 #: includes/admin/class-credits-settings-tab.php:149
 msgid ""
-"Paste this URL into your payment provider as the webhook destination. See the"
-" integration guide below for per-provider setup steps."
+"Paste this URL into your payment provider as the webhook destination. See "
+"the integration guide below for per-provider setup steps."
 msgstr ""
-"Plak deze URL in je betalingsprovider als webhookbestemming. Zie onderstaande"
-" integratiegids voor instellingsstappen per provider."
+"Plak deze URL in je betalingsprovider als webhookbestemming. Zie "
+"onderstaande integratiegids voor instellingsstappen per provider."
 
 #: includes/admin/class-credits-settings-tab.php:154
 msgid "Webhook Secret"
@@ -2496,8 +2495,8 @@ msgid ""
 "Your provider (or a small relay you control) sends a signed POST to the "
 "Webhook URL above. Listora rejects anything missing the headers below."
 msgstr ""
-"Je provider (of een kleine relay die je beheert) stuurt een ondertekende POST"
-" naar de bovenstaande Webhook URL. Listora verwerpt alles waaraan de "
+"Je provider (of een kleine relay die je beheert) stuurt een ondertekende "
+"POST naar de bovenstaande Webhook URL. Listora verwerpt alles waaraan de "
 "onderstaande headers ontbreken."
 
 #: includes/admin/class-credits-settings-tab.php:180
@@ -2544,8 +2543,8 @@ msgstr "ja"
 #: includes/admin/class-credits-settings-tab.php:201
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
-"WordPress-gebruiker aan wie de credits worden toegevoegd (gematcht op "
-"e-mailadres)."
+"WordPress-gebruiker aan wie de credits worden toegevoegd (gematcht op e-"
+"mailadres)."
 
 #: includes/admin/class-credits-settings-tab.php:202
 msgid "or"
@@ -2588,8 +2587,8 @@ msgstr "optioneel"
 
 #: includes/admin/class-credits-settings-tab.php:205
 msgid ""
-"If set, also assigns the matching Pricing Plan + applies its "
-"featured/duration perks."
+"If set, also assigns the matching Pricing Plan + applies its featured/"
+"duration perks."
 msgstr ""
 "Indien ingesteld, wijst ook het overeenkomstige abonnement toe + past de "
 "voordelen ervan toe (uitgelicht/duur)."
@@ -2608,7 +2607,7 @@ msgstr ""
 "ondertekenen zonder de header te sturen - handig voor providers die "
 "aangepaste headers verwijderen."
 
-#: includes/admin/class-credits-settings-tab.php:211 includes/helpers.php:862
+#: includes/admin/class-credits-settings-tab.php:211 includes/helpers.php:879
 msgid "Stripe"
 msgstr "Stripe"
 
@@ -2630,8 +2629,8 @@ msgid ""
 "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read "
 "that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or "
 "Pipedream) that re-signs Stripe's payload as `<timestamp>.<body>` with the "
-"Listora secret and POSTs here. A 20-line example lives in "
-"`docs/integrations/stripe-relay.md`."
+"Listora secret and POSTs here. A 20-line example lives in `docs/integrations/"
+"stripe-relay.md`."
 msgstr ""
 "Stripe ondertekent met zijn eigen header (`Stripe-Signature`). Listora leest "
 "die header NIET - je hebt een kleine relay nodig (Cloudflare Worker, "
@@ -2643,7 +2642,7 @@ msgstr ""
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr "Wijs in de relay Stripe-velden toe aan Listora-velden:"
 
-#: includes/admin/class-credits-settings-tab.php:219 includes/helpers.php:863
+#: includes/admin/class-credits-settings-tab.php:219 includes/helpers.php:880
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -2660,8 +2659,8 @@ msgid ""
 "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that "
 "need translating to the Listora payload shape)."
 msgstr ""
-"Webhook URL = je relay-eindpunt (PayPal stuurt IPN-stijl meldingen die moeten"
-" worden vertaald naar de Listora-lading-vorm)."
+"Webhook URL = je relay-eindpunt (PayPal stuurt IPN-stijl meldingen die "
+"moeten worden vertaald naar de Listora-lading-vorm)."
 
 #: includes/admin/class-credits-settings-tab.php:223
 msgid ""
@@ -2685,10 +2684,10 @@ msgid ""
 "under Listora → Settings → Credits → Credit Mappings; the SDK reads "
 "WooCommerce order completion directly and tops up credits in-process."
 msgstr ""
-"Eenvoudigste pad: sla de webhook helemaal over. Installeer de overeenkomstige"
-" creditadapter onder Listora → Instellingen → Credits → Credit-toewijzingen; "
-"de SDK leest WooCommerce-bestellingsvoltooiing rechtstreeks en vult credits "
-"in-process bij."
+"Eenvoudigste pad: sla de webhook helemaal over. Installeer de "
+"overeenkomstige creditadapter onder Listora → Instellingen → Credits → "
+"Credit-toewijzingen; de SDK leest WooCommerce-bestellingsvoltooiing "
+"rechtstreeks en vult credits in-process bij."
 
 #: includes/admin/class-credits-settings-tab.php:230
 msgid ""
@@ -2698,9 +2697,9 @@ msgid ""
 "emits the Listora payload shape with the order's `billing_email`, `total`, "
 "`id`, and `\"woocommerce\"`."
 msgstr ""
-"Alternatief (cross-site WC): verbind WooCommerce → Instellingen → Geavanceerd"
-" → Webhooks → Webhook toevoegen. Onderwerp `Order updated`. URL van levering "
-"= de Listora Webhook URL hierboven. Voeg een kleine "
+"Alternatief (cross-site WC): verbind WooCommerce → Instellingen → "
+"Geavanceerd → Webhooks → Webhook toevoegen. Onderwerp `Order updated`. URL "
+"van levering = de Listora Webhook URL hierboven. Voeg een kleine "
 "`woocommerce_webhook_payload`-filter toe die de Listora-lading-vorm uitgeeft "
 "met het e-mailadres, totaal, id van de bestelling en `\"woocommerce\"`."
 
@@ -2719,15 +2718,13 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:243
 msgid ""
-"Expected response: HTTP 200 with "
-"`{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body with"
-" `code` and `message` - check the Audit Log (Listora → Audit Log) for "
-"rejection reasons."
+"Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}"
+"`. Errors return a JSON body with `code` and `message` - check the Audit Log "
+"(Listora → Audit Log) for rejection reasons."
 msgstr ""
-"Verwacht antwoord: HTTP 200 met "
-"`{\"success\":true,\"credits_added\":10,...}`. Fouten geven een JSON-lichaam "
-"terug met `code` en `message` - controleer het auditlogboek (Listora → "
-"Auditlogboek) voor afwijzingsredenen."
+"Verwacht antwoord: HTTP 200 met `{\"success\":true,\"credits_added\":10,...}"
+"`. Fouten geven een JSON-lichaam terug met `code` en `message` - controleer "
+"het auditlogboek (Listora → Auditlogboek) voor afwijzingsredenen."
 
 #: includes/admin/class-credits-settings-tab.php:253
 msgid "Plans and transactions"
@@ -2884,10 +2881,10 @@ msgid ""
 "role to 0 does not stop a member who also holds another role listed here. "
 "Administrators are always unlimited."
 msgstr ""
-"Een lid dat zowel Abonnee (2) als Inzender (10) is, krijgt 10 en elke rol die"
-" als Onbeperkt is gemarkeerd maakt het lid onbeperkt. Om dezelfde reden houdt"
-" het instellen van een rol op 0 een lid niet tegen dat ook een andere hier "
-"vermelde rol heeft. Beheerders zijn altijd onbeperkt."
+"Een lid dat zowel Abonnee (2) als Inzender (10) is, krijgt 10 en elke rol "
+"die als Onbeperkt is gemarkeerd maakt het lid onbeperkt. Om dezelfde reden "
+"houdt het instellen van een rol op 0 een lid niet tegen dat ook een andere "
+"hier vermelde rol heeft. Beheerders zijn altijd onbeperkt."
 
 #: includes/admin/class-credits-settings-tab.php:489
 msgid "Default limit"
@@ -2902,8 +2899,9 @@ msgid ""
 msgstr ""
 "Geldt voor een lid van wie alle rollen ontbreken in de tabel hierboven, "
 "bijvoorbeeld rollen die door een andere plugin zijn toegevoegd. Een lid met "
-"één vermelde en één niet-vermelde rol gebruikt het getal van de vermelde rol,"
-" niet deze standaardwaarde. Vink Onbeperkt aan om de limiet te verwijderen."
+"één vermelde en één niet-vermelde rol gebruikt het getal van de vermelde "
+"rol, niet deze standaardwaarde. Vink Onbeperkt aan om de limiet te "
+"verwijderen."
 
 #: includes/admin/class-credits-settings-tab.php:521
 msgid "Beyond-limit behavior"
@@ -2960,13 +2958,13 @@ msgstr "Demo-import opnieuw uitvoeren"
 
 #: includes/admin/class-demo-import-admin.php:42
 msgid ""
-"Queues a background import of demo listings for all ten listing types, events"
-" included. If demo data already exists you will be asked to confirm before "
-"proceeding."
+"Queues a background import of demo listings for all ten listing types, "
+"events included. If demo data already exists you will be asked to confirm "
+"before proceeding."
 msgstr ""
 "Zet een achtergrondimport van demovermeldingen in de wachtrij voor alle tien "
-"vermeldingstypen, inclusief evenementen. Als er al demogegevens bestaan, word"
-" je om bevestiging gevraagd voordat het doorgaat."
+"vermeldingstypen, inclusief evenementen. Als er al demogegevens bestaan, "
+"word je om bevestiging gevraagd voordat het doorgaat."
 
 #: includes/admin/class-demo-import-admin.php:50
 msgid "Importing demo listings in the background…"
@@ -3275,9 +3273,9 @@ msgstr "Vermelding gemeld"
 #: includes/admin/class-email-templates-page.php:300
 msgid ""
 "Sent to administrators and moderators when a visitor reports a listing: for "
-"the first report, then for every fifth (5th, 10th and so on). Every report is"
-" still counted in the Reports column. The listing owner is deliberately not a"
-" recipient."
+"the first report, then for every fifth (5th, 10th and so on). Every report "
+"is still counted in the Reports column. The listing owner is deliberately "
+"not a recipient."
 msgstr ""
 "Verstuurd naar beheerders en moderators wanneer een bezoeker een vermelding "
 "meldt: bij de eerste melding en daarna bij elke vijfde (5e, 10e enzovoort). "
@@ -3384,15 +3382,15 @@ msgstr "Wekelijks overzicht"
 #: includes/admin/class-email-templates-page.php:372
 msgid ""
 "Sent on Monday morning to owners whose listings had views, clicks, leads or "
-"reviews in the last seven days: the week against the one before, and any lead"
-" still waiting for a reply. Quiet weeks send nothing. Owners can stop it from"
-" the email or their dashboard."
+"reviews in the last seven days: the week against the one before, and any "
+"lead still waiting for a reply. Quiet weeks send nothing. Owners can stop it "
+"from the email or their dashboard."
 msgstr ""
-"Wordt op maandagochtend verstuurd aan eigenaren van wie de vermeldingen in de"
-" afgelopen zeven dagen weergaven, klikken, leads of beoordelingen hadden: de "
-"week vergeleken met de week ervoor, en leads die nog op antwoord wachten. In "
-"stille weken wordt niets verstuurd. Eigenaren kunnen het stopzetten via de "
-"e-mail of hun dashboard."
+"Wordt op maandagochtend verstuurd aan eigenaren van wie de vermeldingen in "
+"de afgelopen zeven dagen weergaven, klikken, leads of beoordelingen hadden: "
+"de week vergeleken met de week ervoor, en leads die nog op antwoord wachten. "
+"In stille weken wordt niets verstuurd. Eigenaren kunnen het stopzetten via "
+"de e-mail of hun dashboard."
 
 #: includes/admin/class-email-templates-page.php:378
 msgid "Reply reminder"
@@ -3447,8 +3445,8 @@ msgstr "Verifieer je e-mailadres om te publiceren"
 #: includes/admin/class-email-templates-page.php:411
 msgid "Sent to a guest submitter asking them to verify their email."
 msgstr ""
-"Verzonden naar een gast die een listing heeft ingediend om hun e-mailadres te"
-" verifiëren."
+"Verzonden naar een gast die een listing heeft ingediend om hun e-mailadres "
+"te verifiëren."
 
 #: includes/admin/class-email-templates-page.php:519
 msgid "Leave blank to keep the built-in subject"
@@ -3571,8 +3569,8 @@ msgid ""
 "Verify that %s is wired up correctly. Each card runs a live check on "
 "activation, cron, pages, and the server environment."
 msgstr ""
-"Controleer of %s goed is ingesteld. Elke kaart voert een live controle uit op"
-" activering, cron, pagina's en de serveromgeving."
+"Controleer of %s goed is ingesteld. Elke kaart voert een live controle uit "
+"op activering, cron, pagina's en de serveromgeving."
 
 #. translators: %d: count of passing checks
 #: includes/admin/class-health-check.php:84
@@ -3629,8 +3627,8 @@ msgstr "Cron voor niet-geverifieerde vermeldingen"
 msgid ""
 "Runs daily to clean up listings whose author never confirmed their email."
 msgstr ""
-"Draait dagelijks om vermeldingen op te schonen waarvan de auteur het "
-"e-mailadres nooit heeft bevestigd."
+"Draait dagelijks om vermeldingen op te schonen waarvan de auteur het e-"
+"mailadres nooit heeft bevestigd."
 
 #: includes/admin/class-health-check.php:236
 msgid "Listings without a type"
@@ -3651,8 +3649,8 @@ msgid_plural ""
 "fields, location or photo. Open each and choose a type."
 msgstr[0] ""
 "%s gepubliceerde of in behandeling zijnde vermelding heeft geen "
-"vermeldingstype, dus ze wordt getoond zonder velden, locatie of foto. Open de"
-" vermelding en kies een type."
+"vermeldingstype, dus ze wordt getoond zonder velden, locatie of foto. Open "
+"de vermelding en kies een type."
 msgstr[1] ""
 "%s gepubliceerde of in behandeling zijnde vermeldingen hebben geen "
 "vermeldingstype, dus ze worden getoond zonder velden, locatie of foto. Open "
@@ -3698,8 +3696,8 @@ msgid ""
 "The index is empty while %s published listings exist, so search returns no "
 "results. Rebuild it."
 msgstr ""
-"De index is leeg terwijl er %s gepubliceerde vermeldingen bestaan, dus zoeken"
-" levert geen resultaten op. Bouw hem opnieuw op."
+"De index is leeg terwijl er %s gepubliceerde vermeldingen bestaan, dus "
+"zoeken levert geen resultaten op. Bouw hem opnieuw op."
 
 #: includes/admin/class-health-check.php:372
 msgid ""
@@ -3823,8 +3821,8 @@ msgid ""
 "PHP memory_limit = %s. Increase to at least 128M in wp-config.php or php.ini "
 "for reliable image uploads and CSV imports."
 msgstr ""
-"PHP memory_limit = %s. Verhoog naar minimaal 128M in wp-config.php of php.ini"
-" voor betrouwbare afbeeldingsuploads en CSV-imports."
+"PHP memory_limit = %s. Verhoog naar minimaal 128M in wp-config.php of "
+"php.ini voor betrouwbare afbeeldingsuploads en CSV-imports."
 
 #: includes/admin/class-import-export-tabs.php:49
 msgid "Plugin Settings"
@@ -3931,8 +3929,8 @@ msgstr "Migratiebronnen"
 #: includes/admin/class-import-export-tabs.php:211
 #, php-format
 msgid ""
-"Detect data from other directory plugins and import it into %s. Run a dry-run"
-" first to preview results."
+"Detect data from other directory plugins and import it into %s. Run a dry-"
+"run first to preview results."
 msgstr ""
 "Detecteer gegevens van andere directoryplugins en importeer ze in %s. Voer "
 "eerst een proefrun uit om de resultaten te bekijken."
@@ -3972,8 +3970,8 @@ msgstr "Migratie starten"
 #: includes/admin/class-import-export-tabs.php:302
 #, php-format
 msgid ""
-"%s data not found. Install and activate the plugin, or run the migration on a"
-" site where it was previously used."
+"%s data not found. Install and activate the plugin, or run the migration on "
+"a site where it was previously used."
 msgstr ""
 "%s gegevens niet gevonden. Installeer en activeer de plug-in, of voer de "
 "migratie uit op een site waar deze eerder is gebruikt."
@@ -4002,8 +4000,8 @@ msgstr "Bewaartermijn opgeslagen. Oudere leads zijn verwijderd."
 #: includes/admin/class-leads-page.php:117
 msgid "Reply sent. It is saved on the lead and in Tools > Email Log."
 msgstr ""
-"Antwoord verzonden. Het is opgeslagen bij de lead en in Gereedschap > "
-"E-maillogboek."
+"Antwoord verzonden. Het is opgeslagen bij de lead en in Gereedschap > E-"
+"maillogboek."
 
 #: includes/admin/class-leads-page.php:124
 msgid "The reply could not be sent."
@@ -4015,8 +4013,8 @@ msgstr "Leads bewaren gedurende"
 
 #: includes/admin/class-leads-page.php:137
 msgid ""
-"Older leads are removed each day. A person can ask for theirs through Tools >"
-" Export / Erase Personal Data."
+"Older leads are removed each day. A person can ask for theirs through Tools "
+"> Export / Erase Personal Data."
 msgstr ""
 "Oudere leads worden elke dag verwijderd. Iemand kan zijn eigen gegevens "
 "opvragen via Extra > Persoonlijke gegevens exporteren / wissen."
@@ -4564,8 +4562,8 @@ msgid ""
 "Google Maps requires the Pro add-on and a key with Maps JavaScript API + "
 "Places API + Geocoding API enabled."
 msgstr ""
-"Google Maps vereist de Pro-add-on en een sleutel waarop Maps JavaScript API +"
-" Places API + Geocoding API is ingeschakeld."
+"Google Maps vereist de Pro-add-on en een sleutel waarop Maps JavaScript API "
+"+ Places API + Geocoding API is ingeschakeld."
 
 #: includes/admin/class-map-settings-tab.php:77
 msgid "Map tile URL"
@@ -4576,8 +4574,8 @@ msgid ""
 "The address your map images come from. Each provider has its own terms of "
 "use."
 msgstr ""
-"Het adres waar je kaartafbeeldingen vandaan komen. Elke aanbieder heeft eigen"
-" gebruiksvoorwaarden."
+"Het adres waar je kaartafbeeldingen vandaan komen. Elke aanbieder heeft "
+"eigen gebruiksvoorwaarden."
 
 #: includes/admin/class-map-settings-tab.php:101
 #: includes/admin/class-setup-wizard.php:669
@@ -4667,8 +4665,8 @@ msgstr "Groepeer nabijgelegen markeringen in clusters"
 
 #: includes/admin/class-map-settings-tab.php:192
 msgid ""
-"Collapses nearby listings into a single badge on dense maps. Applies to every"
-" map block that has not set its own clustering, and to the mobile app."
+"Collapses nearby listings into a single badge on dense maps. Applies to "
+"every map block that has not set its own clustering, and to the mobile app."
 msgstr ""
 "Voegt nabijgelegen vermeldingen samen tot één badge op drukke kaarten. Geldt "
 "voor elk kaartblok dat geen eigen clustering heeft ingesteld en voor de "
@@ -4744,8 +4742,8 @@ msgid ""
 "Create a public token at mapbox.com, then replace YOUR_KEY in the URL below. "
 "Usage past the free tier is billed by Mapbox."
 msgstr ""
-"Maak een publiek token aan op mapbox.com en vervang daarna YOUR_KEY in de URL"
-" hieronder. Gebruik boven het gratis niveau wordt door Mapbox in rekening "
+"Maak een publiek token aan op mapbox.com en vervang daarna YOUR_KEY in de "
+"URL hieronder. Gebruik boven het gratis niveau wordt door Mapbox in rekening "
 "gebracht."
 
 #: includes/admin/class-map-settings-tab.php:254
@@ -4831,7 +4829,7 @@ msgstr ""
 "opnieuw koppelen - handig als een thema of andere plugin de slug in gebruik "
 "heeft of als de pagina een andere naam heeft gekregen."
 
-#: includes/admin/class-pages-settings.php:62 includes/helpers.php:1079
+#: includes/admin/class-pages-settings.php:62 includes/helpers.php:1096
 #: includes/workflow/class-notifications.php:941
 msgid "Unknown"
 msgstr "Onbekend"
@@ -5029,8 +5027,8 @@ msgstr "Creditgebaseerde monetisatie"
 
 #: includes/admin/class-pro-promotion.php:299
 msgid ""
-"Sell listings, featured slots, and pricing plans with built-in Stripe via the"
-" Wbcom Credits SDK."
+"Sell listings, featured slots, and pricing plans with built-in Stripe via "
+"the Wbcom Credits SDK."
 msgstr ""
 "Verkoop vermeldingen, uitgelichte plekken en prijsplannen met ingebouwde "
 "Stripe via de Wbcom Credits SDK."
@@ -5134,9 +5132,9 @@ msgid ""
 "flow - it does not install anything."
 msgstr ""
 "Twee stappen: (1) download de Pro-plugin .zip van %s, (2) upload deze onder "
-"Plugins → Toevoegen → Uploaden en activeer deze vervolgens. Het activeren van"
-" Pro begeleidt je bij het invoeren van je licentiesleutel in de plugin. Het "
-"formulier hieronder is alleen bedoeld om te controleren of een "
+"Plugins → Toevoegen → Uploaden en activeer deze vervolgens. Het activeren "
+"van Pro begeleidt je bij het invoeren van je licentiesleutel in de plugin. "
+"Het formulier hieronder is alleen bedoeld om te controleren of een "
 "licentiesleutel geldig is voordat je de downloadstroom doorloopt - het "
 "installeert niets."
 
@@ -5420,9 +5418,9 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:730
 msgid ""
 "Replace the single 1-5 star rating with per-criterion ratings tailored to "
-"each listing type - restaurant food/service/ambiance, hotel "
-"rooms/cleanliness/staff, etc. Aggregate scores, criterion breakdowns on "
-"detail pages, and search filtering by criterion average."
+"each listing type - restaurant food/service/ambiance, hotel rooms/"
+"cleanliness/staff, etc. Aggregate scores, criterion breakdowns on detail "
+"pages, and search filtering by criterion average."
 msgstr ""
 "Vervang de enkele 1-5-sterrenclassificatie door per-criteriumclassificaties "
 "die zijn afgestemd op elk listingtype - restaurant eten/service/ambiance, "
@@ -5514,18 +5512,17 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:770
 msgid ""
 "Custom Moderator role that can approve listings/reviews/claims without full "
-"admin access. Round-robin assignment so a team of 3 moderators each get every"
-" third pending item."
+"admin access. Round-robin assignment so a team of 3 moderators each get "
+"every third pending item."
 msgstr ""
-"Aangepaste Moderatorrol die listings/reviews/claims kan goedkeuren zonder "
-"volledige beheerderstoegang. Round-robin-toewijzing zodat een team van 3 "
-"moderators elk elke derde aanhangige item krijgt."
+"Aangepaste moderatorrol die vermeldingen, beoordelingen en opeisingen kan "
+"goedkeuren zonder volledige beheerdersrechten."
 
 #: includes/admin/class-pro-promotion.php:775
 msgid ""
-"Replace \"WB Listora\" with your own brand name and logo across the admin UI,"
-" emails, and dashboard. Optionally hide the plugin from the plugins list for "
-"client installs."
+"Replace \"WB Listora\" with your own brand name and logo across the admin "
+"UI, emails, and dashboard. Optionally hide the plugin from the plugins list "
+"for client installs."
 msgstr ""
 "Vervang \"WB Listora\" door je eigen merknaam en logo in de beheerinterface, "
 "e-mails en dashboard. Verberg de plugin optioneel in de pluginlijst voor "
@@ -5578,9 +5575,9 @@ msgstr ""
 
 #: includes/admin/class-pro-promotion.php:800
 msgid ""
-"A \"Quick View\" button on every listing card opens a modal with the gallery,"
-" key fields, and CTAs without leaving the listing-grid page. Lifts engagement"
-" significantly."
+"A \"Quick View\" button on every listing card opens a modal with the "
+"gallery, key fields, and CTAs without leaving the listing-grid page. Lifts "
+"engagement significantly."
 msgstr ""
 "Een \"Quick View\"-knop op elke listingkaart opent een modal met de galerij, "
 "belangrijkste velden en CTA's zonder de listingrasterpagina te verlaten. "
@@ -5627,9 +5624,9 @@ msgid ""
 "Add a configurable lead form to listing detail pages so visitors can message "
 "owners directly. Per-listing routing, spam protection, and an admin inbox."
 msgstr ""
-"Voeg een instelbaar leadformulier toe aan de detailpagina's van vermeldingen,"
-" zodat bezoekers eigenaren direct een bericht kunnen sturen. Routering per "
-"vermelding, spambeveiliging en een inbox in het beheer."
+"Voeg een instelbaar leadformulier toe aan de detailpagina's van "
+"vermeldingen, zodat bezoekers eigenaren direct een bericht kunnen sturen. "
+"Routering per vermelding, spambeveiliging en een inbox in het beheer."
 
 #: includes/admin/class-pro-promotion.php:825
 msgid ""
@@ -5646,9 +5643,9 @@ msgid ""
 "auto-load as the user scrolls, with a back-to-top button and proper SEO "
 "fallback."
 msgstr ""
-"Vervang de paginering van het vermeldingsraster door soepel infinite scroll -"
-" vermeldingen worden automatisch geladen terwijl de gebruiker scrolt, met een"
-" terug-naar-topknop en juiste SEO-terugval."
+"Vervang de paginering van het vermeldingsraster door soepel infinite scroll "
+"- vermeldingen worden automatisch geladen terwijl de gebruiker scrolt, met "
+"een terug-naar-topknop en juiste SEO-terugval."
 
 #: includes/admin/class-pro-promotion.php:835
 msgid ""
@@ -5676,8 +5673,9 @@ msgid ""
 "One-click visual migration from GeoDirectory, Business Directory Plugin, "
 "Listify, and HivePress - listings, taxonomies, reviews, and media."
 msgstr ""
-"Visuele migratie met één klik vanuit GeoDirectory, Business Directory Plugin,"
-" Listify en HivePress - vermeldingen, taxonomieën, beoordelingen en media."
+"Visuele migratie met één klik vanuit GeoDirectory, Business Directory "
+"Plugin, Listify en HivePress - vermeldingen, taxonomieën, beoordelingen en "
+"media."
 
 #: includes/admin/class-pro-promotion.php:916
 msgid "Want to charge for listings?"
@@ -5685,11 +5683,11 @@ msgstr "Wil je geld vragen voor vermeldingen?"
 
 #: includes/admin/class-pro-promotion.php:918
 msgid ""
-"Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn submissions"
-" into recurring revenue."
+"Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn "
+"submissions into recurring revenue."
 msgstr ""
-"Pro voegt prijsplannen, coupons en de Wbcom Credits SDK toe - zet inzendingen"
-" om in terugkerende opbrengsten."
+"Pro voegt prijsplannen, coupons en de Wbcom Credits SDK toe - zet "
+"inzendingen om in terugkerende opbrengsten."
 
 #: includes/admin/class-pro-promotion.php:950
 msgid "Unlock more with WB Listora Pro"
@@ -5740,8 +5738,9 @@ msgid ""
 "Visitor-submitted flags for this listing. Review them, edit or trash the "
 "listing as needed, then clear the reports."
 msgstr ""
-"Door bezoekers ingediende markeringen voor deze vermelding. Bekijk ze, bewerk"
-" of verwijder de vermelding naar behoefte en wis vervolgens de meldingen."
+"Door bezoekers ingediende markeringen voor deze vermelding. Bekijk ze, "
+"bewerk of verwijder de vermelding naar behoefte en wis vervolgens de "
+"meldingen."
 
 #. translators: 1: reporter display name, 2: date/time.
 #: includes/admin/class-report-metabox.php:140
@@ -5800,8 +5799,8 @@ msgid ""
 "description, price, duration, status, and photo. Services appear on the "
 "listing detail page under the Services tab."
 msgstr ""
-"Voeg de services toe die deze vermelding aanbiedt. Elke service kan een eigen"
-" titel, beschrijving, prijs, duur, status en foto hebben. Services "
+"Voeg de services toe die deze vermelding aanbiedt. Elke service kan een "
+"eigen titel, beschrijving, prijs, duur, status en foto hebben. Services "
 "verschijnen op de detailpagina van de vermelding onder het tabblad Services."
 
 #: includes/admin/class-services-metabox.php:133
@@ -6076,8 +6075,8 @@ msgid ""
 "You do not have permission to access this page. Ask a site administrator to "
 "grant you the \"manage_listora_settings\" capability."
 msgstr ""
-"Je hebt geen toestemming om deze pagina te openen. Vraag een sitebeheerder om"
-" je de mogelijkheid \"manage_listora_settings\" toe te kennen."
+"Je hebt geen toestemming om deze pagina te openen. Vraag een sitebeheerder "
+"om je de mogelijkheid \"manage_listora_settings\" toe te kennen."
 
 #: includes/admin/class-settings-page.php:686
 msgid "How your directory works, grouped by task."
@@ -6158,8 +6157,8 @@ msgid ""
 "is set under Maps."
 msgstr ""
 "Gedeeld met de mobiele app om aan te geven waar je directory is gevestigd; "
-"het verandert niets aan de website. Laat leeg voor een wereldwijde directory."
-" Waar kaarten beginnen stel je in onder Kaarten."
+"het verandert niets aan de website. Laat leeg voor een wereldwijde "
+"directory. Waar kaarten beginnen stel je in onder Kaarten."
 
 #: includes/admin/class-settings-page.php:958
 #: includes/admin/class-setup-wizard.php:567
@@ -6202,8 +6201,9 @@ msgid ""
 "Symbol shown alongside prices and pricing ranges on listing cards and detail "
 "pages. After puts it behind the figure, as 15,000₩."
 msgstr ""
-"Symbool dat naast prijzen en prijsklassen wordt getoond op vermeldingskaarten"
-" en detailpagina's. \"Na\" zet het achter het getal, zoals 15,000₩."
+"Symbool dat naast prijzen en prijsklassen wordt getoond op "
+"vermeldingskaarten en detailpagina's. \"Na\" zet het achter het getal, zoals "
+"15,000₩."
 
 #: includes/admin/class-settings-page.php:983
 #: includes/admin/class-settings-page.php:986
@@ -6291,9 +6291,9 @@ msgid ""
 "Days before a new listing expires, or tick Never expires for lifetime "
 "listings (the directory default). Plans (Pro) override this per plan."
 msgstr ""
-"Dagen voordat een nieuwe vermelding verloopt, of vink Verloopt nooit aan voor"
-" vermeldingen voor het leven (de standaard van de directory). Abonnementen "
-"(Pro) overschrijven dit per abonnement."
+"Dagen voordat een nieuwe vermelding verloopt, of vink Verloopt nooit aan "
+"voor vermeldingen voor het leven (de standaard van de directory). "
+"Abonnementen (Pro) overschrijven dit per abonnement."
 
 #: includes/admin/class-settings-page.php:1057
 msgid "Renewal window"
@@ -6322,8 +6322,8 @@ msgstr "Hetzelfde als verlopen van vermelding"
 #: includes/admin/class-settings-page.php:1068
 msgid ""
 "Default extension applied when a listing is renewed. Tick the box to reuse "
-"the standard listing expiration period. Pricing plans (Pro) override this per"
-" plan."
+"the standard listing expiration period. Pricing plans (Pro) override this "
+"per plan."
 msgstr ""
 "Standaardverlenging die wordt toegepast wanneer een vermelding wordt "
 "verlengd. Vink het vakje aan om de standaard verlooptermijn van vermeldingen "
@@ -6393,9 +6393,9 @@ msgid ""
 "Use the word your visitors use: Businesses, Jobs, Properties, Places. Only "
 "the words change: page addresses and saved links stay the same."
 msgstr ""
-"Gebruik het woord dat je bezoekers gebruiken: Bedrijven, Vacatures, Woningen,"
-" Plaatsen. Alleen de woorden veranderen: paginaadressen en opgeslagen links "
-"blijven hetzelfde."
+"Gebruik het woord dat je bezoekers gebruiken: Bedrijven, Vacatures, "
+"Woningen, Plaatsen. Alleen de woorden veranderen: paginaadressen en "
+"opgeslagen links blijven hetzelfde."
 
 #: includes/admin/class-settings-page.php:1122
 msgid "One"
@@ -6435,8 +6435,8 @@ msgid ""
 "Who can submit listings, how they are moderated, and the limits and "
 "protections that apply to each submission."
 msgstr ""
-"Wie aanbiedingen kan indienen, hoe deze worden gemodereerd, en de limieten en"
-" beschermingen die voor elke inzending gelden."
+"Wie aanbiedingen kan indienen, hoe deze worden gemodereerd, en de limieten "
+"en beschermingen die voor elke inzending gelden."
 
 #: includes/admin/class-settings-page.php:1179
 #: includes/admin/class-settings-page.php:1182
@@ -6463,9 +6463,9 @@ msgstr "altijd"
 #: includes/admin/class-settings-page.php:1204
 msgid ""
 "The ticked roles apply when \"Only these roles\" is selected. They can add "
-"listings and upload photos; a role from another plugin that you leave out can"
-" neither add listings nor post needs. How many listings each role may add is "
-"set under Credits > Limits."
+"listings and upload photos; a role from another plugin that you leave out "
+"can neither add listings nor post needs. How many listings each role may add "
+"is set under Credits > Limits."
 msgstr ""
 "De aangevinkte rollen gelden wanneer \"Alleen deze rollen\" is geselecteerd. "
 "Zij kunnen vermeldingen toevoegen en foto's uploaden; een rol van een andere "
@@ -6490,8 +6490,8 @@ msgstr "Automatisch goedkeuren"
 #: includes/admin/class-settings-page.php:1222
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
-"aanbiedingen worden onmiddellijk gepubliceerd. Combineren met CAPTCHA om spam"
-" te verminderen."
+"aanbiedingen worden onmiddellijk gepubliceerd. Combineren met CAPTCHA om "
+"spam te verminderen."
 
 #: includes/admin/class-settings-page.php:1229
 #: includes/admin/class-settings-page.php:1232
@@ -6532,8 +6532,8 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1258
 msgid ""
 "This applies to the standalone Add Listing page. Adding or editing from "
-"inside the member dashboard always uses the single page form, because someone"
-" already in their dashboard is not arriving cold."
+"inside the member dashboard always uses the single page form, because "
+"someone already in their dashboard is not arriving cold."
 msgstr ""
 "Dit geldt voor de zelfstandige pagina Vermelding toevoegen. Toevoegen of "
 "bewerken vanuit het ledendashboard gebruikt altijd het formulier op één "
@@ -6657,8 +6657,8 @@ msgid ""
 "The profiles members can link from their listing. Leave them all ticked to "
 "offer every one."
 msgstr ""
-"De profielen die leden vanaf hun vermelding kunnen koppelen. Laat ze allemaal"
-" aangevinkt om ze allemaal aan te bieden."
+"De profielen die leden vanaf hun vermelding kunnen koppelen. Laat ze "
+"allemaal aangevinkt om ze allemaal aan te bieden."
 
 #: includes/admin/class-settings-page.php:1372
 msgid ""
@@ -6720,8 +6720,8 @@ msgid ""
 "Replies appear beneath each review. Owners are notified by email when a "
 "review is left on their listing."
 msgstr ""
-"Antwoorden verschijnen onder elke beoordeling. Eigenaren worden per e-mail op"
-" de hoogte gesteld wanneer een beoordeling op hun vermelding wordt "
+"Antwoorden verschijnen onder elke beoordeling. Eigenaren worden per e-mail "
+"op de hoogte gesteld wanneer een beoordeling op hun vermelding wordt "
 "achtergelaten."
 
 #. translators: %s: email name.
@@ -6773,8 +6773,8 @@ msgid ""
 "The test copy goes only to this address, filled with sample listing details. "
 "Nobody else receives it."
 msgstr ""
-"De testkopie gaat alleen naar dit adres, gevuld met voorbeeldgegevens van een"
-" vermelding. Niemand anders ontvangt die."
+"De testkopie gaat alleen naar dit adres, gevuld met voorbeeldgegevens van "
+"een vermelding. Niemand anders ontvangt die."
 
 #: includes/admin/class-settings-page.php:1534
 msgid "Send test email"
@@ -6817,9 +6817,9 @@ msgstr "De installatie is al voltooid"
 
 #: includes/admin/class-setup-wizard.php:375
 msgid ""
-"Your directory is set up. Running the wizard again will take you back through"
-" directory type, location, maps and pages, and can import demo content a "
-"second time."
+"Your directory is set up. Running the wizard again will take you back "
+"through directory type, location, maps and pages, and can import demo "
+"content a second time."
 msgstr ""
 "Je directory is ingesteld. Als je de wizard opnieuw uitvoert, doorloop je "
 "opnieuw directorytype, locatie, kaarten en pagina's en kan democontent een "
@@ -6978,13 +6978,13 @@ msgstr ""
 
 #: includes/admin/class-setup-wizard.php:750
 msgid ""
-"Anything missing below is created when you continue. Each page comes with the"
-" right blocks already in place - open them in the block editor any time to "
-"change the copy and layout."
+"Anything missing below is created when you continue. Each page comes with "
+"the right blocks already in place - open them in the block editor any time "
+"to change the copy and layout."
 msgstr ""
 "Alles wat hieronder ontbreekt, wordt aangemaakt wanneer je doorgaat. Elke "
-"pagina heeft al de juiste blokken - open ze op elk moment in de blokeditor om"
-" de tekst en de opmaak te wijzigen."
+"pagina heeft al de juiste blokken - open ze op elk moment in de blokeditor "
+"om de tekst en de opmaak te wijzigen."
 
 #: includes/admin/class-setup-wizard.php:776
 #: includes/admin/class-type-editor.php:396 includes/class-assets.php:233
@@ -7021,8 +7021,8 @@ msgstr "Wil je voorbeeldlijsten?"
 
 #: includes/admin/class-setup-wizard.php:848
 msgid ""
-"Choose a demo content pack to see how your directory looks with real content."
-" Each pack includes sample listings with reviews and categories."
+"Choose a demo content pack to see how your directory looks with real "
+"content. Each pack includes sample listings with reviews and categories."
 msgstr ""
 "Kies een democontentpakket om te zien hoe je directory eruitziet met echte "
 "inhoud. Elk pakket bevat voorbeeldvermeldingen met beoordelingen en "
@@ -7115,8 +7115,8 @@ msgstr "Evenementen"
 msgid ""
 "8 upcoming concerts, conferences and workshops, dated from the day you import"
 msgstr ""
-"8 aankomende concerten, conferenties en workshops, gedateerd vanaf de dag van"
-" importeren"
+"8 aankomende concerten, conferenties en workshops, gedateerd vanaf de dag "
+"van importeren"
 
 #: includes/admin/class-setup-wizard.php:945
 msgid "All packs"
@@ -7126,8 +7126,8 @@ msgstr "Alle pakketten"
 msgid ""
 "100+ listings across all 10 listing types, with photos, reviews and services."
 msgstr ""
-"100+ vermeldingen over alle 10 vermeldingstypen, met foto's, beoordelingen en"
-" services."
+"100+ vermeldingen over alle 10 vermeldingstypen, met foto's, beoordelingen "
+"en services."
 
 #: includes/admin/class-setup-wizard.php:955
 msgid "Import selected pack (recommended)"
@@ -7404,9 +7404,9 @@ msgstr[0] ""
 "gegevens blijven behouden en velden die het nieuwe type niet heeft, worden "
 "verborgen."
 msgstr[1] ""
-"%1$d vermeldingen zijn van het type %2$s. Kies het type waarvan ze worden; de"
-" gegevens blijven behouden en velden die het nieuwe type niet heeft, worden "
-"verborgen."
+"%1$d vermeldingen zijn van het type %2$s. Kies het type waarvan ze worden; "
+"de gegevens blijven behouden en velden die het nieuwe type niet heeft, "
+"worden verborgen."
 
 #: includes/admin/class-type-editor.php:370
 msgid "Move listings to"
@@ -7477,8 +7477,8 @@ msgstr ""
 
 #: includes/admin/class-type-editor.php:485
 msgid ""
-"If that is intentional, nothing needs to change. Otherwise, assign categories"
-" in the sidebar below."
+"If that is intentional, nothing needs to change. Otherwise, assign "
+"categories in the sidebar below."
 msgstr ""
 "Als dat opzettelijk is, hoeft niets te veranderen. Wijs anders categorieën "
 "toe in de zijbalk hieronder."
@@ -7738,8 +7738,8 @@ msgid ""
 "Recorded for your own reference and shown in the Users list. It is not "
 "emailed to the member."
 msgstr ""
-"Opgenomen ter referentie en weergegeven in de Gebruikerslijst. Het wordt niet"
-" gemaild naar het lid."
+"Opgenomen ter referentie en weergegeven in de Gebruikerslijst. Het wordt "
+"niet gemaild naar het lid."
 
 #: includes/admin/views/integrations.php:36
 msgid ""
@@ -7878,19 +7878,23 @@ msgstr "Bevestig je nieuwe e-mailadres op %s"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Someone asked to change the email address on your account to this one. Confirm it by opening the link below.\n"
+"Someone asked to change the email address on your account to this one. "
+"Confirm it by opening the link below.\n"
 "\n"
 "%2$s\n"
 "\n"
-"If this was not you, ignore this message. Nothing changes until the link is opened, and your current address stays in place.\n"
+"If this was not you, ignore this message. Nothing changes until the link is "
+"opened, and your current address stays in place.\n"
 msgstr ""
 "Hoi %1$s,\n"
 "\n"
-"Iemand heeft gevraagd het e-mailadres van je account te wijzigen naar dit adres. Bevestig dit door de onderstaande link te openen.\n"
+"Iemand heeft gevraagd het e-mailadres van je account te wijzigen naar dit "
+"adres. Bevestig dit door de onderstaande link te openen.\n"
 "\n"
 "%2$s\n"
 "\n"
-"Als jij dit niet was, negeer dan dit bericht. Er verandert niets totdat de link wordt geopend en je huidige adres blijft behouden.\n"
+"Als jij dit niet was, negeer dan dit bericht. Er verandert niets totdat de "
+"link wordt geopend en je huidige adres blijft behouden.\n"
 
 #: includes/auth/class-email-change.php:151
 msgid ""
@@ -8047,8 +8051,8 @@ msgid ""
 "Your submission was flagged as spam. If this is a mistake, contact site "
 "support."
 msgstr ""
-"Je inzending is gemarkeerd als spam. Als dit een fout is, neem contact op met"
-" sitesupport."
+"Je inzending is gemarkeerd als spam. Als dit een fout is, neem contact op "
+"met sitesupport."
 
 #: includes/class-assets.php:227 templates/blocks/listing-grid/grid.php:115
 msgid "No listings found"
@@ -8478,8 +8482,8 @@ msgid ""
 "We sent a verification link to %s. Click the link in the email to publish "
 "your listing."
 msgstr ""
-"We hebben een verificatielink naar %s verzonden. Klik op de link in de e-mail"
-" om je vermelding te publiceren."
+"We hebben een verificatielink naar %s verzonden. Klik op de link in de e-"
+"mail om je vermelding te publiceren."
 
 #. translators: 1: credits required, 2: credits the member currently holds.
 #: includes/class-assets.php:379
@@ -8519,8 +8523,7 @@ msgstr "Verloopt niet"
 msgid "Renewed until %s"
 msgstr "Verlengd tot %s"
 
-#. translators: %d: seconds the member must wait before requesting another
-#. email.
+#. translators: %d: seconds the member must wait before requesting another email.
 #: includes/class-assets.php:391
 #, php-format
 msgid "Please wait %d seconds before requesting another email."
@@ -8545,8 +8548,8 @@ msgstr "Deactiveren"
 
 #: includes/class-assets.php:400
 msgid ""
-"Delete this listing? It is removed from the directory and moved to the trash."
-" A site admin can restore it."
+"Delete this listing? It is removed from the directory and moved to the "
+"trash. A site admin can restore it."
 msgstr ""
 "Deze vermelding verwijderen? Ze wordt uit de directory gehaald en naar de "
 "prullenbak verplaatst. Een sitebeheerder kan haar herstellen."
@@ -8783,8 +8786,8 @@ msgid ""
 "No activity yet. Use the Send Test panel in Settings → Notifications to "
 "record an entry."
 msgstr ""
-"Nog geen activiteit. Gebruik het paneel Testbericht verzenden in Instellingen"
-" → Meldingen om een item op te nemen."
+"Nog geen activiteit. Gebruik het paneel Testbericht verzenden in "
+"Instellingen → Meldingen om een item op te nemen."
 
 #: includes/class-assets.php:747
 msgid "Failed to load log:"
@@ -8801,8 +8804,8 @@ msgid ""
 "Everything on this tab goes back to its default. Your other tabs keep their "
 "settings. This cannot be undone."
 msgstr ""
-"Alles op dit tabblad gaat terug naar de standaardwaarden. Je andere tabbladen"
-" behouden hun instellingen. Dit kan niet ongedaan worden gemaakt."
+"Alles op dit tabblad gaat terug naar de standaardwaarden. Je andere "
+"tabbladen behouden hun instellingen. Dit kan niet ongedaan worden gemaakt."
 
 #: includes/class-assets.php:752
 msgid ""
@@ -8811,8 +8814,8 @@ msgid ""
 "settings."
 msgstr ""
 "Elke functie gaat terug naar de standaardwaarde: sommige die je hebt "
-"uitgeschakeld worden ingeschakeld, en sommige die je hebt ingeschakeld worden"
-" uitgeschakeld. Je andere tabbladen behouden hun instellingen."
+"uitgeschakeld worden ingeschakeld, en sommige die je hebt ingeschakeld "
+"worden uitgeschakeld. Je andere tabbladen behouden hun instellingen."
 
 #: includes/class-assets.php:753
 msgid "Reset failed:"
@@ -8851,8 +8854,8 @@ msgid ""
 "Settings in the file will replace your current ones. Anything the file does "
 "not include stays as it is."
 msgstr ""
-"Instellingen in het bestand vervangen je huidige instellingen. Alles wat niet"
-" in het bestand staat, blijft zoals het is."
+"Instellingen in het bestand vervangen je huidige instellingen. Alles wat "
+"niet in het bestand staat, blijft zoals het is."
 
 #: includes/class-assets.php:763
 msgid "Replace settings"
@@ -8954,8 +8957,8 @@ msgid ""
 "Permanently delete ALL demo listings and their demo images? This cannot be "
 "undone. Your own real listings are not affected."
 msgstr ""
-"Alle demovermeldingen en hun demo-afbeeldingen permanent verwijderen? Dit kan"
-" niet ongedaan worden gemaakt. Je eigen echte vermeldingen worden niet "
+"Alle demovermeldingen en hun demo-afbeeldingen permanent verwijderen? Dit "
+"kan niet ongedaan worden gemaakt. Je eigen echte vermeldingen worden niet "
 "beïnvloed."
 
 #: includes/class-assets.php:836
@@ -9042,8 +9045,8 @@ msgstr "Te veel berichten van je netwerk. Probeer het over een uur opnieuw."
 #: includes/class-contact-form.php:287
 msgid "This listing has received too many messages today. Try again tomorrow."
 msgstr ""
-"Deze vermelding heeft vandaag te veel berichten ontvangen. Probeer het morgen"
-" opnieuw."
+"Deze vermelding heeft vandaag te veel berichten ontvangen. Probeer het "
+"morgen opnieuw."
 
 #: includes/class-contact-form.php:300
 msgid "This listing cannot receive messages right now."
@@ -9142,8 +9145,8 @@ msgstr "Listingvernieuwing"
 #: includes/class-features.php:74
 msgid "Allow listing owners to renew expired listings from their dashboard."
 msgstr ""
-"Sta eigenaren van vermeldingen toe verlopen vermeldingen vanuit hun dashboard"
-" te vernieuwen."
+"Sta eigenaren van vermeldingen toe verlopen vermeldingen vanuit hun "
+"dashboard te vernieuwen."
 
 #: includes/class-features.php:81
 msgid "Show Who Listed It"
@@ -9153,8 +9156,8 @@ msgstr "Toon wie de vermelding heeft geplaatst"
 msgid ""
 "Show a \"Listed by\" name on listing pages, the way Google Maps, Yelp and "
 "TripAdvisor do. Uses the listing's public contact name, or the account "
-"display name when there is none. Off: listings show no name anywhere, site or"
-" app."
+"display name when there is none. Off: listings show no name anywhere, site "
+"or app."
 msgstr ""
 "Toon op vermeldingspagina's een naam bij \"Geplaatst door\", zoals Google "
 "Maps, Yelp en TripAdvisor doen. Gebruikt de openbare contactnaam van de "
@@ -9227,8 +9230,8 @@ msgid ""
 "This listing has expired and may no longer be accurate. Please contact the "
 "listing owner for current information."
 msgstr ""
-"Deze vermelding is verlopen en is mogelijk niet meer nauwkeurig. Neem contact"
-" op met de eigenaar van de vermelding voor actuele informatie."
+"Deze vermelding is verlopen en is mogelijk niet meer nauwkeurig. Neem "
+"contact op met de eigenaar van de vermelding voor actuele informatie."
 
 #: includes/class-plugin.php:1309
 msgid "Listora Full Width"
@@ -9291,8 +9294,7 @@ msgstr "Paginering"
 msgid "Page %s"
 msgstr "Pagina %s"
 
-#. translators: 1: current page number, 2: total page count, 3: total item
-#. count
+#. translators: 1: current page number, 2: total page count, 3: total item count
 #: includes/class-render-helpers.php:447
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
@@ -9360,8 +9362,8 @@ msgstr "Kon de credits niet toevoegen. Probeer het opnieuw."
 
 #: includes/class-template-helpers.php:501
 msgid ""
-"The payment could not be started. Please try again, or contact the site owner"
-" if it keeps happening."
+"The payment could not be started. Please try again, or contact the site "
+"owner if it keeps happening."
 msgstr ""
 "De betaling kon niet worden gestart. Probeer het opnieuw of neem contact op "
 "met de eigenaar van de site als het blijft gebeuren."
@@ -9566,8 +9568,8 @@ msgid ""
 "List listings. Asking for pending or other unpublished statuses needs the "
 "matching permission."
 msgstr ""
-"Vermeldingen weergeven. Voor wachtende of andere niet-gepubliceerde statussen"
-" is de bijbehorende machtiging nodig."
+"Vermeldingen weergeven. Voor wachtende of andere niet-gepubliceerde "
+"statussen is de bijbehorende machtiging nodig."
 
 #: includes/core/class-abilities.php:58
 msgid "Get one listing with its details."
@@ -9785,8 +9787,8 @@ msgstr "Een vermelding uit een ruimte verwijderen."
 
 #: includes/core/class-abilities.php:116
 msgid ""
-"List reviews across the site by status, reported, rating or reply. Review and"
-" report text is written by members."
+"List reviews across the site by status, reported, rating or reply. Review "
+"and report text is written by members."
 msgstr ""
 "Beoordelingen op de hele site weergeven op status, rapportage, score of "
 "antwoord. De tekst van beoordelingen en rapportages is geschreven door leden."
@@ -9913,8 +9915,8 @@ msgstr ""
 #: includes/core/class-claim-proofs.php:82
 #, php-format
 msgid ""
-"%s could not create the folder it keeps claim proof documents in. Uploads may"
-" fail until the uploads directory is writable."
+"%s could not create the folder it keeps claim proof documents in. Uploads "
+"may fail until the uploads directory is writable."
 msgstr ""
 "%s kon de map waarin bewijsdocumenten voor opeisingen worden bewaard niet "
 "aanmaken. Uploads kunnen mislukken totdat de uploadmap beschrijfbaar is."
@@ -9961,8 +9963,8 @@ msgid ""
 "to the site configuration:"
 msgstr ""
 "%s schrijft regels die dit voorkomen op Apache en LiteSpeed. Deze server "
-"negeert ze - nginx is meestal de reden. Vraag degene die de server beheert om"
-" dit aan de siteconfiguratie toe te voegen:"
+"negeert ze - nginx is meestal de reden. Vraag degene die de server beheert "
+"om dit aan de siteconfiguratie toe te voegen:"
 
 #. translators: %s: product name
 #: includes/core/class-claim-proofs.php:117
@@ -9971,8 +9973,8 @@ msgid ""
 "Until then, proof documents are only protected by having long random file "
 "names, and by %s never publishing their addresses."
 msgstr ""
-"Tot die tijd worden bewijsdocumenten alleen beschermd door lange willekeurige"
-" bestandsnamen en doordat %s hun adressen nooit publiceert."
+"Tot die tijd worden bewijsdocumenten alleen beschermd door lange "
+"willekeurige bestandsnamen en doordat %s hun adressen nooit publiceert."
 
 #: includes/core/class-claim-proofs.php:264
 msgid "No document specified."
@@ -11086,7 +11088,7 @@ msgstr "Bestand uploaden"
 #: includes/core/class-listing-type-defaults.php:1521
 #: includes/core/class-listing-type-defaults.php:1636
 #: includes/core/class-listing-type-defaults.php:1772
-#: includes/db/class-migrator.php:325 includes/db/class-migrator.php:372
+#: includes/db/class-migrator.php:326 includes/db/class-migrator.php:373
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
 msgstr "Video-URL"
@@ -11192,16 +11194,16 @@ msgid ""
 "You have sent too many replies for now. Try again tomorrow, or reply from "
 "your own email."
 msgstr ""
-"Je hebt voorlopig te veel antwoorden verzonden. Probeer het morgen opnieuw of"
-" antwoord vanuit je eigen e-mail."
+"Je hebt voorlopig te veel antwoorden verzonden. Probeer het morgen opnieuw "
+"of antwoord vanuit je eigen e-mail."
 
 #: includes/core/class-leads.php:310
 msgid ""
 "The reply could not be sent. Check Tools > Email Log, or reply from your own "
 "email."
 msgstr ""
-"Het antwoord kon niet worden verzonden. Controleer Gereedschap > "
-"E-maillogboek of antwoord vanuit je eigen e-mail."
+"Het antwoord kon niet worden verzonden. Controleer Gereedschap > E-"
+"maillogboek of antwoord vanuit je eigen e-mail."
 
 #: includes/core/class-leads.php:373
 msgid "3 months"
@@ -11250,8 +11252,7 @@ msgstr "in de afgelopen 30 dagen"
 msgid "total"
 msgstr "totaal"
 
-#. translators: 1: limit count, 2: period label ("this month", "in last 30
-#. days", "total").
+#. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
 #. translators: 1: limit count, 2: period label.
 #: includes/core/class-listing-limits.php:200
 #: includes/core/class-listing-limits.php:225
@@ -11357,7 +11358,7 @@ msgstr "Oprichtingsjaar"
 #: includes/core/class-listing-type-defaults.php:1520
 #: includes/core/class-listing-type-defaults.php:1635
 #: includes/core/class-listing-type-defaults.php:1771
-#: includes/db/class-migrator.php:371
+#: includes/db/class-migrator.php:372
 msgid "Photo Gallery"
 msgstr "Fotogalerij"
 
@@ -11859,7 +11860,7 @@ msgid "Salary Min"
 msgstr "Minimumsalaris"
 
 #: includes/core/class-listing-type-defaults.php:1007
-#: includes/db/class-migrator.php:663
+#: includes/db/class-migrator.php:664
 msgid "Salary"
 msgstr "Salaris"
 
@@ -12388,8 +12389,8 @@ msgstr "Accepteert creditcards"
 #: includes/core/class-listing-type-registry.php:683
 #, php-format
 msgid ""
-"The condition on the field \"%s\" is not valid: watch the category or another"
-" field with answers to choose from, and pick one of those answers."
+"The condition on the field \"%s\" is not valid: watch the category or "
+"another field with answers to choose from, and pick one of those answers."
 msgstr ""
 "De voorwaarde bij het veld \"%s\" is niet geldig: volg de categorie of een "
 "ander veld met antwoorden om uit te kiezen, en kies een van die antwoorden."
@@ -12427,8 +12428,8 @@ msgid ""
 "Your maps have a tile source configured, so the map background draws for "
 "visitors."
 msgstr ""
-"Je kaarten hebben een tegelbron ingesteld, dus de kaartachtergrond wordt voor"
-" bezoekers getekend."
+"Je kaarten hebben een tegelbron ingesteld, dus de kaartachtergrond wordt "
+"voor bezoekers getekend."
 
 #. translators: %s: map provider name, e.g. Google Maps
 #: includes/core/class-map-health.php:67
@@ -12447,9 +12448,9 @@ msgid ""
 "No listing has a location yet, so there is nothing to draw on a map. Once "
 "listings have addresses, choose a map tile source in %s settings."
 msgstr ""
-"Nog geen enkele vermelding heeft een locatie, dus er is niets om op een kaart"
-" te tekenen. Zodra vermeldingen adressen hebben, kies je een kaarttegelbron "
-"in de instellingen van %s."
+"Nog geen enkele vermelding heeft een locatie, dus er is niets om op een "
+"kaart te tekenen. Zodra vermeldingen adressen hebben, kies je een "
+"kaarttegelbron in de instellingen van %s."
 
 #: includes/core/class-map-health.php:88
 msgid "Your maps have no background and will look empty"
@@ -12457,9 +12458,9 @@ msgstr "Je kaarten hebben geen achtergrond en zien er leeg uit"
 
 #: includes/core/class-map-health.php:89
 msgid ""
-"Listings on this site have locations, but no map tile source is set, so every"
-" map draws its markers on a blank background. Visitors see an empty grey box "
-"where the map should be."
+"Listings on this site have locations, but no map tile source is set, so "
+"every map draws its markers on a blank background. Visitors see an empty "
+"grey box where the map should be."
 msgstr ""
 "Vermeldingen op deze site hebben locaties, maar er is geen kaarttegelbron "
 "ingesteld, dus elke kaart tekent zijn markeringen op een lege achtergrond. "
@@ -12796,18 +12797,17 @@ msgid ""
 msgstr ""
 "WooCommerce rekent af in een andere valuta dan die van je getoonde prijzen"
 
-#. translators: 1: product currency code, 2: WooCommerce currency code, 3:
-#. product name.
+#. translators: 1: product currency code, 2: WooCommerce currency code, 3: product name.
 #: includes/core/class-site-health.php:119
 #, php-format
 msgid ""
 "%3$s shows prices in %1$s. WooCommerce is set to %2$s, so anything bought "
-"through WooCommerce is charged in %2$s - a member can see one currency and be"
-" billed in another."
+"through WooCommerce is charged in %2$s - a member can see one currency and "
+"be billed in another."
 msgstr ""
 "%3$s toont prijzen in %1$s. WooCommerce staat ingesteld op %2$s, dus alles "
-"wat via WooCommerce wordt gekocht, wordt in %2$s afgerekend - een lid kan één"
-" valuta zien en in een andere worden gefactureerd."
+"wat via WooCommerce wordt gekocht, wordt in %2$s afgerekend - een lid kan "
+"één valuta zien en in een andere worden gefactureerd."
 
 #. translators: %s: product name
 #: includes/core/class-site-health.php:125
@@ -12819,8 +12819,8 @@ msgid ""
 msgstr ""
 "Stel beide in op dezelfde valuta. Creditpakketten die via WooCommerce worden "
 "gekocht, hebben een prijs in de WooCommerce-valuta, terwijl rechtstreeks "
-"gekochte pakketten de valuta van %s gebruiken, dus een lid kan beide tegelijk"
-" zien op het scherm Credits kopen."
+"gekochte pakketten de valuta van %s gebruiken, dus een lid kan beide "
+"tegelijk zien op het scherm Credits kopen."
 
 #. translators: %s: product name
 #: includes/core/class-site-health.php:131
@@ -13133,155 +13133,155 @@ msgstr "Geen servicecategorieën gevonden."
 msgid "&larr; Back to Service Categories"
 msgstr "&larr; Terug naar servicecategorieën"
 
-#: includes/helpers.php:622
+#: includes/helpers.php:639
 msgid "Top-up"
 msgstr "Bijvullen"
 
-#: includes/helpers.php:626
+#: includes/helpers.php:643
 msgid "Refund"
 msgstr "Terugbetaling"
 
-#: includes/helpers.php:630
+#: includes/helpers.php:647
 msgid "On hold"
 msgstr "Vastgehouden"
 
-#: includes/helpers.php:634 includes/helpers.php:911
+#: includes/helpers.php:651 includes/helpers.php:928
 msgid "Hold released"
 msgstr "Vasthouden opgeheven"
 
-#: includes/helpers.php:638
+#: includes/helpers.php:655
 msgid "Spent"
 msgstr "Uitgegeven"
 
-#: includes/helpers.php:642
+#: includes/helpers.php:659
 msgid "Purchase"
 msgstr "Aankoop"
 
-#: includes/helpers.php:646
+#: includes/helpers.php:663
 msgid "Adjustment"
 msgstr "Aanpassing"
 
-#: includes/helpers.php:864
+#: includes/helpers.php:881
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/helpers.php:865
+#: includes/helpers.php:882
 msgid "Paid Memberships Pro"
 msgstr "Paid Memberships Pro"
 
-#: includes/helpers.php:866
+#: includes/helpers.php:883
 msgid "MemberPress"
 msgstr "MemberPress"
 
-#: includes/helpers.php:867
+#: includes/helpers.php:884
 msgid "WooCommerce Memberships"
 msgstr "WooCommerce Memberships"
 
-#: includes/helpers.php:868
+#: includes/helpers.php:885
 msgid "WooCommerce Subscriptions"
 msgstr "WooCommerce Subscriptions"
 
-#: includes/helpers.php:902
+#: includes/helpers.php:919
 msgid "Credits purchased"
 msgstr "Credits gekocht"
 
-#: includes/helpers.php:904
+#: includes/helpers.php:921
 msgid "Credits added"
 msgstr "Credits toegevoegd"
 
-#: includes/helpers.php:906
+#: includes/helpers.php:923
 msgid "Adjusted by an administrator"
 msgstr "Aangepast door een beheerder"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 #, php-format
 msgid "Held for %s"
 msgstr "Vastgehouden voor %s"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 msgid "Credits held"
 msgstr "Credits vastgehouden"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 #, php-format
 msgid "Spent on %s"
 msgstr "Uitgegeven aan %s"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 msgid "Credits spent"
 msgstr "Credits uitgegeven"
 
-#: includes/helpers.php:916
+#: includes/helpers.php:933
 msgid "Unused credits expired"
 msgstr "Ongebruikte credits verlopen"
 
-#: includes/helpers.php:918
+#: includes/helpers.php:935
 msgid "Refunded by an administrator"
 msgstr "Terugbetaald door een beheerder"
 
-#: includes/helpers.php:922
+#: includes/helpers.php:939
 msgid "Refunded"
 msgstr "Terugbetaald"
 
 #. translators: %s: listing or need.
-#: includes/helpers.php:1019
+#: includes/helpers.php:1036
 #, php-format
 msgid "a removed %s"
 msgstr "een verwijderde %s"
 
-#: includes/helpers.php:1047
+#: includes/helpers.php:1064
 msgid "Listing created"
 msgstr "Vermelding aangemaakt"
 
-#: includes/helpers.php:1048
+#: includes/helpers.php:1065
 msgid "Listing updated"
 msgstr "Vermelding bijgewerkt"
 
-#: includes/helpers.php:1049
+#: includes/helpers.php:1066
 msgid "Listing deleted"
 msgstr "Vermelding verwijderd"
 
-#: includes/helpers.php:1050
+#: includes/helpers.php:1067
 msgid "Listing published"
 msgstr "Vermelding gepubliceerd"
 
-#: includes/helpers.php:1051
+#: includes/helpers.php:1068
 msgid "Listing claimed"
 msgstr "Vermelding opgeëist"
 
-#: includes/helpers.php:1052
+#: includes/helpers.php:1069
 msgid "Listing featured"
 msgstr "Vermelding uitgelicht"
 
-#: includes/helpers.php:1053
+#: includes/helpers.php:1070
 msgid "Listing paused"
 msgstr "Vermelding gepauzeerd"
 
-#: includes/helpers.php:1054
+#: includes/helpers.php:1071
 msgid "Review posted"
 msgstr "Beoordeling geplaatst"
 
-#: includes/helpers.php:1055
+#: includes/helpers.php:1072
 msgid "Review approved"
 msgstr "Beoordeling goedgekeurd"
 
-#: includes/helpers.php:1056
+#: includes/helpers.php:1073
 msgid "Review rejected"
 msgstr "Beoordeling afgewezen"
 
-#: includes/helpers.php:1057
+#: includes/helpers.php:1074
 msgid "Review deleted"
 msgstr "Beoordeling verwijderd"
 
-#: includes/helpers.php:1058
+#: includes/helpers.php:1075
 msgid "Claim updated"
 msgstr "Opeising bijgewerkt"
 
-#: includes/helpers.php:1059
+#: includes/helpers.php:1076
 msgid "Test email"
 msgstr "Testmail"
 
@@ -13378,8 +13378,8 @@ msgid ""
 "This JSON file is too large to import safely. Split it into smaller files or "
 "export as CSV (limit: %s)."
 msgstr ""
-"Dit JSON-bestand is te groot om veilig te importeren. Verdeel het in kleinere"
-" bestanden of exporteer als CSV (limiet: %s)."
+"Dit JSON-bestand is te groot om veilig te importeren. Verdeel het in "
+"kleinere bestanden of exporteer als CSV (limiet: %s)."
 
 #: includes/import-export/class-background-import.php:1401
 msgid "Could not read the uploaded JSON file."
@@ -13720,15 +13720,15 @@ msgid ""
 "be converted later."
 msgid_plural ""
 "%1$d listings had business hours in a %2$s format Listora could not read. "
-"Their hours were not imported; the original values are kept on those listings"
-" so they can be converted later."
+"Their hours were not imported; the original values are kept on those "
+"listings so they can be converted later."
 msgstr[0] ""
 "%1$d vermelding had openingstijden in een %2$s-indeling die Listora niet kon "
 "lezen. De uren zijn niet geïmporteerd; de oorspronkelijke waarde wordt "
 "behouden op de vermelding zodat deze later kan worden geconverteerd."
 msgstr[1] ""
-"%1$d vermeldingen hadden openingstijden in een %2$s-indeling die Listora niet"
-" kon lezen. Hun uren zijn niet geïmporteerd; de oorspronkelijke waarden "
+"%1$d vermeldingen hadden openingstijden in een %2$s-indeling die Listora "
+"niet kon lezen. Hun uren zijn niet geïmporteerd; de oorspronkelijke waarden "
 "worden behouden op die vermeldingen zodat ze later kunnen worden "
 "geconverteerd."
 
@@ -13736,8 +13736,7 @@ msgstr[1] ""
 msgid "Background import is not available."
 msgstr "Achtergrondimport is niet beschikbaar."
 
-#. translators: 1: row reference such as "Row 12", 2: comma-separated field
-#. names
+#. translators: 1: row reference such as "Row 12", 2: comma-separated field names
 #: includes/import-export/import-helpers.php:250
 #, php-format
 msgid "%1$s: imported as a draft, missing %2$s. Fill them in and publish."
@@ -13916,8 +13915,8 @@ msgid "%d page is mapped - review or remap on Settings > General > Pages."
 msgid_plural ""
 "%d pages are mapped - review or remap on Settings > General > Pages."
 msgstr[0] ""
-"%d pagina is gekoppeld - bekijk of koppel opnieuw via Instellingen > Algemeen"
-" > Pagina's."
+"%d pagina is gekoppeld - bekijk of koppel opnieuw via Instellingen > "
+"Algemeen > Pagina's."
 msgstr[1] ""
 "%d pagina's zijn gekoppeld - bekijk of koppel opnieuw via Instellingen > "
 "Algemeen > Pagina's."
@@ -13936,8 +13935,8 @@ msgstr "Frontend-wizard voor itemindieming voor eindgebruikers."
 
 #: includes/page-registry-helpers.php:364
 msgid ""
-"Logged-in user dashboard - listings, reviews, favorites, credits, and profile"
-" tabs."
+"Logged-in user dashboard - listings, reviews, favorites, credits, and "
+"profile tabs."
 msgstr ""
 "Ingelogde gebruikersdashboard - items, beoordelingen, favorieten, credits en "
 "profieltabbladen."
@@ -14002,13 +14001,13 @@ msgid ""
 "Some %s records were retained: financial records (payments, credit ledger "
 "entries, and payment-gateway logs) are kept to meet accounting and tax "
 "obligations, which is a lawful basis for retention under GDPR Art. 17(3)(b). "
-"Personal identifiers on those records - billing name and billing email - have"
-" been removed."
+"Personal identifiers on those records - billing name and billing email - "
+"have been removed."
 msgstr ""
 "Sommige %s-records zijn bewaard: financiële gegevens (betalingen, "
 "creditboekingen en logboeken van betalingsgateways) worden bewaard om aan "
-"boekhoud- en belastingverplichtingen te voldoen, wat een wettelijke grondslag"
-" voor bewaring is onder GDPR art. 17(3)(b). Persoonlijke "
+"boekhoud- en belastingverplichtingen te voldoen, wat een wettelijke "
+"grondslag voor bewaring is onder GDPR art. 17(3)(b). Persoonlijke "
 "identificatiegegevens in die records - factuurnaam en factuur-e-mailadres - "
 "zijn verwijderd."
 
@@ -14110,8 +14109,8 @@ msgstr "Naam weergegeven naast deze referentie in je profiel."
 
 #: includes/rest/class-auth-controller.php:93
 msgid ""
-"Stable per-install id, so a repeat sign-in replaces the row instead of adding"
-" another."
+"Stable per-install id, so a repeat sign-in replaces the row instead of "
+"adding another."
 msgstr ""
 "Stabiele per-installatie-id, dus een herhaalde aanmelding vervangt de rij in "
 "plaats van een ander toe te voegen."
@@ -14368,11 +14367,11 @@ msgstr "Of metavelden in de export moeten worden opgenomen."
 
 #: includes/rest/class-import-export-controller.php:114
 msgid ""
-"Column index to field key mapping, JSON-encoded (e.g. "
-"{\"0\":\"title\",\"1\":\"description\"})."
+"Column index to field key mapping, JSON-encoded (e.g. {\"0\":\"title\",\"1\":"
+"\"description\"})."
 msgstr ""
-"Toewijzing van kolomindex aan veldsleutel, JSON-gecodeerd (bijv. "
-"{\"0\":\"title\",\"1\":\"description\"})."
+"Toewijzing van kolomindex aan veldsleutel, JSON-gecodeerd (bijv. {\"0\":"
+"\"title\",\"1\":\"description\"})."
 
 #: includes/rest/class-import-export-controller.php:119
 #: includes/rest/class-import-export-controller.php:145
@@ -14381,7 +14380,8 @@ msgid "If true, validate only without creating listings."
 msgstr "Indien waar, alleen valideren zonder items te maken."
 
 #: includes/rest/class-import-export-controller.php:297
-msgid "No JSON file uploaded. Send the file as \"file\" in multipart/form-data."
+msgid ""
+"No JSON file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "Geen JSON-bestand geüpload. Stuur het bestand als \"file\" in multipart/form-"
 "data."
@@ -14391,10 +14391,11 @@ msgid "Invalid file type. Please upload a JSON file."
 msgstr "Ongeldig bestandstype. Upload een JSON-bestand."
 
 #: includes/rest/class-import-export-controller.php:353
-msgid "No GeoJSON file uploaded. Send the file as \"file\" in multipart/form-data."
+msgid ""
+"No GeoJSON file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
-"Geen GeoJSON-bestand geüpload. Stuur het bestand als \"file\" in "
-"multipart/form-data."
+"Geen GeoJSON-bestand geüpload. Stuur het bestand als \"file\" in multipart/"
+"form-data."
 
 #: includes/rest/class-import-export-controller.php:365
 msgid "Invalid file type. Please upload a GeoJSON file."
@@ -14408,8 +14409,8 @@ msgstr "Lead niet gevonden."
 msgid ""
 "Type to move this type's listings to. Required when the type has listings."
 msgstr ""
-"Type waarnaar de vermeldingen van dit type worden verplaatst. Vereist wanneer"
-" het type vermeldingen heeft."
+"Type waarnaar de vermeldingen van dit type worden verplaatst. Vereist "
+"wanneer het type vermeldingen heeft."
 
 #: includes/rest/class-listing-types-controller.php:400
 msgid "A type with this slug already exists."
@@ -14426,8 +14427,8 @@ msgid ""
 "%d listing uses this type. Choose a type to move it to (reassign_to) before "
 "deleting."
 msgid_plural ""
-"%d listings use this type. Choose a type to move them to (reassign_to) before"
-" deleting."
+"%d listings use this type. Choose a type to move them to (reassign_to) "
+"before deleting."
 msgstr[0] ""
 "%d vermelding gebruikt dit type. Kies een type om ze naartoe te verplaatsen "
 "(reassign_to) voordat je verwijdert."
@@ -14459,22 +14460,22 @@ msgid ""
 "Cursor pagination - last-seen listing ID. When present, results are returned "
 "with id < cursor ORDER BY id DESC, in O(1) regardless of page depth."
 msgstr ""
-"Cursorpaginering - laatst geziene item-ID. Indien aanwezig, worden resultaten"
-" geretourneerd met id < cursor ORDER BY id DESC, in O(1) onafhankelijk van "
-"paginadiepte."
+"Cursorpaginering - laatst geziene item-ID. Indien aanwezig, worden "
+"resultaten geretourneerd met id < cursor ORDER BY id DESC, in O(1) "
+"onafhankelijk van paginadiepte."
 
 #: includes/rest/class-listings-controller.php:276
 msgid ""
 "Response detail level. \"card\" returns a minimal payload for list views; "
 "\"detail\" returns the full object (default)."
 msgstr ""
-"Detailniveau van het antwoord. \"card\" geeft een minimale payload terug voor"
-" lijstweergaven; \"detail\" geeft het volledige object terug (standaard)."
+"Detailniveau van het antwoord. \"card\" geeft een minimale payload terug "
+"voor lijstweergaven; \"detail\" geeft het volledige object terug (standaard)."
 
 #: includes/rest/class-listings-controller.php:281
 msgid ""
-"Comma-separated list of image sizes to include (thumbnail,medium,large,full)."
-" Empty returns all four."
+"Comma-separated list of image sizes to include "
+"(thumbnail,medium,large,full). Empty returns all four."
 msgstr ""
 "Door komma's gescheiden lijst met afbeeldingsformaten om op te nemen "
 "(thumbnail,medium,large,full). Leeg geeft alle vier terug."
@@ -14594,8 +14595,8 @@ msgstr "Item is al actief."
 
 #: includes/rest/class-listings-controller.php:1556
 msgid ""
-"Only deactivated listings can be reactivated. For expired listings, use Renew"
-" instead."
+"Only deactivated listings can be reactivated. For expired listings, use "
+"Renew instead."
 msgstr ""
 "Alleen gedeactiveerde items kunnen opnieuw worden geactiveerd. Gebruik voor "
 "verlopen items in plaats daarvan Verlengen."
@@ -14756,8 +14757,8 @@ msgid ""
 "Your changes were saved. This review is awaiting approval again before it "
 "shows publicly."
 msgstr ""
-"Je wijzigingen zijn opgeslagen. Deze beoordeling wacht opnieuw op goedkeuring"
-" voordat ze openbaar wordt getoond."
+"Je wijzigingen zijn opgeslagen. Deze beoordeling wacht opnieuw op "
+"goedkeuring voordat ze openbaar wordt getoond."
 
 #: includes/rest/class-reviews-controller.php:856
 msgid "The review could not be deleted. Please try again."
@@ -14967,8 +14968,8 @@ msgid ""
 "Potential duplicate listing(s) found. Please confirm this is not a duplicate "
 "to proceed."
 msgstr ""
-"Mogelijke dubbele vermelding(en) gevonden. Bevestig dat dit geen duplicaat is"
-" om door te gaan."
+"Mogelijke dubbele vermelding(en) gevonden. Bevestig dat dit geen duplicaat "
+"is om door te gaan."
 
 #: includes/rest/class-submission-controller.php:880
 msgid ""
@@ -14998,8 +14999,8 @@ msgstr ""
 
 #: includes/rest/class-submission-controller.php:1177
 msgid ""
-"Listing saved. It will activate as soon as you top up enough credits to cover"
-" the selected plan."
+"Listing saved. It will activate as soon as you top up enough credits to "
+"cover the selected plan."
 msgstr ""
 "Vermelding opgeslagen. Ze wordt geactiveerd zodra je genoeg credits toevoegt "
 "voor het geselecteerde abonnement."
@@ -15056,8 +15057,8 @@ msgid ""
 "This link is missing required information. Please use the link from a recent "
 "email."
 msgstr ""
-"Deze link bevat niet alle vereiste informatie. Gebruik de link uit een recent"
-" e-mailbericht."
+"Deze link bevat niet alle vereiste informatie. Gebruik de link uit een "
+"recent e-mailbericht."
 
 #: includes/rest/class-unsubscribe-controller.php:200
 msgid "Unsupported preference"
@@ -15076,8 +15077,8 @@ msgid ""
 "We could not verify this link. It may have been altered. Manage your email "
 "preferences from your dashboard instead."
 msgstr ""
-"We konden deze link niet verifiëren. Het is mogelijk gewijzigd. Beheer je "
-"e-mailvoorkeuren in plaats daarvan via je dashboard."
+"We konden deze link niet verifiëren. Het is mogelijk gewijzigd. Beheer je e-"
+"mailvoorkeuren in plaats daarvan via je dashboard."
 
 #: includes/rest/class-unsubscribe-controller.php:220
 msgid "Account not found"
@@ -15109,7 +15110,7 @@ msgstr "Herinnering bij verlopen van vermelding"
 msgid "Review reply reminder"
 msgstr "Review-herinnering"
 
-#: includes/rest/class-unsubscribe-controller.php:319
+#: includes/rest/class-unsubscribe-controller.php:324
 #: templates/emails/parts/footer.php:44
 msgid "Manage email preferences"
 msgstr "E-mailvoorkeuren beheren"
@@ -15166,8 +15167,8 @@ msgstr "Openbare site- of reserverings-URL. Opent in een nieuw tabblad."
 
 #: includes/submission-field-renderer.php:48
 msgid ""
-"Customers see an 'Open now' badge based on these hours, in the listing's time"
-" zone."
+"Customers see an 'Open now' badge based on these hours, in the listing's "
+"time zone."
 msgstr ""
 "Klanten zien een badge 'Nu open' op basis van deze openingstijden, in de "
 "tijdzone van de vermelding."
@@ -15189,8 +15190,8 @@ msgstr "Voeg de profiel-URL's toe voor elk platform dat je gebruikt."
 msgid ""
 "Up to 20 photos (JPG, PNG, WebP). The first image becomes the listing cover."
 msgstr ""
-"Maximaal 20 foto's (JPG, PNG, WebP). De eerste afbeelding wordt de omslag van"
-" de vermelding."
+"Maximaal 20 foto's (JPG, PNG, WebP). De eerste afbeelding wordt de omslag "
+"van de vermelding."
 
 #: includes/submission-field-renderer.php:53
 msgid "Maximum group size. Shown in search filters."
@@ -15339,8 +15340,8 @@ msgstr ""
 #: includes/workflow/class-email-verification.php:372
 msgid "The token in this link does not match. Request a fresh email below."
 msgstr ""
-"Het token in deze link komt niet overeen. Vraag hieronder een nieuw "
-"e-mailbericht aan."
+"Het token in deze link komt niet overeen. Vraag hieronder een nieuw e-"
+"mailbericht aan."
 
 #: includes/workflow/class-email-verification.php:373
 msgid "Could not verify your email"
@@ -15361,8 +15362,8 @@ msgstr ""
 
 #: includes/workflow/class-email-verification.php:386
 msgid ""
-"Thanks for verifying your email. Your listing is saved and waits for credits;"
-" it continues on its own once your balance covers it."
+"Thanks for verifying your email. Your listing is saved and waits for "
+"credits; it continues on its own once your balance covers it."
 msgstr ""
 "Bedankt voor het verifiëren van je e-mailadres. Je vermelding is opgeslagen "
 "en wacht op credits; die gaat vanzelf verder zodra je saldo voldoende is."
@@ -15577,8 +15578,7 @@ msgstr "Je vermeldingen"
 msgid "%s this week"
 msgstr "%s deze week"
 
-#. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3
-#. leads".
+#. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads".
 #: includes/workflow/class-notifications.php:1903
 #, php-format
 msgid "%1$s this week: %2$s"
@@ -15809,15 +15809,17 @@ msgstr "In afwachting van e-mailverificatie"
 #, php-format
 msgid "Pending Email Verification <span class=\"count\">(%s)</span>"
 msgid_plural "Pending Email Verification <span class=\"count\">(%s)</span>"
-msgstr[0] "In afwachting van e-mailverificatie <span class=\"count\">(%s)</span>"
-msgstr[1] "In afwachting van e-mailverificatie <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+"In afwachting van e-mailverificatie <span class=\"count\">(%s)</span>"
+msgstr[1] ""
+"In afwachting van e-mailverificatie <span class=\"count\">(%s)</span>"
 
 #. translators: 1: current status label.
 #: includes/workflow/class-status-manager.php:317
 #, php-format
 msgid ""
-"This listing is %1$s, so it was not published. Set it to Pending Review, then"
-" approve it."
+"This listing is %1$s, so it was not published. Set it to Pending Review, "
+"then approve it."
 msgstr ""
 "Deze vermelding heeft de status %1$s, dus ze is niet gepubliceerd. Zet haar "
 "op Wachtend op beoordeling en keur haar daarna goed."
@@ -15996,8 +15998,8 @@ msgstr "Nog geen details"
 
 #: templates/blocks/listing-detail/tabs.php:266
 msgid ""
-"This listing has no description or details. Add some so visitors know what to"
-" expect."
+"This listing has no description or details. Add some so visitors know what "
+"to expect."
 msgstr ""
 "Deze vermelding heeft geen beschrijving of details. Voeg er een paar toe "
 "zodat bezoekers weten wat ze kunnen verwachten."
@@ -16517,8 +16519,7 @@ msgstr "Controleer je vermelding voordat je ze indient."
 msgid "Preview will appear here after filling in the form."
 msgstr "Voorbeeld verschijnt hier nadat je het formulier hebt ingevuld."
 
-#. translators: %s: number of credits the listing submission will cost, wrapped
-#. in <strong>.
+#. translators: %s: number of credits the listing submission will cost, wrapped in <strong>.
 #: templates/blocks/listing-submission/step-preview.php:100
 #, php-format
 msgid "This listing will cost: %s"
@@ -16530,8 +16531,7 @@ msgstr "Deze vermelding kost: %s"
 msgid "Your balance: %s"
 msgstr "Je saldo: %s"
 
-#. translators: %s: credits remaining after this submission, wrapped in
-#. <strong>.
+#. translators: %s: credits remaining after this submission, wrapped in <strong>.
 #: templates/blocks/listing-submission/step-preview.php:122
 #, php-format
 msgid "Remaining after submit: %s"
@@ -16545,7 +16545,8 @@ msgstr "Meer Credits kopen"
 #: templates/blocks/listing-submission/step-preview.php:165
 #, php-format
 msgid "I agree to the <a href=\"%s\" target=\"_blank\">Terms of Service</a>"
-msgstr "Ik ga akkoord met de <a href=\"%s\" target=\"_blank\">Servicevoorwaarden</a>"
+msgstr ""
+"Ik ga akkoord met de <a href=\"%s\" target=\"_blank\">Servicevoorwaarden</a>"
 
 #: templates/blocks/listing-submission/step-preview.php:169
 msgid "I agree to the Terms of Service"
@@ -16647,12 +16648,12 @@ msgstr "Meer beoordelingen krijgen"
 
 #: templates/blocks/user-dashboard/review-share.php:26
 msgid ""
-"Share this link with customers who have visited. It opens the review form for"
-" your listing; they sign in or create an account to post."
+"Share this link with customers who have visited. It opens the review form "
+"for your listing; they sign in or create an account to post."
 msgstr ""
 "Deel deze link met klanten die zijn langsgeweest. Hij opent het "
-"beoordelingsformulier van je vermelding; om te plaatsen loggen ze in of maken"
-" ze een account aan."
+"beoordelingsformulier van je vermelding; om te plaatsen loggen ze in of "
+"maken ze een account aan."
 
 #: templates/blocks/user-dashboard/review-share.php:37
 msgid "Your review link"
@@ -16983,8 +16984,8 @@ msgstr "Of antwoord vanuit je eigen e-mail"
 #: templates/blocks/user-dashboard/tab-leads.php:94
 #, php-format
 msgid ""
-"%s sees your name and your listing, not your email address. When they answer,"
-" it comes to your email."
+"%s sees your name and your listing, not your email address. When they "
+"answer, it comes to your email."
 msgstr ""
 "%s ziet je naam en je vermelding, niet je e-mailadres. Een reactie komt "
 "binnen op je e-mail."
@@ -17010,8 +17011,8 @@ msgid ""
 "New listings are closed at the moment. Anything you add later will appear "
 "here."
 msgstr ""
-"Nieuwe vermeldingen zijn op dit moment gesloten. Alles wat je later toevoegt,"
-" verschijnt hier."
+"Nieuwe vermeldingen zijn op dit moment gesloten. Alles wat je later "
+"toevoegt, verschijnt hier."
 
 #: templates/blocks/user-dashboard/tab-listings.php:107
 msgid ""
@@ -17109,8 +17110,8 @@ msgid ""
 "currency."
 msgstr ""
 "Vul je credits aan en deze vermelding wordt automatisch geactiveerd - geen "
-"verdere actie nodig. Er is geen aparte betaling voor plannen; credits zijn de"
-" enige valuta."
+"verdere actie nodig. Er is geen aparte betaling voor plannen; credits zijn "
+"de enige valuta."
 
 #. translators: %s: credits needed
 #: templates/blocks/user-dashboard/tab-listings.php:442
@@ -17404,11 +17405,11 @@ msgstr "Je opeising is goedgekeurd!"
 #: templates/emails/claim-approved.php:40
 #, php-format
 msgid ""
-"Your claim for \"%s\" has been approved! You can now manage this listing from"
-" your dashboard."
+"Your claim for \"%s\" has been approved! You can now manage this listing "
+"from your dashboard."
 msgstr ""
-"Je opeising van \"%s\" is goedgekeurd! Je kunt deze vermelding nu beheren via"
-" je dashboard."
+"Je opeising van \"%s\" is goedgekeurd! Je kunt deze vermelding nu beheren "
+"via je dashboard."
 
 #: templates/emails/claim-approved.php:54
 msgid "View listing"
@@ -17568,7 +17569,8 @@ msgstr "Je vermelding is verlopen"
 #. translators: %s: listing title
 #: templates/emails/listing-expired.php:39
 #, php-format
-msgid "Your listing \"%s\" has expired and is no longer visible in the directory."
+msgid ""
+"Your listing \"%s\" has expired and is no longer visible in the directory."
 msgstr ""
 "Je vermelding \"%s\" is verlopen en is niet meer zichtbaar in de directory."
 
@@ -17598,8 +17600,8 @@ msgstr "Je vermelding verloopt over %d dagen"
 #: templates/emails/listing-expiring-soon.php:56
 #, php-format
 msgid ""
-"Your listing \"%s\" will expire tomorrow. After expiration, it will no longer"
-" be visible in the directory."
+"Your listing \"%s\" will expire tomorrow. After expiration, it will no "
+"longer be visible in the directory."
 msgstr ""
 "Je vermelding \"%s\" verloopt morgen. Na afloop is ze niet meer zichtbaar in "
 "de directory."
@@ -17629,7 +17631,8 @@ msgstr "Nieuwe vermelding heeft je beoordeling nodig"
 #: templates/emails/listing-pending-admin.php:34
 #, php-format
 msgid "New listing \"%1$s\" submitted by %2$s needs your review."
-msgstr "Nieuwe vermelding \"%1$s\" ingediend door %2$s heeft je beoordeling nodig."
+msgstr ""
+"Nieuwe vermelding \"%1$s\" ingediend door %2$s heeft je beoordeling nodig."
 
 #: templates/emails/listing-pending-admin.php:49
 #: templates/emails/listing-submitted.php:59
@@ -17672,7 +17675,8 @@ msgstr "Vermelding succesvol vernieuwd"
 #. translators: %s: listing title
 #: templates/emails/listing-renewed.php:40
 #, php-format
-msgid "Your listing \"%s\" has been renewed and is live again in the directory."
+msgid ""
+"Your listing \"%s\" has been renewed and is live again in the directory."
 msgstr "Je vermelding \"%s\" is vernieuwd en is weer live in de directory."
 
 #: templates/emails/listing-renewed.php:49
@@ -17739,11 +17743,11 @@ msgstr "Verifieer je e-mail op %s"
 #: templates/emails/listing-verify-email.php:49
 #, php-format
 msgid ""
-"Thanks for submitting your listing \"%s\". One last step: please confirm your"
-" email address so we can publish it."
+"Thanks for submitting your listing \"%s\". One last step: please confirm "
+"your email address so we can publish it."
 msgstr ""
-"Bedankt voor het indienen van je vermelding \"%s\". Nog één stap: bevestig je"
-" e-mailadres zodat we die kunnen publiceren."
+"Bedankt voor het indienen van je vermelding \"%s\". Nog één stap: bevestig "
+"je e-mailadres zodat we die kunnen publiceren."
 
 #: templates/emails/listing-verify-email.php:67
 msgid "Verify Email"
@@ -17766,8 +17770,8 @@ msgid ""
 "If you did not submit this listing, ignore this email. No account changes "
 "will be made."
 msgstr ""
-"Heb je deze vermelding niet ingediend, negeer dan deze e-mail. Er worden geen"
-" wijzigingen in een account aangebracht."
+"Heb je deze vermelding niet ingediend, negeer dan deze e-mail. Er worden "
+"geen wijzigingen in een account aangebracht."
 
 #. translators: %s: site name link
 #: templates/emails/parts/footer.php:34
@@ -17788,8 +17792,10 @@ msgstr "Je beoordeling maakt indruk!"
 #, php-format
 msgid "Your review of \"%1$s\" just reached %2$s helpful vote!"
 msgid_plural "Your review of \"%1$s\" just reached %2$s helpful votes!"
-msgstr[0] "Je beoordeling van \"%1$s\" heeft zojuist %2$s nuttige stem bereikt!"
-msgstr[1] "Je beoordeling van \"%1$s\" heeft zojuist %2$s nuttige stemmen bereikt!"
+msgstr[0] ""
+"Je beoordeling van \"%1$s\" heeft zojuist %2$s nuttige stem bereikt!"
+msgstr[1] ""
+"Je beoordeling van \"%1$s\" heeft zojuist %2$s nuttige stemmen bereikt!"
 
 #: templates/emails/review-helpful.php:58
 msgid "helpful vote"
@@ -18005,17 +18011,17 @@ msgstr "WB Listora vereist WordPress %1$s of hoger. Je voert %2$s uit."
 #, php-format
 msgid ""
 "WB Listora: the bundled %s could not be loaded from a complete package, so "
-"the features it powers are disabled. Reinstall WB Listora from a complete zip"
-" to restore them."
+"the features it powers are disabled. Reinstall WB Listora from a complete "
+"zip to restore them."
 msgstr ""
-"WB Listora: de gebundelde %s kon niet uit een compleet pakket worden geladen,"
-" dus de functies die het aandrijft, zijn uitgeschakeld. Installeer WB Listora"
-" opnieuw vanaf een volledige zip om deze terug te zetten."
+"WB Listora: de gebundelde %s kon niet uit een compleet pakket worden "
+"geladen, dus de functies die het aandrijft, zijn uitgeschakeld. Installeer "
+"WB Listora opnieuw vanaf een volledige zip om deze terug te zetten."
 
 #: wb-listora.php:1264
 msgid ""
-"Another payment on your account is still being processed. Please try again in"
-" a moment."
+"Another payment on your account is still being processed. Please try again "
+"in a moment."
 msgstr ""
 "Een andere betaling op je account wordt nog verwerkt. Probeer het zo meteen "
 "opnieuw."
@@ -18024,9 +18030,9 @@ msgstr ""
 #: wb-listora.php:1339
 #, php-format
 msgid ""
-"WB Listora: credits are disabled because the plugin in %s is loading an older"
-" copy of the Wbcom Credits library. Update that plugin to the latest version "
-"to restore credit balances, holds and purchases."
+"WB Listora: credits are disabled because the plugin in %s is loading an "
+"older copy of the Wbcom Credits library. Update that plugin to the latest "
+"version to restore credit balances, holds and purchases."
 msgstr ""
 "WB Listora: credits zijn uitgeschakeld omdat de plugin in %s een oudere "
 "versie van de Wbcom Credits-bibliotheek laadt. Werk die plugin bij naar de "
@@ -18035,8 +18041,9 @@ msgstr ""
 #: wb-listora.php:1342
 msgid ""
 "WB Listora: credits are disabled because another plugin on this site is "
-"loading an older copy of the Wbcom Credits library. Update your Wbcom plugins"
-" to the latest versions to restore credit balances, holds and purchases."
+"loading an older copy of the Wbcom Credits library. Update your Wbcom "
+"plugins to the latest versions to restore credit balances, holds and "
+"purchases."
 msgstr ""
 "WB Listora: credits zijn uitgeschakeld omdat een andere plugin op deze site "
 "een oudere versie van de Wbcom Credits-bibliotheek laadt. Werk je Wbcom-"
@@ -18066,9 +18073,9 @@ msgstr "Veldgroep toevoegen"
 
 #: assets/js/admin/type-editor.js:186
 msgid ""
-"A group shows as a tab when it has something to show. Contact details and the"
-" map location appear in the sidebar, so a group made only of those gets no "
-"tab."
+"A group shows as a tab when it has something to show. Contact details and "
+"the map location appear in the sidebar, so a group made only of those gets "
+"no tab."
 msgstr ""
 "Een groep wordt als tabblad getoond wanneer er iets te tonen is. "
 "Contactgegevens en de kaartlocatie verschijnen in de zijbalk, dus een groep "
@@ -18149,11 +18156,11 @@ msgstr "Veld verwijderen?"
 
 #: assets/js/admin/type-editor.js:424
 msgid ""
-"Existing data in this field will remain in the database but will no longer be"
-" shown."
+"Existing data in this field will remain in the database but will no longer "
+"be shown."
 msgstr ""
-"Bestaande gegevens in dit veld blijven in de database staan, maar worden niet"
-" meer getoond."
+"Bestaande gegevens in dit veld blijven in de database staan, maar worden "
+"niet meer getoond."
 
 #: assets/js/admin/type-editor.js:456
 msgid "Key"
@@ -18601,8 +18608,8 @@ msgstr "Toon volledig scherm"
 #: src/blocks/listing-map/index.js:102
 msgid "Search-on-pan is configured site-wide under Listora → Settings → Maps."
 msgstr ""
-"Zoeken-op-pannen wordt site-breed geconfigureerd onder Listora → Instellingen"
-" → Kaarten."
+"Zoeken-op-pannen wordt site-breed geconfigureerd onder Listora → "
+"Instellingen → Kaarten."
 
 #: src/blocks/listing-reviews/index.js:38 src/blocks/listing-search/index.js:51
 msgid "Default Sort"
@@ -18686,11 +18693,11 @@ msgstr "Volgt Instellingen > Inzendingen > Stijl van inzendformulier."
 
 #: src/blocks/listing-submission/index.js:57
 msgid ""
-"This block overrides the site-wide setting. Choose \"Site default\" to follow"
-" it again."
+"This block overrides the site-wide setting. Choose \"Site default\" to "
+"follow it again."
 msgstr ""
-"Dit blok overschrijft de site-brede instelling. Kies \"Sitestandaard\" om die"
-" weer te volgen."
+"Dit blok overschrijft de site-brede instelling. Kies \"Sitestandaard\" om "
+"die weer te volgen."
 
 #: src/blocks/listing-submission/index.js:61
 msgid "Site default"

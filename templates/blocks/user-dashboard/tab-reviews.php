@@ -72,7 +72,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 					<?php echo esc_html( $review['listing_title'] ?: __( 'Deleted listing', 'wb-listora' ) ); ?>
 				<?php endif; ?>
 			</span>
-			<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+			<span class="listora-dashboard__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
 			</div>
 			<?php if ( isset( $review['status'], $listora_review_status_labels[ $review['status'] ] ) ) : ?>
 			<span class="listora-dashboard__status <?php echo esc_attr( $listora_review_status_labels[ $review['status'] ]['class'] ); ?>"><?php echo esc_html( $listora_review_status_labels[ $review['status'] ]['label'] ); ?></span>
@@ -135,7 +135,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 					<?php echo esc_html( $review['listing_title'] ); ?>
 				<?php endif; ?>
 			</span>
-			<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+			<span class="listora-dashboard__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
 			</div>
 
 				<?php if ( $listora_allow_reply ) : ?>

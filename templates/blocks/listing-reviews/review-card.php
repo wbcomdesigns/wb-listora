@@ -37,7 +37,7 @@ $reviewer_url = $reviewer_url ?? '';
 			<?php endif; ?>
 			<div class="listora-reviews__review-rating">
 				<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
-				<span class="listora-reviews__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+				<span class="listora-reviews__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
 			</div>
 		</div>
 	</div>
@@ -134,7 +134,7 @@ $reviewer_url = $reviewer_url ?? '';
 		<strong class="listora-reviews__reply-label"><?php esc_html_e( 'Owner Response', 'wb-listora' ); ?></strong>
 		<p><?php echo esc_html( $review['owner_reply'] ); ?></p>
 		<?php if ( $review['owner_reply_at'] ) : ?>
-		<span class="listora-reviews__reply-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['owner_reply_at'] ) ) ); ?></span>
+		<span class="listora-reviews__reply-date"><?php echo esc_html( wb_listora_date_label( (string) $review['owner_reply_at'], '' ) ); ?></span>
 		<?php endif; ?>
 	</div>
 	<?php elseif ( wb_listora_user_can_reply_to_review( (int) $post_id ) ) : ?>

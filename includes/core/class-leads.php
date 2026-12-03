@@ -445,7 +445,7 @@ class Leads {
 				),
 				array(
 					'name'  => __( 'Replied', 'wb-listora' ),
-					'value' => get_date_from_gmt( (string) $row['replied_at'] ),
+					'value' => wb_listora_date_label( (string) $row['replied_at'], '', 'Y-m-d H:i:s' ),
 				),
 			);
 			$data[] = array(
@@ -472,7 +472,7 @@ class Leads {
 						),
 						array(
 							'name'  => __( 'Sent', 'wb-listora' ),
-							'value' => get_date_from_gmt( (string) $row['created_at'] ),
+							'value' => wb_listora_date_label( (string) $row['created_at'], '', 'Y-m-d H:i:s' ),
 						),
 					),
 					$reply
@@ -536,7 +536,7 @@ class Leads {
 			'phone'         => (string) $row['phone'],
 			'message'       => (string) $row['message'],
 			'created_at'    => gmdate( 'Y-m-d\TH:i:s\Z', (int) strtotime( $row['created_at'] . ' UTC' ) ),
-			'created_local' => get_date_from_gmt( (string) $row['created_at'] ),
+			'created_local' => wb_listora_date_label( (string) $row['created_at'], '', 'Y-m-d H:i:s' ),
 			// The latest reply sent from the site; every send is also in the Email Log.
 			'reply'         => (string) ( $row['reply'] ?? '' ),
 			'replied_at'    => empty( $row['replied_at'] ) ? '' : gmdate( 'Y-m-d\TH:i:s\Z', (int) strtotime( $row['replied_at'] . ' UTC' ) ),

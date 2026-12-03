@@ -94,6 +94,7 @@ class Migrator {
 			'1.9.1.21' => array( __CLASS__, 'migrate_1_9_1_21' ),
 			'1.9.1.22' => array( __CLASS__, 'migrate_1_9_1_22' ),
 			'1.9.1.23' => array( __CLASS__, 'migrate_1_9_1_8' ), // Leads: reply, replied_at, replied_by columns (dbDelta adds them).
+			'1.9.1.24' => array( __CLASS__, 'migrate_1_9_1_24' ),
 		);
 	}
 
@@ -998,6 +999,7 @@ class Migrator {
 			$date_gmt = gmdate( 'Y-m-d H:i:s', time() - ( crc32( $title ) % 60 ) * DAY_IN_SECONDS - ( crc32( strrev( $title ) ) % DAY_IN_SECONDS ) );
 			self::move_demo_dates_from_now( $id, $old_gmt );
 			$dates    = array(
+				// time-ok: WordPress requires post_date in the site's zone beside post_date_gmt.
 				'post_date'     => get_date_from_gmt( $date_gmt ),
 				'post_date_gmt' => $date_gmt,
 			);
@@ -1035,8 +1037,10 @@ class Migrator {
 				continue;
 			}
 			// Whole days, so an event that started at 19:00 still starts at 19:00.
+			// time-ok: one-time conversion of listing dates stored as the site's calendar day.
 			$days = (int) round( ( strtotime( $at->format( 'Y-m-d' ) ) - strtotime( (string) wp_date( 'Y-m-d', $old_gmt ) ) ) / DAY_IN_SECONDS );
 			$time = false !== strpos( $value, 'T' ) ? 'T' . $at->format( 'H:i' ) : '';
+			// time-ok: one-time conversion of listing dates stored as the site's calendar day.
 			update_post_meta( $id, '_listora_' . $key, wp_date( 'Y-m-d', time() + $days * DAY_IN_SECONDS ) . $time );
 			$moved = true;
 		}
@@ -1254,5 +1258,36 @@ class Migrator {
 		$in = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} a JOIN {$wpdb->posts} p ON p.ID = a.post_parent SET a.post_author = p.post_author WHERE a.post_type = 'attachment' AND a.post_author = 0 AND a.post_parent IN ({$in})", $ids ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholder list.
 		// phpcs:enable
+	}
+
+	/**
+	 * `_listora_featured_until` was written with the site's UTC offset added, so a
+	 * featured period ended and displayed that many hours off. Make it a real timestamp.
+	 *
+	 * The values and the "done" flag are written in one transaction: a run cut short
+	 * leaves nothing converted, and a repeated run cannot take the offset off twice.
+	 */
+	public static function migrate_1_9_1_24(): void {
+		global $wpdb;
+		if ( get_option( 'wb_listora_featured_until_utc' ) ) {
+			return;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade inside a transaction; caches are cleared after it.
+		$wpdb->query( 'START TRANSACTION' );
+		$rows = (array) $wpdb->get_results( "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_listora_featured_until' AND meta_value > 0 FOR UPDATE" );
+		foreach ( $rows as $row ) {
+			$stored = (int) $row->meta_value;
+			$offset = wp_timezone()->getOffset( new \DateTimeImmutable( '@' . $stored ) );
+			if ( 0 !== $offset && false === $wpdb->update( $wpdb->postmeta, array( 'meta_value' => $stored - $offset ), array( 'meta_id' => (int) $row->meta_id ) ) ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- written by primary key.
+				$wpdb->query( 'ROLLBACK' );
+				return;
+			}
+		}
+		add_option( 'wb_listora_featured_until_utc', 1, '', false );
+		$wpdb->query( 'COMMIT' );
+		// phpcs:enable
+		foreach ( $rows as $row ) {
+			wp_cache_delete( (int) $row->post_id, 'post_meta' );
+		}
 	}
 }

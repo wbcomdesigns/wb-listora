@@ -1,0 +1,3 @@
+P9 includes/core/class-claim-proofs.php wp_remote_get( # Site Health test: asks this site whether the proof folder is reachable.
+P9 includes/class-captcha.php wp_remote_post( # CAPTCHA must be verified before the submission is accepted.
+P9 includes/integrations/class-companion-installer.php $probe # Admin pressed Install and the download failed: one probe for the store's reason.

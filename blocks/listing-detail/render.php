@@ -87,9 +87,9 @@ if ( ! function_exists( 'wb_listora_render_hours' ) ) :
 						continue;
 					}
 
-					$parts[] = date_i18n( get_option( 'time_format' ), strtotime( $range['open'] ) )
+					$parts[] = wb_listora_wall_date( (string) $range['open'], (string) get_option( 'time_format' ) )
 						. ' – '
-						. date_i18n( get_option( 'time_format' ), strtotime( $range['close'] ?? '23:59' ) );
+						. wb_listora_wall_date( (string) ( $range['close'] ?? '23:59' ), (string) get_option( 'time_format' ) );
 				}
 
 				$html .= '<td class="listora-hours-table__time">' . esc_html( implode( ', ', $parts ) ) . '</td>';
@@ -699,7 +699,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 						printf(
 							/* translators: %s: date the listing stays featured until */
 							esc_html__( 'Featured until %s', 'wb-listora' ),
-							esc_html( (string) wp_date( get_option( 'date_format' ), (int) $featured_until ) )
+							esc_html( wb_listora_date_label( (int) $featured_until, '' ) )
 						);
 					}
 					?>

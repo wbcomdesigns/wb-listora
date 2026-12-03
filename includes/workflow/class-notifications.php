@@ -450,7 +450,7 @@ class Notifications {
 				'listing_title' => $post->post_title,
 				'author_name'   => $author->display_name,
 				'days'          => $days,
-				'expiry_date'   => $expiry ? wp_date( get_option( 'date_format' ), strtotime( $expiry ) ) : '',
+				'expiry_date'   => wb_listora_date_label( (string) $expiry, '', null, (int) $author->ID ),
 				'renew_url'     => $this->renew_url( (int) $post_id ),
 				'listing_id'    => (int) $post_id,
 			)
@@ -755,7 +755,7 @@ class Notifications {
 				'listing_title'   => $post->post_title,
 				'listing_url'     => get_permalink( $post_id ),
 				'author_name'     => $author->display_name,
-				'new_expiry_date' => $expiry ? wp_date( get_option( 'date_format' ), strtotime( $expiry ) ) : '',
+				'new_expiry_date' => wb_listora_date_label( (string) $expiry, '', null, (int) $author->ID ),
 			)
 		);
 	}
@@ -1046,9 +1046,9 @@ class Notifications {
 				/* translators: 1: first day, 2: last day. */
 				__( '%1$s to %2$s', 'wb-listora' ),
 				/* translators: date format for the first day of the week, e.g. Nov 24. */
-				wp_date( __( 'M j', 'wb-listora' ), (int) strtotime( $weeks['this_from'] . ' 12:00' ) ),
+				wb_listora_wall_date( $weeks['this_from'] . ' 12:00', __( 'M j', 'wb-listora' ) ),
 				/* translators: date format for the last day of the week, e.g. Nov 30, 2026. */
-				wp_date( __( 'M j, Y', 'wb-listora' ), (int) strtotime( $weeks['this_to'] . ' 12:00' ) )
+				wb_listora_wall_date( $weeks['this_to'] . ' 12:00', __( 'M j, Y', 'wb-listora' ) )
 			),
 			'views'           => array_map( 'intval', (array) ( $summary['views'] ?? array( 0, 0 ) ) ),
 			'clicks'          => array_map( 'intval', (array) ( $summary['clicks'] ?? array( 0, 0 ) ) ),
@@ -1388,8 +1388,8 @@ class Notifications {
 				'renew_url'        => wb_listora_get_dashboard_url( 'listings' ),
 				'dashboard_url'    => wb_listora_get_dashboard_url( 'listings' ),
 				'days'             => 7,
-				'expiry_date'      => wp_date( get_option( 'date_format' ) ),
-				'new_expiry_date'  => wp_date( get_option( 'date_format' ) ),
+				'expiry_date'      => wb_listora_date_label( time(), '' ),
+				'new_expiry_date'  => wb_listora_date_label( time(), '' ),
 				'rejection_reason' => __( 'This is a test rejection reason.', 'wb-listora' ),
 				'admin_notes'      => __( 'This is a test admin note.', 'wb-listora' ),
 				'review_rating'    => str_repeat( '★', 5 ),

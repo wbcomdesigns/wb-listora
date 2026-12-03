@@ -75,7 +75,7 @@ defined( 'ABSPATH' ) || exit;
 				}
 
 				// Build date label for accessibility (e.g. "March 15").
-				$cell_date_label = wp_date( 'F j', ( new \DateTimeImmutable( sprintf( '%04d-%02d-%02d 12:00', $year, $month, $day ), wp_timezone() ) )->getTimestamp() );
+				$cell_date_label = wb_listora_wall_date( sprintf( '%04d-%02d-%02d 12:00', $year, $month, $day ), 'F j' );
 				$aria_label      = $is_today
 					/* translators: %s: full date string e.g. "March 15" */
 					? sprintf( __( '%s, today', 'wb-listora' ), $cell_date_label )
@@ -131,7 +131,7 @@ defined( 'ABSPATH' ) || exit;
 			$agenda_ts = ( new \DateTimeImmutable( sprintf( '%04d-%02d-%02d 12:00', $year, $month, $agenda_day ), wp_timezone() ) )->getTimestamp();
 			?>
 		<li class="listora-calendar__agenda-day">
-			<span class="listora-calendar__agenda-date"><?php echo esc_html( wp_date( 'D j', $agenda_ts ) ); ?></span>
+			<span class="listora-calendar__agenda-date"><?php echo esc_html( wb_listora_wall_date( sprintf( '%04d-%02d-%02d 12:00', $year, $month, $agenda_day ), 'D j' ) ); ?></span>
 			<ul class="listora-calendar__agenda-events">
 				<?php foreach ( $agenda_events as $agenda_event ) : ?>
 				<li>

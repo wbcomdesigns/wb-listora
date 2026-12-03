@@ -435,6 +435,23 @@ function wb_listora_date_label( $utc, string $fallback = '—', ?string $format 
 }
 
 /**
+ * A clock time or calendar day shown as it was typed: opening hours, event
+ * dates, deadlines and day buckets. These name a local day or time rather than
+ * a moment, so no viewer's timezone moves them.
+ *
+ * @since 2.1.3
+ *
+ * @param string      $value    Stored local value: 'Y-m-d', 'Y-m-d H:i[:s]', 'Y-m-dTH:i' or 'H:i'.
+ * @param string|null $format   PHP date format; the site's date format by default.
+ * @param string      $fallback Returned when there is no usable value.
+ * @return string
+ */
+function wb_listora_wall_date( string $value, ?string $format = null, string $fallback = '' ): string {
+	$date = '' === trim( $value ) ? false : date_create_immutable( $value, wp_timezone() );
+	return $date ? (string) wp_date( $format ?? (string) get_option( 'date_format' ), $date->getTimestamp() ) : $fallback;
+}
+
+/**
  * The site's date and time format together, for wb_listora_date_label().
  *
  * @since 2.1.1

@@ -225,7 +225,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						printf(
 							/* translators: %s: expiration date */
 							esc_html__( 'Expires %s', 'wb-listora' ),
-							esc_html( wp_date( get_option( 'date_format' ), $listora_exp_ts ) )
+							esc_html( wb_listora_date_label( (int) $listora_exp_ts, '' ) )
 						);
 						?>
 					</span>
@@ -260,7 +260,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							printf(
 								/* translators: %s: date listing stays featured until */
 								esc_html__( 'Featured until %s', 'wb-listora' ),
-								esc_html( wp_date( get_option( 'date_format' ), (int) $listora_featured_until ) )
+								esc_html( wb_listora_date_label( (int) $listora_featured_until, '' ) )
 							);
 						}
 						?>

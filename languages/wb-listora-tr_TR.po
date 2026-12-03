@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:26:33+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -28,8 +28,8 @@ msgstr "https://wbcomdesigns.com/downloads/listora/"
 #. Description of the plugin
 #: wb-listora.php
 msgid ""
-"The complete WordPress directory plugin. Create any type of listing directory"
-" - business, restaurant, hotel, real estate, jobs, events, and more."
+"The complete WordPress directory plugin. Create any type of listing "
+"directory - business, restaurant, hotel, real estate, jobs, events, and more."
 msgstr ""
 "Eksiksiz WordPress rehber eklentisi. Her türlü işletme, restoran, otel, "
 "gayrimenkul, iş, etkinlik ve daha fazla listeleri içeren bir rehber "
@@ -174,7 +174,7 @@ msgid "Awaiting credits"
 msgstr "Kredi Bekleniyor"
 
 #: blocks/listing-detail/render.php:372 blocks/user-dashboard/render.php:462
-#: includes/admin/class-listing-columns.php:630 includes/helpers.php:650
+#: includes/admin/class-listing-columns.php:630 includes/helpers.php:667
 #: templates/blocks/user-dashboard/tab-listings.php:139
 msgid "Expired"
 msgstr "Süresi Dolmuş"
@@ -360,8 +360,8 @@ msgstr "Kanıt Belgesini Yükle"
 
 #: blocks/listing-detail/render.php:1042
 msgid ""
-"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP or"
-" PDF, max 5 MB)."
+"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
+"or PDF, max 5 MB)."
 msgstr ""
 "İşletme ruhsatı, fatura veya resmî belge (JPEG, PNG, GIF, WebP veya PDF, en "
 "fazla 5 MB)."
@@ -499,12 +499,10 @@ msgstr "A'dan Z'ye"
 msgid "Nearest"
 msgstr "En Yakın"
 
-#. translators: %d: listing ID, used as an alt-text and title fallback for an
-#. untitled listing
+#. translators: %d: listing ID, used as an alt-text and title fallback for an untitled listing
 #. translators: %d: source listing id
 #. translators: %d: listing ID.
-#. translators: %d: listing ID, used as an alt-text fallback for an untitled
-#. listing
+#. translators: %d: listing ID, used as an alt-text fallback for an untitled listing
 #: blocks/listing-map/render.php:144
 #: includes/import-export/class-migration-base.php:263
 #: includes/privacy/class-privacy-exporter.php:494
@@ -557,8 +555,8 @@ msgstr "Yeni ilanlar kapalı"
 
 #: blocks/listing-submission/render.php:151
 msgid ""
-"This directory is not accepting new listings at the moment. Existing listings"
-" are unaffected."
+"This directory is not accepting new listings at the moment. Existing "
+"listings are unaffected."
 msgstr "Bu dizin şu anda yeni ilan kabul etmiyor. Mevcut ilanlar etkilenmez."
 
 #: blocks/listing-submission/render.php:194
@@ -582,8 +580,8 @@ msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
 msgstr ""
-"Hesabınızın bu sitede ilan ekleme izni yok. Olması gerektiğini düşünüyorsanız"
-" lütfen site sahibiyle iletişime geçin."
+"Hesabınızın bu sitede ilan ekleme izni yok. Olması gerektiğini "
+"düşünüyorsanız lütfen site sahibiyle iletişime geçin."
 
 #: blocks/listing-submission/render.php:233
 msgid "You cannot add listings"
@@ -647,7 +645,7 @@ msgstr "Ayrıntılar"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
+#: includes/db/class-migrator.php:367 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Medya"
 
@@ -961,8 +959,8 @@ msgstr "Bu ay için ilan sınırınıza ulaştınız. 1. tarihte sıfırlanacakt
 
 #: blocks/user-dashboard/render.php:1024
 msgid ""
-"You have reached your listing limit for the last 30 days. Older listings will"
-" roll off the window soon."
+"You have reached your listing limit for the last 30 days. Older listings "
+"will roll off the window soon."
 msgstr ""
 "Son 30 gün için ilan sınırınıza ulaştınız. Eski ilanlar yakında pencereden "
 "çıkacaktır."
@@ -1702,12 +1700,12 @@ msgid_plural ""
 "%s reviews were already in that state or no longer exist (perhaps changed in "
 "another tab or by another moderator) and were left as they were."
 msgstr[0] ""
-"%s yorum zaten bu durumdaydı veya artık mevcut değil (başka bir sekmede ya da"
-" başka bir moderatör tarafından değiştirilmiş olabilir) ve olduğu gibi "
+"%s yorum zaten bu durumdaydı veya artık mevcut değil (başka bir sekmede ya "
+"da başka bir moderatör tarafından değiştirilmiş olabilir) ve olduğu gibi "
 "bırakıldı."
 msgstr[1] ""
-"%s yorum zaten bu durumdaydı veya artık mevcut değil (başka bir sekmede ya da"
-" başka bir moderatör tarafından değiştirilmiş olabilir) ve olduğu gibi "
+"%s yorum zaten bu durumdaydı veya artık mevcut değil (başka bir sekmede ya "
+"da başka bir moderatör tarafından değiştirilmiş olabilir) ve olduğu gibi "
 "bırakıldı."
 
 #. translators: %d: former user ID.
@@ -1732,8 +1730,8 @@ msgstr "Bildirildi"
 
 #: includes/admin/class-admin.php:1939
 msgid ""
-"The review and its owner reply are removed for good. Rejecting hides a review"
-" and can be undone."
+"The review and its owner reply are removed for good. Rejecting hides a "
+"review and can be undone."
 msgstr ""
 "Yorum ve sahibinin yanıtı kalıcı olarak kaldırılır. Reddetmek yorumu gizler "
 "ve geri alınabilir."
@@ -1859,8 +1857,8 @@ msgstr[1] "%s başvuru silindi."
 #: includes/admin/class-admin.php:2233
 #, php-format
 msgid ""
-"%s claim was already decided (perhaps in another tab or by another moderator)"
-" and was left as it was."
+"%s claim was already decided (perhaps in another tab or by another "
+"moderator) and was left as it was."
 msgid_plural ""
 "%s claims were already decided (perhaps in another tab or by another "
 "moderator) and were left as they were."
@@ -1878,14 +1876,14 @@ msgid ""
 "%s claim was skipped: that listing already has an approved claim. Reject or "
 "reverse it first."
 msgid_plural ""
-"%s claims were skipped: those listings already have an approved claim. Reject"
-" or reverse it first."
+"%s claims were skipped: those listings already have an approved claim. "
+"Reject or reverse it first."
 msgstr[0] ""
 "%s başvuru atlandı: bu ilanın zaten onaylanmış bir başvurusu var. Önce onu "
 "reddedin veya geri alın."
 msgstr[1] ""
-"%s başvuru atlandı: bu ilanların zaten onaylanmış bir başvurusu var. Önce onu"
-" reddedin veya geri alın."
+"%s başvuru atlandı: bu ilanların zaten onaylanmış bir başvurusu var. Önce "
+"onu reddedin veya geri alın."
 
 #. translators: %d: number of other claims by the same member.
 #: includes/admin/class-admin.php:2276
@@ -2021,8 +2019,8 @@ msgid ""
 "and demo content. Listing types you leave unticked are switched to draft; "
 "your listings and other settings stay."
 msgstr ""
-"İlk kurulumu yeniden gözden geçirin: ilan türleri, konum, harita, sayfalar ve"
-" demo içeriği. İşaretlemeden bıraktığınız ilan türleri taslağa alınır; "
+"İlk kurulumu yeniden gözden geçirin: ilan türleri, konum, harita, sayfalar "
+"ve demo içeriği. İşaretlemeden bıraktığınız ilan türleri taslağa alınır; "
 "ilanlarınız ve diğer ayarlarınız korunur."
 
 #: includes/admin/class-advanced-settings-tab.php:49
@@ -2049,8 +2047,8 @@ msgstr "Üyelerin uygulamaya WordPress parolalarıyla oturum açmasına izin ver
 
 #: includes/admin/class-advanced-settings-tab.php:73
 msgid ""
-"When this is off, the app sends members to the site to sign in instead. Their"
-" existing app sign-ins keep working either way."
+"When this is off, the app sends members to the site to sign in instead. "
+"Their existing app sign-ins keep working either way."
 msgstr ""
 "Bu kapalı olduğunda, uygulama üyeleri bunun yerine oturum açmak için siteye "
 "gönderir. Mevcut uygulama oturum açmaları her iki şekilde de çalışmaya devam "
@@ -2062,9 +2060,9 @@ msgstr "Mobil uygulama: yasal bağlantılar"
 
 #: includes/admin/class-advanced-settings-tab.php:84
 msgid ""
-"Only needed if you publish the Listora mobile app. The app shows these links,"
-" and the app stores ask for them. Your privacy policy comes from Settings > "
-"Privacy."
+"Only needed if you publish the Listora mobile app. The app shows these "
+"links, and the app stores ask for them. Your privacy policy comes from "
+"Settings > Privacy."
 msgstr ""
 "Yalnızca Listora mobil uygulamasını yayımlıyorsanız gereklidir. Uygulama bu "
 "bağlantıları gösterir ve uygulama mağazaları bunları ister. Gizlilik "
@@ -2085,8 +2083,8 @@ msgstr "Sayfa seçildi ancak yayımlanmadı."
 msgid ""
 "\"%1$s\" is not public yet, so the app has no privacy policy to link to. %2$s"
 msgstr ""
-"\"%1$s\" henüz herkese açık değil, bu nedenle uygulamanın bağlanabileceği bir"
-" gizlilik politikası yok. %2$s"
+"\"%1$s\" henüz herkese açık değil, bu nedenle uygulamanın bağlanabileceği "
+"bir gizlilik politikası yok. %2$s"
 
 #: includes/admin/class-advanced-settings-tab.php:105
 #: includes/admin/class-advanced-settings-tab.php:165
@@ -2139,8 +2137,9 @@ msgid ""
 "Choose the terms page this site already has. Members must accept these terms "
 "to submit a listing, and the mobile app links to the same page."
 msgstr ""
-"Bu sitede zaten bulunan şartlar sayfasını seçin. Üyelerin ilan göndermek için"
-" bu şartları kabul etmesi gerekir ve mobil uygulama aynı sayfaya bağlanır."
+"Bu sitede zaten bulunan şartlar sayfasını seçin. Üyelerin ilan göndermek "
+"için bu şartları kabul etmesi gerekir ve mobil uygulama aynı sayfaya "
+"bağlanır."
 
 #: includes/admin/class-advanced-settings-tab.php:173
 msgid "Or an external URL"
@@ -2148,11 +2147,11 @@ msgstr "Veya harici bir URL"
 
 #: includes/admin/class-advanced-settings-tab.php:176
 msgid ""
-"Only needed if your terms live outside this site. The selected page wins when"
-" both are set."
+"Only needed if your terms live outside this site. The selected page wins "
+"when both are set."
 msgstr ""
-"Yalnızca şartlarınız bu sitenin dışındaysa gereklidir. Her ikisi de ayarlıysa"
-" seçilen sayfa geçerli olur."
+"Yalnızca şartlarınız bu sitenin dışındaysa gereklidir. Her ikisi de "
+"ayarlıysa seçilen sayfa geçerli olur."
 
 #: includes/admin/class-advanced-settings-tab.php:180
 msgid "Community guidelines URL"
@@ -2173,8 +2172,8 @@ msgstr "Suistimal İletişim E-postası"
 #: includes/admin/class-advanced-settings-tab.php:190
 msgid "Where people report objectionable content. The app stores require one."
 msgstr ""
-"İnsanların sakıncalı içeriği bildirdiği yer. Uygulama mağazaları bunu zorunlu"
-" tutar."
+"İnsanların sakıncalı içeriği bildirdiği yer. Uygulama mağazaları bunu "
+"zorunlu tutar."
 
 #: includes/admin/class-advanced-settings-tab.php:199
 msgid "Cache"
@@ -2255,8 +2254,8 @@ msgid ""
 "Requires WP_DEBUG and WP_DEBUG_LOG in wp-config.php. Output appears in wp-"
 "content/debug.log."
 msgstr ""
-"wp-config.php'de WP_DEBUG ve WP_DEBUG_LOG gerekir. Çıktı wp-content/debug.log"
-" içinde görünür."
+"wp-config.php'de WP_DEBUG ve WP_DEBUG_LOG gerekir. Çıktı wp-content/"
+"debug.log içinde görünür."
 
 #: includes/admin/class-advanced-settings-tab.php:261
 msgid "Data Management"
@@ -2306,10 +2305,10 @@ msgid ""
 "privacy tools. Use the core Export / Erase Personal Data screens to fulfill "
 "GDPR data requests - plugin data is included automatically."
 msgstr ""
-"%s, ilanlarını, yorumlarını, favorilerini ve başvurularını WordPress gizlilik"
-" araçlarına kaydeder. GDPR veri taleplerini yerine getirmek için çekirdekteki"
-" Kişisel Verileri Dışa Aktar / Sil ekranlarını kullanın; eklenti verileri "
-"otomatik olarak dahil edilir."
+"%s, ilanlarını, yorumlarını, favorilerini ve başvurularını WordPress "
+"gizlilik araçlarına kaydeder. GDPR veri taleplerini yerine getirmek için "
+"çekirdekteki Kişisel Verileri Dışa Aktar / Sil ekranlarını kullanın; eklenti "
+"verileri otomatik olarak dahil edilir."
 
 #: includes/admin/class-credits-settings-tab.php:32
 msgid "Sell more than credits"
@@ -2317,8 +2316,8 @@ msgstr "Krediden Daha Fazla Satın"
 
 #: includes/admin/class-credits-settings-tab.php:33
 msgid ""
-"Pro adds pricing plans, coupons, credit packs, webhooks, and full transaction"
-" history."
+"Pro adds pricing plans, coupons, credit packs, webhooks, and full "
+"transaction history."
 msgstr ""
 "Pro, fiyatlandırma planları, kuponlar, kredi paketleri, web kancaları ve tam "
 "işlem geçmişi ekler."
@@ -2401,8 +2400,8 @@ msgid ""
 "How long a listing stays featured after upgrade. Tick Permanent to never "
 "expire."
 msgstr ""
-"Bir ilanın yükseltmeden sonra ne kadar süre öne çıkarılmış kalacağı. Hiç sona"
-" ermemesi için Kalıcı seçeneğini işaretleyin."
+"Bir ilanın yükseltmeden sonra ne kadar süre öne çıkarılmış kalacağı. Hiç "
+"sona ermemesi için Kalıcı seçeneğini işaretleyin."
 
 #: includes/admin/class-credits-settings-tab.php:118
 msgid "Payment Webhook"
@@ -2410,13 +2409,13 @@ msgstr "Ödeme Web Kancası"
 
 #: includes/admin/class-credits-settings-tab.php:119
 msgid ""
-"Endpoint your payment provider POSTs to when a customer completes a purchase."
-" Listora verifies the HMAC signature, credits the matching user, and writes a"
-" transaction ledger row."
+"Endpoint your payment provider POSTs to when a customer completes a "
+"purchase. Listora verifies the HMAC signature, credits the matching user, "
+"and writes a transaction ledger row."
 msgstr ""
 "Müşteri bir satın almayı tamamladığında ödeme sağlayıcınızın POST'ları yapan "
-"uç nokta. Listora, HMAC imzasını doğrular, eşleşen kullanıcıya kredi verir ve"
-" bir işlem ledger satırı yazar."
+"uç nokta. Listora, HMAC imzasını doğrular, eşleşen kullanıcıya kredi verir "
+"ve bir işlem ledger satırı yazar."
 
 #: includes/admin/class-credits-settings-tab.php:124
 msgid "Low Balance Alert"
@@ -2424,8 +2423,8 @@ msgstr "Düşük Bakiye Uyarısı"
 
 #: includes/admin/class-credits-settings-tab.php:136
 msgid ""
-"Email the user when their credit balance drops below this amount. Set to 0 to"
-" disable."
+"Email the user when their credit balance drops below this amount. Set to 0 "
+"to disable."
 msgstr ""
 "Kredi bakiyeleri bu miktarın altına düştüğünde kullanıcıya e-posta gönderin. "
 "Devre dışı bırakmak için 0'a ayarlayın."
@@ -2441,11 +2440,12 @@ msgstr "Kopyala"
 
 #: includes/admin/class-credits-settings-tab.php:149
 msgid ""
-"Paste this URL into your payment provider as the webhook destination. See the"
-" integration guide below for per-provider setup steps."
+"Paste this URL into your payment provider as the webhook destination. See "
+"the integration guide below for per-provider setup steps."
 msgstr ""
-"Bu URL'yi ödeme sağlayıcınıza web kancası hedefi olarak yapıştırın. Sağlayıcı"
-" başına kurulum adımları için aşağıdaki entegrasyon kılavuzuna bakın."
+"Bu URL'yi ödeme sağlayıcınıza web kancası hedefi olarak yapıştırın. "
+"Sağlayıcı başına kurulum adımları için aşağıdaki entegrasyon kılavuzuna "
+"bakın."
 
 #: includes/admin/class-credits-settings-tab.php:154
 msgid "Webhook Secret"
@@ -2464,8 +2464,8 @@ msgid ""
 "Shared secret used to verify incoming webhook requests. Keep this value "
 "private."
 msgstr ""
-"Gelen web kancası isteklerini doğrulamak için kullanılan paylaşılan gizli. Bu"
-" değeri özel tutun."
+"Gelen web kancası isteklerini doğrulamak için kullanılan paylaşılan gizli. "
+"Bu değeri özel tutun."
 
 #: includes/admin/class-credits-settings-tab.php:172
 msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
@@ -2568,8 +2568,8 @@ msgstr "isteğe bağlı"
 
 #: includes/admin/class-credits-settings-tab.php:205
 msgid ""
-"If set, also assigns the matching Pricing Plan + applies its "
-"featured/duration perks."
+"If set, also assigns the matching Pricing Plan + applies its featured/"
+"duration perks."
 msgstr ""
 "Ayarlanırsa, eşleşen Fiyatlandırma Planını da atar + öne çıkartılmış/süresi "
 "ayrıcalıklarını uygular."
@@ -2589,7 +2589,7 @@ msgstr ""
 "Yük içinde Unix saniye (başlıktan ayrı). Başlığı göndermeden yükleri "
 "imzalamanızı sağlar - özel başlıkları silen sağlayıcılar için kullanışlıdır."
 
-#: includes/admin/class-credits-settings-tab.php:211 includes/helpers.php:862
+#: includes/admin/class-credits-settings-tab.php:211 includes/helpers.php:879
 msgid "Stripe"
 msgstr "Stripe"
 
@@ -2611,20 +2611,20 @@ msgid ""
 "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read "
 "that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or "
 "Pipedream) that re-signs Stripe's payload as `<timestamp>.<body>` with the "
-"Listora secret and POSTs here. A 20-line example lives in "
-"`docs/integrations/stripe-relay.md`."
+"Listora secret and POSTs here. A 20-line example lives in `docs/integrations/"
+"stripe-relay.md`."
 msgstr ""
 "Stripe kendi başlığı (`Stripe-Signature`) ile imzalar. Listora bu başlığı "
 "OKUMAZ - Stripe'ın yükünü Listora gizli ile `<timestamp>.<body>` olarak "
 "yeniden imzalayan ve buraya POST yapan küçük bir rölö (Cloudflare Worker, "
-"özel mu-eklenti veya Pipedream) gerekir. 20 satırlık bir örnek "
-"`docs/integrations/stripe-relay.md` içinde yaşar."
+"özel mu-eklenti veya Pipedream) gerekir. 20 satırlık bir örnek `docs/"
+"integrations/stripe-relay.md` içinde yaşar."
 
 #: includes/admin/class-credits-settings-tab.php:216
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr "Rölesinde, Stripe alanlarını → Listora alanlarına eşleyin:"
 
-#: includes/admin/class-credits-settings-tab.php:219 includes/helpers.php:863
+#: includes/admin/class-credits-settings-tab.php:219 includes/helpers.php:880
 msgid "PayPal"
 msgstr "PayPal"
 
@@ -2641,16 +2641,16 @@ msgid ""
 "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that "
 "need translating to the Listora payload shape)."
 msgstr ""
-"Web Kancası URL'si = rölü uç noktanız (PayPal, Listora yük şekline çevrilmesi"
-" gereken IPN tarzı bildirimler gönderir)."
+"Web Kancası URL'si = rölü uç noktanız (PayPal, Listora yük şekline "
+"çevrilmesi gereken IPN tarzı bildirimler gönderir)."
 
 #: includes/admin/class-credits-settings-tab.php:223
 msgid ""
 "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with "
 "`txn_type=web_accept` / `payment_status=Completed`."
 msgstr ""
-"`PAYMENT.CAPTURE.COMPLETED` (REST API) abone olun veya `txn_type=web_accept` "
-"/ `payment_status=Completed` ile IPN kullanın."
+"`PAYMENT.CAPTURE.COMPLETED` (REST API) abone olun veya "
+"`txn_type=web_accept` / `payment_status=Completed` ile IPN kullanın."
 
 #: includes/admin/class-credits-settings-tab.php:224
 msgid "Relay maps:"
@@ -2694,15 +2694,15 @@ msgid ""
 "Run this from a terminal to confirm the endpoint accepts a signed request. "
 "Replace `<SECRET>` with the Webhook Secret above."
 msgstr ""
-"Uç noktanın imzalı bir isteği kabul ettiğini doğrulamak için bunu terminalden"
-" çalıştırın. `<SECRET>` değerini yukarıdaki Web Kancası Gizli ile değiştirin."
+"Uç noktanın imzalı bir isteği kabul ettiğini doğrulamak için bunu "
+"terminalden çalıştırın. `<SECRET>` değerini yukarıdaki Web Kancası Gizli ile "
+"değiştirin."
 
 #: includes/admin/class-credits-settings-tab.php:243
 msgid ""
-"Expected response: HTTP 200 with "
-"`{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body with"
-" `code` and `message` - check the Audit Log (Listora → Audit Log) for "
-"rejection reasons."
+"Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}"
+"`. Errors return a JSON body with `code` and `message` - check the Audit Log "
+"(Listora → Audit Log) for rejection reasons."
 msgstr ""
 "Beklenen yanıt: `{\"success\":true,\"credits_added\":10,...}` ile HTTP 200. "
 "Hatalar `code` ve `message` içeren bir JSON gövdesi döndürür - reddetme "
@@ -2717,8 +2717,8 @@ msgid ""
 "Where credits are bundled into plans, and where every credit movement is "
 "recorded."
 msgstr ""
-"Kredilerin planlar halinde paketlendiği ve her kredi hareketinin kaydedildiği"
-" yer."
+"Kredilerin planlar halinde paketlendiği ve her kredi hareketinin "
+"kaydedildiği yer."
 
 #: includes/admin/class-credits-settings-tab.php:259
 msgid "Transactions"
@@ -2879,8 +2879,8 @@ msgid ""
 msgstr ""
 "Rollerinin hiçbiri yukarıdaki tabloda yer almayan üyelere uygulanır; örneğin "
 "başka bir eklentinin eklediği roller. Biri listelenmiş, biri listelenmemiş "
-"iki role sahip üye bu varsayılanı değil, listelenmiş rolün sayısını kullanır."
-" Sınırı kaldırmak için Sınırsız seçeneğini işaretleyin."
+"iki role sahip üye bu varsayılanı değil, listelenmiş rolün sayısını "
+"kullanır. Sınırı kaldırmak için Sınırsız seçeneğini işaretleyin."
 
 #: includes/admin/class-credits-settings-tab.php:521
 msgid "Beyond-limit behavior"
@@ -2937,9 +2937,9 @@ msgstr "Demo İçe Aktarmayı Yeniden Çalıştır"
 
 #: includes/admin/class-demo-import-admin.php:42
 msgid ""
-"Queues a background import of demo listings for all ten listing types, events"
-" included. If demo data already exists you will be asked to confirm before "
-"proceeding."
+"Queues a background import of demo listings for all ten listing types, "
+"events included. If demo data already exists you will be asked to confirm "
+"before proceeding."
 msgstr ""
 "On ilan türünün tümü için, etkinlikler dahil, demo ilanlarının arka planda "
 "içe aktarılmasını sıraya alır. Demo verileri zaten varsa devam etmeden önce "
@@ -2977,11 +2977,11 @@ msgid_plural ""
 "Permanently removes the %d demo listings (and their demo images) loaded by "
 "the setup wizard. Your own listings are never touched."
 msgstr[0] ""
-"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo görüntülerini)"
-" kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
+"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo "
+"görüntülerini) kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
 msgstr[1] ""
-"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo görüntülerini)"
-" kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
+"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo "
+"görüntülerini) kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
 
 #: includes/admin/class-demo-import-admin.php:97
 msgid ""
@@ -3244,14 +3244,14 @@ msgstr "İlan bildirildi"
 #: includes/admin/class-email-templates-page.php:300
 msgid ""
 "Sent to administrators and moderators when a visitor reports a listing: for "
-"the first report, then for every fifth (5th, 10th and so on). Every report is"
-" still counted in the Reports column. The listing owner is deliberately not a"
-" recipient."
+"the first report, then for every fifth (5th, 10th and so on). Every report "
+"is still counted in the Reports column. The listing owner is deliberately "
+"not a recipient."
 msgstr ""
 "Bir ziyaretçi bir ilanı bildirdiğinde yöneticilere ve moderatörlere "
-"gönderilir: ilk bildirim için, ardından her beşinci bildirimde (5., 10. vb.)."
-" Her bildirim yine de Bildirimler sütununda sayılır. İlan sahibi bilinçli "
-"olarak alıcı değildir."
+"gönderilir: ilk bildirim için, ardından her beşinci bildirimde (5., 10. "
+"vb.). Her bildirim yine de Bildirimler sütununda sayılır. İlan sahibi "
+"bilinçli olarak alıcı değildir."
 
 #: includes/admin/class-email-templates-page.php:306
 msgid "Listing approved"
@@ -3347,15 +3347,15 @@ msgstr "Haftalık özet"
 #: includes/admin/class-email-templates-page.php:372
 msgid ""
 "Sent on Monday morning to owners whose listings had views, clicks, leads or "
-"reviews in the last seven days: the week against the one before, and any lead"
-" still waiting for a reply. Quiet weeks send nothing. Owners can stop it from"
-" the email or their dashboard."
+"reviews in the last seven days: the week against the one before, and any "
+"lead still waiting for a reply. Quiet weeks send nothing. Owners can stop it "
+"from the email or their dashboard."
 msgstr ""
 "Son yedi günde ilanları görüntülenme, tıklama, potansiyel müşteri veya yorum "
 "alan sahiplere pazartesi sabahı gönderilir: haftanın bir öncekiyle "
 "karşılaştırması ve hâlâ yanıt bekleyen potansiyel müşteriler. Hareketsiz "
-"haftalarda hiçbir şey gönderilmez. Sahipler bunu e-postadan veya panolarından"
-" durdurabilir."
+"haftalarda hiçbir şey gönderilmez. Sahipler bunu e-postadan veya "
+"panolarından durdurabilir."
 
 #: includes/admin/class-email-templates-page.php:378
 msgid "Reply reminder"
@@ -3576,8 +3576,8 @@ msgstr "Listeleme sona erme cronU"
 msgid ""
 "Runs twice daily to flip expired listings to the `listora_expired` status."
 msgstr ""
-"Süresi dolan listeleri `listora_expired` durumuna çevirmek için günde iki kez"
-" çalışır."
+"Süresi dolan listeleri `listora_expired` durumuna çevirmek için günde iki "
+"kez çalışır."
 
 #: includes/admin/class-health-check.php:201
 msgid "Unverified listings cron"
@@ -3663,8 +3663,8 @@ msgid ""
 "The FULLTEXT index is missing, so keyword search falls back to slower, less "
 "accurate matching. Rebuilding recreates it."
 msgstr ""
-"FULLTEXT dizini eksik, bu yüzden anahtar kelime araması daha yavaş ve daha az"
-" doğru eşleştirmeye geri dönüyor. Yeniden oluşturmak onu tekrar oluşturur."
+"FULLTEXT dizini eksik, bu yüzden anahtar kelime araması daha yavaş ve daha "
+"az doğru eşleştirmeye geri dönüyor. Yeniden oluşturmak onu tekrar oluşturur."
 
 #. translators: 1: indexed rows, 2: published listings
 #: includes/admin/class-health-check.php:386
@@ -3778,9 +3778,9 @@ msgid ""
 "PHP memory_limit = %s. Increase to at least 128M in wp-config.php or php.ini "
 "for reliable image uploads and CSV imports."
 msgstr ""
-"PHP memory_limit = %s. Güvenilir görüntü yüklemeleri ve CSV içeri aktarımları"
-" için wp-config.php veya php.ini dosyasında en az 128M olacak şekilde "
-"artırın."
+"PHP memory_limit = %s. Güvenilir görüntü yüklemeleri ve CSV içeri "
+"aktarımları için wp-config.php veya php.ini dosyasında en az 128M olacak "
+"şekilde artırın."
 
 #: includes/admin/class-import-export-tabs.php:49
 msgid "Plugin Settings"
@@ -3889,8 +3889,8 @@ msgstr "Geçiş Kaynakları"
 #: includes/admin/class-import-export-tabs.php:211
 #, php-format
 msgid ""
-"Detect data from other directory plugins and import it into %s. Run a dry-run"
-" first to preview results."
+"Detect data from other directory plugins and import it into %s. Run a dry-"
+"run first to preview results."
 msgstr ""
 "Diğer dizin eklentilerindeki verileri algılayın ve %s ürününe içe aktarın. "
 "Sonuçları önizlemek için önce bir deneme çalıştırması yapın."
@@ -3930,8 +3930,8 @@ msgstr "Göçü Başlat"
 #: includes/admin/class-import-export-tabs.php:302
 #, php-format
 msgid ""
-"%s data not found. Install and activate the plugin, or run the migration on a"
-" site where it was previously used."
+"%s data not found. Install and activate the plugin, or run the migration on "
+"a site where it was previously used."
 msgstr ""
 "%s verisi bulunamadı. Eklentiyi yükleyin ve etkinleştirin veya daha önce "
 "kullanıldığı bir sitede göçü çalıştırın."
@@ -3973,11 +3973,12 @@ msgstr "Potansiyel müşterileri şu süre sakla"
 
 #: includes/admin/class-leads-page.php:137
 msgid ""
-"Older leads are removed each day. A person can ask for theirs through Tools >"
-" Export / Erase Personal Data."
+"Older leads are removed each day. A person can ask for theirs through Tools "
+"> Export / Erase Personal Data."
 msgstr ""
-"Daha eski potansiyel müşteriler her gün kaldırılır. Bir kişi kendi verilerini"
-" Araçlar > Kişisel Verileri Dışa Aktar / Sil yoluyla talep edebilir."
+"Daha eski potansiyel müşteriler her gün kaldırılır. Bir kişi kendi "
+"verilerini Araçlar > Kişisel Verileri Dışa Aktar / Sil yoluyla talep "
+"edebilir."
 
 #. translators: %s: number of leads.
 #: includes/admin/class-leads-page.php:151
@@ -4556,8 +4557,8 @@ msgid ""
 "Drag the pin or click the map, then zoom to the view visitors should see "
 "first."
 msgstr ""
-"İğneyi sürükleyin veya haritaya tıklayın, ardından ziyaretçilerin ilk görmesi"
-" gereken görünüme yakınlaştırın."
+"İğneyi sürükleyin veya haritaya tıklayın, ardından ziyaretçilerin ilk "
+"görmesi gereken görünüme yakınlaştırın."
 
 #: includes/admin/class-map-settings-tab.php:148
 msgid "Enter coordinates"
@@ -4609,8 +4610,8 @@ msgstr "Yakındaki işaretçileri kümelere gruplandır"
 
 #: includes/admin/class-map-settings-tab.php:192
 msgid ""
-"Collapses nearby listings into a single badge on dense maps. Applies to every"
-" map block that has not set its own clustering, and to the mobile app."
+"Collapses nearby listings into a single badge on dense maps. Applies to "
+"every map block that has not set its own clustering, and to the mobile app."
 msgstr ""
 "Yoğun haritalarda yakındaki ilanları tek bir rozette toplar. Kendi "
 "kümelemesini ayarlamamış her harita bloğuna ve mobil uygulamaya uygulanır."
@@ -4673,8 +4674,8 @@ msgid ""
 "Create a free key at stadiamaps.com, then replace YOUR_KEY in the URL below. "
 "Paid plans cover busy sites."
 msgstr ""
-"stadiamaps.com'da ücretsiz bir anahtar oluşturun, ardından aşağıdaki URL'deki"
-" YOUR_KEY değerini değiştirin. Ücretli planlar yoğun siteleri kapsar."
+"stadiamaps.com'da ücretsiz bir anahtar oluşturun, ardından aşağıdaki "
+"URL'deki YOUR_KEY değerini değiştirin. Ücretli planlar yoğun siteleri kapsar."
 
 #: includes/admin/class-map-settings-tab.php:248
 msgid "Mapbox Streets - free monthly tier, polished style"
@@ -4766,13 +4767,13 @@ msgid ""
 "useful when a theme or another plugin owns the slug, or when the page was "
 "renamed."
 msgstr ""
-"Listora tarafından yönetilen her sayfayı bir WordPress sayfasıyla eşleştirin."
-" Listora temel sayfaları kurar ve isteğe bağlı olanları önerir; bunların "
-"herhangi birini istediğiniz zaman yeniden eşleştirebilirsiniz. Bu, bir tema "
-"veya başka bir eklenti kısa adı kullanıyorsa ya da sayfanın adı "
+"Listora tarafından yönetilen her sayfayı bir WordPress sayfasıyla "
+"eşleştirin. Listora temel sayfaları kurar ve isteğe bağlı olanları önerir; "
+"bunların herhangi birini istediğiniz zaman yeniden eşleştirebilirsiniz. Bu, "
+"bir tema veya başka bir eklenti kısa adı kullanıyorsa ya da sayfanın adı "
 "değiştirildiyse işe yarar."
 
-#: includes/admin/class-pages-settings.php:62 includes/helpers.php:1079
+#: includes/admin/class-pages-settings.php:62 includes/helpers.php:1096
 #: includes/workflow/class-notifications.php:941
 msgid "Unknown"
 msgstr "Bilinmeyen"
@@ -4966,8 +4967,8 @@ msgstr "Kredi tabanlı para kazanımı"
 
 #: includes/admin/class-pro-promotion.php:299
 msgid ""
-"Sell listings, featured slots, and pricing plans with built-in Stripe via the"
-" Wbcom Credits SDK."
+"Sell listings, featured slots, and pricing plans with built-in Stripe via "
+"the Wbcom Credits SDK."
 msgstr ""
 "Wbcom Credits SDK aracılığıyla yerleşik Stripe ile listeleme, öne çıkarılan "
 "yuva ve fiyatlandırma planları satın."
@@ -5072,9 +5073,9 @@ msgid ""
 msgstr ""
 "İki adım: (1) Pro eklentisini %s adresinden indirin, (2) Eklentiler → Yeni "
 "Ekle → Yükle altında yükleyin ve etkinleştirin. Pro'yu etkinleştirmek sizi "
-"eklenti içinde lisans anahtarınızı girmek için rehberlik edecektir. Aşağıdaki"
-" form, yükleme akışından geçmeden önce bir lisans anahtarının geçerli olup "
-"olmadığını kontrol etmek için yalnızca - hiçbir şey yüklemez."
+"eklenti içinde lisans anahtarınızı girmek için rehberlik edecektir. "
+"Aşağıdaki form, yükleme akışından geçmeden önce bir lisans anahtarının "
+"geçerli olup olmadığını kontrol etmek için yalnızca - hiçbir şey yüklemez."
 
 #: includes/admin/class-pro-promotion.php:428
 msgid "License key (optional pre-check)"
@@ -5090,9 +5091,9 @@ msgid ""
 "anything. To get Pro, download the plugin zip from your account, then upload "
 "it under Plugins → Add New → Upload Plugin."
 msgstr ""
-"Bu yalnızca anahtarınızın geçerli olduğunu onaylar - hiçbir şey indirmez veya"
-" yüklemez. Pro'yu almak için eklenti zip'ini hesabınızdan indirin, ardından "
-"Eklentiler → Yeni Ekle → Eklenti Yükle altında yükleyin."
+"Bu yalnızca anahtarınızın geçerli olduğunu onaylar - hiçbir şey indirmez "
+"veya yüklemez. Pro'yu almak için eklenti zip'ini hesabınızdan indirin, "
+"ardından Eklentiler → Yeni Ekle → Eklenti Yükle altında yükleyin."
 
 #: includes/admin/class-pro-promotion.php:451
 msgid "Download Pro from your account"
@@ -5354,9 +5355,9 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:730
 msgid ""
 "Replace the single 1-5 star rating with per-criterion ratings tailored to "
-"each listing type - restaurant food/service/ambiance, hotel "
-"rooms/cleanliness/staff, etc. Aggregate scores, criterion breakdowns on "
-"detail pages, and search filtering by criterion average."
+"each listing type - restaurant food/service/ambiance, hotel rooms/"
+"cleanliness/staff, etc. Aggregate scores, criterion breakdowns on detail "
+"pages, and search filtering by criterion average."
 msgstr ""
 "Tek 1-5 yıldız derecelendirmesini her listeleme türüne uyarlanmış kriter "
 "başına derecelendirmelerle değiştirin - restoran yemek/hizmet/atmosfer, otel "
@@ -5382,8 +5383,8 @@ msgid ""
 msgstr ""
 "Doğrulanmış sahip rozeti + herhangi bir listeye uygulayabileceğiniz yönetici "
 "tarafından tanımlanan özel rozetler (Çevre dostu, Aile kuruluşu, Editörün "
-"Seçimi). Rozetler kartlarda, detay sayfalarında, arama sonuçlarında ve harita"
-" işaretçilerinde görünür."
+"Seçimi). Rozetler kartlarda, detay sayfalarında, arama sonuçlarında ve "
+"harita işaretçilerinde görünür."
 
 #: includes/admin/class-pro-promotion.php:745
 msgid ""
@@ -5393,8 +5394,8 @@ msgid ""
 msgstr ""
 "Listeleme gönderimi, öne çıkarılan yükseltmeler ve yenileme için "
 "kullanıcılardan krediler alın. Paylaşılan Wbcom Credits SDK üzerine kurulu - "
-"Stripe'a hazır, bekletme ve ödünleşme defteri, geri ödeme desteği ve yönetici"
-" geçersiz kılma araçları."
+"Stripe'a hazır, bekletme ve ödünleşme defteri, geri ödeme desteği ve "
+"yönetici geçersiz kılma araçları."
 
 #: includes/admin/class-pro-promotion.php:750
 msgid ""
@@ -5403,9 +5404,9 @@ msgid ""
 "pick a plan, the credit holds, and the listing goes live."
 msgstr ""
 "Özel kredi maliyetleri, listeleme sınırları ve öne çıkarılan yuva kotaları "
-"ile ücretli planlar tanımlayın (Bronz/Gümüş/Altın). Planlar gönderim formunda"
-" gösterilir; kullanıcılar bir plan seçer, kredi beklemeye alınır ve listeleme"
-" canlıya gider."
+"ile ücretli planlar tanımlayın (Bronz/Gümüş/Altın). Planlar gönderim "
+"formunda gösterilir; kullanıcılar bir plan seçer, kredi beklemeye alınır ve "
+"listeleme canlıya gider."
 
 #: includes/admin/class-pro-promotion.php:755
 msgid ""
@@ -5427,10 +5428,10 @@ msgid ""
 "- written to a 90-day rolling audit log with user, IP, and before/after "
 "snapshot. Filter by entity, user, or date range."
 msgstr ""
-"Her listeleme/inceleme/talep işlemi - oluşturulan, düzenlenen, silinen, durum"
-" değiştirilen - kullanıcı, IP ve öncesi/sonrası anlık görüntü ile 90 günlük "
-"kayan denetim günlüğüne yazılır. Varlık, kullanıcı veya tarih aralığına göre "
-"filtrele."
+"Her listeleme/inceleme/talep işlemi - oluşturulan, düzenlenen, silinen, "
+"durum değiştirilen - kullanıcı, IP ve öncesi/sonrası anlık görüntü ile 90 "
+"günlük kayan denetim günlüğüne yazılır. Varlık, kullanıcı veya tarih "
+"aralığına göre filtrele."
 
 #: includes/admin/class-pro-promotion.php:764
 msgid "Outgoing Webhooks"
@@ -5450,8 +5451,8 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:770
 msgid ""
 "Custom Moderator role that can approve listings/reviews/claims without full "
-"admin access. Round-robin assignment so a team of 3 moderators each get every"
-" third pending item."
+"admin access. Round-robin assignment so a team of 3 moderators each get "
+"every third pending item."
 msgstr ""
 "Tam yönetici erişimi olmadan listeleme/inceleme/talep onaylanabilen özel "
 "Moderatör rolü. Dairesel atama, böylece 3 moderatörlü bir takım her üçüncü "
@@ -5459,9 +5460,9 @@ msgstr ""
 
 #: includes/admin/class-pro-promotion.php:775
 msgid ""
-"Replace \"WB Listora\" with your own brand name and logo across the admin UI,"
-" emails, and dashboard. Optionally hide the plugin from the plugins list for "
-"client installs."
+"Replace \"WB Listora\" with your own brand name and logo across the admin "
+"UI, emails, and dashboard. Optionally hide the plugin from the plugins list "
+"for client installs."
 msgstr ""
 "\"WB Listora\"'yı yönetici kullanıcı arayüzü, e-postalar ve pano genelinde "
 "kendi marka adınız ve logosu ile değiştirin. İsteğe bağlı olarak istemci "
@@ -5487,8 +5488,8 @@ msgid ""
 "revenue over time. Per-listing analytics for owners on the user dashboard."
 msgstr ""
 "Zaman içinde listeleme görüntülemelerini, arama sorgularını, müşteri adayı "
-"formu gönderilerini ve kredi gelirini izleyin. Kullanıcı panosundaki sahipler"
-" için listeleme başına analitik."
+"formu gönderilerini ve kredi gelirini izleyin. Kullanıcı panosundaki "
+"sahipler için listeleme başına analitik."
 
 #: includes/admin/class-pro-promotion.php:790
 msgid ""
@@ -5506,15 +5507,15 @@ msgid ""
 "\"My Listings\" profile tab, and follow/unfollow notifications fire when "
 "listings are updated. Works with both BuddyPress and BuddyBoss."
 msgstr ""
-"Yerel entegrasyon - listeleme aktivite akışında görünür, üyeler \"Listeleme\""
-" profil sekmesi alır ve listeleme güncellendiğinde takip et/takip etme not "
-"bildirimleri tetiklenir. BuddyPress ve BuddyBoss ile çalışır."
+"Yerel entegrasyon - listeleme aktivite akışında görünür, üyeler "
+"\"Listeleme\" profil sekmesi alır ve listeleme güncellendiğinde takip et/"
+"takip etme not bildirimleri tetiklenir. BuddyPress ve BuddyBoss ile çalışır."
 
 #: includes/admin/class-pro-promotion.php:800
 msgid ""
-"A \"Quick View\" button on every listing card opens a modal with the gallery,"
-" key fields, and CTAs without leaving the listing-grid page. Lifts engagement"
-" significantly."
+"A \"Quick View\" button on every listing card opens a modal with the "
+"gallery, key fields, and CTAs without leaving the listing-grid page. Lifts "
+"engagement significantly."
 msgstr ""
 "Her listeleme kartında bir \"Hızlı Görünüm\" düğmesi, listeleme kılavuzu "
 "sayfasını terk etmeden galeri, önemli alanlar ve CTA'lar ile bir modal açar. "
@@ -5539,8 +5540,8 @@ msgid ""
 "digest emails when new matching listings are published."
 msgstr ""
 "Oturum açan kullanıcılar herhangi bir aramayı kaydeder (filtreler + harita "
-"sınırları) ve yeni eşleşen listeleme yayınlandığında günlük özet "
-"e-postalarını kabul eder."
+"sınırları) ve yeni eşleşen listeleme yayınlandığında günlük özet e-"
+"postalarını kabul eder."
 
 #: includes/admin/class-pro-promotion.php:814
 msgid "Programmatic SEO pages"
@@ -5570,8 +5571,8 @@ msgid ""
 "Bundle listing notifications into a daily/weekly digest email instead of one-"
 "per-event - better for owners with many listings."
 msgstr ""
-"Listeleme bildirimlerini tek başına olay yerine günlük/haftalık özet "
-"e-postasına paketleyin - birçok listeye sahip sahipler için daha iyidir."
+"Listeleme bildirimlerini tek başına olay yerine günlük/haftalık özet e-"
+"postasına paketleyin - birçok listeye sahip sahipler için daha iyidir."
 
 #: includes/admin/class-pro-promotion.php:830
 msgid ""
@@ -5619,8 +5620,8 @@ msgstr "Listeleme için ücret almak ister misiniz?"
 
 #: includes/admin/class-pro-promotion.php:918
 msgid ""
-"Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn submissions"
-" into recurring revenue."
+"Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn "
+"submissions into recurring revenue."
 msgstr ""
 "Pro, Fiyatlandırma Planları, Kuponlar ve Wbcom Credits SDK ekler - "
 "gönderileri yinelenen gelire dönüştürün."
@@ -5803,8 +5804,8 @@ msgid ""
 "new-service title blank to skip that row."
 msgstr ""
 "Hizmetlerde yapılan değişiklikleri kaydetmek için yukarıdaki \"Güncelle\" / "
-"\"Yayımla\" düğmesine tıklayın. Bir satırı atlamak için yeni hizmet başlığını"
-" boş bırakın."
+"\"Yayımla\" düğmesine tıklayın. Bir satırı atlamak için yeni hizmet "
+"başlığını boş bırakın."
 
 #: includes/admin/class-services-metabox.php:213
 msgid "Service name"
@@ -6198,8 +6199,8 @@ msgid ""
 msgstr ""
 "Varsayılan olarak kapalıdır: çoğu dizin ilanları kaldırılana kadar tutar. "
 "Açıkken ilanlar, planlarına, türlerine veya varsayılan süreye göre yayından "
-"kalkar; 7 gün ve 1 gün önce hatırlatma e-postaları gönderilir. Etkinlikler ve"
-" iş son tarihleri her durumda kendi tarihlerinde sona erer."
+"kalkar; 7 gün ve 1 gün önce hatırlatma e-postaları gönderilir. Etkinlikler "
+"ve iş son tarihleri her durumda kendi tarihlerinde sona erer."
 
 #. translators: %s: feature name, e.g. "Pricing Plans"
 #: includes/admin/class-settings-page.php:1043
@@ -6255,8 +6256,8 @@ msgstr "İlan sona ermesiyle aynı"
 #: includes/admin/class-settings-page.php:1068
 msgid ""
 "Default extension applied when a listing is renewed. Tick the box to reuse "
-"the standard listing expiration period. Pricing plans (Pro) override this per"
-" plan."
+"the standard listing expiration period. Pricing plans (Pro) override this "
+"per plan."
 msgstr ""
 "Bir ilan yenilendiğinde uygulanan varsayılan uzatma. Standart ilan sona erme "
 "süresini yeniden kullanmak için kutuyu işaretleyin. Fiyatlandırma planları "
@@ -6368,8 +6369,8 @@ msgid ""
 "Who can submit listings, how they are moderated, and the limits and "
 "protections that apply to each submission."
 msgstr ""
-"Listeleri kim gönderebilir, nasıl moderatörler tarafından yönetilirler ve her"
-" gönderime uygulanan sınır ve korumalar."
+"Listeleri kim gönderebilir, nasıl moderatörler tarafından yönetilirler ve "
+"her gönderime uygulanan sınır ve korumalar."
 
 #: includes/admin/class-settings-page.php:1179
 #: includes/admin/class-settings-page.php:1182
@@ -6395,9 +6396,9 @@ msgstr "her zaman"
 #: includes/admin/class-settings-page.php:1204
 msgid ""
 "The ticked roles apply when \"Only these roles\" is selected. They can add "
-"listings and upload photos; a role from another plugin that you leave out can"
-" neither add listings nor post needs. How many listings each role may add is "
-"set under Credits > Limits."
+"listings and upload photos; a role from another plugin that you leave out "
+"can neither add listings nor post needs. How many listings each role may add "
+"is set under Credits > Limits."
 msgstr ""
 "İşaretli roller \"Yalnızca bu roller\" seçiliyken geçerlidir. Bu roller ilan "
 "ekleyebilir ve fotoğraf yükleyebilir; dışarıda bıraktığınız başka bir "
@@ -6460,8 +6461,8 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1258
 msgid ""
 "This applies to the standalone Add Listing page. Adding or editing from "
-"inside the member dashboard always uses the single page form, because someone"
-" already in their dashboard is not arriving cold."
+"inside the member dashboard always uses the single page form, because "
+"someone already in their dashboard is not arriving cold."
 msgstr ""
 "Bu, bağımsız İlan Ekle sayfası için geçerlidir. Üye panosunun içinden ekleme "
 "veya düzenleme her zaman tek sayfalık formu kullanır, çünkü panosunda olan "
@@ -6518,8 +6519,8 @@ msgid ""
 "Protects submission and review forms from spam. Requires a site key and "
 "secret from the selected provider."
 msgstr ""
-"Gönderim ve inceleme formlarını spam'dan korur. Seçilen sağlayıcıdan bir site"
-" anahtarı ve gizli anahtar gerektirir."
+"Gönderim ve inceleme formlarını spam'dan korur. Seçilen sağlayıcıdan bir "
+"site anahtarı ve gizli anahtar gerektirir."
 
 #: includes/admin/class-settings-page.php:1296
 msgid "CAPTCHA site key"
@@ -6741,9 +6742,9 @@ msgstr "Kurulum zaten tamamlandı"
 
 #: includes/admin/class-setup-wizard.php:375
 msgid ""
-"Your directory is set up. Running the wizard again will take you back through"
-" directory type, location, maps and pages, and can import demo content a "
-"second time."
+"Your directory is set up. Running the wizard again will take you back "
+"through directory type, location, maps and pages, and can import demo "
+"content a second time."
 msgstr ""
 "Dizininiz kuruldu. Sihirbazı yeniden çalıştırmak sizi dizin türü, konum, "
 "haritalar ve sayfalar adımlarından tekrar geçirir ve demo içeriğini ikinci "
@@ -6858,8 +6859,9 @@ msgid ""
 msgstr ""
 "OpenStreetMap önceden dolduruldu, böylece haritanız hemen çalışır. Küçük bir "
 "dizine uygundur; trafik arttığında yukarıdan MapTiler veya Stadia'yı "
-"(ücretsiz anahtar) seçin ya da kendi sağlayıcınızın karo URL'sini yapıştırın."
-" Bunu istediğiniz zaman Ayarlar > Haritalar bölümünden değiştirebilirsiniz."
+"(ücretsiz anahtar) seçin ya da kendi sağlayıcınızın karo URL'sini "
+"yapıştırın. Bunu istediğiniz zaman Ayarlar > Haritalar bölümünden "
+"değiştirebilirsiniz."
 
 #: includes/admin/class-setup-wizard.php:679
 msgid ""
@@ -6906,9 +6908,9 @@ msgstr ""
 
 #: includes/admin/class-setup-wizard.php:750
 msgid ""
-"Anything missing below is created when you continue. Each page comes with the"
-" right blocks already in place - open them in the block editor any time to "
-"change the copy and layout."
+"Anything missing below is created when you continue. Each page comes with "
+"the right blocks already in place - open them in the block editor any time "
+"to change the copy and layout."
 msgstr ""
 "Aşağıda eksik olan her şey devam ettiğinizde oluşturulur. Her sayfa doğru "
 "bloklar yerleştirilmiş olarak gelir; metni ve düzeni değiştirmek için "
@@ -6936,8 +6938,8 @@ msgid ""
 "give them a page. Tick any you want and they are created when you continue."
 msgstr ""
 "Eklentiyle birlikte üç blok daha gelir ve onlara bir sayfa verene kadar "
-"yerleşecekleri bir yer yoktur. İstediklerinizi işaretleyin, devam ettiğinizde"
-" oluşturulurlar."
+"yerleşecekleri bir yer yoktur. İstediklerinizi işaretleyin, devam "
+"ettiğinizde oluşturulurlar."
 
 #: includes/admin/class-setup-wizard.php:808
 msgid "already on your site"
@@ -6949,8 +6951,8 @@ msgstr "Örnek listeler mi istiyorsunuz?"
 
 #: includes/admin/class-setup-wizard.php:848
 msgid ""
-"Choose a demo content pack to see how your directory looks with real content."
-" Each pack includes sample listings with reviews and categories."
+"Choose a demo content pack to see how your directory looks with real "
+"content. Each pack includes sample listings with reviews and categories."
 msgstr ""
 "Dizininizin gerçek içerikle nasıl göründüğünü görmek için bir demo içerik "
 "paketi seçin. Her paket yorumlar ve kategorilerle birlikte örnek ilanlar "
@@ -7326,8 +7328,8 @@ msgstr[0] ""
 "%1$d ilan bir %2$s. Dönüşeceği türü seçin; ayrıntıları korunur ve yeni türde "
 "bulunmayan alanlar gizlenir."
 msgstr[1] ""
-"%1$d ilan %2$s türünde. Dönüşecekleri türü seçin; ayrıntıları korunur ve yeni"
-" türde bulunmayan alanlar gizlenir."
+"%1$d ilan %2$s türünde. Dönüşecekleri türü seçin; ayrıntıları korunur ve "
+"yeni türde bulunmayan alanlar gizlenir."
 
 #: includes/admin/class-type-editor.php:370
 msgid "Move listings to"
@@ -7397,11 +7399,11 @@ msgstr ""
 
 #: includes/admin/class-type-editor.php:485
 msgid ""
-"If that is intentional, nothing needs to change. Otherwise, assign categories"
-" in the sidebar below."
+"If that is intentional, nothing needs to change. Otherwise, assign "
+"categories in the sidebar below."
 msgstr ""
-"Eğer bu kasıtlıysa, hiçbir değişikliğe gerek yoktur. Aksi takdirde, aşağıdaki"
-" kenar çubuğunda Kategoriler atayın."
+"Eğer bu kasıtlıysa, hiçbir değişikliğe gerek yoktur. Aksi takdirde, "
+"aşağıdaki kenar çubuğunda Kategoriler atayın."
 
 #: includes/admin/class-type-editor.php:507
 msgid "CATEGORIES"
@@ -7616,8 +7618,8 @@ msgid ""
 "Member suspended. They can still sign in and browse, but cannot post or edit "
 "anything. Their existing reviews and listings are untouched."
 msgstr ""
-"Üye askıya alındı. Yine de oturum açabilir ve göz atabilir, ancak hiçbir şeyi"
-" gönderi yapamaz veya düzenleyemez. Mevcut İncelemeleri ve Listeleri "
+"Üye askıya alındı. Yine de oturum açabilir ve göz atabilir, ancak hiçbir "
+"şeyi gönderi yapamaz veya düzenleyemez. Mevcut İncelemeleri ve Listeleri "
 "değiştirilmez."
 
 #: includes/admin/class-user-moderation.php:375
@@ -7793,19 +7795,23 @@ msgstr "%s sitesinde yeni e-posta adresinizi onaylayın"
 msgid ""
 "Hi %1$s,\n"
 "\n"
-"Someone asked to change the email address on your account to this one. Confirm it by opening the link below.\n"
+"Someone asked to change the email address on your account to this one. "
+"Confirm it by opening the link below.\n"
 "\n"
 "%2$s\n"
 "\n"
-"If this was not you, ignore this message. Nothing changes until the link is opened, and your current address stays in place.\n"
+"If this was not you, ignore this message. Nothing changes until the link is "
+"opened, and your current address stays in place.\n"
 msgstr ""
 "Merhaba %1$s,\n"
 "\n"
-"Birisi hesabınızdaki e-posta adresini bu adresle değiştirmeyi talep etti. Aşağıdaki bağlantıyı açarak onaylayın.\n"
+"Birisi hesabınızdaki e-posta adresini bu adresle değiştirmeyi talep etti. "
+"Aşağıdaki bağlantıyı açarak onaylayın.\n"
 "\n"
 "%2$s\n"
 "\n"
-"Bu işlemi siz yapmadıysanız bu mesajı yok sayın. Bağlantı açılana kadar hiçbir şey değişmez ve mevcut adresiniz olduğu gibi kalır.\n"
+"Bu işlemi siz yapmadıysanız bu mesajı yok sayın. Bağlantı açılana kadar "
+"hiçbir şey değişmez ve mevcut adresiniz olduğu gibi kalır.\n"
 
 #: includes/auth/class-email-change.php:151
 msgid ""
@@ -7954,8 +7960,8 @@ msgstr ""
 #, php-format
 msgid "Your text contains too many links (max %d). Remove a few and try again."
 msgstr ""
-"Metniniz çok fazla bağlantı içeriyor (en fazla %d). Birkaçını kaldırıp tekrar"
-" deneyin."
+"Metniniz çok fazla bağlantı içeriyor (en fazla %d). Birkaçını kaldırıp "
+"tekrar deneyin."
 
 #: includes/class-anti-spam.php:266
 msgid ""
@@ -8387,8 +8393,8 @@ msgid ""
 "We sent a verification link to %s. Click the link in the email to publish "
 "your listing."
 msgstr ""
-"%s adresine bir doğrulama bağlantısı gönderdik. İlanınızı yayınlamak için "
-"e-postadaki bağlantıya tıklayın."
+"%s adresine bir doğrulama bağlantısı gönderdik. İlanınızı yayınlamak için e-"
+"postadaki bağlantıya tıklayın."
 
 #. translators: 1: credits required, 2: credits the member currently holds.
 #: includes/class-assets.php:379
@@ -8428,8 +8434,7 @@ msgstr "Sona erme yok"
 msgid "Renewed until %s"
 msgstr "%s tarihine kadar yenilendi"
 
-#. translators: %d: seconds the member must wait before requesting another
-#. email.
+#. translators: %d: seconds the member must wait before requesting another email.
 #: includes/class-assets.php:391
 #, php-format
 msgid "Please wait %d seconds before requesting another email."
@@ -8454,8 +8459,8 @@ msgstr "Devre Dışı Bırak"
 
 #: includes/class-assets.php:400
 msgid ""
-"Delete this listing? It is removed from the directory and moved to the trash."
-" A site admin can restore it."
+"Delete this listing? It is removed from the directory and moved to the "
+"trash. A site admin can restore it."
 msgstr ""
 "Bu ilan silinsin mi? Dizinden kaldırılır ve çöp kutusuna taşınır. Bir site "
 "yöneticisi geri yükleyebilir."
@@ -9057,13 +9062,13 @@ msgstr "İlanı Kimin Verdiğini Göster"
 msgid ""
 "Show a \"Listed by\" name on listing pages, the way Google Maps, Yelp and "
 "TripAdvisor do. Uses the listing's public contact name, or the account "
-"display name when there is none. Off: listings show no name anywhere, site or"
-" app."
+"display name when there is none. Off: listings show no name anywhere, site "
+"or app."
 msgstr ""
 "İlan sayfalarında, Google Maps, Yelp ve TripAdvisor'ın yaptığı gibi bir "
 "\"İlan veren\" adı gösterir. İlanın herkese açık iletişim adını veya yoksa "
-"hesabın görünen adını kullanır. Kapalı: ilanlar sitede veya uygulamada hiçbir"
-" yerde ad göstermez."
+"hesabın görünen adını kullanır. Kapalı: ilanlar sitede veya uygulamada "
+"hiçbir yerde ad göstermez."
 
 #: includes/class-features.php:89
 msgid "Report Listings"
@@ -9098,8 +9103,8 @@ msgid ""
 "Generate social sharing meta tags so listings preview nicely on Facebook, "
 "Twitter/X, LinkedIn."
 msgstr ""
-"Listelemelerin Facebook, Twitter/X, LinkedIn'de güzel bir şekilde önizlenmesi"
-" için sosyal paylaşım meta etiketleri oluşturun."
+"Listelemelerin Facebook, Twitter/X, LinkedIn'de güzel bir şekilde "
+"önizlenmesi için sosyal paylaşım meta etiketleri oluşturun."
 
 #: includes/class-features.php:114
 msgid "Breadcrumbs"
@@ -9195,8 +9200,7 @@ msgstr "Sayfalandırma"
 msgid "Page %s"
 msgstr "Sayfa %s"
 
-#. translators: 1: current page number, 2: total page count, 3: total item
-#. count
+#. translators: 1: current page number, 2: total page count, 3: total item count
 #: includes/class-render-helpers.php:447
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
@@ -9264,11 +9268,11 @@ msgstr "Krediler eklenemedi. Lütfen tekrar deneyin."
 
 #: includes/class-template-helpers.php:501
 msgid ""
-"The payment could not be started. Please try again, or contact the site owner"
-" if it keeps happening."
+"The payment could not be started. Please try again, or contact the site "
+"owner if it keeps happening."
 msgstr ""
-"Ödeme başlatılamadı. Lütfen tekrar deneyin; sorun devam ederse site sahibiyle"
-" iletişime geçin."
+"Ödeme başlatılamadı. Lütfen tekrar deneyin; sorun devam ederse site "
+"sahibiyle iletişime geçin."
 
 #: includes/class-template-helpers.php:502
 msgid ""
@@ -9685,8 +9689,8 @@ msgstr "Bir ilanı bir alandan kaldırır."
 
 #: includes/core/class-abilities.php:116
 msgid ""
-"List reviews across the site by status, reported, rating or reply. Review and"
-" report text is written by members."
+"List reviews across the site by status, reported, rating or reply. Review "
+"and report text is written by members."
 msgstr ""
 "Sitedeki yorumları durum, şikayet, puan veya yanıta göre listeler. Yorum ve "
 "şikayet metinleri üyeler tarafından yazılır."
@@ -9810,8 +9814,8 @@ msgstr "Başvuru kanıt klasörü oluşturulamadı"
 #: includes/core/class-claim-proofs.php:82
 #, php-format
 msgid ""
-"%s could not create the folder it keeps claim proof documents in. Uploads may"
-" fail until the uploads directory is writable."
+"%s could not create the folder it keeps claim proof documents in. Uploads "
+"may fail until the uploads directory is writable."
 msgstr ""
 "%s, başvuru kanıt belgelerini sakladığı klasörü oluşturamadı. Yükleme dizini "
 "yazılabilir olana kadar yüklemeler başarısız olabilir."
@@ -9844,8 +9848,8 @@ msgid ""
 "or guesses a file address can download those documents without logging in."
 msgstr ""
 "Üyeler bir ilanın sahibi olduklarını kanıtlamak için kimlik taramaları, "
-"faturalar ve şirket yazıları yükler. Bu sunucu o klasörü doğrudan sunuyor; bu"
-" nedenle bir dosya adresini öğrenen veya tahmin eden herkes bu belgeleri "
+"faturalar ve şirket yazıları yükler. Bu sunucu o klasörü doğrudan sunuyor; "
+"bu nedenle bir dosya adresini öğrenen veya tahmin eden herkes bu belgeleri "
 "giriş yapmadan indirebilir."
 
 #. translators: %s: product name
@@ -10901,11 +10905,11 @@ msgid_plural ""
 "The %1$s plan includes %2$s photos; you added %3$s. Remove some or choose a "
 "bigger plan."
 msgstr[0] ""
-"%1$s planı %2$s fotoğraf içerir; siz %3$s eklediniz. Bazılarını kaldırın veya"
-" daha büyük bir plan seçin."
+"%1$s planı %2$s fotoğraf içerir; siz %3$s eklediniz. Bazılarını kaldırın "
+"veya daha büyük bir plan seçin."
 msgstr[1] ""
-"%1$s planı %2$s fotoğraf içerir; siz %3$s eklediniz. Bazılarını kaldırın veya"
-" daha büyük bir plan seçin."
+"%1$s planı %2$s fotoğraf içerir; siz %3$s eklediniz. Bazılarını kaldırın "
+"veya daha büyük bir plan seçin."
 
 #. translators: 1: plan name, 2: characters allowed, 3: characters sent.
 #: includes/core/class-entitlements.php:265
@@ -10982,7 +10986,7 @@ msgstr "Dosya Yükleme"
 #: includes/core/class-listing-type-defaults.php:1521
 #: includes/core/class-listing-type-defaults.php:1636
 #: includes/core/class-listing-type-defaults.php:1772
-#: includes/db/class-migrator.php:325 includes/db/class-migrator.php:372
+#: includes/db/class-migrator.php:326 includes/db/class-migrator.php:373
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
 msgstr "Video URL'si"
@@ -11089,8 +11093,8 @@ msgid ""
 "You have sent too many replies for now. Try again tomorrow, or reply from "
 "your own email."
 msgstr ""
-"Şu an için çok fazla yanıt gönderdiniz. Yarın tekrar deneyin veya kendi "
-"e-postanızdan yanıtlayın."
+"Şu an için çok fazla yanıt gönderdiniz. Yarın tekrar deneyin veya kendi e-"
+"postanızdan yanıtlayın."
 
 #: includes/core/class-leads.php:310
 msgid ""
@@ -11147,8 +11151,7 @@ msgstr "son 30 gün içinde"
 msgid "total"
 msgstr "toplam"
 
-#. translators: 1: limit count, 2: period label ("this month", "in last 30
-#. days", "total").
+#. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
 #. translators: 1: limit count, 2: period label.
 #: includes/core/class-listing-limits.php:200
 #: includes/core/class-listing-limits.php:225
@@ -11252,7 +11255,7 @@ msgstr "Kuruluş Yılı"
 #: includes/core/class-listing-type-defaults.php:1520
 #: includes/core/class-listing-type-defaults.php:1635
 #: includes/core/class-listing-type-defaults.php:1771
-#: includes/db/class-migrator.php:371
+#: includes/db/class-migrator.php:372
 msgid "Photo Gallery"
 msgstr "Fotoğraf Galerisi"
 
@@ -11754,7 +11757,7 @@ msgid "Salary Min"
 msgstr "En Düşük Maaş"
 
 #: includes/core/class-listing-type-defaults.php:1007
-#: includes/db/class-migrator.php:663
+#: includes/db/class-migrator.php:664
 msgid "Salary"
 msgstr "Maaş"
 
@@ -12284,8 +12287,8 @@ msgstr "Kredi Kartı Kabul Eder"
 #: includes/core/class-listing-type-registry.php:683
 #, php-format
 msgid ""
-"The condition on the field \"%s\" is not valid: watch the category or another"
-" field with answers to choose from, and pick one of those answers."
+"The condition on the field \"%s\" is not valid: watch the category or "
+"another field with answers to choose from, and pick one of those answers."
 msgstr ""
 "\"%s\" alanındaki koşul geçerli değil: kategoriyi veya seçilebilecek "
 "yanıtları olan başka bir alanı izleyin ve bu yanıtlardan birini seçin."
@@ -12297,8 +12300,8 @@ msgid ""
 "The fields \"%1$s\" and \"%2$s\" wait for each other, directly or through "
 "other fields, so neither could ever be shown."
 msgstr ""
-"\"%1$s\" ve \"%2$s\" alanları doğrudan veya başka alanlar üzerinden birbirini"
-" bekliyor, bu yüzden ikisi de hiçbir zaman gösterilemez."
+"\"%1$s\" ve \"%2$s\" alanları doğrudan veya başka alanlar üzerinden "
+"birbirini bekliyor, bu yüzden ikisi de hiçbir zaman gösterilemez."
 
 #: includes/core/class-listing-type-registry.php:729
 msgid "Choose a different listing type to move the listings to."
@@ -12322,8 +12325,8 @@ msgid ""
 "Your maps have a tile source configured, so the map background draws for "
 "visitors."
 msgstr ""
-"Haritalarınızda bir karo kaynağı yapılandırılmış, bu yüzden harita arka planı"
-" ziyaretçiler için çizilir."
+"Haritalarınızda bir karo kaynağı yapılandırılmış, bu yüzden harita arka "
+"planı ziyaretçiler için çizilir."
 
 #. translators: %s: map provider name, e.g. Google Maps
 #: includes/core/class-map-health.php:67
@@ -12352,9 +12355,9 @@ msgstr "Haritalarınızın arka planı yok ve boş görünecek"
 
 #: includes/core/class-map-health.php:89
 msgid ""
-"Listings on this site have locations, but no map tile source is set, so every"
-" map draws its markers on a blank background. Visitors see an empty grey box "
-"where the map should be."
+"Listings on this site have locations, but no map tile source is set, so "
+"every map draws its markers on a blank background. Visitors see an empty "
+"grey box where the map should be."
 msgstr ""
 "Bu sitedeki ilanların konumları var, ancak harita karo kaynağı ayarlanmamış; "
 "bu yüzden her harita işaretçilerini boş bir arka plan üzerinde çizer. "
@@ -12371,10 +12374,10 @@ msgid ""
 "directory."
 msgstr ""
 "%s, yeni siteleri küçük bir dizine uygun olan OpenStreetMap ile başlatır; "
-"herkese açık karoları yoğun trafik için tasarlanmamıştır. Ayarlar > Haritalar"
-" bölümünde OpenStreetMap'i yeniden seçin veya kendi karo sunucunuzu ya da "
-"MapTiler, Stadia Maps veya Thunderforest gibi bir sağlayıcıyı kullanın; "
-"çoğunun küçük bir dizini karşılayan ücretsiz bir kotası vardır."
+"herkese açık karoları yoğun trafik için tasarlanmamıştır. Ayarlar > "
+"Haritalar bölümünde OpenStreetMap'i yeniden seçin veya kendi karo sunucunuzu "
+"ya da MapTiler, Stadia Maps veya Thunderforest gibi bir sağlayıcıyı "
+"kullanın; çoğunun küçük bir dizini karşılayan ücretsiz bir kotası vardır."
 
 #: includes/core/class-map-health.php:95
 msgid "Set a map tile source"
@@ -12693,14 +12696,13 @@ msgstr ""
 "WooCommerce, fiyatlarınızın gösterildiğinden farklı bir para biriminde ücret "
 "alıyor"
 
-#. translators: 1: product currency code, 2: WooCommerce currency code, 3:
-#. product name.
+#. translators: 1: product currency code, 2: WooCommerce currency code, 3: product name.
 #: includes/core/class-site-health.php:119
 #, php-format
 msgid ""
 "%3$s shows prices in %1$s. WooCommerce is set to %2$s, so anything bought "
-"through WooCommerce is charged in %2$s - a member can see one currency and be"
-" billed in another."
+"through WooCommerce is charged in %2$s - a member can see one currency and "
+"be billed in another."
 msgstr ""
 "%3$s fiyatları %1$s cinsinden gösterir. WooCommerce %2$s olarak ayarlı, bu "
 "yüzden WooCommerce üzerinden satın alınan her şey %2$s cinsinden "
@@ -13031,155 +13033,155 @@ msgstr "Hizmet kategorisi bulunamadı."
 msgid "&larr; Back to Service Categories"
 msgstr "&larr; Hizmet Kategorilerine Geri Dönünüz"
 
-#: includes/helpers.php:622
+#: includes/helpers.php:639
 msgid "Top-up"
 msgstr "Kredi Yükle"
 
-#: includes/helpers.php:626
+#: includes/helpers.php:643
 msgid "Refund"
 msgstr "İade"
 
-#: includes/helpers.php:630
+#: includes/helpers.php:647
 msgid "On hold"
 msgstr "Askıda"
 
-#: includes/helpers.php:634 includes/helpers.php:911
+#: includes/helpers.php:651 includes/helpers.php:928
 msgid "Hold released"
 msgstr "Askı kaldırıldı"
 
-#: includes/helpers.php:638
+#: includes/helpers.php:655
 msgid "Spent"
 msgstr "Harcandı"
 
-#: includes/helpers.php:642
+#: includes/helpers.php:659
 msgid "Purchase"
 msgstr "Satın alma"
 
-#: includes/helpers.php:646
+#: includes/helpers.php:663
 msgid "Adjustment"
 msgstr "Düzeltme"
 
-#: includes/helpers.php:864
+#: includes/helpers.php:881
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
-#: includes/helpers.php:865
+#: includes/helpers.php:882
 msgid "Paid Memberships Pro"
 msgstr "Paid Memberships Pro"
 
-#: includes/helpers.php:866
+#: includes/helpers.php:883
 msgid "MemberPress"
 msgstr "MemberPress"
 
-#: includes/helpers.php:867
+#: includes/helpers.php:884
 msgid "WooCommerce Memberships"
 msgstr "WooCommerce Memberships"
 
-#: includes/helpers.php:868
+#: includes/helpers.php:885
 msgid "WooCommerce Subscriptions"
 msgstr "WooCommerce Subscriptions"
 
-#: includes/helpers.php:902
+#: includes/helpers.php:919
 msgid "Credits purchased"
 msgstr "Satın alınan krediler"
 
-#: includes/helpers.php:904
+#: includes/helpers.php:921
 msgid "Credits added"
 msgstr "Eklenen krediler"
 
-#: includes/helpers.php:906
+#: includes/helpers.php:923
 msgid "Adjusted by an administrator"
 msgstr "Bir yönetici tarafından düzeltildi"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 #, php-format
 msgid "Held for %s"
 msgstr "%s için askıya alındı"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:909
+#: includes/helpers.php:926
 msgid "Credits held"
 msgstr "Askıya alınan krediler"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 #, php-format
 msgid "Spent on %s"
 msgstr "%s için harcandı"
 
 #. translators: %s: listing or need title.
-#: includes/helpers.php:914
+#: includes/helpers.php:931
 msgid "Credits spent"
 msgstr "Harcanan krediler"
 
-#: includes/helpers.php:916
+#: includes/helpers.php:933
 msgid "Unused credits expired"
 msgstr "Kullanılmayan kredilerin süresi doldu"
 
-#: includes/helpers.php:918
+#: includes/helpers.php:935
 msgid "Refunded by an administrator"
 msgstr "Bir yönetici tarafından iade edildi"
 
-#: includes/helpers.php:922
+#: includes/helpers.php:939
 msgid "Refunded"
 msgstr "İade edildi"
 
 #. translators: %s: listing or need.
-#: includes/helpers.php:1019
+#: includes/helpers.php:1036
 #, php-format
 msgid "a removed %s"
 msgstr "kaldırılmış bir %s"
 
-#: includes/helpers.php:1047
+#: includes/helpers.php:1064
 msgid "Listing created"
 msgstr "İlan oluşturuldu"
 
-#: includes/helpers.php:1048
+#: includes/helpers.php:1065
 msgid "Listing updated"
 msgstr "İlan güncellendi"
 
-#: includes/helpers.php:1049
+#: includes/helpers.php:1066
 msgid "Listing deleted"
 msgstr "İlan silindi"
 
-#: includes/helpers.php:1050
+#: includes/helpers.php:1067
 msgid "Listing published"
 msgstr "İlan yayımlandı"
 
-#: includes/helpers.php:1051
+#: includes/helpers.php:1068
 msgid "Listing claimed"
 msgstr "İlan talep edildi"
 
-#: includes/helpers.php:1052
+#: includes/helpers.php:1069
 msgid "Listing featured"
 msgstr "İlan öne çıkarıldı"
 
-#: includes/helpers.php:1053
+#: includes/helpers.php:1070
 msgid "Listing paused"
 msgstr "İlan duraklatıldı"
 
-#: includes/helpers.php:1054
+#: includes/helpers.php:1071
 msgid "Review posted"
 msgstr "Yorum yayımlandı"
 
-#: includes/helpers.php:1055
+#: includes/helpers.php:1072
 msgid "Review approved"
 msgstr "Yorum onaylandı"
 
-#: includes/helpers.php:1056
+#: includes/helpers.php:1073
 msgid "Review rejected"
 msgstr "Yorum reddedildi"
 
-#: includes/helpers.php:1057
+#: includes/helpers.php:1074
 msgid "Review deleted"
 msgstr "Yorum silindi"
 
-#: includes/helpers.php:1058
+#: includes/helpers.php:1075
 msgid "Claim updated"
 msgstr "Başvuru güncellendi"
 
-#: includes/helpers.php:1059
+#: includes/helpers.php:1076
 msgid "Test email"
 msgstr "Test e-postası"
 
@@ -13616,8 +13618,8 @@ msgid ""
 "be converted later."
 msgid_plural ""
 "%1$d listings had business hours in a %2$s format Listora could not read. "
-"Their hours were not imported; the original values are kept on those listings"
-" so they can be converted later."
+"Their hours were not imported; the original values are kept on those "
+"listings so they can be converted later."
 msgstr[0] ""
 "%1$d ilanda, Listora'nın okuyamadığı %2$s biçiminde açılış saatleri vardı. "
 "Saatleri içe aktarılmadı; orijinal değer ilanda tutulur, böylece daha sonra "
@@ -13631,8 +13633,7 @@ msgstr[1] ""
 msgid "Background import is not available."
 msgstr "Arka plan içe aktarma kullanılamaz."
 
-#. translators: 1: row reference such as "Row 12", 2: comma-separated field
-#. names
+#. translators: 1: row reference such as "Row 12", 2: comma-separated field names
 #: includes/import-export/import-helpers.php:250
 #, php-format
 msgid "%1$s: imported as a draft, missing %2$s. Fill them in and publish."
@@ -13700,8 +13701,8 @@ msgid ""
 "The store rejected the download (HTTP %1$d: %2$s). This is a store-side "
 "license/entitlement issue."
 msgstr ""
-"Mağaza indirmeyi reddetti (HTTP %1$d: %2$s). Bu, bir mağaza tarafı "
-"lisans/yetki sorunudur."
+"Mağaza indirmeyi reddetti (HTTP %1$d: %2$s). Bu, bir mağaza tarafı lisans/"
+"yetki sorunudur."
 
 #: includes/integrations/class-companion-installer.php:288
 msgid "no reason given"
@@ -13829,8 +13830,8 @@ msgstr "Son kullanıcılar için ön uç listeleme gönderme sihirbazı."
 
 #: includes/page-registry-helpers.php:364
 msgid ""
-"Logged-in user dashboard - listings, reviews, favorites, credits, and profile"
-" tabs."
+"Logged-in user dashboard - listings, reviews, favorites, credits, and "
+"profile tabs."
 msgstr ""
 "Oturum açmış kullanıcı panosu - listeleme, inceleme, sık kullanılanlar, "
 "krediler ve profil sekmeleri."
@@ -13896,14 +13897,14 @@ msgid ""
 "Some %s records were retained: financial records (payments, credit ledger "
 "entries, and payment-gateway logs) are kept to meet accounting and tax "
 "obligations, which is a lawful basis for retention under GDPR Art. 17(3)(b). "
-"Personal identifiers on those records - billing name and billing email - have"
-" been removed."
+"Personal identifiers on those records - billing name and billing email - "
+"have been removed."
 msgstr ""
 "Bazı %s kayıtları saklandı: mali kayıtlar (ödemeler, kredi defteri girişleri "
 "ve ödeme ağ geçidi günlükleri) muhasebe ve vergi yükümlülüklerini karşılamak "
 "için tutulur; bu, GDPR Madde 17(3)(b) kapsamında saklama için hukuki bir "
-"dayanaktır. Bu kayıtlardaki kişisel tanımlayıcılar (fatura adı ve fatura "
-"e-postası) kaldırılmıştır."
+"dayanaktır. Bu kayıtlardaki kişisel tanımlayıcılar (fatura adı ve fatura e-"
+"postası) kaldırılmıştır."
 
 #: includes/privacy/class-privacy-exporter.php:237
 msgid "Proof / supporting details"
@@ -14003,8 +14004,8 @@ msgstr "Profilinizde bu kimlik bilgisinin yanında gösterilen ad."
 
 #: includes/rest/class-auth-controller.php:93
 msgid ""
-"Stable per-install id, so a repeat sign-in replaces the row instead of adding"
-" another."
+"Stable per-install id, so a repeat sign-in replaces the row instead of "
+"adding another."
 msgstr ""
 "İstikrarlı yükleme başına kimlik, bu nedenle tekrar oturum açma başka bir "
 "satır eklemek yerine satırı değiştirir."
@@ -14257,11 +14258,11 @@ msgstr "Meta alanlarının dışa aktarmaya dahil edilip edilmeyeceği."
 
 #: includes/rest/class-import-export-controller.php:114
 msgid ""
-"Column index to field key mapping, JSON-encoded (e.g. "
-"{\"0\":\"title\",\"1\":\"description\"})."
+"Column index to field key mapping, JSON-encoded (e.g. {\"0\":\"title\",\"1\":"
+"\"description\"})."
 msgstr ""
-"Sütun dizininden alan anahtarına eşleme, JSON olarak kodlanmış (ör. "
-"{\"0\":\"title\",\"1\":\"description\"})."
+"Sütun dizininden alan anahtarına eşleme, JSON olarak kodlanmış (ör. {\"0\":"
+"\"title\",\"1\":\"description\"})."
 
 #: includes/rest/class-import-export-controller.php:119
 #: includes/rest/class-import-export-controller.php:145
@@ -14270,7 +14271,8 @@ msgid "If true, validate only without creating listings."
 msgstr "Eğer doğruysa, listeleme oluşturmadan yalnızca doğrula."
 
 #: includes/rest/class-import-export-controller.php:297
-msgid "No JSON file uploaded. Send the file as \"file\" in multipart/form-data."
+msgid ""
+"No JSON file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "JSON dosyası yüklenmedi. Dosyayı multipart/form-data içinde \"file\" olarak "
 "gönderi niziz."
@@ -14280,7 +14282,8 @@ msgid "Invalid file type. Please upload a JSON file."
 msgstr "Geçersiz dosya türü. Lütfen JSON dosyası yüklenesiniz."
 
 #: includes/rest/class-import-export-controller.php:353
-msgid "No GeoJSON file uploaded. Send the file as \"file\" in multipart/form-data."
+msgid ""
+"No GeoJSON file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "GeoJSON dosyası yüklenmedi. Dosyayı multipart/form-data içinde \"file\" "
 "olarak gönderi niziz."
@@ -14313,8 +14316,8 @@ msgid ""
 "%d listing uses this type. Choose a type to move it to (reassign_to) before "
 "deleting."
 msgid_plural ""
-"%d listings use this type. Choose a type to move them to (reassign_to) before"
-" deleting."
+"%d listings use this type. Choose a type to move them to (reassign_to) "
+"before deleting."
 msgstr[0] ""
 "%d ilan bu türü kullanıyor. Silmeden önce taşınacağı bir tür seçin "
 "(reassign_to)."
@@ -14359,8 +14362,8 @@ msgstr ""
 
 #: includes/rest/class-listings-controller.php:281
 msgid ""
-"Comma-separated list of image sizes to include (thumbnail,medium,large,full)."
-" Empty returns all four."
+"Comma-separated list of image sizes to include "
+"(thumbnail,medium,large,full). Empty returns all four."
 msgstr ""
 "Dahil edilecek görsel boyutlarının virgülle ayrılmış listesi "
 "(thumbnail,medium,large,full). Boş bırakılırsa dördü de döndürülür."
@@ -14480,8 +14483,8 @@ msgstr "Listeleme zaten etkindir."
 
 #: includes/rest/class-listings-controller.php:1556
 msgid ""
-"Only deactivated listings can be reactivated. For expired listings, use Renew"
-" instead."
+"Only deactivated listings can be reactivated. For expired listings, use "
+"Renew instead."
 msgstr ""
 "Yalnızca devre dışı bırakılan listeleme yeniden etkinleştirilebilir. Süresi "
 "dolan listeleme için bunun yerine Yenile'yi kullanınız."
@@ -14876,8 +14879,8 @@ msgstr ""
 
 #: includes/rest/class-submission-controller.php:1177
 msgid ""
-"Listing saved. It will activate as soon as you top up enough credits to cover"
-" the selected plan."
+"Listing saved. It will activate as soon as you top up enough credits to "
+"cover the selected plan."
 msgstr ""
 "Listeleme kaydedildi. Seçilen planı karşılamak için yeterli kredi ekledikten "
 "hemen sonra etkinleştirilecektir."
@@ -14921,8 +14924,8 @@ msgid ""
 "Too many unsubscribe requests from your network. Please wait a moment, then "
 "use the link from your email again."
 msgstr ""
-"Ağınızdan çok fazla abonelik iptal isteği. Lütfen bir an bekleyiniz, sonra "
-"e-postanızdaki bağlantıyı tekrar kullanınız."
+"Ağınızdan çok fazla abonelik iptal isteği. Lütfen bir an bekleyiniz, sonra e-"
+"postanızdaki bağlantıyı tekrar kullanınız."
 
 #: includes/rest/class-unsubscribe-controller.php:191
 #: includes/rest/class-unsubscribe-controller.php:210
@@ -14934,8 +14937,8 @@ msgid ""
 "This link is missing required information. Please use the link from a recent "
 "email."
 msgstr ""
-"Bu bağlantıda gerekli bilgiler eksiktir. Lütfen son e-postanızdaki bağlantıyı"
-" kullanınız."
+"Bu bağlantıda gerekli bilgiler eksiktir. Lütfen son e-postanızdaki "
+"bağlantıyı kullanınız."
 
 #: includes/rest/class-unsubscribe-controller.php:200
 msgid "Unsupported preference"
@@ -14976,8 +14979,8 @@ msgid ""
 "You will no longer receive \"%s\" emails. You can re-enable any email "
 "preference any time from your dashboard."
 msgstr ""
-"\"%s\" e-postalarını artık almayacaksınız. İstediğiniz zaman panodan herhangi"
-" bir e-posta tercihini yeniden etkinleştirebilirsiniz."
+"\"%s\" e-postalarını artık almayacaksınız. İstediğiniz zaman panodan "
+"herhangi bir e-posta tercihini yeniden etkinleştirebilirsiniz."
 
 #: includes/rest/class-unsubscribe-controller.php:259
 msgid "Listing expiration reminder"
@@ -14987,7 +14990,7 @@ msgstr "Listeleme sona erme hatırlatması"
 msgid "Review reply reminder"
 msgstr "İnceleme Yanıtı Hatırlatması"
 
-#: includes/rest/class-unsubscribe-controller.php:319
+#: includes/rest/class-unsubscribe-controller.php:324
 #: templates/emails/parts/footer.php:44
 msgid "Manage email preferences"
 msgstr "E-posta tercihlerini yönetiniz"
@@ -15043,8 +15046,8 @@ msgstr "Herkese açık site veya rezervasyon URL'si. Yeni bir sekmede açılır.
 
 #: includes/submission-field-renderer.php:48
 msgid ""
-"Customers see an 'Open now' badge based on these hours, in the listing's time"
-" zone."
+"Customers see an 'Open now' badge based on these hours, in the listing's "
+"time zone."
 msgstr ""
 "Müşteriler, ilanın saat diliminde bu saatlere göre bir 'Şimdi açık' rozeti "
 "görür."
@@ -15241,8 +15244,8 @@ msgstr ""
 
 #: includes/workflow/class-email-verification.php:386
 msgid ""
-"Thanks for verifying your email. Your listing is saved and waits for credits;"
-" it continues on its own once your balance covers it."
+"Thanks for verifying your email. Your listing is saved and waits for "
+"credits; it continues on its own once your balance covers it."
 msgstr ""
 "E-postanızı doğruladığınız için teşekkürler. İlanınız kaydedildi ve kredi "
 "bekliyor; bakiyeniz yettiğinde kendiliğinden devam eder."
@@ -15456,8 +15459,7 @@ msgstr "İlanlarınız"
 msgid "%s this week"
 msgstr "Bu hafta: %s"
 
-#. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3
-#. leads".
+#. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads".
 #: includes/workflow/class-notifications.php:1903
 #, php-format
 msgid "%1$s this week: %2$s"
@@ -15695,8 +15697,8 @@ msgstr[1] "E-Posta Doğrulama Beklemede <span class=\"count\">(%s)</span>"
 #: includes/workflow/class-status-manager.php:317
 #, php-format
 msgid ""
-"This listing is %1$s, so it was not published. Set it to Pending Review, then"
-" approve it."
+"This listing is %1$s, so it was not published. Set it to Pending Review, "
+"then approve it."
 msgstr ""
 "Bu ilan %1$s durumunda, bu yüzden yayımlanmadı. Önce İnceleme Beklemede "
 "durumuna getirin, ardından onaylayın."
@@ -15874,8 +15876,8 @@ msgstr "Henüz ayrıntı yok"
 
 #: templates/blocks/listing-detail/tabs.php:266
 msgid ""
-"This listing has no description or details. Add some so visitors know what to"
-" expect."
+"This listing has no description or details. Add some so visitors know what "
+"to expect."
 msgstr ""
 "Bu ilanın açıklaması veya ayrıntıları yok. Ziyaretçilerin ne bekleyeceğini "
 "bilmesi için biraz ekleyin."
@@ -16394,8 +16396,7 @@ msgstr "Göndermeden önce listelenmenizi inceleyin."
 msgid "Preview will appear here after filling in the form."
 msgstr "Formu doldurduktan sonra önizleme burada görünecektir."
 
-#. translators: %s: number of credits the listing submission will cost, wrapped
-#. in <strong>.
+#. translators: %s: number of credits the listing submission will cost, wrapped in <strong>.
 #: templates/blocks/listing-submission/step-preview.php:100
 #, php-format
 msgid "This listing will cost: %s"
@@ -16407,8 +16408,7 @@ msgstr "Bu listeleme maliyeti: %s"
 msgid "Your balance: %s"
 msgstr "Sizin bakiyeniz: %s"
 
-#. translators: %s: credits remaining after this submission, wrapped in
-#. <strong>.
+#. translators: %s: credits remaining after this submission, wrapped in <strong>.
 #: templates/blocks/listing-submission/step-preview.php:122
 #, php-format
 msgid "Remaining after submit: %s"
@@ -16523,8 +16523,8 @@ msgstr "Daha fazla yorum alın"
 
 #: templates/blocks/user-dashboard/review-share.php:26
 msgid ""
-"Share this link with customers who have visited. It opens the review form for"
-" your listing; they sign in or create an account to post."
+"Share this link with customers who have visited. It opens the review form "
+"for your listing; they sign in or create an account to post."
 msgstr ""
 "Bu bağlantıyı sizi ziyaret etmiş müşterilerle paylaşın. İlanınızın yorum "
 "formunu açar; göndermek için giriş yapar veya hesap oluştururlar."
@@ -16727,8 +16727,8 @@ msgid ""
 "We could not start checkout for this pack. Please try again, or contact the "
 "site administrator if it keeps happening."
 msgstr ""
-"Bu paket için ödemeyi başlatamadık. Lütfen tekrar deneyin; sorun devam ederse"
-" site yöneticisiyle iletişime geçin."
+"Bu paket için ödemeyi başlatamadık. Lütfen tekrar deneyin; sorun devam "
+"ederse site yöneticisiyle iletişime geçin."
 
 #. translators: %s: gateway label (Stripe / PayPal).
 #: templates/blocks/user-dashboard/tab-credits.php:368
@@ -16851,11 +16851,11 @@ msgstr "Ya da kendi e-postanızdan yanıtlayın"
 #: templates/blocks/user-dashboard/tab-leads.php:94
 #, php-format
 msgid ""
-"%s sees your name and your listing, not your email address. When they answer,"
-" it comes to your email."
+"%s sees your name and your listing, not your email address. When they "
+"answer, it comes to your email."
 msgstr ""
-"%s adınızı ve ilanınızı görür, e-posta adresinizi görmez. Yanıt verdiğinde "
-"e-postanıza gelir."
+"%s adınızı ve ilanınızı görür, e-posta adresinizi görmez. Yanıt verdiğinde e-"
+"postanıza gelir."
 
 #: templates/blocks/user-dashboard/tab-leads.php:109
 msgid "Leads pages"
@@ -17208,8 +17208,8 @@ msgid ""
 "You will not see their reviews, and they cannot contact you. Blocking works "
 "in both directions."
 msgstr ""
-"İncelemelerini görmeyeceksiniz ve sizinle iletişime geçemeyecekler. Engelleme"
-" her iki yönde de çalışır."
+"İncelemelerini görmeyeceksiniz ve sizinle iletişime geçemeyecekler. "
+"Engelleme her iki yönde de çalışır."
 
 #: templates/blocks/user-dashboard/tab-profile.php:269
 msgid "No blocked members"
@@ -17274,8 +17274,8 @@ msgstr "Talebiniz Onaylandı!"
 #: templates/emails/claim-approved.php:40
 #, php-format
 msgid ""
-"Your claim for \"%s\" has been approved! You can now manage this listing from"
-" your dashboard."
+"Your claim for \"%s\" has been approved! You can now manage this listing "
+"from your dashboard."
 msgstr ""
 "\"%s\" İçin Talebiniz Onaylandı! Artık bu listelemeyi panodan "
 "yönetebilirsiniz."
@@ -17302,8 +17302,8 @@ msgstr "Yöneticiden Notlar:"
 msgid ""
 "If you believe this was an error, please contact us for further assistance."
 msgstr ""
-"Bunun bir hata olduğunu düşünüyorsanız, lütfen daha fazla yardım için bizimle"
-" iletişime geçin."
+"Bunun bir hata olduğunu düşünüyorsanız, lütfen daha fazla yardım için "
+"bizimle iletişime geçin."
 
 #: templates/emails/claim-submitted.php:22
 msgid "New claim request"
@@ -17418,7 +17418,8 @@ msgstr "Listelemeniz Aktif!"
 msgid ""
 "Great news! Your listing \"%s\" has been approved and is now live in the "
 "directory."
-msgstr "Harika haber! Listelemeniz \"%s\" onaylandı ve şu anda dizinde aktiftir."
+msgstr ""
+"Harika haber! Listelemeniz \"%s\" onaylandı ve şu anda dizinde aktiftir."
 
 #: templates/emails/listing-approved.php:53
 #: templates/emails/listing-renewed.php:58
@@ -17436,15 +17437,16 @@ msgstr "Listelemeniz Sona Erdi"
 #. translators: %s: listing title
 #: templates/emails/listing-expired.php:39
 #, php-format
-msgid "Your listing \"%s\" has expired and is no longer visible in the directory."
+msgid ""
+"Your listing \"%s\" has expired and is no longer visible in the directory."
 msgstr "Listelemeniz \"%s\" sona erdi ve artık dizinde görünmemektedir."
 
 #: templates/emails/listing-expired.php:46
 msgid ""
 "Renew your listing to make it visible again and continue reaching customers."
 msgstr ""
-"Listelemenizi yenileyin, yeniden görünür hale getirin ve müşterilere ulaşmaya"
-" devam edin."
+"Listelemenizi yenileyin, yeniden görünür hale getirin ve müşterilere "
+"ulaşmaya devam edin."
 
 #: templates/emails/listing-expired.php:51
 #: templates/emails/listing-expiring-soon.php:81
@@ -17465,8 +17467,8 @@ msgstr "Listelemeniz %d Gün İçinde Sona Erecek"
 #: templates/emails/listing-expiring-soon.php:56
 #, php-format
 msgid ""
-"Your listing \"%s\" will expire tomorrow. After expiration, it will no longer"
-" be visible in the directory."
+"Your listing \"%s\" will expire tomorrow. After expiration, it will no "
+"longer be visible in the directory."
 msgstr ""
 "Listelemeniz \"%s\" yarın sona erecektir. Sona erdikten sonra, dizinde artık "
 "görünmeyecektir."
@@ -17522,7 +17524,8 @@ msgstr "Listelemeniz Değişiklik Yapılması Gerekli"
 #: templates/emails/listing-rejected.php:40
 #, php-format
 msgid "Your listing \"%s\" needs a few changes before it can be published."
-msgstr "Listelemeniz \"%s\" yayınlanmadan önce birkaç değişiklik yapması gerekli."
+msgstr ""
+"Listelemeniz \"%s\" yayınlanmadan önce birkaç değişiklik yapması gerekli."
 
 #: templates/emails/listing-rejected.php:49
 msgid "Feedback from our team"
@@ -17539,7 +17542,8 @@ msgstr "Listeleme Başarıyla Yenilendi"
 #. translators: %s: listing title
 #: templates/emails/listing-renewed.php:40
 #, php-format
-msgid "Your listing \"%s\" has been renewed and is live again in the directory."
+msgid ""
+"Your listing \"%s\" has been renewed and is live again in the directory."
 msgstr "Listelemeniz \"%s\" yenilendi ve dizinde yeniden aktiftir."
 
 #: templates/emails/listing-renewed.php:49
@@ -17606,8 +17610,8 @@ msgstr "E-postanızı %s Adresinde Doğrulayın"
 #: templates/emails/listing-verify-email.php:49
 #, php-format
 msgid ""
-"Thanks for submitting your listing \"%s\". One last step: please confirm your"
-" email address so we can publish it."
+"Thanks for submitting your listing \"%s\". One last step: please confirm "
+"your email address so we can publish it."
 msgstr ""
 "\"%s\" ilanınızı gönderdiğiniz için teşekkürler. Son bir adım: "
 "yayımlayabilmemiz için lütfen e-posta adresinizi onaylayın."
@@ -17837,11 +17841,11 @@ msgid ""
 msgid_plural ""
 "Tip: listings with 5 or more photos get more contact clicks. Yours has %s."
 msgstr[0] ""
-"İpucu: 5 veya daha fazla fotoğraflı ilanlar daha çok iletişim tıklaması alır."
-" İlanınızdaki fotoğraf sayısı: %s."
+"İpucu: 5 veya daha fazla fotoğraflı ilanlar daha çok iletişim tıklaması "
+"alır. İlanınızdaki fotoğraf sayısı: %s."
 msgstr[1] ""
-"İpucu: 5 veya daha fazla fotoğraflı ilanlar daha çok iletişim tıklaması alır."
-" İlanınızdaki fotoğraf sayısı: %s."
+"İpucu: 5 veya daha fazla fotoğraflı ilanlar daha çok iletişim tıklaması "
+"alır. İlanınızdaki fotoğraf sayısı: %s."
 
 #. translators: %s: site name.
 #: templates/emails/weekly-summary.php:135
@@ -17878,8 +17882,8 @@ msgstr ""
 #, php-format
 msgid ""
 "WB Listora: the bundled %s could not be loaded from a complete package, so "
-"the features it powers are disabled. Reinstall WB Listora from a complete zip"
-" to restore them."
+"the features it powers are disabled. Reinstall WB Listora from a complete "
+"zip to restore them."
 msgstr ""
 "WB Listora: bundled %s, tam bir paketten yüklenemedi, bu nedenle güç verdiği "
 "özellikler devre dışı bırakıldı. Onları geri yüklemek için WB Listora'yı tam "
@@ -17887,8 +17891,8 @@ msgstr ""
 
 #: wb-listora.php:1264
 msgid ""
-"Another payment on your account is still being processed. Please try again in"
-" a moment."
+"Another payment on your account is still being processed. Please try again "
+"in a moment."
 msgstr ""
 "Hesabınızdaki başka bir ödeme hâlâ işleniyor. Lütfen birazdan tekrar deneyin."
 
@@ -17896,19 +17900,20 @@ msgstr ""
 #: wb-listora.php:1339
 #, php-format
 msgid ""
-"WB Listora: credits are disabled because the plugin in %s is loading an older"
-" copy of the Wbcom Credits library. Update that plugin to the latest version "
-"to restore credit balances, holds and purchases."
+"WB Listora: credits are disabled because the plugin in %s is loading an "
+"older copy of the Wbcom Credits library. Update that plugin to the latest "
+"version to restore credit balances, holds and purchases."
 msgstr ""
 "WB Listora: %s içindeki eklenti Wbcom Credits kitaplığının daha eski bir "
-"kopyasını yüklediği için krediler devre dışı. Kredi bakiyelerini, askıları ve"
-" satın alımları geri yüklemek için o eklentiyi en son sürüme güncelleyin."
+"kopyasını yüklediği için krediler devre dışı. Kredi bakiyelerini, askıları "
+"ve satın alımları geri yüklemek için o eklentiyi en son sürüme güncelleyin."
 
 #: wb-listora.php:1342
 msgid ""
 "WB Listora: credits are disabled because another plugin on this site is "
-"loading an older copy of the Wbcom Credits library. Update your Wbcom plugins"
-" to the latest versions to restore credit balances, holds and purchases."
+"loading an older copy of the Wbcom Credits library. Update your Wbcom "
+"plugins to the latest versions to restore credit balances, holds and "
+"purchases."
 msgstr ""
 "WB Listora: bu sitedeki başka bir eklenti Wbcom Credits kitaplığının daha "
 "eski bir kopyasını yüklediği için krediler devre dışı. Kredi bakiyelerini, "
@@ -17937,9 +17942,9 @@ msgstr "Alan Grubu Ekle"
 
 #: assets/js/admin/type-editor.js:186
 msgid ""
-"A group shows as a tab when it has something to show. Contact details and the"
-" map location appear in the sidebar, so a group made only of those gets no "
-"tab."
+"A group shows as a tab when it has something to show. Contact details and "
+"the map location appear in the sidebar, so a group made only of those gets "
+"no tab."
 msgstr ""
 "Bir grup, gösterecek bir şeyi olduğunda sekme olarak görünür. İletişim "
 "bilgileri ve harita konumu kenar çubuğunda görünür, bu yüzden yalnızca "
@@ -18018,8 +18023,8 @@ msgstr "Alan silinsin mi?"
 
 #: assets/js/admin/type-editor.js:424
 msgid ""
-"Existing data in this field will remain in the database but will no longer be"
-" shown."
+"Existing data in this field will remain in the database but will no longer "
+"be shown."
 msgstr ""
 "Bu alandaki mevcut veriler veritabanında kalır ancak artık gösterilmez."
 
@@ -18112,9 +18117,9 @@ msgid ""
 "The field this waits for is gone or has no answers to choose from, so this "
 "field is always shown. Pick another field, or choose \"Always show it\"."
 msgstr ""
-"Bu alanın beklediği alan kaldırılmış veya seçilebilecek yanıtı yok, bu yüzden"
-" bu alan her zaman gösterilir. Başka bir alan seçin veya \"Her zaman göster\""
-" seçeneğini kullanın."
+"Bu alanın beklediği alan kaldırılmış veya seçilebilecek yanıtı yok, bu "
+"yüzden bu alan her zaman gösterilir. Başka bir alan seçin veya \"Her zaman "
+"göster\" seçeneğini kullanın."
 
 #: assets/js/admin/type-editor.js:664
 msgid "Pick an answer"
@@ -18129,8 +18134,9 @@ msgid ""
 "The answer this waits for was removed, so this field is always shown. Pick "
 "another answer, or choose \"Always show it\"."
 msgstr ""
-"Bu alanın beklediği yanıt kaldırıldı, bu yüzden bu alan her zaman gösterilir."
-" Başka bir yanıt seçin veya \"Her zaman göster\" seçeneğini kullanın."
+"Bu alanın beklediği yanıt kaldırıldı, bu yüzden bu alan her zaman "
+"gösterilir. Başka bir yanıt seçin veya \"Her zaman göster\" seçeneğini "
+"kullanın."
 
 #: assets/js/admin/type-editor.js:682
 msgid ""
@@ -18139,8 +18145,8 @@ msgid ""
 "subcategory counts as in its parent category."
 msgstr ""
 "Üyeler alanı yalnızca yanıt eşleştiğinde görür. İlanın kategorisini veya "
-"seçilebilecek yanıtları olan bir alanı izleyebilirsiniz. Alt kategorideki bir"
-" ilan, üst kategoride de sayılır."
+"seçilebilecek yanıtları olan bir alanı izleyebilirsiniz. Alt kategorideki "
+"bir ilan, üst kategoride de sayılır."
 
 #: assets/js/admin/type-editor.js:733
 msgid "Add Option"
@@ -18552,8 +18558,8 @@ msgstr "Ayarlar > Gönderimler > Gönderim formu stili ayarını izliyor."
 
 #: src/blocks/listing-submission/index.js:57
 msgid ""
-"This block overrides the site-wide setting. Choose \"Site default\" to follow"
-" it again."
+"This block overrides the site-wide setting. Choose \"Site default\" to "
+"follow it again."
 msgstr ""
 "Bu blok, site genelindeki ayarı geçersiz kılar. Yeniden izlemek için \"Site "
 "varsayılanı\"nı seçin."
@@ -18579,8 +18585,8 @@ msgid ""
 "Terms of Service link is set site-wide in Listora → Settings → Terms of "
 "service URL."
 msgstr ""
-"Hizmet Şartları bağlantısı site genelinde Listora → Ayarlar → Hizmet şartları"
-" URL'si altında ayarlanır."
+"Hizmet Şartları bağlantısı site genelinde Listora → Ayarlar → Hizmet "
+"şartları URL'si altında ayarlanır."
 
 #: src/blocks/listing-submission/index.js:96
 msgid "Show Type Step"
@@ -18830,8 +18836,8 @@ msgid ""
 "Displays a single listing as a card with image, rating, meta fields, and "
 "favorite button."
 msgstr ""
-"Tek bir ilanı görüntü, derecelendirme, meta alanlar ve favori düğmesi ile bir"
-" kart olarak gösterir."
+"Tek bir ilanı görüntü, derecelendirme, meta alanlar ve favori düğmesi ile "
+"bir kart olarak gösterir."
 
 #: blocks/listing-card/block.json
 msgctxt "block keyword"
@@ -18991,8 +18997,8 @@ msgid ""
 "Displays reviews with rating summary, review list, submission form, helpful "
 "votes, and owner replies."
 msgstr ""
-"Derecelendirme özeti, yorum listesi, gönderme formu, faydalı oylar ve sahibin"
-" yanıtları ile yorumları gösterir."
+"Derecelendirme özeti, yorum listesi, gönderme formu, faydalı oylar ve "
+"sahibin yanıtları ile yorumları gösterir."
 
 #: blocks/listing-reviews/block.json
 msgctxt "block keyword"

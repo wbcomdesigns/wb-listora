@@ -1586,10 +1586,10 @@ if ( ! function_exists( 'wb_listora_format_card_value' ) ) {
 				return $field->get( 'currency' ) ? wb_listora_format_currency( (float) $value ) : number_format_i18n( (float) $value );
 
 			case 'date':
-				return $value ? (string) wp_date( get_option( 'date_format' ), (int) wb_listora_local_timestamp( $value ) ) : '';
+				return wb_listora_wall_date( (string) $value );
 
 			case 'datetime':
-				return $value ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) wb_listora_local_timestamp( $value ) ) : '';
+				return wb_listora_wall_date( (string) $value, wb_listora_datetime_format() );
 
 			case 'phone':
 				return (string) $value;

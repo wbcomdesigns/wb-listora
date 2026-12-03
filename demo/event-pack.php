@@ -49,6 +49,7 @@ Demo_Seeder::ensure_features(
  * @return string
  */
 $listora_event_at = static function ( $days, $time ) {
+	// time-ok: demo event dates are stored as the site's calendar day.
 	return wp_date( 'Y-m-d', strtotime( '+' . (int) $days . ' days' ) ) . 'T' . $time;
 };
 
@@ -146,6 +147,7 @@ $listings = array(
 			'capacity'        => 120,
 			'phone'           => '(212) 555-0187',
 			'recurrence_type' => 'weekly',
+			// time-ok: demo event dates are stored as the site's calendar day.
 			'recurrence_end'  => wp_date( 'Y-m-d', strtotime( '+60 days' ) ),
 		),
 		'reviews'    => array(

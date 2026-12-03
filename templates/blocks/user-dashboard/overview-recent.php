@@ -66,7 +66,7 @@ if ( $recent_listings ) :
 					<span class="listora-dashboard__listing-expires">
 						<?php
 						/* translators: %s: expiration date */
-						printf( esc_html__( 'Expires %s', 'wb-listora' ), esc_html( wp_date( get_option( 'date_format' ), $expires ) ) );
+						printf( esc_html__( 'Expires %s', 'wb-listora' ), esc_html( wb_listora_date_label( (int) $expires, '' ) ) );
 						?>
 					</span>
 					<?php endif; ?>
@@ -107,19 +107,19 @@ if ( $recent_reviews ) :
 					<span class="listora-dashboard__review-listing">
 						<a class="listora-dashboard__review-listing-link" href="<?php echo esc_url( get_permalink( (int) $review['listing_id'] ) ); ?>"><?php echo esc_html( $review['listing_title'] ); ?></a>
 					</span>
-					<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+					<span class="listora-dashboard__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
 				</div>
 				<?php if ( wb_listora_review_replies_enabled() && empty( $review['owner_reply'] ) ) : ?>
-				<?php
-				// Lands on this review with its reply box open.
-				$reply_url = add_query_arg(
-					array(
-						'tab'   => 'reviews',
-						'reply' => (int) $review['id'],
-					),
-					wb_listora_get_dashboard_url()
-				) . '#listora-review-' . (int) $review['id'];
-				?>
+					<?php
+					// Lands on this review with its reply box open.
+					$reply_url = add_query_arg(
+						array(
+							'tab'   => 'reviews',
+							'reply' => (int) $review['id'],
+						),
+						wb_listora_get_dashboard_url()
+					) . '#listora-review-' . (int) $review['id'];
+					?>
 				<a class="listora-btn listora-btn--text listora-btn--sm" href="<?php echo esc_url( $reply_url ); ?>"><?php esc_html_e( 'Reply', 'wb-listora' ); ?></a>
 				<?php endif; ?>
 			</div>
