@@ -253,7 +253,7 @@ class Setup_Wizard {
 				// browse), so an empty submission keeps whatever was already selected.
 				if ( $types ) {
 					$data['selected_types'] = $types;
-				} elseif ( empty( $data['selected_types'] ) ) {
+				} elseif ( empty( $data['selected_types'] ) && ! wb_listora_is_setup_complete() ) {
 					$data['selected_types'] = array( 'business' );
 				}
 				break;
@@ -528,6 +528,14 @@ class Setup_Wizard {
 	 */
 	private function render_step_type( $types, $data ) {
 		$selected = $data['selected_types'] ?? array();
+		// A re-run starts from what is live now; an empty form would hide every type.
+		if ( ! isset( $data['selected_types'] ) && wb_listora_is_setup_complete() ) {
+			foreach ( $types as $type ) {
+				if ( $type->is_active() ) {
+					$selected[] = $type->get_slug();
+				}
+			}
+		}
 		?>
 		<h2><?php esc_html_e( 'What type of directory are you building?', 'wb-listora' ); ?></h2>
 		<p><?php esc_html_e( 'Select one or more listing types. You can add more later.', 'wb-listora' ); ?></p>
@@ -572,11 +580,11 @@ class Setup_Wizard {
 		<div class="listora-wizard__field listora-wizard__field--coords">
 			<div>
 				<label for="wizard-lat"><?php esc_html_e( 'Latitude', 'wb-listora' ); ?></label>
-				<input type="text" id="wizard-lat" name="latitude" value="<?php echo esc_attr( $data['latitude'] ?? '40.7128' ); ?>" />
+				<input type="text" id="wizard-lat" name="latitude" value="<?php echo esc_attr( $data['latitude'] ?? wb_listora_get_setting( 'map_default_lat' ) ); ?>" />
 			</div>
 			<div>
 				<label for="wizard-lng"><?php esc_html_e( 'Longitude', 'wb-listora' ); ?></label>
-				<input type="text" id="wizard-lng" name="longitude" value="<?php echo esc_attr( $data['longitude'] ?? '-74.0060' ); ?>" />
+				<input type="text" id="wizard-lng" name="longitude" value="<?php echo esc_attr( $data['longitude'] ?? wb_listora_get_setting( 'map_default_lng' ) ); ?>" />
 			</div>
 		</div>
 
@@ -593,7 +601,7 @@ class Setup_Wizard {
 	 * @param array $data Saved wizard data.
 	 */
 	private function render_step_maps( $data ) {
-		$provider    = $data['map_provider'] ?? 'osm';
+		$provider    = $data['map_provider'] ?? (string) wb_listora_get_setting( 'map_provider', 'osm' );
 		$tile_url    = (string) ( $data['map_tile_url'] ?? wb_listora_get_setting( 'map_tile_url', '' ) );
 		$attribution = (string) ( $data['map_tile_attribution'] ?? wb_listora_get_setting( 'map_tile_attribution', '' ) );
 		if ( '' === trim( $tile_url ) ) {
@@ -843,6 +851,8 @@ class Setup_Wizard {
 	 */
 	private function render_step_demo( $data ) {
 		$selected_pack = $data['demo_pack'] ?? $this->default_demo_pack( $data['selected_types'] ?? array() );
+		// A re-run must not add sample listings to a live directory unless asked.
+		$import = ! wb_listora_is_setup_complete();
 		?>
 		<h2><?php esc_html_e( 'Want some sample listings?', 'wb-listora' ); ?></h2>
 		<p><?php esc_html_e( 'Choose a demo content pack to see how your directory looks with real content. Each pack includes sample listings with reviews and categories.', 'wb-listora' ); ?></p>
@@ -950,13 +960,13 @@ class Setup_Wizard {
 
 		<div class="listora-wizard__import-options">
 			<label class="listora-wizard__option-card">
-				<input type="radio" name="import_demo" value="1" checked />
+				<input type="radio" name="import_demo" value="1" <?php checked( $import ); ?> />
 				<div>
 					<strong><?php esc_html_e( 'Import selected pack (recommended)', 'wb-listora' ); ?></strong>
 				</div>
 			</label>
 			<label class="listora-wizard__option-card">
-				<input type="radio" name="import_demo" value="0" />
+				<input type="radio" name="import_demo" value="0" <?php checked( ! $import ); ?> />
 				<div>
 					<span class="listora-wizard__option-card__desc"><?php esc_html_e( 'Skip demo content - I will add my own listings', 'wb-listora' ); ?></span>
 				</div>
@@ -1212,6 +1222,30 @@ class Setup_Wizard {
 	}
 
 	/**
+	 * Whether any demo listing belongs to a listing type.
+	 *
+	 * @param int $term_id Listing type term ID.
+	 * @return bool
+	 */
+	private function has_demo_listings( int $term_id ): bool {
+		return (bool) get_posts(
+			array(
+				'post_type'   => 'listora_listing',
+				'post_status' => 'any',
+				'numberposts' => 1,
+				'fields'      => 'ids',
+				'meta_key'    => '_listora_demo_content', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- setup only, one row.
+				'tax_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- setup only, one row.
+					array(
+						'taxonomy' => 'listora_listing_type',
+						'terms'    => $term_id,
+					),
+				),
+			)
+		);
+	}
+
+	/**
 	 * Finalize setup — save settings and mark complete.
 	 *
 	 * Writes both the legacy `wb_listora_settings.setup_complete` flag (read
@@ -1299,7 +1333,10 @@ class Setup_Wizard {
 				if ( ! $term || is_wp_error( $term ) ) {
 					continue;
 				}
-				update_term_meta( $term->term_id, '_listora_status', in_array( $type->get_slug(), $selected, true ) ? 'active' : 'draft' );
+				// A demo pack imported during this run keeps its types visible.
+				$active = in_array( $type->get_slug(), $selected, true )
+					|| ( ! empty( $data['import_demo'] ) && $this->has_demo_listings( $term->term_id ) );
+				update_term_meta( $term->term_id, '_listora_status', $active ? 'active' : 'draft' );
 			}
 		}
 

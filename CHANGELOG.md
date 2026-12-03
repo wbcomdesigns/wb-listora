@@ -33,6 +33,10 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - The menu suggestion no longer offers pages already linked by a custom link or set as the front page.
 - Fix      - "Featured until" is stored and shown at the right moment on sites outside UTC; existing values are converted on update.
 - Fix      - Dates follow one timezone rule across pages, emails and admin screens.
+- Fix      - Saving one settings tab no longer resets credit, app sign-in or email log settings that live on other tabs.
+- Fix      - Re-running setup keeps your listing types, map settings and listings unless you change them.
+- Fix      - Importing a demo pack makes its listing type visible, and demo reviews no longer send reply reminders.
+- Fix      - On block themes, listing and full-width pages show the theme's header, menu and footer.
 - Security - Moderators and Editors can no longer delete other members' listings through the REST API. Grant `delete_others_listora_listings` to a role that should.
 - Security - Member photo uploads are rate limited.
 - Dev      - New helpers `wb_listora_wall_date()`, `wb_listora_public_rating()` and `wb_listora_email_preferences_url()`; filter `wb_listora_display_timezone` applies to every shown time.

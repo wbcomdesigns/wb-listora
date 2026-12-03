@@ -40,6 +40,9 @@ class Settings_Page {
 		// single time per admin request.
 		Email_Templates_Page::init();
 
+		// After every add-on has registered into the group.
+		add_filter( 'allowed_options', array( __CLASS__, 'save_posted_options_only' ), 99 );
+
 		register_setting(
 			'wb_listora_settings_group',
 			self::OPTION_KEY,
@@ -109,6 +112,36 @@ class Settings_Page {
 				);
 			}
 		}
+	}
+
+	/**
+	 * Save only the options the submitted tab actually posted.
+	 *
+	 * Every tab is its own options.php form in one shared group, and options.php
+	 * writes null to each registered option a form leaves out, so saving General
+	 * reset the credit, sign-in and email log settings owned by other tabs.
+	 * Checkboxes in this group post a hidden 0, so "off" still saves.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<string, string[]> $allowed Option names keyed by group.
+	 * @return array<string, string[]>
+	 */
+	public static function save_posted_options_only( $allowed ) {
+		$group = 'wb_listora_settings_group';
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- options.php checks the nonce; this only narrows what it writes.
+		if ( isset( $_POST['option_page'], $allowed[ $group ] ) && $group === $_POST['option_page'] ) {
+			$allowed[ $group ] = array_values(
+				array_filter(
+					$allowed[ $group ],
+					static function ( $name ) {
+						return self::OPTION_KEY === $name || isset( $_POST[ $name ] );
+					}
+				)
+			);
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return $allowed;
 	}
 
 	/**

@@ -485,6 +485,12 @@ class Demo_Seeder {
 		}
 		self::track_created_terms();
 		\WBListora\Core\Listing_Type_Registry::instance()->install_default( $slug );
+		// A draft type is hidden from members while its demo listings would be public.
+		$term = get_term_by( 'slug', $slug, 'listora_listing_type' );
+		if ( $term && 'draft' === get_term_meta( $term->term_id, '_listora_status', true ) ) {
+			update_term_meta( $term->term_id, '_listora_status', 'active' );
+			\WBListora\Core\Listing_Type_Registry::instance()->flush();
+		}
 		self::$types_ready[ $slug ] = true;
 	}
 

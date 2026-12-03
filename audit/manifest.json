@@ -1486,7 +1486,7 @@
       "name": "wb_listora_abbreviate_price",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/class-template-helpers.php:1979",
+      "where": "includes/class-template-helpers.php:2035",
       "purpose": "Turn K/M price abbreviation off entirely — for directories where the exact figure is the product (1.5.0).",
       "consumed_by": []
     },
@@ -3262,7 +3262,7 @@
         "int $post_id",
         "WP_Post|int $post"
       ],
-      "where": "includes/class-template-helpers.php:1444",
+      "where": "includes/class-template-helpers.php:1500",
       "purpose": "Card data transformation",
       "consumed_by": []
     },
@@ -3490,7 +3490,7 @@
       "args_signature": [
         "array<string,string> $currencies"
       ],
-      "where": "includes/class-template-helpers.php:1832",
+      "where": "includes/class-template-helpers.php:1888",
       "purpose": "Currencies Listora offers and can render (code => symbol); one list feeds both the admin dropdown and render-time symbols.",
       "since": "1.7.0",
       "consumed_by": []
@@ -3499,7 +3499,7 @@
       "name": "wb_listora_currency_format",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:1883",
+      "where": "includes/class-template-helpers.php:1939",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -3705,7 +3705,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $labels)",
-      "where": "includes/class-template-helpers.php:446",
+      "where": "includes/class-template-helpers.php:502",
       "purpose": "Canonical member-dashboard tab labels. Drives BOTH the sidebar and the document title, so a renamed tab cannot be announced under its old name.",
       "consumed_by": [
         {
@@ -3722,7 +3722,7 @@
       "args_signature": [
         "mixed($default) $default"
       ],
-      "where": "includes/class-template-helpers.php:275",
+      "where": "includes/class-template-helpers.php:331",
       "purpose": "Dashboard section rendering",
       "consumed_by": []
     },
@@ -3795,7 +3795,7 @@
         "int $max",
         "string $type"
       ],
-      "where": "demo/class-demo-seeder.php:732",
+      "where": "demo/class-demo-seeder.php:739",
       "purpose": "Filter the max gallery image count seeded per demo listing type.",
       "consumed_by": []
     },
@@ -3807,7 +3807,7 @@
         "int $timeout",
         "string $url"
       ],
-      "where": "demo/class-demo-seeder.php:610",
+      "where": "demo/class-demo-seeder.php:617",
       "purpose": "Filter the per-image download timeout used by the demo seeder (default 10s).",
       "consumed_by": []
     },
@@ -3884,7 +3884,7 @@
       "args_signature": [
         "mixed($default) $default"
       ],
-      "where": "includes/class-template-helpers.php:239",
+      "where": "includes/class-template-helpers.php:295",
       "purpose": "URL path/redirect customization",
       "consumed_by": []
     },
@@ -3897,7 +3897,7 @@
         "string $tab_id",
         "string $section"
       ],
-      "where": "includes/admin/class-settings-page.php:608",
+      "where": "includes/admin/class-settings-page.php:641",
       "purpose": "Filter the per-tab/per-section documentation URL surfaced by settings doc buttons.",
       "consumed_by": []
     },
@@ -5074,7 +5074,7 @@
       "name": "wb_listora_map_tiles",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:1765",
+      "where": "includes/class-template-helpers.php:1821",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5223,7 +5223,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $status)",
-      "where": "includes/class-template-helpers.php:869",
+      "where": "includes/class-template-helpers.php:924",
       "purpose": "The one answer to \"can a member buy credits right now?\" — disabled | no_packs | needs_gateway | ready, with owner and member copy kept separate. Free publishes the question; Pro answers it.",
       "consumed_by": [
         {
@@ -5441,7 +5441,7 @@
       "args_signature": [
         "mixed($url) $url"
       ],
-      "where": "includes/class-template-helpers.php:155",
+      "where": "includes/class-template-helpers.php:211",
       "purpose": "URL path/redirect customization",
       "consumed_by": []
     },
@@ -5492,7 +5492,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array[] $packs)",
-      "where": "includes/class-template-helpers.php:733",
+      "where": "includes/class-template-helpers.php:788",
       "purpose": "What a member can ACTUALLY buy. One catalogue for the Buy Credits block and the member dashboard, which previously listed different things.",
       "consumed_by": []
     },
@@ -6026,7 +6026,7 @@
         "$user_id",
         "$user"
       ],
-      "where": "includes/class-template-helpers.php:2346",
+      "where": "includes/class-template-helpers.php:2402",
       "purpose": "Display name shown as a review's author.",
       "consumed_by": []
     },
@@ -6038,7 +6038,7 @@
         "array",
         "mixed($listing_type_slug) $listing_type_slug"
       ],
-      "where": "includes/class-template-helpers.php:2632",
+      "where": "includes/class-template-helpers.php:2688",
       "purpose": "Review rating criteria configuration",
       "consumed_by": [
         {
@@ -6136,7 +6136,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $reasons)",
-      "where": "includes/class-template-helpers.php:827",
+      "where": "includes/class-template-helpers.php:882",
       "purpose": "Reasons a member may report a REVIEW. Applies to the REST enum AND the report form together, so the form cannot offer an option the endpoint rejects.",
       "consumed_by": []
     },
@@ -6454,7 +6454,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/admin/class-settings-page.php:941",
+      "where": "includes/admin/class-settings-page.php:974",
       "purpose": "Extra rows under Settings > General > Basics (Pro adds Pagination style)",
       "consumed_by": [
         {
@@ -6471,7 +6471,7 @@
       "args_signature": [
         "mixed($groups) $groups"
       ],
-      "where": "includes/admin/class-settings-page.php:524",
+      "where": "includes/admin/class-settings-page.php:557",
       "purpose": "Settings and configuration",
       "consumed_by": [
         {
@@ -6493,7 +6493,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/admin/class-settings-page.php:642",
+      "where": "includes/admin/class-settings-page.php:675",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -6510,7 +6510,7 @@
       "args_signature": [
         "int $tab_id"
       ],
-      "where": "includes/admin/class-settings-page.php:825",
+      "where": "includes/admin/class-settings-page.php:858",
       "purpose": "Settings tab content",
       "consumed_by": [
         {
@@ -6552,7 +6552,7 @@
         "mixed $group",
         "mixed $tab"
       ],
-      "where": "includes/admin/class-settings-page.php:854",
+      "where": "includes/admin/class-settings-page.php:887",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -6569,7 +6569,7 @@
       "args_signature": [
         "mixed($tabs) $tabs"
       ],
-      "where": "includes/admin/class-settings-page.php:560",
+      "where": "includes/admin/class-settings-page.php:593",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -6774,7 +6774,7 @@
       "args_signature": [
         "mixed($default) $default"
       ],
-      "where": "includes/class-template-helpers.php:256",
+      "where": "includes/class-template-helpers.php:312",
       "purpose": "Submission event lifecycle",
       "consumed_by": []
     },
@@ -6872,7 +6872,7 @@
       "args_signature": [
         "mixed($default) $default"
       ],
-      "where": "includes/class-template-helpers.php:1006",
+      "where": "includes/class-template-helpers.php:1061",
       "purpose": "URL path/redirect customization",
       "consumed_by": []
     },
@@ -7287,7 +7287,7 @@
       "args_signature": [
         "string $reason"
       ],
-      "where": "includes/admin/class-settings-page.php:1037",
+      "where": "includes/admin/class-settings-page.php:1070",
       "purpose": "Name of the feature that turned expiration on.",
       "consumed_by": [
         {

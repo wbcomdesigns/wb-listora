@@ -347,7 +347,7 @@ class Expiration_Cron {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT listing_id, COUNT(*) AS pending_count, MAX(id) AS max_review_id FROM {$prefix}reviews WHERE status = 'approved' AND ( owner_reply IS NULL OR owner_reply = '' ) AND created_at <= %s GROUP BY listing_id LIMIT 50", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				"SELECT listing_id, COUNT(*) AS pending_count, MAX(id) AS max_review_id FROM {$prefix}reviews r WHERE status = 'approved' AND ( owner_reply IS NULL OR owner_reply = '' ) AND created_at <= %s AND NOT EXISTS ( SELECT 1 FROM {$wpdb->postmeta} d WHERE d.post_id = r.listing_id AND d.meta_key = '_listora_demo_content' ) GROUP BY listing_id LIMIT 50", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
 				$cutoff
 			),
 			ARRAY_A

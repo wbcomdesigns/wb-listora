@@ -57,8 +57,12 @@ class SubmissionPaymentOrderTest extends WP_UnitTestCase {
 	}
 
 	private function submit(): WP_REST_Response {
-		$types = array_keys( \WBListora\Core\Listing_Type_Registry::instance()->get_all() );
-		$type  = $types[0] ?? '';
+		// A type with no required fields: whichever came first in the registry depended on test order.
+		$type = 'order-test';
+		if ( ! term_exists( $type, 'listora_listing_type' ) ) {
+			wp_insert_term( 'Order test', 'listora_listing_type', array( 'slug' => $type ) );
+			\WBListora\Core\Listing_Type_Registry::instance()->flush();
+		}
 		$req   = new WP_REST_Request( 'POST', '/listora/v1/submit' );
 		$req->set_header( 'content-type', 'application/json' );
 		$req->set_body( (string) wp_json_encode( array( 'title' => 'Order test', 'listing_type' => $type, 'type' => $type, 'description' => 'x', 'status' => 'publish', 'agree_terms' => true ) ) );

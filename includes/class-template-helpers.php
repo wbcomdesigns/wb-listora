@@ -134,6 +134,62 @@ if ( ! function_exists( 'wb_listora_get_template_html' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_theme_header' ) ) {
+
+	/**
+	 * Open a plugin-owned page with the theme's header.
+	 *
+	 * Block themes ship no header.php, so get_header() prints core's bare
+	 * deprecated fallback (no menu, no theme header). Print their template parts.
+	 */
+	function wb_listora_theme_header(): void {
+		if ( ! wp_is_block_theme() ) {
+			get_header();
+			return;
+		}
+		// Render both parts before wp_head() so their block styles land in the head.
+		ob_start();
+		block_template_part( 'header' );
+		$header = ob_get_clean();
+		ob_start();
+		block_template_part( 'footer' );
+		$GLOBALS['wb_listora_footer_part'] = ob_get_clean();
+		?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+		<?php wp_body_open(); ?>
+<div class="wp-site-blocks">
+<header class="wp-block-template-part">
+		<?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the theme's own header part. ?>
+</header>
+		<?php
+	}
+
+	/**
+	 * Close a page opened with wb_listora_theme_header().
+	 */
+	function wb_listora_theme_footer(): void {
+		if ( ! wp_is_block_theme() ) {
+			get_footer();
+			return;
+		}
+		?>
+<footer class="wp-block-template-part">
+		<?php echo $GLOBALS['wb_listora_footer_part'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the theme's own footer part. ?>
+</footer>
+</div>
+		<?php wp_footer(); ?>
+</body>
+</html>
+		<?php
+	}
+}
+
 if ( ! function_exists( 'wb_listora_placeholder_url' ) ) {
 
 	/**

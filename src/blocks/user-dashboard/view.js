@@ -230,7 +230,11 @@ store( 'listora/directory', {
 			// `?reply=ID`: put the cursor in that review's reply box.
 			const replyId = parseInt( params.get( 'reply' ), 10 );
 			if ( replyId ) {
-				window.setTimeout( () => document.getElementById( `listora-reply-${ replyId }` )?.focus( { preventScroll: true } ), 300 );
+				window.setTimeout( () => {
+					const box = document.getElementById( `listora-reply-${ replyId }` );
+					box?.scrollIntoView( { block: 'center' } );
+					box?.focus( { preventScroll: true } );
+				}, 300 );
 			}
 			// Hash can legally contain `?` / `&` (e.g. `#credits?autologin=1`
 			// from a post-redirect chain). querySelector would barf on the
