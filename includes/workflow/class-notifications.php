@@ -994,6 +994,8 @@ class Notifications {
 		if ( ! $post || ! is_email( (string) $lead['email'] ) ) {
 			return false;
 		}
+		// The visitor's answer goes to whoever wrote: a manager replying never hands out the owner's address.
+		$writer = (int) $replier_id !== (int) $post->post_author ? get_userdata( (int) $replier_id ) : $owner;
 		return $this->send(
 			(string) $lead['email'],
 			'lead_reply',
@@ -1005,6 +1007,8 @@ class Notifications {
 				'reply_text'    => (string) $reply,
 				'owner_name'    => $owner ? $owner->display_name : '',
 				'owner_email'   => $owner ? $owner->user_email : '',
+				'answer_name'   => $writer ? $writer->display_name : '',
+				'answer_email'  => $writer ? $writer->user_email : '',
 				'replier_id'    => (int) $replier_id,
 				'post_id'       => (int) $post->ID,
 			)
@@ -1679,7 +1683,7 @@ class Notifications {
 			$headers[] = sprintf( 'From: %s <%s>', $from_name, $from_address );
 		}
 
-		// A reply to a lead comes from "{listing} via {site}"; the visitor's answer goes to the owner.
+		// A reply to a lead comes from "{listing} via {site}"; the visitor's answer goes to its writer.
 		if ( 'lead_reply' === $event ) {
 			$via = str_replace(
 				array( "\r", "\n" ),
@@ -1691,8 +1695,8 @@ class Notifications {
 				$headers   = array_values( array_filter( $headers, static fn( $h ) => 0 !== stripos( $h, 'From:' ) ) );
 				$headers[] = sprintf( 'From: %s <%s>', $via, $from_address );
 			}
-			if ( is_email( (string) ( $vars['owner_email'] ?? '' ) ) ) {
-				$headers[] = sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n" ), '', (string) ( $vars['owner_name'] ?? '' ) ), (string) $vars['owner_email'] );
+			if ( is_email( (string) ( $vars['answer_email'] ?? '' ) ) ) {
+				$headers[] = sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n" ), '', (string) ( $vars['answer_name'] ?? '' ) ), (string) $vars['answer_email'] );
 			}
 		}
 

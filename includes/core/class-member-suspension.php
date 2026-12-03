@@ -51,7 +51,8 @@ class Member_Suspension {
 	 */
 	public function init(): void {
 		add_filter( 'rest_request_before_callbacks', array( $this, 'block_rest_writes' ), 10, 3 );
-		add_filter( 'user_has_cap', array( $this, 'strip_write_caps' ), 10, 4 );
+		// Late, so a grant added by another filter cannot hand a suspended member a cap back.
+		add_filter( 'user_has_cap', array( $this, 'strip_write_caps' ), 99, 4 );
 	}
 
 	/**

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T13:26:33+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:58:56+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -647,7 +647,7 @@ msgstr "Details"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:367 assets/js/admin/type-editor.js:139
+#: includes/db/class-migrator.php:374 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Media"
 
@@ -1590,7 +1590,7 @@ msgstr "Beoordeling"
 
 #: includes/admin/class-admin.php:1800 includes/admin/class-admin.php:2176
 #: includes/admin/class-leads-page.php:175
-#: includes/admin/class-leads-page.php:306 includes/core/class-leads.php:458
+#: includes/admin/class-leads-page.php:306 includes/core/class-leads.php:467
 #: includes/privacy/class-privacy-exporter.php:229
 #: includes/privacy/class-privacy-exporter.php:326
 #: includes/privacy/class-privacy-exporter.php:434
@@ -3127,7 +3127,7 @@ msgstr[1] "%s e-mails"
 #: includes/admin/class-email-log-page.php:161
 #: includes/admin/class-email-log-page.php:181
 #: includes/admin/class-email-log-page.php:247 includes/class-assets.php:348
-#: includes/class-assets.php:738 includes/core/class-leads.php:474
+#: includes/class-assets.php:738 includes/core/class-leads.php:483
 msgid "Sent"
 msgstr "Verzonden"
 
@@ -3457,7 +3457,7 @@ msgstr "Laat leeg om het ingebouwde onderwerp te behouden"
 #: includes/admin/class-email-templates-page.php:522
 #: includes/admin/class-leads-page.php:179
 #: includes/admin/class-leads-page.php:314 includes/class-contact-form.php:469
-#: includes/core/class-leads.php:470
+#: includes/core/class-leads.php:479
 msgid "Message"
 msgstr "Bericht"
 
@@ -4023,7 +4023,7 @@ msgstr ""
 
 #. translators: %s: number of leads.
 #: includes/admin/class-leads-page.php:151
-#: includes/workflow/class-notifications.php:1891
+#: includes/workflow/class-notifications.php:1895
 #, php-format
 msgid "%s lead"
 msgid_plural "%s leads"
@@ -4099,7 +4099,7 @@ msgid "Replied %s"
 msgstr "Beantwoord op %s"
 
 #: includes/admin/class-leads-page.php:305
-#: includes/core/class-field-registry.php:100 includes/core/class-leads.php:466
+#: includes/core/class-field-registry.php:100 includes/core/class-leads.php:475
 #: includes/core/class-listing-type-defaults.php:95
 #: includes/core/class-listing-type-defaults.php:222
 #: includes/core/class-listing-type-defaults.php:448
@@ -7560,7 +7560,7 @@ msgstr ""
 "Leden voegen vermeldingen van een actief type alleen toe zolang Frontend-"
 "inzending hieronder is aangevinkt."
 
-#: includes/admin/class-type-editor.php:602 includes/core/class-leads.php:462
+#: includes/admin/class-type-editor.php:602 includes/core/class-leads.php:471
 msgid "Name"
 msgstr "Naam"
 
@@ -9487,7 +9487,7 @@ msgstr "Ontgrendel met WB Listora Pro"
 #. translators: 1: lower bound, 2: upper bound.
 #. translators: 1: first day, 2: last day.
 #: includes/class-template-helpers.php:1477
-#: includes/workflow/class-notifications.php:1047
+#: includes/workflow/class-notifications.php:1051
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s tot %2$s"
@@ -11086,7 +11086,7 @@ msgstr "Bestand uploaden"
 #: includes/core/class-listing-type-defaults.php:1521
 #: includes/core/class-listing-type-defaults.php:1636
 #: includes/core/class-listing-type-defaults.php:1772
-#: includes/db/class-migrator.php:326 includes/db/class-migrator.php:373
+#: includes/db/class-migrator.php:333 includes/db/class-migrator.php:380
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
 msgstr "Video-URL"
@@ -11187,7 +11187,14 @@ msgstr "Houd het antwoord onder de %s tekens."
 msgid "This lead has no valid email address to reply to."
 msgstr "Deze lead heeft geen geldig e-mailadres om op te antwoorden."
 
-#: includes/core/class-leads.php:295
+#: includes/core/class-leads.php:294
+msgid ""
+"This message was sent from your own account, so it cannot be replied to here."
+msgstr ""
+"Dit bericht is vanaf je eigen account verzonden, dus je kunt hier niet "
+"antwoorden."
+
+#: includes/core/class-leads.php:304
 msgid ""
 "You have sent too many replies for now. Try again tomorrow, or reply from "
 "your own email."
@@ -11195,7 +11202,7 @@ msgstr ""
 "Je hebt voorlopig te veel antwoorden verzonden. Probeer het morgen opnieuw of"
 " antwoord vanuit je eigen e-mail."
 
-#: includes/core/class-leads.php:310
+#: includes/core/class-leads.php:319
 msgid ""
 "The reply could not be sent. Check Tools > Email Log, or reply from your own "
 "email."
@@ -11203,38 +11210,38 @@ msgstr ""
 "Het antwoord kon niet worden verzonden. Controleer Gereedschap > "
 "E-maillogboek of antwoord vanuit je eigen e-mail."
 
-#: includes/core/class-leads.php:373
+#: includes/core/class-leads.php:382
 msgid "3 months"
 msgstr "3 maanden"
 
-#: includes/core/class-leads.php:374
+#: includes/core/class-leads.php:383
 msgid "6 months"
 msgstr "6 maanden"
 
-#: includes/core/class-leads.php:375
+#: includes/core/class-leads.php:384
 msgid "12 months"
 msgstr "12 maanden"
 
-#: includes/core/class-leads.php:376
+#: includes/core/class-leads.php:385
 msgid "24 months"
 msgstr "24 maanden"
 
-#: includes/core/class-leads.php:377
+#: includes/core/class-leads.php:386
 msgid "Until deleted"
 msgstr "Tot verwijdering"
 
 #. translators: %s: product name
-#: includes/core/class-leads.php:406 includes/core/class-leads.php:420
-#: includes/core/class-leads.php:453
+#: includes/core/class-leads.php:415 includes/core/class-leads.php:429
+#: includes/core/class-leads.php:462
 #, php-format
 msgid "%s contact messages"
 msgstr "%s contactberichten"
 
-#: includes/core/class-leads.php:443
+#: includes/core/class-leads.php:452
 msgid "Reply sent to you"
 msgstr "Antwoord dat aan jou is verzonden"
 
-#: includes/core/class-leads.php:447
+#: includes/core/class-leads.php:456
 msgid "Replied"
 msgstr "Beantwoord"
 
@@ -11268,7 +11275,7 @@ msgstr ""
 "%2$d)."
 
 #: includes/core/class-listing-type-defaults.php:58
-#: includes/workflow/class-notifications.php:1404
+#: includes/workflow/class-notifications.php:1408
 #: src/blocks/listing-search/index.js:185
 msgid "Business"
 msgstr "Bedrijf"
@@ -11357,7 +11364,7 @@ msgstr "Oprichtingsjaar"
 #: includes/core/class-listing-type-defaults.php:1520
 #: includes/core/class-listing-type-defaults.php:1635
 #: includes/core/class-listing-type-defaults.php:1771
-#: includes/db/class-migrator.php:372
+#: includes/db/class-migrator.php:379
 msgid "Photo Gallery"
 msgstr "Fotogalerij"
 
@@ -11859,7 +11866,7 @@ msgid "Salary Min"
 msgstr "Minimumsalaris"
 
 #: includes/core/class-listing-type-defaults.php:1007
-#: includes/db/class-migrator.php:664
+#: includes/db/class-migrator.php:671
 msgid "Salary"
 msgstr "Salaris"
 
@@ -12498,7 +12505,7 @@ msgstr "Je kunt jezelf niet blokkeren."
 msgid "That member no longer exists."
 msgstr "Dat lid bestaat niet meer."
 
-#: includes/core/class-member-suspension.php:176
+#: includes/core/class-member-suspension.php:177
 msgid ""
 "Your account has been suspended, so you cannot post or edit content on this "
 "site. You can still browse. Contact the site administrator if you think this "
@@ -12508,7 +12515,7 @@ msgstr ""
 "deze site. Je kunt nog steeds bladeren. Neem contact op met de sitebeheerder "
 "als je denkt dat dit een fout is."
 
-#: includes/core/class-member-suspension.php:185
+#: includes/core/class-member-suspension.php:186
 msgid ""
 "Your account does not have a role on this site, so you cannot post or edit "
 "content. You can still browse. Contact the site administrator if you think "
@@ -12518,7 +12525,7 @@ msgstr ""
 "bewerken. Je kunt nog wel rondkijken. Neem contact op met de sitebeheerder "
 "als je denkt dat dit een vergissing is."
 
-#: includes/core/class-member-suspension.php:194
+#: includes/core/class-member-suspension.php:195
 msgid ""
 "Your account is deactivated, so you cannot post or edit content. Reactivate "
 "your account from your profile to start posting again."
@@ -15304,9 +15311,9 @@ msgid "Add Photos"
 msgstr "Foto's toevoegen"
 
 #: includes/workflow/class-email-log.php:211
-#: includes/workflow/class-notifications.php:1318
-#: includes/workflow/class-notifications.php:1323
-#: includes/workflow/class-notifications.php:1538
+#: includes/workflow/class-notifications.php:1322
+#: includes/workflow/class-notifications.php:1327
+#: includes/workflow/class-notifications.php:1542
 msgid "wp_mail() returned false."
 msgstr "wp_mail() gaf onwaar terug."
 
@@ -15456,101 +15463,101 @@ msgid "No additional details provided."
 msgstr "Geen aanvullende gegevens verstrekt."
 
 #. translators: date format for the first day of the week, e.g. Nov 24.
-#: includes/workflow/class-notifications.php:1049
+#: includes/workflow/class-notifications.php:1053
 msgid "M j"
 msgstr "j M"
 
 #. translators: date format for the last day of the week, e.g. Nov 30, 2026.
-#: includes/workflow/class-notifications.php:1051
+#: includes/workflow/class-notifications.php:1055
 msgid "M j, Y"
 msgstr "j M Y"
 
-#: includes/workflow/class-notifications.php:1288
+#: includes/workflow/class-notifications.php:1292
 msgid "Invalid recipient email."
 msgstr "Ongeldig e-mailadres van ontvanger."
 
-#: includes/workflow/class-notifications.php:1303
+#: includes/workflow/class-notifications.php:1307
 msgid "This email has no sample to send."
 msgstr "Er is geen voorbeeld om voor deze e-mail te versturen."
 
 #. translators: %s: event key
-#: includes/workflow/class-notifications.php:1334
+#: includes/workflow/class-notifications.php:1338
 #, php-format
 msgid "Unknown notification event: %s"
 msgstr "Onbekende meldingsgebeurtenis: %s"
 
-#: includes/workflow/class-notifications.php:1360
+#: includes/workflow/class-notifications.php:1364
 msgid "Send was attempted but no log entry was recorded."
 msgstr "Verzenden is geprobeerd maar geen logboekingang is opgenomen."
 
-#: includes/workflow/class-notifications.php:1378
+#: includes/workflow/class-notifications.php:1382
 msgid "[Test] Sample Listing"
 msgstr "[Test] Voorbeeldlisting"
 
-#: includes/workflow/class-notifications.php:1380
 #: includes/workflow/class-notifications.php:1384
+#: includes/workflow/class-notifications.php:1388
 msgid "Sample User"
 msgstr "Voorbeeldgebruiker"
 
-#: includes/workflow/class-notifications.php:1381
+#: includes/workflow/class-notifications.php:1385
 msgid "Sample Reviewer"
 msgstr "Voorbeeldreviewer"
 
-#: includes/workflow/class-notifications.php:1382
+#: includes/workflow/class-notifications.php:1386
 msgid "Sample Claimant"
 msgstr "Voorbeeldclaimant"
 
-#: includes/workflow/class-notifications.php:1393
+#: includes/workflow/class-notifications.php:1397
 msgid "This is a test rejection reason."
 msgstr "Dit is een testaflzettingreden."
 
-#: includes/workflow/class-notifications.php:1394
+#: includes/workflow/class-notifications.php:1398
 msgid "This is a test admin note."
 msgstr "Dit is een testadminnoot."
 
-#: includes/workflow/class-notifications.php:1396
+#: includes/workflow/class-notifications.php:1400
 msgid "Sample Review Title"
 msgstr "Voorbeeldreviettitel"
 
-#: includes/workflow/class-notifications.php:1397
+#: includes/workflow/class-notifications.php:1401
 msgid "This is the body of a sample review used to verify formatting."
 msgstr ""
 "Dit is de inhoud van een voorbeeldreview die wordt gebruikt om de opmaak te "
 "verifiëren."
 
-#: includes/workflow/class-notifications.php:1398
-#: includes/workflow/class-notifications.php:1399
+#: includes/workflow/class-notifications.php:1402
+#: includes/workflow/class-notifications.php:1403
 msgid "Thanks for your review. This is a sample owner reply."
 msgstr ""
 "Bedankt voor je beoordeling. Dit is een voorbeeldantwoord van de eigenaar."
 
-#: includes/workflow/class-notifications.php:1400
+#: includes/workflow/class-notifications.php:1404
 msgid "Sample Owner"
 msgstr "Voorbeeldeigenaar"
 
-#: includes/workflow/class-notifications.php:1406
-#: includes/workflow/class-notifications.php:1416
+#: includes/workflow/class-notifications.php:1410
+#: includes/workflow/class-notifications.php:1420
 msgid "Sample Visitor"
 msgstr "Voorbeeldbezoeker"
 
-#: includes/workflow/class-notifications.php:1409
-#: includes/workflow/class-notifications.php:1417
+#: includes/workflow/class-notifications.php:1413
+#: includes/workflow/class-notifications.php:1421
 msgid "Hi, is this available next Saturday for a group of six?"
 msgstr "Hoi, is dit aanstaande zaterdag beschikbaar voor een groep van zes?"
 
-#: includes/workflow/class-notifications.php:1411
+#: includes/workflow/class-notifications.php:1415
 msgid "Nov 24 to Nov 30, 2026"
 msgstr "24 nov t/m 30 nov 2026"
 
 #. translators: 1: listing title, 2: site name.
-#: includes/workflow/class-notifications.php:1688
+#: includes/workflow/class-notifications.php:1692
 #, php-format
 msgid "%1$s via %2$s"
 msgstr "%1$s via %2$s"
 
 #. translators: %s: number of views.
 #. translators: %s: number of views on this listing
-#: includes/workflow/class-notifications.php:1887
+#: includes/workflow/class-notifications.php:1891
 #: templates/blocks/user-dashboard/tab-listings.php:307
 #, php-format
 msgid "%s view"
@@ -15559,147 +15566,147 @@ msgstr[0] "%s weergave"
 msgstr[1] "%s weergaven"
 
 #. translators: %s: number of new reviews.
-#: includes/workflow/class-notifications.php:1895
+#: includes/workflow/class-notifications.php:1899
 #, php-format
 msgid "%s new review"
 msgid_plural "%s new reviews"
 msgstr[0] "%s nieuwe beoordeling"
 msgstr[1] "%s nieuwe beoordelingen"
 
-#: includes/workflow/class-notifications.php:1897
+#: includes/workflow/class-notifications.php:1901
 #: templates/blocks/user-dashboard/overview-recent.php:21
 msgid "Your listings"
 msgstr "Je vermeldingen"
 
 #. translators: %s: listing title or "Your listings".
-#: includes/workflow/class-notifications.php:1900
+#: includes/workflow/class-notifications.php:1904
 #, php-format
 msgid "%s this week"
 msgstr "%s deze week"
 
 #. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3
 #. leads".
-#: includes/workflow/class-notifications.php:1903
+#: includes/workflow/class-notifications.php:1907
 #, php-format
 msgid "%1$s this week: %2$s"
 msgstr "%1$s deze week: %2$s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1919
+#: includes/workflow/class-notifications.php:1923
 #, php-format
 msgid "Re: your message to %s"
 msgstr "Re: je bericht aan %s"
 
 #. translators: 1: sender name, 2: listing title
-#: includes/workflow/class-notifications.php:1922
+#: includes/workflow/class-notifications.php:1926
 #, php-format
 msgid "New message from %1$s about %2$s"
 msgstr "Nieuw bericht van %1$s over %2$s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1927
+#: includes/workflow/class-notifications.php:1931
 #, php-format
 msgid "New listing submitted: %s"
 msgstr "Nieuwe vermelding ingediend: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1929
+#: includes/workflow/class-notifications.php:1933
 #, php-format
 msgid "Your listing has been approved: %s"
 msgstr "Je vermelding is goedgekeurd: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1931
+#: includes/workflow/class-notifications.php:1935
 #, php-format
 msgid "Your listing needs changes: %s"
 msgstr "Je vermelding heeft wijzigingen nodig: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1933
+#: includes/workflow/class-notifications.php:1937
 #, php-format
 msgid "Your listing has expired: %s"
 msgstr "Je vermelding is verlopen: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1936
+#: includes/workflow/class-notifications.php:1940
 #, php-format
 msgid "Your listing expires tomorrow: %s"
 msgstr "Je vermelding verloopt morgen: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1944
+#: includes/workflow/class-notifications.php:1948
 #, php-format
 msgid "Your listing has been renewed: %s"
 msgstr "Je vermelding is vernieuwd: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1946
+#: includes/workflow/class-notifications.php:1950
 #, php-format
 msgid "New listing needs review: %s"
 msgstr "Nieuwe vermelding moet worden beoordeeld: %s"
 
 #. translators: 1: listing title, 2: number of reports on it
-#: includes/workflow/class-notifications.php:1953
+#: includes/workflow/class-notifications.php:1957
 #, php-format
 msgid "Listing reported %2$d times: %1$s"
 msgstr "Vermelding %2$d keer gemeld: %1$s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1958
+#: includes/workflow/class-notifications.php:1962
 #, php-format
 msgid "Listing reported: %s"
 msgstr "Vermelding gemeld: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1960
+#: includes/workflow/class-notifications.php:1964
 #, php-format
 msgid "New review on %s"
 msgstr "Nieuwe beoordeling op %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1962
+#: includes/workflow/class-notifications.php:1966
 #, php-format
 msgid "Owner replied to your review on %s"
 msgstr "Eigenaar antwoordde op je beoordeling op %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1970
+#: includes/workflow/class-notifications.php:1974
 #, php-format
 msgid "New claim request for: %s"
 msgstr "Nieuw claimverzoek voor: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1972
+#: includes/workflow/class-notifications.php:1976
 #, php-format
 msgid "Your claim has been approved: %s"
 msgstr "Je opeising is goedgekeurd: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1974
+#: includes/workflow/class-notifications.php:1978
 #, php-format
 msgid "Your claim was not approved: %s"
 msgstr "Je opeising is niet goedgekeurd: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1976
+#: includes/workflow/class-notifications.php:1980
 #, php-format
 msgid "Finish your listing: %s"
 msgstr "Maak je vermelding af: %s"
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1978
+#: includes/workflow/class-notifications.php:1982
 #, php-format
 msgid "You have reviews waiting for a reply on %s"
 msgstr "Je hebt beoordelingen die wachten op antwoord op %s"
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:1980
+#: includes/workflow/class-notifications.php:1984
 #, php-format
 msgid "Verify your email to publish your listing on %s"
 msgstr "Verifieer je e-mail om je vermelding op %s te publiceren"
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:1985
+#: includes/workflow/class-notifications.php:1989
 #, php-format
 msgid "Notification from %s"
 msgstr "Melding van %s"
@@ -15711,7 +15718,7 @@ msgstr "Melding van %s"
 #. translators: %s: author display name
 #. translators: %s: reviewer display name
 #. translators: %s: listing owner display name
-#: includes/workflow/class-notifications.php:2050
+#: includes/workflow/class-notifications.php:2054
 #: templates/emails/claim-approved.php:31
 #: templates/emails/claim-rejected.php:30
 #: templates/emails/draft-reminder.php:30 templates/emails/lead-reply.php:27
@@ -15729,7 +15736,7 @@ msgid "Hi %s,"
 msgstr "Hallo %s,"
 
 #. translators: 1: site name, 2: site URL
-#: includes/workflow/class-notifications.php:2127
+#: includes/workflow/class-notifications.php:2131
 #, php-format
 msgid "This email was sent by %1$s."
 msgstr "Dit e-mailbericht is verzonden door %1$s."
@@ -16983,11 +16990,9 @@ msgstr "Of antwoord vanuit je eigen e-mail"
 #: templates/blocks/user-dashboard/tab-leads.php:94
 #, php-format
 msgid ""
-"%s sees your name and your listing, not your email address. When they answer,"
-" it comes to your email."
+"Their answer comes straight to your email, so %s will see your email address."
 msgstr ""
-"%s ziet je naam en je vermelding, niet je e-mailadres. Een reactie komt "
-"binnen op je e-mail."
+"Het antwoord komt rechtstreeks in je e-mail, dus %s ziet je e-mailadres."
 
 #: templates/blocks/user-dashboard/tab-leads.php:109
 msgid "Leads pages"

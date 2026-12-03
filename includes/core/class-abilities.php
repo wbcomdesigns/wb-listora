@@ -195,7 +195,7 @@ class Abilities {
 	 * @return bool
 	 */
 	private static function is_mcp_public( string $name, bool $read ): bool {
-		$private    = array( 'get-settings', 'get-notification-log', 'get-billing-details', 'list-webhooks', 'list-webhook-deliveries', 'get-audit-log', 'get-receipt' );
+		$private    = array( 'get-settings', 'get-notification-log', 'get-billing-details', 'list-webhooks', 'list-webhook-deliveries', 'get-audit-log', 'get-receipt', 'get-coupon-usage', 'list-moderators' ); // The last two return member emails.
 		$moderation = array( 'moderate-listings', 'decide-claim', 'update-review', 'delete-review', 'clear-listing-reports', 'suspend-member', 'reinstate-member' );
 		$public     = $read ? ! in_array( $name, $private, true ) : in_array( $name, $moderation, true );
 

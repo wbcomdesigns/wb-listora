@@ -76,8 +76,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_rejected_in_space` | action | int $listing, int $space_id, int $actor_id | `includes/rest/class-space-listings-controller.php:491` | - |
 | `wb_listora_listing_removed_from_space` | action | int $listing, int $space_id, int $actor_id, string $prior_status, string $context | `includes/rest/class-space-listings-controller.php:475` | - |
 | `wb_listora_listing_renewed` | action | int $post_id | `includes/rest/class-listings-controller.php:2225` | - |
-| `wb_listora_listing_report_notify_interval` | filter | int | `includes/workflow/class-notifications.php:1130` | - |
-| `wb_listora_listing_report_recipients` | filter | array | `includes/workflow/class-notifications.php:1176` | - |
+| `wb_listora_listing_report_notify_interval` | filter | int | `includes/workflow/class-notifications.php:1134` | - |
+| `wb_listora_listing_report_recipients` | filter | array | `includes/workflow/class-notifications.php:1180` | - |
 | `wb_listora_listing_reported` | action | int $listing_id, array $report, int $count | `includes/rest/class-listings-controller.php:1496` | `wb-listora` |
 | `wb_listora_listing_reports_cleared` | action | mixed $post_id | `includes/admin/class-report-metabox.php:202` | - |
 | `wb_listora_listing_status_changed` | action | WP_Post\|int $post->ID, mixed($new) $new, mixed($old) $old | `includes/search/class-search-indexer.php:775` | `wb-listora`, `wb-listora-pro` |
@@ -244,22 +244,22 @@ hooks have proven wiring before you rely on one.
 |---|---|---|---|---|
 | `wb_listora_account_deletion_reassign_user_id` | filter | _(none)_ | `includes/privacy/class-account-manager.php:798` | - |
 | `wb_listora_after_bulk_moderate` | action | string $action, array $ok, array $failed | `includes/rest/class-listings-controller.php:614` | - |
-| `wb_listora_blocked_member_capabilities` | filter | _(none)_ | `includes/core/class-member-suspension.php:397` | - |
-| `wb_listora_blocked_member_route_allowed` | filter | _(none)_ | `includes/core/class-member-suspension.php:365` | - |
+| `wb_listora_blocked_member_capabilities` | filter | _(none)_ | `includes/core/class-member-suspension.php:398` | - |
+| `wb_listora_blocked_member_route_allowed` | filter | _(none)_ | `includes/core/class-member-suspension.php:366` | - |
 | `wb_listora_blocked_members` | filter | $ids, $user_id | `includes/core/class-member-blocks.php:71` | - |
 | `wb_listora_can_moderate_members` | filter | _(none)_ | `includes/admin/class-user-moderation.php:72` | - |
 | `wb_listora_captcha_bypass` | filter | mixed($bypass) $bypass, mixed($provider) $provider | `includes/class-captcha.php:160` | - |
-| `wb_listora_is_member_suspended` | filter | _(none)_ | `includes/core/class-member-suspension.php:87` | - |
+| `wb_listora_is_member_suspended` | filter | _(none)_ | `includes/core/class-member-suspension.php:88` | - |
 | `wb_listora_member_blocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:214` | - |
 | `wb_listora_member_can_feature` | filter | bool $allowed, int $listing_id, int $user_id | `includes/query-helpers.php:245` | - |
 | `wb_listora_member_notification_events` | filter | array $events | `includes/rest/class-dashboard-controller.php:64` | `wb-listora-pro` |
 | `wb_listora_member_profile_url` | filter | mixed $user_profile_url, mixed $user_id, mixed $review_data, mixed $row, mixed $user | `includes/rest/class-reviews-controller.php:413` | `wb-listora-pro` |
-| `wb_listora_member_suspended` | action | _(none)_ | `includes/core/class-member-suspension.php:231` | - |
+| `wb_listora_member_suspended` | action | _(none)_ | `includes/core/class-member-suspension.php:232` | - |
 | `wb_listora_member_unblocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:250` | - |
-| `wb_listora_member_unsuspended` | action | _(none)_ | `includes/core/class-member-suspension.php:259` | - |
+| `wb_listora_member_unsuspended` | action | _(none)_ | `includes/core/class-member-suspension.php:260` | - |
 | `wb_listora_rate_limit_ip_counts_members` | filter | bool $count, string $action, int $user_id | `includes/class-rate-limiter.php:297` | - |
 | `wb_listora_type_moderation` | filter | string $value, Listing_Type $type | `includes/core/class-listing-type.php:421` | - |
-| `wb_listora_user_can_act` | filter | bool $allowed, int $user_id | `includes/core/class-member-suspension.php:156` | - |
+| `wb_listora_user_can_act` | filter | bool $allowed, int $user_id | `includes/core/class-member-suspension.php:157` | - |
 | `wb_listora_user_can_moderate_space` | filter | bool $can, int $space_id, int $user_id | `includes/rest/class-space-listings-controller.php:208` | `BuddyNext Pro` |
 | `wb_listora_user_can_view_space` | filter | bool $can, int $space_id, int $user_id | `includes/rest/class-space-listings-controller.php:198` | `BuddyNext Pro` |
 | `wb_listora_user_is_space_member` | filter | bool, int, int | `includes/rest/class-space-listings-controller.php:182` | - |
@@ -270,26 +270,26 @@ hooks have proven wiring before you rely on one.
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
 | `wb_listora_after_email_verified` | action | int $post_id, mixed($new_status) $new_status | `includes/admin/class-listing-columns.php:833` | - |
-| `wb_listora_contact_form_email_headers` | filter | array $headers, WP_Post $post | `includes/workflow/class-notifications.php:1703` | - |
+| `wb_listora_contact_form_email_headers` | filter | array $headers, WP_Post $post | `includes/workflow/class-notifications.php:1707` | - |
 | `wb_listora_email_change_confirmed` | action | int $user_id, string $new_email | `includes/auth/class-email-change.php:194` | - |
-| `wb_listora_email_content` | filter | mixed($body) $body, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1641` | - |
-| `wb_listora_email_content_{$event}` | filter | mixed $body, mixed $event, mixed $vars, mixed $to, mixed $headers | `includes/workflow/class-notifications.php:1651` | - |
-| `wb_listora_email_footer_text` | filter | string, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1611` | - |
-| `wb_listora_email_from_address` | filter | mixed, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1675` | - |
-| `wb_listora_email_from_name` | filter | mixed($site_name) $site_name, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1667` | - |
-| `wb_listora_email_headers` | filter | mixed($headers) $headers, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1709` | - |
-| `wb_listora_email_logo_url` | filter | string, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1600` | - |
-| `wb_listora_email_palette` | filter | array | `includes/workflow/class-notifications.php:1825` | - |
-| `wb_listora_email_subject` | filter | mixed($subject) $subject, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1621` | - |
-| `wb_listora_email_subject_{$event}` | filter | mixed $subject, mixed $event, mixed $vars, mixed $body | `includes/workflow/class-notifications.php:1632` | - |
+| `wb_listora_email_content` | filter | mixed($body) $body, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1645` | - |
+| `wb_listora_email_content_{$event}` | filter | mixed $body, mixed $event, mixed $vars, mixed $to, mixed $headers | `includes/workflow/class-notifications.php:1655` | - |
+| `wb_listora_email_footer_text` | filter | string, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1615` | - |
+| `wb_listora_email_from_address` | filter | mixed, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1679` | - |
+| `wb_listora_email_from_name` | filter | mixed($site_name) $site_name, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1671` | - |
+| `wb_listora_email_headers` | filter | mixed($headers) $headers, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1713` | - |
+| `wb_listora_email_logo_url` | filter | string, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1604` | - |
+| `wb_listora_email_palette` | filter | array | `includes/workflow/class-notifications.php:1829` | - |
+| `wb_listora_email_subject` | filter | mixed($subject) $subject, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1625` | - |
+| `wb_listora_email_subject_{$event}` | filter | mixed $subject, mixed $event, mixed $vars, mixed $body | `includes/workflow/class-notifications.php:1636` | - |
 | `wb_listora_notification_created` | action | int $recipient_id, string $type, array $data | `includes/workflow/class-suite-notifications.php:203` | - |
 | `wb_listora_notification_events` | filter | array $map | `includes/admin/class-email-templates-page.php:436` | `wb-listora-pro` |
 | `wb_listora_notification_log_enabled` | filter | bool | `includes/rest/class-settings-controller.php:326` | - |
-| `wb_listora_notification_preview` | filter | array\|null $preview, string $event_key | `includes/workflow/class-notifications.php:1452` | `wb-listora-pro` |
-| `wb_listora_notification_recipients` | filter | mixed($to) $to, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1656` | - |
-| `wb_listora_notification_skipped` | action | mixed($event_key) $event_key, string, mixed($context) $context | `includes/workflow/class-notifications.php:1211` | - |
-| `wb_listora_send_notification` | filter | bool, mixed($event) $event, mixed($vars) $vars, string($to) $to | `includes/workflow/class-notifications.php:1486` | `wb-listora-pro` |
-| `wb_listora_should_send_notification` | filter | _(none)_ | `includes/workflow/class-notifications.php:1236` | - |
+| `wb_listora_notification_preview` | filter | array\|null $preview, string $event_key | `includes/workflow/class-notifications.php:1456` | `wb-listora-pro` |
+| `wb_listora_notification_recipients` | filter | mixed($to) $to, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1660` | - |
+| `wb_listora_notification_skipped` | action | mixed($event_key) $event_key, string, mixed($context) $context | `includes/workflow/class-notifications.php:1215` | - |
+| `wb_listora_send_notification` | filter | bool, mixed($event) $event, mixed($vars) $vars, string($to) $to | `includes/workflow/class-notifications.php:1490` | `wb-listora-pro` |
+| `wb_listora_should_send_notification` | filter | _(none)_ | `includes/workflow/class-notifications.php:1240` | - |
 | `wb_listora_webhook_secret` | filter | string $default, array $context | `includes/admin/class-credits-settings-tab.php:57` | `wb-listora-pro` |
 
 ### Admin & Settings (19)
@@ -465,7 +465,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_late_print_script_modules` | filter | _(none)_ | `includes/class-plugin.php:920` | - |
 | `wb_listora_layered_style_bases` | filter | string[] $bases | `includes/core/class-theme-defenses.php:230` | `wb-listora-pro` |
 | `wb_listora_lead_recorded` | action | int $listing_id | `includes/features/class-analytics-lite.php:132` | - |
-| `wb_listora_lead_replied` | action | _(none)_ | `includes/core/class-leads.php:335` | - |
+| `wb_listora_lead_replied` | action | _(none)_ | `includes/core/class-leads.php:344` | - |
 | `wb_listora_login_url` | filter | string $url | `includes/query-helpers.php:269` | - |
 | `wb_listora_max_hours_slots` | filter | int 3 | `includes/search/class-search-indexer.php:750` | - |
 | `wb_listora_migrated_hours_unreadable` | action | int $post_id, mixed $value, string $source_slug | `includes/import-export/class-migration-base.php:502` | - |
@@ -498,7 +498,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_save_features_extra` | action | array $input | `includes/admin/class-features-settings-tab.php:301` | `wb-listora-pro` |
 | `wb_listora_schema_data` | filter | array\|mixed $data, int $this->post_id | `includes/schema/class-schema-generator.php:205` | - |
 | `wb_listora_schema_types` | filter | string[] $types | `includes/admin/class-type-editor.php:141` | - |
-| `wb_listora_send_lead_reply` | filter | _(none)_ | `includes/core/class-leads.php:309` | - |
+| `wb_listora_send_lead_reply` | filter | _(none)_ | `includes/core/class-leads.php:318` | - |
 | `wb_listora_seo_plugin_active` | filter | bool $active | `includes/class-features.php:321` | - |
 | `wb_listora_services_enabled` | filter | bool $enabled, int $listing_id | `includes/core/class-services.php:73` | - |
 | `wb_listora_show_basic_csv_import` | filter | bool $show | `includes/admin/class-import-export-tabs.php:126` | `wb-listora-pro` |

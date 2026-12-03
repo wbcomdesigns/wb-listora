@@ -289,6 +289,15 @@ class Leads {
 
 		// A reply is email from this site to an address a visitor typed. Site managers are trusted.
 		if ( ! user_can( $user_id, 'manage_listora_settings' ) ) {
+			// Writing to yourself through your own listing is not a conversation.
+			if ( (int) ( $lead['sender_id'] ?? 0 ) === $user_id ) {
+				return new \WP_Error( 'listora_lead_reply_own', __( 'This message was sent from your own account, so it cannot be replied to here.', 'wb-listora' ), array( 'status' => 403 ) );
+			}
+			$spam = \WBListora\Anti_Spam::check_member_text( 'lead_reply', '', $reply );
+			if ( is_wp_error( $spam ) ) {
+				return $spam;
+			}
+
 			$limit = \WBListora\Rate_Limiter::check_target( 'lead_reply_address', (string) $lead['email'], $user_id );
 			$limit = is_wp_error( $limit ) ? $limit : \WBListora\Rate_Limiter::check( 'lead_reply', $user_id );
 			if ( is_wp_error( $limit ) ) {

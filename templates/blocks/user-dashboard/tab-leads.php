@@ -91,7 +91,7 @@ defined( 'ABSPATH' ) || exit;
 							<a class="listora-btn listora-btn--text listora-btn--sm" href="<?php echo esc_url( 'mailto:' . $lead['email'] . '?subject=' . rawurlencode( sprintf( /* translators: %s: listing title */ __( 'Re: %s', 'wb-listora' ), $lead['listing_title'] ) ) ); ?>"><?php esc_html_e( 'Or reply from your own email', 'wb-listora' ); ?></a>
 						</div>
 						<?php /* translators: %s: visitor name. */ ?>
-						<p class="listora-dashboard__lead-note"><?php echo esc_html( sprintf( __( '%s sees your name and your listing, not your email address. When they answer, it comes to your email.', 'wb-listora' ), $lead['name'] ) ); ?></p>
+						<p class="listora-dashboard__lead-note"><?php echo esc_html( sprintf( __( 'Their answer comes straight to your email, so %s will see your email address.', 'wb-listora' ), $lead['name'] ) ); ?></p>
 					</form>
 				</details>
 			</div>
