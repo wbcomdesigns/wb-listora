@@ -861,53 +861,25 @@ class Settings_Controller extends WP_REST_Controller {
 		}
 
 		$imported = $body['settings'];
-		$defaults = wb_listora_get_default_settings();
 		$stored   = (array) get_option( 'wb_listora_settings', array() );
-		$choices  = \WBListora\Admin\Settings_Page::allowed_choices();
-		// Start from what the site has: the file changes what it includes and nothing else.
-		$clean = $stored;
 
-		// Only import keys that exist in defaults (type-safe).
-		foreach ( $defaults as $key => $default ) {
-			if ( ! array_key_exists( $key, $imported ) ) {
-				$clean[ $key ] = $stored[ $key ] ?? $default;
-				continue;
-			}
-
-			$value = $imported[ $key ];
-
-			if ( isset( $choices[ $key ] ) ) {
-				$clean[ $key ] = \WBListora\Admin\Settings_Page::choice( $value, $choices[ $key ], $stored[ $key ] ?? null, $default );
-			} elseif ( is_bool( $default ) ) {
-				$clean[ $key ] = (bool) $value;
-			} elseif ( is_int( $default ) ) {
-				$clean[ $key ] = (int) $value;
-			} elseif ( is_float( $default ) ) {
-				$clean[ $key ] = (float) $value;
-			} elseif ( 'map_tile_url' === $key ) {
-				// Same tile-template rules as the settings screen: keep the
-				// {z}/{x}/{y} placeholders, reject a non-http(s) scheme.
-				$clean[ $key ] = wb_listora_sanitize_tile_url( $value );
-			} else {
-				$clean[ $key ] = sanitize_text_field( (string) $value );
+		// A file may hold part of a group of switches; the rest of the group stays.
+		foreach ( array( 'reviews', 'notifications' ) as $group ) {
+			if ( isset( $imported[ $group ], $stored[ $group ] ) && is_array( $imported[ $group ] ) ) {
+				$imported[ $group ] = array_merge( (array) $stored[ $group ], $imported[ $group ] );
 			}
 		}
 
-		// Import nested arrays (notifications, reviews) if present.
-		if ( isset( $imported['notifications'] ) && is_array( $imported['notifications'] ) ) {
-			$clean['notifications'] = array_map( 'absint', $imported['notifications'] );
-		}
-
-		if ( isset( $imported['reviews'] ) && is_array( $imported['reviews'] ) ) {
-			$clean['reviews'] = array(
-				'auto_approve'    => ! empty( $imported['reviews']['auto_approve'] ),
-				'min_length'      => isset( $imported['reviews']['min_length'] ) ? absint( $imported['reviews']['min_length'] ) : 20,
-				'allow_reply'     => ! empty( $imported['reviews']['allow_reply'] ),
-			);
-		}
+		// The one sanitizer the settings screen and PUT /settings use: it starts from the stored
+		// option, so the file changes what it includes and nothing else.
+		$clean = \WBListora\Admin\Settings_Page::sanitize( $imported );
 
 		// autoload=false — see update_settings(); never read on the public front end.
 		update_option( 'wb_listora_settings', $clean, false );
+
+		if ( isset( $imported['listing_slug'] ) || isset( $imported['category_slug'] ) ) {
+			flush_rewrite_rules();
+		}
 
 		return new WP_REST_Response(
 			array(

@@ -38,4 +38,38 @@ class SettingsImportKeepsTest extends WP_UnitTestCase {
 		$this->assertSame( 'auto_approve', $saved['moderation'] );
 		$this->assertSame( array( 'facebook' ), $saved['social_platforms'] );
 	}
+
+	public function test_importing_an_export_changes_nothing() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		update_option(
+			'wb_listora_settings',
+			array(
+				'listing_limits_per_role' => array(
+					'subscriber' => 3,
+					'author'     => -1,
+				),
+				'map_tile_attribution'    => '<a href="https://osm.org">OSM</a>',
+				'reviews'                 => array(
+					'auto_approve'    => false,
+					'min_length'      => 25,
+					'allow_reply'     => true,
+					'one_per_listing' => true,
+				),
+				'social_platforms'        => array( 'facebook' ),
+				'submission_roles'        => array( 'administrator', 'author', 'editor' ),
+			)
+		);
+		$before = get_option( 'wb_listora_settings' );
+		$file   = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/export' ) )->get_data();
+
+		$request = new WP_REST_Request( 'POST', '/listora/v1/settings/import' );
+		$request->set_header( 'content-type', 'application/json' );
+		$request->set_body( wp_json_encode( $file ) );
+		$this->assertSame( 200, rest_do_request( $request )->get_status() );
+
+		$after = get_option( 'wb_listora_settings' );
+		foreach ( $before as $key => $value ) {
+			$this->assertEquals( $value, $after[ $key ], $key );
+		}
+	}
 }

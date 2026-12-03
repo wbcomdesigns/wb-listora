@@ -314,10 +314,13 @@ class Settings_Page {
 
 		if ( isset( $input['reviews'] ) && is_array( $input['reviews'] ) ) {
 			$reviews_raw          = $input['reviews'];
-			$sanitized['reviews'] = array(
-				'auto_approve' => ! empty( $reviews_raw['auto_approve'] ),
-				'min_length'   => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
-				'allow_reply'  => ! empty( $reviews_raw['allow_reply'] ),
+			$sanitized['reviews'] = array_merge(
+				(array) ( $old['reviews'] ?? array() ),
+				array(
+					'auto_approve' => ! empty( $reviews_raw['auto_approve'] ),
+					'min_length'   => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
+					'allow_reply'  => ! empty( $reviews_raw['allow_reply'] ),
+				)
 			);
 		} elseif ( isset( $old['reviews'] ) ) {
 			$sanitized['reviews'] = $old['reviews'];
