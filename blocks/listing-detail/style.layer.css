@@ -2172,7 +2172,7 @@
 .listora-detail__more-menu {
 	position: absolute;
 	inset-block-start: calc(100% + var(--listora-space-1));
-	inset-inline-end: 0;
+	inset-inline-start: 0;
 	z-index: 30;
 	display: flex;
 	flex-direction: column;
@@ -2183,6 +2183,21 @@
 	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-lg);
 	box-shadow: var(--listora-shadow-lg);
+}
+
+/* Where the row wraps, More can sit at either edge: hang the menu from the whole row so it stays on screen. */
+@media (max-width: 900px) {
+	.listora-detail__actions {
+		position: relative;
+	}
+
+	.listora-detail__more.listora-detail__more {
+		position: static;
+	}
+
+	.listora-detail__more-menu {
+		inset-inline: 0;
+	}
 }
 
 .listora-detail__more-menu .listora-btn.listora-btn {
