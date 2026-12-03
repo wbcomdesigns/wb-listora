@@ -20,7 +20,7 @@ themes: [reign, buddyx-pro, one block theme]
 
 ### 1. A member with something waiting
 - **Action**: as {owner} open the dashboard Overview.
-- **Expect**: Next steps, the five tiles, the limit box when a limit applies, then **Your listings** (up to 3, newest first: status, type, rating, expiry, Edit, View for published) and **Latest reviews** (up to 3 approved reviews on their listings, Reply only where unanswered and replies are on). Each has **View all**.
+- **Expect**: Next steps, the five tiles, the limit box when a limit applies, then **Your listings** (up to 3, newest first: status, type, rating, expiry, Edit, View for published) and **Latest reviews** (up to 3 approved reviews on their listings, Reply only where unanswered and replies are on). Each has **View all**. **Reply** lands on that review in the Reviews tab with its box open and focused.
 
 ### 2. Nothing waiting
 - **Action**: as {quiet}.

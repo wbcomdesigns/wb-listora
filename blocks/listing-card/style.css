@@ -33,7 +33,7 @@
 
 /* Staggered entrance animation — set --card-index from parent grid */
 .listora-card[style*="--card-index"] {
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--card-index, 0) * 40ms);
 }
 

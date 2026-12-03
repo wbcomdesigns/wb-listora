@@ -19,7 +19,7 @@ if ( $recent_listings ) :
 <section class="listora-dashboard__recent" aria-labelledby="listora-recent-listings">
 	<div class="listora-dashboard__recent-head">
 		<h2 id="listora-recent-listings" class="listora-dashboard__section-title"><?php esc_html_e( 'Your listings', 'wb-listora' ); ?></h2>
-		<a href="<?php echo esc_url( wb_listora_get_dashboard_url( 'listings' ) ); ?>"><?php esc_html_e( 'View all', 'wb-listora' ); ?></a>
+		<a href="<?php echo esc_url( add_query_arg( 'tab', 'listings', wb_listora_get_dashboard_url() ) ); ?>"><?php esc_html_e( 'View all', 'wb-listora' ); ?></a>
 	</div>
 	<div class="listora-dashboard__listing-list">
 		<?php
@@ -96,7 +96,7 @@ if ( $recent_reviews ) :
 <section class="listora-dashboard__recent" aria-labelledby="listora-recent-reviews">
 	<div class="listora-dashboard__recent-head">
 		<h2 id="listora-recent-reviews" class="listora-dashboard__section-title"><?php esc_html_e( 'Latest reviews', 'wb-listora' ); ?></h2>
-		<a href="<?php echo esc_url( wb_listora_get_dashboard_url( 'reviews' ) ); ?>"><?php esc_html_e( 'View all', 'wb-listora' ); ?></a>
+		<a href="<?php echo esc_url( add_query_arg( 'tab', 'reviews', wb_listora_get_dashboard_url() ) ); ?>"><?php esc_html_e( 'View all', 'wb-listora' ); ?></a>
 	</div>
 	<div class="listora-dashboard__review-list">
 		<?php foreach ( $recent_reviews as $review ) : ?>
@@ -110,7 +110,17 @@ if ( $recent_reviews ) :
 					<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
 				</div>
 				<?php if ( wb_listora_review_replies_enabled() && empty( $review['owner_reply'] ) ) : ?>
-				<a class="listora-btn listora-btn--text listora-btn--sm" href="<?php echo esc_url( wb_listora_get_dashboard_url( 'reviews' ) ); ?>"><?php esc_html_e( 'Reply', 'wb-listora' ); ?></a>
+				<?php
+				// Lands on this review with its reply box open.
+				$reply_url = add_query_arg(
+					array(
+						'tab'   => 'reviews',
+						'reply' => (int) $review['id'],
+					),
+					wb_listora_get_dashboard_url()
+				) . '#listora-review-' . (int) $review['id'];
+				?>
+				<a class="listora-btn listora-btn--text listora-btn--sm" href="<?php echo esc_url( $reply_url ); ?>"><?php esc_html_e( 'Reply', 'wb-listora' ); ?></a>
 				<?php endif; ?>
 			</div>
 			<p class="listora-dashboard__review-content"><?php echo esc_html( wp_trim_words( $review['content'], 30 ) ); ?></p>

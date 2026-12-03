@@ -22,6 +22,8 @@ $view_data = $view_data ?? get_defined_vars();
 // and inline form are suppressed; any already-published owner reply still
 // displays (it is existing public content, not a new write affordance).
 $listora_allow_reply = wb_listora_review_replies_enabled();
+// "Reply" on the Overview opens that review's form.
+$listora_open_reply = isset( $_GET['reply'] ) ? absint( $_GET['reply'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter.
 
 // A member sees their own pending and rejected reviews too, so say which are
 // not live. Approved rows carry no label.
@@ -109,14 +111,14 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 			$reply_context = wp_interactivity_data_wp_context(
 				array(
 					'reviewId'        => $review_id,
-					'replyOpen'       => false,
+					'replyOpen'       => $listora_allow_reply && $review_id === $listora_open_reply,
 					'replySubmitting' => false,
 					'replyError'      => '',
 					'replyText'       => isset( $review['owner_reply'] ) ? (string) $review['owner_reply'] : '',
 				)
 			);
 			?>
-	<div class="listora-dashboard__review-row" <?php echo $reply_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by core, attribute already escaped. ?>>
+	<div class="listora-dashboard__review-row" id="listora-review-<?php echo (int) $review_id; ?>" <?php echo $reply_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by core, attribute already escaped. ?>>
 		<div class="listora-dashboard__review-header">
 			<div class="listora-dashboard__review-meta">
 			<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>

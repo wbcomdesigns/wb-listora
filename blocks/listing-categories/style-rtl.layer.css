@@ -166,7 +166,7 @@
 
 /* Staggered entrance */
 .listora-categories__card {
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--cat-index, 0) * 50ms);
 }
 
