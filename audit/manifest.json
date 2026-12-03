@@ -8692,6 +8692,11 @@
   "hooks_fired_count": 416,
   "static_utilities": [
     {
+      "class": "(option) wb_listora_featured_until_utc",
+      "entry": "includes/db/class-migrator.php migrate_1_9_1_24()",
+      "purpose": "2.1.3 (owner approved): claimed inside the conversion transaction so featured-until moves to real UTC exactly once. Removed on uninstall."
+    },
+    {
       "class": "(global) time helpers",
       "entry": "wb_listora_date_label(), wb_listora_wall_date(), wb_listora_display_timezone(), wb_listora_site_date(), wb_listora_datetime_format()",
       "purpose": "2.1.3: every shown time goes through these. Wall dates (typed local dates and hours) are never converted. Filter wb_listora_display_timezone."
