@@ -2,20 +2,10 @@
 /**
  * Email template: weekly summary for a listing owner.
  *
- * Variables available:
- *   $owner_name      (string) Owner's display name.
- *   $listing_title   (string) Listing title when the owner has one listing, else ''.
- *   $listing_count   (int)    Published listings summarised.
- *   $period_label    (string) "Nov 24 to Nov 30, 2026".
- *   $views, $clicks, $leads (int[]) [this week, last week].
- *   $waiting_count   (int)    Leads this week still waiting for a reply.
- *   $waiting_name    (string) Newest waiting lead's name ('' when none).
- *   $waiting_message (string) Its message, trimmed.
- *   $review_count    (int)    New approved reviews this week.
- *   $review_avg      (float)  Their average rating.
- *   $photos          (int|null) Photos on the listing (single listing only).
- *   $dashboard_url   (string) Dashboard (Leads tab when a lead is waiting).
- *   $site_name, $site_url, $colors, $variant, $is_marketing, $unsubscribe_url, $logo_url, $footer_text
+ * Variables: $owner_name, $period_label, $listing_title ('' with several listings), $listing_count,
+ * $views, $clicks, $leads (int[] this and last week), $waiting_count, $waiting_name,
+ * $waiting_message, $review_count, $review_avg, $photos (int|null), $dashboard_url,
+ * $site_name, $site_url, $colors, $variant, $is_marketing, $unsubscribe_url, $logo_url, $footer_text.
  *
  * Override via: {theme}/wb-listora/emails/weekly-summary.php
  *

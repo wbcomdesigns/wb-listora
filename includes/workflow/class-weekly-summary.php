@@ -7,13 +7,8 @@
  * and new reviews against the week before, plus the newest lead still waiting
  * for a reply. Quiet weeks send nothing.
  *
- * On by default. The site turns it off under Settings > Notifications; a member
- * turns it off on their dashboard Profile tab or with the one-click link in the
- * email (event `weekly_summary`, the usual notification gates).
- *
- * The weekly job only finds the owners with activity and queues them in
- * batches; each batch builds and sends its owners' emails, so a large
- * directory never does the whole run in one request.
+ * On by default; site and member switches use event `weekly_summary`. The weekly job queues owners
+ * with activity in batches, so a large directory never runs in one request.
  *
  * @package WBListora\Workflow
  */
@@ -149,7 +144,8 @@ class Weekly_Summary {
 				update_user_meta( $owner_id, self::SENT_META, $weeks['this_to'] );
 			} catch ( \Throwable $e ) {
 				// Not marked as sent, so a re-run tries this owner again.
-				error_log( sprintf( 'WB Listora weekly summary failed for user %d: %s', $owner_id, $e->getMessage() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the only trace an unattended job leaves.
+				$owner = get_userdata( $owner_id );
+				wb_listora_log_email( 'weekly_summary', $owner ? $owner->user_email : '', __( 'Weekly summary', 'wb-listora' ), false, $e->getMessage() );
 			}
 		}
 	}

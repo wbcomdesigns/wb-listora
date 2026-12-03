@@ -16,32 +16,30 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! function_exists( 'wb_listora_credits_unavailable_text' ) ) {
-	/**
-	 * What a member reads when credits cannot be bought. The dashboard Credits
-	 * tab and the Buy Credits page both print this, so they cannot disagree.
-	 *
-	 * @param string $state Monetization state.
-	 * @return array{title: string, description: string}
-	 */
-	function wb_listora_credits_unavailable_text( string $state ): array {
-		if ( 'needs_gateway' === $state ) {
-			return array(
-				'title'       => __( 'Checkout is unavailable right now', 'wb-listora' ),
-				'description' => __( 'Credits cannot be purchased at the moment. Please try again later.', 'wb-listora' ),
-			);
-		}
-		if ( 'no_packs' === $state || 'ready' === $state ) {
-			return array(
-				'title'       => __( 'Credits are not on sale yet', 'wb-listora' ),
-				'description' => __( 'This site has not put any credit packs on sale. Check back soon.', 'wb-listora' ),
-			);
-		}
+/**
+ * What a member reads when credits cannot be bought. The dashboard Credits
+ * tab and the Buy Credits page both print this, so they cannot disagree.
+ *
+ * @param string $state Monetization state.
+ * @return array{title: string, description: string}
+ */
+function wb_listora_credits_unavailable_text( string $state ): array {
+	if ( 'needs_gateway' === $state ) {
 		return array(
-			'title'       => __( 'Credits are not available', 'wb-listora' ),
-			'description' => __( 'This site does not sell credits.', 'wb-listora' ),
+			'title'       => __( 'Checkout is unavailable right now', 'wb-listora' ),
+			'description' => __( 'Credits cannot be purchased at the moment. Please try again later.', 'wb-listora' ),
 		);
 	}
+	if ( 'no_packs' === $state || 'ready' === $state ) {
+		return array(
+			'title'       => __( 'Credits are not on sale yet', 'wb-listora' ),
+			'description' => __( 'This site has not put any credit packs on sale. Check back soon.', 'wb-listora' ),
+		);
+	}
+	return array(
+		'title'       => __( 'Credits are not available', 'wb-listora' ),
+		'description' => __( 'This site does not sell credits.', 'wb-listora' ),
+	);
 }
 
 if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {

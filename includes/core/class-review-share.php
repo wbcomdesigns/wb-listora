@@ -170,15 +170,12 @@ class Review_Share {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo esc_html( $title ); ?></title>
-<style>
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e1e1e; }
-.card { max-width: 360px; margin: 32px auto; padding: 28px; border: 2px solid #1e1e1e; border-radius: 16px; text-align: center; }
-.card h1 { margin: 0 0 4px; font-size: 22px; }
-.card p { margin: 0 0 16px; font-size: 16px; }
-.card svg { width: 240px; height: 240px; }
-.card small { display: block; margin-top: 12px; font-size: 11px; word-break: break-all; color: #50575e; }
-@media print { .card { margin-top: 0; } }
-</style>
+		<?php
+		// A page of its own with no theme around it: print just this card's styles through core.
+		wp_register_style( 'listora-review-card', false, array(), WB_LISTORA_VERSION );
+		wp_add_inline_style( 'listora-review-card', 'body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e1e1e; } .card { max-width: 360px; margin: 32px auto; padding: 28px; border: 2px solid #1e1e1e; border-radius: 16px; text-align: center; } .card h1 { margin: 0 0 4px; font-size: 22px; } .card p { margin: 0 0 16px; font-size: 16px; } .card svg { width: 240px; height: 240px; } .card small { display: block; margin-top: 12px; font-size: 11px; word-break: break-all; color: #50575e; } @media print { .card { margin-top: 0; } }' );
+		wp_print_styles( 'listora-review-card' );
+		?>
 </head>
 <body>
 <div class="card">
@@ -187,7 +184,7 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Ro
 		<?php echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from integers in qr_svg(). ?>
 	<small><?php echo esc_html( $url ); ?></small>
 </div>
-<script>window.addEventListener( 'load', function () { window.print(); } );</script>
+		<?php wp_print_inline_script_tag( "window.addEventListener( 'load', function () { window.print(); } );" ); ?>
 </body>
 </html>
 		<?php

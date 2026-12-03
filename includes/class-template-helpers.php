@@ -694,7 +694,7 @@ if ( ! function_exists( 'wb_listora_get_purchasable_credit_packs' ) ) {
 				case 'direct':
 					$pack['price_cents'] = (int) ( $map['price_cents'] ?? 0 );
 					if ( $pack['price_cents'] > 0 ) {
-						$pack['gateways']   = $gateways;
+						$pack['gateways'] = $gateways;
 						// Minor units by the currency's own decimals: JPY has none, KWD three.
 						$pack['price']      = \Wbcom\Credits\Money::to_major( $pack['price_cents'], (string) $pack['currency'] );
 						$pack['price_html'] = esc_html( wb_listora_format_currency( $pack['price'], '', false, false ) );
@@ -2385,20 +2385,18 @@ if ( ! function_exists( 'wb_listora_members_blocked' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_is_settings_tab' ) ) {
 
-	/**
-	 * Whether the current request is Settings on the given tab. An action notice shows only on the tab
-	 * where its fix lives, so it does not follow the owner through every other tab. No `tab` means General.
-	 *
-	 * @param string $tab Settings tab id.
-	 * @return bool
-	 */
-	function wb_listora_is_settings_tab( $tab ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
-		$current = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
-		return $tab === $current;
-	}
+/**
+ * Whether the current request is Settings on the given tab. An action notice shows only on the tab
+ * where its fix lives, so it does not follow the owner through every other tab. No `tab` means General.
+ *
+ * @param string $tab Settings tab id.
+ * @return bool
+ */
+function wb_listora_is_settings_tab( $tab ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+	$current = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+	return $tab === $current;
 }
 
 if ( ! function_exists( 'wb_listora_is_admin_screen' ) ) {
@@ -2913,38 +2911,36 @@ if ( ! function_exists( 'wb_listora_automation_payload_user' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_service_price_label' ) ) {
 
-	/**
-	 * A service's price as the member reads it: "From $35", "$35/hr", "Free", "Contact for price".
-	 *
-	 * The one place a service price is worded, so the listing page and the owner's services list agree.
-	 * The amount goes through wb_listora_format_currency(), so symbol, position and precision follow the site currency.
-	 *
-	 * @param array<string, mixed> $service Service row (price, price_type).
-	 * @return string Empty when the service has no price to show.
-	 */
-	function wb_listora_service_price_label( array $service ): string {
-		$type = (string) ( $service['price_type'] ?? 'fixed' );
-		if ( 'free' === $type ) {
-			return __( 'Free', 'wb-listora' );
-		}
-		if ( 'contact' === $type ) {
-			return __( 'Contact for price', 'wb-listora' );
-		}
-		if ( ! isset( $service['price'] ) || '' === $service['price'] ) {
-			return '';
-		}
-
-		$amount = wb_listora_format_currency( (float) $service['price'], '', false, false );
-		if ( 'starting_from' === $type ) {
-			/* translators: %s: price with currency symbol, e.g. $35 */
-			return sprintf( __( 'From %s', 'wb-listora' ), $amount );
-		}
-		if ( 'hourly' === $type ) {
-			/* translators: %s: price with currency symbol, e.g. $35 */
-			return sprintf( __( '%s/hr', 'wb-listora' ), $amount );
-		}
-		return $amount;
+/**
+ * A service's price as the member reads it: "From $35", "$35/hr", "Free", "Contact for price".
+ *
+ * The one place a service price is worded, so the listing page and the owner's services list agree.
+ * The amount goes through wb_listora_format_currency(), so symbol, position and precision follow the site currency.
+ *
+ * @param array<string, mixed> $service Service row (price, price_type).
+ * @return string Empty when the service has no price to show.
+ */
+function wb_listora_service_price_label( array $service ): string {
+	$type = (string) ( $service['price_type'] ?? 'fixed' );
+	if ( 'free' === $type ) {
+		return __( 'Free', 'wb-listora' );
 	}
+	if ( 'contact' === $type ) {
+		return __( 'Contact for price', 'wb-listora' );
+	}
+	if ( ! isset( $service['price'] ) || '' === $service['price'] ) {
+		return '';
+	}
+
+	$amount = wb_listora_format_currency( (float) $service['price'], '', false, false );
+	if ( 'starting_from' === $type ) {
+		/* translators: %s: price with currency symbol, e.g. $35 */
+		return sprintf( __( 'From %s', 'wb-listora' ), $amount );
+	}
+	if ( 'hourly' === $type ) {
+		/* translators: %s: price with currency symbol, e.g. $35 */
+		return sprintf( __( '%s/hr', 'wb-listora' ), $amount );
+	}
+	return $amount;
 }

@@ -226,7 +226,7 @@ class Listing_Type implements Listing_Type_Interface {
 	 *
 	 * @since 2.1.3
 	 *
-	 * @param array         $values Field key => value, plus Field::CATEGORY_SOURCE.
+	 * @param array<string, mixed> $values Field key => value, plus Field::CATEGORY_SOURCE.
 	 * @param string[]|null $only   Check only these keys (an edit that sends some fields), or null for all.
 	 * @return array<string, string> Missing field key => label.
 	 */

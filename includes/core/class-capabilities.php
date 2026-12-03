@@ -357,16 +357,14 @@ class Capabilities {
 	/**
 	 * Any logged-in member may add listings until the owner narrows it.
 	 *
-	 * A community has no "listing author" role: a WooCommerce Customer, a marketplace Vendor or any
-	 * role another plugin adds is a member like the rest. The roles setting below only takes
-	 * over once the owner has changed it (the key is stored). Return false from
-	 * `wb_listora_any_member_can_submit` to keep submission to the ticked roles.
+	 * Roles added by other plugins are members like the rest. The roles setting takes over once the
+	 * owner stores it; `wb_listora_any_member_can_submit` false keeps submission to ticked roles.
 	 *
 	 * @since 2.1.3
 	 *
 	 * @param array<string, bool> $allcaps All the user's capabilities.
 	 * @param string[]            $caps    Required primitive caps.
-	 * @param array               $args    Requested cap and context.
+	 * @param array<int, mixed>   $args    Requested cap and context.
 	 * @param \WP_User            $user    The user being checked.
 	 * @return array<string, bool>
 	 */

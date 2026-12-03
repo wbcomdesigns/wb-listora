@@ -88,6 +88,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | `POST` | `/listora/v1/listings/(?P<id>[\d]+)/contact-form` | Public with the per-listing nonce, or an authenticated app | `WBListora\Contact_Form::handle_submit` | The listing contact form (name, email, optional phone, message). Saves a lead and emails the owner. 3 per sender per hour, 20 per listing per day. |
 | `GET` | `/listora/v1/leads` | Logged in | `WBListora\REST\Leads_Controller::get_items` | Leads the caller's listings received (all leads for `manage_listora_settings`). Filters `listing_id`, `search`, `after`, `before`; `page`, `per_page`; `X-WP-Total` headers. |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | The listing owner or a site manager | `WBListora\REST\Leads_Controller::get_item / delete_item` | Read or delete one lead; 404 for anyone else. |
+| `POST` | `/listora/v1/leads/{id}/reply` | The listing owner or a site manager | `WBListora\REST\Leads_Controller` | Email a reply to the person who wrote (`reply`); Reply-To is the owner. |
 
 ## Reviews (5)
 
@@ -480,6 +481,7 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/listing-types/{slug}` | Public |
 | `GET` | `/listora/v1/leads` | `is_user_logged_in` |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | `item_permission` |
+| `POST` | `/listora/v1/leads/{id}/reply` | `item_permission` |
 | `GET` | `/listora/v1/listing-types/{slug}/categories` | Public |
 | `GET` | `/listora/v1/listing-types/{slug}/fields` | Public |
 | `GET, POST` | `/listora/v1/listings` | `get_items_permissions_check` |

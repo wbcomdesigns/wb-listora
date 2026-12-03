@@ -248,8 +248,8 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 		$props         = Default_Text::walk( $data['props'], false );
 		$data['props'] = $props;
 		$field_groups  = Default_Text::walk( $data['field_groups'] ?? array(), false );
-		$categories   = $data['categories'] ?? array();
-		$features     = $data['features'] ?? array();
+		$categories    = $data['categories'] ?? array();
+		$features      = $data['features'] ?? array();
 
 		// Refuse a bad condition before anything is written: a half-saved type is worse than a refused one.
 		$condition_error = self::validate_conditions( $field_groups );
@@ -647,7 +647,7 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 	 *
 	 * @since 2.1.3
 	 *
-	 * @param array $field_groups Field groups as sent by the editor or REST.
+	 * @param array<int|string, mixed> $field_groups Field groups as sent by the editor or REST.
 	 * @return \WP_Error|null
 	 */
 	public static function validate_conditions( array $field_groups ) {

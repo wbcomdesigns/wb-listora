@@ -1562,7 +1562,7 @@
 		gap: var(--listora-space-2);
 		min-height: 44px;
 		padding-inline: var(--listora-space-4);
-		font-weight: var(--listora-text-weight-semibold, 600);
+		font-weight: var(--listora-weight-semibold);
 		list-style: none;
 		cursor: pointer;
 	}

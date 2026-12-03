@@ -1,20 +1,11 @@
 <?php
 /**
- * Email template: the listing owner's reply to a contact-form message.
+ * Email template: the listing owner's reply to a contact-form message, sent from
+ * "{listing} via {site}" with Reply-To the owner.
  *
- * Sent from "{listing} via {site}"; Reply-To is the owner, so the visitor's
- * answer reaches them directly.
- *
- * Variables available:
- *   $site_name      (string) Site name.
- *   $site_url       (string) Site home URL.
- *   $listing_title  (string) Listing title.
- *   $listing_url    (string) Listing URL.
- *   $sender_name    (string) The visitor who wrote.
- *   $message        (string) What the visitor wrote.
- *   $reply_text     (string) The reply.
- *   $owner_name     (string) Listing owner's display name.
- *   $colors (array), $variant, $is_marketing, $unsubscribe_url, $logo_url, $footer_text
+ * Variables: $site_name, $site_url, $listing_title, $listing_url, $sender_name (the visitor),
+ * $message (what they wrote), $reply_text, $owner_name, $colors, $variant, $is_marketing,
+ * $unsubscribe_url, $logo_url, $footer_text.
  *
  * Override via: {theme}/wb-listora/emails/lead-reply.php
  *

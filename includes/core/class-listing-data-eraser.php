@@ -388,9 +388,7 @@ class Listing_Data_Eraser {
 	/**
 	 * Is this attachment used by anything other than the listing going away?
 	 *
-	 * Looks at post, user and term meta (a plain id, a comma list or a serialized
-	 * list), at content that shows the image, and at options (logo, site icon,
-	 * widgets). Every match errs toward keeping the file.
+	 * Checks post, user and term meta, content and options; any match keeps the file.
 	 *
 	 * Ponytail: the content and meta searches scan; they run only for files that
 	 * passed uploaded_for_listing(), on permanent delete.
