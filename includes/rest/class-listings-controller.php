@@ -665,6 +665,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					: new \WP_Error( 'unfeature_failed', __( 'Could not unfeature this listing.', 'wb-listora' ) );
 
 			case 'trash':
+				if ( (int) get_post_field( 'post_author', $post_id ) !== get_current_user_id() && ! current_user_can( 'delete_post', $post_id ) ) {
+					return new \WP_Error( 'forbidden', __( 'You do not have permission to delete this listing.', 'wb-listora' ) );
+				}
 				$res = wp_trash_post( $post_id );
 				return $res ? true : new \WP_Error( 'trash_failed', __( 'Could not move listing to trash.', 'wb-listora' ) );
 		}
@@ -1161,7 +1164,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			);
 		}
 
-		if ( (int) $post->post_author !== get_current_user_id() && ! current_user_can( $cap ) ) {
+		if ( (int) $post->post_author !== get_current_user_id() && ! current_user_can( $cap, $post->ID ) ) {
 			return new \WP_Error( 'listora_forbidden', $forbidden_msg, array( 'status' => 403 ) );
 		}
 
@@ -1206,7 +1209,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	public function delete_listing_permissions( $request ) {
 		return $this->require_listing_owner(
 			$request,
-			'edit_others_listora_listings',
+			'delete_post', // Moderators and Editors edit others' listings; deleting them stays with whoever wp-admin lets.
 			__( 'You must be logged in to delete a listing.', 'wb-listora' ),
 			__( 'You do not have permission to delete this listing.', 'wb-listora' )
 		);

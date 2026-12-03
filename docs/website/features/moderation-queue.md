@@ -29,7 +29,7 @@ The All Listings admin page now supports bulk actions natively through the stand
 
 The bulk action respects status-transition rules - a listing that cannot legally move to the target status (e.g., already published) is skipped. A summary notice after each bulk action reports how many succeeded and how many were skipped.
 
-The REST equivalent is also available for programmatic use: `POST /listora/v1/listings/bulk-moderate` (approve, reject, feature, unfeature, or trash up to 100 IDs per call).
+The REST equivalent is also available for programmatic use: `POST /listora/v1/listings/bulk-moderate` (approve, reject, feature, unfeature, or trash up to 100 IDs per call). Trashing another member's listing needs permission to delete it, which only administrators have by default; moderators and Editors can approve and reject but not delete.
 
 - The Reviews admin page supports the same row-level operations for reviews.
 - Claims have a single-row workflow (approval triggers post-author transfer, not idempotent in bulk).

@@ -1465,7 +1465,7 @@
       "args_signature": [
         "WP_Post|int $post->post_content"
       ],
-      "where": "includes/rest/class-listings-controller.php:907",
+      "where": "includes/rest/class-listings-controller.php:910",
       "purpose": "Hook for extension",
       "consumed_by": [
         {
@@ -1888,7 +1888,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1359",
+      "where": "includes/rest/class-listings-controller.php:1364",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1900,7 +1900,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1271",
+      "where": "includes/rest/class-listings-controller.php:1276",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2100,7 +2100,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1574",
+      "where": "includes/rest/class-listings-controller.php:1579",
       "purpose": "Fires after a listing is reactivated via REST. Lets Pro re-run validations or reseed expiry/featured state.",
       "consumed_by": []
     },
@@ -2160,7 +2160,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:2207",
+      "where": "includes/rest/class-listings-controller.php:2212",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2823,7 +2823,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1238",
+      "where": "includes/rest/class-listings-controller.php:1243",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -2979,7 +2979,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2113",
+      "where": "includes/rest/class-listings-controller.php:2118",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -4736,7 +4736,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2220",
+      "where": "includes/rest/class-listings-controller.php:2225",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -4778,7 +4778,7 @@
         "array $report",
         "int $count"
       ],
-      "where": "includes/rest/class-listings-controller.php:1491",
+      "where": "includes/rest/class-listings-controller.php:1496",
       "purpose": "Fires after a listing is reported. Free's Notifications listens and emails administrators + moderators (card 10317616906).",
       "consumed_by": [
         "wb-listora"
@@ -4919,7 +4919,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:1263",
+      "where": "includes/rest/class-listings-controller.php:1268",
       "purpose": "Listing trash action",
       "consumed_by": []
     },
@@ -5096,7 +5096,7 @@
       "args_signature": [
         "int"
       ],
-      "where": "includes/rest/class-listings-controller.php:1476",
+      "where": "includes/rest/class-listings-controller.php:1481",
       "purpose": "Cap on reports stored per listing (default 200).",
       "consumed_by": []
     },
@@ -5640,7 +5640,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1950",
+      "where": "includes/rest/class-listings-controller.php:1955",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5653,7 +5653,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1953",
+      "where": "includes/rest/class-listings-controller.php:1958",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5898,7 +5898,7 @@
         "WP_Post|int $post",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1127",
+      "where": "includes/rest/class-listings-controller.php:1132",
       "purpose": "REST API response data",
       "consumed_by": [
         {
