@@ -379,6 +379,21 @@ body.dark-mode {
 	color: var(--listora-fg-muted);
 }
 
+/* On a phone the ratings wrapped unevenly: two even columns, name above its stars. */
+@media (max-width: 600px) {
+	.listora-review-criteria {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--listora-space-2) var(--listora-space-3);
+	}
+
+	.listora-review-criteria__item {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0;
+	}
+}
+
 .listora-rating__count {
 	color: var(--listora-fg-faint);
 	font-size: 0.85em;
