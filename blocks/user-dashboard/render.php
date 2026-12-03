@@ -30,6 +30,8 @@ wp_enqueue_style( 'listora-listing-grid-style' );
 // Login check.
 if ( ! is_user_logged_in() ) {
 	$wrapper_attrs = get_block_wrapper_attributes( array( 'class' => \WBListora\Block_CSS::wrapper_classes( 'dashboard', sanitize_html_class( (string) ( $attributes['uniqueId'] ?? '' ) ), $attributes, 'listora-dashboard--logged-out' ) ) );
+	// Signing in returns to the same tab the link asked for.
+	$listora_return = add_query_arg( rawurlencode_deep( map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ) ), (string) get_permalink() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view parameters carried back to this page.
 	?>
 	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
 		<div class="listora-dashboard__login-prompt">
@@ -38,7 +40,7 @@ if ( ! is_user_logged_in() ) {
 			</svg>
 			<h2><?php esc_html_e( 'My Dashboard', 'wb-listora' ); ?></h2>
 			<p><?php esc_html_e( 'Please log in to view your dashboard.', 'wb-listora' ); ?></p>
-			<a href="<?php echo esc_url( wp_login_url( (string) get_permalink() ) ); ?>" class="listora-btn listora-btn--primary">
+			<a href="<?php echo esc_url( wp_login_url( $listora_return ) ); ?>" class="listora-btn listora-btn--primary">
 				<?php esc_html_e( 'Log In', 'wb-listora' ); ?>
 			</a>
 		</div>

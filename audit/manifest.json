@@ -6812,7 +6812,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/query-helpers.php:288",
+      "where": "includes/query-helpers.php:295",
       "purpose": "Hook for extension",
       "consumed_by": []
     },

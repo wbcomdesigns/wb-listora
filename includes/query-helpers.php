@@ -35,7 +35,14 @@ function wb_listora_public_rating( int $listing_id, float $average, int $count )
  * @return string
  */
 function wb_listora_email_preferences_url(): string {
-	return add_query_arg( 'tab', 'profile', wb_listora_get_dashboard_url() ) . '#listora-notifications';
+	// `section` repeats the anchor because a sign-in redirect keeps the query but drops the anchor.
+	return add_query_arg(
+		array(
+			'tab'     => 'profile',
+			'section' => 'notifications',
+		),
+		wb_listora_get_dashboard_url()
+	) . '#listora-notifications';
 }
 
 /**

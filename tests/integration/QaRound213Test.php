@@ -86,6 +86,16 @@ class QaRound213Test extends WP_UnitTestCase {
 	public function test_email_preference_links_open_email_notifications() {
 		$url = wb_listora_email_preferences_url();
 		$this->assertStringContainsString( 'tab=profile', $url );
+		$this->assertStringContainsString( 'section=notifications', $url );
+
+		wp_set_current_user( 0 );
+		$_GET = array(
+			'tab'     => 'profile',
+			'section' => 'notifications',
+		);
+		$out  = do_blocks( '<!-- wp:listora/user-dashboard /-->' );
+		$_GET = array();
+		$this->assertStringContainsString( rawurlencode( 'tab=profile&section=notifications' ), $out, 'Signing in returns to the linked tab.' );
 		$this->assertStringEndsWith( '#listora-notifications', $url );
 
 		$footer = wb_listora_get_template_html(

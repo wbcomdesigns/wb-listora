@@ -209,7 +209,9 @@ store( 'listora/directory', {
 				},
 				true
 			);
-			const linked = window.location.hash.startsWith( '#listora-' ) && document.getElementById( window.location.hash.slice( 1 ) );
+			const section = new URLSearchParams( window.location.search ).get( 'section' );
+			const target = window.location.hash.startsWith( '#listora-' ) ? window.location.hash.slice( 1 ) : `listora-${ section }`;
+			const linked = document.getElementById( target );
 			if ( linked && linked.classList.contains( 'listora-dashboard__fold' ) ) {
 				linked.open = true;
 				window.setTimeout( () => linked.scrollIntoView( { block: 'start' } ), 300 );
