@@ -2,6 +2,12 @@
 
 All notable changes to the Wbcom Credits SDK are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the SDK follows [Semantic Versioning](https://semver.org/).
 
+## [1.13.6] - December 2026
+
+### Fixed
+
+- **`Credits::gateway_revenue()` counts WooCommerce credit sales.** A WooCommerce or WooCommerce Subscriptions order that granted credits now writes a checkout row (gateway `woocommerce`, the credit lines with tax, dated when paid), and refunds and cancellations reduce it. Orders credited before this release are recorded once, in batches of 50, by a cron event after the upgrade. Hosts must not add these orders to their own total again.
+
 ## [1.13.5] - November 2026
 
 ### Fixed

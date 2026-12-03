@@ -10,6 +10,7 @@
  * @var int   $user_id          Current user ID.
  * @var array $user_reviews     Reviews written by the user.
  * @var array $reviews_received Reviews received on user's listings.
+ * @var array $review_share     "Get more reviews" data per published listing (Review_Share::card_data()).
  * @var array $view_data        Full view data array.
  */
 
@@ -21,6 +22,8 @@ $view_data = $view_data ?? get_defined_vars();
 // and inline form are suppressed; any already-published owner reply still
 // displays (it is existing public content, not a new write affordance).
 $listora_allow_reply = wb_listora_review_replies_enabled();
+// "Reply" on the Overview opens that review's form.
+$listora_open_reply = isset( $_GET['reply'] ) ? absint( $_GET['reply'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter.
 
 // A member sees their own pending and rejected reviews too, so say which are
 // not live. Approved rows carry no label.
@@ -39,12 +42,19 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 ?>
 <div role="tabpanel" id="dash-panel-reviews" aria-labelledby="dash-tab-reviews" class="listora-dashboard__panel" hidden>
 
+	<?php
+	if ( ! empty( $view_data['review_share'] ) ) {
+		wb_listora_get_template( 'blocks/user-dashboard/review-share.php', array( 'review_share' => $view_data['review_share'] ) );
+	}
+	?>
+
 	<?php if ( ! empty( $user_reviews ) ) : ?>
 	<h3 class="listora-dashboard__section-title"><?php esc_html_e( 'Reviews I\'ve Written', 'wb-listora' ); ?></h3>
 	<div class="listora-dashboard__review-list">
 		<?php foreach ( $user_reviews as $review ) : ?>
 	<div class="listora-dashboard__review-row">
 		<div class="listora-dashboard__review-header">
+			<div class="listora-dashboard__review-meta">
 			<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
 			<?php
 			// Link the listing title to the single listing so the reviewer
@@ -62,7 +72,8 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 					<?php echo esc_html( $review['listing_title'] ?: __( 'Deleted listing', 'wb-listora' ) ); ?>
 				<?php endif; ?>
 			</span>
-			<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+			<span class="listora-dashboard__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
+			</div>
 			<?php if ( isset( $review['status'], $listora_review_status_labels[ $review['status'] ] ) ) : ?>
 			<span class="listora-dashboard__status <?php echo esc_attr( $listora_review_status_labels[ $review['status'] ]['class'] ); ?>"><?php echo esc_html( $listora_review_status_labels[ $review['status'] ]['label'] ); ?></span>
 			<?php endif; ?>
@@ -100,14 +111,14 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 			$reply_context = wp_interactivity_data_wp_context(
 				array(
 					'reviewId'        => $review_id,
-					'replyOpen'       => false,
+					'replyOpen'       => $listora_allow_reply && $review_id === $listora_open_reply,
 					'replySubmitting' => false,
 					'replyError'      => '',
 					'replyText'       => isset( $review['owner_reply'] ) ? (string) $review['owner_reply'] : '',
 				)
 			);
 			?>
-	<div class="listora-dashboard__review-row" <?php echo $reply_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by core, attribute already escaped. ?>>
+	<div class="listora-dashboard__review-row" id="listora-review-<?php echo (int) $review_id; ?>" <?php echo $reply_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by core, attribute already escaped. ?>>
 		<div class="listora-dashboard__review-header">
 			<div class="listora-dashboard__review-meta">
 			<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
@@ -124,7 +135,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 					<?php echo esc_html( $review['listing_title'] ); ?>
 				<?php endif; ?>
 			</span>
-			<span class="listora-dashboard__review-date"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $review['created_at'] ) ) ); ?></span>
+			<span class="listora-dashboard__review-date"><?php echo esc_html( wb_listora_date_label( (string) $review['created_at'], '' ) ); ?></span>
 			</div>
 
 				<?php if ( $listora_allow_reply ) : ?>

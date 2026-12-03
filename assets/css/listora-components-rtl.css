@@ -261,6 +261,37 @@
 	border-radius: var(--listora-radius-md);
 }
 
+/* One gap between the fields, the same on a listing page, a sidebar and a theme template. */
+.listora-contact-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-4);
+}
+
+/* Where the form has room: name, email and phone share a row, and Send keeps its own width. */
+.listora-contact-form {
+	container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+	.listora-contact-form__form {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.listora-contact-form__form > * {
+		grid-column: 1 / -1;
+	}
+
+	.listora-contact-form__form > .listora-contact-form__short {
+		grid-column: auto;
+	}
+
+	.listora-contact-form__form > button[type="submit"] {
+		justify-self: start;
+	}
+}
+
 /* The sidebar column's own gap spaces its cards. */
 .listora-detail__sidebar .listora-contact-form {
 	margin-block-start: 0;
@@ -1558,7 +1589,9 @@ body.listora-modal-open {
  * intentional" rather than "broken / empty". Subtle entrance rise
  * fades the surface in over 220ms — respects prefers-reduced-motion. */
 .listora-card--empty {
-	min-height: 280px;
+	/* One height for every empty surface, flat: it is a message, not an object. */
+	min-height: 320px;
+	box-shadow: none;
 	align-items: center;
 	justify-content: center;
 }
@@ -2131,6 +2164,19 @@ body.listora-modal-open {
 	box-shadow: none;
 	min-width: var(--listora-tap-target, 40px);
 	min-height: var(--listora-tap-target, 40px);
+}
+
+/* Quick view is a labelled button: same height, border and text as Compare beside it. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn {
+	min-height: 40px;
+	color: var(--listora-fg-default);
+	border-color: var(--listora-border, var(--listora-border-default));
+}
+
+/* Only the heart stays round; labelled and field controls take the theme's button corner. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn,
+.listora-search__near-me.listora-search__near-me {
+	border-radius: var(--listora-button-radius, 6px);
 }
 
 .listora-card .listora-favorite-btn:hover,

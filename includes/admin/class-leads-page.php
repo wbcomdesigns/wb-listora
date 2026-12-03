@@ -44,6 +44,14 @@ class Leads_Page {
 		$notice = '';
 		if ( 'delete' === $do && isset( $_REQUEST['id'] ) ) {
 			$notice = Leads::delete( absint( $_REQUEST['id'] ) ) ? 'deleted' : '';
+		} elseif ( 'reply' === $do && isset( $_POST['id'], $_POST['reply'] ) ) {
+			$result = Leads::reply( absint( $_POST['id'] ), (string) wp_unslash( $_POST['reply'] ), get_current_user_id() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Leads::reply() sanitizes.
+			if ( is_wp_error( $result ) ) {
+				set_transient( 'wb_listora_lead_error_' . get_current_user_id(), $result->get_error_message(), MINUTE_IN_SECONDS );
+				$notice = 'reply_error';
+			} else {
+				$notice = 'replied';
+			}
 		} elseif ( 'retention' === $do && isset( $_POST['retention_months'] ) ) {
 			$months = (int) $_POST['retention_months'];
 			if ( array_key_exists( $months, Leads::retention_choices() ) ) {
@@ -74,7 +82,7 @@ class Leads_Page {
 		$view = isset( $_GET['period'] ) ? sanitize_key( wp_unslash( $_GET['period'] ) ) : 'all';
 		$view = isset( self::PERIODS[ $view ] ) ? $view : 'all';
 
-		$args = array(
+		$args   = array(
 			'listing_id' => self::listing_filter( $state['filters']['listing'] ),
 			'search'     => $state['s'],
 			'after'      => 'all' === $view ? '' : gmdate( 'Y-m-d H:i:s', time() - self::PERIODS[ $view ] * DAY_IN_SECONDS ),
@@ -106,9 +114,14 @@ class Leads_Page {
 			$notices = array(
 				'deleted'   => __( 'Lead deleted.', 'wb-listora' ),
 				'retention' => __( 'Retention saved. Older leads were removed.', 'wb-listora' ),
+				'replied'   => __( 'Reply sent. It is saved on the lead and in Tools > Email Log.', 'wb-listora' ),
 			);
 			if ( isset( $notices[ $notice ] ) ) {
 				printf( '<div class="notice notice-success listora-notice is-dismissible"><p>%s</p></div>', esc_html( $notices[ $notice ] ) );
+			} elseif ( 'reply_error' === $notice ) {
+				$error = (string) get_transient( 'wb_listora_lead_error_' . get_current_user_id() );
+				delete_transient( 'wb_listora_lead_error_' . get_current_user_id() );
+				printf( '<div class="notice notice-error listora-notice is-dismissible"><p>%s</p></div>', esc_html( '' !== $error ? $error : __( 'The reply could not be sent.', 'wb-listora' ) ) );
 			}
 			?>
 			<form class="listora-inline-form listora-inline-form--compact" method="post" action="<?php echo esc_url( $action ); ?>">
@@ -166,6 +179,7 @@ class Leads_Page {
 							'label'    => __( 'Message', 'wb-listora' ),
 							'priority' => 3,
 						),
+						'status'  => array( 'label' => __( 'Status', 'wb-listora' ) ),
 					),
 					'rows'       => $rows,
 					'empty'      => array(
@@ -224,18 +238,22 @@ class Leads_Page {
 		$edit = get_edit_post_link( $lead['listing_id'] );
 
 		return array(
-			'id'      => $lead['id'],
-			'label'   => $lead['name'],
-			'cells'   => array(
+			'id'            => $lead['id'],
+			'label'         => $lead['name'],
+			/* translators: %s: visitor name. */
+			'detail_title'  => sprintf( __( 'Message from %s', 'wb-listora' ), $lead['name'] ),
+			'detail_action' => false,
+			'cells'         => array(
 				'date'    => esc_html( $when ),
 				'from'    => $from,
 				'listing' => $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $lead['listing_title'] ) . '</a>' : esc_html( $lead['listing_title'] ),
 				'message' => '<span class="listora-clamp">' . esc_html( $lead['message'] ) . '</span>',
+				'status'  => self::status_badge( $lead ),
 			),
-			'actions' => array(
+			'actions'       => array(
 				array(
-					'label'   => __( 'Reply', 'wb-listora' ),
-					'url'     => 'mailto:' . $lead['email'],
+					'label'   => '' === $lead['replied_at'] ? __( 'Reply', 'wb-listora' ) : __( 'View', 'wb-listora' ),
+					'drawer'  => 'leads-detail-' . $lead['id'],
 					'primary' => true,
 				),
 				array(
@@ -253,28 +271,67 @@ class Leads_Page {
 					'confirm' => __( 'This lead is deleted for good. The listing owner can no longer see it either.', 'wb-listora' ),
 				),
 			),
-			'detail'  => self::detail( $lead, $when, $edit ),
+			'detail'        => self::detail( $lead, $when, $edit, $action ),
 		);
 	}
 
 	/**
-	 * The drawer: everything the lead submitted, so nobody closes it to find the email.
+	 * "Awaiting reply" or "Replied {date}".
 	 *
 	 * @param array<string, mixed> $lead Lead.
-	 * @param string               $when Formatted received time.
-	 * @param string|null          $edit Listing edit link.
 	 * @return string Escaped HTML.
 	 */
-	private static function detail( array $lead, string $when, $edit ): string {
-		$listing = $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $lead['listing_title'] ) . '</a>' : esc_html( $lead['listing_title'] );
-		$html    = '<p><strong>' . esc_html__( 'Name', 'wb-listora' ) . ':</strong> ' . esc_html( $lead['name'] )
-			. '<br><strong>' . esc_html__( 'Email', 'wb-listora' ) . ':</strong> <a href="' . esc_url( 'mailto:' . $lead['email'] ) . '">' . esc_html( $lead['email'] ) . '</a>';
-		if ( '' !== $lead['phone'] ) {
-			$html .= '<br><strong>' . esc_html__( 'Phone', 'wb-listora' ) . ':</strong> <a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ) . '">' . esc_html( $lead['phone'] ) . '</a>';
+	private static function status_badge( array $lead ): string {
+		if ( '' === $lead['replied_at'] ) {
+			return '<span class="listora-badge listora-badge--warning">' . esc_html__( 'Awaiting reply', 'wb-listora' ) . '</span>';
 		}
-		$html .= '<br><strong>' . esc_html__( 'Listing', 'wb-listora' ) . ':</strong> ' . $listing
-			. '<br><strong>' . esc_html__( 'Received', 'wb-listora' ) . ':</strong> ' . esc_html( $when ) . '</p>';
+		/* translators: %s: date the reply was sent. */
+		return '<span class="listora-badge listora-badge--success">' . esc_html( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( (string) $lead['replied_at'] ) ) ) . '</span>';
+	}
 
-		return $html . '<p>' . nl2br( esc_html( $lead['message'] ) ) . '</p>';
+	/**
+	 * The drawer: who wrote, what they wrote, any reply, and the reply box.
+	 *
+	 * @param array<string, mixed> $lead   Lead.
+	 * @param string               $when   Formatted received time.
+	 * @param string|null          $edit   Listing edit link.
+	 * @param string               $action admin-post URL.
+	 * @return string Escaped HTML.
+	 */
+	private static function detail( array $lead, string $when, $edit, string $action ): string {
+		$listing = $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $lead['listing_title'] ) . '</a>' : esc_html( $lead['listing_title'] );
+		$rows    = array(
+			__( 'Email', 'wb-listora' )    => '<a href="' . esc_url( 'mailto:' . $lead['email'] ) . '">' . esc_html( $lead['email'] ) . '</a>',
+			__( 'Phone', 'wb-listora' )    => '' !== $lead['phone'] ? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ) . '">' . esc_html( $lead['phone'] ) . '</a>' : '',
+			__( 'Listing', 'wb-listora' )  => $listing,
+			__( 'Received', 'wb-listora' ) => esc_html( $when ),
+			__( 'Status', 'wb-listora' )   => self::status_badge( $lead ),
+		);
+		$html    = '<dl class="listora-lead-facts">';
+		foreach ( array_filter( $rows ) as $label => $value ) {
+			$html .= '<dt>' . esc_html( $label ) . '</dt><dd>' . $value . '</dd>';
+		}
+		$html .= '</dl><h3 class="listora-lead-heading">' . esc_html__( 'Message', 'wb-listora' ) . '</h3><blockquote class="listora-lead-quote">' . nl2br( esc_html( $lead['message'] ) ) . '</blockquote>';
+
+		if ( '' !== $lead['reply'] ) {
+			$by = get_userdata( (int) $lead['replied_by'] );
+			/* translators: 1: who replied, 2: when. */
+			$html .= '<h3 class="listora-lead-heading">' . esc_html( sprintf( __( 'Reply by %1$s, %2$s', 'wb-listora' ), $by ? $by->display_name : __( 'a former user', 'wb-listora' ), wb_listora_date_label( (string) $lead['replied_at'], '', wb_listora_datetime_format() ) ) ) . '</h3>'
+				. '<blockquote class="listora-lead-quote listora-lead-quote--reply">' . nl2br( esc_html( $lead['reply'] ) ) . '</blockquote>';
+		}
+
+		$field = 'listora-lead-reply-' . (int) $lead['id'];
+		$html .= '<form class="listora-lead-reply" method="post" action="' . esc_url( $action ) . '">'
+			. '<input type="hidden" name="action" value="wb_listora_leads"><input type="hidden" name="do" value="reply"><input type="hidden" name="id" value="' . esc_attr( (string) $lead['id'] ) . '">'
+			. wp_nonce_field( 'wb_listora_leads', '_wpnonce', true, false )
+			/* translators: %s: visitor name. */
+			. '<label class="listora-lead-heading" for="' . esc_attr( $field ) . '">' . esc_html( sprintf( '' === $lead['reply'] ? __( 'Reply to %s', 'wb-listora' ) : __( 'Send another reply to %s', 'wb-listora' ), $lead['name'] ) ) . '</label>'
+			. '<textarea id="' . esc_attr( $field ) . '" name="reply" rows="6" required maxlength="' . esc_attr( (string) Leads::MAX_REPLY ) . '" class="large-text"></textarea>'
+			. '<p class="description">'
+			/* translators: 1: listing title, 2: site name, 3: visitor name. */
+			. esc_html( sprintf( __( 'Sent from your site as "%1$s via %2$s". When %3$s answers, it comes to your email, so they will see your email address.', 'wb-listora' ), $lead['listing_title'], wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $lead['name'] ) )
+			. '</p><p><button type="submit" class="listora-btn listora-btn--primary">' . esc_html__( 'Send reply', 'wb-listora' ) . '</button></p></form>';
+
+		return $html;
 	}
 }

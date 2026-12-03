@@ -2,8 +2,8 @@
 /**
  * Plugin Name: WB Listora
  * Plugin URI:  https://wbcomdesigns.com/downloads/listora/
- * Description: The complete WordPress directory plugin. Create any type of listing directory — business, restaurant, hotel, real estate, jobs, events, and more.
- * Version:     2.1.2
+ * Description: The complete WordPress directory plugin. Create any type of listing directory - business, restaurant, hotel, real estate, jobs, events, and more.
+ * Version:     2.1.3
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Author:      Wbcom Designs
@@ -19,8 +19,8 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'WB_LISTORA_VERSION', '2.1.2' );
-define( 'WB_LISTORA_DB_VERSION', '1.9.1.22' );
+define( 'WB_LISTORA_VERSION', '2.1.3' );
+define( 'WB_LISTORA_DB_VERSION', '1.9.1.24' );
 define( 'WB_LISTORA_PLUGIN_FILE', __FILE__ );
 define( 'WB_LISTORA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WB_LISTORA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -722,6 +722,9 @@ function wb_listora_get_default_settings() {
 		'default_country'                => '',
 		'default_city'                   => '',
 		'listing_slug'                   => 'listing',
+		// What the site calls a listing (Settings > General); words only, never the slug.
+		'label_singular'                 => 'Listing',
+		'label_plural'                   => 'Listings',
 		// Pagination mode for listing-grid block. Free renders 'pagination'
 		// (numbered) by default; Pro's Infinite_Scroll feature adds 'load_more'
 		// and 'infinite_scroll'. The key must be declared here — Settings_Page::sanitize()
@@ -1691,6 +1694,9 @@ function wb_listora_init() {
 	if ( ! wb_listora_check_requirements() ) {
 		return;
 	}
+
+	// Before post types register, so their labels carry the owner's word.
+	\WBListora\Core\Listing_Words::init();
 
 	// Initialize the main plugin instance.
 	\WBListora\Plugin::instance();

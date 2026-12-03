@@ -32,7 +32,7 @@ A fresh site must look real: publish dates spread over the last 60 days, each ty
 ## Setup
 - Resolve placeholders from docs/qa/sites/<site>.json (see README).
 - Baselines: `_listora_demo_content` and `_listora_demo_user` meta counts (expect 0); `MAIL_BASE` = `SELECT COALESCE(MAX(id),0) FROM ${PREFIX}listora_email_log`; the pack list `wb_listora_get_demo_packs()` (single source: restaurant, hotel, real-estate, job-board, general, classified, education, healthcare, place, event).
-- Before state of the Events Calendar page: `.listora-calendar__empty[role=status]` reads "No events in <month year>."
+- Before state of the Events Calendar page: `.listora-calendar__empty[role=status]` reads "No events in <month year>"
 
 ## Steps
 

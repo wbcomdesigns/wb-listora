@@ -14,6 +14,7 @@
 
 	var __ = wp.i18n.__;
 	var sprintf = wp.i18n.sprintf;
+	var _n = wp.i18n._n;
 
 	// Translated text goes into attribute HTML here, so quotes and brackets are escaped.
 	function escAttr( text ) {
@@ -250,7 +251,9 @@
 		titleWrap.appendChild( renameBtn );
 
 		var countBadge = el( 'span', { className: 'listora-badge listora-badge--muted' } );
-		countBadge.textContent = ( group.fields ? group.fields.length : 0 ) + ' fields';
+		var fieldCount = group.fields ? group.fields.length : 0;
+		/* translators: %d: number of fields in a field group. */
+		countBadge.textContent = sprintf( _n( '%d field', '%d fields', fieldCount, 'wb-listora' ), fieldCount );
 		titleWrap.appendChild( countBadge );
 
 		header.appendChild( titleWrap );
@@ -518,6 +521,8 @@
 		}
 		editor.appendChild( checks );
 
+		editor.appendChild( renderConditionEditor( field ) );
+
 		// Schema property.
 		editor.appendChild( fieldInput( __( 'Schema.org property', 'wb-listora' ), field.schema_prop || '', function ( val ) {
 			field.schema_prop = val;
@@ -534,6 +539,149 @@
 		} ) );
 
 		return editor;
+	}
+
+	/**
+	 * "Show this field only when": one condition on another field that has answers to pick from
+	 * (select, radio, multiselect, checkbox). The member never sees this control; the form, the
+	 * listing page and the server all read the stored condition. Operators and answers are chosen,
+	 * never typed.
+	 */
+	var conditionSourceTypes = { select: 1, radio: 1, multiselect: 1, checkbox: 1 };
+
+	// The listing's category, as a source: its answers are the categories ticked for this type
+	// (all categories when none are ticked), read from the Categories picker on this screen.
+	var CATEGORY_SOURCE = '_category';
+
+	function categorySource() {
+		var boxes = document.querySelectorAll( '#listora-type-categories input[type="checkbox"]:not([data-listora-picker-only])' );
+		var ticked = Array.prototype.filter.call( boxes, function ( b ) { return b.checked; } );
+		var list = ticked.length ? ticked : Array.prototype.slice.call( boxes );
+		return {
+			key: CATEGORY_SOURCE,
+			type: 'category',
+			label: __( 'Category', 'wb-listora' ),
+			options: list.map( function ( b ) {
+				return { value: b.value, label: ( b.parentNode.textContent || '' ).trim() };
+			} ),
+		};
+	}
+
+	function conditionSources( field ) {
+		var out = [ categorySource() ];
+		fieldGroups.forEach( function ( group ) {
+			( group.fields || [] ).forEach( function ( f ) {
+				if ( f !== field && f.key && conditionSourceTypes[ f.type ] ) {
+					out.push( f );
+				}
+			} );
+		} );
+		return out;
+	}
+
+	function conditionOperators( source ) {
+		if ( 'checkbox' === source.type ) {
+			return [ [ 'not_empty', __( 'is ticked', 'wb-listora' ) ], [ 'empty', __( 'is not ticked', 'wb-listora' ) ] ];
+		}
+		if ( 'multiselect' === source.type || 'category' === source.type ) {
+			return [ [ 'contains', __( 'includes', 'wb-listora' ) ], [ 'not_contains', __( 'does not include', 'wb-listora' ) ] ];
+		}
+		return [ [ 'equals', __( 'is', 'wb-listora' ) ], [ 'not_equals', __( 'is not', 'wb-listora' ) ] ];
+	}
+
+	function selectWith( choices, current, onChange, label ) {
+		var sel = el( 'select', { className: 'listora-select', 'aria-label': label } );
+		choices.forEach( function ( c ) {
+			var o = el( 'option', { value: c[ 0 ] } );
+			o.textContent = c[ 1 ];
+			o.selected = String( c[ 0 ] ) === String( current );
+			sel.appendChild( o );
+		} );
+		sel.addEventListener( 'change', function () {
+			onChange( this.value );
+			markDirty();
+		} );
+		return sel;
+	}
+
+	function renderConditionEditor( field ) {
+		var wrap = el( 'div', { className: 'listora-meta-field listora-field-editor__condition' } );
+		var lbl = el( 'label' );
+		lbl.textContent = __( 'Show this field only when', 'wb-listora' );
+		wrap.appendChild( lbl );
+
+		var sources = conditionSources( field );
+		var cond = field.conditional && 'object' === typeof field.conditional ? field.conditional : null;
+		var source = cond ? sources.filter( function ( f ) { return f.key === cond.field; } )[ 0 ] : null;
+		var row = el( 'div', { className: 'listora-field-editor__condition-row' } );
+
+		function rebuild() {
+			var fresh = renderConditionEditor( field );
+			wrap.parentNode.replaceChild( fresh, wrap );
+		}
+
+		var sourceChoices = [ [ '', __( 'Always show it', 'wb-listora' ) ] ].concat( sources.map( function ( f ) { return [ f.key, f.label || f.key ]; } ) );
+		row.appendChild( selectWith( sourceChoices, cond ? cond.field : '', function ( key ) {
+			var chosen = sources.filter( function ( f ) { return f.key === key; } )[ 0 ];
+			if ( ! chosen ) {
+				field.conditional = null;
+			} else {
+				var first = conditionOperators( chosen )[ 0 ][ 0 ];
+				var opts = Array.isArray( chosen.options ) ? chosen.options : [];
+				var firstVal = opts.length ? ( 'object' === typeof opts[ 0 ] ? opts[ 0 ].value : opts[ 0 ] ) : '';
+				field.conditional = { field: key, operator: first, value: 'checkbox' === chosen.type ? '' : firstVal };
+			}
+			rebuild();
+		}, __( 'Field to watch', 'wb-listora' ) ) );
+
+		if ( cond && ! source ) {
+			// The watched field was removed or is not a choice field: say so, and the field stays visible on the form.
+			var warn = el( 'p', { className: 'description listora-field-editor__condition-warn' } );
+			warn.textContent = __( 'The field this waits for is gone or has no answers to choose from, so this field is always shown. Pick another field, or choose "Always show it".', 'wb-listora' );
+			wrap.appendChild( row );
+			wrap.appendChild( warn );
+			return wrap;
+		}
+
+		if ( source ) {
+			row.appendChild( selectWith( conditionOperators( source ), cond.operator, function ( op ) {
+				field.conditional.operator = op;
+			}, __( 'Condition', 'wb-listora' ) ) );
+			if ( 'checkbox' !== source.type ) {
+				var answers = ( Array.isArray( source.options ) ? source.options : [] ).map( function ( o ) {
+					return 'object' === typeof o ? [ o.value, o.label || o.value ] : [ o, o ];
+				} );
+				var has = function ( o ) { return String( o[ 0 ] ) === String( cond.value ); };
+				if ( 'category' === source.type && ! answers.some( has ) ) {
+					// A category not ticked for this type still exists: offer it by name.
+					var box = document.querySelector( '#listora-type-categories input[type="checkbox"][value="' + parseInt( cond.value, 10 ) + '"]' );
+					if ( box ) {
+						answers.push( [ box.value, ( box.parentNode.textContent || '' ).trim() ] );
+					}
+				}
+				var gone = ! answers.some( has );
+				if ( gone ) {
+					answers.unshift( [ cond.value, __( 'Pick an answer', 'wb-listora' ) ] );
+				}
+				row.appendChild( selectWith( answers, cond.value, function ( val ) {
+					field.conditional.value = val;
+					rebuild();
+				}, __( 'Answer', 'wb-listora' ) ) );
+				if ( gone ) {
+					var lost = el( 'p', { className: 'description listora-field-editor__condition-warn' } );
+					lost.textContent = __( 'The answer this waits for was removed, so this field is always shown. Pick another answer, or choose "Always show it".', 'wb-listora' );
+					wrap.appendChild( row );
+					wrap.appendChild( lost );
+					return wrap;
+				}
+			}
+		}
+
+		wrap.appendChild( row );
+		var help = el( 'p', { className: 'description' } );
+		help.textContent = __( 'Members see the field only when the answer matches. You can watch the listing\'s category, or a field with answers to choose from. A listing in a subcategory counts as in its parent category.', 'wb-listora' );
+		wrap.appendChild( help );
+		return wrap;
 	}
 
 	function renderOptionsEditor( field ) {
@@ -867,7 +1015,7 @@
 				saveBtn.appendChild( document.createTextNode( ' ' + __( 'Save Type', 'wb-listora' ) ) );
 				refreshIcons();
 				listoraToast( isAbortError( err )
-					? __( 'Network is slow — please try again.', 'wb-listora' )
+					? __( 'Network is slow - please try again.', 'wb-listora' )
 					: __( 'Network error. Please try again.', 'wb-listora' ), 'error' );
 			} );
 		} );
@@ -897,6 +1045,7 @@
 				clean.placeholder = f.placeholder || '';
 				clean.description = f.description || '';
 				clean.options = f.options || [];
+				clean.conditional = f.conditional && f.conditional.field ? f.conditional : null;
 				clean.order = fIdx;
 				return clean;
 			} );

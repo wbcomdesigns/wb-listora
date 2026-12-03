@@ -39,6 +39,8 @@ Custom caps for the plugin's own admin surfaces. Each is exposed as a `Capabilit
 
 ## Default role assignments
 
+Since 2.1.3 deleting another member's listing needs `delete_others_listora_listings` everywhere, including the REST API and bulk moderation. Editors and Listora Moderators do not have it; grant it to a role that should.
+
 Activate the plugin and these caps are added to each role automatically (full grid at `includes/core/class-capabilities.php:get_caps_map()`).
 
 | Role | Listing CRUD | Settings | Reviews | Claims | Types | Submit | Notes |
@@ -140,7 +142,7 @@ Capabilities::user_can( Capabilities::CAP_MANAGE_TYPES, $user_id );
 
 ### Add caps to a custom role
 
-To let a role add listings, tick it under **Settings > Submissions > Who can add listings** (since 2.1.2). Saving grants or removes `submit_listora_listing` on each role, through the admin form, `POST /listora/v1/settings` with `submission_roles`, or any write of the `wb_listora_settings` option that carries that key. Code like the example below is only needed for the other caps.
+Any logged-in member can add listings until the owner picks **Only these roles** under **Settings > Submissions > Who can add listings**; to let a role add listings then, tick it there (since 2.1.2). Saving grants or removes `submit_listora_listing` on each role, through the admin form, `POST /listora/v1/settings` with `submission_roles`, or any write of the `wb_listora_settings` option that carries that key. Code like the example below is only needed for the other caps.
 
 ```php
 add_action( 'init', function () {

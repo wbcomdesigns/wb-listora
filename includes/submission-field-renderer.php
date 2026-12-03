@@ -47,11 +47,11 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				'website'          => __( 'Public site or booking URL. Opens in a new tab.', 'wb-listora' ),
 				'business_hours'   => __( "Customers see an 'Open now' badge based on these hours, in the listing's time zone.", 'wb-listora' ),
 				'price_range'      => __( 'Helps customers filter by budget.', 'wb-listora' ),
-				'year_established' => __( 'Optional — adds a credibility signal customers value.', 'wb-listora' ),
+				'year_established' => __( 'Optional - adds a credibility signal customers value.', 'wb-listora' ),
 				'social_links'     => __( 'Add the profile URLs for each platform you use.', 'wb-listora' ),
 				'gallery'          => __( 'Up to 20 photos (JPG, PNG, WebP). The first image becomes the listing cover.', 'wb-listora' ),
 				'capacity'         => __( 'Maximum group size. Shown in search filters.', 'wb-listora' ),
-				'cuisine'          => __( 'Pick all that apply — customers search by cuisine.', 'wb-listora' ),
+				'cuisine'          => __( 'Pick all that apply - customers search by cuisine.', 'wb-listora' ),
 				'amenities'        => __( 'Tick every amenity the listing offers. Each one is a search facet.', 'wb-listora' ),
 				'features'         => __( 'Tick every feature this listing offers. Each one is a search facet.', 'wb-listora' ),
 				'bedrooms'         => __( 'Used by the search filters.', 'wb-listora' ),
@@ -59,7 +59,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				'square_feet'      => __( 'Total area. Used by the search filters.', 'wb-listora' ),
 				'event_start'      => __( 'When the event begins. Shown on the listing detail page.', 'wb-listora' ),
 				'event_end'        => __( 'When the event finishes. Calendar uses this for spans.', 'wb-listora' ),
-				'job_type'         => __( 'Full-time, part-time, contract — used as a search filter.', 'wb-listora' ),
+				'job_type'         => __( 'Full-time, part-time, contract - used as a search filter.', 'wb-listora' ),
 				'salary'           => __( 'Optional but improves applicant signal.', 'wb-listora' ),
 			);
 
@@ -100,11 +100,11 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 		$style = '100' !== $width ? 'style="width:' . esc_attr( $width ) . '%"' : '';
 
 		// Conditional field support — add data attribute and hidden class if has condition.
-		$conditional    = $field->get( 'conditional' );
+		$conditional    = $field->get_condition();
 		$condition_attr = '';
 		$hidden_class   = '';
 
-		if ( ! empty( $conditional ) && is_array( $conditional ) ) {
+		if ( null !== $conditional ) {
 			$condition_json = (string) wp_json_encode( $conditional );
 			$condition_attr = ' data-listora-condition="' . esc_attr( $condition_json ) . '"';
 			// Start hidden — JS will evaluate and show if condition is met.
@@ -113,7 +113,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 			}
 		}
 
-		echo '<div class="listora-submission__field' . esc_attr( $hidden_class ) . '" ' . $style . $condition_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $style is pre-built with esc_attr(), $condition_attr is pre-built with esc_attr().
+		echo '<div class="listora-submission__field' . esc_attr( $hidden_class ) . '" data-listora-field-key="' . esc_attr( $key ) . '" ' . $style . $condition_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $style is pre-built with esc_attr(), $condition_attr is pre-built with esc_attr().
 		// A checkbox IS its own label, so no heading above it (it would repeat
 		// the label and its for= would point at nothing).
 		if ( ! in_array( $type, array( 'checkbox', 'toggle' ), true ) ) {

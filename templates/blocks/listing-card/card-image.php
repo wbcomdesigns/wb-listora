@@ -39,9 +39,14 @@ if ( '' !== trim( (string) $title ) ) {
 	$card_image_alt = sprintf( __( 'Listing #%d', 'wb-listora' ), (int) $id );
 }
 
+// No photo: a tint in the type's colour with its icon. A theme's own placeholder image is kept.
+$listora_blank_icon = ! $has_featured_image && ! empty( $type['icon'] ) && WB_LISTORA_PLUGIN_URL . 'assets/images/placeholder.svg' === $placeholder_url
+	? \WBListora\Core\Lucide_Icons::render( $type['icon'], 56 )
+	: '';
+
 do_action( 'wb_listora_before_card_image', $view_data );
 ?>
-<div class="listora-card__media">
+<div class="listora-card__media<?php echo $listora_blank_icon ? ' listora-card__media--blank' : ''; ?>"<?php echo $listora_blank_icon && ! empty( $type['color'] ) ? ' style="--listora-blank-color: ' . esc_attr( $type['color'] ) . '"' : ''; ?>>
 	<a href="<?php echo esc_url( $link ); ?>" class="listora-card__image-link" tabindex="-1" aria-hidden="true">
 		<img
 			class="listora-card__image"
@@ -59,9 +64,12 @@ do_action( 'wb_listora_before_card_image', $view_data );
 			<?php echo $has_featured_image ? '' : 'aria-hidden="true"'; ?>
 			loading="lazy"
 			decoding="async"
-			itemprop="image"
+			<?php echo $has_featured_image ? 'itemprop="image"' : ''; ?>
 			data-listora-fallback-src="<?php echo esc_url( $placeholder_url ); ?>"
 		/>
+		<?php if ( $listora_blank_icon ) : ?>
+		<span class="listora-card__blank-icon" aria-hidden="true"><?php echo $listora_blank_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?></span>
+		<?php endif; ?>
 	</a>
 
 	<?php if ( ! empty( $badges['featured'] ) ) : ?>

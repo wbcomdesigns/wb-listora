@@ -79,6 +79,44 @@ class Listing_Data {
 	}
 
 	/**
+	 * get_rating_summary() for many listings in one query.
+	 *
+	 * @param int[] $listing_ids Listing post IDs.
+	 * @return array<int, array{avg_rating: float, review_count: int}> Keyed by ID; every ID present.
+	 */
+	public static function get_rating_summaries( array $listing_ids ): array {
+		global $wpdb;
+		$ids = Batch_Prime::ids( $listing_ids );
+		$out = array_fill_keys(
+			$ids,
+			array(
+				'avg_rating'   => 0.0,
+				'review_count' => 0,
+			)
+		);
+		if ( ! $ids ) {
+			return $out;
+		}
+		$prefix       = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$placeholders = Batch_Prime::placeholders( count( $ids ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT listing_id, avg_rating, review_count FROM {$prefix}search_index WHERE listing_id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- table from the site table prefix, IN list is generated %d placeholders.
+				...$ids
+			),
+			ARRAY_A
+		);
+		foreach ( (array) $rows as $row ) {
+			$out[ (int) $row['listing_id'] ] = array(
+				'avg_rating'   => round( (float) $row['avg_rating'], 1 ),
+				'review_count' => (int) $row['review_count'],
+			);
+		}
+		return $out;
+	}
+
+	/**
 	 * Recompute and persist a listing's rating aggregate in search_index.
 	 *
 	 * Idempotent: derives AVG(overall_rating) / COUNT(*) over approved reviews

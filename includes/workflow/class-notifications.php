@@ -161,6 +161,8 @@ class Notifications {
 		add_action( 'wb_listora_listing_pending_admin', array( $this, 'listing_pending_admin' ), 10, 1 );
 		add_action( 'wb_listora_listing_reported', array( $this, 'listing_reported' ), 10, 3 );
 		add_action( 'wb_listora_after_contact_form_submit', array( $this, 'lead_received' ), 10, 2 );
+		add_filter( 'wb_listora_send_lead_reply', array( $this, 'lead_reply' ), 10, 4 );
+		add_action( 'wb_listora_weekly_summary_due', array( $this, 'weekly_summary' ), 10, 2 );
 
 		// Reviews. Submission only notifies immediately when auto-approve made
 		// the review live on the spot; a pending one waits for the moderation
@@ -448,7 +450,7 @@ class Notifications {
 				'listing_title' => $post->post_title,
 				'author_name'   => $author->display_name,
 				'days'          => $days,
-				'expiry_date'   => $expiry ? wp_date( get_option( 'date_format' ), strtotime( $expiry ) ) : '',
+				'expiry_date'   => wb_listora_date_label( (string) $expiry, '', null, (int) $author->ID ),
 				'renew_url'     => $this->renew_url( (int) $post_id ),
 				'listing_id'    => (int) $post_id,
 			)
@@ -753,7 +755,7 @@ class Notifications {
 				'listing_title'   => $post->post_title,
 				'listing_url'     => get_permalink( $post_id ),
 				'author_name'     => $author->display_name,
-				'new_expiry_date' => $expiry ? wp_date( get_option( 'date_format' ), strtotime( $expiry ) ) : '',
+				'new_expiry_date' => wb_listora_date_label( (string) $expiry, '', null, (int) $author->ID ),
 			)
 		);
 	}
@@ -968,6 +970,100 @@ class Notifications {
 				'dashboard_url' => add_query_arg( 'tab', 'leads', wb_listora_get_dashboard_url() ),
 				'post_id'       => (int) $listing_id,
 			)
+		);
+	}
+
+	/**
+	 * Mail an owner's (or a site manager's) reply to the person who sent a lead.
+	 *
+	 * Always sent: the owner pressed Send, so there is no notification toggle.
+	 * Hooked to the `wb_listora_send_lead_reply` filter that Leads::reply() asks.
+	 *
+	 * @param bool                 $sent       Whether an earlier listener sent it.
+	 * @param array<string, mixed> $lead       Lead (Leads::get()).
+	 * @param string               $reply      Reply text.
+	 * @param int                  $replier_id Who pressed Send.
+	 * @return bool Whether wp_mail() accepted it.
+	 */
+	public function lead_reply( $sent, $lead, $reply, $replier_id ) {
+		if ( $sent ) {
+			return true;
+		}
+		$post  = get_post( (int) $lead['listing_id'] );
+		$owner = $post ? get_userdata( (int) $post->post_author ) : false;
+		if ( ! $post || ! is_email( (string) $lead['email'] ) ) {
+			return false;
+		}
+		// The visitor's answer goes to whoever wrote: a manager replying never hands out the owner's address.
+		$writer = (int) $replier_id !== (int) $post->post_author ? get_userdata( (int) $replier_id ) : $owner;
+		return $this->send(
+			(string) $lead['email'],
+			'lead_reply',
+			array(
+				'listing_title' => $post->post_title,
+				'listing_url'   => (string) get_permalink( $post ),
+				'sender_name'   => (string) $lead['name'],
+				'message'       => (string) $lead['message'],
+				'reply_text'    => (string) $reply,
+				'owner_name'    => $owner ? $owner->display_name : '',
+				'owner_email'   => $owner ? $owner->user_email : '',
+				'answer_name'   => $writer ? $writer->display_name : '',
+				'answer_email'  => $writer ? $writer->user_email : '',
+				'replier_id'    => (int) $replier_id,
+				'post_id'       => (int) $post->ID,
+			)
+		);
+	}
+
+	/**
+	 * Weekly summary for one listing owner (built by Weekly_Summary).
+	 *
+	 * @param int                 $owner_id Owner.
+	 * @param array<string,mixed> $summary  Weekly_Summary::summary().
+	 * @return void
+	 */
+	public function weekly_summary( $owner_id, $summary ): void {
+		$owner = get_userdata( (int) $owner_id );
+		if ( ! $owner || ! $this->should_send( Weekly_Summary::EVENT, (int) $owner_id ) ) {
+			return;
+		}
+		$this->send( $owner->user_email, Weekly_Summary::EVENT, $this->weekly_summary_vars( $owner, (array) $summary ) );
+	}
+
+	/**
+	 * Template variables for the weekly summary.
+	 *
+	 * @param \WP_User            $owner   Owner.
+	 * @param array<string,mixed> $summary Weekly_Summary::summary() plus 'weeks'.
+	 * @return array<string,mixed>
+	 */
+	private function weekly_summary_vars( $owner, array $summary ): array {
+		$ids    = (array) ( $summary['listing_ids'] ?? array() );
+		$weeks  = $summary['weeks'] ?? Weekly_Summary::weeks();
+		$single = 1 === count( $ids );
+		$latest = $summary['waiting']['latest'] ?? null;
+		return array(
+			'owner_name'      => '' !== trim( (string) $owner->first_name ) ? $owner->first_name : $owner->display_name,
+			'listing_title'   => $single ? get_the_title( (int) $ids[0] ) : '',
+			'listing_count'   => count( $ids ),
+			'period_label'    => sprintf(
+				/* translators: 1: first day, 2: last day. */
+				__( '%1$s to %2$s', 'wb-listora' ),
+				/* translators: date format for the first day of the week, e.g. Nov 24. */
+				wb_listora_wall_date( $weeks['this_from'] . ' 12:00', __( 'M j', 'wb-listora' ) ),
+				/* translators: date format for the last day of the week, e.g. Nov 30, 2026. */
+				wb_listora_wall_date( $weeks['this_to'] . ' 12:00', __( 'M j, Y', 'wb-listora' ) )
+			),
+			'views'           => array_map( 'intval', (array) ( $summary['views'] ?? array( 0, 0 ) ) ),
+			'clicks'          => array_map( 'intval', (array) ( $summary['clicks'] ?? array( 0, 0 ) ) ),
+			'leads'           => array_map( 'intval', (array) ( $summary['leads'] ?? array( 0, 0 ) ) ),
+			'waiting_count'   => (int) ( $summary['waiting']['count'] ?? 0 ),
+			'waiting_name'    => $latest ? (string) $latest['name'] : '',
+			'waiting_message' => $latest ? wp_trim_words( (string) $latest['message'], 30 ) : '',
+			'review_count'    => (int) ( $summary['reviews']['count'] ?? 0 ),
+			'review_avg'      => (float) ( $summary['reviews']['avg'] ?? 0 ),
+			'photos'          => $summary['photos'] ?? null,
+			'dashboard_url'   => wb_listora_get_dashboard_url( $latest ? 'leads' : 'listings' ),
 		);
 	}
 
@@ -1296,15 +1392,15 @@ class Notifications {
 				'renew_url'        => wb_listora_get_dashboard_url( 'listings' ),
 				'dashboard_url'    => wb_listora_get_dashboard_url( 'listings' ),
 				'days'             => 7,
-				'expiry_date'      => wp_date( get_option( 'date_format' ) ),
-				'new_expiry_date'  => wp_date( get_option( 'date_format' ) ),
+				'expiry_date'      => wb_listora_date_label( time(), '' ),
+				'new_expiry_date'  => wb_listora_date_label( time(), '' ),
 				'rejection_reason' => __( 'This is a test rejection reason.', 'wb-listora' ),
 				'admin_notes'      => __( 'This is a test admin note.', 'wb-listora' ),
 				'review_rating'    => str_repeat( '★', 5 ),
 				'review_title'     => __( 'Sample Review Title', 'wb-listora' ),
 				'review_content'   => __( 'This is the body of a sample review used to verify formatting.', 'wb-listora' ),
-				'reply_text'       => __( 'Thanks for your review — this is a sample owner reply.', 'wb-listora' ),
-				'owner_reply'      => __( 'Thanks for your review — this is a sample owner reply.', 'wb-listora' ),
+				'reply_text'       => __( 'Thanks for your review. This is a sample owner reply.', 'wb-listora' ),
+				'owner_reply'      => __( 'Thanks for your review. This is a sample owner reply.', 'wb-listora' ),
 				'owner_name'       => __( 'Sample Owner', 'wb-listora' ),
 				'helpful_count'    => 5,
 				'milestone'        => 5,
@@ -1315,6 +1411,17 @@ class Notifications {
 				'sender_email'     => $recipient,
 				'sender_phone'     => '+1 555 0100',
 				'message'          => __( 'Hi, is this available next Saturday for a group of six?', 'wb-listora' ),
+				'listing_count'    => 1,
+				'period_label'     => __( 'Nov 24 to Nov 30, 2026', 'wb-listora' ),
+				'views'            => array( 42, 30 ),
+				'clicks'           => array( 9, 7 ),
+				'leads'            => array( 3, 2 ),
+				'waiting_count'    => 1,
+				'waiting_name'     => __( 'Sample Visitor', 'wb-listora' ),
+				'waiting_message'  => __( 'Hi, is this available next Saturday for a group of six?', 'wb-listora' ),
+				'review_count'     => 1,
+				'review_avg'       => 5.0,
+				'photos'           => 3,
 				'verify_url'       => home_url( '/' ),
 				'expiry_hours'     => max( 1, min( 168, (int) wb_listora_get_setting( 'verification_link_expiry_hours', 24 ) ) ),
 				'is_test'          => true,
@@ -1369,6 +1476,7 @@ class Notifications {
 	 * @param string $to    Recipient email.
 	 * @param string $event Event key (used for subject/template).
 	 * @param array  $vars  Template variables.
+	 * @return bool Whether wp_mail() accepted it (false when a filter stopped it).
 	 */
 	private function send( $to, $event, array $vars = array() ) {
 		/**
@@ -1380,7 +1488,7 @@ class Notifications {
 		 * @param string $to    Recipient email address.
 		 */
 		if ( ! apply_filters( 'wb_listora_send_notification', true, $event, $vars, $to ) ) {
-			return;
+			return false;
 		}
 
 		$message = $this->build_message( $to, $event, $vars );
@@ -1434,6 +1542,8 @@ class Notifications {
 				'error'     => $success ? '' : ( $mail_error ?: __( 'wp_mail() returned false.', 'wb-listora' ) ),
 			)
 		);
+
+		return $success;
 	}
 
 	/**
@@ -1450,7 +1560,7 @@ class Notifications {
 		$site_name    = get_bloginfo( 'name' );
 		$is_marketing = in_array(
 			$event,
-			array( 'draft_reminder', 'listing_expiring_soon', 'review_helpful', 'review_reminder' ),
+			array( 'draft_reminder', 'listing_expiring_soon', 'review_helpful', 'review_reminder', Weekly_Summary::EVENT ),
 			true
 		);
 
@@ -1460,10 +1570,7 @@ class Notifications {
 		// map the recipient email back to a user to mint the per-user token;
 		// when the recipient isn't a known user (or the event isn't
 		// marketing), fall back to the dashboard preferences page.
-		$dashboard_url   = function_exists( 'wb_listora_get_dashboard_url' )
-			? wb_listora_get_dashboard_url( 'profile' )
-			: home_url( '/' );
-		$unsubscribe_url = $dashboard_url;
+		$unsubscribe_url = wb_listora_email_preferences_url();
 		if ( $is_marketing && class_exists( '\\WBListora\\REST\\Unsubscribe_Controller' ) ) {
 			$recipient_email = is_array( $to ) ? ( $to[0] ?? '' ) : (string) $to;
 			$recipient_user  = $recipient_email ? get_user_by( 'email', $recipient_email ) : false;
@@ -1574,6 +1681,23 @@ class Notifications {
 		$from_name = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( $from_name, ENT_QUOTES ) );
 		if ( $from_name && $from_address && is_email( $from_address ) ) {
 			$headers[] = sprintf( 'From: %s <%s>', $from_name, $from_address );
+		}
+
+		// A reply to a lead comes from "{listing} via {site}"; the visitor's answer goes to its writer.
+		if ( 'lead_reply' === $event ) {
+			$via = str_replace(
+				array( "\r", "\n" ),
+				'',
+				/* translators: 1: listing title, 2: site name. */
+				wp_specialchars_decode( sprintf( __( '%1$s via %2$s', 'wb-listora' ), (string) ( $vars['listing_title'] ?? '' ), $site_name ), ENT_QUOTES )
+			);
+			if ( $from_address && is_email( $from_address ) ) {
+				$headers   = array_values( array_filter( $headers, static fn( $h ) => 0 !== stripos( $h, 'From:' ) ) );
+				$headers[] = sprintf( 'From: %s <%s>', $via, $from_address );
+			}
+			if ( is_email( (string) ( $vars['answer_email'] ?? '' ) ) ) {
+				$headers[] = sprintf( 'Reply-To: %s <%s>', str_replace( array( "\r", "\n" ), '', (string) ( $vars['answer_name'] ?? '' ) ), (string) $vars['answer_email'] );
+			}
 		}
 
 		// The owner replies straight to the person who wrote.
@@ -1752,6 +1876,38 @@ class Notifications {
 	}
 
 	/**
+	 * Weekly summary subject: "Fjord Coffee Roasters this week: 42 views, 3 leads".
+	 *
+	 * @param array<string, mixed> $vars Template variables.
+	 * @return string
+	 */
+	private static function weekly_subject( array $vars ): string {
+		$views   = (int) ( $vars['views'][0] ?? 0 );
+		$leads   = (int) ( $vars['leads'][0] ?? 0 );
+		$reviews = (int) ( $vars['review_count'] ?? 0 );
+		$parts   = array();
+		if ( $views ) {
+			/* translators: %s: number of views. */
+			$parts[] = sprintf( _n( '%s view', '%s views', $views, 'wb-listora' ), number_format_i18n( $views ) );
+		}
+		if ( $leads ) {
+			/* translators: %s: number of leads. */
+			$parts[] = sprintf( _n( '%s lead', '%s leads', $leads, 'wb-listora' ), number_format_i18n( $leads ) );
+		}
+		if ( $reviews ) {
+			/* translators: %s: number of new reviews. */
+			$parts[] = sprintf( _n( '%s new review', '%s new reviews', $reviews, 'wb-listora' ), number_format_i18n( $reviews ) );
+		}
+		$who = '' !== (string) ( $vars['listing_title'] ?? '' ) ? (string) $vars['listing_title'] : __( 'Your listings', 'wb-listora' );
+		if ( ! $parts ) {
+			/* translators: %s: listing title or "Your listings". */
+			return sprintf( __( '%s this week', 'wb-listora' ), $who );
+		}
+		/* translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads". */
+		return sprintf( __( '%1$s this week: %2$s', 'wb-listora' ), $who, implode( ', ', $parts ) );
+	}
+
+	/**
 	 * Get email subject for an event.
 	 *
 	 * @param string $event Event key.
@@ -1762,6 +1918,9 @@ class Notifications {
 		$title = $vars['listing_title'] ?? '';
 
 		$subjects = array(
+			'weekly_summary'        => self::weekly_subject( $vars ),
+			/* translators: %s: listing title */
+			'lead_reply'            => sprintf( __( 'Re: your message to %s', 'wb-listora' ), $title ),
 			'lead_received'         => sprintf(
 				/* translators: 1: sender name, 2: listing title */
 				__( 'New message from %1$s about %2$s', 'wb-listora' ),
@@ -1854,6 +2013,8 @@ class Notifications {
 		// All events with dedicated template files.
 		$templated_events = array(
 			'lead_received',
+			'lead_reply',
+			'weekly_summary',
 			'listing_reported',
 			'listing_submitted',
 			'listing_approved',

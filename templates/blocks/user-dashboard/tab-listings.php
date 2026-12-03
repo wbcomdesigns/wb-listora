@@ -225,7 +225,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						printf(
 							/* translators: %s: expiration date */
 							esc_html__( 'Expires %s', 'wb-listora' ),
-							esc_html( wp_date( get_option( 'date_format' ), $listora_exp_ts ) )
+							esc_html( wb_listora_date_label( (int) $listora_exp_ts, '' ) )
 						);
 						?>
 					</span>
@@ -260,7 +260,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							printf(
 								/* translators: %s: date listing stays featured until */
 								esc_html__( 'Featured until %s', 'wb-listora' ),
-								esc_html( wp_date( get_option( 'date_format' ), (int) $listora_featured_until ) )
+								esc_html( wb_listora_date_label( (int) $listora_featured_until, '' ) )
 							);
 						}
 						?>
@@ -385,7 +385,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<div class="listora-dashboard__paused-head">
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>
 						<strong class="listora-dashboard__paused-title">
-							<?php esc_html_e( 'Paused — credits needed to activate', 'wb-listora' ); ?>
+							<?php esc_html_e( 'Paused - credits needed to activate', 'wb-listora' ); ?>
 						</strong>
 					</div>
 					<?php if ( $pending_plan_name && $pending_plan_cost > 0 ) : ?>
@@ -393,7 +393,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php
 						printf(
 							/* translators: 1: plan name, 2: plan cost in credits */
-							esc_html__( 'Plan: %1$s — costs %2$s credits to activate.', 'wb-listora' ),
+							esc_html__( 'Plan: %1$s - costs %2$s credits to activate.', 'wb-listora' ),
 							'<strong>' . esc_html( $pending_plan_name ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 							'<strong>' . esc_html( number_format_i18n( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 						);
@@ -414,11 +414,11 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					</div>
 					<?php if ( $plan_missing ) : ?>
 					<p class="listora-dashboard__paused-explainer listora-dashboard__paused-explainer--blocked">
-						<?php esc_html_e( 'The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner — buying credits will not resolve this.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner - buying credits will not resolve this.', 'wb-listora' ); ?>
 					</p>
 					<?php elseif ( $can_activate_now ) : ?>
 					<p class="listora-dashboard__paused-explainer">
-						<?php esc_html_e( 'You already have enough credits for this plan. Activate it now — no further payment is needed.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'You already have enough credits for this plan. Activate it now - no further payment is needed.', 'wb-listora' ); ?>
 					</p>
 					<button
 						type="button"
@@ -429,7 +429,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					</button>
 					<?php else : ?>
 					<p class="listora-dashboard__paused-explainer">
-						<?php esc_html_e( 'Top up credits and this listing activates automatically — no further action needed. There is no separate payment for plans; credits are the only currency.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'Top up credits and this listing activates automatically - no further action needed. There is no separate payment for plans; credits are the only currency.', 'wb-listora' ); ?>
 					</p>
 					<?php endif; ?>
 					<?php if ( ! empty( $show_credits ) && ! $plan_missing && ! $can_activate_now ) : ?>
@@ -475,7 +475,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 				<?php // Every row action says what it does; a wrench alone does not. ?>
 				<?php if ( $dash_svc_on ) : ?>
 				<button type="button"
-					class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action listora-dashboard__services-toggle"
+					class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action listora-dashboard__services-toggle"
 					data-wp-on--click="actions.toggleDashServices"
 					<?php echo wp_interactivity_data_wp_context( array( 'servicesListingId' => $listing->ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>>
 					<?php echo \WBListora\Core\Lucide_Icons::render( 'wrench', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
@@ -493,13 +493,13 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 				$listora_listing_is_viewable = in_array( $listing->post_status, array( 'publish' ), true );
 				?>
 				<?php if ( $listora_listing_is_viewable ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action">
+				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action">
 					<?php echo \WBListora\Core\Lucide_Icons::render( 'eye', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 					<?php esc_html_e( 'View', 'wb-listora' ); ?>
 				</a>
 				<?php endif; ?>
 				<div class="listora-dashboard__menu-wrap" data-wp-interactive="listora/directory">
-					<button type="button" class="listora-btn listora-btn--secondary listora-btn--sm listora-dashboard__row-action" data-wp-on--click="actions.toggleListingMenu" aria-haspopup="menu">
+					<button type="button" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action" data-wp-on--click="actions.toggleListingMenu" aria-haspopup="menu">
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'more-vertical', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php esc_html_e( 'More', 'wb-listora' ); ?>
 					</button>
@@ -667,7 +667,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<button type="button" class="listora-btn listora-btn--primary listora-btn--sm" data-wp-on--click="actions.saveService">
 						<?php esc_html_e( 'Save Service', 'wb-listora' ); ?>
 					</button>
-					<button type="button" class="listora-btn listora-btn--text listora-btn--sm" data-wp-on--click="actions.toggleServiceForm">
+					<button type="button" class="listora-btn listora-btn--secondary listora-btn--sm" data-wp-on--click="actions.toggleServiceForm">
 						<?php esc_html_e( 'Cancel', 'wb-listora' ); ?>
 					</button>
 				</div>
@@ -676,6 +676,11 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 			<?php
 			$dash_services = \WBListora\Core\Services::get_services( $svc_listing->ID );
 			if ( ! empty( $dash_services ) ) :
+				// One query for every service's categories, grouped by service.
+				$dash_svc_terms = array();
+				foreach ( (array) wp_get_object_terms( wp_list_pluck( $dash_services, 'id' ), 'listora_service_cat', array( 'fields' => 'all_with_object_id' ) ) as $dash_svc_term ) {
+					$dash_svc_terms[ (int) $dash_svc_term->object_id ][] = $dash_svc_term->name;
+				}
 				?>
 			<div class="listora-dashboard__services-list">
 				<?php foreach ( $dash_services as $dash_svc ) : ?>
@@ -692,10 +697,22 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<?php if ( $dash_svc_img ) : ?>
 					<img src="<?php echo esc_url( $dash_svc_img ); ?>" alt="<?php echo esc_attr( $dash_svc['title'] ); ?>" class="listora-dashboard__service-thumb" width="40" height="40" loading="lazy" />
 					<?php endif; ?>
-					<span class="listora-dashboard__service-title"><?php echo esc_html( $dash_svc['title'] ); ?></span>
-					<?php if ( null !== $dash_svc['price'] && '' !== $dash_svc['price'] ) : ?>
-						<?php // Currency from the site setting, not a literal `$` — matches the listing-detail services tab. ?>
-					<span class="listora-dashboard__service-price"><?php echo esc_html( wb_listora_format_currency( (float) $dash_svc['price'], '', false, false ) ); ?></span>
+					<div class="listora-dashboard__service-text">
+						<span class="listora-dashboard__service-title"><?php echo esc_html( $dash_svc['title'] ); ?></span>
+						<?php if ( ! empty( $dash_svc['description'] ) ) : ?>
+						<span class="listora-dashboard__service-desc"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( (string) $dash_svc['description'] ), 14 ) ); ?></span>
+						<?php endif; ?>
+						<?php if ( ! empty( $dash_svc_terms[ (int) $dash_svc['id'] ] ) ) : ?>
+						<span class="listora-dashboard__service-cat-list">
+							<?php foreach ( $dash_svc_terms[ (int) $dash_svc['id'] ] as $dash_svc_cat_name ) : ?>
+							<span class="listora-badge listora-badge--default"><?php echo esc_html( $dash_svc_cat_name ); ?></span>
+							<?php endforeach; ?>
+						</span>
+						<?php endif; ?>
+					</div>
+					<?php $dash_svc_price = wb_listora_service_price_label( $dash_svc ); ?>
+					<?php if ( '' !== $dash_svc_price ) : ?>
+					<span class="listora-dashboard__service-price"><?php echo esc_html( $dash_svc_price ); ?></span>
 					<?php endif; ?>
 					<?php if ( ! empty( $dash_svc['duration_minutes'] ) ) : ?>
 					<span class="listora-dashboard__service-duration">

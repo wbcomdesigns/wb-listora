@@ -4,15 +4,12 @@
 /* Same outer rhythm as the search and featured blocks, so the next block is not flush against "View all". */
 .listora-categories {
 	margin-block: var(--listora-space-6);
-	/* Tiles per row follow the width the block is given, not the window, so a
-	 * footer or sidebar column does not squeeze four tiles into 390px (card
-	 * 10488595686). */
-	container: listora-categories / inline-size;
 }
 
 .listora-categories__grid {
 	display: grid;
-	grid-template-columns: repeat(var(--listora-cat-columns, 4), minmax(0, 1fr));
+	/* The column setting is the most per row; a card never gets narrower than 230px. */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(230px, calc((100% - (var(--listora-cat-columns, 4) - 1) * var(--listora-space-4)) / var(--listora-cat-columns, 4)))), 1fr));
 	gap: var(--listora-space-4);
 }
 
@@ -25,11 +22,9 @@
 	text-align: center;
 	text-decoration: none;
 	background: var(--listora-bg-elevated);
-	/* Match .listora-card surface treatment for portfolio consistency: same
-	   atomic border consumer, xl radius, md shadow, -2px hover lift. */
+	/* Flat at rest with the theme's border; it lifts on hover because it is a link. */
 	border: 1px solid var(--listora-border-default);
-	border-radius: var(--listora-radius-xl, 16px);
-	box-shadow: var(--listora-shadow-md);
+	border-radius: var(--listora-radius-lg);
 	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 	position: relative;
 	overflow: hidden;
@@ -37,8 +32,37 @@
 
 .listora-categories__card:hover {
 	transform: translateY(-2px);
-	box-shadow: var(--listora-shadow-xl);
+	box-shadow: var(--listora-shadow-md);
 	border-color: var(--listora-border-strong);
+}
+
+/* Row card: icon, then the name over one line of count and type. Image cards keep the tall layout. */
+.listora-categories__card:not(.listora-categories__card--has-image):has(> .listora-categories__icon-wrap) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-content: center;
+	column-gap: var(--listora-space-3);
+	row-gap: 0.125rem;
+	padding: var(--listora-space-4);
+	text-align: start;
+}
+
+.listora-categories__card:not(.listora-categories__card--has-image) > .listora-categories__icon-wrap {
+	grid-row: 1 / span 2;
+	align-self: center;
+}
+
+.listora-categories__card:not(.listora-categories__card--has-image) > :not(.listora-categories__icon-wrap) {
+	grid-column: 2;
+}
+
+.listora-categories__meta {
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+.listora-categories__meta > span + span::before {
+	content: '· ';
 }
 
 /* Icon container with colored tint */
@@ -46,16 +70,20 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 3.5rem;
-	height: 3.5rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	border-radius: var(--listora-radius-lg);
 	background: color-mix(in srgb, var(--cat-color, var(--listora-primary)) 10%, transparent);
 	color: var(--cat-color, var(--listora-primary));
 	transition: transform var(--listora-transition-base), background var(--listora-transition-base);
 }
 
+.listora-categories__icon-wrap svg {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
 .listora-categories__card:hover .listora-categories__icon-wrap {
-	transform: scale(1.15);
 	background: color-mix(in srgb, var(--cat-color, var(--listora-primary)) 18%, transparent);
 }
 
@@ -96,18 +124,6 @@
 	font-size: 0.95rem;
 }
 
-.listora-categories__count {
-	font-size: var(--listora-text-size-sm);
-	color: var(--listora-fg-faint);
-}
-
-/* The owning listing type, on tiles of an unpinned block. */
-.listora-categories__type {
-	margin-block-start: -0.25rem;
-	font-size: var(--listora-text-size-xs);
-	color: var(--listora-fg-muted);
-}
-
 /* Background image mode — full bg card with dark gradient */
 .listora-categories__card--has-image {
 	min-height: 160px;
@@ -136,8 +152,7 @@
 	z-index: 1;
 }
 
-.listora-categories__card--has-image .listora-categories__type,
-.listora-categories__card--has-image .listora-categories__count {
+.listora-categories__card--has-image .listora-categories__meta {
 	color: rgba(255, 255, 255, 0.8);
 	position: relative;
 	z-index: 1;
@@ -149,7 +164,7 @@
 
 /* Staggered entrance */
 .listora-categories__card {
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--cat-index, 0) * 50ms);
 }
 
@@ -196,39 +211,6 @@
 	font-size: var(--listora-text-size-lg, 1.125rem);
 	font-weight: var(--listora-weight-semibold);
 	color: var(--listora-fg-default);
-}
-
-@container listora-categories (max-width: 760px) {
-	.listora-categories__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-/* Two per row on phones: one per row pushed everything below a 12-tile grid three screens down. */
-@container listora-categories (max-width: 480px) {
-	.listora-categories__grid {
-		gap: var(--listora-space-3);
-	}
-
-	.listora-categories__card {
-		padding: var(--listora-space-4) var(--listora-space-2);
-	}
-}
-
-/* A column too narrow for two tiles gets one. */
-@container listora-categories (max-width: 260px) {
-	.listora-categories__grid {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-/* Browsers without container queries keep the window-based steps. */
-@supports not (container-type: inline-size) {
-	@media (max-width: 768px) {
-		.listora-categories__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
 }
 
 /* Empty state */

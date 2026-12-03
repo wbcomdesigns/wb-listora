@@ -48,7 +48,7 @@ class Featured {
 	 * in the past. Runs daily via {@see self::CRON_HOOK}.
 	 */
 	public static function expire_featured_listings() {
-		$now = (int) current_time( 'timestamp' );
+		$now = time();
 
 		$post_ids = get_posts(
 			array(
@@ -141,7 +141,7 @@ class Featured {
 		update_post_meta( $post_id, self::META_IS_FEATURED, true );
 
 		if ( $days > 0 ) {
-			$until = strtotime( '+' . $days . ' days', (int) current_time( 'timestamp' ) );
+			$until = time() + $days * DAY_IN_SECONDS;
 			update_post_meta( $post_id, self::META_FEATURED_UNTIL, (int) $until );
 		} else {
 			// Permanent — remove any prior expiration.
@@ -236,7 +236,7 @@ class Featured {
 			return true;
 		}
 
-		return $until > (int) current_time( 'timestamp' );
+		return $until > time();
 	}
 
 	/**

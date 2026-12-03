@@ -57,7 +57,7 @@ Video has no setting - the field is part of the listing form, and what a site ca
 
 - **The size ceiling is your server's**, not Listora's. WordPress reports the effective upload limit from PHP configuration, and the form validates against it before starting an upload, so a member gets told the file is too large instead of watching a request fail.
 - **Members upload through Listora, not the Media Library.** The form sends photos to `POST /listora/v1/media`, open to anyone who may add a listing or already owns one. Members have no Media menu and their photos stay out of your Media Library. Find them under **Media > Library > Listing member media** (list view). See [Capabilities](../developer-guide/capabilities.md).
-- **A listing with no images is a valid listing.** The carousel is absent rather than empty, and cards fall back to whatever the theme uses for an image-less listing.
+- **A listing with no images is a valid listing.** The carousel is absent rather than empty, and its card shows a tint in the listing type's colour with the type's icon. A placeholder image supplied by your theme is used instead when it has one.
 
 ## Related
 

@@ -61,7 +61,7 @@ class User_Moderation {
 	 *
 	 * @return bool
 	 */
-	private function can_moderate(): bool {
+	public static function can_moderate(): bool {
 		/**
 		 * Filters who may suspend or reinstate a member.
 		 *
@@ -76,13 +76,26 @@ class User_Moderation {
 	}
 
 	/**
+	 * Whether this member may be suspended by the current user: never yourself,
+	 * never a fellow moderator.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $user_id Member.
+	 * @return bool
+	 */
+	public static function can_target( int $user_id ): bool {
+		return get_current_user_id() !== $user_id && ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
+	}
+
+	/**
 	 * Add the status column.
 	 *
 	 * @param array<string,string> $columns Existing columns.
 	 * @return array<string,string>
 	 */
 	public function add_column( $columns ) {
-		if ( ! $this->can_moderate() ) {
+		if ( ! self::can_moderate() ) {
 			return $columns;
 		}
 
@@ -152,13 +165,13 @@ class User_Moderation {
 	 * @return array<string,string>
 	 */
 	public function add_row_actions( $actions, $user ) {
-		if ( ! $this->can_moderate() || ! $user instanceof \WP_User ) {
+		if ( ! self::can_moderate() || ! $user instanceof \WP_User ) {
 			return $actions;
 		}
 
 		// Never offer it against yourself, or against someone who can moderate
 		// — suspending a fellow moderator is not a row-action-sized decision.
-		if ( (int) $user->ID === get_current_user_id() || user_can( $user, Capabilities::CAP_MODERATE_REVIEWS ) ) {
+		if ( ! self::can_target( (int) $user->ID ) ) {
 			return $actions;
 		}
 
@@ -208,13 +221,13 @@ class User_Moderation {
 			return;
 		}
 
-		if ( ! $this->can_moderate() ) {
+		if ( ! self::can_moderate() ) {
 			return;
 		}
 
 		// Same two guards as the row action, re-checked server-side: the URL
 		// can be typed, and a nonce only proves intent, not permission.
-		if ( $user_id === get_current_user_id() || user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS ) ) {
+		if ( ! self::can_target( $user_id ) ) {
 			return;
 		}
 
@@ -240,7 +253,7 @@ class User_Moderation {
 	 * @return array<string,string>
 	 */
 	public function add_bulk_actions( $actions ) {
-		if ( ! $this->can_moderate() ) {
+		if ( ! self::can_moderate() ) {
 			return $actions;
 		}
 
@@ -269,7 +282,7 @@ class User_Moderation {
 			return $redirect_to;
 		}
 
-		if ( ! $this->can_moderate() ) {
+		if ( ! self::can_moderate() ) {
 			return $redirect_to;
 		}
 
@@ -280,7 +293,7 @@ class User_Moderation {
 		foreach ( (array) $user_ids as $user_id ) {
 			$user_id = (int) $user_id;
 
-			if ( $user_id === get_current_user_id() || user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS ) ) {
+			if ( ! self::can_target( $user_id ) ) {
 				++$skipped;
 				continue;
 			}
@@ -377,7 +390,7 @@ class User_Moderation {
 	 * @return void
 	 */
 	public function render_profile_field( $user ): void {
-		if ( ! $user instanceof \WP_User || ! $this->can_moderate() ) {
+		if ( ! $user instanceof \WP_User || ! self::can_moderate() ) {
 			return;
 		}
 
@@ -406,7 +419,7 @@ class User_Moderation {
 						<?php esc_html_e( 'Prevent this member from posting or editing content', 'wb-listora' ); ?>
 					</label>
 					<p class="description">
-						<?php esc_html_e( 'They can still sign in and browse. Existing reviews and listings stay published — remove those separately if you need to.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'They can still sign in and browse. Existing reviews and listings stay published - remove those separately if you need to.', 'wb-listora' ); ?>
 					</p>
 
 					<p style="margin-top:1em;">
@@ -447,7 +460,7 @@ class User_Moderation {
 			return;
 		}
 
-		if ( ! $this->can_moderate() || $user_id === get_current_user_id() ) {
+		if ( ! self::can_moderate() || $user_id === get_current_user_id() ) {
 			return;
 		}
 

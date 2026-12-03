@@ -367,7 +367,7 @@ class Email_Verification {
 		if ( is_wp_error( $confirmed ) ) {
 			$pages = array(
 				'not_found'     => array( 'invalid', __( 'Verification link is invalid', 'wb-listora' ), __( 'We could not find the listing this link refers to.', 'wb-listora' ) ),
-				'not_pending'   => array( 'already', __( 'This listing is already verified', 'wb-listora' ), __( 'No further action needed — your email was confirmed earlier.', 'wb-listora' ) ),
+				'not_pending'   => array( 'already', __( 'This listing is already verified', 'wb-listora' ), __( 'No further action needed - your email was confirmed earlier.', 'wb-listora' ) ),
 				'expired'       => array( 'expired', __( 'This verification link has expired', 'wb-listora' ), __( 'Use the button below to send yourself a fresh verification email.', 'wb-listora' ) ),
 				'invalid_token' => array( 'invalid', __( 'Verification link is invalid', 'wb-listora' ), __( 'The token in this link does not match. Request a fresh email below.', 'wb-listora' ) ),
 				'update_failed' => array( 'invalid', __( 'Could not verify your email', 'wb-listora' ), $confirmed->get_error_message() ),
@@ -388,7 +388,7 @@ class Email_Verification {
 			$title   = __( 'Your listing is live', 'wb-listora' );
 			$message = __( 'Thanks for verifying your email. Your listing has been published.', 'wb-listora' );
 		} else {
-			$title   = __( 'Email verified — your listing is being reviewed', 'wb-listora' );
+			$title   = __( 'Email verified - your listing is being reviewed', 'wb-listora' );
 			$message = __( 'Thanks for verifying your email. Our team will review and publish your listing shortly.', 'wb-listora' );
 		}
 
@@ -491,12 +491,14 @@ class Email_Verification {
 		<?php if ( $show_resend && $listing ) : ?>
 			<p class="muted" id="listora-verify-resend-msg" hidden></p>
 			<?php
-			// Standalone HTTP page — this entire response is rendered then
-			// `exit`s without going through wp_head/wp_footer. wp_enqueue_script()
-			// would silently no-op here because the queue isn't flushed. Inline
-			// <script> with esc_url() on the source is the correct shape.
+			// This page exits before wp_footer, so the tag is printed here rather than queued.
+			wp_print_script_tag(
+				array(
+					'src'   => WB_LISTORA_PLUGIN_URL . 'assets/js/frontend/email-verification.js?ver=' . WB_LISTORA_VERSION,
+					'defer' => true,
+				)
+			);
 			?>
-			<script src="<?php echo esc_url( WB_LISTORA_PLUGIN_URL . 'assets/js/frontend/email-verification.js?ver=' . WB_LISTORA_VERSION ); ?>" defer></script><?php // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- standalone page that exits before wp_footer, so the queue never prints. ?>
 		<?php endif; ?>
 
 		<p class="muted"><?php echo esc_html( $site_name ); ?></p>

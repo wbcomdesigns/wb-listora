@@ -44,16 +44,16 @@ Claiming is how an owner takes over a listing and almost every first visit is lo
 
 ### 1. Anonymous sees the Claim CTA
 - **Action**: logged out, open the listing, run the probe.
-- **Expect**: `loggedIn` false, `claim` true (button "Claim" in `.listora-detail__actions`), `claimModal` false (a guest never opens it), `loginModal` true.
+- **Expect**: `loggedIn` false, `claim` true (button "Claim" inside `.listora-detail__more` in `.listora-detail__actions`), `claimModal` false (a guest never opens it), `loginModal` true.
 - **Read-back**: HTTP 200, no redirect.
 
 ### 2. Logged-out click opens the LOGIN modal, not the claim form
-- **Action**: click "Claim", wait for the Interactivity directive to settle (a synchronous read in the same expression as `.click()` returns pre-click state; if Playwright reports `#listora-login-modal` intercepts pointer events, the modal opened).
+- **Action**: open **More**, click "Claim", wait for the Interactivity directive to settle (a synchronous read in the same expression as `.click()` returns pre-click state; if Playwright reports `#listora-login-modal` intercepts pointer events, the modal opened).
 - **Expect**: `#listora-login-modal.is-open`, `[role=dialog][aria-modal=true]`, `<h3 id="listora-login-modal-title">` "Log in to claim this listing" (server paints "Log in to save listings"; `data-wp-text="state.loginModalTitle"` swaps it), desc "Sign in to request ownership of this listing.", links "Log in" and "Create account"; focus inside; Esc closes.
 - **Read-back**: `POST /wp-json/listora/v1/claims` without a session returns `401 listora_unauthorized`.
 
 ### 3. As CLAIMANT the claim form opens
-- **Action**: `$SITE_URL/?autologin={other}`, open the listing, click "Claim".
+- **Action**: `$SITE_URL/?autologin={other}`, open the listing, open **More**, click "Claim".
 - **Expect**: `#listora-claim-modal.is-open`, `role=dialog aria-modal=true`, heading "Claim This Business", "Prove you own or manage this business. Once approved, you can edit the listing and reply to its reviews."; `textarea[name="proof_text"]#listora-claim-proof` (required, "Proof of Ownership *") and `input[type=file][name="proof_file"]#listora-claim-proof-file` (JPEG/PNG/GIF/WebP/PDF, "... max 5 MB"); "Submit Claim", "Cancel"; focus inside; Esc closes.
 
 ### 4. Empty proof

@@ -196,12 +196,13 @@ final class Charge {
 	}
 
 	/**
-	 * Announce a submitted listing, unless it is held for credits.
+	 * Announce a submitted listing, unless it is held for credits or still a draft.
 	 *
 	 * Fires `wb_listora_listing_submitted`, the event that sends the "New listing submitted" email, assigns a
 	 * moderator, writes the audit entry and posts the activity. A listing parked in `listora_payment` has not
-	 * been paid for, so it is not announced; Pro calls this again when the hold lifts. Every submit path
-	 * (create, submit a saved draft, email verification, mark verified, resume) ends here.
+	 * been paid for, and a draft has not been submitted, so neither is announced; the submit that follows
+	 * announces it once. Pro calls this again when a credit hold lifts. Every submit path (create, submit a
+	 * saved draft, email verification, mark verified, resume) ends here.
 	 *
 	 * @since 2.1.2
 	 *
@@ -211,7 +212,7 @@ final class Charge {
 	 */
 	public static function announce_submitted( int $post_id, $request = null ): bool {
 		$status = get_post_status( $post_id );
-		if ( false === $status || 'listora_payment' === $status ) {
+		if ( false === $status || in_array( $status, array( 'listora_payment', 'draft' ), true ) ) {
 			return false;
 		}
 

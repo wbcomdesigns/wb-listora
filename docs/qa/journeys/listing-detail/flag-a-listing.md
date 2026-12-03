@@ -34,6 +34,7 @@ Reports are how bad listings reach a human. The reporter must see one clear conf
 
 ### 1. Another member sees the control
 - **Action**: as {other} open the {listing} page.
+- **Action**: open **More** in the action row.
 - **Expect**: `button.listora-detail__report-btn` "Report" (`data-wp-on--click="actions.openReportModal"`); `#listora-report-modal[role=dialog]` "Report This Listing" with `select#listora-report-reason[name=reason]` options `inaccurate, spam, closed, duplicate, offensive, other` (Inaccurate information, Spam or misleading, Permanently closed, Duplicate listing, Offensive or inappropriate, Something else), `textarea#listora-report-details`, **Submit Report**.
 
 ### 2. Submit: one styled message, no toast

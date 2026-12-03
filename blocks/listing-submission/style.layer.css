@@ -53,6 +53,13 @@
 	padding: 0 var(--listora-space-4);
 }
 
+/* The page column already spaces the step bar from the form, and the first step
+ * starts on the form's edge. */
+.listora-submission .listora-submission__progress {
+	margin-block-end: 0;
+	padding-inline: 0;
+}
+
 .listora-submission__step-indicator {
 	display: flex;
 	flex-direction: column;
@@ -160,8 +167,7 @@
 	background: var(--listora-bg-elevated);
 	border: var(--listora-card-border);
 	border-radius: var(--listora-radius-xl);
-	box-shadow: var(--listora-shadow-sm);
-	padding: var(--listora-space-8);
+	padding: var(--listora-space-6);
 	position: relative;
 	overflow: hidden;
 }
@@ -233,7 +239,7 @@
 .listora-submission__step h2 {
 	font-family: var(--listora-card-title-font);
 	font-size: var(--listora-text-size-xl);
-	font-weight: var(--listora-weight-bold);
+	font-weight: var(--listora-weight-semibold);
 	letter-spacing: -0.01em;
 	margin: 0 0 var(--listora-space-2);
 	color: var(--listora-fg-default);
@@ -1353,7 +1359,8 @@
 
 /* ─── Conditional Fields ─── */
 
-.listora-submission__field--conditional-hidden {
+.listora-submission__field--conditional-hidden,
+.listora-submission__field--plan-locked {
 	display: none !important;
 }
 

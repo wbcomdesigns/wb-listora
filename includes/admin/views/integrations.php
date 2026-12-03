@@ -150,11 +150,8 @@ $listora_integrations_embedded = ! empty( $listora_integrations_embedded );
 				<?php endif; ?>
 
 				<div class="listora-integration-card__actions">
-					<?php if ( 'active' === $listora_status ) : ?>
-						<span class="listora-btn listora-btn--ghost" aria-disabled="true">
-							<i data-lucide="check" aria-hidden="true"></i> <?php esc_html_e( 'Connected', 'wb-listora' ); ?>
-						</span>
-					<?php else : ?>
+					<?php // An active card already says Connected in its badge, so it gets no second, disabled button. ?>
+					<?php if ( 'active' !== $listora_status ) : ?>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<input type="hidden" name="action" value="wb_listora_install_companion">
 							<input type="hidden" name="companion" value="<?php echo esc_attr( $listora_slug ); ?>">

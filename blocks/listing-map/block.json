@@ -39,6 +39,10 @@
 		"showClustering": {
 			"type": "boolean"
 		},
+		"startClosed": {
+			"type": "boolean",
+			"default": false
+		},
 		"showNearMe": {
 			"type": "boolean",
 			"default": true

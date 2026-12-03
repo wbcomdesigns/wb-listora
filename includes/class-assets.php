@@ -65,10 +65,28 @@ class Assets {
 			WB_LISTORA_VERSION
 		);
 
+		/**
+		 * Whether Listora takes borders, corner radius, button size and page
+		 * edges from the active theme.
+		 *
+		 * Return false to restore Listora's own look from before 2.1.3.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool $follow Default true.
+		 */
+		$follow_theme = (bool) apply_filters( 'wb_listora_follow_theme_style', true );
+		wp_register_style(
+			'listora-theme',
+			$follow_theme ? WB_LISTORA_PLUGIN_URL . 'assets/css/listora-theme.css' : false,
+			array( 'listora-components' ),
+			WB_LISTORA_VERSION
+		);
+
 		wp_register_style(
 			'listora-base',
 			WB_LISTORA_PLUGIN_URL . 'assets/css/listora-base.css',
-			array( 'listora-components', 'listora-isolation' ),
+			array( 'listora-components', 'listora-theme', 'listora-isolation' ),
 			WB_LISTORA_VERSION
 		);
 
@@ -103,6 +121,7 @@ class Assets {
 			'buddyx'      => 'buddyx',     // BuddyX free bridge.
 			'buddyx-pro'  => 'buddyx-pro', // Dedicated BuddyX Pro 5.1.0 bridge.
 			'reign-theme' => 'reign',      // Reign bridge (light + dark-scheme).
+			'reign'       => 'reign',      // Reign, installed under its short folder name.
 		);
 
 		/**
@@ -286,7 +305,7 @@ class Assets {
 				'confirmUnavailable'         => __( 'Could not open the confirmation dialog. Please reload the page and try again.', 'wb-listora' ),
 				'submitting'                 => __( 'Submitting…', 'wb-listora' ),
 				'submitClaim'                => __( 'Submit Claim', 'wb-listora' ),
-				'claimSubmitted'             => __( 'Claim submitted — we\'ll email you when it\'s reviewed.', 'wb-listora' ),
+				'claimSubmitted'             => __( 'Claim submitted - we\'ll email you when it\'s reviewed.', 'wb-listora' ),
 				'claimFailed'                => __( 'Failed to submit claim. Please try again.', 'wb-listora' ),
 				'viewMyClaims'               => __( 'View my claims', 'wb-listora' ),
 				'submitReport'               => __( 'Submit Report', 'wb-listora' ),
@@ -337,13 +356,18 @@ class Assets {
 				'jsResumeDraftMessage'       => __( 'You have an unfinished listing draft. Resume it, or start a new one?', 'wb-listora' ),
 				'jsResumeDraft'              => __( 'Resume draft', 'wb-listora' ),
 				'jsStartNewInstead'          => __( 'Start new instead', 'wb-listora' ),
-				'jsDraftSaveFailedBeforeBuy' => __( 'We could not save your listing just now. Click Buy Credits again to continue anyway — your details on this page will be lost.', 'wb-listora' ),
+				'jsDraftSaveFailedBeforeBuy' => __( 'We could not save your listing just now. Click Buy Credits again to continue anyway - your details on this page will be lost.', 'wb-listora' ),
 				'jsView'                     => __( 'View', 'wb-listora' ),
-				'jsDuplicateTitle'           => __( 'We found similar listings — is yours different?', 'wb-listora' ),
-				'jsDuplicateCancel'          => __( 'Cancel — change my listing', 'wb-listora' ),
+				'jsDuplicateTitle'           => __( 'We found similar listings - is yours different?', 'wb-listora' ),
+				'jsDuplicateCancel'          => __( 'Cancel - change my listing', 'wb-listora' ),
+				'jsDuplicateNotice'          => __( 'If your listing is different from all listings above, you can submit it. We\'ll keep both.', 'wb-listora' ),
+				'jsDuplicateLabel'           => __( 'Duplicate listing review', 'wb-listora' ),
+				'jsUntitledListing'          => __( 'Untitled listing', 'wb-listora' ),
+				'jsLeadReplySent'            => __( 'Reply sent.', 'wb-listora' ),
+				'jsLeadReplyFailed'          => __( 'The reply could not be sent. Try again, or reply from your own email.', 'wb-listora' ),
 				'jsSubmitAnyway'             => __( 'Submit anyway', 'wb-listora' ),
 				'jsExplainDifferent'         => __( 'Briefly explain how it\'s different', 'wb-listora' ),
-				'jsVerifyTitle'              => __( 'Almost there — verify your email', 'wb-listora' ),
+				'jsVerifyTitle'              => __( 'Almost there - verify your email', 'wb-listora' ),
 				'jsVerifyNote'               => __( 'Didn\'t get the email? Check your spam folder or click below to resend.', 'wb-listora' ),
 				'jsResendEmail'              => __( 'Resend email', 'wb-listora' ),
 				'jsWrongEmail'               => __( 'Wrong email? Edit submission', 'wb-listora' ),
@@ -725,6 +749,7 @@ class Assets {
 						'resetTitle'           => __( 'Reset %s?', 'wb-listora' ),
 						'resetMessage'         => __( 'Everything on this tab goes back to its default. Your other tabs keep their settings. This cannot be undone.', 'wb-listora' ),
 						'resetConfirm'         => __( 'Reset this tab', 'wb-listora' ),
+						'resetFeaturesMessage' => __( 'Every feature goes back to its default: some that you turned off will switch on, and some you turned on will switch off. Your other tabs keep their settings.', 'wb-listora' ),
 						'resetFailed'          => __( 'Reset failed:', 'wb-listora' ),
 						'previewFailed'        => __( 'Could not load the preview.', 'wb-listora' ),
 						'exportFailed'         => __( 'Export failed:', 'wb-listora' ),
@@ -734,7 +759,7 @@ class Assets {
 						'selectJsonFile'       => __( 'Please select a JSON file first.', 'wb-listora' ),
 						'invalidJson'          => __( 'Invalid JSON file.', 'wb-listora' ),
 						'replaceTitle'         => __( 'Replace current settings?', 'wb-listora' ),
-						'replaceMessage'       => __( 'Your current settings will be overwritten with values from the imported file.', 'wb-listora' ),
+						'replaceMessage'       => __( 'Settings in the file will replace your current ones. Anything the file does not include stays as it is.', 'wb-listora' ),
 						'replaceConfirm'       => __( 'Replace settings', 'wb-listora' ),
 						'migStarting'          => __( 'Starting...', 'wb-listora' ),
 						'migMigrating'         => __( 'Migrating...', 'wb-listora' ),
@@ -799,7 +824,7 @@ class Assets {
 					'importFailed'           => __( 'Import failed.', 'wb-listora' ),
 					'importViewListings'     => __( 'View Listings', 'wb-listora' ),
 					'importViewScheduler'    => __( 'View Action Scheduler', 'wb-listora' ),
-					'importRetrying'         => __( 'Import failed — retrying…', 'wb-listora' ),
+					'importRetrying'         => __( 'Import failed - retrying…', 'wb-listora' ),
 					'importStillRunning'     => __( 'Import is still running in the background.', 'wb-listora' ),
 					'importProgressLost'     => __( 'Lost track of the import. Refresh to check its status.', 'wb-listora' ),
 					'demoImportRunning'      => __( 'Demo import queued. Importing in background…', 'wb-listora' ),

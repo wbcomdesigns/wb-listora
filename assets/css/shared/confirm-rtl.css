@@ -26,8 +26,8 @@
 }
 
 .listora-confirm {
-	background: var( --listora-bg, #ffffff );
-	color: var( --listora-text, #1a1a1a );
+	background: var( --listora-bg-elevated, #ffffff );
+	color: var( --listora-fg-default, #1a1a1a );
 	border-radius: var(--listora-radius-md);
 	box-shadow: 0 20px 48px rgba( 0, 0, 0, 0.18 );
 	max-width: 28rem;
@@ -47,14 +47,14 @@
 	font-size: 1.125rem;
 	font-weight: 600;
 	line-height: 1.4;
-	color: var( --listora-text, #1a1a1a );
+	color: var( --listora-fg-default, #1a1a1a );
 }
 
 .listora-confirm__message {
 	margin: 0 0 1.25rem;
 	font-size: 0.9375rem;
 	line-height: 1.5;
-	color: var( --listora-text-secondary, #475569 );
+	color: var( --listora-fg-muted, #475569 );
 }
 
 .listora-confirm__input {
@@ -64,9 +64,9 @@
 	margin: 0 0 1.25rem;
 	padding: 0.5rem 0.75rem;
 	font: inherit;
-	color: var( --listora-text, #1a1a1a );
-	background: var( --listora-bg-surface, #fff );
-	border: 1px solid var( --listora-border-default, #cbd5e1 );
+	color: var( --listora-fg-default, #1a1a1a );
+	background: var( --listora-bg-elevated, #fff );
+	border: 1px solid var( --listora-border, #cbd5e1 );
 	border-radius: var( --listora-radius-md, 6px );
 	resize: vertical;
 }
@@ -99,11 +99,11 @@
 .listora-confirm__btn--cancel {
 	background: transparent;
 	border-color: var( --listora-border, #e2e8f0 );
-	color: var( --listora-text, #1a1a1a );
+	color: var( --listora-fg-default, #1a1a1a );
 }
 
 .listora-confirm__btn--cancel:hover {
-	background: var(--listora-bg-tertiary);
+	background: var( --listora-bg-muted );
 }
 
 .listora-confirm__btn--primary {

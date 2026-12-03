@@ -510,7 +510,8 @@ class Services_Controller extends WP_REST_Controller {
 			return false;
 		}
 
-		if ( current_user_can( 'manage_options' ) ) {
+		// Staff who may edit other people's listings may manage their services too.
+		if ( current_user_can( 'manage_options' ) || current_user_can( 'edit_others_listora_listings' ) ) {
 			return true;
 		}
 

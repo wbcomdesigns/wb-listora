@@ -7,6 +7,8 @@ site_profile: required
 ---
 # Listing detail: what an agent checks here
 
+> Since 2.1.3 the listing action row is Contact owner, Directions, Save, Share and **More**; Claim, Report and Add to Compare are inside More (`.listora-detail__more`). See runbook D.listing-actions.
+
 ## Scope
 Covers the page rendered by the Listing Detail block (`blocks/listing-detail/render.php`, `templates/blocks/listing-detail/gallery.php`, `tabs.php`, `sidebar.php`) on `$SITE_URL/listing/{listing}/`, its IAPI actions in `src/interactivity/store.js` (`switchTab`, `toggleFavorite`, `shareDialog`, `openLightbox`, `openReportModal`, `submitReport`, `showClaimModal`, `submitClaim`, `featureListing`, `toggleServiceDesc`) and the `/listings/{id}/detail` REST payload that carries the same field values.
 
@@ -68,7 +70,7 @@ Check every item on every surface where it appears; this is the MICRO_CHECKS swe
 
 **Login modal (S15)** `#listora-login-modal`: title and description set by `state.loginModalTitle|Desc` per triggering action, "Log in", "Create account" (filterable URL).
 
-**Mobile bar (S16)** `.listora-detail__mobile-bar`: "Call" (`tel:`, only with phone), "Visit" (only with website), Save.
+**Mobile bar (S16)** `.listora-detail__mobile-bar`: only on a listing with a phone or website: "Call" (`tel:`, only with phone), "Visit" (only with website), Save.
 
 **Related (S17)** `section.listora-detail__related` > "Related Listings" `.listora-detail__related-grid[role=list]` of cards.
 

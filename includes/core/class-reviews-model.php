@@ -59,6 +59,21 @@ class Reviews_Model {
 	}
 
 	/**
+	 * Reviews that count: published or waiting for moderation, never rejected ones.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param string $since Optional UTC 'Y-m-d H:i:s' lower bound.
+	 * @return int
+	 */
+	public static function count_live( string $since = '' ): int {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- idx_status_created covers it; table name is fixed.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE status IN ( 'approved', 'pending' ) AND created_at >= %s", $since ? $since : '1000-01-01 00:00:00' ) );
+	}
+
+	/**
 	 * IDs of reviews visitors have reported.
 	 *
 	 * Reports live in one option per review; option_name is indexed, so this

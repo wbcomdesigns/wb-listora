@@ -26,6 +26,8 @@ Per hour unless stated.
 | Reply to a review | 200 | 50 |
 | Vote on a review | 300 | 150 |
 | Add a review photo | 30 | 30 |
+| Upload a listing photo | 200 | 300 |
+| Reply to a contact message (per day) | 50, and 5 to one address | - |
 | Report a review | 50 | 20 |
 | Report a listing | 50 | 20 |
 | Submit a claim (per day) | 20 | 10 |
@@ -93,7 +95,7 @@ add_filter( 'wb_listora_rate_limit_config', function ( $config, $action ) {
 }, 10, 2 );
 ```
 
-The action names are the ones in the table's order: `submission`, `review_create`, `review_reply`, `review_vote`, `review_photo`, `review_report`, `listing_report`, `claim_submit`, `favorite`, `bulk_listings`, `search`, `search_suggest`, `public_read`, `app_password`, `resend_verification`, `verify_email`, `unsubscribe`, `account_deactivate` and `account_delete`.
+The action names are `submission`, `review_create`, `review_reply`, `review_vote`, `review_photo`, `media_upload`, `lead_reply`, `lead_reply_address`, `review_report`, `listing_report`, `claim_submit`, `favorite`, `bulk_listings`, `search`, `search_suggest`, `public_read`, `app_password`, `resend_verification`, `verify_email`, `unsubscribe`, `account_deactivate` and `account_delete`.
 
 ## Settings and options
 

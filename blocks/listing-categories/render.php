@@ -93,6 +93,10 @@ if ( is_wp_error( $categories ) || empty( $categories ) ) {
 			'icon'               => 'folder',
 			'title'              => __( 'No categories yet', 'wb-listora' ),
 			'description'        => __( 'Categories will appear here once listings are organized.', 'wb-listora' ),
+			'cta'                => array(
+				'label' => __( 'Browse the directory', 'wb-listora' ),
+				'url'   => wb_listora_get_directory_url(),
+			),
 			'wrapper_attributes' => get_block_wrapper_attributes(
 				array( 'class' => \WBListora\Block_CSS::wrapper_classes( 'categories', sanitize_html_class( (string) ( $attributes['uniqueId'] ?? '' ) ), $attributes, 'listora-categories--empty listora-card listora-card--empty' ) )
 			),

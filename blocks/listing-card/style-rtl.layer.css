@@ -35,7 +35,7 @@
 
 /* Staggered entrance animation — set --card-index from parent grid */
 .listora-card[style*="--card-index"] {
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--card-index, 0) * 40ms);
 }
 
@@ -535,7 +535,7 @@
 .listora-card__actions {
 	display: flex;
 	align-items: center;
-	gap: var(--listora-space-2, 0.5rem);
+	gap: var(--listora-space-1, 0.25rem);
 	flex-wrap: wrap;
 	margin-block-start: auto;
 	padding-block-start: var(--listora-space-3, 0.75rem);
@@ -543,5 +543,25 @@
 .listora-card__actions > * {
 	margin-top: 0;
 	flex: 0 0 auto;
+}
+
+
+/* A listing with no photo wears its type: tint and icon instead of a grey box. */
+.listora-card__media--blank .listora-card__image-link {
+	position: relative;
+	background: color-mix(in srgb, var(--listora-blank-color, var(--listora-primary)) 12%, var(--listora-bg-elevated));
+}
+
+.listora-card__media--blank .listora-card__image {
+	visibility: hidden;
+}
+
+.listora-card__blank-icon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--listora-blank-color, var(--listora-primary));
 }
 }

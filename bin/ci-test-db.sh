@@ -77,7 +77,9 @@ docker exec "$NAME" mariadb -uroot -proot -e "CREATE DATABASE IF NOT EXISTS \`${
 # Reused only when complete AND configured for this exact database and port -
 # a half-finished install (svn failed, download cut off) is wiped and redone,
 # or it would be reused and skip PHPUnit forever.
-if [ ! -f "$TESTS_DIR/includes/functions.php" ] \
+# The temp folder gets cleaned file by file, so a core copy missing its loader is wiped too.
+[ -d "$CORE_DIR" ] && [ ! -f "$CORE_DIR/wp-settings.php" ] && rm -rf "$CORE_DIR"
+if [ ! -f "$TESTS_DIR/includes/functions.php" ] || [ ! -f "$CORE_DIR/wp-settings.php" ] \
 	|| ! grep -q "'${DB_NAME}'" "$TESTS_DIR/wp-tests-config.php" 2>/dev/null \
 	|| ! grep -q "127.0.0.1:${PORT}" "$TESTS_DIR/wp-tests-config.php" 2>/dev/null; then
 	if ! command -v svn >/dev/null 2>&1; then

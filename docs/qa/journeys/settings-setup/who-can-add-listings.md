@@ -27,10 +27,10 @@ site_profile: required
 ## Steps
 
 ### 1. The setting lists every role
-As admin open Listora > Settings > Submissions. "Who can add listings" lists every registered role; Administrator is ticked and cannot be unticked; the five core roles are ticked on a fresh site.
+As admin open Listora > Settings > Submissions. "Who can add listings" has Any logged-in member (selected on a fresh site) and Only these roles, and lists every registered role; Administrator is ticked and cannot be unticked; the five core roles are ticked on a fresh site.
 
 ### 2. Tick a plugin role
-Tick Customer, Save. Log in as the customer member, open Add Listing: the wizard opens (no "You cannot add listings"), and a photo uploads on the Media step. Credits > Limits now has a Customer row.
+Choose Only these roles, tick Customer, Save. Log in as the customer member, open Add Listing: the wizard opens (no "You cannot add listings"), and a photo uploads on the Media step. Credits > Limits now has a Customer row.
 
 ### 3. Untick a role
 Untick Subscriber, Save. As the subscriber, Add Listing shows "You cannot add listings".
@@ -41,5 +41,8 @@ Save the Reviews tab, then deactivate and re-activate WB Listora. Settings > Sub
 ### 5. API
 `POST /wp-json/listora/v1/settings` as admin with `submission_roles: ["subscriber"]` returns 200; the Customer member loses Add Listing, the subscriber gets it back.
 
+### 6. Any member again, and the five standard roles only
+Choose Any logged-in member, Save: a member with a role holding only `read` can add a listing and post a need. Choose Only these roles with the five core roles ticked, Save: that member sees "You cannot add listings" and, on Post a Need, "You cannot post a need" instead of the form.
+
 ## Pass
-All five steps hold. Restore the five core roles afterwards.
+All six steps hold. Restore the five core roles afterwards.

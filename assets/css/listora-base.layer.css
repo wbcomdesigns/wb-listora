@@ -24,7 +24,7 @@
 	--listora-card-image-ratio: 16 / 10;
 
 	/* Typography — fixed sizes for consistent card rendering across themes */
-	--listora-card-title-size: 1.1rem;
+	--listora-card-title-size: 1rem;
 	--listora-card-title-font: var(--wp--preset--font-family--heading, inherit);
 	--listora-card-meta-size: 0.85rem;
 
@@ -379,6 +379,21 @@ body.dark-mode {
 
 .listora-review-criteria__label {
 	color: var(--listora-fg-muted);
+}
+
+/* On a phone the ratings wrapped unevenly: two even columns, name above its stars. */
+@media (max-width: 600px) {
+	.listora-review-criteria {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--listora-space-2) var(--listora-space-3);
+	}
+
+	.listora-review-criteria__item {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0;
+	}
 }
 
 .listora-rating__count {
@@ -769,6 +784,9 @@ a.listora-btn--text:hover {
 /* ─── Listora Page Templates ─── */
 
 .listora-single-wrap {
+	/* Themes put this in a flex row, where auto margins shrink it to its content. */
+	box-sizing: border-box;
+	width: 100%;
 	max-width: 1200px;
 	margin: 0 auto;
 	padding: var(--wp--preset--spacing--40, 2rem) var(--wp--preset--spacing--30, 1.5rem);

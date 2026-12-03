@@ -48,7 +48,7 @@ Check every item on every surface where it appears; this is the MICRO_CHECKS swe
 6. Cap notice `p.listora-map__notice[role=status]` ("Showing X of Y on the map, zoom in to see more"), `hidden` unless markers drawn < mappable total.
 7. Anchor `span#listora-after-map`.
 8. Popup (S5) `.listora-map__popup`: close button `.listora-map__popup-close` (aria-label "Close"), optional image `img.listora-map__popup-image` (alt = title), title `.listora-map__popup-title`, meta `.listora-map__popup-meta` (rating `.listora-map__popup-rating` "★ n.n", Featured badge `.listora-badge--featured`, type badge `.listora-badge--type.listora-type--{slug}`), link `a.listora-map__popup-link` "View Details".
-9. Empty state (S6) `wb_listora_render_empty_state`, for users with `manage_listora_settings` only: map icon, title "The map is not available.", description and CTA "Open Map settings". Everyone else gets no map block (owner decision 2026-10-26).
+9. Empty state (S6) `wb_listora_render_empty_state`, for users with `manage_listora_settings` only: map icon, title "Map not available", description and CTA "Open Map settings". Everyone else gets no map block (owner decision 2026-10-26).
 
 **Near me radius row (S3)** `.listora-search__radius` (hidden until `state.hasUserLocation`): label "Near me, within", `select#listora-radius.listora-search__radius-select` with options from `wb_listora_near_me_radius_options()` (1, 5, 10, 25, 50 plus the owner default), each labelled `N km|mi`.
 

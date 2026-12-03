@@ -39,23 +39,23 @@ class Submission_Controller extends WP_REST_Controller {
 					'permission_callback' => array( $this, 'submit_listing_permissions' ),
 					'args'                => array(
 						// Text the route reads; declared so a list is refused (Request_Shape_Guard).
-						'title'         => array(
+						'title'                   => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'description'   => array(
+						'description'             => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'website'       => array(
+						'website'                 => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'listora_nonce' => array(
+						'listora_nonce'           => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'listing_type'  => array(
+						'listing_type'            => array(
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
@@ -236,15 +236,15 @@ class Submission_Controller extends WP_REST_Controller {
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
-						'agree_terms' => array(
+						'agree_terms'   => array(
 							'type'              => 'boolean',
 							'sanitize_callback' => 'rest_sanitize_boolean',
 						),
-						'features'    => array(
+						'features'      => array(
 							'required' => false,
 						),
 						// Complete category set; see the /submit route.
-						'categories'  => array(
+						'categories'    => array(
 							'required' => false,
 						),
 					) + Request_Shape_Guard::single_value_args(
@@ -816,6 +816,17 @@ class Submission_Controller extends WP_REST_Controller {
 			}
 		}
 
+		if ( 'draft' !== $status ) {
+			$listora_required_check = $this->missing_required_fields( $request, $type_slug );
+			if ( is_wp_error( $listora_required_check ) ) {
+				return $listora_required_check;
+			}
+			$listora_plan_check = $this->plan_limits_error( $request, 0 );
+			if ( $listora_plan_check ) {
+				return $listora_plan_check;
+			}
+		}
+
 		// Terms of Service. A draft is exempt: it publishes nothing, so consent
 		// is not due yet, and the checkbox lives on the wizard's LAST step. With
 		// the gate applied to drafts, every autosave fired while the member was
@@ -1304,6 +1315,22 @@ class Submission_Controller extends WP_REST_Controller {
 		$saving_as_draft      = ( 'draft' === $request->get_param( 'status' ) );
 		$is_submit_transition = $was_draft && ! $saving_as_draft;
 
+		if ( ! $saving_as_draft ) {
+			$listora_required_check = $this->missing_required_fields(
+				$request,
+				(string) \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id )?->get_slug(),
+				(int) $post_id,
+				$is_submit_transition
+			);
+			if ( is_wp_error( $listora_required_check ) ) {
+				return $listora_required_check;
+			}
+			$listora_plan_check = $this->plan_limits_error( $request, (int) $post_id );
+			if ( $listora_plan_check ) {
+				return $listora_plan_check;
+			}
+		}
+
 		if ( $was_draft ) {
 			$update_data['post_status'] = $saving_as_draft
 				? 'draft'
@@ -1576,6 +1603,134 @@ class Submission_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Every field's value as this request leaves it: the value sent, else the one already stored.
+	 * What a field's condition is judged against, for both the required check and the write.
+	 *
+	 * @param \WBListora\Core\Listing_Type $type    Listing type.
+	 * @param WP_REST_Request               $request Request.
+	 * @param int                           $post_id Existing listing, or 0.
+	 * @return array<string, mixed>
+	 */
+	private function field_values( $type, $request, $post_id ) {
+		$params = $request->get_params();
+		$values = array();
+		foreach ( $type->get_all_fields() as $field ) {
+			$key = $field->get_key();
+			if ( array_key_exists( 'meta_' . $key, $params ) ) {
+				$values[ $key ] = $params[ 'meta_' . $key ];
+			} elseif ( $post_id ) {
+				$values[ $key ] = \WBListora\Core\Meta_Handler::get_value( $post_id, $key );
+			}
+		}
+
+		// The category the request sets, else the one stored.
+		$cats = $this->resolve_category_terms( $request, (int) $post_id );
+		$values[ \WBListora\Core\Field::CATEGORY_SOURCE ] = null !== $cats
+			? \WBListora\Core\Field::category_condition_values( (array) $cats )
+			: ( $post_id ? \WBListora\Core\Field::category_condition_values_for( (int) $post_id ) : array() );
+
+		return $values;
+	}
+
+	/**
+	 * The plan a submission is on: the one picked now, else the listing's own.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param int             $post_id Listing, or 0 for a new one.
+	 * @return int
+	 */
+	private function plan_id( $request, int $post_id ): int {
+		$picked = absint( $request->get_param( 'plan_id' ) );
+		return $picked ? $picked : ( $post_id ? (int) get_post_meta( $post_id, '_listora_plan_id', true ) : 0 );
+	}
+
+	/**
+	 * Refuse photos or a description over the plan's limits (Entitlements::check()).
+	 *
+	 * Only new content is refused. The edit form sends every photo and the description on each
+	 * save, so what is already stored is not counted again: after a move to a smaller plan the
+	 * owner can still fix a typo, and the extra stays hidden.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param int             $post_id Listing, or 0 for a new one.
+	 * @return WP_Error|null
+	 */
+	private function plan_limits_error( $request, int $post_id ): ?WP_Error {
+		$plan_id = $this->plan_id( $request, $post_id );
+		if ( ! $plan_id ) {
+			return null;
+		}
+		$gallery  = $request->get_param( 'gallery' );
+		$featured = $request->get_param( 'featured_image' );
+		$photos   = null;
+		if ( null !== $gallery || null !== $featured ) {
+			$old_featured = $post_id ? (int) get_post_thumbnail_id( $post_id ) : 0;
+			$old_gallery  = $post_id ? wp_parse_id_list( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'gallery', array() ) ) : array();
+			$new_featured = null !== $featured ? absint( $featured ) : $old_featured;
+			$new_gallery  = null !== $gallery ? wp_parse_id_list( $gallery ) : $old_gallery;
+			$added        = array_diff( array_filter( array_merge( array( $new_featured ), $new_gallery ) ), array_merge( array( $old_featured ), $old_gallery ) );
+			if ( $added ) {
+				$photos = ( $new_featured ? 1 : 0 ) + count( $new_gallery );
+			}
+		}
+		$description = $request->get_param( 'description' );
+		if ( null !== $description && $post_id ) {
+			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) );
+			if ( $plain( $description ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
+				$description = null;
+			}
+		}
+		return \WBListora\Core\Entitlements::check( $plan_id, $photos, null === $description ? null : (string) $description );
+	}
+
+	/**
+	 * Refuse a submission that leaves out a field its listing type requires.
+	 *
+	 * The form marks these fields required in HTML, which no REST caller (the app, an import, an
+	 * integration) is bound by, so the rule is enforced here once for create and update. A field a
+	 * condition hides is not required, judged by Field::check_conditional() like the form. Drafts are
+	 * never checked: a draft may be incomplete.
+	 *
+	 * @param WP_REST_Request $request  Request.
+	 * @param string          $type_slug Listing type slug.
+	 * @param int             $post_id   Existing listing, or 0 for a new one. A value already stored counts as given.
+	 * @param bool            $all       True to require every field (a submission); false to refuse only a field the request itself empties (an edit of a live listing, so a legacy listing is not locked out of unrelated edits).
+	 * @return WP_Error|null
+	 */
+	private function missing_required_fields( $request, $type_slug, $post_id = 0, $all = true ) {
+		$type = $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null;
+		if ( ! $type ) {
+			return null;
+		}
+
+		$sent = array();
+		foreach ( array_keys( $request->get_params() ) as $param ) {
+			if ( 0 === strpos( (string) $param, 'meta_' ) ) {
+				$sent[] = substr( (string) $param, 5 );
+			}
+		}
+		$missing = $type->missing_required_fields( $this->field_values( $type, $request, $post_id ), $all ? null : $sent );
+		// A field the plan hides is not asked for.
+		foreach ( \WBListora\Core\Entitlements::locked( \WBListora\Core\Entitlements::for_plan( $this->plan_id( $request, (int) $post_id ) ), array_keys( $missing ) ) as $locked ) {
+			unset( $missing[ $locked ] );
+		}
+
+		if ( ! $missing ) {
+			return null;
+		}
+
+		return new WP_Error(
+			'listora_required_fields',
+			/* translators: %s: comma-separated field labels. */
+			sprintf( __( 'Please fill in: %s.', 'wb-listora' ), implode( ', ', $missing ) ),
+			array(
+				'status' => 400,
+				'fields' => array_keys( $missing ),
+			)
+		);
+	}
+
+	/**
 	 * Save type-specific meta fields from the request.
 	 */
 	private function save_meta_fields( $post_id, $type_slug, $request ) {
@@ -1591,9 +1746,18 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		$all_params = $request->get_params();
+		$values     = $this->field_values( $type, $request, (int) $post_id );
 
 		foreach ( $type->get_all_fields() as $field ) {
 			$param_key = 'meta_' . $field->get_key();
+
+			// A field its condition hides holds no value: a stale answer to a question the form no
+			// longer asks (a Rent price on a listing switched to Sale) would otherwise stay on the
+			// listing, in search and in the API.
+			if ( ! $field->check_conditional( $values ) ) {
+				delete_post_meta( $post_id, WB_LISTORA_META_PREFIX . $field->get_key() );
+				continue;
+			}
 
 			if ( ! isset( $all_params[ $param_key ] ) ) {
 				continue;

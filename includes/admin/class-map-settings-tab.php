@@ -166,7 +166,7 @@ class Map_Settings_Tab {
 							<th scope="row"><label for="map_default_zoom"><?php esc_html_e( 'Default zoom', 'wb-listora' ); ?></label></th>
 							<td>
 								<input type="number" id="map_default_zoom" name="<?php echo esc_attr( $opt ); ?>[map_default_zoom]" value="<?php echo esc_attr( $s['map_default_zoom'] ?? $d['map_default_zoom'] ); ?>" min="<?php echo esc_attr( (string) $bounds['map_default_zoom'][0] ); ?>" max="<?php echo esc_attr( (string) $bounds['map_default_zoom'][1] ); ?>" class="small-text" />
-								<p class="description"><?php esc_html_e( 'Zoom level 1 (world) to 20 (street). City views typically use 12–14.', 'wb-listora' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Zoom level 1 (world) to 20 (street). City views typically use 12-14.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 					</tbody>

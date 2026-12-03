@@ -31,7 +31,7 @@ $start_dow     = (int) gmdate( 'w', $first_day ); // 0 = Sunday.
 // Labels come from a date IN the site's timezone: wp_date() of midnight UTC
 // is the previous evening west of UTC, which would label the wrong month.
 // Noon keeps DST changeovers away from the date.
-$month_name = wp_date( 'F Y', ( new \DateTimeImmutable( sprintf( '%04d-%02d-01 12:00', $year, $month ), wp_timezone() ) )->getTimestamp() );
+$month_name = wb_listora_wall_date( sprintf( '%04d-%02d-01 12:00', $year, $month ), 'F Y' );
 
 // Date range for the query. Stored dates are 'Y-m-d' or 'Y-m-d H:i' strings,
 // so the window is [first day, first day of next month): BETWEEN first AND

@@ -1658,12 +1658,12 @@
  */
 .listora-settings-section .button-primary:not(.listora-btn),
 .listora-settings-section .button:not(.listora-btn):not(.button-link) {
-	min-height: var(--listora-tap-target);
+	min-height: 34px;
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
 	padding-inline: var(--listora-space-4, 16px);
-	border-radius: var(--listora-radius-sm, 6px);
+	border-radius: var(--listora-radius-md, 6px);
 	font-weight: var(--listora-weight-semibold, 600);
 	line-height: 1.4;
 	box-shadow: none;
@@ -1786,4 +1786,20 @@
 
 .listora-optional-number .is-muted {
 	opacity: 0.55;
+}
+
+/* Settings > General > What you call listings: where the word shows. */
+.listora-words-preview {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 8px;
+	max-width: 640px;
+	margin: 0 0 8px;
+}
+
+.listora-words-preview li {
+	margin: 0;
+	padding: 8px 10px;
+	border: 1px solid var(--listora-border, var(--listora-wp-admin-border));
+	border-radius: 6px;
 }

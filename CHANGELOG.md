@@ -2,6 +2,47 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.1.3] - 2026-12-03
+
+- New      - Pricing plans can limit photos, description length and which fields a listing shows.
+- New      - Owners get a weekly summary email about their listings. On by default; quiet weeks are skipped.
+- New      - Listing owners can reply to contact messages from their dashboard, and admins from wp-admin. The sender gets the reply by email and can answer the writer directly; member replies pass the anti-spam check.
+- New      - The dashboard has a "Get more reviews" card with a review link, Copy and a printable QR code.
+- New      - Settings let the owner choose what a listing is called, for example Business and Businesses.
+- New      - Conditional fields: a field can show only for chosen categories or answers.
+- New      - The directory map can start closed, with a Show map button beside Filters.
+- New      - Abilities cover listing, member and owner actions, plus review, report and member moderation. Filter `wb_listora_ability_mcp_public` controls what MCP can use.
+- Improve  - Listing pages have one main action; Claim, Report and Compare moved under More.
+- Improve  - Phones and upright tablets get a dashboard section switcher instead of a sideways strip.
+- Improve  - The dashboard Overview shows recent listings and reviews, and one next step for new members.
+- Improve  - On the dashboard Profile, social links, email notifications and blocked members fold to one row each.
+- Improve  - Listings with no photo show their type colour and icon.
+- Improve  - Category cards are compact rows.
+- Improve  - Blocks follow the theme's borders, corners, buttons and page width.
+- Improve  - Any logged-in member can add listings until the owner narrows the roles.
+- Improve  - Imports keep incomplete listings as drafts and say why.
+- Improve  - Admin screens share one header, accent and button size.
+- Improve  - A new site shows one start-up message at a time, and the review-your-pages notice is gone.
+- Improve  - All ten bundled languages are fully translated.
+- Fix      - Product listings publish a complete offer in structured data, with the currency.
+- Fix      - Ratings no longer show for listing types with reviews turned off.
+- Fix      - Importing a settings file keeps values the file leaves out, and a wrong value no longer replaces the saved choice.
+- Fix      - Required fields of a listing type are enforced when a listing is saved.
+- Fix      - Deleting a listing removes only its own uploads, never a file used elsewhere.
+- Fix      - Signing in from an email link returns to the linked dashboard tab.
+- Fix      - The menu suggestion no longer offers pages already linked by a custom link or set as the front page.
+- Fix      - "Featured until" is stored and shown at the right moment on sites outside UTC; existing values are converted on update.
+- Fix      - Dates follow one timezone rule across pages, emails and admin screens.
+- Fix      - Saving one settings tab no longer resets credit, app sign-in or email log settings that live on other tabs.
+- Fix      - Re-running setup keeps your listing types, map settings and listings unless you change them.
+- Fix      - Importing a demo pack makes its listing type visible, and demo reviews no longer send reply reminders.
+- Fix      - On block themes, listing and full-width pages show the theme's header, menu and footer.
+- Security - Moderators and Editors can no longer delete other members' listings through the REST API. Grant `delete_others_listora_listings` to a role that should.
+- Security - Member photo uploads are rate limited.
+- Dev      - New helpers `wb_listora_wall_date()`, `wb_listora_public_rating()` and `wb_listora_email_preferences_url()`; filter `wb_listora_display_timezone` applies to every shown time.
+- Dev      - Bundles Wbcom Credits SDK 1.13.6, which counts WooCommerce credit sales as money received.
+- Compat   - Update WB Listora Pro to 2.1.3 together with this release.
+
 ## [2.1.2] - 2026-11-20
 
 - New      - Featured Listings block can follow the page filters (keyword, category, location, type fields) with the "Follow page filters" option. Off by default.

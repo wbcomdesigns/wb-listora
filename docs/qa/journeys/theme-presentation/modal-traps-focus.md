@@ -33,7 +33,7 @@ The listing-detail modals share `actions.openModal()` / `closeModal()` in `src/i
 ## Steps
 
 ### 1. Tab cycles, it does not escape
-- **Action**: focus the trigger BEFORE activating it (`button[data-wp-on--click="actions.showClaimModal"]` "Claim"; `actions.openReportModal` "Report"; as {guest} the Report button opens Login), press Enter, then Tab more times than the dialog has focusables.
+- **Action**: focus the trigger BEFORE activating it (`button[data-wp-on--click="actions.showClaimModal"]` "Claim"; `actions.openReportModal` "Report"; as {guest} the Report button opens Login), press Enter, then Tab more times than the dialog has focusables. Claim and Report sit under **More** (`.listora-detail__more`): open it first; after closing the dialog focus is on the **More** summary.
 - **Expect**: after every press `dialog.contains( document.activeElement )` is true (Claim, Report, Login over 14 presses). Fails if focus lands on any background element while `.listora-detail__modal.is-open` exists.
 
 ### 2. Shift+Tab wraps backwards

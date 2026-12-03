@@ -122,7 +122,7 @@ class Schema_Generator {
 			? $this->post->post_excerpt
 			: wp_trim_words( wp_strip_all_tags( strip_shortcodes( $this->post->post_content ) ), 55, '' );
 		if ( $excerpt ) {
-			$data['description'] = wp_strip_all_tags( $excerpt );
+			$data['description'] = \WBListora\Core\Entitlements::excerpt( (int) $this->post->ID, wp_strip_all_tags( $excerpt ) );
 		}
 
 		// Image.
@@ -266,6 +266,21 @@ class Schema_Generator {
 			}
 		}
 
+		// A price means nothing to a search engine without its currency.
+		$offer = $this->offer();
+		if ( $offer && isset( $data['offers'] ) && is_array( $data['offers'] ) ) {
+			$data['offers'] = array_merge( $data['offers'], $offer );
+		}
+
+		// A product's condition and availability are schema.org terms, and availability belongs to the offer.
+		if ( 'Product' === $this->schema_type ) {
+			unset( $data['availability'], $data['itemCondition'] );
+			$condition = $this->schema_term( 'itemCondition' );
+			if ( $condition && ! $offer ) {
+				$data['itemCondition'] = $condition;
+			}
+		}
+
 		/*
 		 * Business hours, through the one shape interpretation.
 		 *
@@ -333,6 +348,91 @@ class Schema_Generator {
 		}
 
 		return $data;
+	}
+
+	/**
+	 * The offer of a product listing, for the card's microdata.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return array<string, mixed>|null Null when the listing is not a product; empty when it has no price.
+	 */
+	public static function product_offer( $post_id ): ?array {
+		$schema = self::for_listing( $post_id );
+		return $schema && 'Product' === $schema->schema_type ? $schema->offer() : null;
+	}
+
+	/**
+	 * The listing's price as a schema.org Offer, or empty when it has no numeric price.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private function offer(): array {
+		$field = $this->field_for( 'offers.price' );
+		$value = $field ? ( $this->meta[ $field->get_key() ] ?? '' ) : '';
+		$price = is_array( $value ) ? ( $value['amount'] ?? '' ) : $value;
+		if ( ! is_numeric( $price ) ) {
+			return array();
+		}
+
+		$offer = array(
+			'@type'         => 'Offer',
+			'price'         => (float) $price,
+			'priceCurrency' => wb_listora_get_currency_format( is_array( $value ) ? (string) ( $value['currency'] ?? '' ) : '' )['code'],
+		);
+		if ( 'Product' === $this->schema_type ) {
+			foreach ( array( 'availability', 'itemCondition' ) as $property ) {
+				$term = $this->schema_term( $property );
+				if ( $term ) {
+					$offer[ $property ] = $term;
+				}
+			}
+		}
+		return $offer;
+	}
+
+	/**
+	 * The schema.org term for this listing's condition or availability. A value an owner added
+	 * that has no matching term is left out rather than sent as text search engines reject.
+	 *
+	 * @param string $property 'availability' or 'itemCondition'.
+	 * @return string
+	 */
+	private function schema_term( string $property ): string {
+		$terms = array(
+			'availability'  => array(
+				'available' => 'InStock',
+				'reserved'  => 'Reserved',
+				'sold'      => 'SoldOut',
+			),
+			'itemCondition' => array(
+				'new'         => 'NewCondition',
+				'like-new'    => 'UsedCondition',
+				'used'        => 'UsedCondition',
+				'refurbished' => 'RefurbishedCondition',
+				'for-parts'   => 'DamagedCondition',
+			),
+		);
+		$field = $this->field_for( $property );
+		$value = $field ? ( $this->meta[ $field->get_key() ] ?? '' ) : '';
+		$term  = is_string( $value ) ? ( $terms[ $property ][ $value ] ?? '' ) : '';
+		return $term ? 'https://schema.org/' . $term : '';
+	}
+
+	/**
+	 * The type's field mapped to a schema property.
+	 *
+	 * @param string $schema_prop Schema property.
+	 * @return \WBListora\Core\Field|null
+	 */
+	private function field_for( string $schema_prop ) {
+		foreach ( $this->type->get_all_fields() as $field ) {
+			if ( $field->get( 'schema_prop' ) === $schema_prop ) {
+				return $field;
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -568,7 +668,7 @@ class Schema_Generator {
 		}
 
 		$title     = $post->post_title;
-		$desc      = wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 );
+		$desc      = \WBListora\Core\Entitlements::excerpt( (int) $post_id, wp_trim_words( wp_strip_all_tags( $post->post_content ), 30 ) );
 		$url       = get_permalink( $post_id );
 		$image_url = get_the_post_thumbnail_url( $post_id, 'large' );
 
@@ -719,7 +819,7 @@ class Schema_Generator {
 			$breadcrumb_data['itemListElement'][] = $el;
 		}
 
-		echo '<script type="application/ld+json">' . wp_json_encode( $breadcrumb_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
+		wp_print_inline_script_tag( (string) wp_json_encode( $breadcrumb_data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ), array( 'type' => 'application/ld+json' ) );
 	}
 
 	/**

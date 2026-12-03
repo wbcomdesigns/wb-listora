@@ -152,6 +152,11 @@ class GeoJSON_Importer {
 				$stats['messages'][] = sprintf( __( 'Feature %1$d: %2$s', 'wb-listora' ), $row_num, $result->get_error_message() );
 			} else {
 				++$stats['imported'];
+				$missing = wb_listora_import_hold_incomplete( (int) $result, (string) $type_slug );
+				if ( $missing ) {
+					/* translators: %d: row or feature number */
+					$stats['messages'][] = wb_listora_import_incomplete_message( sprintf( __( 'Feature %d', 'wb-listora' ), $row_num ), $missing );
+				}
 			}
 		}
 

@@ -34,7 +34,7 @@ The list works like the other admin lists. See [Admin Menu and Lists](admin-menu
 
 ### For end users (visitor/user-facing)
 
-1. Find an unclaimed listing (it shows a **Claim** button on the detail page). Visitors who are not logged in are asked to log in first.
+1. Find an unclaimed listing (**Claim** is under **More** on the detail page). Visitors who are not logged in are asked to log in first.
 2. Click the button and fill in the claim form:
 - **Proof of Ownership** (required): how you can prove you own or manage the business, for example "I am listed on the company registration".
 - **Upload proof document** (optional): a business licence, utility bill or other official document (JPEG, PNG, GIF, WebP or PDF, up to 5 MB).

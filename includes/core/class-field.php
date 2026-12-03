@@ -261,15 +261,115 @@ class Field {
 	}
 
 	/**
+	 * The condition source that means "the listing's category" rather than a field. Field keys are
+	 * [a-z0-9_] typed by the owner; a leading underscore is never generated from a label.
+	 */
+	const CATEGORY_SOURCE = '_category';
+
+	/**
+	 * Field types a condition can watch: they have answers to pick from.
+	 */
+	const CONDITION_SOURCE_TYPES = array( 'select', 'radio', 'multiselect', 'checkbox' );
+
+	/**
+	 * Set when the stored condition can no longer be answered; the field then always shows.
+	 *
+	 * @var bool
+	 */
+	private $condition_broken = false;
+
+	/**
+	 * Whether a condition can still be answered: the category exists, or the watched field has
+	 * answers to pick from and the answer is one of them. One rule for saving and for showing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<string,mixed>      $condition { field, operator, value }.
+	 * @param array<string,mixed>|null $source    Props of the watched field, or null when there is none.
+	 * @return bool
+	 */
+	public static function condition_is_answerable( array $condition, ?array $source ): bool {
+		$value = $condition['value'] ?? '';
+		if ( ! is_scalar( $value ) ) {
+			return false;
+		}
+		if ( self::CATEGORY_SOURCE === ( $condition['field'] ?? '' ) ) {
+			return (bool) term_exists( (int) $value, 'listora_listing_cat' );
+		}
+		$type = (string) ( $source['type'] ?? '' );
+		if ( ! in_array( $type, self::CONDITION_SOURCE_TYPES, true ) ) {
+			return false;
+		}
+		if ( 'checkbox' === $type || in_array( $condition['operator'] ?? 'equals', array( 'empty', 'not_empty' ), true ) ) {
+			return true;
+		}
+		return in_array( (string) $value, array_column( self::normalize_options( $source['options'] ?? array() ), 'value' ), true );
+	}
+
+	/**
+	 * Stop applying the stored condition. The stored value is kept so the editor can show it.
+	 *
+	 * @since 2.1.3
+	 */
+	public function ignore_condition(): void {
+		$this->condition_broken = true;
+	}
+
+	/**
+	 * The condition that applies to this field, or null when there is none to apply.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	public function get_condition(): ?array {
+		$condition = $this->props['conditional'];
+		return ( ! $this->condition_broken && ! empty( $condition ) && is_array( $condition ) ) ? $condition : null;
+	}
+
+	/**
+	 * A listing's categories as a condition reads them: each category id and every parent above it,
+	 * as strings, so "Category includes Restaurants" also holds for a listing in Restaurants > Italian.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int[] $term_ids Category term ids.
+	 * @return string[]
+	 */
+	public static function category_condition_values( array $term_ids ): array {
+		$out = array();
+		foreach ( array_filter( array_map( 'intval', $term_ids ) ) as $id ) {
+			$out[] = (string) $id;
+			foreach ( get_ancestors( $id, 'listora_listing_cat', 'taxonomy' ) as $parent ) {
+				$out[] = (string) $parent;
+			}
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
+	 * Category condition values for a stored listing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $post_id Listing id.
+	 * @return string[]
+	 */
+	public static function category_condition_values_for( int $post_id ): array {
+		$ids = wp_get_object_terms( $post_id, 'listora_listing_cat', array( 'fields' => 'ids' ) );
+		return is_wp_error( $ids ) ? array() : self::category_condition_values( $ids );
+	}
+
+	/**
 	 * Check if condition is met for rendering.
 	 *
 	 * @param array $values All field values for the listing.
 	 * @return bool
 	 */
 	public function check_conditional( array $values ) {
-		$condition = $this->props['conditional'];
+		$condition = $this->get_condition();
 
-		if ( empty( $condition ) || ! is_array( $condition ) ) {
+		if ( null === $condition ) {
 			return true;
 		}
 
@@ -285,9 +385,14 @@ class Field {
 				return $actual !== $target;
 			case 'contains':
 				if ( is_array( $actual ) ) {
-					return in_array( $target, $actual, true );
+					return in_array( (string) $target, array_map( 'strval', $actual ), true );
 				}
 				return false !== strpos( (string) $actual, (string) $target );
+			case 'not_contains':
+				if ( is_array( $actual ) ) {
+					return ! in_array( (string) $target, array_map( 'strval', $actual ), true );
+				}
+				return false === strpos( (string) $actual, (string) $target );
 			case 'not_empty':
 				return ! empty( $actual );
 			case 'empty':
@@ -462,7 +567,11 @@ class Field {
 	 * @return array
 	 */
 	public function to_array() {
-		return Default_Text::walk( $this->props );
+		$props = Default_Text::walk( $this->props );
+		if ( $this->condition_broken ) {
+			$props['conditional_broken'] = true; // Apps reading the type must show this field.
+		}
+		return $props;
 	}
 
 	// ─── Sanitize helpers ───
@@ -576,7 +685,9 @@ class Field {
 	public function sanitize_map_location( $value ) {
 		if ( is_string( $value ) ) {
 			$decoded = json_decode( $value, true );
-			$value   = is_array( $decoded ) ? $decoded : array();
+			// Plain text ("12 Harbour Road, Dublin" from a CSV cell) is the street address; turning it
+			// into an empty location dropped every imported address.
+			$value = is_array( $decoded ) ? $decoded : ( '' !== trim( $value ) ? array( 'address' => $value ) : array() );
 		}
 		if ( ! is_array( $value ) ) {
 			return array();

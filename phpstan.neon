@@ -27,6 +27,8 @@ parameters:
         - libs/edd-sl-sdk/src/Requests/API.php
         # package_signatures_register(), called from wb-listora.php.
         - libs/package-signatures/package-signatures.php
+        # Review link QR code (Review_Share::qr_svg()).
+        - libs/qrcode/qrcode.php
         # WooCommerce is an optional integration and is not installed for
         # analysis. Same reason as above: these symbols are UNKNOWN to
         # PHPStan, so they must be declared via scanFiles -- stubFiles can

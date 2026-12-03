@@ -310,6 +310,8 @@ class Capabilities {
 			2
 		);
 
+		add_filter( 'user_has_cap', array( $this, 'grant_submit_to_members' ), 10, 4 );
+
 		// Opt-in only since 2.1.2: see grant_upload_files_to_submitters().
 		add_filter( 'user_has_cap', array( $this, 'grant_upload_files_to_submitters' ), 10, 4 );
 
@@ -347,6 +349,44 @@ class Capabilities {
 
 		if ( apply_filters( 'wb_listora_grant_upload_files_to_submitters', false, $user ) ) {
 			$allcaps['upload_files'] = true;
+		}
+
+		return $allcaps;
+	}
+
+	/**
+	 * Any logged-in member may add listings until the owner narrows it.
+	 *
+	 * Roles added by other plugins are members like the rest. The roles setting takes over once the
+	 * owner stores it; `wb_listora_any_member_can_submit` false keeps submission to ticked roles.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<string, bool> $allcaps All the user's capabilities.
+	 * @param string[]            $caps    Required primitive caps.
+	 * @param array<int, mixed>   $args    Requested cap and context.
+	 * @param \WP_User            $user    The user being checked.
+	 * @return array<string, bool>
+	 */
+	public function grant_submit_to_members( $allcaps, $caps, $args, $user ) {
+		unset( $caps );
+
+		if ( ( $args[0] ?? '' ) !== self::CAP_SUBMIT_LISTING || empty( $user->ID ) || ! empty( $allcaps[ self::CAP_SUBMIT_LISTING ] ) ) {
+			return $allcaps;
+		}
+
+		$settings = get_option( 'wb_listora_settings', array() );
+		$narrowed = is_array( $settings ) && isset( $settings['submission_roles'] );
+
+		/**
+		 * Whether any logged-in member can add listings while the owner has not narrowed the roles.
+		 *
+		 * @since 2.1.3
+		 *
+		 * @param bool $any_member Default true.
+		 */
+		if ( ! $narrowed && apply_filters( 'wb_listora_any_member_can_submit', true ) ) {
+			$allcaps[ self::CAP_SUBMIT_LISTING ] = true;
 		}
 
 		return $allcaps;

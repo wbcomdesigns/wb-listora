@@ -87,6 +87,10 @@ if ( empty( $ids ) ) {
 			'icon'               => 'star',
 			'title'              => __( 'No featured listings yet', 'wb-listora' ),
 			'description'        => __( 'Listings marked as featured will appear here.', 'wb-listora' ),
+			'cta'                => array(
+				'label' => __( 'Browse the directory', 'wb-listora' ),
+				'url'   => wb_listora_get_directory_url(),
+			),
 			'wrapper_attributes' => get_block_wrapper_attributes(
 				array( 'class' => \WBListora\Block_CSS::wrapper_classes( 'featured', sanitize_html_class( (string) ( $attributes['uniqueId'] ?? '' ) ), $attributes, 'listora-featured--empty listora-card listora-card--empty' ) )
 			),

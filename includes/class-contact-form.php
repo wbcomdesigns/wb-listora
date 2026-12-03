@@ -292,13 +292,16 @@ class Contact_Form {
 			);
 		}
 
-		wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS, true );
-		wb_listora_window_counter( $listing_key, DAY_IN_SECONDS, true );
-
+		// A listing whose author account is gone has nobody to receive the message.
+		// That is a state of the listing, not a server fault, and it must not use up
+		// the sender's or the listing's allowance.
 		$owner = get_user_by( 'id', (int) $post->post_author );
 		if ( ! $owner ) {
-			return new \WP_Error( 'listora_no_owner', __( 'Unable to contact this listing owner.', 'wb-listora' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'listora_no_owner', __( 'This listing cannot receive messages right now.', 'wb-listora' ), array( 'status' => 409 ) );
 		}
+
+		wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS, true );
+		wb_listora_window_counter( $listing_key, DAY_IN_SECONDS, true );
 
 		/*
 		 * A block has to stop the MESSAGE, not just the content — otherwise the
@@ -431,7 +434,7 @@ class Contact_Form {
 			return;
 		}
 		?>
-		<div class="listora-contact-form" data-wp-interactive="listora/directory">
+		<div class="listora-contact-form" id="listora-contact" data-wp-interactive="listora/directory">
 			<h3 class="listora-contact-form__title"><?php esc_html_e( 'Contact owner', 'wb-listora' ); ?></h3>
 
 			<form
@@ -439,33 +442,33 @@ class Contact_Form {
 				data-wp-on--submit="actions.submitContactForm"
 				data-wp-context='<?php echo esc_attr( $context ); ?>'
 			>
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-name' ); ?>">
+				<div class="listora-form-field listora-contact-form__short">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-name' ); ?>">
 						<?php esc_html_e( 'Your name', 'wb-listora' ); ?> *
 					</label>
 					<?php // A member is not asked for what the site already knows; they can still change it. ?>
-					<input type="text" id="<?php echo esc_attr( $uid . '-name' ); ?>" name="name" class="listora-input" autocomplete="name" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>" required />
+					<input type="text" id="<?php echo esc_attr( $uid . '-name' ); ?>" name="name" class="listora-form-field__input" autocomplete="name" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>" required />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-email' ); ?>">
+				<div class="listora-form-field listora-contact-form__short">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-email' ); ?>">
 						<?php esc_html_e( 'Your email', 'wb-listora' ); ?> *
 					</label>
-					<input type="email" id="<?php echo esc_attr( $uid . '-email' ); ?>" name="email" class="listora-input" autocomplete="email" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
+					<input type="email" id="<?php echo esc_attr( $uid . '-email' ); ?>" name="email" class="listora-form-field__input" autocomplete="email" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-phone' ); ?>">
+				<div class="listora-form-field listora-contact-form__short">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-phone' ); ?>">
 						<?php esc_html_e( 'Phone (optional)', 'wb-listora' ); ?>
 					</label>
-					<input type="tel" id="<?php echo esc_attr( $uid . '-phone' ); ?>" name="phone" class="listora-input" autocomplete="tel" />
+					<input type="tel" id="<?php echo esc_attr( $uid . '-phone' ); ?>" name="phone" class="listora-form-field__input" autocomplete="tel" />
 				</div>
 
-				<div class="listora-submission__field">
-					<label class="listora-submission__label" for="<?php echo esc_attr( $uid . '-message' ); ?>">
+				<div class="listora-form-field">
+					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-message' ); ?>">
 						<?php esc_html_e( 'Message', 'wb-listora' ); ?> *
 					</label>
-					<textarea id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" class="listora-input" rows="4" required></textarea>
+					<textarea class="listora-form-field__textarea" id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" rows="3" required></textarea>
 				</div>
 
 				<div style="position:absolute;inset-inline-start:-9999px;" aria-hidden="true"><?php // Logical side: a physical left offset widens an RTL page by 10,000px. ?>

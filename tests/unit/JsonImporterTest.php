@@ -118,12 +118,15 @@ class JsonImporterTest extends WP_UnitTestCase {
 		$posts = get_posts(
 			array(
 				'post_type'   => 'listora_listing',
-				'post_status' => 'publish',
+				// A row missing a required field is kept as a draft.
+				'post_status' => 'any',
 				'numberposts' => 10,
 			)
 		);
 
-		$titles = wp_list_pluck( $posts, 'post_title' );
+		$titles   = wp_list_pluck( $posts, 'post_title' );
+		$statuses = array_unique( wp_list_pluck( $posts, 'post_status' ) );
+		$this->assertSame( array( 'draft' ), array_values( $statuses ), 'Rows missing a required field are not published.' );
 		$this->assertContains( 'Test Listing Alpha', $titles );
 		$this->assertContains( 'Test Listing Beta', $titles );
 	}

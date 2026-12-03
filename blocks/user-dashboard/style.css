@@ -214,7 +214,7 @@
 }
 
 .listora-dashboard__title {
-	font-size: var(--listora-text-size-xl);
+	font-size: 1.5rem;
 	font-weight: var(--listora-weight-bold);
 	letter-spacing: -0.01em;
 	margin: 0;
@@ -580,11 +580,10 @@
 	gap: var(--listora-space-4);
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 	transition: box-shadow var(--listora-transition-base);
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--row-index, 0) * 0.05s);
 }
 
@@ -881,9 +880,8 @@
 .listora-dashboard__review-row {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 /* The row itself stays full width to match every other dashboard tab's
@@ -962,9 +960,9 @@
 	gap: var(--listora-space-4);
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
+
 }
 
 .listora-dashboard__profile-grid .listora-submission__field--full {
@@ -976,9 +974,8 @@
 .listora-dashboard__profile-section {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-dashboard__profile-section-title {
@@ -991,6 +988,12 @@
 .listora-dashboard__profile-actions {
 	display: flex;
 	justify-content: flex-end;
+	/* The form is several screens long: Save stays in reach. */
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	padding-block: var(--listora-space-3);
+	background: var(--listora-bg-base);
 }
 
 /* Generic dashboard content card — used by Analytics + any other Pro tab
@@ -1000,12 +1003,53 @@
 .listora-dashboard__analytics-card {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 @media (max-width: 640px) {
+	/* Add Listing on its own row, the two quieter actions share the next. */
+	.listora-dashboard__header-actions {
+		display: flex;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	/* Side by side when both labels fit, one per row in longer languages. */
+	.listora-dashboard__header-actions > * {
+		flex: 1 1 auto;
+		justify-content: center;
+		max-width: 100%;
+		white-space: normal;
+		text-align: center;
+	}
+
+	.listora-dashboard__header-actions > :first-child {
+		flex-basis: 100%;
+	}
+
+	/* A label too long to sit beside its icon moves under it and keeps whole words. */
+	.listora-dashboard__stat {
+		flex-wrap: wrap;
+		gap: var(--listora-space-2) var(--listora-space-3);
+		overflow-wrap: break-word;
+	}
+
+	.listora-dashboard__stat > * {
+		max-width: 100%;
+	}
+
+	.listora-dashboard__listing-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: 100%;
+	}
+
+	.listora-dashboard__listing-actions .listora-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
 	.listora-dashboard__profile-grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1054,7 +1098,6 @@
 	color: var(--listora-fg-default);
 	background: var(--listora-bg-elevated);
 	border: 1px solid var(--listora-border-default);
-	box-shadow: var(--listora-shadow-sm);
 	overflow: hidden;
 	animation: listora-fadeInScale 0.35s ease;
 }
@@ -1133,7 +1176,7 @@
 }
 
 .listora-dashboard__balance-number {
-	font-size: clamp(2.5rem, 6vw, 3.75rem);
+	font-size: 2rem;
 	font-weight: var(--listora-weight-bold);
 	font-family: var(--listora-card-title-font);
 	letter-spacing: -0.02em;
@@ -1212,7 +1255,7 @@
 	border-radius: var(--listora-radius-md);
 	box-shadow: var(--listora-shadow-sm);
 	transition: transform var(--listora-transition-base), box-shadow var(--listora-transition-base), border-color var(--listora-transition-base);
-	animation: listora-fadeInUp 0.3s both;
+	animation: listora-fadeInUp 0.3s backwards;
 	animation-delay: calc(var(--row-index, 0) * 0.05s);
 }
 
@@ -1494,75 +1537,105 @@
 
 /* ─── Responsive ─── */
 
-/* 900px, not 768: an iPad held upright (820) kept the 260px rail and left
-   about 500px for the content (card 10337190578). */
-@media (max-width: 900px) {
+/* The nav is never a sideways strip: it hid most sections. */
+.listora-dashboard__switcher {
+	display: none;
+}
+
+/* 768-900, an iPad held upright: a slim rail, so the content keeps its room
+   (the full 260px rail left about 500px, card 10337190578). */
+@media (min-width: 768px) and (max-width: 900px) {
+	.listora-dashboard {
+		grid-template-columns: 200px minmax(0, 1fr);
+		gap: var(--listora-space-4);
+	}
+
+	.listora-dashboard__sidebar {
+		padding: var(--listora-space-3);
+	}
+
+	.listora-dashboard__user-email {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 767px) {
 	.listora-dashboard {
 		grid-template-columns: minmax(0, 1fr);
 		min-height: auto;
 	}
 
-	.listora-dashboard__nav-group {
-		display: contents;
-	}
-
-	.listora-dashboard__nav-group-title {
-		display: none;
-	}
-
-	/* Sidebar becomes horizontal scroll tabs on mobile */
-	.listora-dashboard__sidebar {
-		flex-direction: row;
-		overflow-x: auto;
-		scrollbar-width: none;
-		padding: var(--listora-space-2);
-		gap: var(--listora-space-1);
-		position: static;
+	.listora-dashboard__switcher {
+		display: block;
+		background: var(--listora-bg-elevated);
+		border: 1px solid var(--listora-border-default);
 		border-radius: var(--listora-radius-lg);
 	}
 
-	.listora-dashboard__sidebar::-webkit-scrollbar {
+	.listora-dashboard__switcher summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--listora-space-2);
+		min-height: 44px;
+		padding-inline: var(--listora-space-4);
+		font-weight: var(--listora-weight-semibold);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.listora-dashboard__switcher summary::-webkit-details-marker {
 		display: none;
 	}
 
-	/*
-	 * Scroll-fade hint on the trailing edge.
-	 *
-	 * The direction goes through a custom property because rtlcss does NOT
-	 * flip gradients inside mask-image — it handles background-image, but the
-	 * mask properties are not in its default set. So the generated RTL twin
-	 * kept `to right` and the fade appeared on the wrong edge, hinting at
-	 * content in the direction the sidebar does not scroll (BC 10208376041).
-	 *
-	 * `[dir="rtl"]` is read from the document rather than the stylesheet, so
-	 * this stays correct in the generated twin AND on any site that flips
-	 * direction per-section without swapping stylesheets.
-	 */
-	.listora-dashboard__sidebar {
-		--listora-scroll-fade-dir: to right;
-		-webkit-mask-image: linear-gradient(var(--listora-scroll-fade-dir), black 85%, transparent 100%);
-		mask-image: linear-gradient(var(--listora-scroll-fade-dir), black 85%, transparent 100%);
-		padding-inline-end: 2rem;
+	.listora-dashboard__switcher-label {
+		margin-inline-end: auto;
 	}
 
-	[dir="rtl"] .listora-dashboard__sidebar {
-		--listora-scroll-fade-dir: to left;
+	/* The switcher already names the section; the heading and greeting stay
+	   for screen readers. */
+	.listora-dashboard__switcher ~ .listora-dashboard__main .listora-dashboard__heading-group {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.listora-dashboard__switcher[open] summary svg:last-child {
+		transform: rotate(180deg);
+	}
+
+	/* Sibling selectors, so a theme override of nav.php without the switcher
+	   keeps a visible list. */
+	.listora-dashboard__switcher:not([open]) ~ .listora-dashboard__sidebar {
+		display: none;
+	}
+
+	.listora-dashboard__switcher[open] ~ .listora-dashboard__sidebar {
+		margin-block-start: calc(var(--listora-space-2) - var(--listora-space-6));
+	}
+
+	.listora-dashboard__sidebar {
+		position: static;
+		padding: var(--listora-space-2);
+		border-radius: var(--listora-radius-lg);
 	}
 
 	.listora-dashboard__sidebar-header {
 		display: none;
 	}
 
-	/* Same (0,2,0) selector as the base rule, or its `all: unset` wins and
-	   two-word tabs ("My Listings") wrap inside the scroll strip. */
 	.listora-dashboard__sidebar .listora-dashboard__nav-item {
-		flex: 0 0 auto;
-		width: auto;
-		white-space: nowrap;
-		padding: 0.4rem 0.8rem;
-		font-size: var(--listora-text-size-xs);
+		min-height: 44px;
 	}
+}
 
+@media (max-width: 900px) {
 	.listora-dashboard__stats {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -1734,10 +1807,6 @@
 
 	.listora-dashboard__favorites-grid {
 		--listora-grid-columns: 1 !important;
-	}
-
-	.listora-dashboard__balance-number {
-		font-size: 2.25rem;
 	}
 
 	.listora-dashboard__credit-pack {
@@ -2196,8 +2265,13 @@
 	flex-wrap: wrap;
 	gap: var(--listora-space-2) var(--listora-space-4);
 	margin-block-end: var(--listora-space-4);
-	/* Keep the title clear of the absolutely-positioned close button. */
-	padding-inline-end: var(--listora-space-6);
+	/* Keep the title and the action clear of the absolutely-positioned close button. */
+	padding-inline-end: calc(var(--listora-tap-target) + var(--listora-space-4));
+}
+
+/* One action at a time: while the form is open, its own Save button is the action. */
+.listora-dashboard__services-panel:has(.listora-dashboard__service-form:not([hidden])) .listora-dashboard__add-service-btn {
+	display: none;
 }
 
 .listora-dashboard__services-header h4 {
@@ -2223,6 +2297,27 @@
 
 .listora-dashboard__service-form-grid .listora-submission__field--full {
 	grid-column: 1 / -1;
+}
+
+/* Categories reads as a field like the others: the label above, the choices in one wrapped row, no fieldset frame. */
+.listora-dashboard__service-cats {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.listora-dashboard__service-cats legend {
+	padding: 0;
+	margin-block-end: var(--listora-space-2);
+}
+
+.listora-dashboard__service-cats .listora-submission__checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--listora-space-2);
+	margin-inline-end: var(--listora-space-4);
+	margin-block-end: var(--listora-space-2);
 }
 
 /* Card 10350405749 — frontend photo picker, mirrors the admin metabox's
@@ -2290,12 +2385,29 @@
 	flex-shrink: 0;
 }
 
-.listora-dashboard__service-title {
+.listora-dashboard__service-text {
 	flex: 1 1 auto;
 	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-1);
+}
+
+.listora-dashboard__service-title {
 	font-weight: var(--listora-weight-medium);
 	color: var(--listora-fg-default);
 	overflow-wrap: anywhere;
+}
+
+.listora-dashboard__service-desc {
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+.listora-dashboard__service-cat-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-1);
 }
 
 .listora-dashboard__service-price,
@@ -2351,9 +2463,8 @@
 .listora-dashboard__section {
 	padding: var(--listora-space-5);
 	background: var(--listora-bg-elevated);
-	border: 1px solid var(--listora-border-subtle);
+	border: 1px solid var(--listora-border-default);
 	border-radius: var(--listora-radius-md);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-dashboard__section-desc {
@@ -2422,16 +2533,14 @@
    Desktop only: at 900px and under the rail is a horizontal strip and the
    groups dissolve (display: contents, in the media query above). */
 
-@media (min-width: 901px) {
-	.listora-dashboard__nav-group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--listora-space-1);
-	}
+.listora-dashboard__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-1);
+}
 
-	.listora-dashboard__nav-group + .listora-dashboard__nav-group {
-		margin-block-start: var(--listora-space-3);
-	}
+.listora-dashboard__nav-group + .listora-dashboard__nav-group {
+	margin-block-start: var(--listora-space-3);
 }
 
 .listora-dashboard__nav-group-title {
@@ -2574,4 +2683,308 @@
 	font-size: var(--listora-text-size-sm);
 	font-weight: var(--listora-weight-semibold);
 	color: var(--listora-fg-default);
+}
+
+/* ─── Reviews tab: "Get more reviews" (link, copy, QR) ─── */
+
+.listora-review-share {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-6);
+	margin-block-end: var(--listora-space-6);
+	padding: var(--listora-space-5);
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-subtle);
+	border-radius: var(--listora-radius-md);
+}
+
+.listora-review-share__main {
+	flex: 999 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-2);
+}
+
+.listora-review-share__intro,
+.listora-review-share__note {
+	margin: 0;
+	color: var(--listora-fg-muted);
+	font-size: var(--listora-text-size-sm);
+}
+
+.listora-review-share__label {
+	margin-block-start: var(--listora-space-2);
+	font-size: var(--listora-text-size-sm);
+	font-weight: var(--listora-weight-semibold);
+	color: var(--listora-fg-default);
+}
+
+.listora-review-share__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-2);
+}
+
+.listora-review-share__row .listora-input {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.listora-review-share__qr {
+	flex: 1 1 180px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--listora-space-3);
+}
+
+.listora-review-share__qr img {
+	width: 180px;
+	height: 180px;
+	border: 1px solid var(--listora-border-subtle);
+	border-radius: var(--listora-radius-md);
+	background: var(--listora-on-media); /* white in every theme: a QR code needs a light background to scan */
+}
+
+@media (max-width: 640px) {
+	.listora-review-share {
+		padding: var(--listora-space-4);
+		gap: var(--listora-space-4);
+	}
+
+	.listora-review-share__row .listora-btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* ─── Leads tab: status, the sent reply, and the reply form ─── */
+
+.listora-dashboard__lead-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--listora-space-2);
+}
+
+.listora-dashboard__lead-head .listora-dashboard__lead-title {
+	margin: 0;
+}
+
+.listora-dashboard__lead-sent {
+	margin-block-start: var(--listora-space-3);
+	padding: var(--listora-space-3) var(--listora-space-4);
+	border-inline-start: 3px solid var(--listora-primary);
+	background: var(--listora-bg-muted);
+	border-radius: var(--listora-radius-md);
+}
+
+.listora-dashboard__lead-sent[hidden] {
+	display: none;
+}
+
+.listora-dashboard__lead-sent .listora-dashboard__lead-message {
+	margin: var(--listora-space-1) 0 0;
+}
+
+.listora-dashboard__lead-sent-label {
+	display: block;
+	font-size: var(--listora-text-size-sm);
+	font-weight: var(--listora-weight-semibold);
+	color: var(--listora-fg-default);
+}
+
+.listora-dashboard__lead-reply {
+	margin-block-start: var(--listora-space-4);
+}
+
+.listora-dashboard__lead-reply > summary {
+	list-style: none;
+	display: inline-flex;
+	cursor: pointer;
+}
+
+.listora-dashboard__lead-reply > summary::-webkit-details-marker {
+	display: none;
+}
+
+.listora-dashboard__lead-reply[open] > summary {
+	display: none;
+}
+
+.listora-dashboard__lead-reply-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-2);
+}
+
+.listora-dashboard__lead-reply-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	resize: vertical;
+}
+
+.listora-dashboard__lead-error {
+	margin: 0;
+	color: var(--listora-danger);
+	font-size: var(--listora-text-size-sm);
+}
+
+.listora-dashboard__lead-error[hidden] {
+	display: none;
+}
+
+.listora-dashboard__lead-note {
+	margin: 0;
+	font-size: var(--listora-text-size-xs);
+	color: var(--listora-fg-faint);
+}
+
+@media (max-width: 640px) {
+	.listora-dashboard__lead-reply-form .listora-btn {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+}
+
+/* ─── Presentation (2.1.3) ─── */
+
+/* Filter fields and their button sit on one line at one height. */
+.listora-dashboard__filters :is(input, select, .listora-btn) {
+	margin: 0;
+	height: 40px;
+	min-height: 40px;
+}
+
+.listora-dashboard__filters select {
+	padding-block: 0;
+	line-height: 38px;
+}
+
+/* No plan limit, nothing to show. */
+.listora-dashboard__limit--unlimited {
+	display: none;
+}
+
+.listora-dashboard__sidebar {
+	box-shadow: none;
+}
+
+/* The page already shows these words as its title; kept for screen readers. */
+.listora-dashboard__title.is-page-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Profile: one level of panels. A grid or an empty state inside a section is
+ * content of that section, not a second box. */
+.listora-dashboard__profile-section .listora-dashboard__profile-grid {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.listora-dashboard__blocked .listora-card--empty {
+	min-height: 0;
+	border: 0;
+	background: none;
+}
+
+.listora-dashboard__blocked .listora-card--empty .listora-empty {
+	padding-block: var(--listora-space-4);
+}
+
+/* Notification groups sit side by side where there is room. */
+.listora-dashboard__profile-section:has(> .listora-dashboard__notification-group) {
+	columns: 2 20rem;
+	column-gap: var(--listora-space-8);
+}
+
+.listora-dashboard__profile-section:has(> .listora-dashboard__notification-group) > :not(.listora-dashboard__notification-group) {
+	column-span: all;
+}
+
+.listora-dashboard__profile-section > .listora-dashboard__notification-group {
+	break-inside: avoid;
+}
+
+.listora-dashboard__profile-grid :is(.listora-submission__hint, .listora-submission__field-desc) {
+	margin: var(--listora-space-1) 0 0;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+/* Overview: recent listings and reviews, and the nothing-waiting line. */
+.listora-dashboard__recent {
+	margin-block-start: var(--listora-space-6);
+}
+
+.listora-dashboard__recent-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--listora-space-3);
+}
+
+.listora-dashboard__caught-up {
+	margin: 0 0 var(--listora-space-4);
+	padding: var(--listora-space-3) var(--listora-space-4);
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-lg);
+}
+
+/* A review reached from the Overview clears the theme's sticky header. */
+.listora-dashboard__review-row {
+	scroll-margin-block-start: 7rem;
+}
+
+/* Profile: social links, email switches and blocked members fold to one row each. */
+.listora-dashboard__fold > summary {
+	display: flex;
+	align-items: center;
+	gap: var(--listora-space-3);
+	min-height: 44px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.listora-dashboard__fold > summary::-webkit-details-marker {
+	display: none;
+}
+
+.listora-dashboard__fold > summary .listora-dashboard__section-title {
+	margin: 0;
+}
+
+.listora-dashboard__fold-state {
+	margin-inline-start: auto;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+.listora-dashboard__fold-chevron {
+	flex: 0 0 18px;
+}
+
+.listora-dashboard__fold[open] > summary {
+	margin-block-end: var(--listora-space-3);
+}
+
+.listora-dashboard__fold[open] > summary .listora-dashboard__fold-chevron {
+	transform: rotate(180deg);
+}
+
+.listora-dashboard__profile-section.listora-dashboard__fold,
+.listora-dashboard__section.listora-dashboard__fold {
+	padding-block: var(--listora-space-2);
+}
+
+#listora-notifications {
+	scroll-margin-block-start: 7rem;
 }

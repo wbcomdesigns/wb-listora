@@ -91,7 +91,10 @@ for ( const poFile of poFiles ) {
 
 	for ( const script of scripts ) {
 		const source = relative( ROOT, script ).split( '\\' ).join( '/' );
-		const code = readFileSync( script, 'utf8' );
+		// Quotes and characters a script writes escaped still have to match their msgid.
+		const code = readFileSync( script, 'utf8' )
+			.replace( /\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})/g, ( m, u, x ) => String.fromCharCode( parseInt( u || x, 16 ) ) )
+			.replace( /\\(['"])/g, '$1' );
 
 		// Only scripts that actually call into wp.i18n can consume a JSON. Without
 		// this guard the literal-substring match below fires on any file that

@@ -24,9 +24,9 @@ Click **Download JSON** to get a `wb-listora-settings-{date}.json` snapshot of e
 
 ### Import Settings
 
-Pick a previously-exported JSON file, click **Upload & Import**, and every value in the file overwrites the matching option key in your database. Only files exported from the same plugin version are accepted - version-mismatch import gets rejected with the version it expected.
+Pick a previously-exported JSON file, click **Upload & Import**, and every setting in the file replaces your current value. Anything the file does not include stays as it is.
 
-**Caution:** import REPLACES, doesn't merge. Settings present on the live site but absent in the JSON get reset to their plugin defaults. Export first if you're not sure.
+A value that is not one of a setting's choices is ignored, so your current choice stays. Export first if you may want to go back.
 
 ## Listings Data (CSV)
 

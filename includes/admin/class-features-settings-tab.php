@@ -218,6 +218,9 @@ class Features_Settings_Tab {
 
 			</div>
 			<div class="listora-settings-section__footer">
+				<button type="button" class="listora-btn wp-element-button listora-btn--ghost listora-btn--sm" data-listora-action="reset-features" data-tab-label="<?php esc_attr_e( 'Features', 'wb-listora' ); ?>">
+					<i data-lucide="rotate-ccw" aria-hidden="true"></i> <?php esc_html_e( 'Reset this tab', 'wb-listora' ); ?>
+				</button>
 				<?php Settings_Page::render_unsaved_note(); ?>
 				<button type="submit" class="listora-btn wp-element-button listora-btn--primary">
 					<i data-lucide="save"></i> <?php esc_html_e( 'Save Changes', 'wb-listora' ); ?>
@@ -253,6 +256,15 @@ class Features_Settings_Tab {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Values cast to bool on the next line; raw payload contents are never read as strings.
 		$raw_input = isset( $_POST['features'] ) && is_array( $_POST['features'] ) ? wp_unslash( $_POST['features'] ) : array();
 		$input     = array_map( 'boolval', $raw_input );
+
+		// "Reset this tab": every toggle, Free and external, goes back to its registry default. The
+		// external defaults travel through the same action below, so Pro resets its own option.
+		if ( ! empty( $_POST['listora_reset_features'] ) ) {
+			$input = array();
+			foreach ( $registry as $key => $cfg ) {
+				$input[ $key ] = ! empty( $cfg['default'] );
+			}
+		}
 
 		// Persist ONLY the Free-side toggles (rows whose `store` is the Free
 		// option) to `wb_listora_features`. Pro / 3rd-party rows carry a

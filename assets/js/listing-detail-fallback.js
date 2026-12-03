@@ -223,6 +223,42 @@
 		}
 	}
 
+	// "Contact owner" centres the form: themes' sticky headers differ in height, so a fixed
+	// offset leaves its first fields underneath. Without script the plain anchor still works.
+	document.addEventListener( 'click', function ( event ) {
+		var jump = event.target.closest && event.target.closest( '.listora-detail__contact-jump' );
+		var box = jump && document.getElementById( 'listora-contact' );
+		if ( ! box ) {
+			return;
+		}
+		event.preventDefault();
+		box.scrollIntoView( { behavior: 'smooth', block: box.offsetHeight < window.innerHeight * 0.8 ? 'center' : 'start' } );
+		var empty = Array.prototype.filter.call( box.querySelectorAll( 'input[required], textarea[required]' ), function ( field ) {
+			return ! field.value;
+		} )[ 0 ];
+		if ( empty ) {
+			empty.focus( { preventScroll: true } );
+		}
+	} );
+
+	// The "More" menu closes once something is chosen, on a click elsewhere and on Escape.
+	document.addEventListener( 'click', function ( event ) {
+		document.querySelectorAll( '.listora-detail__more[open]' ).forEach( function ( menu ) {
+			if ( ! menu.querySelector( 'summary' ).contains( event.target ) ) {
+				menu.open = false;
+			}
+		} );
+	} );
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( 'Escape' !== event.key ) {
+			return;
+		}
+		document.querySelectorAll( '.listora-detail__more[open]' ).forEach( function ( menu ) {
+			menu.open = false;
+			menu.querySelector( 'summary' ).focus();
+		} );
+	} );
+
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', init );
 	} else {

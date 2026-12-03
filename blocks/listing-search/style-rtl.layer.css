@@ -138,7 +138,7 @@
 	padding: 0;
 	background-color: transparent;
 	border: 0;
-	border-radius: 50%;
+	border-radius: var(--listora-button-radius, 6px);
 	color: var(--listora-fg-faint);
 	transition:
 		color var(--listora-transition-fast),
@@ -889,5 +889,9 @@
 
 .listora-search--stacked .listora-search__field:last-of-type {
 	border-block-end: none;
+}
+
+.listora-search__filter-group[hidden] {
+	display: none;
 }
 }

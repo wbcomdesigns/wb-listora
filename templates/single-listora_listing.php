@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+wb_listora_theme_header();
 ?>
 
 <div class="listora-single-wrap">
@@ -24,4 +24,4 @@ get_header();
 </div>
 
 <?php
-get_footer();
+wb_listora_theme_footer();

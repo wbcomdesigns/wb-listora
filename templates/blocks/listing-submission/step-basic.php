@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 			<option value=""><?php esc_html_e( 'Select a category', 'wb-listora' ); ?></option>
 			<?php foreach ( $type_categories as $row ) : ?>
 				<?php $cat = $row['term']; ?>
-			<option value="<?php echo esc_attr( $cat->term_id ); ?>"
+			<option value="<?php echo esc_attr( $cat->term_id ); ?>" data-depth="<?php echo esc_attr( (string) (int) $row['depth'] ); ?>"
 				<?php selected( $is_edit_mode && $edit_category_id === (int) $cat->term_id ); ?>>
 				<?php
 				// Parent-then-children order with depth, indented with

@@ -33,9 +33,11 @@ Displays listing cards in a responsive grid. Visitors can switch between **Grid 
 
 Used automatically on single listing pages - you don't need to add this block manually. Shows the hero gallery with thumbnails and a **View all photos** viewer, tabbed content (Details, Reviews, Contact), a sidebar with contact info, a **Location** card, business hours and social links, and a related listings section. The **Location** card shows a map with one marker, the address and a **Get directions** button. It appears when the block shows maps and the listing's type has **Map enabled**. At 900px wide or less the sidebar moves below the content. Outputs Schema.org JSON-LD for rich snippets.
 
+![A listing page with Contact owner, Directions, Save, Share and the More menu open](../images/listing-actions.webp)
+
 Since 1.2.0, listings with a business hours field display an **Open now** or **Closed** status badge next to the hours on the detail page. The badge is timezone-aware and handles overnight shifts (e.g., a venue open from 10 PM to 2 AM).
 
-**Action buttons on detail page:** Share, Favorite, Claim, Compare.
+**Actions at the top of the listing page:** **Contact owner** is the main button, shown when the contact form is available to the visitor. Next to it are **Directions** (when the listing has a map position), **Save** and **Share**. **More** holds the occasional ones: **Claim**, **Report** and, with Pro comparison on, **Add to Compare**. Each appears only when it applies, so an owner is not offered Claim or Report on their own listing. On phones, a listing with a phone number or website also gets a bar with **Call**, **Visit** and **Save**.
 
 ### Listing Reviews
 
@@ -45,7 +47,7 @@ Displays the review summary (average rating, distribution chart), the review lis
 
 An interactive map with marker clustering. Free uses OpenStreetMap with the tile source you pick in **Settings > Maps**. Pro upgrades this to Google Maps with custom styles. When more listings match than the **Max markers** limit, the map says how many it is showing, for example **Showing 500 of 812 on the map, zoom in to see more**. The **Search on drag** option re-runs the query as the user pans the map.
 
-**Block settings:** Map height, default zoom level, clustering on/off.
+**Block settings:** Map height, default zoom level, clustering on/off, and **Start with the map closed**. With that on, the page opens without the map and visitors open it with a **Show map** button beside **Filters** (**Hide map** closes it again).
 
 ### Listing Submission
 
@@ -57,7 +59,7 @@ The full user dashboard panel (see [User Dashboard](user-dashboard.md)). Place t
 
 ### Listing Categories
 
-An icon grid of categories with listing counts, busiest first. When there are more categories than the block's **Limit**, a **View all N categories** button opens the full list grouped by listing type. Displays an empty state if no categories exist.
+Categories as compact rows with icon, listing count and listing type, busiest first. When there are more categories than the block's **Limit**, a **View all N categories** button opens the full list grouped by listing type. Displays an empty state if no categories exist.
 
 **Block settings:** Listing type, columns, limit, show/hide counts and icons, hide empty categories.
 

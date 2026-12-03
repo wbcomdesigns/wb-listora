@@ -181,13 +181,44 @@ class Report_Metabox {
 			return;
 		}
 
-		delete_option( self::option_name( (int) $post_id ) );
+		self::clear( (int) $post_id );
+	}
+
+	/**
+	 * Remove every report on a listing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param int $post_id Listing ID.
+	 */
+	public static function clear( int $post_id ): void {
+		delete_option( self::option_name( $post_id ) );
 
 		/**
 		 * Fires after an admin clears all reports on a listing.
 		 *
 		 * @param int $post_id Listing ID whose reports were cleared.
 		 */
-		do_action( 'wb_listora_listing_reports_cleared', (int) $post_id );
+		do_action( 'wb_listora_listing_reports_cleared', $post_id );
+	}
+
+	/**
+	 * Listings that have reports, newest listing first.
+	 *
+	 * Reports live in one option per listing; option_name is indexed, so this
+	 * is a prefix range scan over reported listings only.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @return int[]
+	 */
+	public static function reported_ids(): array {
+		global $wpdb;
+		$prefix = substr( self::option_name( 0 ), 0, -1 );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- LIKE scan of option names has no WP API
+		$names = (array) $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
+		$ids   = array_filter( array_map( static fn ( $name ) => (int) substr( (string) $name, strlen( $prefix ) ), $names ) );
+		rsort( $ids );
+		return $ids;
 	}
 }

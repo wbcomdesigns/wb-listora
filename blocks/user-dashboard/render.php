@@ -30,6 +30,8 @@ wp_enqueue_style( 'listora-listing-grid-style' );
 // Login check.
 if ( ! is_user_logged_in() ) {
 	$wrapper_attrs = get_block_wrapper_attributes( array( 'class' => \WBListora\Block_CSS::wrapper_classes( 'dashboard', sanitize_html_class( (string) ( $attributes['uniqueId'] ?? '' ) ), $attributes, 'listora-dashboard--logged-out' ) ) );
+	// Signing in returns to the same tab the link asked for.
+	$listora_return = add_query_arg( rawurlencode_deep( map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ) ), (string) get_permalink() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view parameters carried back to this page.
 	?>
 	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
 		<div class="listora-dashboard__login-prompt">
@@ -38,7 +40,7 @@ if ( ! is_user_logged_in() ) {
 			</svg>
 			<h2><?php esc_html_e( 'My Dashboard', 'wb-listora' ); ?></h2>
 			<p><?php esc_html_e( 'Please log in to view your dashboard.', 'wb-listora' ); ?></p>
-			<a href="<?php echo esc_url( wp_login_url( (string) get_permalink() ) ); ?>" class="listora-btn listora-btn--primary">
+			<a href="<?php echo esc_url( wp_login_url( $listora_return ) ); ?>" class="listora-btn listora-btn--primary">
 				<?php esc_html_e( 'Log In', 'wb-listora' ); ?>
 			</a>
 		</div>
@@ -106,11 +108,11 @@ $dashboard_type_args = wb_listora_listing_type_query_args( $dashboard_type );
 
 $stats_data = \WBListora\Core\Dashboard_Data::stats( $user_id, $dashboard_type );
 
-$stat_published      = $stats_data['published'];
-$stat_pending        = $stats_data['pending'];
-$stat_expired        = $stats_data['expired'];
-$stat_draft          = $stats_data['draft'];
-$stat_total          = $stats_data['total'];
+$stat_published = $stats_data['published'];
+$stat_pending   = $stats_data['pending'];
+$stat_expired   = $stats_data['expired'];
+$stat_draft     = $stats_data['draft'];
+$stat_total     = $stats_data['total'];
 // Everything not live yet (in review, waiting on an email check, or held for credits), so the tile
 // agrees with the sidebar total and with the next-step lines.
 $stat_waiting        = $stat_pending + (int) $stats_data['verification'] + (int) $stats_data['paused'];
@@ -166,40 +168,12 @@ if ( ! in_array( $listings_filter, array( 'all', 'active', 'expiring', 'expired'
 
 $listings_filter_args = array();
 if ( 'all' !== $listings_filter ) {
-	// Stored expiry dates are UTC, so the window is built on the UTC clock.
-	$listings_window_start = gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS );
-	$listings_window_end   = gmdate( 'Y-m-d H:i:s', time() + (int) wb_listora_get_setting( 'renewal_window_days', 7 ) * DAY_IN_SECONDS );
-
 	if ( 'expired' === $listings_filter ) {
 		$listings_filter_args = array( 'post_status' => array( 'listora_expired' ) );
 	} else {
-		// One expiring set for both filters, by ID: published listings with a
-		// date in the window that can actually expire (Status_Manager rule), so
-		// a free directory's classified listing is never "expiring", and a
-		// listing is never under both Active and Expiring soon.
-		$listings_expiring_args = array(
-			'post_type'        => 'listora_listing',
-			'author'           => $user_id,
-			'post_status'      => 'publish',
-			'fields'           => 'ids',
-			'posts_per_page'   => -1, // Bounded by author and a days-wide renewal window.
-			'no_found_rows'    => true,
-			'suppress_filters' => false,
-			'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- meta_key is indexed; bounded by post_author.
-				array(
-					'key'     => '_listora_expiration_date',
-					'value'   => array( $listings_window_start, $listings_window_end ),
-					'compare' => 'BETWEEN',
-					'type'    => 'DATETIME',
-				),
-			),
-		);
-
-		if ( isset( $dashboard_type_args['tax_query'] ) ) {
-			$listings_expiring_args['tax_query'] = $dashboard_type_args['tax_query']; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- bounded by post_author.
-		}
-
-		$listings_expiring_ids = array_values( array_filter( array_map( 'intval', get_posts( $listings_expiring_args ) ), array( \WBListora\Workflow\Status_Manager::class, 'listing_expires' ) ) );
+		// One expiring set for both filters, by ID, so a listing is never under
+		// both Active and Expiring soon.
+		$listings_expiring_ids = \WBListora\Core\Dashboard_Data::expiring_listing_ids( $user_id, $dashboard_type_args );
 
 		$listings_filter_args = 'expiring' === $listings_filter
 			? array(
@@ -565,7 +539,11 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			$listora_dash_heading = $listora_dash_labels[ $default_tab ] ?? __( 'Dashboard', 'wb-listora' );
 			?>
 			<div class="listora-dashboard__heading-group">
-			<h1 class="listora-dashboard__title" data-listora-dash-heading>
+			<?php
+			// A block theme prints the page title above the block; do not show the same words twice.
+			$listora_page_title = wp_is_block_theme() && is_page() ? wp_specialchars_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES ) : '';
+			?>
+			<h1 class="listora-dashboard__title<?php echo $listora_page_title === $listora_dash_heading ? ' is-page-title' : ''; ?>" data-listora-dash-heading data-page-title="<?php echo esc_attr( $listora_page_title ); ?>">
 				<?php echo esc_html( $listora_dash_heading ); ?>
 			</h1>
 			<p class="listora-dashboard__greeting">
@@ -716,6 +694,39 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'tab'  => 'listings',
 			);
 		}
+		// Someone is waiting on the member: an enquiry or a review with no reply.
+		$listora_stat_leads = \WBListora\Core\Leads_Dashboard_Tab::visible_to( $user_id )
+			? \WBListora\Core\Leads::waiting( $user_id, '1970-01-01 00:00:00', gmdate( 'Y-m-d H:i:s', time() + DAY_IN_SECONDS ) )['count']
+			: 0;
+		if ( $listora_stat_leads > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of messages */ _n( '%d message is waiting for your reply', '%d messages are waiting for your reply', $listora_stat_leads, 'wb-listora' ), $listora_stat_leads ),
+				'href' => add_query_arg( 'tab', 'leads', $stats_base ),
+				'tab'  => 'leads',
+			);
+		}
+		$listora_stat_unreplied = ! empty( $show_reviews ) && wb_listora_review_replies_enabled() ? \WBListora\Core\Dashboard_Data::count_reviews_unreplied( $user_id ) : 0;
+		if ( $listora_stat_unreplied > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of reviews */ _n( '%d review of your listings has no reply', '%d reviews of your listings have no reply', $listora_stat_unreplied, 'wb-listora' ), $listora_stat_unreplied ),
+				'href' => add_query_arg( 'tab', 'reviews', $stats_base ),
+				'tab'  => 'reviews',
+			);
+		}
+		$listora_stat_expiring = wb_listora_feature_enabled( 'renewal' ) ? count( \WBListora\Core\Dashboard_Data::expiring_listing_ids( $user_id, $dashboard_type_args ) ) : 0;
+		if ( $listora_stat_expiring > 0 ) {
+			$listora_todos[] = array(
+				'text' => sprintf( /* translators: %d: number of listings */ _n( '%d listing expires soon', '%d listings expire soon', $listora_stat_expiring, 'wb-listora' ), $listora_stat_expiring ),
+				'href' => add_query_arg(
+					array(
+						'tab'             => 'listings',
+						'listings_filter' => 'expiring',
+					),
+					$stats_base
+				),
+				'tab'  => 'listings',
+			);
+		}
 		if ( $stat_expired > 0 ) {
 			$listora_todos[] = array(
 				'text' => sprintf( /* translators: %d: number of listings */ _n( '%d listing has expired and can be renewed', '%d listings have expired and can be renewed', $stat_expired, 'wb-listora' ), $stat_expired ),
@@ -743,6 +754,24 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'tab'  => 'credits',
 			);
 		}
+		// With every tile at zero, five zeros say nothing: one panel with the next step instead.
+		$listora_new_member = ! $listora_todos && 0 === (int) $listings_total_all && ! $review_total_count && ! $favorite_count && ! $claim_count
+			&& 0 !== $limit_remaining && wb_listora_can_offer_submission();
+		if ( $listora_new_member ) {
+			wb_listora_render_empty_state(
+				array(
+					'icon'        => 'plus',
+					'title'       => __( 'Add your first listing', 'wb-listora' ),
+					'description' => __( 'Your listings, reviews and messages will show here.', 'wb-listora' ),
+					'cta'         => array(
+						'label' => __( 'Add Listing', 'wb-listora' ),
+						'url'   => wb_listora_get_dashboard_add_url(),
+					),
+				)
+			);
+		} elseif ( ! $listora_todos ) {
+			echo '<p class="listora-dashboard__caught-up">' . esc_html__( 'You are all caught up. Nothing is waiting for you.', 'wb-listora' ) . '</p>';
+		}
 		if ( $listora_todos ) :
 			?>
 		<section class="listora-dashboard__todos" aria-labelledby="listora-dashboard-todos-title">
@@ -759,7 +788,8 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			</ul>
 		</section>
 		<?php endif; ?>
-		<div class="listora-dashboard__stats" role="group" aria-label="<?php esc_attr_e( 'Dashboard summary — click a card to open its tab', 'wb-listora' ); ?>">
+		<?php if ( ! $listora_new_member ) : ?>
+		<div class="listora-dashboard__stats" role="group" aria-label="<?php esc_attr_e( 'Dashboard summary - click a card to open its tab', 'wb-listora' ); ?>">
 			<a class="listora-dashboard__stat"
 				<?php
 				/*
@@ -887,17 +917,17 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			</a>
 		</div>
 
-		<?php // ─── Listing Limit Card ─── ?>
-		<?php
-		$limit_classes = 'listora-dashboard__limit';
-		if ( $limit_unlimited ) {
-			$limit_classes .= ' listora-dashboard__limit--unlimited';
-		} elseif ( 0 === $limit_remaining ) {
-			$limit_classes .= ' listora-dashboard__limit--exhausted';
-		} elseif ( $limit_remaining > 0 && $limit_remaining <= 2 ) {
-			$limit_classes .= ' listora-dashboard__limit--low';
-		}
-		?>
+			<?php // ─── Listing Limit Card ─── ?>
+			<?php
+			$limit_classes = 'listora-dashboard__limit';
+			if ( $limit_unlimited ) {
+				$limit_classes .= ' listora-dashboard__limit--unlimited';
+			} elseif ( 0 === $limit_remaining ) {
+				$limit_classes .= ' listora-dashboard__limit--exhausted';
+			} elseif ( $limit_remaining > 0 && $limit_remaining <= 2 ) {
+				$limit_classes .= ' listora-dashboard__limit--low';
+			}
+			?>
 		<div class="<?php echo esc_attr( $limit_classes ); ?>" role="region" aria-labelledby="listora-limit-heading">
 			<div class="listora-dashboard__limit-main">
 				<span class="listora-dashboard__limit-icon" aria-hidden="true">
@@ -998,6 +1028,27 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				</div>
 			<?php endif; ?>
 		</div>
+			<?php
+			wb_listora_get_template(
+				'blocks/user-dashboard/overview-recent.php',
+				array(
+					'recent_listings' => $listings_total_all ? get_posts(
+						array_merge(
+							array(
+								'post_type'      => 'listora_listing',
+								'post_status'    => $listings_statuses,
+								'author'         => $user_id,
+								'posts_per_page' => 3,
+							),
+							$dashboard_type_args
+						)
+					) : array(),
+					'recent_reviews'  => $show_reviews ? \WBListora\Core\Dashboard_Data::list_reviews_received( $user_id, 3 ) : array(),
+					'status_map'      => $status_map,
+				)
+			);
+		endif;
+		?>
 		</div><?php // close dash-panel-overview ?>
 
 		<?php
@@ -1047,6 +1098,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'reviews_received_page'  => $reviews_received_page,
 				'reviews_received_total' => $reviews_received_total,
 				'reviews_received_pages' => $reviews_received_pages,
+				'review_share'           => \WBListora\Core\Review_Share::card_data( $user_id, $dashboard_type_args ),
 			);
 			$reviews_view_data['view_data'] = $reviews_view_data;
 			wb_listora_get_template( 'blocks/user-dashboard/tab-reviews.php', $reviews_view_data );

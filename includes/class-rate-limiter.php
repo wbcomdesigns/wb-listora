@@ -63,6 +63,13 @@ class Rate_Limiter {
 			'ip_max'      => 10,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),
+		// Member photo uploads: well above a full gallery, low enough that one account cannot fill the disk.
+		'media_upload'        => array(
+			'user_max'    => 200,
+			'user_window' => HOUR_IN_SECONDS,
+			'ip_max'      => 300,
+			'ip_window'   => HOUR_IN_SECONDS,
+		),
 		'review_create'       => array(
 			'user_max'    => 30,
 			'user_window' => HOUR_IN_SECONDS,
@@ -77,6 +84,20 @@ class Rate_Limiter {
 		),
 		// Owner replies — the calling account is already proven to own a
 		// listing, so the user cap is essentially a runaway-script guard.
+		// Lead replies leave the site as email carrying free text, so these are
+		// real sending limits: per member, and per member to one address.
+		'lead_reply'          => array(
+			'user_max'    => 50,
+			'user_window' => DAY_IN_SECONDS,
+			'ip_max'      => 0,
+			'ip_window'   => DAY_IN_SECONDS,
+		),
+		'lead_reply_address'  => array(
+			'user_max'    => 5,
+			'user_window' => DAY_IN_SECONDS,
+			'ip_max'      => 0,
+			'ip_window'   => DAY_IN_SECONDS,
+		),
 		// Pro review photos: each call is a media upload by the review author.
 		'review_photo'        => array(
 			'user_max'    => 30,
@@ -283,6 +304,27 @@ class Rate_Limiter {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Count one hit by the current member against one target (an address, say),
+	 * using the action's per-user limit.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param string $action Action key.
+	 * @param string $target What is being acted on.
+	 * @param int    $user_id Member.
+	 * @return true|\WP_Error True on pass, WP_Error (429) on limit hit.
+	 */
+	public static function check_target( $action, $target, $user_id ) {
+		$config = self::config_for( $action );
+		/** This filter is documented in check(). */
+		if ( empty( $config['user_max'] ) || apply_filters( 'wb_listora_rate_limit_bypass', false, $action, (int) $user_id ) ) {
+			return true;
+		}
+		$wait = self::hit( self::key( $action, 't', md5( (int) $user_id . '|' . strtolower( (string) $target ) ) ), (int) $config['user_max'], (int) $config['user_window'] );
+		return $wait ? self::error( $action, 'user', $wait ) : true;
 	}
 
 	/**

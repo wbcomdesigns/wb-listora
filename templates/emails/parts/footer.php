@@ -28,20 +28,27 @@ $footer_text     = $footer_text ?? '';
 					<?php if ( '' !== $footer_text ) : ?>
 						<?php echo esc_html( $footer_text ); ?>
 					<?php else : ?>
-					<?php
-					printf(
+						<?php
+						printf(
 						/* translators: %s: site name link */
-						esc_html__( 'This email was sent by %s.', 'wb-listora' ),
-						'<a href="' . esc_url( $site_url ) . '" style="color:' . esc_attr( $colors['text_subtle'] ) . ';">' . esc_html( $site_name ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
-					);
-					?>
+							esc_html__( 'This email was sent by %s.', 'wb-listora' ),
+							'<a href="' . esc_url( $site_url ) . '" style="color:' . esc_attr( $colors['text_subtle'] ) . ';">' . esc_html( $site_name ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each part escaped above.
+						);
+						?>
 					<?php endif; ?>
 				</p>
 				<?php if ( $is_marketing && $unsubscribe_url ) : ?>
+					<?php $preferences_url = wb_listora_email_preferences_url(); ?>
 				<p style="margin:0.4rem 0 0;font-size:0.75rem;color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
-					<a href="<?php echo esc_url( $unsubscribe_url ); ?>" style="color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
+					<a href="<?php echo esc_url( $preferences_url ); ?>" style="color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
 						<?php esc_html_e( 'Manage email preferences', 'wb-listora' ); ?>
 					</a>
+					<?php if ( $unsubscribe_url !== $preferences_url ) : ?>
+					&middot;
+					<a href="<?php echo esc_url( $unsubscribe_url ); ?>" style="color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
+						<?php esc_html_e( 'Unsubscribe', 'wb-listora' ); ?>
+					</a>
+					<?php endif; ?>
 				</p>
 				<?php endif; ?>
 			</td>

@@ -76,7 +76,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	public function get_collection_params() {
 		$params           = parent::get_collection_params();
 		$params['cursor'] = array(
-			'description' => __( 'Cursor pagination — last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC, in O(1) regardless of page depth.', 'wb-listora' ),
+			'description' => __( 'Cursor pagination - last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC, in O(1) regardless of page depth.', 'wb-listora' ),
 			'type'        => 'integer',
 			'minimum'     => 0,
 		);
@@ -265,17 +265,17 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					'callback'            => array( $this, 'get_listing' ),
 					'permission_callback' => '__return_true',
 					'args'                => array(
-						'id'          => array(
+						'id'              => array(
 							'type'     => 'integer',
 							'required' => true,
 						),
-						'fields'      => array(
+						'fields'          => array(
 							'type'        => 'string',
 							'default'     => 'detail',
 							'enum'        => array( 'card', 'detail' ),
 							'description' => __( 'Response detail level. "card" returns a minimal payload for list views; "detail" returns the full object (default).', 'wb-listora' ),
 						),
-						'image_sizes' => array(
+						'image_sizes'     => array(
 							'type'        => 'string',
 							'default'     => '',
 							'description' => __( 'Comma-separated list of image sizes to include (thumbnail,medium,large,full). Empty returns all four.', 'wb-listora' ),
@@ -665,6 +665,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					: new \WP_Error( 'unfeature_failed', __( 'Could not unfeature this listing.', 'wb-listora' ) );
 
 			case 'trash':
+				if ( (int) get_post_field( 'post_author', $post_id ) !== get_current_user_id() && ! current_user_can( 'delete_post', $post_id ) ) {
+					return new \WP_Error( 'forbidden', __( 'You do not have permission to delete this listing.', 'wb-listora' ) );
+				}
 				$res = wp_trash_post( $post_id );
 				return $res ? true : new \WP_Error( 'trash_failed', __( 'Could not move listing to trash.', 'wb-listora' ) );
 		}
@@ -856,7 +859,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// via the public single endpoint — the verification handler has its
 		// own friendly URL.
 		if ( 'publish' !== $post->post_status ) {
-			$current_user      = get_current_user_id();
+			$current_user = get_current_user_id();
 			// A visitor's id is 0, like an imported listing's author, so 0 owns nothing.
 			$is_owner_view     = ( $current_user && (int) $post->post_author === $current_user ) || wb_listora_user_can_moderate_listings();
 			$is_pending_verify = 'pending_verification' === $post->post_status;
@@ -891,7 +894,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		$data = array(
 			'id'             => $post->ID,
 			'title'          => wb_listora_decode_text( $post->post_title ),
-			'excerpt'        => wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ), // Plain text: decoded markup never reaches a client as a tag.
+			'excerpt'        => \WBListora\Core\Entitlements::excerpt( $post_id, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
 			'status'         => $post->post_status,
 			'author_id'      => (int) $post->post_author,
 			'date'           => $post->post_date,
@@ -905,6 +908,10 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// Full content only in detail mode — cuts card payload by 10–50 KB.
 		if ( ! $card_mode ) {
 			$data['content'] = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+			// Editors get the full text for the edit form; everyone else what the plan shows.
+			if ( ! wb_listora_user_can_edit_listing( $post_id ) ) {
+				$data['content'] = \WBListora\Core\Entitlements::description( $post_id, $data['content'] );
+			}
 		}
 
 		// --- Listing type ---
@@ -1157,7 +1164,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			);
 		}
 
-		if ( (int) $post->post_author !== get_current_user_id() && ! current_user_can( $cap ) ) {
+		if ( (int) $post->post_author !== get_current_user_id() && ! current_user_can( $cap, $post->ID ) ) {
 			return new \WP_Error( 'listora_forbidden', $forbidden_msg, array( 'status' => 403 ) );
 		}
 
@@ -1202,7 +1209,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	public function delete_listing_permissions( $request ) {
 		return $this->require_listing_owner(
 			$request,
-			'edit_others_listora_listings',
+			'delete_post', // Moderators and Editors edit others' listings; deleting them stays with whoever wp-admin lets.
 			__( 'You must be logged in to delete a listing.', 'wb-listora' ),
 			__( 'You do not have permission to delete this listing.', 'wb-listora' )
 		);
@@ -1696,7 +1703,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					: sprintf(
 						/* translators: %s: expiration date */
 						__( 'Your listing is now featured until %s.', 'wb-listora' ),
-						wp_date( get_option( 'date_format' ), (int) $until )
+						wb_listora_date_label( (int) $until, '' )
 					),
 			),
 			200
@@ -1918,11 +1925,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		$renewal_setting = (int) wb_listora_get_setting( 'default_renewal_duration_days', 0 );
 		$default_cost    = (int) wb_listora_get_setting( 'default_renewal_credit_cost', 0 );
-		$window_days        = (int) wb_listora_get_setting( 'renewal_window_days', 7 );
+		$window_days     = (int) wb_listora_get_setting( 'renewal_window_days', 7 );
 
-		$plan_id       = (int) get_post_meta( $post_id, '_listora_plan_id', true );
-		$plan_name     = '';
-		$cost          = $default_cost;
+		$plan_id   = (int) get_post_meta( $post_id, '_listora_plan_id', true );
+		$plan_name = '';
+		$cost      = $default_cost;
 		// The plan's own duration wins; then Renewal duration; 0 there means
 		// the standard period (type, then Default expiration), and 0 all the
 		// way down means the listing no longer expires. No hardcoded 365.
@@ -2224,7 +2231,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			array(
 				'renewed'          => true,
 				'new_expiry'       => $new_expiry_local,
-				'new_expiry_human' => $new_expiry_ts ? wp_date( get_option( 'date_format' ), $new_expiry_ts ) : '',
+				'new_expiry_human' => $new_expiry_ts ? wb_listora_date_label( (int) $new_expiry_ts, '' ) : '',
 				'credits_deducted' => $credits_deducted,
 				'balance'          => $balance_after,
 				'renewal_count'    => $count + 1,
@@ -2233,7 +2240,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					? sprintf(
 						/* translators: %s: new expiration date */
 						__( 'Listing renewed until %s.', 'wb-listora' ),
-						wp_date( get_option( 'date_format' ), $new_expiry_ts )
+						wb_listora_date_label( (int) $new_expiry_ts, '' )
 					)
 					: __( 'Listing renewed. It no longer expires.', 'wb-listora' ),
 			),

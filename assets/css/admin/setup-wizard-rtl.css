@@ -214,6 +214,17 @@
 	color: var( --listora-fg-default );
 }
 
+/* The menu offer and "Go to Dashboard" under it: centred and evenly spaced like the actions above. */
+.listora-wizard__menu-offer {
+	margin-block-start: 1.5rem;
+	text-align: center;
+}
+
+.listora-wizard-done-form {
+	margin-block-start: 1rem;
+	text-align: center;
+}
+
 /* ── Option Cards (Maps, Demo) ── */
 
 .listora-wizard__option-card {

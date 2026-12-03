@@ -134,6 +134,62 @@ if ( ! function_exists( 'wb_listora_get_template_html' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_theme_header' ) ) {
+
+	/**
+	 * Open a plugin-owned page with the theme's header.
+	 *
+	 * Block themes ship no header.php, so get_header() prints core's bare
+	 * deprecated fallback (no menu, no theme header). Print their template parts.
+	 */
+	function wb_listora_theme_header(): void {
+		if ( ! wp_is_block_theme() ) {
+			get_header();
+			return;
+		}
+		// Render both parts before wp_head() so their block styles land in the head.
+		ob_start();
+		block_template_part( 'header' );
+		$header = ob_get_clean();
+		ob_start();
+		block_template_part( 'footer' );
+		$GLOBALS['wb_listora_footer_part'] = ob_get_clean();
+		?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+		<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+		<?php wp_body_open(); ?>
+<div class="wp-site-blocks">
+<header class="wp-block-template-part">
+		<?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the theme's own header part. ?>
+</header>
+		<?php
+	}
+
+	/**
+	 * Close a page opened with wb_listora_theme_header().
+	 */
+	function wb_listora_theme_footer(): void {
+		if ( ! wp_is_block_theme() ) {
+			get_footer();
+			return;
+		}
+		?>
+<footer class="wp-block-template-part">
+		<?php echo $GLOBALS['wb_listora_footer_part'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the theme's own footer part. ?>
+</footer>
+</div>
+		<?php wp_footer(); ?>
+</body>
+</html>
+		<?php
+	}
+}
+
 if ( ! function_exists( 'wb_listora_placeholder_url' ) ) {
 
 	/**
@@ -694,7 +750,7 @@ if ( ! function_exists( 'wb_listora_get_purchasable_credit_packs' ) ) {
 				case 'direct':
 					$pack['price_cents'] = (int) ( $map['price_cents'] ?? 0 );
 					if ( $pack['price_cents'] > 0 ) {
-						$pack['gateways']   = $gateways;
+						$pack['gateways'] = $gateways;
 						// Minor units by the currency's own decimals: JPY has none, KWD three.
 						$pack['price']      = \Wbcom\Credits\Money::to_major( $pack['price_cents'], (string) $pack['currency'] );
 						$pack['price_html'] = esc_html( wb_listora_format_currency( $pack['price'], '', false, false ) );
@@ -1201,6 +1257,14 @@ if ( ! function_exists( 'wb_listora_card_index_row' ) ) {
 			return $cache[ $post_id ];
 		}
 
+		// A listing whose type has reviews off shows no rating anywhere.
+		if ( ! wb_listora_listing_reviews_enabled( $post_id ) ) {
+			return array(
+				'avg_rating'   => 0.0,
+				'review_count' => 0,
+			);
+		}
+
 		if ( ! array_key_exists( $post_id, $cache ) ) {
 			$map               = \WBListora\Search\Search_Indexer::get_index_rows_for_ids( array( $post_id ) );
 			$cache[ $post_id ] = $map[ $post_id ] ?? array(
@@ -1392,7 +1456,7 @@ if ( ! function_exists( 'wb_listora_prepare_card_data' ) ) {
 			'id'          => $post_id,
 			'title'       => wb_listora_decode_text( $post->post_title ),
 			'link'        => get_permalink( $post_id ),
-			'excerpt'     => wb_listora_decode_text( get_the_excerpt( $post ) ),
+			'excerpt'     => \WBListora\Core\Entitlements::excerpt( (int) $post_id, wb_listora_decode_text( get_the_excerpt( $post ) ) ),
 			'type'        => $type ? array(
 				'slug'   => $type->get_slug(),
 				'name'   => $type->get_name(),
@@ -1578,10 +1642,10 @@ if ( ! function_exists( 'wb_listora_format_card_value' ) ) {
 				return $field->get( 'currency' ) ? wb_listora_format_currency( (float) $value ) : number_format_i18n( (float) $value );
 
 			case 'date':
-				return $value ? (string) wp_date( get_option( 'date_format' ), (int) wb_listora_local_timestamp( $value ) ) : '';
+				return wb_listora_wall_date( (string) $value );
 
 			case 'datetime':
-				return $value ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) wb_listora_local_timestamp( $value ) ) : '';
+				return wb_listora_wall_date( (string) $value, wb_listora_datetime_format() );
 
 			case 'phone':
 				return (string) $value;
@@ -1692,10 +1756,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				// One canonical shape across endpoints — see Image_Schema. This
 				// builder omitted `large`, which the detail builder returned.
 				'featured_image'    => \WBListora\Core\Image_Schema::for_attachment( $thumb_id ),
-				'rating'            => array(
-					'average' => round( (float) $index['avg_rating'], 1 ),
-					'count'   => (int) $index['review_count'],
-				),
+				'rating'            => wb_listora_public_rating( (int) $listing_id, (float) $index['avg_rating'], (int) $index['review_count'] ),
 				'listing_type'      => $type,
 				'listing_type_name' => $type_object ? $type_object->get_name() : '',
 				'is_featured'       => (bool) $index['is_featured'],
@@ -2385,6 +2446,20 @@ if ( ! function_exists( 'wb_listora_members_blocked' ) ) {
 	}
 }
 
+
+/**
+ * Whether the current request is Settings on the given tab. An action notice shows only on the tab
+ * where its fix lives, so it does not follow the owner through every other tab. No `tab` means General.
+ *
+ * @param string $tab Settings tab id.
+ * @return bool
+ */
+function wb_listora_is_settings_tab( $tab ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check.
+	$current = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+	return $tab === $current;
+}
+
 if ( ! function_exists( 'wb_listora_is_admin_screen' ) ) {
 
 	/**
@@ -2895,4 +2970,38 @@ if ( ! function_exists( 'wb_listora_automation_payload_user' ) ) {
 	function wb_listora_automation_payload_user( $user_id ) {
 		return \WBListora\Automation\Payload::user( $user_id );
 	}
+}
+
+
+/**
+ * A service's price as the member reads it: "From $35", "$35/hr", "Free", "Contact for price".
+ *
+ * The one place a service price is worded, so the listing page and the owner's services list agree.
+ * The amount goes through wb_listora_format_currency(), so symbol, position and precision follow the site currency.
+ *
+ * @param array<string, mixed> $service Service row (price, price_type).
+ * @return string Empty when the service has no price to show.
+ */
+function wb_listora_service_price_label( array $service ): string {
+	$type = (string) ( $service['price_type'] ?? 'fixed' );
+	if ( 'free' === $type ) {
+		return __( 'Free', 'wb-listora' );
+	}
+	if ( 'contact' === $type ) {
+		return __( 'Contact for price', 'wb-listora' );
+	}
+	if ( ! isset( $service['price'] ) || '' === $service['price'] ) {
+		return '';
+	}
+
+	$amount = wb_listora_format_currency( (float) $service['price'], '', false, false );
+	if ( 'starting_from' === $type ) {
+		/* translators: %s: price with currency symbol, e.g. $35 */
+		return sprintf( __( 'From %s', 'wb-listora' ), $amount );
+	}
+	if ( 'hourly' === $type ) {
+		/* translators: %s: price with currency symbol, e.g. $35 */
+		return sprintf( __( '%s/hr', 'wb-listora' ), $amount );
+	}
+	return $amount;
 }

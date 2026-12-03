@@ -87,9 +87,9 @@ if ( ! function_exists( 'wb_listora_render_hours' ) ) :
 						continue;
 					}
 
-					$parts[] = date_i18n( get_option( 'time_format' ), strtotime( $range['open'] ) )
+					$parts[] = wb_listora_wall_date( (string) $range['open'], (string) get_option( 'time_format' ) )
 						. ' – '
-						. date_i18n( get_option( 'time_format' ), strtotime( $range['close'] ?? '23:59' ) );
+						. wb_listora_wall_date( (string) ( $range['close'] ?? '23:59' ), (string) get_option( 'time_format' ) );
 				}
 
 				$html .= '<td class="listora-hours-table__time">' . esc_html( implode( ', ', $parts ) ) . '</td>';
@@ -159,11 +159,13 @@ if ( ! wb_listora_listing_reviews_enabled( (int) $post_id ) ) {
 
 $related_count = $attributes['relatedCount'] ?? 3;
 
-$registry   = \WBListora\Core\Listing_Type_Registry::instance();
-$type       = $registry->get_for_post( $post_id );
-$meta       = \WBListora\Core\Meta_Handler::get_visible_values( $post_id );
-$type_name  = $type ? $type->get_name() : '';
-$type_color = $type ? $type->get_color() : '#0073aa';
+$registry = \WBListora\Core\Listing_Type_Registry::instance();
+$type     = $registry->get_for_post( $post_id );
+$meta     = \WBListora\Core\Meta_Handler::get_visible_values( $post_id );
+// Category is a condition source too: a field can show only for listings in a given category.
+$meta[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( (int) $post_id );
+$type_name                                      = $type ? $type->get_name() : '';
+$type_color                                     = $type ? $type->get_color() : '#0073aa';
 
 // Rating + favorites — loaded via shared helpers.
 $rating_data    = \WBListora\Core\Listing_Data::get_rating_summary( $post_id );
@@ -172,8 +174,8 @@ $review_count   = $rating_data['review_count'];
 $favorite_count = \WBListora\Core\Listing_Data::get_favorite_count( $post_id );
 
 // Location.
-$address  = $meta['address'] ?? array();
-$location = '';
+$address    = $meta['address'] ?? array();
+$location   = '';
 $lat        = 0;
 $lng        = 0;
 $has_coords = false;
@@ -348,7 +350,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		 * @param bool   $is_author Whether the viewer wrote the listing.
 		 * @param int    $post_id   Listing ID.
 		 */
-		$listora_owner_label = (string) apply_filters( 'wb_listora_owner_bar_label', $listora_owner_label, $listora_is_author, $post_id );
+		$listora_owner_label      = (string) apply_filters( 'wb_listora_owner_bar_label', $listora_owner_label, $listora_is_author, $post_id );
 		$listora_owner_status_map = array(
 			'publish'              => array(
 				'label' => __( 'Published', 'wb-listora' ),
@@ -537,8 +539,21 @@ $wrapper_attrs = get_block_wrapper_attributes(
 
 <?php // ─── Action Buttons ─── ?>
 		<div class="listora-detail__actions">
+			<?php // Shown by CSS only when the contact form is on this page for this visitor. ?>
+			<a class="listora-btn listora-btn--primary listora-detail__contact-jump" href="#listora-contact">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+				<?php esc_html_e( 'Contact owner', 'wb-listora' ); ?>
+			</a>
+
+			<?php if ( $has_coords ) : ?>
+			<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( wb_listora_directions_url( $lat, $lng ) ); ?>" target="_blank" rel="noopener">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+				<?php esc_html_e( 'Directions', 'wb-listora' ); ?>
+			</a>
+			<?php endif; ?>
+
 			<?php if ( $show_favorite ) : ?>
-			<button type="button" class="listora-btn listora-btn--secondary listora-detail__action--save" data-wp-on--click="actions.toggleFavorite" data-wp-class--is-favorited="state.isFavorited" data-wp-bind--aria-pressed="state.isFavorited" data-wp-bind--aria-label="state.favoriteAriaLabel" aria-label="<?php esc_attr_e( 'Save to favorites', 'wb-listora' ); ?>">
+			<button type="button" class="listora-btn listora-btn--ghost listora-detail__action--save" data-wp-on--click="actions.toggleFavorite" data-wp-class--is-favorited="state.isFavorited" data-wp-bind--aria-pressed="state.isFavorited" data-wp-bind--aria-label="state.favoriteAriaLabel" aria-label="<?php esc_attr_e( 'Save to favorites', 'wb-listora' ); ?>">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 				<span data-wp-bind--hidden="state.isFavorited"><?php esc_html_e( 'Save', 'wb-listora' ); ?></span>
 				<span data-wp-bind--hidden="!state.isFavorited" hidden><?php esc_html_e( 'Saved', 'wb-listora' ); ?></span>
@@ -555,19 +570,28 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			<?php endif; ?>
 
 			<?php if ( $show_share ) : ?>
-			<button type="button" class="listora-btn listora-btn--secondary" data-wp-on--click="actions.shareDialog" data-listora-track="share">
+			<button type="button" class="listora-btn listora-btn--ghost" data-wp-on--click="actions.shareDialog" data-listora-track="share">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
 				<?php esc_html_e( 'Share', 'wb-listora' ); ?>
 			</button>
 			<?php endif; ?>
 
-			<?php if ( $has_coords ) : ?>
-			<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( wb_listora_directions_url( $lat, $lng ) ); ?>" target="_blank" rel="noopener">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-				<?php esc_html_e( 'Directions', 'wb-listora' ); ?>
-			</a>
-			<?php endif; ?>
-
+			<?php
+			/**
+			 * Fires inside the listing detail action bar.
+			 *
+			 * Pro features (e.g. Comparison) attach action buttons to this hook so they
+			 * appear beside Directions, Save and Share.
+			 *
+			 * @since 1.0.0
+			 * @param int $post_id Listing post ID.
+			 */
+			do_action( 'wb_listora_detail_actions', $post_id );
+			?>
+			<?php
+			// Occasional actions sit behind one native disclosure; nothing renders when none apply.
+			ob_start();
+			?>
 			<?php
 			/*
 			 * Anonymous visitors must see this CTA: it is how a business owner
@@ -602,16 +626,26 @@ $wrapper_attrs = get_block_wrapper_attributes(
 
 			<?php
 			/**
-			 * Fires inside the listing detail action bar.
+			 * Fires inside the listing detail "More" menu.
 			 *
-			 * Pro features (e.g. Comparison) attach action buttons to this hook so they
-			 * appear alongside Save / Share / Directions / Claim.
-			 *
-			 * @since 1.0.0
+			 * @since 2.1.3
 			 * @param int $post_id Listing post ID.
 			 */
-			do_action( 'wb_listora_detail_actions', $post_id );
-			?>
+			do_action( 'wb_listora_detail_more_actions', $post_id );
+			$listora_more_actions = trim( (string) ob_get_clean() );
+			if ( '' !== $listora_more_actions ) :
+				?>
+			<details class="listora-detail__more">
+				<summary class="listora-btn listora-btn--ghost">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+					<?php esc_html_e( 'More', 'wb-listora' ); ?>
+				</summary>
+				<div class="listora-detail__more-menu">
+					<?php echo $listora_more_actions; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered markup, escaped where it was printed. ?>
+				</div>
+			</details>
+			<?php endif; ?>
+
 
 			<?php
 			// ─── Feature This Listing (owner, not yet featured) ───
@@ -665,7 +699,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 						printf(
 							/* translators: %s: date the listing stays featured until */
 							esc_html__( 'Featured until %s', 'wb-listora' ),
-							esc_html( (string) wp_date( get_option( 'date_format' ), (int) $featured_until ) )
+							esc_html( wb_listora_date_label( (int) $featured_until, '' ) )
 						);
 					}
 					?>
@@ -761,7 +795,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		 */
 		$tabs_view_data              = apply_filters( 'wb_listora_detail_tabs_view_data', $tabs_view_data, $post_id );
 		$tabs_view_data['view_data'] = $tabs_view_data;
-		$main_end_before = did_action( 'wb_listora_detail_main_end' );
+		$main_end_before             = did_action( 'wb_listora_detail_main_end' );
 		ob_start();
 		wb_listora_get_template( 'blocks/listing-detail/tabs.php', $tabs_view_data );
 		$tabs_html = (string) ob_get_clean();
@@ -882,7 +916,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 					'link'            => $rel_listing['link'],
 					'excerpt'         => $rel_listing['excerpt'] ?? '',
 					'layout'          => 'standard',
-					'show_rating'     => true,
+					'show_rating'     => wb_listora_listing_reviews_enabled( $rel_id ),
 					'show_favorite'   => true,
 					'show_type'       => true,
 					'show_features'   => true,
@@ -1060,7 +1094,8 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	</div>
 	<?php endif; ?>
 
-	<?php // ─── Mobile Sticky Bar ─── ?>
+	<?php // ─── Mobile Sticky Bar ─── Only for Call or Visit: a lone Save covered content and repeats the one above. ?>
+	<?php if ( $phone || $website ) : ?>
 	<div class="listora-detail__mobile-bar">
 		<?php if ( $phone ) : ?>
 		<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="listora-btn listora-btn--primary">
@@ -1079,6 +1114,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		</button>
 		<?php endif; ?>
 	</div>
+	<?php endif; ?>
 
 </div>
 

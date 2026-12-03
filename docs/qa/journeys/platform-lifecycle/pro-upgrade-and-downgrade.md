@@ -39,8 +39,8 @@ Activating Pro must not publish pages onto a live site; it OFFERS them once. Swi
 - **Expect**: no pages created; nothing in Pages or menus. Not run.
 
 ### 2. It offers once and takes no for an answer
-- **Expect**: on `admin.php?page=listora-settings` only, a notice "Some Pro features have nowhere to send people yet." naming the missing pages with **Create N page(s)** and **No thanks** (`wb-listora-pro/includes/admin/class-feature-pages-notice.php`).
-- **Action**: Create -> all created and mapped, notice gone. Separate run: **No thanks** -> never returns for that user (user meta `wb_listora_pro_pages_notice_dismissed`). Not run end to end.
+- **Expect**: on the Listora Dashboard, a "Getting Started" item "Pages for Pro features": "These features are switched on but have no page: ..." with **Create N page(s)** and **No thanks**; no notice on Settings (`wb-listora-pro/includes/admin/class-feature-pages-notice.php`).
+- **Action**: Create -> all created and mapped, back on the Dashboard with "N pages created.", item gone. Separate run: **No thanks** -> never returns for that user (user meta `wb_listora_pro_pages_notice_dismissed`). Not run end to end.
 
 ### 3. The notice is visible, not merely present
 - **Action**: on Settings, `[...document.querySelectorAll('.notice')].find(n => n.innerText.includes('nowhere to send')).getBoundingClientRect().height`.

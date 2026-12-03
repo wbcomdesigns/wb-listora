@@ -54,7 +54,7 @@
 	display: grid;
 	grid-template-columns: 2fr minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: 1fr 1fr;
-	height: 420px;
+	height: 360px;
 	gap: 4px;
 }
 
@@ -101,6 +101,9 @@
 /* Legacy gallery layout (fallback) */
 .listora-detail__gallery-main {
 	aspect-ratio: 16/9;
+	width: 100%;
+	/* One photo is as tall as the mosaic (360px), so the title stays near the first screen. */
+	max-height: 360px;
 	overflow: hidden;
 	background: var(--listora-bg-muted);
 }
@@ -108,6 +111,7 @@
 .listora-detail__gallery-image {
 	width: 100%;
 	height: 100%;
+	max-height: 360px;
 	object-fit: cover;
 	cursor: zoom-in;
 }
@@ -436,8 +440,6 @@
 
 .listora-detail__title {
 	font-family: var(--listora-card-title-font);
-	font-size: var(--wp--preset--font-size--x-large, 2rem);
-	font-weight: var(--listora-weight-bold);
 	line-height: 1.2;
 	letter-spacing: -0.02em;
 	margin: 0 0 0.3rem;
@@ -765,7 +767,6 @@
 	border: var(--listora-card-border);
 	border-radius: var(--listora-radius-lg);
 	padding: var(--listora-space-4);
-	box-shadow: var(--listora-shadow-sm);
 }
 
 .listora-detail__contact-card h3,
@@ -2111,7 +2112,8 @@
  * there is more) instead of wrapping into a three-row block.
  * ──────────────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
-	.listora-detail__actions .listora-detail__action--save {
+	/* Only where the bottom bar carries Save; without the bar this is the one Save. */
+	.listora-detail:has(.listora-detail__mobile-bar) .listora-detail__actions .listora-detail__action--save {
 		display: none;
 	}
 }
@@ -2124,20 +2126,84 @@
 		white-space: nowrap;
 	}
 
+	/* Every tab on screen: they share the row and wrap, never a sideways strip. */
 	.listora-detail__tabs {
-		flex-wrap: nowrap;
 		width: 100%;
-		scroll-snap-type: x proximity;
-		mask-image: linear-gradient(to right, #000 92%, transparent 100%);
-	}
-
-	[dir="rtl"] .listora-detail__tabs {
-		mask-image: linear-gradient(to left, #000 92%, transparent 100%);
 	}
 
 	.listora-detail__tabs .listora-detail__tab {
-		flex-shrink: 0;
-		scroll-snap-align: start;
+		flex: 1 1 auto;
+		justify-content: center;
+		padding-inline: 0.5rem;
 	}
+}
+
+/* Contact owner appears only where the form it jumps to exists. */
+.listora-detail__contact-jump.listora-detail__contact-jump {
+	display: none;
+}
+
+.listora-detail:has(#listora-contact) .listora-detail__contact-jump.listora-detail__contact-jump {
+	display: inline-flex;
+}
+
+#listora-contact {
+	scroll-margin-block-start: 6rem;
+}
+
+.listora-detail__more {
+	position: relative;
+}
+
+.listora-detail__more > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.listora-detail__more > summary::-webkit-details-marker {
+	display: none;
+}
+
+.listora-detail__more-menu {
+	position: absolute;
+	inset-block-start: calc(100% + var(--listora-space-1));
+	inset-inline-start: 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-1);
+	min-width: 12rem;
+	padding: var(--listora-space-2);
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-lg);
+	box-shadow: var(--listora-shadow-lg);
+}
+
+/* Where the row wraps, More can sit at either edge: hang the menu from the whole row so it stays on screen. */
+@media (max-width: 900px) {
+	.listora-detail__actions {
+		position: relative;
+	}
+
+	.listora-detail__more.listora-detail__more {
+		position: static;
+	}
+
+	.listora-detail__more-menu {
+		inset-inline: 0;
+	}
+}
+
+.listora-detail__more-menu .listora-btn.listora-btn {
+	justify-content: flex-start;
+	width: 100%;
+	border-color: transparent;
+	background: transparent;
+	color: var(--listora-fg-default);
+}
+
+.listora-detail__more-menu .listora-btn.listora-btn:hover {
+	background: var(--listora-bg-surface);
 }
 }

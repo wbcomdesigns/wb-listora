@@ -175,6 +175,8 @@ function wb_listora_sideload_listing_image( string $url, int $post_id, string $n
 	$id = media_handle_sideload( $file_array, $post_id, null, array( 'post_author' => (int) get_post_field( 'post_author', $post_id ) ) );
 	if ( is_wp_error( $id ) ) {
 		wp_delete_file( $tmp );
+	} else {
+		update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
 	}
 
 	return $id;
@@ -196,4 +198,54 @@ if ( ! function_exists( 'wb_listora_get_import_progress' ) ) {
 		}
 		return \WBListora\ImportExport\Background_Import::get_progress( $run_id );
 	}
+}
+
+/**
+ * After an import or migration writes a listing: if a field its type requires is empty, keep the
+ * listing as a draft instead of publishing it, and say which fields are missing. The row is kept,
+ * not dropped, so nothing from the source is lost; the owner fills the gaps and publishes.
+ *
+ * @since 2.1.3
+ *
+ * @param int    $post_id   Imported listing.
+ * @param string $type_slug Its listing type.
+ * @return string[] Labels of the missing fields; empty when the listing is complete.
+ */
+function wb_listora_import_hold_incomplete( int $post_id, string $type_slug ): array {
+	$type = $post_id > 0 && '' !== $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null;
+	if ( ! $type ) {
+		return array();
+	}
+
+	$values = \WBListora\Core\Meta_Handler::get_all_values( $post_id );
+	$values[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( $post_id );
+	$missing = $type->missing_required_fields( $values );
+	if ( ! $missing ) {
+		return array();
+	}
+
+	if ( 'publish' === get_post_status( $post_id ) ) {
+		wp_update_post(
+			array(
+				'ID'          => $post_id,
+				'post_status' => 'draft',
+			)
+		);
+	}
+
+	return array_values( $missing );
+}
+
+/**
+ * The report line for a listing kept as a draft by wb_listora_import_hold_incomplete().
+ *
+ * @since 2.1.3
+ *
+ * @param string   $where   "Row 12", "Feature 3", "Listing #88".
+ * @param string[] $missing Missing field labels.
+ * @return string
+ */
+function wb_listora_import_incomplete_message( string $where, array $missing ): string {
+	/* translators: 1: row reference such as "Row 12", 2: comma-separated field names */
+	return sprintf( __( '%1$s: imported as a draft, missing %2$s. Fill them in and publish.', 'wb-listora' ), $where, implode( ', ', $missing ) );
 }

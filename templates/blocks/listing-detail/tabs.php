@@ -130,7 +130,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 	<div role="tabpanel" data-listora-panel="overview" id="panel-overview<?php echo esc_attr( $id_suffix ); ?>" aria-labelledby="tab-overview<?php echo esc_attr( $id_suffix ); ?>" class="listora-detail__panel">
 		<?php if ( $post->post_content ) : ?>
 		<div class="listora-detail__description listora-prose" itemprop="description">
-			<?php echo wp_kses_post( apply_filters( 'the_content', $post->post_content ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter. ?>
+			<?php echo wp_kses_post( \WBListora\Core\Entitlements::description( (int) $post->ID, apply_filters( 'the_content', $post->post_content ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter; the plan may cut the description for display. ?>
 		</div>
 		<?php endif; ?>
 
@@ -398,33 +398,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 				<div class="listora-detail__service-body">
 					<h4 class="listora-detail__service-title"><?php echo esc_html( $svc['title'] ); ?></h4>
 					<?php
-					// Price display.
-					$svc_price_display = '';
-					if ( 'free' === $svc['price_type'] ) {
-						$svc_price_display = __( 'Free', 'wb-listora' );
-					} elseif ( 'contact' === $svc['price_type'] ) {
-						$svc_price_display = __( 'Contact for price', 'wb-listora' );
-					} elseif ( null !== $svc['price'] ) {
-						/*
-						 * The site's currency, never a literal symbol. The three
-						 * branches below used to hardcode `$`, so a directory set to
-						 * JPY or EUR still advertised its services in dollars while
-						 * every other price on the page honoured the setting.
-						 * `wb_listora_format_currency()` resolves symbol, position
-						 * and decimal precision from the currency, which is why the
-						 * amount is passed to it raw rather than pre-formatted.
-						 */
-						$svc_formatted_price = wb_listora_format_currency( (float) $svc['price'], '', false, false );
-						if ( 'starting_from' === $svc['price_type'] ) {
-							/* translators: %s: price with currency symbol, e.g. $35 */
-							$svc_price_display = sprintf( __( 'From %s', 'wb-listora' ), $svc_formatted_price );
-						} elseif ( 'hourly' === $svc['price_type'] ) {
-							/* translators: %s: price with currency symbol, e.g. $35 */
-							$svc_price_display = sprintf( __( '%s/hr', 'wb-listora' ), $svc_formatted_price );
-						} else {
-							$svc_price_display = $svc_formatted_price;
-						}
-					}
+					$svc_price_display = wb_listora_service_price_label( $svc );
 					?>
 					<div class="listora-detail__service-meta">
 						<?php if ( $svc_price_display ) : ?>

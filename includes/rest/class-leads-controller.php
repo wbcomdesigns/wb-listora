@@ -17,7 +17,7 @@ use WP_REST_Response;
 use WP_REST_Server;
 
 /**
- * GET /leads, GET /leads/{id}, DELETE /leads/{id}.
+ * GET /leads, GET /leads/{id}, DELETE /leads/{id}, POST /leads/{id}/reply.
  *
  * A listing owner reads and deletes the leads their listings received; a
  * site manager reads every lead.
@@ -101,6 +101,24 @@ class Leads_Controller extends WP_REST_Controller {
 				),
 			)
 		);
+
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->rest_base . '/(?P<id>[\d]+)/reply',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'reply' ),
+					'permission_callback' => array( $this, 'item_permission' ),
+					'args'                => array(
+						'reply' => array(
+							'type'     => 'string',
+							'required' => true,
+						),
+					),
+				),
+			)
+		);
 	}
 
 	/**
@@ -155,6 +173,17 @@ class Leads_Controller extends WP_REST_Controller {
 				'previous' => $lead,
 			)
 		);
+	}
+
+	/**
+	 * Email a reply to the visitor and keep it on the lead.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error The updated lead.
+	 */
+	public function reply( $request ) {
+		$lead = Leads::reply( (int) $request['id'], (string) $request->get_param( 'reply' ), get_current_user_id() );
+		return is_wp_error( $lead ) ? $lead : rest_ensure_response( $lead );
 	}
 
 	/**

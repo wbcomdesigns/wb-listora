@@ -110,7 +110,7 @@ class Advanced_Settings_Tab {
 										<?php
 										printf(
 											/* translators: %s: link to WP Privacy settings. */
-											esc_html__( 'The app will have no privacy policy — set one under %s to avoid App Store rejection.', 'wb-listora' ),
+											esc_html__( 'The app will have no privacy policy - set one under %s to avoid App Store rejection.', 'wb-listora' ),
 											'<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_html__( 'Settings → Privacy', 'wb-listora' ) . '</a>'
 										);
 										?>
@@ -149,7 +149,7 @@ class Advanced_Settings_Tab {
 										'name'             => esc_attr( $opt ) . '[legal_terms_page_id]',
 										'id'               => 'legal_terms_page_id',
 										'selected'         => (int) $terms_page_id,
-										'show_option_none' => esc_html__( '— Select your terms page —', 'wb-listora' ),
+										'show_option_none' => esc_html__( '- Select your terms page -', 'wb-listora' ),
 										'option_none_value' => '0',
 										'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
 									)
@@ -180,7 +180,7 @@ class Advanced_Settings_Tab {
 							<th scope="row"><label for="legal_community_guidelines_url"><?php esc_html_e( 'Community guidelines URL', 'wb-listora' ); ?></label></th>
 							<td>
 								<input type="url" id="legal_community_guidelines_url" name="<?php echo esc_attr( $opt ); ?>[legal_community_guidelines_url]" value="<?php echo esc_attr( $s['legal_community_guidelines_url'] ?? $d['legal_community_guidelines_url'] ); ?>" class="regular-text code" placeholder="https://example.com/guidelines" />
-								<p class="description"><?php esc_html_e( 'Optional. Rules for reviews and user submissions — strengthens the user-generated-content story at app review.', 'wb-listora' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Optional. Rules for reviews and user submissions - strengthens the user-generated-content story at app review.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<tr>
@@ -290,7 +290,7 @@ class Advanced_Settings_Tab {
 								<a href="<?php echo esc_url( admin_url( 'erase-personal-data.php' ) ); ?>" class="button">
 									<i data-lucide="eraser"></i> <?php esc_html_e( 'Erase Personal Data', 'wb-listora' ); ?>
 								</a>
-								<p class="description"><?php /* translators: %s: product name */ echo esc_html( sprintf( __( '%s registers its listings, reviews, favorites, and claims with the WordPress privacy tools. Use the core Export / Erase Personal Data screens to fulfill GDPR data requests — plugin data is included automatically.', 'wb-listora' ), wb_listora_brand_name() ) ); ?></p>
+								<p class="description"><?php /* translators: %s: product name */ echo esc_html( sprintf( __( '%s registers its listings, reviews, favorites, and claims with the WordPress privacy tools. Use the core Export / Erase Personal Data screens to fulfill GDPR data requests - plugin data is included automatically.', 'wb-listora' ), wb_listora_brand_name() ) ); ?></p>
 							</td>
 						</tr>
 					</tbody>

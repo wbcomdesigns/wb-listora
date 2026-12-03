@@ -72,6 +72,7 @@
 		var action = actionEl.getAttribute( 'data-listora-action' );
 		var map = {
 			'reset-defaults':  'listoraResetDefaults',
+			'reset-features':  'listoraResetFeatures',
 			'export-settings': 'listoraExportSettings',
 			'import-settings': 'listoraImportSettings',
 		};

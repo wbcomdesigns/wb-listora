@@ -188,7 +188,7 @@ final class Registry {
 			// the ledger, gateway log, and processed-events tables). Guarded
 			// by a stored DB-version option so the SHOW TABLES probes only
 			// run when the schema version actually changes.
-			self::maybe_upgrade_schema( (string) $config['prefix'] );
+			self::maybe_upgrade_schema( (string) $config['prefix'], (string) $slug );
 
 			// Wire consumer hooks (hold/deduct/refund lifecycle).
 			foreach ( $config['consumers'] as $consumer_config ) {
@@ -300,11 +300,13 @@ final class Registry {
 	 *       never re-ran Transaction_Log::maybe_create_table(), which is where
 	 *       ensure_period_index() runs. Fresh installs had the index; upgraded
 	 *       sites did not.
+	 *  - 8: 1.13.6. No table change; schedules the one-time record of Woo
+	 *       orders credited before sales were written to the gateway log.
 	 *
 	 * @since 1.3.1
 	 * @var int
 	 */
-	private const SCHEMA_VERSION = 7;
+	private const SCHEMA_VERSION = 8;
 
 	/**
 	 * Create or upgrade the per-consumer schema, guarded by a stored
@@ -317,9 +319,10 @@ final class Registry {
 	 * @since 1.3.1
 	 *
 	 * @param string $prefix Consumer DB prefix.
+	 * @param string $slug   Consumer slug.
 	 * @return void
 	 */
-	private static function maybe_upgrade_schema( string $prefix ): void {
+	private static function maybe_upgrade_schema( string $prefix, string $slug = '' ): void {
 		$prefix = sanitize_key( $prefix );
 		if ( '' === $prefix ) {
 			return;
@@ -339,6 +342,12 @@ final class Registry {
 
 		// Atomic webhook dedupe store (UNIQUE constraint backed).
 		Gateways\Processed_Events::maybe_create_table( $prefix );
+
+		// Only a site that already ran an older schema has orders to catch up.
+		// The backfill skips anything already recorded, so a later bump re-running it is harmless.
+		if ( $installed > 0 && '' !== $slug && function_exists( 'wp_schedule_single_event' ) ) {
+			wp_schedule_single_event( time() + 60, Adapters\WooCommerceAdapter::BACKFILL_HOOK, array( $slug, 0, 1 ) );
+		}
 
 		update_option( $option_key, self::SCHEMA_VERSION, false );
 	}

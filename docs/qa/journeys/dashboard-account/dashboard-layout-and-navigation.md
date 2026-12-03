@@ -57,7 +57,7 @@ A flex-column page shell once collapsed the dashboard grid to one column; a tab 
 
 ### 4. Tablet and phone collapse
 - **Action**: resize 820x1180, then 390x844, reload.
-- **Expect**: `gridTemplateColumns` is a single column at both (rail stacks above main, `@media (max-width: 900px)`; not 768, an upright iPad at 820 must collapse), `display === 'grid'`, `document.documentElement.scrollWidth <= innerWidth`, each rail item >= 40px tall.
+- **Expect**: at 820 `gridTemplateColumns` starts `200px` with every nav item listed in the rail and `.listora-dashboard__switcher` not displayed. At 390 (and 767) a single column: `details.listora-dashboard__switcher` names the current section and `.listora-dashboard__sidebar` is not displayed until it is opened; opened, every item is listed, grouped, >= 44px; choosing one switches the panel, updates the label and `?tab=`, and closes the list; Enter on the summary opens it. At no width does the nav or the page scroll sideways.
 - **Read-back**: repeat in dark mode and on an unbridged theme; the grid values are identical.
 
 ### 5. Tab click is in-page, with a real link behind it
@@ -86,7 +86,7 @@ A flex-column page shell once collapsed the dashboard grid to one column; a tab 
 
 ## Pass criteria
 1. 1440: grid, first column 260px, `.listora-page--dashboard` absent.
-2. 820 and 390: single column, no horizontal scroll, items >= 40px.
+2. 820: 200px rail. 390: section switcher, every section reachable. No sideways scroll; items >= 40px.
 3. Tab clicks update `?tab=` without reload and leave only `tab` in the query.
 
 ## Fail diagnostics

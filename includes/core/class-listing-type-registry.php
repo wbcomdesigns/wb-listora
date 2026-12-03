@@ -248,8 +248,14 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 		$props         = Default_Text::walk( $data['props'], false );
 		$data['props'] = $props;
 		$field_groups  = Default_Text::walk( $data['field_groups'] ?? array(), false );
-		$categories   = $data['categories'] ?? array();
-		$features     = $data['features'] ?? array();
+		$categories    = $data['categories'] ?? array();
+		$features      = $data['features'] ?? array();
+
+		// Refuse a bad condition before anything is written: a half-saved type is worse than a refused one.
+		$condition_error = self::validate_conditions( $field_groups );
+		if ( $condition_error ) {
+			return $condition_error;
+		}
 
 		// Create or update the taxonomy term.
 		$term       = term_exists( $slug, 'listora_listing_type' );
@@ -630,6 +636,77 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 		$this->flush();
 
 		return $result;
+	}
+
+	/**
+	 * Check every field's "show only when" condition in a type being saved.
+	 *
+	 * One condition per field: another field of the same type, an operator Field::check_conditional()
+	 * knows, and a plain value. A field that waits on itself, or two fields that wait on each other,
+	 * could never be shown, so they are refused.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<int|string, mixed> $field_groups Field groups as sent by the editor or REST.
+	 * @return \WP_Error|null
+	 */
+	public static function validate_conditions( array $field_groups ) {
+		$operators = array( 'equals', 'not_equals', 'contains', 'not_contains', 'empty', 'not_empty', 'greater_than', 'less_than' );
+		$fields    = array();
+		$waits_on  = array();
+
+		foreach ( $field_groups as $group ) {
+			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
+				if ( isset( $field['key'] ) ) {
+					$fields[ (string) $field['key'] ] = $field;
+				}
+			}
+		}
+
+		foreach ( $field_groups as $group ) {
+			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
+				$cond = $field['conditional'] ?? null;
+				if ( empty( $cond ) ) {
+					continue;
+				}
+				$key    = (string) ( $field['key'] ?? '' );
+				$source = is_array( $cond ) ? (string) ( $cond['field'] ?? '' ) : '';
+				$op     = is_array( $cond ) ? (string) ( $cond['operator'] ?? 'equals' ) : '';
+
+				// Category: "includes" / "does not include"; otherwise another field with answers.
+				$is_category = Field::CATEGORY_SOURCE === $source;
+				$allowed     = $is_category ? array( 'contains', 'not_contains' ) : $operators;
+				if ( '' === $source || $source === $key || ! in_array( $op, $allowed, true ) || ! Field::condition_is_answerable( $cond, $fields[ $source ] ?? null ) ) {
+					return new \WP_Error(
+						'listora_condition_invalid',
+						/* translators: %s: field name */
+						sprintf( __( 'The condition on the field "%s" is not valid: watch the category or another field with answers to choose from, and pick one of those answers.', 'wb-listora' ), $field['label'] ?? $key ),
+						array( 'status' => 400 )
+					);
+				}
+				if ( ! $is_category ) {
+					$waits_on[ $key ] = $source;
+				}
+			}
+		}
+
+		// A loop of any length would leave every field in it hidden for good.
+		foreach ( $waits_on as $key => $source ) {
+			$seen = array();
+			for ( $next = $source; null !== $next && ! isset( $seen[ $next ] ); $next = $waits_on[ $next ] ?? null ) {
+				if ( (string) $next === (string) $key ) {
+					return new \WP_Error(
+						'listora_condition_loop',
+						/* translators: 1,2: field names */
+						sprintf( __( 'The fields "%1$s" and "%2$s" wait for each other, directly or through other fields, so neither could ever be shown.', 'wb-listora' ), $fields[ $key ]['label'] ?? $key, $fields[ $source ]['label'] ?? $source ),
+						array( 'status' => 400 )
+					);
+				}
+				$seen[ $next ] = true;
+			}
+		}
+
+		return null;
 	}
 
 	/**

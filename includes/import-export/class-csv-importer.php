@@ -61,7 +61,7 @@ class CSV_Importer {
 			'tags'        => __( 'Tags', 'wb-listora' ),
 			'location'    => __( 'Location', 'wb-listora' ),
 			'image_url'   => __( 'Featured Image URL', 'wb-listora' ),
-			'_skip'       => __( '— Skip this column —', 'wb-listora' ),
+			'_skip'       => __( '- Skip this column -', 'wb-listora' ),
 		);
 
 		if ( $type_slug ) {
@@ -150,6 +150,11 @@ class CSV_Importer {
 				$stats['messages'][] = sprintf( __( 'Row %1$d: %2$s', 'wb-listora' ), $row_num, $result->get_error_message() );
 			} else {
 				++$stats['imported'];
+				$missing = wb_listora_import_hold_incomplete( (int) $result, (string) $type_slug );
+				if ( $missing ) {
+					/* translators: %d: row or feature number */
+					$stats['messages'][] = wb_listora_import_incomplete_message( sprintf( __( 'Row %d', 'wb-listora' ), $row_num ), $missing );
+				}
 			}
 		}
 

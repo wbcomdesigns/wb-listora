@@ -25,10 +25,8 @@ defined( 'ABSPATH' ) || exit;
 class Menu_Prompt {
 
 	/**
-	 * The one screen this prompt belongs on.
-	 *
-	 * `listora` (the parent menu slug) + `_page_` + the submenu slug, which is
-	 * how WordPress builds a submenu screen id.
+	 * The Settings screen id (`listora` + `_page_` + submenu slug). The offer
+	 * no longer shows there; kept because Pro's Feature_Pages_Notice and tests read it.
 	 */
 	const SETTINGS_SCREEN_ID = 'listora_page_listora-settings';
 
@@ -63,7 +61,7 @@ class Menu_Prompt {
 			return array();
 		}
 
-		$known = self::known_page_ids();
+		$known   = self::known_page_ids();
 		$targets = array();
 
 		foreach ( $locations as $menu_id ) {
@@ -123,6 +121,18 @@ class Menu_Prompt {
 	}
 
 	/**
+	 * A link reduced to host and path, so a relative menu link and a permalink compare.
+	 *
+	 * @param string $url URL, absolute or relative to this site.
+	 * @return string
+	 */
+	private static function path_of( string $url ): string {
+		$parts = (array) wp_parse_url( $url );
+		$host  = strtolower( (string) ( $parts['host'] ?? wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+		return $host . '/' . trim( (string) ( $parts['path'] ?? '' ), '/' ) . ( empty( $parts['query'] ) ? '' : '?' . $parts['query'] );
+	}
+
+	/**
 	 * Destination pages that exist, work, and are in no menu at all.
 	 *
 	 * Checked against EVERY assigned menu, not just the target one: a page the
@@ -143,11 +153,14 @@ class Menu_Prompt {
 		// deliberate choice, which is the whole thing this prompt exists not to
 		// do. A page in one menu has been placed. A page in none has not.
 		$in_a_menu = array();
+		$linked    = array();
 
 		foreach ( $targets as $menu_id ) {
 			foreach ( (array) wp_get_nav_menu_items( (int) $menu_id ) as $item ) {
 				if ( 'page' === $item->object ) {
 					$in_a_menu[ (int) $item->object_id ] = true;
+				} elseif ( 'custom' === $item->object ) {
+					$linked[ self::path_of( (string) $item->url ) ] = true;
 				}
 			}
 		}
@@ -167,7 +180,10 @@ class Menu_Prompt {
 
 			$page_id = Page_Registry::get_id( $key );
 
-			if ( $page_id <= 0 || isset( $in_a_menu[ $page_id ] ) ) {
+			// The front page is reached from the site logo; a Custom Link to a page places it too.
+			if ( $page_id <= 0 || isset( $in_a_menu[ $page_id ] )
+				|| ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $page_id )
+				|| isset( $linked[ self::path_of( (string) get_permalink( $page_id ) ) ] ) ) {
 				continue;
 			}
 
@@ -190,27 +206,36 @@ class Menu_Prompt {
 			return;
 		}
 
-		if ( get_user_meta( get_current_user_id(), self::META_DISMISSED, true ) ) {
-			return;
+		// After Add: say what happened, on whichever screen the owner came back to.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only count from add_to_menu()'s redirect.
+		if ( isset( $_GET['listora_menu_items_added'] ) ) {
+			$added = absint( wp_unslash( $_GET['listora_menu_items_added'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- same display-only count.
+			printf(
+				'<div class="notice listora-notice %1$s is-dismissible"><p>%2$s</p></div>',
+				esc_attr( $added ? 'notice-success' : 'notice-info' ),
+				esc_html(
+					$added
+						/* translators: %d: number of pages added to the menu. */
+						? sprintf( _n( '%d page added to your menu.', '%d pages added to your menu.', $added, 'wb-listora' ), $added )
+						: __( 'Those pages were already in your menu.', 'wb-listora' )
+				)
+			);
 		}
 
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		// The offer itself is a Dashboard "Getting Started" item (Admin::get_onboarding_checklist()), not a notice.
+	}
 
-		/*
-		 * The Settings screen ONLY, matched exactly (a "listora" substring would
-		 * match every listing and taxonomy screen too). Settings holds the "Add
-		 * to menu" / "Create" actions and the Pages table, so it is where the
-		 * owner can act on the notice.
-		 */
-		if ( ! $screen || self::SETTINGS_SCREEN_ID !== $screen->id ) {
-			return;
-		}
-
-		$missing = self::unlinked_pages();
-		if ( empty( $missing ) ) {
-			return;
-		}
-
+	/**
+	 * The offer itself: which pages are unlinked, and Add / Choose a different menu / No thanks. Used by
+	 * the Settings notice and by the last setup-wizard step, so both read and act the same.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param string[] $missing   Unlinked page titles keyed by id.
+	 * @param string   $return_to 'settings' or 'dashboard': where Add and No thanks land.
+	 * @return void
+	 */
+	public static function render_offer( array $missing, string $return_to ): void {
 		$menu_ids = self::target_menu_ids();
 		$names    = array();
 
@@ -221,11 +246,12 @@ class Menu_Prompt {
 			}
 		}
 
-		$dismiss   = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_dismiss_menu_prompt' ), 'wb_listora_dismiss_menu_prompt' );
+		$return    = 'dashboard' === $return_to ? 'dashboard' : 'settings';
+		$add_url   = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_add_pages_to_menu&return=' . $return ), 'wb_listora_add_pages_to_menu' );
+		$dismiss   = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_dismiss_menu_prompt&return=' . $return ), 'wb_listora_dismiss_menu_prompt' );
 		$menus_url = admin_url( 'nav-menus.php' );
 
 		?>
-		<div class="notice notice-info listora-notice">
 			<p>
 				<strong><?php esc_html_e( 'These pages exist but nothing on your site links to them.', 'wb-listora' ); ?></strong>
 			</p>
@@ -236,7 +262,7 @@ class Menu_Prompt {
 			</p>
 			<p>
 				<?php if ( ! empty( $names ) ) : ?>
-					<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_add_pages_to_menu' ), 'wb_listora_add_pages_to_menu' ) ); ?>" class="button button-primary">
+					<a href="<?php echo esc_url( $add_url ); ?>" class="button button-primary">
 						<?php
 						// Each name quoted, then joined — building the list with
 						// a quoted format string instead produced
@@ -269,8 +295,20 @@ class Menu_Prompt {
 					<?php esc_html_e( 'No thanks', 'wb-listora' ); ?>
 				</a>
 			</p>
-		</div>
 		<?php
+	}
+
+	/**
+	 * Where Add and No thanks send the owner back to.
+	 *
+	 * @return string
+	 */
+	private static function return_url(): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read after check_admin_referer() in the callers.
+		$return = isset( $_GET['return'] ) ? sanitize_key( wp_unslash( $_GET['return'] ) ) : 'settings';
+		return 'dashboard' === $return
+			? admin_url( 'admin.php?page=listora' )
+			: admin_url( 'admin.php?page=listora-settings&tab=general' );
 	}
 
 	/**
@@ -319,16 +357,7 @@ class Menu_Prompt {
 			}
 		}
 
-		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'                     => 'listora-settings',
-					'tab'                      => 'general',
-					'listora_menu_items_added' => $added,
-				),
-				admin_url( 'admin.php' )
-			)
-		);
+		wp_safe_redirect( add_query_arg( 'listora_menu_items_added', $added, self::return_url() ) );
 		exit;
 	}
 
@@ -344,7 +373,7 @@ class Menu_Prompt {
 
 		update_user_meta( get_current_user_id(), self::META_DISMISSED, 1 );
 
-		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=listora' ) );
+		wp_safe_redirect( self::return_url() );
 		exit;
 	}
 }

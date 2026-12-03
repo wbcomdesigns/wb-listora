@@ -18,3 +18,4 @@ docs/qa/journey-runs/
 # Subagent-driven-development scratch workspace (ledger, briefs, review packages).
 # Never committed - git history is the record of the work itself.
 .superpowers/
+__pycache__/

@@ -53,6 +53,19 @@
 	min-height: var(--listora-tap-target, 40px);
 }
 
+/* Quick view is a labelled button: same height, border and text as Compare beside it. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn {
+	min-height: 40px;
+	color: var(--listora-fg-default);
+	border-color: var(--listora-border, var(--listora-border-default));
+}
+
+/* Only the heart stays round; labelled and field controls take the theme's button corner. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn,
+.listora-search__near-me.listora-search__near-me {
+	border-radius: var(--listora-button-radius, 6px);
+}
+
 .listora-card .listora-favorite-btn:hover,
 .listora-card .listora-quick-view-btn:hover {
 	background: var(--listora-primary-fill, var(--listora-primary));

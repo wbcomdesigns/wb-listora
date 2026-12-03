@@ -150,6 +150,37 @@ const { state, actions } = store( 'listora/directory', {
 } );
 
 /**
+ * "Start with the map closed": put each Show map button on an existing row and open its map.
+ */
+document.querySelectorAll( '.listora-map-toggle' ).forEach( ( button ) => {
+	const canvas = document.getElementById( button.getAttribute( 'aria-controls' ) );
+	const wrapper = canvas?.closest( '.listora-map-wrapper' );
+	if ( ! wrapper ) {
+		return;
+	}
+	const row = document.querySelector(
+		'.listora-search__actions-row, .listora-grid__toolbar-actions'
+	);
+	row?.appendChild( button );
+	button.addEventListener( 'click', () => {
+		const open = wrapper.classList.toggle( 'is-closed' ) === false;
+		button.setAttribute( 'aria-expanded', String( open ) );
+		button.querySelector( '.listora-map-toggle__label' ).textContent = open
+			? button.dataset.hide
+			: button.dataset.show;
+		if ( open && map ) {
+			// Leaflet measured a hidden box; measure again and refit.
+			map.invalidateSize();
+			if ( state.markers?.length ) {
+				fitMarkersInView( state.markers );
+			}
+		} else if ( open ) {
+			window.dispatchEvent( new Event( 'resize' ) );
+		}
+	} );
+} );
+
+/**
  * Add markers to the map.
  *
  * @param {Array} markers Marker data array.

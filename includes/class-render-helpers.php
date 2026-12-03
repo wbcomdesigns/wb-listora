@@ -16,6 +16,32 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * What a member reads when credits cannot be bought. The dashboard Credits
+ * tab and the Buy Credits page both print this, so they cannot disagree.
+ *
+ * @param string $state Monetization state.
+ * @return array{title: string, description: string}
+ */
+function wb_listora_credits_unavailable_text( string $state ): array {
+	if ( 'needs_gateway' === $state ) {
+		return array(
+			'title'       => __( 'Checkout is unavailable right now', 'wb-listora' ),
+			'description' => __( 'Credits cannot be purchased at the moment. Please try again later.', 'wb-listora' ),
+		);
+	}
+	if ( 'no_packs' === $state || 'ready' === $state ) {
+		return array(
+			'title'       => __( 'Credits are not on sale yet', 'wb-listora' ),
+			'description' => __( 'This site has not put any credit packs on sale. Check back soon.', 'wb-listora' ),
+		);
+	}
+	return array(
+		'title'       => __( 'Credits are not available', 'wb-listora' ),
+		'description' => __( 'This site does not sell credits.', 'wb-listora' ),
+	);
+}
+
 if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 	/**
 	 * Render the shared empty-state card (used when a block has no results).
@@ -222,6 +248,7 @@ if ( ! function_exists( 'wb_listora_render_admin_header' ) ) {
 	 *     `title` (required, nothing prints when empty), `icon` (Lucide name),
 	 *     `description` (optional line under the title), `actions` (optional
 	 *     callback that echoes already-escaped action buttons).
+	 *     Pass `header_end` false on a core screen that prints its own `wp-header-end` marker.
 	 * @return void
 	 */
 	function wb_listora_render_admin_header( array $args ): void {
@@ -247,7 +274,9 @@ if ( ! function_exists( 'wb_listora_render_admin_header' ) ) {
 				</div>
 			<?php endif; ?>
 		</div>
+		<?php if ( $args['header_end'] ?? true ) : ?>
 		<hr class="wp-header-end">
+		<?php endif; ?>
 		<?php
 	}
 }

@@ -47,7 +47,7 @@ class Pages_Settings {
 		<section class="listora-settings-block">
 			<div class="listora-settings-block__head">
 				<h3 class="listora-settings-block__title"><?php esc_html_e( 'Pages', 'wb-listora' ); ?></h3>
-				<p class="listora-settings-block__desc"><?php esc_html_e( 'Map each Listora-managed page to a WordPress page. Listora sets up the core pages and offers the optional ones, and you can remap any of them anytime — useful when a theme or another plugin owns the slug, or when the page was renamed.', 'wb-listora' ); ?></p>
+				<p class="listora-settings-block__desc"><?php esc_html_e( 'Map each Listora-managed page to a WordPress page. Listora sets up the core pages and offers the optional ones, and you can remap any of them anytime - useful when a theme or another plugin owns the slug, or when the page was renamed.', 'wb-listora' ); ?></p>
 			</div>
 			<table class="form-table" role="presentation">
 				<tbody>
@@ -89,7 +89,7 @@ class Pages_Settings {
 							</th>
 							<td>
 								<select id="page-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $option_key ); ?>" class="regular-text">
-									<option value="0"><?php esc_html_e( '— Not mapped —', 'wb-listora' ); ?></option>
+									<option value="0"><?php esc_html_e( '- Not mapped -', 'wb-listora' ); ?></option>
 									<?php foreach ( $all_pages as $wp_page ) : ?>
 										<option value="<?php echo esc_attr( (string) $wp_page->ID ); ?>" <?php selected( $current_id, (int) $wp_page->ID ); ?>>
 											<?php echo esc_html( $wp_page->post_title ? $wp_page->post_title : sprintf( '#%d', $wp_page->ID ) ); ?>
@@ -117,12 +117,12 @@ class Pages_Settings {
 											?>
 											<strong><?php esc_html_e( 'Detected:', 'wb-listora' ); ?></strong>
 											<?php echo esc_html( $orphan_post ? $orphan_post->post_title : '#' . $orphan_id ); ?>
-											— <?php esc_html_e( 'select it from the dropdown above and Save Changes to relink.', 'wb-listora' ); ?>
+											- <?php esc_html_e( 'select it from the dropdown above and Save Changes to relink.', 'wb-listora' ); ?>
 										<?php endif; ?>
 									<?php elseif ( 'inactive' === $status ) : ?>
 										<em><?php esc_html_e( 'This page exists but its feature is switched off, so it has nothing to show and the site returns a 404 for it. Turn the feature back on, or delete the page.', 'wb-listora' ); ?></em>
 									<?php elseif ( 'missing' === $status ) : ?>
-										<em><?php esc_html_e( 'No page mapped — this Listora feature will fall back to slug-based URL or hide.', 'wb-listora' ); ?></em>
+										<em><?php esc_html_e( 'No page mapped - this Listora feature will fall back to slug-based URL or hide.', 'wb-listora' ); ?></em>
 										<?php
 										// Pages are created once per site and never
 										// re-created behind the owner's back, so a page

@@ -180,7 +180,9 @@ final class WooSubscriptionsAdapter implements AdapterInterface {
 				$order_id
 			);
 
-			\Wbcom\Credits\Credits::topup_once( $this->slug, 'adapter:' . $this->get_id(), 'woosub:order:' . $order_id, $user_id, $total_credits, $note );
+			if ( \Wbcom\Credits\Credits::topup_once( $this->slug, 'adapter:' . $this->get_id(), 'woosub:order:' . $order_id, $user_id, $total_credits, $note ) ) {
+				WooCommerceAdapter::record_sale( $this->slug, $order, $this->get_id(), $total_credits );
+			}
 		}
 
 		// Legacy marker for support / reconciliation only; no longer the guard.

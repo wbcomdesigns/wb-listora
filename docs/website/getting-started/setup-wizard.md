@@ -91,6 +91,8 @@ If the demo import is still running, the heading reads **Almost there - your dem
 
 ## What the wizard saves
 
+Have one administrator run the wizard at a time. Answers are held in one place for the site until you finish, so two people filling it in together would overwrite each other.
+
 When you leave the last step, the wizard saves your map start, the map provider and the tile server. It also activates the listing types you picked, saves the default email notification settings if you have never changed them, and marks setup as complete.
 
 ## Run the wizard again

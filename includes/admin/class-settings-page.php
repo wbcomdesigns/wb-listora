@@ -40,6 +40,9 @@ class Settings_Page {
 		// single time per admin request.
 		Email_Templates_Page::init();
 
+		// After every add-on has registered into the group.
+		add_filter( 'allowed_options', array( __CLASS__, 'save_posted_options_only' ), 99 );
+
 		register_setting(
 			'wb_listora_settings_group',
 			self::OPTION_KEY,
@@ -112,6 +115,36 @@ class Settings_Page {
 	}
 
 	/**
+	 * Save only the options the submitted tab actually posted.
+	 *
+	 * Every tab is its own options.php form in one shared group, and options.php
+	 * writes null to each registered option a form leaves out, so saving General
+	 * reset the credit, sign-in and email log settings owned by other tabs.
+	 * Checkboxes in this group post a hidden 0, so "off" still saves.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param array<string, string[]> $allowed Option names keyed by group.
+	 * @return array<string, string[]>
+	 */
+	public static function save_posted_options_only( $allowed ) {
+		$group = 'wb_listora_settings_group';
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- options.php checks the nonce; this only narrows what it writes.
+		if ( isset( $_POST['option_page'], $allowed[ $group ] ) && $group === $_POST['option_page'] ) {
+			$allowed[ $group ] = array_values(
+				array_filter(
+					$allowed[ $group ],
+					static function ( $name ) {
+						return self::OPTION_KEY === $name || isset( $_POST[ $name ] );
+					}
+				)
+			);
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		return $allowed;
+	}
+
+	/**
 	 * Sanitize the app sign-in switch.
 	 *
 	 * The form pairs the checkbox with a hidden `0`, so an unchecked box still
@@ -151,6 +184,49 @@ class Settings_Page {
 	}
 
 	/**
+	 * The values each fixed-choice setting may hold, keyed by setting.
+	 *
+	 * The one list the sanitizer checks, so the settings screen, the REST route and the settings
+	 * import all refuse a value the screen never offered. Map providers come from the registry
+	 * because an add-on can register more.
+	 *
+	 * @return array<string, string[]>
+	 */
+	public static function allowed_choices() {
+		return array(
+			'distance_unit'                 => array( 'km', 'mi' ),
+			'moderation'                    => array( 'manual', 'auto_approve' ),
+			'unverified_listings_action'    => array( 'trash', 'delete' ),
+			'currency_position'             => array( 'before', 'after' ),
+			'captcha_provider'              => array( 'none', 'recaptcha_v2', 'recaptcha_v3', 'cloudflare_turnstile' ),
+			'listing_limits_period'         => array( 'lifetime', 'calendar_month', 'rolling_30d' ),
+			'listing_beyond_limit_behavior' => array( 'block', 'credits' ),
+			'map_provider'                  => array_map( 'strval', array_keys( \WBListora\Core\Map_Provider_Registry::all() ) ),
+		);
+	}
+
+	/**
+	 * A fixed-choice setting: the value sent when it is one of the choices, else the owner's
+	 * stored choice, else the default. A typo in an integration or import file changes nothing.
+	 *
+	 * @since 2.1.3
+	 *
+	 * @param mixed    $value    Value sent.
+	 * @param string[] $choices  Allowed values.
+	 * @param mixed    $stored   Value currently stored, or null.
+	 * @param mixed    $fallback Default value.
+	 * @return string
+	 */
+	public static function choice( $value, array $choices, $stored, $fallback ): string {
+		foreach ( array( $value, $stored ) as $candidate ) {
+			if ( is_scalar( $candidate ) && in_array( (string) $candidate, $choices, true ) ) {
+				return (string) $candidate;
+			}
+		}
+		return (string) $fallback;
+	}
+
+	/**
 	 * Sanitize settings on save.
 	 *
 	 * @param array $input Raw input.
@@ -159,6 +235,7 @@ class Settings_Page {
 	public static function sanitize( $input ) {
 		$defaults = wb_listora_get_default_settings();
 		$old      = get_option( self::OPTION_KEY, array() );
+		$choices  = self::allowed_choices();
 
 		// Start from existing values so unsubmitted keys (e.g. booleans on
 		// tabs that weren't the one just saved) keep their current value.
@@ -199,6 +276,9 @@ class Settings_Page {
 				}
 			} elseif ( is_float( $default ) ) {
 				$sanitized[ $key ] = (float) $value;
+			} elseif ( isset( $choices[ $key ] ) ) {
+				// A setting with a fixed set of values only ever holds one of them; the REST route and the settings import share this sanitizer.
+				$sanitized[ $key ] = self::choice( $value, $choices[ $key ], $old[ $key ] ?? null, $default );
 			} elseif ( 'map_tile_url' === $key ) {
 				/*
 				 * A tile template, not an ordinary URL: the {z}/{x}/{y}
@@ -209,11 +289,14 @@ class Settings_Page {
 				$sanitized[ $key ] = wb_listora_sanitize_tile_url( $value );
 				// A keyed preset saved with its placeholder would load no tile.
 				if ( false !== strpos( $sanitized[ $key ], 'YOUR_KEY' ) ) {
-					add_settings_error(
-						'wb_listora_settings',
-						'listora_tile_key_missing',
-						__( 'Map tile URL not saved: replace YOUR_KEY with the key from your tile provider.', 'wb-listora' )
-					);
+					// Only the settings screen has a place for the notice; REST has no such function.
+					if ( function_exists( 'add_settings_error' ) ) {
+						add_settings_error(
+							'wb_listora_settings',
+							'listora_tile_key_missing',
+							__( 'Map tile URL not saved: replace YOUR_KEY with the key from your tile provider.', 'wb-listora' )
+						);
+					}
 					$sanitized[ $key ] = (string) ( $old[ $key ] ?? '' );
 				}
 			} elseif ( 'map_tile_attribution' === $key ) {
@@ -248,18 +331,36 @@ class Settings_Page {
 		}
 
 		// Who can add listings; Capabilities::on_settings_saved() applies it to the roles.
-		if ( isset( $input['submission_roles'] ) ) {
-			$sanitized['submission_roles'] = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] );
+		if ( isset( $input['submission_who'] ) ) {
+			// The screen says which it is, so even the five standard roles can be a restriction.
+			unset( $sanitized['submission_roles'] );
+			if ( 'roles' === $input['submission_who'] ) {
+				$sanitized['submission_roles'] = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] ?? array() );
+			}
+		} elseif ( isset( $input['submission_roles'] ) ) {
+			// REST and import send only the list.
+			$posted_roles = \WBListora\Core\Capabilities::sanitize_submission_roles( $input['submission_roles'] );
+			$default      = \WBListora\Core\Capabilities::default_submission_roles();
+			sort( $posted_roles );
+			sort( $default );
+			// Saving this tab without changing the roles must not narrow submission: any member can add
+			// listings until the owner picks different roles.
+			if ( isset( $old['submission_roles'] ) || $posted_roles !== $default ) {
+				$sanitized['submission_roles'] = $posted_roles;
+			}
 		} elseif ( isset( $old['submission_roles'] ) ) {
 			$sanitized['submission_roles'] = $old['submission_roles'];
 		}
 
 		if ( isset( $input['reviews'] ) && is_array( $input['reviews'] ) ) {
 			$reviews_raw          = $input['reviews'];
-			$sanitized['reviews'] = array(
-				'auto_approve'    => ! empty( $reviews_raw['auto_approve'] ),
-				'min_length'      => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
-				'allow_reply'     => ! empty( $reviews_raw['allow_reply'] ),
+			$sanitized['reviews'] = array_merge(
+				(array) ( $old['reviews'] ?? array() ),
+				array(
+					'auto_approve' => ! empty( $reviews_raw['auto_approve'] ),
+					'min_length'   => isset( $reviews_raw['min_length'] ) ? absint( $reviews_raw['min_length'] ) : 20,
+					'allow_reply'  => ! empty( $reviews_raw['allow_reply'] ),
+				)
 			);
 		} elseif ( isset( $old['reviews'] ) ) {
 			$sanitized['reviews'] = $old['reviews'];
@@ -328,26 +429,6 @@ class Settings_Page {
 			}
 		} elseif ( isset( $old['listing_limits_default'] ) ) {
 			$sanitized['listing_limits_default'] = $old['listing_limits_default'];
-		}
-
-		// Limit period — whitelist to known values, preserve when saving other tabs.
-		if ( isset( $input['listing_limits_period'] ) ) {
-			$period                             = sanitize_key( (string) $input['listing_limits_period'] );
-			$sanitized['listing_limits_period'] = in_array( $period, array( 'lifetime', 'calendar_month', 'rolling_30d' ), true )
-				? $period
-				: 'lifetime';
-		} elseif ( isset( $old['listing_limits_period'] ) ) {
-			$sanitized['listing_limits_period'] = $old['listing_limits_period'];
-		}
-
-		// Beyond-limit behavior — whitelist.
-		if ( isset( $input['listing_beyond_limit_behavior'] ) ) {
-			$behavior                                   = sanitize_key( (string) $input['listing_beyond_limit_behavior'] );
-			$sanitized['listing_beyond_limit_behavior'] = in_array( $behavior, array( 'block', 'credits' ), true )
-				? $behavior
-				: 'block';
-		} elseif ( isset( $old['listing_beyond_limit_behavior'] ) ) {
-			$sanitized['listing_beyond_limit_behavior'] = $old['listing_beyond_limit_behavior'];
 		}
 
 		// Legal / App Store links — the generic string loop above would run
@@ -872,7 +953,7 @@ class Settings_Page {
 			<section class="listora-settings-block">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Basics', 'wb-listora' ); ?></h3>
-					<p class="listora-settings-block__desc"><?php esc_html_e( 'Core directory configuration — how listings are paginated, accessed by URL, priced, and measured.', 'wb-listora' ); ?></p>
+					<p class="listora-settings-block__desc"><?php esc_html_e( 'Core directory configuration - how listings are paginated, accessed by URL, priced, and measured.', 'wb-listora' ); ?></p>
 				</div>
 				<table class="form-table" role="presentation">
 					<tbody>
@@ -955,6 +1036,8 @@ class Settings_Page {
 				</table>
 			</section>
 
+			<?php self::render_listing_words_section( $s, $opt ); ?>
+
 			<?php Pages_Settings::render_section(); ?>
 
 			<section class="listora-settings-block">
@@ -1034,6 +1117,72 @@ class Settings_Page {
 		<?php
 	}
 
+	/**
+	 * "What you call listings": the owner's word, with where it shows.
+	 *
+	 * The swap is paused here so this section keeps saying "listing".
+	 *
+	 * @param array<string, mixed> $s   Saved settings.
+	 * @param string $opt Option key for field names.
+	 */
+	private static function render_listing_words_section( array $s, string $opt ): void {
+		\WBListora\Core\Listing_Words::$paused = true;
+		$one                                   = trim( (string) ( $s['label_singular'] ?? '' ) );
+		$many                                  = trim( (string) ( $s['label_plural'] ?? '' ) );
+		$show1                                 = '' === $one ? \WBListora\Core\Listing_Words::DEFAULT_ONE : $one;
+		$show2                                 = '' === $many ? \WBListora\Core\Listing_Words::DEFAULT_MANY : $many;
+		$lower2                                = mb_strtolower( $show2 );
+		$samples                               = array(
+			/* translators: %s: the singular word, e.g. Business. */
+			__( 'Button', 'wb-listora' )           => sprintf( __( 'Add %s', 'wb-listora' ), $show1 ),
+			/* translators: %s: the plural word, e.g. Businesses. */
+			__( 'Member dashboard', 'wb-listora' ) => sprintf( __( 'My %s', 'wb-listora' ), $show2 ),
+			__( 'Admin menu', 'wb-listora' )       => $show2,
+			/* translators: %s: the plural word in lower case, e.g. businesses. */
+			__( 'Search', 'wb-listora' )           => sprintf( __( 'Search %s…', 'wb-listora' ), $lower2 ),
+			/* translators: %s: the singular word in lower case, e.g. business. */
+			__( 'Emails', 'wb-listora' )           => sprintf( __( 'Your %s was approved', 'wb-listora' ), mb_strtolower( $show1 ) ),
+		);
+		?>
+		<section class="listora-settings-block">
+			<div class="listora-settings-block__head">
+				<h3 class="listora-settings-block__title"><?php esc_html_e( 'What you call listings', 'wb-listora' ); ?></h3>
+				<p class="listora-settings-block__desc"><?php esc_html_e( 'Use the word your visitors use: Businesses, Jobs, Properties, Places. Only the words change: page addresses and saved links stay the same.', 'wb-listora' ); ?></p>
+			</div>
+			<table class="form-table" role="presentation">
+				<tbody>
+					<tr>
+						<th scope="row"><label for="label_singular"><?php esc_html_e( 'One', 'wb-listora' ); ?></label></th>
+						<td>
+							<input type="text" id="label_singular" name="<?php echo esc_attr( $opt ); ?>[label_singular]" value="<?php echo esc_attr( $one ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_ONE ); ?>" class="regular-text" />
+							<p class="description"><?php esc_html_e( 'The word for one, as in "Add Listing".', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="label_plural"><?php esc_html_e( 'Many', 'wb-listora' ); ?></label></th>
+						<td>
+							<input type="text" id="label_plural" name="<?php echo esc_attr( $opt ); ?>[label_plural]" value="<?php echo esc_attr( $many ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_MANY ); ?>" class="regular-text" />
+							<p class="description"><?php esc_html_e( 'Defaults: Listing / Listings. Clear both to go back. On a translated site, only text still in English changes.', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Where it changes', 'wb-listora' ); ?></th>
+						<td>
+							<ul class="listora-words-preview">
+								<?php foreach ( $samples as $where => $text ) : ?>
+									<li><span class="description"><?php echo esc_html( $where ); ?></span><br /><strong><?php echo esc_html( $text ); ?></strong></li>
+								<?php endforeach; ?>
+							</ul>
+							<p class="description"><?php esc_html_e( 'Shown with your saved words. Save to see a change here.', 'wb-listora' ); ?></p>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+		<?php
+		\WBListora\Core\Listing_Words::$paused = false;
+	}
+
 	private static function render_submissions_tab() {
 		$s      = get_option( self::OPTION_KEY, array() );
 		$d      = wb_listora_get_default_settings();
@@ -1048,6 +1197,7 @@ class Settings_Page {
 		$social_enabled = $s['social_platforms'] ?? null;
 		$social_all_on  = ! is_array( $social_enabled );
 		$submit_roles   = \WBListora\Core\Capabilities::submission_roles();
+		$submit_narrow  = isset( $s['submission_roles'] );
 		?>
 		<div class="listora-settings-pane">
 
@@ -1062,18 +1212,29 @@ class Settings_Page {
 							<th scope="row"><?php esc_html_e( 'Who can add listings', 'wb-listora' ); ?></th>
 							<td>
 								<fieldset>
-									<legend class="screen-reader-text"><?php esc_html_e( 'Roles that can add listings', 'wb-listora' ); ?></legend>
+									<legend class="screen-reader-text"><?php esc_html_e( 'Who can add listings', 'wb-listora' ); ?></legend>
+									<div class="listora-field-group">
+										<label>
+											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="any" <?php checked( ! $submit_narrow ); ?> />
+											<strong><?php esc_html_e( 'Any logged-in member', 'wb-listora' ); ?></strong>
+											<span class="listora-field-group__hint"> - <?php esc_html_e( 'whatever their role, including roles added by other plugins.', 'wb-listora' ); ?></span>
+										</label>
+										<label>
+											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="roles" <?php checked( $submit_narrow ); ?> />
+											<strong><?php esc_html_e( 'Only these roles', 'wb-listora' ); ?></strong>
+										</label>
+									</div>
 									<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[submission_roles][]" value="" />
 									<div class="listora-field-group">
 										<?php foreach ( wp_roles()->get_names() as $role_slug => $role_label ) : ?>
 											<label>
 												<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[submission_roles][]" value="<?php echo esc_attr( (string) $role_slug ); ?>" <?php checked( in_array( (string) $role_slug, $submit_roles, true ) ); ?> <?php disabled( 'administrator', $role_slug ); ?> />
 												<?php echo esc_html( translate_user_role( (string) $role_label ) ); ?>
-												<?php echo 'administrator' === $role_slug ? '<span class="listora-field-group__hint"> — ' . esc_html__( 'always', 'wb-listora' ) . '</span>' : ''; ?>
+												<?php echo 'administrator' === $role_slug ? '<span class="listora-field-group__hint"> - ' . esc_html__( 'always', 'wb-listora' ) . '</span>' : ''; ?>
 											</label>
 										<?php endforeach; ?>
 									</div>
-									<p class="description"><?php esc_html_e( 'Members with any ticked role can open Add Listing and upload photos. Tick roles that other plugins add, such as WooCommerce Customer or a marketplace Vendor. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
+									<p class="description"><?php esc_html_e( 'The ticked roles apply when "Only these roles" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
 								</fieldset>
 							</td>
 						</tr>
@@ -1086,12 +1247,12 @@ class Settings_Page {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[moderation]" value="manual" <?php checked( $s['moderation'] ?? $d['moderation'], 'manual' ); ?> />
 											<strong><?php esc_html_e( 'Require admin approval', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> — <?php esc_html_e( 'new submissions stay in Pending until reviewed.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"> - <?php esc_html_e( 'new submissions stay in Pending until reviewed.', 'wb-listora' ); ?></span>
 										</label>
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[moderation]" value="auto_approve" <?php checked( $s['moderation'] ?? $d['moderation'], 'auto_approve' ); ?> />
 											<strong><?php esc_html_e( 'Auto-approve', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> — <?php esc_html_e( 'listings publish immediately. Combine with CAPTCHA to reduce spam.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"> - <?php esc_html_e( 'listings publish immediately. Combine with CAPTCHA to reduce spam.', 'wb-listora' ); ?></span>
 										</label>
 									</div>
 								</fieldset>
@@ -1106,12 +1267,12 @@ class Settings_Page {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_form_style]" value="wizard" <?php checked( $s['submission_form_style'] ?? $d['submission_form_style'], 'wizard' ); ?> />
 											<strong><?php esc_html_e( 'Step-by-step wizard', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> — <?php esc_html_e( 'guided steps with a progress bar. Best when listing types have many fields.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"> - <?php esc_html_e( 'guided steps with a progress bar. Best when listing types have many fields.', 'wb-listora' ); ?></span>
 										</label>
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_form_style]" value="single_form" <?php checked( $s['submission_form_style'] ?? $d['submission_form_style'], 'single_form' ); ?> />
 											<strong><?php esc_html_e( 'Single page form', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> — <?php esc_html_e( 'every field on one page. Fastest for short forms and returning submitters.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"> - <?php esc_html_e( 'every field on one page. Fastest for short forms and returning submitters.', 'wb-listora' ); ?></span>
 										</label>
 									</div>
 									<p class="description">
@@ -1390,11 +1551,15 @@ class Settings_Page {
 										</optgroup>
 									<?php endforeach; ?>
 								</select>
+								<p class="description"><?php esc_html_e( 'Pick the email you want to see, exactly as it is sent with your current settings and template.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="listora-notification-test-recipient"><?php esc_html_e( 'Send to', 'wb-listora' ); ?></label></th>
-							<td><input type="email" id="listora-notification-test-recipient" class="regular-text" value="<?php echo esc_attr( $default_test ); ?>" /></td>
+							<td>
+								<input type="email" id="listora-notification-test-recipient" class="regular-text" value="<?php echo esc_attr( $default_test ); ?>" />
+								<p class="description"><?php esc_html_e( 'The test copy goes only to this address, filled with sample listing details. Nobody else receives it.', 'wb-listora' ); ?></p>
+							</td>
 						</tr>
 						<tr>
 							<th scope="row"><span aria-hidden="true">&nbsp;</span></th>

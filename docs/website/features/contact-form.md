@@ -8,12 +8,14 @@ Every listing page has a **Contact owner** form. A visitor sends a message, the 
 
 ## What the visitor sees
 
-The form sits on the listing page under the tabs. Sites that want the older sidebar layout return `'sidebar'` from the `wb_listora_contact_form_position` filter. It asks for:
+The form sits on the listing page under the tabs, and the **Contact owner** button at the top of the page jumps to it. Sites that want the older sidebar layout return `'sidebar'` from the `wb_listora_contact_form_position` filter. It asks for:
 
 - **Your name** (required)
 - **Your email** (required)
 - **Phone (optional)**
 - **Message** (required)
+
+For a logged-in member the name and email are already filled in, and can be changed.
 
 After a successful send the page shows "Your message has been sent to the listing owner."
 
@@ -26,11 +28,44 @@ A listing the visitor cannot see, such as a draft or a missing one, answers "Lis
 - An email at the owner's WordPress account email, with the sender's name, email, phone, the message and a link to the listing.
 - The email subject is `New message from {sender} about {listing title}`.
 - `Reply-To` is set to the sender, so replying in your mail app goes straight to the visitor. The owner's address is never shown on the page.
-- The same message under **My Dashboard > Leads**, with a **Reply by email** button and a phone button when a phone number was given. Owners can filter by listing.
+- The same message under **My Dashboard > Leads**, where they can reply to it (below). A phone number, when given, is a tap-to-call link. Owners can filter by listing.
 
 The email is branded like the rest of Listora's mail. Edit its subject and body under **Listora > Settings > Email Templates**; it is the **New message from a visitor** email in the Listings group. See [Email Templates](email-templates.md). Every send is listed in the [Email Log](email-log.md).
 
 The owner's My Dashboard shows the **Leads** tab while the contact form is on and the member has leads or owns a listing in any status except trash.
+
+## Reply to a lead
+
+Listing owners and site owners can answer a message without leaving the site. The reply is emailed to the visitor and saved on the lead.
+
+### From the dashboard (listing owner)
+
+1. Open **My Dashboard > Leads**. A message without an answer is marked **Awaiting your reply**.
+2. Click **Reply** on the message. The newest unanswered message has its reply box open already.
+3. Write the reply and click **Send reply**. The message is then marked **Replied** with the date, your reply shows under it, and **Reply again** sends another.
+
+![Replying to a lead from the dashboard Leads tab](../images/lead-reply-dashboard.webp)
+
+**Or reply from your own email** opens your mail app instead.
+
+### From wp-admin (site owner)
+
+1. Open **Listora > Listings > Leads**. Each lead shows **Awaiting reply** or **Replied** with the date.
+2. Click **Reply** on the row (**View** once it has been answered).
+3. Read the message, write in the reply box and click **Send reply**.
+
+![Replying to a lead from the Listora Leads screen in wp-admin](../images/lead-reply-admin.webp)
+
+If the site team replies for an owner, the owner sees it on their dashboard as **Reply from the site team**.
+
+### Who sees whose email address
+
+- The reply is emailed from "<listing> via <site>", for example "Fjord Coffee Roasters via City Guide". The subject is `Re: your message to {listing title}`.
+- The visitor's answer goes to whoever wrote the reply, so the visitor sees that person's email address. When the owner writes, answers go to the owner. When someone from the site team writes, answers go to that person, and the owner's address is not handed out.
+
+### Limits on replies
+
+A reply can be up to 5,000 characters. For listing owners, replies also pass the keyword, link and Akismet checks, are limited to 50 a day and 5 a day to one address, and cannot be sent to a message from their own account. Site managers are not held to these. Each send is listed in the [Email Log](email-log.md).
 
 ## Where site owners read leads
 
@@ -38,7 +73,7 @@ Open **Listora > Listings > Leads**. The table shows when the message arrived, w
 
 - Filter by date range (all, last 7, 30 or 90 days) and by listing ID or title.
 - Search names, emails and messages.
-- Reply by email.
+- Reply to the visitor (see [Reply to a lead](#reply-to-a-lead)).
 - Delete a lead. This removes it for good, and the listing owner can no longer see it either.
 
 When a listing changes hands, through a claim or an author change, its leads move to the new owner.
@@ -78,6 +113,7 @@ People who can edit others' listings skip the keyword, link and Akismet checks. 
 | `POST` | `/listora/v1/listings/{id}/contact-form` | Visitors with the form's per-listing nonce, or a signed-in app | Send a message. Fields: `name`, `email`, `message`, optional `phone`. |
 | `GET` | `/listora/v1/leads` | Signed-in users | Leads the user's listings received; every lead for site managers. Filters: `listing_id`, `search`, `after`, `before`, `page`, `per_page` (1 to 100, default 20). Totals come back in the `X-WP-Total` and `X-WP-TotalPages` headers. |
 | `GET`, `DELETE` | `/listora/v1/leads/{id}` | The listing owner or a site manager | Read or delete one lead. Anyone else gets 404. |
+| `POST` | `/listora/v1/leads/{id}/reply` | The listing owner or a site manager | Email a reply and save it on the lead. Field: `reply`. |
 
 See the [REST API reference](../developer-guide/rest-api.md).
 

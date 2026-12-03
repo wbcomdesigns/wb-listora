@@ -23,6 +23,8 @@
  *     dark palette still flow in;
  *   - the contents of `.listora-prose`, which is member-written content
  *     (listing / need descriptions) and should read like the rest of the site;
+ *   - the listing and need titles: they are the page title, so the theme sizes
+ *     them like every other page title;
  *   - style attributes, which outrank any selector.
  *
  * Frontend only; wp-admin and the block editor keep the unlayered styles.
@@ -41,7 +43,7 @@
 @layer listora, listora-overrides;
 
 :where(.listora-block):not(#\#):not(#\#),
-:where(.listora-block) :where(*):not(:where(.listora-prose *)):not(#\#):not(#\#),
+:where(.listora-block) :where(*):not(:where(.listora-prose *, .listora-detail__title, .listora-need-detail__title)):not(#\#):not(#\#),
 :where(.listora-block) :where(*):not(:where(.listora-prose *)):not(#\#):not(#\#)::before,
 :where(.listora-block) :where(*):not(:where(.listora-prose *)):not(#\#):not(#\#)::after {
 	all: revert-layer;

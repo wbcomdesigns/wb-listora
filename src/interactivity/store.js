@@ -480,6 +480,28 @@ async function runListingAction( event, ctx, spec ) {
 	}
 }
 
+/**
+ * Copy text to the clipboard and say so; older browsers use a hidden field.
+ *
+ * @param {string} text Text to copy.
+ */
+function copyText( text ) {
+	const copied = () => window.listoraToast?.( listoraI18n.linkCopied || 'Link copied!', 'success' );
+	if ( navigator.clipboard?.writeText ) {
+		navigator.clipboard.writeText( text ).then( copied ).catch( () => {} );
+		return;
+	}
+	const field = document.createElement( 'textarea' );
+	field.value = text;
+	field.style.position = 'fixed';
+	field.style.opacity = '0';
+	document.body.appendChild( field );
+	field.select();
+	document.execCommand( 'copy' );
+	field.remove();
+	copied();
+}
+
 const { state, actions, callbacks } = store( 'listora/directory', {
 	state: {
 		// ─── Search ───
@@ -1452,16 +1474,27 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			event.preventDefault();
 			event.stopPropagation();
 
+			await actions.toggleFavoriteFor( getContext().listingId, event.target );
+		},
+
+		// The one favourite toggle: the card button's directive and cards added after page load both end here.
+		async toggleFavoriteFor( listingId, target ) {
 			if ( ! state.isLoggedIn ) {
 				actions.goToLogin();
 				return;
 			}
 
-			const ctx = getContext();
-			const listingId = ctx.listingId;
 			const idx = state.favorites.indexOf( listingId );
 			// On the dashboard Favorites tab an unsaved listing leaves the list.
-			const favCard = event.target.closest?.( '#dash-panel-favorites .listora-card' );
+			const favCard = target.closest?.( '#dash-panel-favorites .listora-card' );
+			// Cards added after the page was hydrated have no directives, so their button is updated by hand.
+			const appended = target.closest?.( '.listora-favorite-btn[data-listora-appended]' );
+			const showSaved = ( saved ) => {
+				if ( appended ) {
+					appended.classList.toggle( 'is-favorited', saved );
+					appended.setAttribute( 'aria-pressed', saved ? 'true' : 'false' );
+				}
+			};
 
 			// Optimistic update.
 			if ( idx > -1 ) {
@@ -1471,6 +1504,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			} else {
 				state.favorites = [ ...state.favorites, listingId ];
 			}
+			showSaved( idx < 0 );
 
 			try {
 				if ( idx > -1 ) {
@@ -1505,6 +1539,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 						( id ) => id !== listingId
 					);
 				}
+				showSaved( idx > -1 );
 				if ( window.listoraToast ) {
 					window.listoraToast(
 						isAbortError( error )
@@ -1794,22 +1829,25 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				// No share sheet on this browser (desktop Firefox): copy the
 				// link. Do not open a 'share' modal here: it has no markup,
 				// and would lock page scroll with nothing on screen.
-				const url = ctx.listingUrl || window.location.href;
-				const copied = () => window.listoraToast?.( listoraI18n.linkCopied || 'Link copied!', 'success' );
-				if ( navigator.clipboard?.writeText ) {
-					navigator.clipboard.writeText( url ).then( copied ).catch( () => {} );
-				} else {
-					const field = document.createElement( 'textarea' );
-					field.value = url;
-					field.style.position = 'fixed';
-					field.style.opacity = '0';
-					document.body.appendChild( field );
-					field.select();
-					document.execCommand( 'copy' );
-					field.remove();
-					copied();
-				}
+				copyText( ctx.listingUrl || window.location.href );
 			}
+		},
+
+		// Dashboard Reviews tab, "Get more reviews": pick a listing.
+		chooseReviewShareListing( event ) {
+			const ctx = getContext();
+			const data = event.target.selectedOptions[ 0 ]?.dataset;
+			if ( ! data ) {
+				return;
+			}
+			ctx.shareUrl = data.url;
+			ctx.shareQr = data.qr;
+			ctx.sharePrint = data.print;
+			ctx.shareStats = data.stats;
+		},
+
+		copyReviewShareLink() {
+			copyText( getContext().shareUrl );
 		},
 
 		showClaimModal( event ) {
@@ -1853,7 +1891,9 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				return;
 			}
 			state.activeModal = name;
-			state._modalTrigger = document.activeElement || null;
+			// A button inside the listing's "More" menu is hidden once the menu closes: return focus to "More".
+			const trigger = document.activeElement || null;
+			state._modalTrigger = trigger?.closest?.( '.listora-detail__more' )?.querySelector( 'summary' ) || trigger;
 			document.body.style.overflow = 'hidden';
 
 			// Trap Tab inside the dialog.
@@ -2118,7 +2158,11 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				// server-computed figure left to go stale.
 				if ( row ) {
 					const list = row.parentElement;
+					const fold = list.closest( '.listora-dashboard__fold' )?.querySelector( '.listora-dashboard__fold-state' );
 					row.remove();
+					if ( fold ) {
+						fold.textContent = list.children.length || fold.dataset.none;
+					}
 
 					// Unblocking the LAST member: show the server-rendered empty state.
 					if ( list && ! list.children.length ) {

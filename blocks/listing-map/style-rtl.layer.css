@@ -13,7 +13,6 @@
 	border-radius: var(--listora-radius-xl);
 	overflow: hidden;
 	border: var(--listora-card-border);
-	box-shadow: var(--listora-shadow-sm);
 	/* Own stacking context so the z-index:1000 used by the Near Me /
 	   Search-this-area buttons (so they sit above Leaflet's tile + marker
 	   panes) does NOT escape this wrapper and punch through theme sticky
@@ -305,6 +304,33 @@
 		width: calc(100% - 1.5rem);
 		max-width: calc(100% - 1.5rem);
 		text-align: center;
+	}
+}
+
+
+/* "Start with the map closed". */
+.listora-map-wrapper.is-closed {
+	display: none;
+}
+
+.listora-map-toggle {
+	margin-inline-start: auto;
+}
+
+/* Phone: the icon alone, so it stays on the Filters row; the words remain for screen readers. */
+@media (max-width: 480px) {
+
+	.listora-search__actions-row:has(.listora-map-toggle) {
+		column-gap: var(--listora-space-2);
+	}
+
+	.listora-map-toggle__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 }
 }

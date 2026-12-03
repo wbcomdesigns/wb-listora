@@ -643,7 +643,7 @@ class Search_Controller extends WP_REST_Controller {
 				// Search results only include the excerpt — apply_filters('the_content')
 				// on the full body inflated every card response by 30–50%. Apps that
 				// need full body fetch /listings/{id}/detail.
-				'excerpt'           => wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ), // Plain text: decoded markup never reaches a client as a tag.
+				'excerpt'           => \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
 				'link'              => get_permalink( $post->ID ),
 				'status'            => $post->post_status,
 				'author'            => (int) $post->post_author,
@@ -683,6 +683,8 @@ class Search_Controller extends WP_REST_Controller {
 				$listing['rating']['average'] = (float) $ratings_map[ $post->ID ]['avg_rating'];
 				$listing['rating']['count']   = (int) $ratings_map[ $post->ID ]['review_count'];
 			}
+
+			$listing['rating'] = wb_listora_public_rating( (int) $post->ID, (float) $listing['rating']['average'], (int) $listing['rating']['count'] );
 
 			// Add distance if available.
 			if ( isset( $distances[ $post->ID ] ) ) {

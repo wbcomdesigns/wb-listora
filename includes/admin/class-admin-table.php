@@ -341,6 +341,10 @@ class Admin_Table implements \WBListora\Contracts\Admin_Table_Interface {
 			return;
 		}
 		$current = self::current_view( $args );
+		// No view in the URL means the unfiltered list, which is the first tab ("All").
+		if ( '' === $current ) {
+			$current = (string) array_key_first( $args['views'] );
+		}
 		echo '<nav class="listora-filter-tabs" aria-label="' . esc_attr__( 'Filter by status', 'wb-listora' ) . '">';
 		foreach ( $args['views'] as $key => $view ) {
 			$active = $key === $current;

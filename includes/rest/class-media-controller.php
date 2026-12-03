@@ -93,6 +93,11 @@ class Media_Controller extends WP_REST_Controller {
 	 * @return \WP_REST_Response|WP_Error
 	 */
 	public function upload( $request ) {
+		$limit = \WBListora\Rate_Limiter::check( 'media_upload' );
+		if ( is_wp_error( $limit ) ) {
+			return $limit;
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -117,6 +122,9 @@ class Media_Controller extends WP_REST_Controller {
 			$id->add_data( array( 'status' => 400 ) );
 			return $id;
 		}
+
+		// Uploaded for a listing, so it may be removed with that listing.
+		update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
 
 		if ( ! current_user_can( 'edit_others_posts' ) ) {
 			wb_listora_mark_member_media( $id );

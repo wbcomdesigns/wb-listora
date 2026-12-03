@@ -184,7 +184,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				</span>
 			<?php elseif ( 'cancel' === $purchase_status ) : ?>
 				<strong><?php esc_html_e( 'Checkout canceled.', 'wb-listora' ); ?></strong>
-				<?php esc_html_e( 'No charge was made — pick a pack below to try again.', 'wb-listora' ); ?>
+				<?php esc_html_e( 'No charge was made - pick a pack below to try again.', 'wb-listora' ); ?>
 			<?php else : // error ?>
 				<strong><?php esc_html_e( 'We couldn\'t process your purchase.', 'wb-listora' ); ?></strong>
 				<?php esc_html_e( 'Please try again or contact support if the issue persists.', 'wb-listora' ); ?>
@@ -244,7 +244,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					<?php
 					printf(
 						/* translators: %d: low credit threshold value. */
-						esc_html__( 'Low balance — top up soon (threshold: %d).', 'wb-listora' ),
+						esc_html__( 'Low balance - top up soon (threshold: %d).', 'wb-listora' ),
 						(int) $credit_threshold
 					);
 					?>
@@ -285,7 +285,8 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			// someone who can fix it reads owner wording; members never do.
 			$listora_empty = array( 'icon' => 'credit-card' );
 			if ( current_user_can( 'manage_listora_settings' ) && 'ready' !== $listora_state && '' !== ( $listora_monetization['owner_message'] ?? '' ) ) {
-				$listora_empty['title'] = $listora_monetization['owner_message'];
+				$listora_empty['title']       = __( 'Set up credit sales', 'wb-listora' );
+				$listora_empty['description'] = $listora_monetization['owner_message'];
 				if ( '' !== ( $listora_monetization['fix_url'] ?? '' ) ) {
 					$listora_empty['cta'] = array(
 						'label' => $listora_monetization['fix_label'],
@@ -300,15 +301,8 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					'label' => __( 'Visit Store', 'wb-listora' ),
 					'url'   => $credit_purchase_url,
 				);
-			} elseif ( 'no_packs' === $listora_state ) {
-				$listora_empty['title']       = __( 'Credits are not on sale yet', 'wb-listora' );
-				$listora_empty['description'] = __( 'This site has not put any credit packs on sale. Check back soon.', 'wb-listora' );
-			} elseif ( 'needs_gateway' === $listora_state ) {
-				$listora_empty['title']       = __( 'Checkout is unavailable right now', 'wb-listora' );
-				$listora_empty['description'] = __( 'Credits cannot be purchased at the moment. Please try again later.', 'wb-listora' );
 			} else {
-				$listora_empty['title']       = __( 'Credits are not available', 'wb-listora' );
-				$listora_empty['description'] = __( 'This site does not sell credits.', 'wb-listora' );
+				$listora_empty += wb_listora_credits_unavailable_text( (string) $listora_state );
 			}
 			wb_listora_render_empty_state( $listora_empty );
 			?>
@@ -436,6 +430,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			</div>
 
 			<?php
+			wb_listora_credit_prime_paid( (array) $credit_ledger );
 			foreach ( $credit_ledger as $row_index => $entry ) :
 				$entry      = (array) $entry;
 				$entry_type = wb_listora_credit_entry_kind( $entry );
@@ -463,7 +458,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				$row_class .= ' listora-dashboard__transaction--' . $type_info['sign'];
 
 				$timestamp     = $created ? strtotime( $created . ' UTC' ) : 0;
-				$date_display  = $timestamp ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ) : esc_html__( '—', 'wb-listora' );
+				$date_display  = wb_listora_date_label( (int) $timestamp, '-', wb_listora_datetime_format() );
 				$amount_prefix = $amount > 0 ? '+' : ( $amount < 0 ? '' : '' );
 				?>
 			<div class="<?php echo esc_attr( $row_class ); ?>" role="row" style="--row-index: <?php echo (int) $row_index; ?>">

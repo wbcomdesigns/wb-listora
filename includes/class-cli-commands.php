@@ -58,8 +58,7 @@ class CLI_Commands extends \WP_CLI_Command {
 		\WP_CLI::log( sprintf( '  Expired:    %d', $expired ) );
 		\WP_CLI::log( sprintf( '  Rejected:   %d', $rejected ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$review_total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $prefix . 'reviews' ) );
+		$review_total = \WBListora\Core\Reviews_Model::count_live();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
 		$review_pending = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s', $prefix . 'reviews', 'pending' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
@@ -207,6 +206,7 @@ class CLI_Commands extends \WP_CLI_Command {
 			'claim_rejected',
 			'draft_reminder',
 			'review_reminder',
+			'weekly_summary',
 			'listing_verify_email',
 		);
 

@@ -136,7 +136,7 @@ class Account_Manager {
 			'deactivated'         => true,
 			'already_deactivated' => false,
 			'listings_hidden'     => $hidden,
-			'message'             => __( 'Your account has been deactivated. Your listings are hidden from the directory and nothing has been deleted — sign in and reactivate at any time to restore everything.', 'wb-listora' ),
+			'message'             => __( 'Your account has been deactivated. Your listings are hidden from the directory and nothing has been deleted - sign in and reactivate at any time to restore everything.', 'wb-listora' ),
 		);
 	}
 
@@ -190,7 +190,7 @@ class Account_Manager {
 			'reactivated'       => true,
 			'already_active'    => false,
 			'listings_restored' => $restored,
-			'message'           => __( 'Welcome back — your account is active again and your listings have been restored.', 'wb-listora' ),
+			'message'           => __( 'Welcome back - your account is active again and your listings have been restored.', 'wb-listora' ),
 		);
 	}
 

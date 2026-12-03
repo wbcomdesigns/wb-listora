@@ -208,9 +208,35 @@ a.listora-onboarding__item-label:hover {
 	text-decoration: underline;
 }
 
+/* An item with its own buttons (menu offer, credit packs, Pro pages) spans both columns. */
+.listora-onboarding__item--has-actions {
+	grid-column: 1 / -1;
+	flex-wrap: wrap;
+	background: var(--listora-bg-muted);
+}
+
+.listora-onboarding__item-actions {
+	flex-basis: 100%;
+	padding-inline-start: 54px;
+	color: var(--listora-fg-muted);
+}
+
+.listora-onboarding__item-actions p {
+	margin: 4px 0;
+}
+
+.listora-onboarding__item-actions .button {
+	margin-block: 4px;
+	margin-inline-end: 6px;
+}
+
 @media (max-width: 640px) {
 	.listora-onboarding__list {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.listora-onboarding__item-actions {
+		padding-inline-start: 0;
 	}
 }
 

@@ -53,13 +53,17 @@ $type_label = isset( $type_label ) ? (string) $type_label : '';
 	</span>
 	<?php endif; ?>
 	<span class="listora-categories__name"><?php echo esc_html( $name ); ?></span>
-	<?php if ( '' !== $type_label ) : ?>
-	<span class="listora-categories__type"><?php echo esc_html( $type_label ); ?></span>
-	<?php endif; ?>
-	<?php if ( $show_count ) : ?>
-	<span class="listora-categories__count">
-		<?php /* translators: %s: number of listings */ ?>
-		<?php echo esc_html( sprintf( _n( '%s listing', '%s listings', $count, 'wb-listora' ), number_format_i18n( $count ) ) ); ?>
+	<?php if ( $show_count || '' !== $type_label ) : ?>
+	<span class="listora-categories__meta">
+		<?php if ( $show_count ) : ?>
+		<span class="listora-categories__count">
+			<?php /* translators: %s: number of listings */ ?>
+			<?php echo esc_html( sprintf( _n( '%s listing', '%s listings', $count, 'wb-listora' ), number_format_i18n( $count ) ) ); ?>
+		</span>
+		<?php endif; ?>
+		<?php if ( '' !== $type_label ) : ?>
+		<span class="listora-categories__type"><?php echo esc_html( $type_label ); ?></span>
+		<?php endif; ?>
 	</span>
 	<?php endif; ?>
 </a>

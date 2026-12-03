@@ -216,6 +216,56 @@ class Dashboard_Data {
 	}
 
 	/**
+	 * Approved reviews on the member's listings that have no owner reply yet.
+	 *
+	 * @param int $user_id Member ID.
+	 * @return int
+	 */
+	public static function count_reviews_unreplied( $user_id ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- plugin table joined to posts.
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table( 'reviews' ) . " r INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved' AND ( r.owner_reply IS NULL OR r.owner_reply = '' )", (int) $user_id, (int) $user_id ) );
+	}
+
+	/**
+	 * The member's published listings that expire inside the renewal window.
+	 *
+	 * Only listings that can actually expire (Status_Manager rule), so a free
+	 * directory's classified listing is never "expiring".
+	 *
+	 * @param int                  $user_id   Member ID.
+	 * @param array<string, mixed> $type_args Optional listing type query args.
+	 * @return int[]
+	 */
+	public static function expiring_listing_ids( $user_id, $type_args = array() ) {
+		$args = array(
+			'post_type'        => 'listora_listing',
+			'author'           => (int) $user_id,
+			'post_status'      => 'publish',
+			'fields'           => 'ids',
+			'posts_per_page'   => -1, // Bounded by author and a days-wide renewal window.
+			'no_found_rows'    => true,
+			'suppress_filters' => false,
+			'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- meta_key is indexed; bounded by post_author.
+				array(
+					'key'     => '_listora_expiration_date',
+					// Stored expiry dates are UTC, so the window is built on the UTC clock.
+					'value'   => array(
+						gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ),
+						gmdate( 'Y-m-d H:i:s', time() + (int) wb_listora_get_setting( 'renewal_window_days', 7 ) * DAY_IN_SECONDS ),
+					),
+					'compare' => 'BETWEEN',
+					'type'    => 'DATETIME',
+				),
+			),
+		);
+		if ( isset( $type_args['tax_query'] ) ) {
+			$args['tax_query'] = $type_args['tax_query']; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- bounded by post_author.
+		}
+		return array_values( array_filter( array_map( 'intval', get_posts( $args ) ), array( \WBListora\Workflow\Status_Manager::class, 'listing_expires' ) ) );
+	}
+
+	/**
 	 * A page of approved reviews on the member's listings, newest first.
 	 *
 	 * @param int $user_id  Member ID.

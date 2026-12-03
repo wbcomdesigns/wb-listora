@@ -17,7 +17,7 @@
 
 .listora-calendar__month {
 	font-size: var(--listora-text-size-xl);
-	font-weight: var(--listora-weight-bold);
+	font-weight: var(--listora-weight-semibold);
 	letter-spacing: -0.01em;
 	margin: 0;
 	color: var(--listora-fg-default);
@@ -51,7 +51,6 @@
 .listora-calendar__grid-wrap {
 	border-radius: var(--listora-radius-xl);
 	overflow: hidden;
-	box-shadow: var(--listora-shadow-sm);
 	border: var(--listora-card-border);
 }
 

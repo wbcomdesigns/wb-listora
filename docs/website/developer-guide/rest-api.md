@@ -71,6 +71,16 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 |---|---|---|---|---|
 | `POST` | `/listora/v1/listings/bulk-moderate` | Owner | `WBListora\REST\Listings_Controller::bulk_moderate` | Bulk moderation - approve/reject/feature/unfeature/trash … |
 
+## Moderation queues and members (5)
+
+| Method | Route | Auth | Handler | Purpose |
+|---|---|---|---|---|
+| `GET` | `/listora/v1/reviews` | `moderate_listora_reviews` | `Moderation_Controller::get_review_queue` | Review queue: `status`, `reported`, `rating`, `reply`, `listing_type`, `search`, paged |
+| `GET` | `/listora/v1/listings/reports` | `edit_others_listora_listings` | `Moderation_Controller::get_listing_reports` | Reported listings and their reports; `listing_id`, paged |
+| `DELETE` | `/listora/v1/listings/{id}/reports` | the same + `edit_post` | `Moderation_Controller::clear_listing_reports` | Clear a listing's reports |
+| `GET` | `/listora/v1/members/suspended` | Users screen moderators | `Moderation_Controller::get_suspended` | Suspended members, paged |
+| `POST`, `DELETE` | `/listora/v1/members/{user_id}/suspension` | the same; not yourself or a moderator | `Moderation_Controller::suspend` / `reinstate` | Suspend (`reason`) or reinstate |
+
 ## Listings - Contact and leads (3)
 
 | Method | Route | Auth | Handler | Purpose |
@@ -78,6 +88,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | `POST` | `/listora/v1/listings/(?P<id>[\d]+)/contact-form` | Public with the per-listing nonce, or an authenticated app | `WBListora\Contact_Form::handle_submit` | The listing contact form (name, email, optional phone, message). Saves a lead and emails the owner. 3 per sender per hour, 20 per listing per day. |
 | `GET` | `/listora/v1/leads` | Logged in | `WBListora\REST\Leads_Controller::get_items` | Leads the caller's listings received (all leads for `manage_listora_settings`). Filters `listing_id`, `search`, `after`, `before`; `page`, `per_page`; `X-WP-Total` headers. |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | The listing owner or a site manager | `WBListora\REST\Leads_Controller::get_item / delete_item` | Read or delete one lead; 404 for anyone else. |
+| `POST` | `/listora/v1/leads/{id}/reply` | The listing owner or a site manager | `WBListora\REST\Leads_Controller` | Email a reply to the person who wrote (`reply`); Reply-To is the owner. |
 
 ## Reviews (5)
 
@@ -436,6 +447,11 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/auth/app-password` | Public |
 | `GET, POST` | `/listora/v1/badges` | closure |
 | `POST, GET` | `/listora/v1/claims` | `logged_in_permissions` |
+| `GET` | `/listora/v1/reviews` | `review_permissions` |
+| `GET` | `/listora/v1/listings/reports` | `listing_report_permissions` |
+| `DELETE` | `/listora/v1/listings/{id}/reports` | `clear_report_permissions` |
+| `GET` | `/listora/v1/members/suspended` | `member_permissions` |
+| `POST, DELETE` | `/listora/v1/members/{user_id}/suspension` | `target_permissions` |
 | `POST, PUT, PATCH` | `/listora/v1/claims/{id}` | `admin_permissions` |
 | `GET` | `/listora/v1/compare` | closure |
 | `GET` | `/listora/v1/compare/preview` | closure |
@@ -465,6 +481,7 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/listing-types/{slug}` | Public |
 | `GET` | `/listora/v1/leads` | `is_user_logged_in` |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | `item_permission` |
+| `POST` | `/listora/v1/leads/{id}/reply` | `item_permission` |
 | `GET` | `/listora/v1/listing-types/{slug}/categories` | Public |
 | `GET` | `/listora/v1/listing-types/{slug}/fields` | Public |
 | `GET, POST` | `/listora/v1/listings` | `get_items_permissions_check` |

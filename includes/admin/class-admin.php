@@ -23,6 +23,7 @@ class Admin {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_location_help' ) );
 		// Menu hubs: related screens share one menu item and a tab row.
 		Admin_Hubs::init();
+		List_Screen_Header::init();
 		// Hide third-party admin notices on Listora admin pages to keep the
 		// interface focused on Listora content. Fires very early so that every
 		// plugin's notice hook gets removed before it runs.
@@ -161,6 +162,15 @@ class Admin {
 	}
 
 	/**
+	 * The admin stylesheet. One registration for the Listora screens and the Dashboard widget.
+	 *
+	 * @return void
+	 */
+	private function enqueue_admin_style() {
+		wp_enqueue_style( 'listora-admin', WB_LISTORA_PLUGIN_URL . 'assets/css/admin.css', array(), WB_LISTORA_VERSION );
+	}
+
+	/**
 	 * Enqueue admin CSS and JS assets on Listora pages.
 	 *
 	 * @param string $hook_suffix The current admin page hook suffix.
@@ -174,12 +184,7 @@ class Admin {
 		$version    = WB_LISTORA_VERSION;
 
 		// Styles.
-		wp_enqueue_style(
-			'listora-admin',
-			$plugin_url . 'assets/css/admin.css',
-			array(),
-			$version
-		);
+		$this->enqueue_admin_style();
 
 		wp_enqueue_style(
 			'listora-icons',
@@ -859,6 +864,9 @@ class Admin {
 			sprintf( __( '%s Overview', 'wb-listora' ), wb_listora_brand_name() ),
 			array( $this, 'render_dashboard_widget' )
 		);
+
+		// The widget lives on the WordPress Dashboard, which is not a Listora screen, so it brings its own styles.
+		$this->enqueue_admin_style();
 	}
 
 	/**
@@ -873,8 +881,7 @@ class Admin {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$review_total = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $prefix . 'reviews' ) );
+		$review_total = \WBListora\Core\Reviews_Model::count_live();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
 		$review_pending = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s', $prefix . 'reviews', 'pending' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
@@ -882,7 +889,7 @@ class Admin {
 
 		$pending_total = $review_pending + $claims_pending;
 
-		echo '<div class="listora-glance-grid">';
+		echo '<div class="wb-listora-admin"><div class="listora-glance-grid">';
 		printf(
 			'<div class="listora-glance-tile"><strong>%s</strong><span>%s</span></div>',
 			esc_html( number_format_i18n( $published ) ),
@@ -912,7 +919,7 @@ class Admin {
 			esc_url( admin_url( 'admin.php?page=listora' ) ),
 			esc_html__( 'View Full Dashboard', 'wb-listora' )
 		);
-		echo '</p>';
+		echo '</p></div>';
 	}
 
 	/**
@@ -953,8 +960,7 @@ class Admin {
 
 		$listing_count = (int) wp_count_posts( 'listora_listing' )->publish;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$review_count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $prefix . 'reviews' ) );
+		$review_count = \WBListora\Core\Reviews_Model::count_live();
 
 		/*
 		 * "Map settings configured" must mean the map DRAWS: coordinates alone with
@@ -1033,6 +1039,21 @@ class Admin {
 			),
 		);
 
+		// Directory pages nothing links to: shown until they are in a menu or
+		// the owner says No thanks (remembered per user). The offer is the
+		// same one the setup wizard's last step shows.
+		if ( current_user_can( 'edit_theme_options' ) && ! get_user_meta( get_current_user_id(), Menu_Prompt::META_DISMISSED, true ) ) {
+			$unlinked = Menu_Prompt::unlinked_pages();
+			$items[]  = array(
+				'label'   => __( 'Directory pages in your menu', 'wb-listora' ),
+				'done'    => empty( $unlinked ),
+				'icon'    => 'menu',
+				'actions' => static function () use ( $unlinked ) {
+					Menu_Prompt::render_offer( $unlinked, 'dashboard' );
+				},
+			);
+		}
+
 		/**
 		 * Filter the setup checklist on the Listora dashboard.
 		 *
@@ -1064,10 +1085,12 @@ class Admin {
 			}
 
 			$clean[] = array(
-				'label' => (string) $item['label'],
-				'done'  => ! empty( $item['done'] ),
-				'icon'  => isset( $item['icon'] ) ? (string) $item['icon'] : 'circle',
-				'url'   => isset( $item['url'] ) ? (string) $item['url'] : '',
+				'label'   => (string) $item['label'],
+				'done'    => ! empty( $item['done'] ),
+				'icon'    => isset( $item['icon'] ) ? (string) $item['icon'] : 'circle',
+				'url'     => isset( $item['url'] ) ? (string) $item['url'] : '',
+				// Optional callable that prints the item's own buttons, shown until it is done.
+				'actions' => isset( $item['actions'] ) && is_callable( $item['actions'] ) ? $item['actions'] : null,
 			);
 		}
 
@@ -1138,7 +1161,8 @@ class Admin {
 		// Checklist items.
 		echo '<ul class="listora-onboarding__list">';
 		foreach ( $checklist as $item ) {
-			$done_class = $item['done'] ? 'listora-onboarding__item--done' : '';
+			$has_actions = ! $item['done'] && $item['actions'];
+			$done_class  = $item['done'] ? 'listora-onboarding__item--done' : ( $has_actions ? 'listora-onboarding__item--has-actions' : '' );
 			echo '<li class="listora-onboarding__item ' . esc_attr( $done_class ) . '">';
 
 			echo '<span class="listora-onboarding__check">';
@@ -1155,6 +1179,12 @@ class Admin {
 				echo '<a href="' . esc_url( $item['url'] ) . '" class="listora-onboarding__item-label">' . esc_html( $item['label'] ) . '</a>';
 			} else {
 				echo '<span class="listora-onboarding__item-label">' . esc_html( $item['label'] ) . '</span>';
+			}
+
+			if ( $has_actions ) {
+				echo '<div class="listora-onboarding__item-actions">';
+				call_user_func( $item['actions'] );
+				echo '</div>';
 			}
 
 			echo '</li>';
@@ -1342,7 +1372,7 @@ class Admin {
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- indexed counts.
 		$savers      = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(DISTINCT user_id) FROM %i', $prefix . 'favorites' ) );
-		$new_reviews = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$prefix}reviews WHERE created_at >= %s", $since ) );
+		$new_reviews = \WBListora\Core\Reviews_Model::count_live( $since );
 		$new_members = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->users} WHERE user_registered >= %s", $since ) );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$new_listings = (int) ( new \WP_Query(
@@ -1369,7 +1399,7 @@ class Admin {
 			echo '<h2 class="listora-welcome-banner__title">';
 			printf(
 				/* translators: %s: user display name */
-				esc_html__( 'Welcome, %s — your directory is live.', 'wb-listora' ),
+				esc_html__( 'Welcome, %s - your directory is live.', 'wb-listora' ),
 				esc_html( $current_user->display_name )
 			);
 			echo '</h2>';
@@ -1919,7 +1949,7 @@ class Admin {
 				'author'  => $author,
 				'rating'  => $stars,
 				'status'  => '<span class="listora-badge ' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span>',
-				'date'    => esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $rev['created_at'] ) ) ),
+				'date'    => esc_html( wb_listora_date_label( (string) $rev['created_at'], '' ) ),
 			),
 			'actions' => $actions,
 			'detail'  => $this->review_detail( $rev, $stars, $reported ),
@@ -1958,7 +1988,7 @@ class Admin {
 				$reporter = get_userdata( (int) ( $report['user_id'] ?? 0 ) );
 				$html    .= '<li>' . esc_html( ucfirst( str_replace( '_', ' ', (string) ( $report['reason'] ?? '' ) ) ) );
 				$html    .= ! empty( $report['details'] ) ? ': ' . esc_html( (string) $report['details'] ) : '';
-				$html    .= '<br><span class="listora-muted">' . esc_html( $reporter ? $reporter->display_name : __( 'Deleted user', 'wb-listora' ) ) . ' &middot; ' . esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) ( $report['date'] ?? '' ) ) ) ) . '</span></li>';
+				$html    .= '<br><span class="listora-muted">' . esc_html( $reporter ? $reporter->display_name : __( 'Deleted user', 'wb-listora' ) ) . ' &middot; ' . esc_html( wb_listora_date_label( (string) ( $report['date'] ?? '' ), '' ) ) . '</span></li>';
 			}
 			$html .= '</ul>';
 		}
@@ -2319,7 +2349,7 @@ class Admin {
 				'claimant' => $claimant,
 				'proof'    => '' !== $proof ? '<span class="listora-clamp">' . esc_html( wp_trim_words( $proof, 18 ) ) . '</span>' . ( $files ? '<br><span class="listora-muted">' . esc_html( sprintf( /* translators: %d: number of files. */ _n( '%d document', '%d documents', count( $files ), 'wb-listora' ), count( $files ) ) ) . '</span>' : '' ) : '<span class="listora-muted">' . esc_html__( 'None given', 'wb-listora' ) . '</span>',
 				'status'   => '<span class="listora-badge ' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span>',
-				'date'     => esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $claim['created_at'] ) ) ),
+				'date'     => esc_html( wb_listora_date_label( (string) $claim['created_at'], '' ) ),
 			),
 			'actions' => $actions,
 			'detail'  => $this->claim_detail( $claim, $proof, $files, $others ),
@@ -2368,7 +2398,7 @@ class Admin {
 		} else {
 			$html .= '<ul class="listora-claim-history">';
 			foreach ( array_slice( $others, 0, 10 ) as $other ) {
-				$html .= '<li>' . esc_html( $other['listing_title'] ? (string) $other['listing_title'] : '#' . $other['listing_id'] ) . ' &middot; ' . esc_html( ucfirst( (string) $other['status'] ) ) . ' &middot; ' . esc_html( (string) mysql2date( (string) get_option( 'date_format' ), get_date_from_gmt( (string) $other['created_at'] ) ) ) . '</li>';
+				$html .= '<li>' . esc_html( $other['listing_title'] ? (string) $other['listing_title'] : '#' . $other['listing_id'] ) . ' &middot; ' . esc_html( ucfirst( (string) $other['status'] ) ) . ' &middot; ' . esc_html( wb_listora_date_label( (string) $other['created_at'], '' ) ) . '</li>';
 			}
 			$html .= '</ul>';
 			if ( count( $others ) > 10 ) {

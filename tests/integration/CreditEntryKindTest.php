@@ -55,7 +55,7 @@ class CreditEntryKindTest extends WP_UnitTestCase {
 	public function test_sql_kind_matches( array $row, string $kind ) {
 		global $wpdb;
 		$sql = $wpdb->prepare(
-			'SELECT ' . wb_listora_credit_kind_sql( 'l' ) . ' FROM ( SELECT %s AS entry_type, %s AS reason, %d AS item_id, %d AS hold_id, %s AS note ) l',
+			'SELECT ' . wb_listora_credit_kind_sql( 'l' ) . ' FROM ( SELECT 0 AS id, %s AS entry_type, %s AS reason, %d AS item_id, %d AS hold_id, %s AS note ) l',
 			(string) ( $row['entry_type'] ?? '' ),
 			(string) ( $row['reason'] ?? '' ),
 			(int) ( $row['item_id'] ?? 0 ),

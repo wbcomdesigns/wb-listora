@@ -7,6 +7,8 @@ site_profile: required
 ---
 # Claims and verification (Free): what an agent checks here
 
+> Since 2.1.3 the listing action row is Contact owner, Directions, Save, Share and **More**; Claim, Report and Add to Compare are inside More (`.listora-detail__more`). See runbook D.listing-actions.
+
 ## Scope
 Covers the Claim button on a listing page, the login modal it opens for guests, the claim modal with proof text and proof file, the success state, the wp-admin Claims screen and its drawer, the claim notices, ownership transfer and reversal, the claimant email, the member's "My Claims" dashboard tab and its pagination, and the claimed marker on the listing (`_listora_is_claimed`, sidebar badge).
 

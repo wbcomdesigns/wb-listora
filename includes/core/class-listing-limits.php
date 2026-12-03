@@ -410,9 +410,8 @@ class Listing_Limits {
 			$date_params[] = (int) current_time( 'Y' );
 			$date_params[] = (int) current_time( 'n' );
 		} elseif ( 'rolling_30d' === $period ) {
-			$date_sql = ' AND post_date >= %s';
-			// current_time('mysql') gives site-local time; -30 days from "now" site-local.
-			$date_params[] = gmdate( 'Y-m-d H:i:s', (int) current_time( 'timestamp' ) - ( 30 * DAY_IN_SECONDS ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- post_date is site-local, so the window starts from the site-local time.
+			$date_sql      = ' AND post_date_gmt >= %s';
+			$date_params[] = gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS );
 		}
 
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix

@@ -69,7 +69,7 @@ do_action( 'wb_listora_before_dashboard_claims', $view_data );
 			$listing_url  = $listing_id ? (string) get_permalink( $listing_id ) : '';
 			$listing_name = (string) ( $claim['listing_title'] ?? __( '(listing removed)', 'wb-listora' ) );
 			$submitted    = ! empty( $claim['created_at'] )
-				? wp_date( get_option( 'date_format' ), strtotime( $claim['created_at'] ) )
+				? wb_listora_date_label( (string) $claim['created_at'], '' )
 				: '';
 			$admin_notes  = (string) ( $claim['admin_notes'] ?? '' );
 			?>

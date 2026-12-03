@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+wb_listora_theme_header();
 ?>
 
 <main id="primary" class="site-main">
@@ -30,4 +30,4 @@ get_header();
 </main>
 
 <?php
-get_footer();
+wb_listora_theme_footer();

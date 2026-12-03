@@ -22,6 +22,7 @@ Each importer:
 - Streams the file (10MB+ files run without exhausting memory)
 - Validates required fields before writing
 - Reports per-row errors so partial imports don't fail silently
+- Keeps a listing that misses a required field of its type as a draft, and says which fields to fill in before publishing (competitor migrators do the same)
 - Writes one batch at a time (default 100 listings/batch)
 
 ### 2. Background imports (since 1.2.0)

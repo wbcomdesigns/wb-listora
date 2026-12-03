@@ -153,7 +153,7 @@ foreach ( $marker_rows as $row ) {
 		'typeName' => $type_obj ? $type_obj->get_name() : '',
 		'color'    => $type_obj ? $type_obj->get_color() : '#0073aa',
 		'icon'     => $type_obj ? $type_obj->get_icon() : '',
-		'rating'   => (float) $row['avg_rating'],
+		'rating'   => wb_listora_public_rating( $listing_id, (float) $row['avg_rating'], 0 )['average'],
 		'featured' => (bool) $row['is_featured'],
 		'url'      => get_permalink( $listing_id ),
 		'image'    => $thumbnail_url ? $thumbnail_url : '',
@@ -218,9 +218,10 @@ $context = (string) wp_json_encode(
 $visibility_classes = \WBListora\Block_CSS::visibility_classes( $attributes );
 $block_classes      = 'listora-block' . ( $unique_id ? ' listora-block-' . $unique_id : '' ) . ( $visibility_classes ? ' ' . $visibility_classes : '' );
 
+$start_closed  = ! empty( $attributes['startClosed'] );
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
-		'class'               => 'listora-map-wrapper ' . $block_classes,
+		'class'               => 'listora-map-wrapper ' . ( $start_closed ? 'is-closed ' : '' ) . $block_classes,
 		'data-wp-interactive' => 'listora/directory',
 		'data-wp-context'     => $context,
 	)
@@ -237,6 +238,7 @@ echo \WBListora\Block_CSS::render( $unique_id, $attributes ); // phpcs:ignore Wo
 $view_data = array(
 	'wrapper_attrs'  => $wrapper_attrs,
 	'height'         => $height,
+	'start_closed'   => $start_closed,
 	'markers_count'  => count( $markers_json ),
 	'map_total'      => (int) ( $map_result['total'] ?? 0 ),
 	'map_element_id' => $map_element_id,
@@ -279,7 +281,7 @@ if ( ! $listora_map_configured ) {
 		wb_listora_render_empty_state(
 			array(
 				'icon'               => 'map',
-				'title'              => __( 'The map is not available.', 'wb-listora' ),
+				'title'              => __( 'Map not available', 'wb-listora' ),
 				'description'        => __( 'No map tile source is set, so there is nothing to draw. Choose one to switch the map on.', 'wb-listora' ),
 				'cta'                => array(
 					'label' => __( 'Open Map settings', 'wb-listora' ),

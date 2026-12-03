@@ -365,6 +365,13 @@ class Email_Templates_Page {
 				'desc'         => __( 'Sent to the reviewer when their review reaches a helpful-vote milestone.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'reviewer_name', 'milestone', 'helpful_count' ),
 			),
+			'weekly_summary'        => array(
+				'group'        => __( 'Listings', 'wb-listora' ),
+				'to'           => __( 'Listing owner', 'wb-listora' ),
+				'label'        => __( 'Weekly summary', 'wb-listora' ),
+				'desc'         => __( 'Sent on Monday morning to owners whose listings had views, clicks, leads or reviews in the last seven days: the week against the one before, and any lead still waiting for a reply. Quiet weeks send nothing. Owners can stop it from the email or their dashboard.', 'wb-listora' ),
+				'placeholders' => array( 'owner_name', 'listing_title', 'listing_count', 'period_label', 'waiting_name', 'dashboard_url' ),
+			),
 			'review_reminder'       => array(
 				'group'        => __( 'Reviews', 'wb-listora' ),
 				'to'           => __( 'Listing owner', 'wb-listora' ),

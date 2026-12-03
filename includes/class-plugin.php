@@ -312,6 +312,7 @@ final class Plugin {
 		// REST gate and one capability filter rather than editing ~45
 		// permission callbacks, so an endpoint added later cannot escape it.
 		( new Core\Member_Suspension() )->init();
+		( new Core\Abilities() )->init();
 
 		// Member-to-member blocking. Separate from suspension on purpose: this
 		// is one member choosing not to see another, not the owner silencing
@@ -355,6 +356,8 @@ final class Plugin {
 
 		// Capability-checked delivery for claim proof documents.
 		Core\Claim_Proofs::init();
+		Core\Review_Share::init();
+		Core\Entitlements::init();
 
 		// Every Listora Site Health check, registered from one place.
 		Core\Site_Health::init();
@@ -760,6 +763,7 @@ final class Plugin {
 			new REST\Import_Export_Controller(),
 			new REST\Services_Controller(),
 			new REST\Leads_Controller(),
+			new REST\Moderation_Controller(),
 			new REST\Media_Controller(),
 			// Self-serve account lifecycle: POST /me/deactivate, POST
 			// /me/reactivate, DELETE /me. Apple App Store Guideline 5.1.1(v)
@@ -1027,6 +1031,7 @@ final class Plugin {
 		new Workflow\Status_Manager();
 		new Workflow\Expiration_Cron();
 		new Workflow\Notifications();
+		Workflow\Weekly_Summary::init();
 		new Workflow\Email_Verification();
 
 		// Carries the submission return URL across a WooCommerce checkout so a
@@ -1171,7 +1176,7 @@ final class Plugin {
 		if ( is_singular( 'listora_listing' ) ) {
 			$schema = Schema\Schema_Generator::for_listing( get_the_ID() );
 			if ( $schema ) {
-				echo '<script type="application/ld+json">' . wp_json_encode( $schema->get_data(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . '</script>' . "\n";
+				wp_print_inline_script_tag( (string) wp_json_encode( $schema->get_data(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ), array( 'type' => 'application/ld+json' ) );
 			}
 		}
 	}

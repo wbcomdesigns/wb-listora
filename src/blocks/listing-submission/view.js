@@ -239,6 +239,7 @@ store( 'listora/directory', {
 								// dropdowns use.
 								const depth = Number( cat.depth ) || 0;
 								opt.textContent = '   '.repeat( depth ) + cat.name;
+								opt.dataset.depth = String( depth );
 								categorySelect.appendChild( opt );
 							} );
 							// An empty list is a legitimate answer, not an
@@ -3031,22 +3032,32 @@ function evaluateConditionals( form ) {
 			const condition = JSON.parse( wrapper.dataset.listoraCondition );
 			if ( ! condition || ! condition.field ) return;
 
+			if ( '_category' === condition.field ) {
+				applyCondition( wrapper, evaluateCondition( selectedCategoryIds( form ), condition.operator || 'contains', String( condition.value || '' ) ) );
+				return;
+			}
+
 			// Find the trigger field by name (meta_ prefix).
 			// Field names may contain brackets (e.g. business_hours[1][open]),
 			// so escape before composing the attribute selector — without
 			// CSS.escape, querySelector throws SyntaxError on those names.
 			const triggerName = 'meta_' + condition.field;
 			let triggerInput = null;
+			let groupInputs = [];
 			try {
 				triggerInput = form.querySelector( `[name="${ CSS.escape( triggerName ) }"]` );
+				// A multiple-choice field posts as meta_key[]: its answer is the list of ticked boxes.
+				groupInputs = Array.from( form.querySelectorAll( `[name="${ CSS.escape( triggerName + '[]' ) }"]` ) );
 			} catch ( _err ) {
 				return;
 			}
-			if ( ! triggerInput ) return;
+			if ( ! triggerInput && ! groupInputs.length ) return;
 
 			// Get the current value of the trigger field.
 			let currentValue = '';
-			if ( triggerInput.type === 'checkbox' ) {
+			if ( ! triggerInput ) {
+				currentValue = groupInputs.filter( ( i ) => i.checked || i.selected ).map( ( i ) => i.value );
+			} else if ( triggerInput.type === 'checkbox' ) {
 				currentValue = triggerInput.checked ? '1' : '';
 			} else if ( triggerInput.type === 'radio' ) {
 				let checked = null;
@@ -3062,28 +3073,60 @@ function evaluateConditionals( form ) {
 				currentValue = triggerInput.value;
 			}
 
-			const shouldShow = evaluateCondition( currentValue, condition.operator || 'equals', condition.value || '' );
-
-			if ( shouldShow ) {
-				wrapper.classList.remove( 'listora-submission__field--conditional-hidden' );
-				// Restore required attribute on inputs that originally had it.
-				wrapper.querySelectorAll( '[data-listora-required-original]' ).forEach( ( inp ) => {
-					inp.setAttribute( 'required', 'required' );
-				} );
-			} else {
-				wrapper.classList.add( 'listora-submission__field--conditional-hidden' );
-				// Strip native required from hidden fields so the browser's
-				// own form validation does not block submission on inputs the
-				// user cannot see. Mark them so we can restore on un-hide.
-				wrapper.querySelectorAll( '[required]' ).forEach( ( inp ) => {
-					inp.dataset.listoraRequiredOriginal = '1';
-					inp.removeAttribute( 'required' );
-				} );
-			}
+			applyCondition( wrapper, evaluateCondition( currentValue, condition.operator || 'equals', condition.value || '' ) );
 		} catch {
 			// Invalid JSON — skip this field.
 		}
 	} );
+}
+
+/**
+ * The chosen category and every parent above it, so a subcategory counts as its parent.
+ * The select lists parents before children with data-depth, so parents are found by walking up.
+ *
+ * @param {HTMLElement} form The form element.
+ * @return {string[]} Category ids.
+ */
+function selectedCategoryIds( form ) {
+	const select = form.querySelector( '[name="category"]' );
+	if ( ! select || select.selectedIndex < 0 || ! select.value ) {
+		return [];
+	}
+	const ids = [ select.value ];
+	let depth = Number( select.options[ select.selectedIndex ].dataset.depth ) || 0;
+	for ( let i = select.selectedIndex - 1; i >= 0 && depth > 0; i-- ) {
+		const d = Number( select.options[ i ].dataset.depth ) || 0;
+		if ( d < depth && select.options[ i ].value ) {
+			ids.push( select.options[ i ].value );
+			depth = d;
+		}
+	}
+	return ids;
+}
+
+/**
+ * Show or hide one conditional field, keeping native required only on what is shown.
+ *
+ * @param {HTMLElement} wrapper    Field wrapper.
+ * @param {boolean}     shouldShow Whether the condition holds.
+ */
+function applyCondition( wrapper, shouldShow ) {
+	if ( shouldShow ) {
+		wrapper.classList.remove( 'listora-submission__field--conditional-hidden' );
+		// Restore required attribute on inputs that originally had it.
+		wrapper.querySelectorAll( '[data-listora-required-original]' ).forEach( ( inp ) => {
+			inp.setAttribute( 'required', 'required' );
+		} );
+	} else {
+		wrapper.classList.add( 'listora-submission__field--conditional-hidden' );
+		// Strip native required from hidden fields so the browser's
+		// own form validation does not block submission on inputs the
+		// user cannot see. Mark them so we can restore on un-hide.
+		wrapper.querySelectorAll( '[required]' ).forEach( ( inp ) => {
+			inp.dataset.listoraRequiredOriginal = '1';
+			inp.removeAttribute( 'required' );
+		} );
+	}
 }
 
 /**
@@ -3102,10 +3145,12 @@ function evaluateCondition( actual, operator, target ) {
 			return actual !== target;
 		case 'contains':
 			return actual.includes( target );
+		case 'not_contains':
+			return ! actual.includes( target );
 		case 'not_empty':
-			return actual !== '' && actual !== null && actual !== undefined;
+			return actual !== '' && actual !== null && actual !== undefined && ! ( Array.isArray( actual ) && ! actual.length );
 		case 'empty':
-			return actual === '' || actual === null || actual === undefined;
+			return actual === '' || actual === null || actual === undefined || ( Array.isArray( actual ) && ! actual.length );
 		case 'greater_than':
 			return parseFloat( actual ) > parseFloat( target );
 		case 'less_than':
@@ -3146,41 +3191,19 @@ function clearHiddenConditionalFields( formEl ) {
  */
 function initConditionalFieldWatchers() {
 	document.querySelectorAll( '.listora-submission__form' ).forEach( ( form ) => {
-		const conditionalFields = form.querySelectorAll( '[data-listora-condition]' );
-		const triggerFieldNames = new Set();
+		// One listener on the form, not one per trigger field: a type's fields are mounted from a
+		// template after the member picks the type, so a listener bound to the fields at load
+		// would never see them and a hidden field would stay shown.
+		if ( ! form.dataset.listoraCondWatch ) {
+			form.dataset.listoraCondWatch = '1';
+			form.addEventListener( 'change', () => evaluateConditionals( form ) );
+			form.addEventListener( 'input', () => evaluateConditionals( form ) );
+		}
 
-		// Collect all trigger field names.
-		conditionalFields.forEach( ( wrapper ) => {
-			try {
-				const condition = JSON.parse( wrapper.dataset.listoraCondition );
-				if ( condition && condition.field ) {
-					triggerFieldNames.add( 'meta_' + condition.field );
-				}
-			} catch {
-				// Invalid JSON — skip.
-			}
-		} );
-
-		// Attach event listeners to trigger fields. Field names with brackets
-		// (e.g. nested array notation) need CSS.escape — without it
-		// querySelectorAll throws SyntaxError and watcher setup aborts.
-		triggerFieldNames.forEach( ( name ) => {
-			let inputs;
-			try {
-				inputs = form.querySelectorAll( `[name="${ CSS.escape( name ) }"]` );
-			} catch ( _err ) {
-				return;
-			}
-			inputs.forEach( ( input ) => {
-				input.addEventListener( 'change', () => evaluateConditionals( form ) );
-				input.addEventListener( 'input', () => evaluateConditionals( form ) );
-			} );
-		} );
-
-		// Run initial evaluation.
 		evaluateConditionals( form );
 	} );
 }
+
 
 // Initialize conditional field watchers when the DOM is ready.
 if ( document.readyState === 'loading' ) {
@@ -3342,12 +3365,46 @@ function initCreditBannerWatchers() {
 			const target = event.target;
 			if ( target && target.name === 'plan_id' ) {
 				updateCreditBanner( form );
+				applyPlanFields( form, target );
 			}
 		} );
+
+		const picked = form.querySelector( 'input[name="plan_id"]:checked' );
+		if ( picked ) {
+			applyPlanFields( form, picked );
+		}
 
 		// A plan's price changed without a new selection (Pro's coupon). The
 		// single-form layout shows the banner all along, so it must follow.
 		form.addEventListener( 'listora:plan-cost-change', () => updateCreditBanner( form ) );
+	} );
+}
+
+/**
+ * Hide the fields the picked plan does not show on the listing.
+ *
+ * The plan radio carries `data-plan-fields` (the field keys it shows) only when
+ * the plan limits them; without it every field shows. A hidden field is not
+ * required, like a field a condition hides; the server applies the same rule.
+ *
+ * @param {HTMLElement}      form  Submission form.
+ * @param {HTMLInputElement} radio Picked plan radio.
+ */
+function applyPlanFields( form, radio ) {
+	const raw = radio.dataset.planFields;
+	const allowed = raw ? JSON.parse( raw ) : null;
+	form.querySelectorAll( '[data-listora-field-key]' ).forEach( ( wrapper ) => {
+		const locked = Array.isArray( allowed ) && ! allowed.includes( wrapper.dataset.listoraFieldKey );
+		wrapper.classList.toggle( 'listora-submission__field--plan-locked', locked );
+		wrapper.querySelectorAll( locked ? '[required]' : '[data-listora-plan-required]' ).forEach( ( input ) => {
+			if ( locked ) {
+				input.dataset.listoraPlanRequired = '1';
+				input.removeAttribute( 'required' );
+			} else {
+				delete input.dataset.listoraPlanRequired;
+				input.setAttribute( 'required', 'required' );
+			}
+		} );
 	} );
 }
 
@@ -3758,7 +3815,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 
 	const notice = document.createElement( 'p' );
 	notice.className = 'listora-submission__duplicate-review-notice';
-	notice.textContent = 'If your business is different from all listings above, you can submit it. We\'ll keep both.';
+	notice.textContent = t( 'jsDuplicateNotice', 'If your listing is different from all listings above, you can submit it. We\'ll keep both.' );
 	panel.appendChild( notice );
 
 	// Confirm checkbox.
@@ -3840,7 +3897,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	// Make the panel an accessible region with a focusable target so focus
 	// can move into it without trapping mouse users.
 	panel.setAttribute( 'role', 'region' );
-	panel.setAttribute( 'aria-label', 'Duplicate listing review' );
+	panel.setAttribute( 'aria-label', t( 'jsDuplicateLabel', 'Duplicate listing review' ) );
 	if ( ! panel.hasAttribute( 'tabindex' ) ) panel.setAttribute( 'tabindex', '-1' );
 	panel.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 	// Defer focus until after scroll so the heading is in view.
@@ -3886,7 +3943,7 @@ function buildDuplicateCard( dup ) {
 	title.href = dup.url || '#';
 	title.target = '_blank';
 	title.rel = 'noopener noreferrer';
-	title.textContent = dup.title || 'Untitled listing';
+	title.textContent = dup.title || t( 'jsUntitledListing', 'Untitled listing' );
 	body.appendChild( title );
 
 	const meta = document.createElement( 'div' );
