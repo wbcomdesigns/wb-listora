@@ -414,4 +414,32 @@
 		height: 2.75rem;
 	}
 }
+
+/* List view on a phone: the card's two buttons sit side by side under the text,
+   and anything else an add-on prints there takes its own line. */
+@container listora-grid (max-width: 480px) {
+	.listora-grid.listora-grid--list .listora-card__actions {
+		display: grid;
+		/* Two across, one when the text column is too narrow for both labels. */
+		grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+		gap: var(--listora-space-1);
+	}
+
+	.listora-grid.listora-grid--list .listora-card__actions > :is(button, label, a) {
+		justify-content: center;
+		min-width: 0;
+		padding-inline: 0.25rem;
+		white-space: nowrap;
+	}
+
+	.listora-grid.listora-grid--list .listora-card__actions > :is(button, label, a) svg {
+		display: none;
+	}
+
+	.listora-grid.listora-grid--list .listora-card__actions > :not(button, label, a) {
+		grid-column: 1 / -1;
+		justify-self: start;
+		margin-inline: 0;
+	}
+}
 }

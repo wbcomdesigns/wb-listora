@@ -2124,20 +2124,15 @@
 		white-space: nowrap;
 	}
 
+	/* Every tab on screen: they share the row and wrap, never a sideways strip. */
 	.listora-detail__tabs {
-		flex-wrap: nowrap;
 		width: 100%;
-		scroll-snap-type: x proximity;
-		mask-image: linear-gradient(to right, #000 92%, transparent 100%);
-	}
-
-	[dir="rtl"] .listora-detail__tabs {
-		mask-image: linear-gradient(to left, #000 92%, transparent 100%);
 	}
 
 	.listora-detail__tabs .listora-detail__tab {
-		flex-shrink: 0;
-		scroll-snap-align: start;
+		flex: 1 1 auto;
+		justify-content: center;
+		padding-inline: 0.75rem;
 	}
 }
 

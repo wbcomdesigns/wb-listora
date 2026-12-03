@@ -662,7 +662,7 @@ hooks have proven wiring before you rely on one.
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
 | `wb_listora_needs_has_archive` | filter | bool $has_archive | `includes/needs/class-needs-slug.php:202` | - |
-| `wb_listora_pro_after_close_need` | action | (int) $need_id, $request | `includes/rest/class-needs-controller.php:949` | - |
+| `wb_listora_pro_after_close_need` | action | (int) $need_id, $request | `includes/rest/class-needs-controller.php:957` | - |
 | `wb_listora_pro_after_create_need` | action | (int) $need_id, array( 'post_data' => $post_data, 'meta' => $meta_fields, ), $request | `includes/rest/class-needs-controller.php:605` | `wb-listora-pro` |
 | `wb_listora_pro_after_delete_need` | action | (int) $need_id, $request | `includes/features/class-reverse-listings.php:225` | - |
 | `wb_listora_pro_after_email_need_approved` | action | mixed $approved_vars | `templates/emails/need-approved.php:65` | - |
@@ -674,8 +674,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_after_email_response_rejected` | action | mixed $rejected_vars | `templates/emails/response-rejected.php:68` | - |
 | `wb_listora_pro_after_needs_grid` | action | $view_data | `blocks/needs-grid/render.php:271` | - |
 | `wb_listora_pro_after_post_need` | action | $view_data | `blocks/post-need/render.php:235` | - |
-| `wb_listora_pro_after_update_need` | action | (int) $need_id, $request | `includes/rest/class-needs-controller.php:809` | - |
-| `wb_listora_pro_before_close_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:936` | - |
+| `wb_listora_pro_after_update_need` | action | (int) $need_id, $request | `includes/rest/class-needs-controller.php:817` | - |
+| `wb_listora_pro_before_close_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:944` | - |
 | `wb_listora_pro_before_create_need` | filter | true, $post_data, $request | `includes/rest/class-needs-controller.php:542` | - |
 | `wb_listora_pro_before_delete_need` | filter | true, $need_id, $request | `includes/features/class-reverse-listings.php:203` | - |
 | `wb_listora_pro_before_email_need_approved` | action | mixed $approved_vars, mixed $header_title, mixed $colors, mixed $recipient_name | `templates/emails/need-approved.php:20` | - |
@@ -687,7 +687,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_before_email_response_rejected` | action | mixed $rejected_vars, mixed $header_title, mixed $colors, mixed $recipient_name | `templates/emails/response-rejected.php:23` | - |
 | `wb_listora_pro_before_needs_grid` | action | $view_data | `blocks/needs-grid/render.php:262` | - |
 | `wb_listora_pro_before_post_need` | action | $view_data | `blocks/post-need/render.php:221` | - |
-| `wb_listora_pro_before_update_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:728` | - |
+| `wb_listora_pro_before_update_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:736` | - |
 | `wb_listora_pro_create_need_capability` | filter | _(none)_ | `includes/features/class-reverse-listings.php:728` | - |
 | `wb_listora_pro_dashboard_needs_bundle` | filter | $out, $user_id | `includes/rest/class-need-responses-controller.php:457` | - |
 | `wb_listora_pro_email_need_approved_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:446` | - |
@@ -719,12 +719,12 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_need_response_created` | action | mixed $response_id, mixed $need_id, mixed $listing_id, mixed $user_id, mixed $context | `includes/needs/class-need-response-manager.php:267` | - |
 | `wb_listora_pro_need_response_deleted` | action | int $response_id, int $need_id, int $user_id | `includes/needs/class-need-response-manager.php:711` | - |
 | `wb_listora_pro_need_status_changed` | action | int $need_id, string $new, string $old, string $field | `includes/features/class-reverse-listings.php:1425` | - |
-| `wb_listora_pro_need_updated_after_quotes` | action | int $need_id | `includes/rest/class-needs-controller.php:798` | - |
+| `wb_listora_pro_need_updated_after_quotes` | action | int $need_id | `includes/rest/class-needs-controller.php:806` | - |
 | `wb_listora_pro_needs_grid_view_data` | filter | $view_data, $attributes | `blocks/needs-grid/render.php:248` | - |
 | `wb_listora_pro_post_need_view_data` | filter | $view_data, $attributes | `blocks/post-need/render.php:214` | - |
 | `wb_listora_pro_refund_needs_admin_attention` | action | int $user_id, float $amount, array $context | `includes/features/class-pricing-plans.php:1888` | - |
 | `wb_listora_pro_user_need_quota` | filter | mixed $raw, mixed $user_id | `includes/features/class-reverse-listings.php:265` | - |
-| `wb_listora_rest_prepare_need` | filter | $data, $post | `includes/rest/class-needs-controller.php:1109` | - |
+| `wb_listora_rest_prepare_need` | filter | $data, $post | `includes/rest/class-needs-controller.php:1117` | - |
 | `wb_listora_rest_prepare_need_response` | filter | $data, $response | `includes/rest/class-need-responses-controller.php:628` | - |
 
 ### Members & Roles (7)
