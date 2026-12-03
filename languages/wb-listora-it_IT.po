@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -380,7 +380,7 @@ msgstr "Invia rivendicazione"
 #: templates/blocks/reviews/report-modal.php:43
 #: templates/blocks/user-dashboard/tab-listings.php:671
 #: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:870
+#: assets/js/admin/type-editor.js:873
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -623,7 +623,7 @@ msgstr ""
 #: includes/admin/class-type-editor.php:309
 #: templates/blocks/user-dashboard/tab-credits.php:424
 #: templates/blocks/user-dashboard/tab-credits.php:468
-#: assets/js/admin/type-editor.js:477
+#: assets/js/admin/type-editor.js:480
 msgid "Type"
 msgstr "Tipo"
 
@@ -650,7 +650,7 @@ msgstr "Dettagli"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:138
+#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Media"
 
@@ -688,7 +688,7 @@ msgstr "In attesa di crediti"
 #: includes/admin/class-admin.php:1422
 #: src/blocks/listing-submission/index.js:71
 msgid "Dashboard"
-msgstr "Dashboard"
+msgstr "Bacheca"
 
 #. translators: %s: user display name
 #: blocks/user-dashboard/render.php:553
@@ -1068,7 +1068,7 @@ msgstr "Filtra per stato"
 #: includes/admin/class-settings-page.php:1109
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
-#: assets/js/admin/type-editor.js:396 src/blocks/listing-search/index.js:162
+#: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
 #: src/blocks/listing-search/index.js:178
 msgid "Search"
 msgstr "Ricerca"
@@ -2270,7 +2270,7 @@ msgstr ""
 
 #: includes/admin/class-advanced-settings-tab.php:245
 msgid "Debug logging"
-msgstr "Debug logging"
+msgstr "Registro di debug"
 
 #: includes/admin/class-advanced-settings-tab.php:250
 msgid "Log plugin actions and queries to debug.log"
@@ -2479,7 +2479,7 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:154
 msgid "Webhook Secret"
-msgstr "Webhook Secret"
+msgstr "Segreto webhook"
 
 #: includes/admin/class-credits-settings-tab.php:158
 msgid "Show"
@@ -2539,7 +2539,7 @@ msgid "Field"
 msgstr "Campo"
 
 #: includes/admin/class-credits-settings-tab.php:196
-#: assets/js/admin/type-editor.js:393 assets/js/admin/type-editor.js:489
+#: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "Richiesto"
 
@@ -4338,7 +4338,7 @@ msgstr "Immagine"
 #: includes/rest/class-search-controller.php:917
 #: templates/blocks/listing-detail/sidebar.php:111
 #: templates/blocks/listing-search/search-bar.php:95
-#: assets/js/admin/type-editor.js:139
+#: assets/js/admin/type-editor.js:140
 msgid "Location"
 msgstr "Posizione"
 
@@ -4652,7 +4652,7 @@ msgstr ""
 "12-14."
 
 #: includes/admin/class-map-settings-tab.php:179
-#: assets/js/admin/type-editor.js:688
+#: assets/js/admin/type-editor.js:691
 msgid "Options"
 msgstr "Opzioni"
 
@@ -4962,7 +4962,7 @@ msgstr ""
 "Non è stato possibile convalidare la licenza. Controlla la chiave e riprova."
 
 #: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:776
-#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1016
+#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1019
 msgid "Network error. Please try again."
 msgstr "Errore di rete. Per favore riprova."
 
@@ -5109,12 +5109,9 @@ msgstr ""
 "Tutto ciò che è in Gratuito è in Pro. Pro aggiunge le superfici di seguito."
 
 #: includes/admin/class-pro-promotion.php:372
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
-#: includes/class-template-helpers.php:1563
-#: includes/class-template-helpers.php:2932
-#: templates/blocks/user-dashboard/tab-listings.php:632
+msgctxt "plugin edition name"
 msgid "Free"
-msgstr "Gratuito"
+msgstr "Free"
 
 #: includes/admin/class-pro-promotion.php:384
 msgid "Included in Free"
@@ -5861,7 +5858,7 @@ msgstr "Durata (min)"
 #: includes/rest/class-search-controller.php:894
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
-#: assets/js/admin/type-editor.js:560
+#: assets/js/admin/type-editor.js:563
 msgid "Category"
 msgstr "Categoria"
 
@@ -5945,6 +5942,13 @@ msgstr "A partire da"
 #: templates/blocks/user-dashboard/tab-listings.php:631
 msgid "Hourly"
 msgstr "Orario"
+
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
+#: includes/class-template-helpers.php:1563
+#: includes/class-template-helpers.php:2932
+#: templates/blocks/user-dashboard/tab-listings.php:632
+msgid "Free"
+msgstr "Gratuito"
 
 #: includes/admin/class-services-metabox.php:424
 #: includes/class-template-helpers.php:2935
@@ -6534,8 +6538,8 @@ msgid ""
 "A Listing Submission block whose author explicitly chose a layout in the "
 "editor keeps that choice."
 msgstr ""
-"Un blocco Listing Submission il cui autore ha scelto esplicitamente un layout"
-" nell'editor mantiene quella scelta."
+"Un blocco Invio annuncio il cui autore ha scelto esplicitamente un layout "
+"nell'editor mantiene quella scelta."
 
 #: includes/admin/class-settings-page.php:1258
 msgid ""
@@ -7310,15 +7314,15 @@ msgstr "%1$s di %2$s selezionati"
 msgid "Nothing matches."
 msgstr "Nessuna corrispondenza."
 
-#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:111
+#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:112
 msgid "key (e.g. food)"
 msgstr "chiave (es. food)"
 
-#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:112
+#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:113
 msgid "Label (e.g. Food Quality)"
 msgstr "Etichetta (es. Qualità del cibo)"
 
-#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:113
+#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:114
 msgid "Remove criterion"
 msgstr "Rimuovi criterio"
 
@@ -7441,7 +7445,7 @@ msgid "Delete type"
 msgstr "Elimina tipo"
 
 #. translators: %s: type name.
-#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:416
+#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:419
 #, php-format
 msgid "Delete %s"
 msgstr "Elimina %s"
@@ -7468,8 +7472,8 @@ msgstr "Torna ai tipi"
 msgid "Edit: %s"
 msgstr "Modifica: %s"
 
-#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:989
-#: assets/js/admin/type-editor.js:1012
+#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:992
+#: assets/js/admin/type-editor.js:1015
 msgid "Save Type"
 msgstr "Salva tipo"
 
@@ -8078,12 +8082,12 @@ msgid "Move photo later"
 msgstr "Sposta foto avanti"
 
 #. translators: %s: preview section name
-#: includes/class-assets.php:235 assets/js/admin/type-editor.js:408
+#: includes/class-assets.php:235 assets/js/admin/type-editor.js:411
 #, php-format
 msgid "Edit %s"
 msgstr "Modifica %s"
 
-#: includes/class-assets.php:236 assets/js/admin/type-editor.js:374
+#: includes/class-assets.php:236 assets/js/admin/type-editor.js:377
 msgid "Untitled"
 msgstr "Senza titolo"
 
@@ -8364,7 +8368,7 @@ msgstr "Rinnovo in corso..."
 msgid "Redirecting..."
 msgstr "Reindirizzamento in corso..."
 
-#: includes/class-assets.php:352 assets/js/admin/type-editor.js:970
+#: includes/class-assets.php:352 assets/js/admin/type-editor.js:973
 msgid "Saving..."
 msgstr "Salvataggio in corso..."
 
@@ -8999,17 +9003,17 @@ msgstr ""
 #: includes/class-contact-form.php:197
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:234
-#: includes/rest/class-listings-controller.php:849
-#: includes/rest/class-listings-controller.php:866
-#: includes/rest/class-listings-controller.php:1159
-#: includes/rest/class-listings-controller.php:1228
-#: includes/rest/class-listings-controller.php:1313
-#: includes/rest/class-listings-controller.php:1403
-#: includes/rest/class-listings-controller.php:1533
-#: includes/rest/class-listings-controller.php:1619
-#: includes/rest/class-listings-controller.php:1726
-#: includes/rest/class-listings-controller.php:2025
-#: includes/rest/class-listings-controller.php:2046
+#: includes/rest/class-listings-controller.php:852
+#: includes/rest/class-listings-controller.php:869
+#: includes/rest/class-listings-controller.php:1162
+#: includes/rest/class-listings-controller.php:1231
+#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1406
+#: includes/rest/class-listings-controller.php:1536
+#: includes/rest/class-listings-controller.php:1622
+#: includes/rest/class-listings-controller.php:1729
+#: includes/rest/class-listings-controller.php:2028
+#: includes/rest/class-listings-controller.php:2049
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -11063,7 +11067,7 @@ msgstr "Ora"
 
 #: includes/core/class-field-registry.php:142
 #: includes/core/class-field-registry.php:281
-#: assets/js/admin/type-editor.js:136
+#: assets/js/admin/type-editor.js:137
 msgid "Date & Time"
 msgstr "Data e ora"
 
@@ -11104,27 +11108,27 @@ msgid "Color Picker"
 msgstr "Selezionatore colori"
 
 #: includes/core/class-field-registry.php:279
-#: assets/js/admin/type-editor.js:134
+#: assets/js/admin/type-editor.js:135
 msgid "Basic"
 msgstr "Base"
 
 #: includes/core/class-field-registry.php:280
-#: assets/js/admin/type-editor.js:135
+#: assets/js/admin/type-editor.js:136
 msgid "Choice"
 msgstr "Scelta"
 
 #: includes/core/class-field-registry.php:282
-#: assets/js/admin/type-editor.js:137
+#: assets/js/admin/type-editor.js:138
 msgid "Money"
 msgstr "Denaro"
 
 #: includes/core/class-field-registry.php:285
-#: assets/js/admin/type-editor.js:140
+#: assets/js/admin/type-editor.js:141
 msgid "Structured"
 msgstr "Strutturato"
 
 #: includes/core/class-field-registry.php:286
-#: assets/js/admin/type-editor.js:141 src/blocks/listing-card/index.js:54
+#: assets/js/admin/type-editor.js:142 src/blocks/listing-card/index.js:54
 #: src/blocks/listing-categories/index.js:50
 #: src/blocks/listing-grid/index.js:77 src/blocks/listing-reviews/index.js:49
 #: src/blocks/listing-submission/index.js:94
@@ -11133,7 +11137,7 @@ msgid "Display"
 msgstr "Visualizzazione"
 
 #: includes/core/class-field-registry.php:287
-#: assets/js/admin/type-editor.js:142
+#: assets/js/admin/type-editor.js:143
 msgid "Custom"
 msgstr "Personalizzato"
 
@@ -11257,14 +11261,14 @@ msgstr "totale"
 #: includes/core/class-listing-limits.php:225
 #, php-format
 msgid "You have reached your limit of %1$d listings %2$s."
-msgstr "Hai raggiunto il limite di %1$d Listing %2$s."
+msgstr "Hai raggiunto il limite di %1$d annunci %2$s."
 
 #. translators: 1: required credits, 2: current balance.
 #: includes/core/class-listing-limits.php:266
 #, php-format
 msgid "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr ""
-"Hai bisogno di %1$d Credits per inviare un Listing aggiuntivo (ne hai %2$d)."
+"Hai bisogno di %1$d crediti per inviare un annuncio aggiuntivo (ne hai %2$d)."
 
 #: includes/core/class-listing-type-defaults.php:58
 #: includes/workflow/class-notifications.php:1404
@@ -11326,7 +11330,7 @@ msgstr "Fascia di prezzo"
 #: includes/core/class-listing-type-defaults.php:133
 #: includes/core/class-listing-type-defaults.php:323
 msgid "$ - Budget"
-msgstr "$ - Budget"
+msgstr "$ - Economico"
 
 #: includes/core/class-listing-type-defaults.php:137
 #: includes/core/class-listing-type-defaults.php:327
@@ -11374,7 +11378,7 @@ msgstr "Salute e benessere"
 
 #: includes/core/class-listing-type-defaults.php:170
 msgid "Automotive"
-msgstr "Automotive"
+msgstr "Auto e motori"
 
 #: includes/core/class-listing-type-defaults.php:171
 msgid "Home & Garden"
@@ -11486,7 +11490,7 @@ msgstr "Caffè e bar"
 
 #: includes/core/class-listing-type-defaults.php:335
 msgid "$$$$ - Fine Dining"
-msgstr "$$$$ - Fine Dining"
+msgstr "$$$$ - Alta cucina"
 
 #: includes/core/class-listing-type-defaults.php:352
 msgid "Reservations"
@@ -11558,7 +11562,7 @@ msgstr "Bagni"
 
 #: includes/core/class-listing-type-defaults.php:515
 msgid "Area (sqft)"
-msgstr "Area (sqft)"
+msgstr "Superficie (sqft)"
 
 #: includes/core/class-listing-type-defaults.php:525
 msgid "Property Type"
@@ -11900,7 +11904,7 @@ msgstr "Senior"
 
 #: includes/core/class-listing-type-defaults.php:1068
 msgid "Lead / Manager"
-msgstr "Lead / Manager"
+msgstr "Responsabile / Manager"
 
 #: includes/core/class-listing-type-defaults.php:1072
 msgid "Executive"
@@ -12185,7 +12189,7 @@ msgstr "Tassa di ingresso"
 
 #: includes/core/class-listing-type-defaults.php:1598
 msgid "Opening Hours"
-msgstr "Opening Hours"
+msgstr "Orari di apertura"
 
 #: includes/core/class-listing-type-defaults.php:1608
 msgid "Suggested Duration"
@@ -12252,7 +12256,7 @@ msgid "Item Details"
 msgstr "Dettagli articolo"
 
 #: includes/core/class-listing-type-defaults.php:1689
-#: assets/js/admin/type-editor.js:646
+#: assets/js/admin/type-editor.js:649
 msgid "Condition"
 msgstr "Condizione"
 
@@ -12415,7 +12419,7 @@ msgstr "Scegli un tipo di annuncio diverso in cui spostare gli annunci."
 #: includes/rest/class-listing-types-controller.php:442
 #: includes/rest/class-listing-types-controller.php:514
 msgid "Listing type not found."
-msgstr "Tipo di Listing non trovato."
+msgstr "Tipo di annuncio non trovato."
 
 #: includes/core/class-map-health.php:50 includes/core/class-site-health.php:41
 msgid "Maps have a tile source"
@@ -12619,12 +12623,12 @@ msgstr[1] "%1$s %2$s ripristinati dal cestino."
 #: includes/core/class-post-types.php:128
 msgctxt "Post type general name"
 msgid "Listings"
-msgstr "Listings"
+msgstr "Annunci"
 
 #: includes/core/class-post-types.php:129
 msgctxt "Post type singular name"
 msgid "Listing"
-msgstr "Listing"
+msgstr "Annuncio"
 
 #: includes/core/class-post-types.php:130
 msgctxt "Admin menu"
@@ -12634,7 +12638,7 @@ msgstr "Listora"
 #: includes/core/class-post-types.php:131
 msgctxt "Add new on admin bar"
 msgid "Listing"
-msgstr "Listing"
+msgstr "Annuncio"
 
 #: includes/core/class-post-types.php:132
 msgid "Add New"
@@ -12643,44 +12647,44 @@ msgstr "Aggiungi nuovo"
 #: includes/core/class-post-types.php:133
 #: templates/blocks/user-dashboard/tab-listings.php:60
 msgid "Add New Listing"
-msgstr "Aggiungi nuovo Listing"
+msgstr "Aggiungi nuovo annuncio"
 
 #: includes/core/class-post-types.php:134
 msgid "New Listing"
-msgstr "Nuovo Listing"
+msgstr "Nuovo annuncio"
 
 #: includes/core/class-post-types.php:135
 #: templates/blocks/user-dashboard/tab-claims.php:118
 #: templates/blocks/user-dashboard/tab-listings.php:61
 #: templates/emails/listing-rejected.php:63
 msgid "Edit Listing"
-msgstr "Modifica Listing"
+msgstr "Modifica annuncio"
 
 #: includes/core/class-post-types.php:136
 #: templates/blocks/listing-submission/submission.php:120
 #: templates/blocks/user-dashboard/tab-claims.php:122
 msgid "View Listing"
-msgstr "Visualizza Listing"
+msgstr "Visualizza annuncio"
 
 #: includes/core/class-post-types.php:138
 msgid "Search Listings"
-msgstr "Cerca Listing"
+msgstr "Cerca annunci"
 
 #: includes/core/class-post-types.php:139
 msgid "Parent Listing:"
-msgstr "Listing principale:"
+msgstr "Annuncio principale:"
 
 #: includes/core/class-post-types.php:140
 msgid "No listings found."
-msgstr "Nessun Listing trovato."
+msgstr "Nessun annuncio trovato."
 
 #: includes/core/class-post-types.php:141
 msgid "No listings found in Trash."
-msgstr "Nessun Listing trovato nel Cestino."
+msgstr "Nessun annuncio trovato nel Cestino."
 
 #: includes/core/class-post-types.php:142
 msgid "Listing Image"
-msgstr "Immagine Listing"
+msgstr "Immagine dell'annuncio"
 
 #: includes/core/class-post-types.php:143
 msgid "Set listing image"
@@ -12838,12 +12842,12 @@ msgstr "Valuta di WooCommerce"
 #: includes/core/class-taxonomies.php:34
 msgctxt "taxonomy general name"
 msgid "Listing Types"
-msgstr "Listing Types"
+msgstr "Tipi di annunci"
 
 #: includes/core/class-taxonomies.php:35
 msgctxt "taxonomy singular name"
 msgid "Listing Type"
-msgstr "Listing Type"
+msgstr "Tipo di annuncio"
 
 #: includes/core/class-taxonomies.php:36
 msgid "Search Listing Types"
@@ -12880,12 +12884,12 @@ msgstr "&larr; Torna ai Tipi di Annuncio"
 #: includes/core/class-taxonomies.php:81
 msgctxt "taxonomy general name"
 msgid "Categories"
-msgstr "Categories"
+msgstr "Categorie"
 
 #: includes/core/class-taxonomies.php:82
 msgctxt "taxonomy singular name"
 msgid "Category"
-msgstr "Category"
+msgstr "Categoria"
 
 #: includes/core/class-taxonomies.php:83
 msgid "Search Categories"
@@ -13089,12 +13093,12 @@ msgstr "Scegli dalle caratteristiche più usate"
 #: includes/core/class-taxonomies.php:290
 msgctxt "taxonomy general name"
 msgid "Service Categories"
-msgstr "Service Categories"
+msgstr "Categorie di servizio"
 
 #: includes/core/class-taxonomies.php:291
 msgctxt "taxonomy singular name"
 msgid "Service Category"
-msgstr "Service Category"
+msgstr "Categoria di servizio"
 
 #: includes/core/class-taxonomies.php:292
 msgid "Search Service Categories"
@@ -13536,7 +13540,7 @@ msgstr "Codice Postale"
 
 #: includes/import-export/class-directorist-migrator.php:244
 msgid "Tagline"
-msgstr "Tagline"
+msgstr "Slogan"
 
 #: includes/import-export/class-directorist-migrator.php:254
 msgid "Excerpt"
@@ -14529,74 +14533,75 @@ msgid "Could not unfeature this listing."
 msgstr "Impossibile togliere dal primo piano questo annuncio."
 
 #: includes/rest/class-listings-controller.php:669
-msgid "Could not move listing to trash."
-msgstr "Impossibile spostare l'annuncio nel cestino."
-
-#: includes/rest/class-listings-controller.php:672
-msgid "Unknown moderation action."
-msgstr "Azione di moderazione sconosciuta."
-
-#: includes/rest/class-listings-controller.php:1210
-msgid "You must be logged in to delete a listing."
-msgstr "Devi essere registrato per eliminare un annuncio."
-
-#: includes/rest/class-listings-controller.php:1211
+#: includes/rest/class-listings-controller.php:1214
 msgid "You do not have permission to delete this listing."
 msgstr "Non hai il permesso di eliminare questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1250
+#: includes/rest/class-listings-controller.php:672
+msgid "Could not move listing to trash."
+msgstr "Impossibile spostare l'annuncio nel cestino."
+
+#: includes/rest/class-listings-controller.php:675
+msgid "Unknown moderation action."
+msgstr "Azione di moderazione sconosciuta."
+
+#: includes/rest/class-listings-controller.php:1213
+msgid "You must be logged in to delete a listing."
+msgstr "Devi essere registrato per eliminare un annuncio."
+
+#: includes/rest/class-listings-controller.php:1253
 msgid "Unable to delete listing. Please try again."
 msgstr "Impossibile eliminare l'annuncio. Riprova."
 
-#: includes/rest/class-listings-controller.php:1278
+#: includes/rest/class-listings-controller.php:1281
 msgid "Listing deleted successfully."
 msgstr "Annuncio eliminato con successo."
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1297
 msgid "You must be logged in to deactivate a listing."
 msgstr "Devi essere registrato per disattivare un annuncio."
 
-#: includes/rest/class-listings-controller.php:1295
+#: includes/rest/class-listings-controller.php:1298
 msgid "You do not have permission to deactivate this listing."
 msgstr "Non hai il permesso di disattivare questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1325
+#: includes/rest/class-listings-controller.php:1328
 msgid "Listing is already deactivated."
 msgstr "L'annuncio è già disattivato."
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1341
 msgid "Only a published listing can be deactivated."
 msgstr "Solo un annuncio pubblicato può essere disattivato."
 
-#: includes/rest/class-listings-controller.php:1367
+#: includes/rest/class-listings-controller.php:1370
 msgid "Listing deactivated successfully."
 msgstr "Annuncio disattivato con successo."
 
-#: includes/rest/class-listings-controller.php:1388
+#: includes/rest/class-listings-controller.php:1391
 msgid "Listing reports are not enabled."
 msgstr "I rapporti di annuncio non sono abilitati."
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1414
 msgid "You cannot report your own listing."
 msgstr "Non puoi segnalare il tuo annuncio."
 
-#: includes/rest/class-listings-controller.php:1450
+#: includes/rest/class-listings-controller.php:1453
 msgid "You have already reported this listing."
 msgstr "Hai già segnalato questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1511
+#: includes/rest/class-listings-controller.php:1514
 msgid "You must be logged in to reactivate a listing."
 msgstr "Devi essere registrato per riattivare un annuncio."
 
-#: includes/rest/class-listings-controller.php:1512
+#: includes/rest/class-listings-controller.php:1515
 msgid "You do not have permission to reactivate this listing."
 msgstr "Non hai il permesso di riattivare questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1544
+#: includes/rest/class-listings-controller.php:1547
 msgid "Listing is already active."
 msgstr "L'annuncio è già attivo."
 
-#: includes/rest/class-listings-controller.php:1553
+#: includes/rest/class-listings-controller.php:1556
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use Renew"
 " instead."
@@ -14604,60 +14609,60 @@ msgstr ""
 "Solo gli annunci disattivati possono essere riattivati. Per gli annunci "
 "scaduti, usa Rinnova."
 
-#: includes/rest/class-listings-controller.php:1582
+#: includes/rest/class-listings-controller.php:1585
 msgid "Listing reactivated successfully."
 msgstr "Annuncio riattivato con successo."
 
-#: includes/rest/class-listings-controller.php:1598
+#: includes/rest/class-listings-controller.php:1601
 msgid "You must be logged in to feature a listing."
 msgstr "Devi essere registrato per mettere in primo piano un annuncio."
 
-#: includes/rest/class-listings-controller.php:1599
+#: includes/rest/class-listings-controller.php:1602
 msgid "You do not have permission to feature this listing."
 msgstr "Non hai il permesso di mettere in primo piano questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1646
+#: includes/rest/class-listings-controller.php:1649
 msgid "This listing is already featured."
 msgstr "Questo annuncio è già in primo piano."
 
-#: includes/rest/class-listings-controller.php:1659
+#: includes/rest/class-listings-controller.php:1662
 msgid "Featuring is not available for this listing."
 msgstr "La messa in evidenza non è disponibile per questo annuncio."
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1673
+#: includes/rest/class-listings-controller.php:1676
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "Upgrade in evidenza: %s"
 
-#: includes/rest/class-listings-controller.php:1682
+#: includes/rest/class-listings-controller.php:1685
 msgid "Unable to feature this listing. Please try again."
 msgstr "Impossibile mettere in primo piano questo annuncio. Riprova."
 
-#: includes/rest/class-listings-controller.php:1699
+#: includes/rest/class-listings-controller.php:1702
 msgid "Your listing is now featured permanently."
 msgstr "Il tuo annuncio è ora in primo piano permanentemente."
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1702
+#: includes/rest/class-listings-controller.php:1705
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "Il tuo annuncio è ora in primo piano fino al %s."
 
-#: includes/rest/class-listings-controller.php:1902
+#: includes/rest/class-listings-controller.php:1905
 msgid "You must be logged in to renew a listing."
 msgstr "Devi essere registrato per rinnovare un annuncio."
 
-#: includes/rest/class-listings-controller.php:1903
+#: includes/rest/class-listings-controller.php:1906
 msgid "You do not have permission to renew this listing."
 msgstr "Non hai il permesso di rinnovare questo annuncio."
 
-#: includes/rest/class-listings-controller.php:1970
-#: includes/rest/class-listings-controller.php:2054
+#: includes/rest/class-listings-controller.php:1973
+#: includes/rest/class-listings-controller.php:2057
 msgid "Renewal is disabled on this site."
 msgstr "Il rinnovo è disabilitato su questo sito."
 
-#: includes/rest/class-listings-controller.php:1975
+#: includes/rest/class-listings-controller.php:1978
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
@@ -14665,34 +14670,34 @@ msgstr ""
 " rinnovare."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1985
+#: includes/rest/class-listings-controller.php:1988
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "Puoi rinnovare entro %d giorni dalla scadenza."
 
-#: includes/rest/class-listings-controller.php:2086
+#: includes/rest/class-listings-controller.php:2089
 msgid "Listing not ready to renew yet."
 msgstr "L'annuncio non è ancora pronto per il rinnovo."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2137
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Rinnovo: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2138
+#: includes/rest/class-listings-controller.php:2141
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "Non è stato possibile rinnovare il tuo annuncio. Non ti è stato addebitato "
 "nulla. Riprova."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2239
+#: includes/rest/class-listings-controller.php:2242
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Annuncio rinnovato fino al %s."
 
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2245
 msgid "Listing renewed. It no longer expires."
 msgstr "Annuncio rinnovato. Non scade più."
 
@@ -15803,7 +15808,7 @@ msgstr[1] "Disattivato <span class=\"count\">(%s)</span>"
 #: includes/workflow/class-status-manager.php:81
 msgctxt "post status"
 msgid "Awaiting Credits"
-msgstr "In attesa di Credits"
+msgstr "In attesa di crediti"
 
 #. translators: %s: count of listings awaiting credit top-up
 #: includes/workflow/class-status-manager.php:91
@@ -16308,6 +16313,14 @@ msgstr "Valutazione minima"
 #: templates/blocks/listing-search/filters.php:107
 msgid "Any"
 msgstr "Qualsiasi"
+
+#. translators: %s: star symbols.
+#: templates/blocks/listing-search/filters.php:108
+#: templates/blocks/listing-search/filters.php:109
+#: templates/blocks/listing-search/filters.php:110
+#, php-format
+msgid "%s & up"
+msgstr "%s e oltre"
 
 #. translators: %s: number of features in the full list.
 #: templates/blocks/listing-search/filters.php:177
@@ -18062,11 +18075,11 @@ msgstr ""
 "di posizione. L'indirizzo mostrato nell'annuncio proviene dal campo "
 "Indirizzo."
 
-#: assets/js/admin/type-editor.js:179
+#: assets/js/admin/type-editor.js:180
 msgid "Add Field Group"
 msgstr "Aggiungi gruppo di campi"
 
-#: assets/js/admin/type-editor.js:185
+#: assets/js/admin/type-editor.js:186
 msgid ""
 "A group shows as a tab when it has something to show. Contact details and the"
 " map location appear in the sidebar, so a group made only of those gets no "
@@ -18076,73 +18089,80 @@ msgstr ""
 "contatto e la posizione sulla mappa appaiono nella barra laterale, quindi un "
 "gruppo composto solo da quelli non avrà una scheda."
 
-#: assets/js/admin/type-editor.js:205 assets/js/admin/type-editor.js:334
+#: assets/js/admin/type-editor.js:206 assets/js/admin/type-editor.js:337
 msgid "Move up"
 msgstr "Sposta su"
 
-#: assets/js/admin/type-editor.js:221 assets/js/admin/type-editor.js:351
+#: assets/js/admin/type-editor.js:222 assets/js/admin/type-editor.js:354
 msgid "Move down"
 msgstr "Sposta giù"
 
-#: assets/js/admin/type-editor.js:241
+#: assets/js/admin/type-editor.js:242
 msgid "Untitled Group"
 msgstr "Gruppo senza titolo"
 
-#: assets/js/admin/type-editor.js:245
+#: assets/js/admin/type-editor.js:246
 msgid "Rename group"
 msgstr "Rinomina gruppo"
 
-#: assets/js/admin/type-editor.js:260
+#. translators: %d: number of fields in a field group.
+#: assets/js/admin/type-editor.js:256
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] "%d campo"
+msgstr[1] "%d campi"
+
+#: assets/js/admin/type-editor.js:263
 msgid "Toggle"
 msgstr "Attiva/disattiva"
 
-#: assets/js/admin/type-editor.js:268 assets/js/admin/type-editor.js:274
+#: assets/js/admin/type-editor.js:271 assets/js/admin/type-editor.js:277
 msgid "Delete group"
 msgstr "Elimina gruppo"
 
-#: assets/js/admin/type-editor.js:272
+#: assets/js/admin/type-editor.js:275
 msgid "Delete field group?"
 msgstr "Eliminare il gruppo di campi?"
 
-#: assets/js/admin/type-editor.js:273
+#: assets/js/admin/type-editor.js:276
 msgid "This will remove the group and all its fields. This cannot be undone."
 msgstr ""
 "Verranno rimossi il gruppo e tutti i suoi campi. L'operazione non può essere "
 "annullata."
 
-#: assets/js/admin/type-editor.js:300
+#: assets/js/admin/type-editor.js:303
 msgid "No fields yet. Click \"Add Field\" below."
 msgstr "Ancora nessun campo. Clicca su \"Aggiungi campo\" qui sotto."
 
-#: assets/js/admin/type-editor.js:310 assets/js/admin/type-editor.js:754
+#: assets/js/admin/type-editor.js:313 assets/js/admin/type-editor.js:757
 msgid "Add Field"
 msgstr "Aggiungi campo"
 
-#: assets/js/admin/type-editor.js:394
+#: assets/js/admin/type-editor.js:397
 msgid "On card"
 msgstr "Nella scheda"
 
-#: assets/js/admin/type-editor.js:395
+#: assets/js/admin/type-editor.js:398
 msgid "Filter"
 msgstr "Filtro"
 
-#: assets/js/admin/type-editor.js:408
+#: assets/js/admin/type-editor.js:411
 msgid "Edit field"
 msgstr "Modifica campo"
 
-#: assets/js/admin/type-editor.js:408 assets/js/admin/type-editor.js:416
+#: assets/js/admin/type-editor.js:411 assets/js/admin/type-editor.js:419
 msgid "field"
 msgstr "campo"
 
-#: assets/js/admin/type-editor.js:416 assets/js/admin/type-editor.js:422
+#: assets/js/admin/type-editor.js:419 assets/js/admin/type-editor.js:425
 msgid "Delete field"
 msgstr "Elimina campo"
 
-#: assets/js/admin/type-editor.js:420
+#: assets/js/admin/type-editor.js:423
 msgid "Delete field?"
 msgstr "Eliminare il campo?"
 
-#: assets/js/admin/type-editor.js:421
+#: assets/js/admin/type-editor.js:424
 msgid ""
 "Existing data in this field will remain in the database but will no longer be"
 " shown."
@@ -18150,92 +18170,92 @@ msgstr ""
 "I dati esistenti in questo campo resteranno nel database ma non verranno più "
 "mostrati."
 
-#: assets/js/admin/type-editor.js:453
+#: assets/js/admin/type-editor.js:456
 msgid "Key"
 msgstr "Chiave"
 
-#: assets/js/admin/type-editor.js:463
+#: assets/js/admin/type-editor.js:466
 msgid "Label"
 msgstr "Etichetta"
 
-#: assets/js/admin/type-editor.js:490
+#: assets/js/admin/type-editor.js:493
 msgid "Searchable"
 msgstr "Ricercabile"
 
-#: assets/js/admin/type-editor.js:491
+#: assets/js/admin/type-editor.js:494
 msgid "Filterable"
 msgstr "Filtrabile"
 
-#: assets/js/admin/type-editor.js:492
+#: assets/js/admin/type-editor.js:495
 msgid "Show on Card"
 msgstr "Mostra nella scheda"
 
-#: assets/js/admin/type-editor.js:496
+#: assets/js/admin/type-editor.js:499
 msgid "Show in API"
 msgstr "Mostra nell'API"
 
-#: assets/js/admin/type-editor.js:498
+#: assets/js/admin/type-editor.js:501
 msgid "Hidden from the API because the field is hidden on the listing page."
 msgstr ""
 "Nascosto dall'API perché il campo è nascosto nella pagina dell'annuncio."
 
-#: assets/js/admin/type-editor.js:512
+#: assets/js/admin/type-editor.js:515
 msgid "Show on listing page"
 msgstr "Mostra nella pagina dell'annuncio"
 
-#: assets/js/admin/type-editor.js:517
+#: assets/js/admin/type-editor.js:520
 msgid "Show as money (site currency)"
 msgstr "Mostra come denaro (valuta del sito)"
 
-#: assets/js/admin/type-editor.js:524
+#: assets/js/admin/type-editor.js:527
 msgid "Schema.org property"
 msgstr "Proprietà Schema.org"
 
-#: assets/js/admin/type-editor.js:529
+#: assets/js/admin/type-editor.js:532
 msgid "Placeholder"
 msgstr "Segnaposto"
 
-#: assets/js/admin/type-editor.js:534
+#: assets/js/admin/type-editor.js:537
 msgid "Help text"
 msgstr "Testo di aiuto"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is ticked"
 msgstr "è spuntato"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is not ticked"
 msgstr "non è spuntato"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "includes"
 msgstr "include"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "does not include"
 msgstr "non include"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is"
 msgstr "è"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is not"
 msgstr "non è"
 
-#: assets/js/admin/type-editor.js:607
+#: assets/js/admin/type-editor.js:610
 msgid "Show this field only when"
 msgstr "Mostra questo campo solo quando"
 
-#: assets/js/admin/type-editor.js:620
+#: assets/js/admin/type-editor.js:623
 msgid "Always show it"
 msgstr "Mostralo sempre"
 
-#: assets/js/admin/type-editor.js:632
+#: assets/js/admin/type-editor.js:635
 msgid "Field to watch"
 msgstr "Campo da osservare"
 
-#: assets/js/admin/type-editor.js:637
+#: assets/js/admin/type-editor.js:640
 msgid ""
 "The field this waits for is gone or has no answers to choose from, so this "
 "field is always shown. Pick another field, or choose \"Always show it\"."
@@ -18244,15 +18264,15 @@ msgstr ""
 "quindi questo campo viene sempre mostrato. Scegli un altro campo o seleziona "
 "\"Mostralo sempre\"."
 
-#: assets/js/admin/type-editor.js:661
+#: assets/js/admin/type-editor.js:664
 msgid "Pick an answer"
 msgstr "Scegli una risposta"
 
-#: assets/js/admin/type-editor.js:666
+#: assets/js/admin/type-editor.js:669
 msgid "Answer"
 msgstr "Risposta"
 
-#: assets/js/admin/type-editor.js:669
+#: assets/js/admin/type-editor.js:672
 msgid ""
 "The answer this waits for was removed, so this field is always shown. Pick "
 "another answer, or choose \"Always show it\"."
@@ -18260,7 +18280,7 @@ msgstr ""
 "La risposta da cui dipende è stata rimossa, quindi questo campo viene sempre "
 "mostrato. Scegli un'altra risposta o seleziona \"Mostralo sempre\"."
 
-#: assets/js/admin/type-editor.js:679
+#: assets/js/admin/type-editor.js:682
 msgid ""
 "Members see the field only when the answer matches. You can watch the "
 "listing's category, or a field with answers to choose from. A listing in a "
@@ -18271,31 +18291,31 @@ msgstr ""
 "scegliere. Un annuncio in una sottocategoria conta come appartenente alla "
 "categoria principale."
 
-#: assets/js/admin/type-editor.js:730
+#: assets/js/admin/type-editor.js:733
 msgid "Add Option"
 msgstr "Aggiungi opzione"
 
-#: assets/js/admin/type-editor.js:857
+#: assets/js/admin/type-editor.js:860
 msgid "Group name..."
 msgstr "Nome del gruppo..."
 
-#: assets/js/admin/type-editor.js:864
+#: assets/js/admin/type-editor.js:867
 msgid "Add Group"
 msgstr "Aggiungi gruppo"
 
-#: assets/js/admin/type-editor.js:965
+#: assets/js/admin/type-editor.js:968
 msgid "Please enter a type name."
 msgstr "Inserisci un nome per il tipo."
 
-#: assets/js/admin/type-editor.js:994
+#: assets/js/admin/type-editor.js:997
 msgid "Type saved successfully."
 msgstr "Tipo salvato correttamente."
 
-#: assets/js/admin/type-editor.js:1005
+#: assets/js/admin/type-editor.js:1008
 msgid "Error saving type."
 msgstr "Errore nel salvataggio del tipo."
 
-#: assets/js/admin/type-editor.js:1015 src/utils/abortable-fetch.js:124
+#: assets/js/admin/type-editor.js:1018 src/utils/abortable-fetch.js:124
 msgid "Network is slow - please try again."
 msgstr "La connessione è lenta - riprova."
 
@@ -18925,12 +18945,13 @@ msgstr "Trasformazione"
 #: blocks/listing-calendar/block.json
 msgctxt "block title"
 msgid "Listing Calendar"
-msgstr "Listing Calendar"
+msgstr "Calendario annunci"
 
 #: blocks/listing-calendar/block.json
 msgctxt "block description"
 msgid "Month calendar view showing event listings by date."
-msgstr "Visualizzazione calendario mensile che mostra i Listing per data."
+msgstr ""
+"Visualizzazione calendario mensile che mostra gli annunci di eventi per data."
 
 #: blocks/listing-calendar/block.json
 msgctxt "block keyword"
@@ -18950,7 +18971,7 @@ msgstr "pianificazione"
 #: blocks/listing-card/block.json
 msgctxt "block title"
 msgid "Listing Card"
-msgstr "Listing Card"
+msgstr "Scheda annuncio"
 
 #: blocks/listing-card/block.json
 msgctxt "block description"
@@ -18958,7 +18979,7 @@ msgid ""
 "Displays a single listing as a card with image, rating, meta fields, and "
 "favorite button."
 msgstr ""
-"Visualizza un singolo Listing come scheda con immagine, valutazione, campi "
+"Visualizza un singolo annuncio come scheda con immagine, valutazione, campi "
 "meta e pulsante preferiti."
 
 #: blocks/listing-card/block.json
@@ -18970,7 +18991,7 @@ msgstr "scheda"
 #: blocks/listing-search/block.json blocks/listing-submission/block.json
 msgctxt "block keyword"
 msgid "listing"
-msgstr "Listing"
+msgstr "annuncio"
 
 #: blocks/listing-card/block.json blocks/listing-categories/block.json
 #: blocks/listing-detail/block.json blocks/listing-grid/block.json
@@ -18982,18 +19003,19 @@ msgstr "Directory"
 #: blocks/listing-categories/block.json
 msgctxt "block title"
 msgid "Listing Categories"
-msgstr "Listing Categories"
+msgstr "Categorie annunci"
 
 #: blocks/listing-categories/block.json
 msgctxt "block description"
 msgid "Display listing categories in a grid with icons and listing counts."
 msgstr ""
-"Visualizza Listing Categories in griglia con icone e conteggi di Listing."
+"Visualizza le categorie di annunci in una griglia con icone e conteggi degli "
+"annunci."
 
 #: blocks/listing-categories/block.json
 msgctxt "block keyword"
 msgid "categories"
-msgstr "Categories"
+msgstr "categorie"
 
 #: blocks/listing-categories/block.json
 msgctxt "block keyword"
@@ -19003,7 +19025,7 @@ msgstr "sfoglia"
 #: blocks/listing-detail/block.json
 msgctxt "block title"
 msgid "Listing Detail"
-msgstr "Listing Detail"
+msgstr "Dettaglio annuncio"
 
 #: blocks/listing-detail/block.json
 msgctxt "block description"
@@ -19011,8 +19033,8 @@ msgid ""
 "Displays full listing details with gallery, tabs, contact info, business "
 "hours, and reviews."
 msgstr ""
-"Visualizza dettagli completi di Listing con galleria, schede, informazioni di"
-" contatto, orari di apertura e Review."
+"Visualizza i dettagli completi dell'annuncio con galleria, schede, "
+"informazioni di contatto, orari di apertura e recensioni."
 
 #: blocks/listing-detail/block.json
 msgctxt "block keyword"
@@ -19027,18 +19049,18 @@ msgstr "singolo"
 #: blocks/listing-featured/block.json
 msgctxt "block title"
 msgid "Featured Listings"
-msgstr "Featured Listings"
+msgstr "Annunci in evidenza"
 
 #: blocks/listing-featured/block.json
 msgctxt "block description"
 msgid "Display featured or top-rated listings in a horizontal carousel."
 msgstr ""
-"Visualizza Listing Featured o più valutati in un carosello orizzontale."
+"Visualizza gli annunci in evidenza o più votati in un carosello orizzontale."
 
 #: blocks/listing-featured/block.json
 msgctxt "block keyword"
 msgid "featured"
-msgstr "Featured"
+msgstr "in evidenza"
 
 #: blocks/listing-featured/block.json
 msgctxt "block keyword"
@@ -19053,12 +19075,12 @@ msgstr "top"
 #: blocks/listing-featured/block.json blocks/listing-grid/block.json
 msgctxt "block keyword"
 msgid "listings"
-msgstr "Listings"
+msgstr "annunci"
 
 #: blocks/listing-grid/block.json
 msgctxt "block title"
 msgid "Listing Grid"
-msgstr "Listing Grid"
+msgstr "Griglia annunci"
 
 #: blocks/listing-grid/block.json
 msgctxt "block description"
@@ -19066,8 +19088,8 @@ msgid ""
 "Displays listing search results in a responsive grid, list, or split view "
 "with pagination."
 msgstr ""
-"Visualizza risultati della ricerca di Listing in griglia reattiva, elenco o "
-"visualizzazione divisa con impaginazione."
+"Visualizza i risultati della ricerca di annunci in griglia reattiva, elenco o"
+" visualizzazione divisa con impaginazione."
 
 #: blocks/listing-grid/block.json
 msgctxt "block keyword"
@@ -19082,7 +19104,7 @@ msgstr "risultati"
 #: blocks/listing-map/block.json
 msgctxt "block title"
 msgid "Listing Map"
-msgstr "Listing Map"
+msgstr "Mappa annunci"
 
 #: blocks/listing-map/block.json
 msgctxt "block description"
@@ -19090,7 +19112,7 @@ msgid ""
 "Interactive map showing listing locations with markers, clustering, and "
 "search integration."
 msgstr ""
-"Mappa interattiva che mostra le ubicazioni di Listing con marcatori, "
+"Mappa interattiva che mostra le ubicazioni degli annunci con marcatori, "
 "raggruppamento e integrazione della ricerca."
 
 #: blocks/listing-map/block.json
@@ -19111,7 +19133,7 @@ msgstr "marcatori"
 #: blocks/listing-reviews/block.json
 msgctxt "block title"
 msgid "Listing Reviews"
-msgstr "Listing Reviews"
+msgstr "Recensioni dell'annuncio"
 
 #: blocks/listing-reviews/block.json
 msgctxt "block description"
@@ -19119,13 +19141,13 @@ msgid ""
 "Displays reviews with rating summary, review list, submission form, helpful "
 "votes, and owner replies."
 msgstr ""
-"Visualizza Review con riepilogo valutazione, elenco Review, modulo di invio, "
-"voti utili e risposte del proprietario."
+"Visualizza le recensioni con riepilogo delle valutazioni, elenco delle "
+"recensioni, modulo di invio, voti utili e risposte del proprietario."
 
 #: blocks/listing-reviews/block.json
 msgctxt "block keyword"
 msgid "reviews"
-msgstr "Review"
+msgstr "recensioni"
 
 #: blocks/listing-reviews/block.json
 msgctxt "block keyword"
@@ -19140,7 +19162,7 @@ msgstr "stelle"
 #: blocks/listing-search/block.json
 msgctxt "block title"
 msgid "Listing Search"
-msgstr "Listing Search"
+msgstr "Ricerca annunci"
 
 #: blocks/listing-search/block.json
 msgctxt "block description"
@@ -19149,7 +19171,7 @@ msgid ""
 "listings."
 msgstr ""
 "Modulo di ricerca con filtri, parola chiave, ubicazione e selettore di tipo "
-"per Listing di Directory."
+"per gli annunci della Directory."
 
 #: blocks/listing-search/block.json
 msgctxt "block keyword"
@@ -19164,7 +19186,7 @@ msgstr "filtro"
 #: blocks/listing-submission/block.json
 msgctxt "block title"
 msgid "Listing Submission"
-msgstr "Listing Submission"
+msgstr "Invio annuncio"
 
 #: blocks/listing-submission/block.json
 msgctxt "block description"
@@ -19172,8 +19194,8 @@ msgid ""
 "Multi-step frontend listing submission form with type-driven fields, media "
 "upload, and preview."
 msgstr ""
-"Modulo di invio Listing frontend multi-step con campi guidati da tipo, "
-"caricamento media e anteprima."
+"Modulo frontend multi-step per l'invio di annunci con campi guidati dal tipo,"
+" caricamento di media e anteprima."
 
 #: blocks/listing-submission/block.json
 msgctxt "block keyword"
@@ -19217,4 +19239,4 @@ msgstr "account"
 #: blocks/user-dashboard/block.json
 msgctxt "block keyword"
 msgid "my listings"
-msgstr "i miei Listing"
+msgstr "i miei annunci"

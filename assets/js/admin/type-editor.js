@@ -14,6 +14,7 @@
 
 	var __ = wp.i18n.__;
 	var sprintf = wp.i18n.sprintf;
+	var _n = wp.i18n._n;
 
 	// Translated text goes into attribute HTML here, so quotes and brackets are escaped.
 	function escAttr( text ) {
@@ -250,7 +251,9 @@
 		titleWrap.appendChild( renameBtn );
 
 		var countBadge = el( 'span', { className: 'listora-badge listora-badge--muted' } );
-		countBadge.textContent = ( group.fields ? group.fields.length : 0 ) + ' fields';
+		var fieldCount = group.fields ? group.fields.length : 0;
+		/* translators: %d: number of fields in a field group. */
+		countBadge.textContent = sprintf( _n( '%d field', '%d fields', fieldCount, 'wb-listora' ), fieldCount );
 		titleWrap.appendChild( countBadge );
 
 		header.appendChild( titleWrap );

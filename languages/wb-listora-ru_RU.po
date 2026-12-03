@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -382,7 +382,7 @@ msgstr "Отправить заявку"
 #: templates/blocks/reviews/report-modal.php:43
 #: templates/blocks/user-dashboard/tab-listings.php:671
 #: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:870
+#: assets/js/admin/type-editor.js:873
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -628,7 +628,7 @@ msgstr ""
 #: includes/admin/class-type-editor.php:309
 #: templates/blocks/user-dashboard/tab-credits.php:424
 #: templates/blocks/user-dashboard/tab-credits.php:468
-#: assets/js/admin/type-editor.js:477
+#: assets/js/admin/type-editor.js:480
 msgid "Type"
 msgstr "Тип"
 
@@ -655,7 +655,7 @@ msgstr "Подробности"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:138
+#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Медиа"
 
@@ -1080,7 +1080,7 @@ msgstr "Фильтр по статусу"
 #: includes/admin/class-settings-page.php:1109
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
-#: assets/js/admin/type-editor.js:396 src/blocks/listing-search/index.js:162
+#: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
 #: src/blocks/listing-search/index.js:178
 msgid "Search"
 msgstr "Поиск"
@@ -2571,7 +2571,7 @@ msgid "Field"
 msgstr "Поле"
 
 #: includes/admin/class-credits-settings-tab.php:196
-#: assets/js/admin/type-editor.js:393 assets/js/admin/type-editor.js:489
+#: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "Обязательно"
 
@@ -3217,7 +3217,7 @@ msgstr "Email получателя"
 #: includes/import-export/class-geodirectory-migrator.php:253
 #: templates/blocks/user-dashboard/tab-profile.php:93
 msgid "Email"
-msgstr "Email"
+msgstr "Эл. почта"
 
 #: includes/admin/class-email-log-page.php:185
 #: includes/admin/class-email-log-page.php:264
@@ -4389,7 +4389,7 @@ msgstr "Изображение"
 #: includes/rest/class-search-controller.php:917
 #: templates/blocks/listing-detail/sidebar.php:111
 #: templates/blocks/listing-search/search-bar.php:95
-#: assets/js/admin/type-editor.js:139
+#: assets/js/admin/type-editor.js:140
 msgid "Location"
 msgstr "Местоположение"
 
@@ -4701,7 +4701,7 @@ msgstr ""
 "Масштаб от 1 (мир) до 20 (улица). Для вида города обычно используют 12-14."
 
 #: includes/admin/class-map-settings-tab.php:179
-#: assets/js/admin/type-editor.js:688
+#: assets/js/admin/type-editor.js:691
 msgid "Options"
 msgstr "Параметры"
 
@@ -5010,7 +5010,7 @@ msgid "License could not be validated. Check the key and try again."
 msgstr "Не удалось проверить лицензию. Проверьте ключ и попробуйте снова."
 
 #: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:776
-#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1016
+#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1019
 msgid "Network error. Please try again."
 msgstr "Ошибка сети. Попробуйте снова."
 
@@ -5159,10 +5159,7 @@ msgstr ""
 "ниже."
 
 #: includes/admin/class-pro-promotion.php:372
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
-#: includes/class-template-helpers.php:1563
-#: includes/class-template-helpers.php:2932
-#: templates/blocks/user-dashboard/tab-listings.php:632
+msgctxt "plugin edition name"
 msgid "Free"
 msgstr "Free"
 
@@ -5916,7 +5913,7 @@ msgstr "Продолжительность (мин)"
 #: includes/rest/class-search-controller.php:894
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
-#: assets/js/admin/type-editor.js:560
+#: assets/js/admin/type-editor.js:563
 msgid "Category"
 msgstr "Категория"
 
@@ -5999,6 +5996,13 @@ msgstr "От"
 #: templates/blocks/user-dashboard/tab-listings.php:631
 msgid "Hourly"
 msgstr "Почасовая"
+
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
+#: includes/class-template-helpers.php:1563
+#: includes/class-template-helpers.php:2932
+#: templates/blocks/user-dashboard/tab-listings.php:632
+msgid "Free"
+msgstr "Бесплатно"
 
 #: includes/admin/class-services-metabox.php:424
 #: includes/class-template-helpers.php:2935
@@ -7342,15 +7346,15 @@ msgstr "Выбрано %1$s из %2$s"
 msgid "Nothing matches."
 msgstr "Ничего не найдено."
 
-#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:111
+#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:112
 msgid "key (e.g. food)"
 msgstr "ключ (например, food)"
 
-#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:112
+#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:113
 msgid "Label (e.g. Food Quality)"
 msgstr "Название (например, Качество еды)"
 
-#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:113
+#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:114
 msgid "Remove criterion"
 msgstr "Удалить критерий"
 
@@ -7481,7 +7485,7 @@ msgid "Delete type"
 msgstr "Удалить тип"
 
 #. translators: %s: type name.
-#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:416
+#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:419
 #, php-format
 msgid "Delete %s"
 msgstr "Удалить %s"
@@ -7508,8 +7512,8 @@ msgstr "Назад к типам"
 msgid "Edit: %s"
 msgstr "Редактирование: %s"
 
-#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:989
-#: assets/js/admin/type-editor.js:1012
+#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:992
+#: assets/js/admin/type-editor.js:1015
 msgid "Save Type"
 msgstr "Сохранить тип"
 
@@ -8122,12 +8126,12 @@ msgid "Move photo later"
 msgstr "Переместить фото позже"
 
 #. translators: %s: preview section name
-#: includes/class-assets.php:235 assets/js/admin/type-editor.js:408
+#: includes/class-assets.php:235 assets/js/admin/type-editor.js:411
 #, php-format
 msgid "Edit %s"
 msgstr "Редактировать %s"
 
-#: includes/class-assets.php:236 assets/js/admin/type-editor.js:374
+#: includes/class-assets.php:236 assets/js/admin/type-editor.js:377
 msgid "Untitled"
 msgstr "Без названия"
 
@@ -8414,7 +8418,7 @@ msgstr "Обновление..."
 msgid "Redirecting..."
 msgstr "Перенаправление..."
 
-#: includes/class-assets.php:352 assets/js/admin/type-editor.js:970
+#: includes/class-assets.php:352 assets/js/admin/type-editor.js:973
 msgid "Saving..."
 msgstr "Сохранение..."
 
@@ -9051,17 +9055,17 @@ msgstr "Связь с владельцами объявлений на этом 
 #: includes/class-contact-form.php:197
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:234
-#: includes/rest/class-listings-controller.php:849
-#: includes/rest/class-listings-controller.php:866
-#: includes/rest/class-listings-controller.php:1159
-#: includes/rest/class-listings-controller.php:1228
-#: includes/rest/class-listings-controller.php:1313
-#: includes/rest/class-listings-controller.php:1403
-#: includes/rest/class-listings-controller.php:1533
-#: includes/rest/class-listings-controller.php:1619
-#: includes/rest/class-listings-controller.php:1726
-#: includes/rest/class-listings-controller.php:2025
-#: includes/rest/class-listings-controller.php:2046
+#: includes/rest/class-listings-controller.php:852
+#: includes/rest/class-listings-controller.php:869
+#: includes/rest/class-listings-controller.php:1162
+#: includes/rest/class-listings-controller.php:1231
+#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1406
+#: includes/rest/class-listings-controller.php:1536
+#: includes/rest/class-listings-controller.php:1622
+#: includes/rest/class-listings-controller.php:1729
+#: includes/rest/class-listings-controller.php:2028
+#: includes/rest/class-listings-controller.php:2049
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -11108,7 +11112,7 @@ msgstr "Время"
 
 #: includes/core/class-field-registry.php:142
 #: includes/core/class-field-registry.php:281
-#: assets/js/admin/type-editor.js:136
+#: assets/js/admin/type-editor.js:137
 msgid "Date & Time"
 msgstr "Дата и время"
 
@@ -11149,27 +11153,27 @@ msgid "Color Picker"
 msgstr "Выбор цвета"
 
 #: includes/core/class-field-registry.php:279
-#: assets/js/admin/type-editor.js:134
+#: assets/js/admin/type-editor.js:135
 msgid "Basic"
 msgstr "Основное"
 
 #: includes/core/class-field-registry.php:280
-#: assets/js/admin/type-editor.js:135
+#: assets/js/admin/type-editor.js:136
 msgid "Choice"
 msgstr "Выбор"
 
 #: includes/core/class-field-registry.php:282
-#: assets/js/admin/type-editor.js:137
+#: assets/js/admin/type-editor.js:138
 msgid "Money"
 msgstr "Деньги"
 
 #: includes/core/class-field-registry.php:285
-#: assets/js/admin/type-editor.js:140
+#: assets/js/admin/type-editor.js:141
 msgid "Structured"
 msgstr "Структурированное"
 
 #: includes/core/class-field-registry.php:286
-#: assets/js/admin/type-editor.js:141 src/blocks/listing-card/index.js:54
+#: assets/js/admin/type-editor.js:142 src/blocks/listing-card/index.js:54
 #: src/blocks/listing-categories/index.js:50
 #: src/blocks/listing-grid/index.js:77 src/blocks/listing-reviews/index.js:49
 #: src/blocks/listing-submission/index.js:94
@@ -11178,7 +11182,7 @@ msgid "Display"
 msgstr "Отображение"
 
 #: includes/core/class-field-registry.php:287
-#: assets/js/admin/type-editor.js:142
+#: assets/js/admin/type-editor.js:143
 msgid "Custom"
 msgstr "Пользовательское"
 
@@ -12296,7 +12300,7 @@ msgid "Item Details"
 msgstr "Подробности о товаре"
 
 #: includes/core/class-listing-type-defaults.php:1689
-#: assets/js/admin/type-editor.js:646
+#: assets/js/admin/type-editor.js:649
 msgid "Condition"
 msgstr "Состояние"
 
@@ -13643,25 +13647,25 @@ msgstr "Галерея (таблица вложений)"
 #, php-format
 msgid "Feature %d: Not a valid GeoJSON Feature, skipped."
 msgstr ""
-"Feature %d: не является допустимым объектом Feature в GeoJSON, пропущено."
+"Объект %d: не является допустимым объектом Feature в GeoJSON, пропущен."
 
 #. translators: %d: feature number
 #: includes/import-export/class-geojson-importer.php:129
 #, php-format
 msgid "Feature %d: Missing properties, skipped."
-msgstr "Feature %d: отсутствуют свойства, пропущено."
+msgstr "Объект %d: отсутствуют свойства, пропущен."
 
 #. translators: %d: feature number
 #: includes/import-export/class-geojson-importer.php:138
 #, php-format
 msgid "Feature %d: Missing title, skipped."
-msgstr "Feature %d: отсутствует заголовок, пропущено."
+msgstr "Объект %d: отсутствует заголовок, пропущен."
 
 #. translators: 1: feature number, 2: error message
 #: includes/import-export/class-geojson-importer.php:152
 #, php-format
 msgid "Feature %1$d: %2$s"
-msgstr "Feature %1$d: %2$s"
+msgstr "Объект %1$d: %2$s"
 
 #. translators: %d: row or feature number
 #: includes/import-export/class-geojson-importer.php:158
@@ -14590,74 +14594,75 @@ msgid "Could not unfeature this listing."
 msgstr "Не удалось убрать это объявление из рекомендуемых."
 
 #: includes/rest/class-listings-controller.php:669
-msgid "Could not move listing to trash."
-msgstr "Не удалось переместить объявление в корзину."
-
-#: includes/rest/class-listings-controller.php:672
-msgid "Unknown moderation action."
-msgstr "Неизвестное действие модерации."
-
-#: includes/rest/class-listings-controller.php:1210
-msgid "You must be logged in to delete a listing."
-msgstr "Для удаления объявления необходимо войти в систему."
-
-#: includes/rest/class-listings-controller.php:1211
+#: includes/rest/class-listings-controller.php:1214
 msgid "You do not have permission to delete this listing."
 msgstr "У вас нет прав на удаление этого объявления."
 
-#: includes/rest/class-listings-controller.php:1250
+#: includes/rest/class-listings-controller.php:672
+msgid "Could not move listing to trash."
+msgstr "Не удалось переместить объявление в корзину."
+
+#: includes/rest/class-listings-controller.php:675
+msgid "Unknown moderation action."
+msgstr "Неизвестное действие модерации."
+
+#: includes/rest/class-listings-controller.php:1213
+msgid "You must be logged in to delete a listing."
+msgstr "Для удаления объявления необходимо войти в систему."
+
+#: includes/rest/class-listings-controller.php:1253
 msgid "Unable to delete listing. Please try again."
 msgstr "Не удалось удалить объявление. Пожалуйста, попробуйте снова."
 
-#: includes/rest/class-listings-controller.php:1278
+#: includes/rest/class-listings-controller.php:1281
 msgid "Listing deleted successfully."
 msgstr "Объявление успешно удалено."
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1297
 msgid "You must be logged in to deactivate a listing."
 msgstr "Для деактивации объявления необходимо войти в систему."
 
-#: includes/rest/class-listings-controller.php:1295
+#: includes/rest/class-listings-controller.php:1298
 msgid "You do not have permission to deactivate this listing."
 msgstr "У вас нет прав на деактивацию этого объявления."
 
-#: includes/rest/class-listings-controller.php:1325
+#: includes/rest/class-listings-controller.php:1328
 msgid "Listing is already deactivated."
 msgstr "Объявление уже деактивировано."
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1341
 msgid "Only a published listing can be deactivated."
 msgstr "Деактивировать можно только опубликованное объявление."
 
-#: includes/rest/class-listings-controller.php:1367
+#: includes/rest/class-listings-controller.php:1370
 msgid "Listing deactivated successfully."
 msgstr "Объявление успешно деактивировано."
 
-#: includes/rest/class-listings-controller.php:1388
+#: includes/rest/class-listings-controller.php:1391
 msgid "Listing reports are not enabled."
 msgstr "Жалобы на объявления не включены."
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1414
 msgid "You cannot report your own listing."
 msgstr "Вы не можете подать жалобу на собственное объявление."
 
-#: includes/rest/class-listings-controller.php:1450
+#: includes/rest/class-listings-controller.php:1453
 msgid "You have already reported this listing."
 msgstr "Вы уже подали жалобу на это объявление."
 
-#: includes/rest/class-listings-controller.php:1511
+#: includes/rest/class-listings-controller.php:1514
 msgid "You must be logged in to reactivate a listing."
 msgstr "Для повторной активации объявления необходимо войти в систему."
 
-#: includes/rest/class-listings-controller.php:1512
+#: includes/rest/class-listings-controller.php:1515
 msgid "You do not have permission to reactivate this listing."
 msgstr "У вас нет прав на повторную активацию этого объявления."
 
-#: includes/rest/class-listings-controller.php:1544
+#: includes/rest/class-listings-controller.php:1547
 msgid "Listing is already active."
 msgstr "Объявление уже активно."
 
-#: includes/rest/class-listings-controller.php:1553
+#: includes/rest/class-listings-controller.php:1556
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use Renew"
 " instead."
@@ -14665,96 +14670,96 @@ msgstr ""
 "Повторно активировать можно только деактивированные объявления. Для "
 "объявлений с истёкшим сроком действия используйте функцию продления."
 
-#: includes/rest/class-listings-controller.php:1582
+#: includes/rest/class-listings-controller.php:1585
 msgid "Listing reactivated successfully."
 msgstr "Объявление успешно повторно активировано."
 
-#: includes/rest/class-listings-controller.php:1598
+#: includes/rest/class-listings-controller.php:1601
 msgid "You must be logged in to feature a listing."
 msgstr ""
 "Для того чтобы сделать объявление рекомендуемым, необходимо войти в систему."
 
-#: includes/rest/class-listings-controller.php:1599
+#: includes/rest/class-listings-controller.php:1602
 msgid "You do not have permission to feature this listing."
 msgstr "У вас нет прав делать это объявление рекомендуемым."
 
-#: includes/rest/class-listings-controller.php:1646
+#: includes/rest/class-listings-controller.php:1649
 msgid "This listing is already featured."
 msgstr "Это объявление уже является рекомендуемым."
 
-#: includes/rest/class-listings-controller.php:1659
+#: includes/rest/class-listings-controller.php:1662
 msgid "Featuring is not available for this listing."
 msgstr "Выделение недоступно для этого объявления."
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1673
+#: includes/rest/class-listings-controller.php:1676
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "Повышение до рекомендуемого: %s"
 
-#: includes/rest/class-listings-controller.php:1682
+#: includes/rest/class-listings-controller.php:1685
 msgid "Unable to feature this listing. Please try again."
 msgstr ""
 "Не удалось сделать это объявление рекомендуемым. Пожалуйста, попробуйте "
 "снова."
 
-#: includes/rest/class-listings-controller.php:1699
+#: includes/rest/class-listings-controller.php:1702
 msgid "Your listing is now featured permanently."
 msgstr "Теперь ваше объявление постоянно отображается как рекомендуемое."
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1702
+#: includes/rest/class-listings-controller.php:1705
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "Теперь ваше объявление будет отображаться как рекомендуемое до %s."
 
-#: includes/rest/class-listings-controller.php:1902
+#: includes/rest/class-listings-controller.php:1905
 msgid "You must be logged in to renew a listing."
 msgstr "Для продления объявления необходимо войти в систему."
 
-#: includes/rest/class-listings-controller.php:1903
+#: includes/rest/class-listings-controller.php:1906
 msgid "You do not have permission to renew this listing."
 msgstr "У вас нет прав для продления этого объявления."
 
-#: includes/rest/class-listings-controller.php:1970
-#: includes/rest/class-listings-controller.php:2054
+#: includes/rest/class-listings-controller.php:1973
+#: includes/rest/class-listings-controller.php:2057
 msgid "Renewal is disabled on this site."
 msgstr "Продление отключено на этом сайте."
 
-#: includes/rest/class-listings-controller.php:1975
+#: includes/rest/class-listings-controller.php:1978
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 "Срок действия этого объявления не ограничен, поэтому продлевать нечего."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1985
+#: includes/rest/class-listings-controller.php:1988
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "Вы можете продлить объявление в течение %d дней до истечения срока."
 
-#: includes/rest/class-listings-controller.php:2086
+#: includes/rest/class-listings-controller.php:2089
 msgid "Listing not ready to renew yet."
 msgstr "Объявление еще не готово к продлению."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2137
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Продление: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2138
+#: includes/rest/class-listings-controller.php:2141
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "Не удалось продлить ваше объявление. Деньги не списаны. Повторите попытку."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2239
+#: includes/rest/class-listings-controller.php:2242
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Объявление продлено до %s."
 
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2245
 msgid "Listing renewed. It no longer expires."
 msgstr "Объявление продлено. Срок его действия больше не истекает."
 
@@ -15609,7 +15614,7 @@ msgstr "24 ноя - 30 ноя 2026"
 #: includes/workflow/class-notifications.php:1688
 #, php-format
 msgid "%1$s via %2$s"
-msgstr "%1$s via %2$s"
+msgstr "%1$s (с сайта %2$s)"
 
 #. translators: %s: number of views.
 #. translators: %s: number of views on this listing
@@ -16371,6 +16376,14 @@ msgstr "Минимальный рейтинг"
 #: templates/blocks/listing-search/filters.php:107
 msgid "Any"
 msgstr "Любой"
+
+#. translators: %s: star symbols.
+#: templates/blocks/listing-search/filters.php:108
+#: templates/blocks/listing-search/filters.php:109
+#: templates/blocks/listing-search/filters.php:110
+#, php-format
+msgid "%s & up"
+msgstr "%s и выше"
 
 #. translators: %s: number of features in the full list.
 #: templates/blocks/listing-search/filters.php:177
@@ -17528,7 +17541,7 @@ msgstr "Заявитель:"
 #: templates/emails/claim-submitted.php:50
 #: templates/emails/lead-received.php:37
 msgid "Email:"
-msgstr "Email:"
+msgstr "Эл. почта:"
 
 #: templates/emails/claim-submitted.php:56
 #: templates/emails/listing-pending-admin.php:43
@@ -18146,11 +18159,11 @@ msgstr ""
 " и в фильтрах местоположения. Адрес, показанный в объявлении, берётся из его "
 "поля «Адрес»."
 
-#: assets/js/admin/type-editor.js:179
+#: assets/js/admin/type-editor.js:180
 msgid "Add Field Group"
 msgstr "Добавить группу полей"
 
-#: assets/js/admin/type-editor.js:185
+#: assets/js/admin/type-editor.js:186
 msgid ""
 "A group shows as a tab when it has something to show. Contact details and the"
 " map location appear in the sidebar, so a group made only of those gets no "
@@ -18160,71 +18173,79 @@ msgstr ""
 "данные и местоположение на карте отображаются в боковой панели, поэтому "
 "группа только из них вкладки не получает."
 
-#: assets/js/admin/type-editor.js:205 assets/js/admin/type-editor.js:334
+#: assets/js/admin/type-editor.js:206 assets/js/admin/type-editor.js:337
 msgid "Move up"
 msgstr "Вверх"
 
-#: assets/js/admin/type-editor.js:221 assets/js/admin/type-editor.js:351
+#: assets/js/admin/type-editor.js:222 assets/js/admin/type-editor.js:354
 msgid "Move down"
 msgstr "Вниз"
 
-#: assets/js/admin/type-editor.js:241
+#: assets/js/admin/type-editor.js:242
 msgid "Untitled Group"
 msgstr "Группа без названия"
 
-#: assets/js/admin/type-editor.js:245
+#: assets/js/admin/type-editor.js:246
 msgid "Rename group"
 msgstr "Переименовать группу"
 
-#: assets/js/admin/type-editor.js:260
+#. translators: %d: number of fields in a field group.
+#: assets/js/admin/type-editor.js:256
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] "%d поле"
+msgstr[1] "%d поля"
+msgstr[2] "%d полей"
+
+#: assets/js/admin/type-editor.js:263
 msgid "Toggle"
 msgstr "Переключить"
 
-#: assets/js/admin/type-editor.js:268 assets/js/admin/type-editor.js:274
+#: assets/js/admin/type-editor.js:271 assets/js/admin/type-editor.js:277
 msgid "Delete group"
 msgstr "Удалить группу"
 
-#: assets/js/admin/type-editor.js:272
+#: assets/js/admin/type-editor.js:275
 msgid "Delete field group?"
 msgstr "Удалить группу полей?"
 
-#: assets/js/admin/type-editor.js:273
+#: assets/js/admin/type-editor.js:276
 msgid "This will remove the group and all its fields. This cannot be undone."
 msgstr "Группа и все её поля будут удалены. Это действие нельзя отменить."
 
-#: assets/js/admin/type-editor.js:300
+#: assets/js/admin/type-editor.js:303
 msgid "No fields yet. Click \"Add Field\" below."
 msgstr "Полей пока нет. Нажмите «Добавить поле» ниже."
 
-#: assets/js/admin/type-editor.js:310 assets/js/admin/type-editor.js:754
+#: assets/js/admin/type-editor.js:313 assets/js/admin/type-editor.js:757
 msgid "Add Field"
 msgstr "Добавить поле"
 
-#: assets/js/admin/type-editor.js:394
+#: assets/js/admin/type-editor.js:397
 msgid "On card"
 msgstr "На карточке"
 
-#: assets/js/admin/type-editor.js:395
+#: assets/js/admin/type-editor.js:398
 msgid "Filter"
 msgstr "Фильтр"
 
-#: assets/js/admin/type-editor.js:408
+#: assets/js/admin/type-editor.js:411
 msgid "Edit field"
 msgstr "Редактировать поле"
 
-#: assets/js/admin/type-editor.js:408 assets/js/admin/type-editor.js:416
+#: assets/js/admin/type-editor.js:411 assets/js/admin/type-editor.js:419
 msgid "field"
 msgstr "поле"
 
-#: assets/js/admin/type-editor.js:416 assets/js/admin/type-editor.js:422
+#: assets/js/admin/type-editor.js:419 assets/js/admin/type-editor.js:425
 msgid "Delete field"
 msgstr "Удалить поле"
 
-#: assets/js/admin/type-editor.js:420
+#: assets/js/admin/type-editor.js:423
 msgid "Delete field?"
 msgstr "Удалить поле?"
 
-#: assets/js/admin/type-editor.js:421
+#: assets/js/admin/type-editor.js:424
 msgid ""
 "Existing data in this field will remain in the database but will no longer be"
 " shown."
@@ -18232,91 +18253,91 @@ msgstr ""
 "Существующие данные в этом поле останутся в базе данных, но больше не будут "
 "отображаться."
 
-#: assets/js/admin/type-editor.js:453
+#: assets/js/admin/type-editor.js:456
 msgid "Key"
 msgstr "Ключ"
 
-#: assets/js/admin/type-editor.js:463
+#: assets/js/admin/type-editor.js:466
 msgid "Label"
 msgstr "Подпись"
 
-#: assets/js/admin/type-editor.js:490
+#: assets/js/admin/type-editor.js:493
 msgid "Searchable"
 msgstr "Доступно для поиска"
 
-#: assets/js/admin/type-editor.js:491
+#: assets/js/admin/type-editor.js:494
 msgid "Filterable"
 msgstr "Доступно для фильтрации"
 
-#: assets/js/admin/type-editor.js:492
+#: assets/js/admin/type-editor.js:495
 msgid "Show on Card"
 msgstr "Показывать на карточке"
 
-#: assets/js/admin/type-editor.js:496
+#: assets/js/admin/type-editor.js:499
 msgid "Show in API"
 msgstr "Показывать в API"
 
-#: assets/js/admin/type-editor.js:498
+#: assets/js/admin/type-editor.js:501
 msgid "Hidden from the API because the field is hidden on the listing page."
 msgstr "Скрыто из API, потому что поле скрыто на странице объявления."
 
-#: assets/js/admin/type-editor.js:512
+#: assets/js/admin/type-editor.js:515
 msgid "Show on listing page"
 msgstr "Показывать на странице объявления"
 
-#: assets/js/admin/type-editor.js:517
+#: assets/js/admin/type-editor.js:520
 msgid "Show as money (site currency)"
 msgstr "Показывать как сумму (валюта сайта)"
 
-#: assets/js/admin/type-editor.js:524
+#: assets/js/admin/type-editor.js:527
 msgid "Schema.org property"
 msgstr "Свойство Schema.org"
 
-#: assets/js/admin/type-editor.js:529
+#: assets/js/admin/type-editor.js:532
 msgid "Placeholder"
 msgstr "Подсказка в поле"
 
-#: assets/js/admin/type-editor.js:534
+#: assets/js/admin/type-editor.js:537
 msgid "Help text"
 msgstr "Текст справки"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is ticked"
 msgstr "отмечено"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is not ticked"
 msgstr "не отмечено"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "includes"
 msgstr "включает"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "does not include"
 msgstr "не включает"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is"
 msgstr "равно"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is not"
 msgstr "не равно"
 
-#: assets/js/admin/type-editor.js:607
+#: assets/js/admin/type-editor.js:610
 msgid "Show this field only when"
 msgstr "Показывать это поле, только когда"
 
-#: assets/js/admin/type-editor.js:620
+#: assets/js/admin/type-editor.js:623
 msgid "Always show it"
 msgstr "Показывать всегда"
 
-#: assets/js/admin/type-editor.js:632
+#: assets/js/admin/type-editor.js:635
 msgid "Field to watch"
 msgstr "Отслеживаемое поле"
 
-#: assets/js/admin/type-editor.js:637
+#: assets/js/admin/type-editor.js:640
 msgid ""
 "The field this waits for is gone or has no answers to choose from, so this "
 "field is always shown. Pick another field, or choose \"Always show it\"."
@@ -18325,15 +18346,15 @@ msgstr ""
 "поэтому это поле показывается всегда. Выберите другое поле или «Показывать "
 "всегда»."
 
-#: assets/js/admin/type-editor.js:661
+#: assets/js/admin/type-editor.js:664
 msgid "Pick an answer"
 msgstr "Выберите ответ"
 
-#: assets/js/admin/type-editor.js:666
+#: assets/js/admin/type-editor.js:669
 msgid "Answer"
 msgstr "Ответ"
 
-#: assets/js/admin/type-editor.js:669
+#: assets/js/admin/type-editor.js:672
 msgid ""
 "The answer this waits for was removed, so this field is always shown. Pick "
 "another answer, or choose \"Always show it\"."
@@ -18341,7 +18362,7 @@ msgstr ""
 "Ответ, от которого зависит это поле, удален, поэтому поле показывается "
 "всегда. Выберите другой ответ или «Показывать всегда»."
 
-#: assets/js/admin/type-editor.js:679
+#: assets/js/admin/type-editor.js:682
 msgid ""
 "Members see the field only when the answer matches. You can watch the "
 "listing's category, or a field with answers to choose from. A listing in a "
@@ -18351,31 +18372,31 @@ msgstr ""
 "категорию объявления или поле с вариантами ответа. Объявление в подкатегории "
 "считается и объявлением родительской категории."
 
-#: assets/js/admin/type-editor.js:730
+#: assets/js/admin/type-editor.js:733
 msgid "Add Option"
 msgstr "Добавить вариант"
 
-#: assets/js/admin/type-editor.js:857
+#: assets/js/admin/type-editor.js:860
 msgid "Group name..."
 msgstr "Название группы..."
 
-#: assets/js/admin/type-editor.js:864
+#: assets/js/admin/type-editor.js:867
 msgid "Add Group"
 msgstr "Добавить группу"
 
-#: assets/js/admin/type-editor.js:965
+#: assets/js/admin/type-editor.js:968
 msgid "Please enter a type name."
 msgstr "Введите название типа."
 
-#: assets/js/admin/type-editor.js:994
+#: assets/js/admin/type-editor.js:997
 msgid "Type saved successfully."
 msgstr "Тип успешно сохранён."
 
-#: assets/js/admin/type-editor.js:1005
+#: assets/js/admin/type-editor.js:1008
 msgid "Error saving type."
 msgstr "Ошибка сохранения типа."
 
-#: assets/js/admin/type-editor.js:1015 src/utils/abortable-fetch.js:124
+#: assets/js/admin/type-editor.js:1018 src/utils/abortable-fetch.js:124
 msgid "Network is slow - please try again."
 msgstr "Сеть работает медленно - повторите попытку."
 

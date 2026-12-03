@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -366,7 +366,7 @@ msgstr "申請を送信"
 #: templates/blocks/reviews/report-modal.php:43
 #: templates/blocks/user-dashboard/tab-listings.php:671
 #: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:870
+#: assets/js/admin/type-editor.js:873
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -602,7 +602,7 @@ msgstr ""
 #: includes/admin/class-type-editor.php:309
 #: templates/blocks/user-dashboard/tab-credits.php:424
 #: templates/blocks/user-dashboard/tab-credits.php:468
-#: assets/js/admin/type-editor.js:477
+#: assets/js/admin/type-editor.js:480
 msgid "Type"
 msgstr "タイプ"
 
@@ -629,7 +629,7 @@ msgstr "詳細"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:138
+#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "メディア"
 
@@ -1026,7 +1026,7 @@ msgstr "ステータスで絞り込む"
 #: includes/admin/class-settings-page.php:1109
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
-#: assets/js/admin/type-editor.js:396 src/blocks/listing-search/index.js:162
+#: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
 #: src/blocks/listing-search/index.js:178
 msgid "Search"
 msgstr "検索"
@@ -2377,7 +2377,7 @@ msgid "Field"
 msgstr "フィールド"
 
 #: includes/admin/class-credits-settings-tab.php:196
-#: assets/js/admin/type-editor.js:393 assets/js/admin/type-editor.js:489
+#: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "必須"
 
@@ -2527,7 +2527,7 @@ msgid ""
 "under Listora → Settings → Credits → Credit Mappings; the SDK reads "
 "WooCommerce order completion directly and tops up credits in-process."
 msgstr ""
-"最も簡単な方法は、Webhook をまったく使用しないことです。Listora → 設定 → Credits → Credit Mappings "
+"最も簡単な方法は、Webhook をまったく使用しないことです。Listora → 設定 → クレジット → クレジットマッピング "
 "で対応するクレジットアダプターをインストールすると、SDK が WooCommerce の注文完了を直接読み取り、プロセス内でクレジットを補充します。"
 
 #: includes/admin/class-credits-settings-tab.php:230
@@ -4033,7 +4033,7 @@ msgstr "画像"
 #: includes/rest/class-search-controller.php:917
 #: templates/blocks/listing-detail/sidebar.php:111
 #: templates/blocks/listing-search/search-bar.php:95
-#: assets/js/admin/type-editor.js:139
+#: assets/js/admin/type-editor.js:140
 msgid "Location"
 msgstr "場所"
 
@@ -4327,7 +4327,7 @@ msgid "Zoom level 1 (world) to 20 (street). City views typically use 12-14."
 msgstr "ズームレベルは1（世界）から20（街路）までです。都市の表示には通常12～14を使います。"
 
 #: includes/admin/class-map-settings-tab.php:179
-#: assets/js/admin/type-editor.js:688
+#: assets/js/admin/type-editor.js:691
 msgid "Options"
 msgstr "オプション"
 
@@ -4608,7 +4608,7 @@ msgid "License could not be validated. Check the key and try again."
 msgstr "ライセンスを確認できませんでした。キーを確認して、もう一度お試しください。"
 
 #: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:776
-#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1016
+#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1019
 msgid "Network error. Please try again."
 msgstr "ネットワークエラーです。もう一度お試しください。"
 
@@ -4737,10 +4737,7 @@ msgid "Everything in Free is in Pro. Pro adds the surfaces below."
 msgstr "Free のすべての機能は Pro にも含まれています。Pro では以下の機能が追加されます。"
 
 #: includes/admin/class-pro-promotion.php:372
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
-#: includes/class-template-helpers.php:1563
-#: includes/class-template-helpers.php:2932
-#: templates/blocks/user-dashboard/tab-listings.php:632
+msgctxt "plugin edition name"
 msgid "Free"
 msgstr "Free"
 
@@ -5421,7 +5418,7 @@ msgstr "所要時間(分)"
 #: includes/rest/class-search-controller.php:894
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
-#: assets/js/admin/type-editor.js:560
+#: assets/js/admin/type-editor.js:563
 msgid "Category"
 msgstr "カテゴリー"
 
@@ -5503,6 +5500,13 @@ msgstr "〜から"
 #: templates/blocks/user-dashboard/tab-listings.php:631
 msgid "Hourly"
 msgstr "時間制"
+
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
+#: includes/class-template-helpers.php:1563
+#: includes/class-template-helpers.php:2932
+#: templates/blocks/user-dashboard/tab-listings.php:632
+msgid "Free"
+msgstr "無料"
 
 #: includes/admin/class-services-metabox.php:424
 #: includes/class-template-helpers.php:2935
@@ -6028,7 +6032,7 @@ msgstr "すべての項目を1ページにまとめます。短いフォーム�
 msgid ""
 "A Listing Submission block whose author explicitly chose a layout in the "
 "editor keeps that choice."
-msgstr "エディターでレイアウトを明示的に選択した Listing Submission ブロックは、その選択を維持します。"
+msgstr "エディターでレイアウトを明示的に選択した 「リスティング投稿」ブロックは、その選択を維持します。"
 
 #: includes/admin/class-settings-page.php:1258
 msgid ""
@@ -6728,15 +6732,15 @@ msgstr "%2$s件中%1$s件を選択中"
 msgid "Nothing matches."
 msgstr "一致する項目はありません。"
 
-#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:111
+#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:112
 msgid "key (e.g. food)"
 msgstr "キー（例：food）"
 
-#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:112
+#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:113
 msgid "Label (e.g. Food Quality)"
 msgstr "ラベル（例：Food Quality）"
 
-#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:113
+#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:114
 msgid "Remove criterion"
 msgstr "項目を削除"
 
@@ -6846,7 +6850,7 @@ msgid "Delete type"
 msgstr "タイプを削除"
 
 #. translators: %s: type name.
-#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:416
+#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:419
 #, php-format
 msgid "Delete %s"
 msgstr "%sを削除"
@@ -6873,8 +6877,8 @@ msgstr "タイプ一覧に戻る"
 msgid "Edit: %s"
 msgstr "編集:%s"
 
-#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:989
-#: assets/js/admin/type-editor.js:1012
+#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:992
+#: assets/js/admin/type-editor.js:1015
 msgid "Save Type"
 msgstr "タイプを保存"
 
@@ -7433,12 +7437,12 @@ msgid "Move photo later"
 msgstr "写真を後ろに移動"
 
 #. translators: %s: preview section name
-#: includes/class-assets.php:235 assets/js/admin/type-editor.js:408
+#: includes/class-assets.php:235 assets/js/admin/type-editor.js:411
 #, php-format
 msgid "Edit %s"
 msgstr "%sを編集"
 
-#: includes/class-assets.php:236 assets/js/admin/type-editor.js:374
+#: includes/class-assets.php:236 assets/js/admin/type-editor.js:377
 msgid "Untitled"
 msgstr "無題"
 
@@ -7715,7 +7719,7 @@ msgstr "更新中..."
 msgid "Redirecting..."
 msgstr "リダイレクト中..."
 
-#: includes/class-assets.php:352 assets/js/admin/type-editor.js:970
+#: includes/class-assets.php:352 assets/js/admin/type-editor.js:973
 msgid "Saving..."
 msgstr "保存中..."
 
@@ -8317,17 +8321,17 @@ msgstr "このサイトでは掲載のオーナーへの問い合わせは無効
 #: includes/class-contact-form.php:197
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:234
-#: includes/rest/class-listings-controller.php:849
-#: includes/rest/class-listings-controller.php:866
-#: includes/rest/class-listings-controller.php:1159
-#: includes/rest/class-listings-controller.php:1228
-#: includes/rest/class-listings-controller.php:1313
-#: includes/rest/class-listings-controller.php:1403
-#: includes/rest/class-listings-controller.php:1533
-#: includes/rest/class-listings-controller.php:1619
-#: includes/rest/class-listings-controller.php:1726
-#: includes/rest/class-listings-controller.php:2025
-#: includes/rest/class-listings-controller.php:2046
+#: includes/rest/class-listings-controller.php:852
+#: includes/rest/class-listings-controller.php:869
+#: includes/rest/class-listings-controller.php:1162
+#: includes/rest/class-listings-controller.php:1231
+#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1406
+#: includes/rest/class-listings-controller.php:1536
+#: includes/rest/class-listings-controller.php:1622
+#: includes/rest/class-listings-controller.php:1729
+#: includes/rest/class-listings-controller.php:2028
+#: includes/rest/class-listings-controller.php:2049
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -10302,7 +10306,7 @@ msgstr "時刻"
 
 #: includes/core/class-field-registry.php:142
 #: includes/core/class-field-registry.php:281
-#: assets/js/admin/type-editor.js:136
+#: assets/js/admin/type-editor.js:137
 msgid "Date & Time"
 msgstr "日時"
 
@@ -10343,27 +10347,27 @@ msgid "Color Picker"
 msgstr "カラーピッカー"
 
 #: includes/core/class-field-registry.php:279
-#: assets/js/admin/type-editor.js:134
+#: assets/js/admin/type-editor.js:135
 msgid "Basic"
 msgstr "基本"
 
 #: includes/core/class-field-registry.php:280
-#: assets/js/admin/type-editor.js:135
+#: assets/js/admin/type-editor.js:136
 msgid "Choice"
 msgstr "選択"
 
 #: includes/core/class-field-registry.php:282
-#: assets/js/admin/type-editor.js:137
+#: assets/js/admin/type-editor.js:138
 msgid "Money"
 msgstr "金額"
 
 #: includes/core/class-field-registry.php:285
-#: assets/js/admin/type-editor.js:140
+#: assets/js/admin/type-editor.js:141
 msgid "Structured"
 msgstr "構造化"
 
 #: includes/core/class-field-registry.php:286
-#: assets/js/admin/type-editor.js:141 src/blocks/listing-card/index.js:54
+#: assets/js/admin/type-editor.js:142 src/blocks/listing-card/index.js:54
 #: src/blocks/listing-categories/index.js:50
 #: src/blocks/listing-grid/index.js:77 src/blocks/listing-reviews/index.js:49
 #: src/blocks/listing-submission/index.js:94
@@ -10372,7 +10376,7 @@ msgid "Display"
 msgstr "表示"
 
 #: includes/core/class-field-registry.php:287
-#: assets/js/admin/type-editor.js:142
+#: assets/js/admin/type-editor.js:143
 msgid "Custom"
 msgstr "カスタム"
 
@@ -11483,7 +11487,7 @@ msgid "Item Details"
 msgstr "商品の詳細"
 
 #: includes/core/class-listing-type-defaults.php:1689
-#: assets/js/admin/type-editor.js:646
+#: assets/js/admin/type-editor.js:649
 msgid "Condition"
 msgstr "状態"
 
@@ -13631,164 +13635,165 @@ msgid "Could not unfeature this listing."
 msgstr "このリスティングの注目表示を解除できませんでした。"
 
 #: includes/rest/class-listings-controller.php:669
-msgid "Could not move listing to trash."
-msgstr "リスティングをゴミ箱に移動できませんでした。"
-
-#: includes/rest/class-listings-controller.php:672
-msgid "Unknown moderation action."
-msgstr "不明なモデレーションアクションです。"
-
-#: includes/rest/class-listings-controller.php:1210
-msgid "You must be logged in to delete a listing."
-msgstr "リスティングを削除するにはログインが必要です。"
-
-#: includes/rest/class-listings-controller.php:1211
+#: includes/rest/class-listings-controller.php:1214
 msgid "You do not have permission to delete this listing."
 msgstr "このリスティングを削除する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1250
+#: includes/rest/class-listings-controller.php:672
+msgid "Could not move listing to trash."
+msgstr "リスティングをゴミ箱に移動できませんでした。"
+
+#: includes/rest/class-listings-controller.php:675
+msgid "Unknown moderation action."
+msgstr "不明なモデレーションアクションです。"
+
+#: includes/rest/class-listings-controller.php:1213
+msgid "You must be logged in to delete a listing."
+msgstr "リスティングを削除するにはログインが必要です。"
+
+#: includes/rest/class-listings-controller.php:1253
 msgid "Unable to delete listing. Please try again."
 msgstr "リスティングを削除できませんでした。もう一度お試しください。"
 
-#: includes/rest/class-listings-controller.php:1278
+#: includes/rest/class-listings-controller.php:1281
 msgid "Listing deleted successfully."
 msgstr "リスティングが正常に削除されました。"
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1297
 msgid "You must be logged in to deactivate a listing."
 msgstr "リスティングを無効化するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1295
+#: includes/rest/class-listings-controller.php:1298
 msgid "You do not have permission to deactivate this listing."
 msgstr "このリスティングを無効化する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1325
+#: includes/rest/class-listings-controller.php:1328
 msgid "Listing is already deactivated."
 msgstr "リスティングはすでに無効化されています。"
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1341
 msgid "Only a published listing can be deactivated."
 msgstr "公開中の掲載のみ無効化できます。"
 
-#: includes/rest/class-listings-controller.php:1367
+#: includes/rest/class-listings-controller.php:1370
 msgid "Listing deactivated successfully."
 msgstr "リスティングが正常に無効化されました。"
 
-#: includes/rest/class-listings-controller.php:1388
+#: includes/rest/class-listings-controller.php:1391
 msgid "Listing reports are not enabled."
 msgstr "リスティングの報告機能は有効になっていません。"
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1414
 msgid "You cannot report your own listing."
 msgstr "自分のリスティングを報告することはできません。"
 
-#: includes/rest/class-listings-controller.php:1450
+#: includes/rest/class-listings-controller.php:1453
 msgid "You have already reported this listing."
 msgstr "このリスティングはすでに報告済みです。"
 
-#: includes/rest/class-listings-controller.php:1511
+#: includes/rest/class-listings-controller.php:1514
 msgid "You must be logged in to reactivate a listing."
 msgstr "リスティングを再有効化するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1512
+#: includes/rest/class-listings-controller.php:1515
 msgid "You do not have permission to reactivate this listing."
 msgstr "このリスティングを再有効化する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1544
+#: includes/rest/class-listings-controller.php:1547
 msgid "Listing is already active."
 msgstr "リスティングはすでに有効です。"
 
-#: includes/rest/class-listings-controller.php:1553
+#: includes/rest/class-listings-controller.php:1556
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use Renew"
 " instead."
 msgstr "無効化されたリスティングのみ再有効化できます。有効期限が切れたリスティングは、代わりに更新をご利用ください。"
 
-#: includes/rest/class-listings-controller.php:1582
+#: includes/rest/class-listings-controller.php:1585
 msgid "Listing reactivated successfully."
 msgstr "リスティングが正常に再有効化されました。"
 
-#: includes/rest/class-listings-controller.php:1598
+#: includes/rest/class-listings-controller.php:1601
 msgid "You must be logged in to feature a listing."
 msgstr "リスティングを注目表示にするにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1599
+#: includes/rest/class-listings-controller.php:1602
 msgid "You do not have permission to feature this listing."
 msgstr "このリスティングを注目表示にする権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1646
+#: includes/rest/class-listings-controller.php:1649
 msgid "This listing is already featured."
 msgstr "このリスティングはすでに注目表示になっています。"
 
-#: includes/rest/class-listings-controller.php:1659
+#: includes/rest/class-listings-controller.php:1662
 msgid "Featuring is not available for this listing."
 msgstr "この掲載は注目に設定できません。"
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1673
+#: includes/rest/class-listings-controller.php:1676
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "注目へのアップグレード：%s"
 
-#: includes/rest/class-listings-controller.php:1682
+#: includes/rest/class-listings-controller.php:1685
 msgid "Unable to feature this listing. Please try again."
 msgstr "このリスティングを注目表示にできませんでした。もう一度お試しください。"
 
-#: includes/rest/class-listings-controller.php:1699
+#: includes/rest/class-listings-controller.php:1702
 msgid "Your listing is now featured permanently."
 msgstr "リスティングは永続的に注目表示になりました。"
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1702
+#: includes/rest/class-listings-controller.php:1705
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "リスティングは%sまで注目表示になりました。"
 
-#: includes/rest/class-listings-controller.php:1902
+#: includes/rest/class-listings-controller.php:1905
 msgid "You must be logged in to renew a listing."
 msgstr "リスティングを更新するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1903
+#: includes/rest/class-listings-controller.php:1906
 msgid "You do not have permission to renew this listing."
 msgstr "このリスティングを更新する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1970
-#: includes/rest/class-listings-controller.php:2054
+#: includes/rest/class-listings-controller.php:1973
+#: includes/rest/class-listings-controller.php:2057
 msgid "Renewal is disabled on this site."
 msgstr "このサイトでは更新機能が無効になっています。"
 
-#: includes/rest/class-listings-controller.php:1975
+#: includes/rest/class-listings-controller.php:1978
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr "この掲載は一定期間後に期限切れにならないため、更新するものはありません。"
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1985
+#: includes/rest/class-listings-controller.php:1988
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "有効期限から%d日以内であれば更新できます。"
 
-#: includes/rest/class-listings-controller.php:2086
+#: includes/rest/class-listings-controller.php:2089
 msgid "Listing not ready to renew yet."
 msgstr "リスティングはまだ更新できる状態ではありません。"
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2137
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "更新: %1$s（#%2$d）"
 
-#: includes/rest/class-listings-controller.php:2138
+#: includes/rest/class-listings-controller.php:2141
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr "掲載を更新できませんでした。料金は請求されていません。もう一度お試しください。"
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2239
+#: includes/rest/class-listings-controller.php:2242
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "リスティングは%sまで更新されました。"
 
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2245
 msgid "Listing renewed. It no longer expires."
 msgstr "掲載を更新しました。期限はなくなりました。"
 
@@ -14577,7 +14582,7 @@ msgstr "2026年11月24日～11月30日"
 #: includes/workflow/class-notifications.php:1688
 #, php-format
 msgid "%1$s via %2$s"
-msgstr "%1$s via %2$s"
+msgstr "%1$s（%2$s より）"
 
 #. translators: %s: number of views.
 #. translators: %s: number of views on this listing
@@ -15302,6 +15307,14 @@ msgstr "最低評価"
 #: templates/blocks/listing-search/filters.php:107
 msgid "Any"
 msgstr "指定なし"
+
+#. translators: %s: star symbols.
+#: templates/blocks/listing-search/filters.php:108
+#: templates/blocks/listing-search/filters.php:109
+#: templates/blocks/listing-search/filters.php:110
+#, php-format
+msgid "%s & up"
+msgstr "%s以上"
 
 #. translators: %s: number of features in the full list.
 #: templates/blocks/listing-search/filters.php:177
@@ -16941,11 +16954,11 @@ msgid ""
 "filters. The address shown on the listing comes from its Address field."
 msgstr "「場所で探す」や場所フィルターでこの掲載が表示される場所を制御します。掲載に表示される住所は、住所フィールドから取得されます。"
 
-#: assets/js/admin/type-editor.js:179
+#: assets/js/admin/type-editor.js:180
 msgid "Add Field Group"
 msgstr "フィールドグループを追加"
 
-#: assets/js/admin/type-editor.js:185
+#: assets/js/admin/type-editor.js:186
 msgid ""
 "A group shows as a tab when it has something to show. Contact details and the"
 " map location appear in the sidebar, so a group made only of those gets no "
@@ -16953,182 +16966,188 @@ msgid ""
 msgstr ""
 "グループは、表示するものがある場合にタブとして表示されます。連絡先とマップの位置はサイドバーに表示されるため、これらだけで構成されたグループにはタブがありません。"
 
-#: assets/js/admin/type-editor.js:205 assets/js/admin/type-editor.js:334
+#: assets/js/admin/type-editor.js:206 assets/js/admin/type-editor.js:337
 msgid "Move up"
 msgstr "上へ移動"
 
-#: assets/js/admin/type-editor.js:221 assets/js/admin/type-editor.js:351
+#: assets/js/admin/type-editor.js:222 assets/js/admin/type-editor.js:354
 msgid "Move down"
 msgstr "下へ移動"
 
-#: assets/js/admin/type-editor.js:241
+#: assets/js/admin/type-editor.js:242
 msgid "Untitled Group"
 msgstr "無題のグループ"
 
-#: assets/js/admin/type-editor.js:245
+#: assets/js/admin/type-editor.js:246
 msgid "Rename group"
 msgstr "グループ名を変更"
 
-#: assets/js/admin/type-editor.js:260
+#. translators: %d: number of fields in a field group.
+#: assets/js/admin/type-editor.js:256
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] "%d 個のフィールド"
+
+#: assets/js/admin/type-editor.js:263
 msgid "Toggle"
 msgstr "切り替え"
 
-#: assets/js/admin/type-editor.js:268 assets/js/admin/type-editor.js:274
+#: assets/js/admin/type-editor.js:271 assets/js/admin/type-editor.js:277
 msgid "Delete group"
 msgstr "グループを削除"
 
-#: assets/js/admin/type-editor.js:272
+#: assets/js/admin/type-editor.js:275
 msgid "Delete field group?"
 msgstr "フィールドグループを削除しますか？"
 
-#: assets/js/admin/type-editor.js:273
+#: assets/js/admin/type-editor.js:276
 msgid "This will remove the group and all its fields. This cannot be undone."
 msgstr "グループとそのすべてのフィールドが削除されます。この操作は元に戻せません。"
 
-#: assets/js/admin/type-editor.js:300
+#: assets/js/admin/type-editor.js:303
 msgid "No fields yet. Click \"Add Field\" below."
 msgstr "フィールドはまだありません。下の「フィールドを追加」をクリックしてください。"
 
-#: assets/js/admin/type-editor.js:310 assets/js/admin/type-editor.js:754
+#: assets/js/admin/type-editor.js:313 assets/js/admin/type-editor.js:757
 msgid "Add Field"
 msgstr "フィールドを追加"
 
-#: assets/js/admin/type-editor.js:394
+#: assets/js/admin/type-editor.js:397
 msgid "On card"
 msgstr "カードに表示"
 
-#: assets/js/admin/type-editor.js:395
+#: assets/js/admin/type-editor.js:398
 msgid "Filter"
 msgstr "フィルター"
 
-#: assets/js/admin/type-editor.js:408
+#: assets/js/admin/type-editor.js:411
 msgid "Edit field"
 msgstr "フィールドを編集"
 
-#: assets/js/admin/type-editor.js:408 assets/js/admin/type-editor.js:416
+#: assets/js/admin/type-editor.js:411 assets/js/admin/type-editor.js:419
 msgid "field"
 msgstr "フィールド"
 
-#: assets/js/admin/type-editor.js:416 assets/js/admin/type-editor.js:422
+#: assets/js/admin/type-editor.js:419 assets/js/admin/type-editor.js:425
 msgid "Delete field"
 msgstr "フィールドを削除"
 
-#: assets/js/admin/type-editor.js:420
+#: assets/js/admin/type-editor.js:423
 msgid "Delete field?"
 msgstr "フィールドを削除しますか？"
 
-#: assets/js/admin/type-editor.js:421
+#: assets/js/admin/type-editor.js:424
 msgid ""
 "Existing data in this field will remain in the database but will no longer be"
 " shown."
 msgstr "このフィールドの既存のデータはデータベースに残りますが、表示されなくなります。"
 
-#: assets/js/admin/type-editor.js:453
+#: assets/js/admin/type-editor.js:456
 msgid "Key"
 msgstr "キー"
 
-#: assets/js/admin/type-editor.js:463
+#: assets/js/admin/type-editor.js:466
 msgid "Label"
 msgstr "ラベル"
 
-#: assets/js/admin/type-editor.js:490
+#: assets/js/admin/type-editor.js:493
 msgid "Searchable"
 msgstr "検索可能"
 
-#: assets/js/admin/type-editor.js:491
+#: assets/js/admin/type-editor.js:494
 msgid "Filterable"
 msgstr "絞り込み可能"
 
-#: assets/js/admin/type-editor.js:492
+#: assets/js/admin/type-editor.js:495
 msgid "Show on Card"
 msgstr "カードに表示"
 
-#: assets/js/admin/type-editor.js:496
+#: assets/js/admin/type-editor.js:499
 msgid "Show in API"
 msgstr "APIに表示"
 
-#: assets/js/admin/type-editor.js:498
+#: assets/js/admin/type-editor.js:501
 msgid "Hidden from the API because the field is hidden on the listing page."
 msgstr "掲載ページでフィールドが非表示のため、APIからも非表示になります。"
 
-#: assets/js/admin/type-editor.js:512
+#: assets/js/admin/type-editor.js:515
 msgid "Show on listing page"
 msgstr "掲載ページに表示"
 
-#: assets/js/admin/type-editor.js:517
+#: assets/js/admin/type-editor.js:520
 msgid "Show as money (site currency)"
 msgstr "金額として表示（サイトの通貨）"
 
-#: assets/js/admin/type-editor.js:524
+#: assets/js/admin/type-editor.js:527
 msgid "Schema.org property"
 msgstr "Schema.orgのプロパティ"
 
-#: assets/js/admin/type-editor.js:529
+#: assets/js/admin/type-editor.js:532
 msgid "Placeholder"
 msgstr "プレースホルダー"
 
-#: assets/js/admin/type-editor.js:534
+#: assets/js/admin/type-editor.js:537
 msgid "Help text"
 msgstr "ヘルプテキスト"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is ticked"
 msgstr "チェックされている"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is not ticked"
 msgstr "チェックされていない"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "includes"
 msgstr "次を含む"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "does not include"
 msgstr "次を含まない"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is"
 msgstr "次と等しい"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is not"
 msgstr "次と等しくない"
 
-#: assets/js/admin/type-editor.js:607
+#: assets/js/admin/type-editor.js:610
 msgid "Show this field only when"
 msgstr "このフィールドを表示する条件"
 
-#: assets/js/admin/type-editor.js:620
+#: assets/js/admin/type-editor.js:623
 msgid "Always show it"
 msgstr "常に表示する"
 
-#: assets/js/admin/type-editor.js:632
+#: assets/js/admin/type-editor.js:635
 msgid "Field to watch"
 msgstr "監視するフィールド"
 
-#: assets/js/admin/type-editor.js:637
+#: assets/js/admin/type-editor.js:640
 msgid ""
 "The field this waits for is gone or has no answers to choose from, so this "
 "field is always shown. Pick another field, or choose \"Always show it\"."
 msgstr ""
 "条件にしていたフィールドがなくなったか、選択肢がないため、このフィールドは常に表示されます。別のフィールドを選ぶか、「常に表示する」を選んでください。"
 
-#: assets/js/admin/type-editor.js:661
+#: assets/js/admin/type-editor.js:664
 msgid "Pick an answer"
 msgstr "回答を選択"
 
-#: assets/js/admin/type-editor.js:666
+#: assets/js/admin/type-editor.js:669
 msgid "Answer"
 msgstr "回答"
 
-#: assets/js/admin/type-editor.js:669
+#: assets/js/admin/type-editor.js:672
 msgid ""
 "The answer this waits for was removed, so this field is always shown. Pick "
 "another answer, or choose \"Always show it\"."
 msgstr "条件にしていた回答が削除されたため、このフィールドは常に表示されます。別の回答を選ぶか、「常に表示する」を選んでください。"
 
-#: assets/js/admin/type-editor.js:679
+#: assets/js/admin/type-editor.js:682
 msgid ""
 "Members see the field only when the answer matches. You can watch the "
 "listing's category, or a field with answers to choose from. A listing in a "
@@ -17136,31 +17155,31 @@ msgid ""
 msgstr ""
 "回答が一致した場合にのみ、会員にフィールドが表示されます。掲載のカテゴリーか、選択肢のあるフィールドを監視対象にできます。サブカテゴリーの掲載は、親カテゴリーの掲載としても扱われます。"
 
-#: assets/js/admin/type-editor.js:730
+#: assets/js/admin/type-editor.js:733
 msgid "Add Option"
 msgstr "選択肢を追加"
 
-#: assets/js/admin/type-editor.js:857
+#: assets/js/admin/type-editor.js:860
 msgid "Group name..."
 msgstr "グループ名…"
 
-#: assets/js/admin/type-editor.js:864
+#: assets/js/admin/type-editor.js:867
 msgid "Add Group"
 msgstr "グループを追加"
 
-#: assets/js/admin/type-editor.js:965
+#: assets/js/admin/type-editor.js:968
 msgid "Please enter a type name."
 msgstr "タイプ名を入力してください。"
 
-#: assets/js/admin/type-editor.js:994
+#: assets/js/admin/type-editor.js:997
 msgid "Type saved successfully."
 msgstr "タイプを正常に保存しました。"
 
-#: assets/js/admin/type-editor.js:1005
+#: assets/js/admin/type-editor.js:1008
 msgid "Error saving type."
 msgstr "タイプの保存中にエラーが発生しました。"
 
-#: assets/js/admin/type-editor.js:1015 src/utils/abortable-fetch.js:124
+#: assets/js/admin/type-editor.js:1018 src/utils/abortable-fetch.js:124
 msgid "Network is slow - please try again."
 msgstr "ネットワークが遅いです。もう一度お試しください。"
 

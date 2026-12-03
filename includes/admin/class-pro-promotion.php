@@ -369,7 +369,7 @@ class Pro_Promotion {
 						<thead>
 							<tr>
 								<th scope="col"><?php esc_html_e( 'Feature', 'wb-listora' ); ?></th>
-								<th scope="col" class="listora-promo-matrix__col"><?php esc_html_e( 'Free', 'wb-listora' ); ?></th>
+								<th scope="col" class="listora-promo-matrix__col"><?php echo esc_html_x( 'Free', 'plugin edition name', 'wb-listora' ); ?></th>
 								<th scope="col" class="listora-promo-matrix__col listora-promo-matrix__col--pro"><?php esc_html_e( 'Pro', 'wb-listora' ); ?></th>
 							</tr>
 						</thead>

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-03T12:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:44:11+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -377,7 +377,7 @@ msgstr "Başvuruyu Gönder"
 #: templates/blocks/reviews/report-modal.php:43
 #: templates/blocks/user-dashboard/tab-listings.php:671
 #: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:870
+#: assets/js/admin/type-editor.js:873
 msgid "Cancel"
 msgstr "İptal"
 
@@ -601,7 +601,7 @@ msgstr "Başvurular açık değil"
 msgid ""
 "No listing type is currently accepting submissions. Please check back later."
 msgstr ""
-"Şu anda hiçbir Listing türü başvuru kabul etmiyor. Lütfen daha sonra tekrar "
+"Şu anda hiçbir ilan türü başvuru kabul etmiyor. Lütfen daha sonra tekrar "
 "kontrol edin."
 
 #: blocks/listing-submission/render.php:314
@@ -609,8 +609,8 @@ msgid ""
 "You are seeing this because no listing type has frontend submission enabled. "
 "Turn it on for at least one type under Listora → Listing Types."
 msgstr ""
-"Bunu görmektesiniz çünkü hiçbir Listing türü ön uç başvurusuna izin "
-"verilmemiştir. Listora → Listing Types altında en az bir tür için açın."
+"Bunu görüyorsunuz çünkü hiçbir ilan türünde ön uç başvurusu etkin değil. "
+"Listora → İlan Türleri altında en az bir tür için açın."
 
 #: blocks/listing-submission/render.php:330
 #: includes/admin/class-listing-columns.php:176
@@ -620,7 +620,7 @@ msgstr ""
 #: includes/admin/class-type-editor.php:309
 #: templates/blocks/user-dashboard/tab-credits.php:424
 #: templates/blocks/user-dashboard/tab-credits.php:468
-#: assets/js/admin/type-editor.js:477
+#: assets/js/admin/type-editor.js:480
 msgid "Type"
 msgstr "Tür"
 
@@ -647,7 +647,7 @@ msgstr "Ayrıntılar"
 #: includes/core/class-listing-type-defaults.php:1516
 #: includes/core/class-listing-type-defaults.php:1631
 #: includes/core/class-listing-type-defaults.php:1767
-#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:138
+#: includes/db/class-migrator.php:366 assets/js/admin/type-editor.js:139
 msgid "Media"
 msgstr "Medya"
 
@@ -1002,7 +1002,7 @@ msgstr "Taksonomiler"
 #: includes/admin/class-settings-page.php:1371
 #: includes/admin/class-type-editor.php:690
 msgid "Moderation"
-msgstr "Moderation"
+msgstr "Moderasyon"
 
 #: includes/admin/class-admin-hubs.php:73
 #: includes/admin/class-pro-promotion.php:597
@@ -1060,7 +1060,7 @@ msgstr "Duruma göre filtrele"
 #: includes/admin/class-settings-page.php:1109
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
-#: assets/js/admin/type-editor.js:396 src/blocks/listing-search/index.js:162
+#: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
 #: src/blocks/listing-search/index.js:178
 msgid "Search"
 msgstr "Ara"
@@ -2186,7 +2186,7 @@ msgid ""
 "improve performance but delay new-listing visibility."
 msgstr ""
 "Önbelleğe alınan arama sonuçları ve yüz sayıları için yaşam süresi. Daha "
-"yüksek değerler performansı iyileştirir ancak yeni listing görünürlüğünü "
+"yüksek değerler performansı iyileştirir ancak yeni ilan görünürlüğünü "
 "geciktirir."
 
 #: includes/admin/class-advanced-settings-tab.php:205
@@ -2227,8 +2227,8 @@ msgid ""
 "Regenerates the denormalized search_index table. Run after bulk-editing "
 "listings or changing custom fields."
 msgstr ""
-"Denormalize edilmiş search_index tablosunu yeniden üretir. Listing'leri toplu"
-" olarak düzenledikten veya özel alanları değiştirdikten sonra çalıştırın."
+"Denormalize edilmiş search_index tablosunu yeniden üretir. İlanları toplu "
+"olarak düzenledikten veya özel alanları değiştirdikten sonra çalıştırın."
 
 #: includes/admin/class-advanced-settings-tab.php:239
 msgid "Debug"
@@ -2283,8 +2283,8 @@ msgid ""
 "Warning: this removes every listing, review, favorite, claim, custom table, "
 "and setting. Cannot be undone."
 msgstr ""
-"Uyarı: bu, her listing, inceleme, favori, talep, özel tablo ve ayarı "
-"kaldırır. Geri alınamaz."
+"Uyarı: bu, her ilan, inceleme, favori, talep, özel tablo ve ayarı kaldırır. "
+"Geri alınamaz."
 
 #: includes/admin/class-advanced-settings-tab.php:278
 msgid "Privacy"
@@ -2353,7 +2353,7 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:71
 msgid "Listing submission cost"
-msgstr "Listing Gönderim Maliyeti"
+msgstr "İlan Gönderim Maliyeti"
 
 #: includes/admin/class-credits-settings-tab.php:82
 #: includes/admin/class-credits-settings-tab.php:98
@@ -2367,8 +2367,8 @@ msgid ""
 "Charged when submitting a standard listing without a paid plan. Set to 0 for "
 "free submissions."
 msgstr ""
-"Ödeme planı olmadan standart bir listing gönderirken tahsil edilir. Ücretsiz "
-"gönderimleri için 0'a ayarlayın."
+"Ödeme planı olmadan standart bir ilan gönderirken tahsil edilir. Ücretsiz "
+"gönderimler için 0'a ayarlayın."
 
 #: includes/admin/class-credits-settings-tab.php:87
 msgid "Featured upgrade cost"
@@ -2379,8 +2379,8 @@ msgid ""
 "Charged when a user upgrades an existing listing to Featured. Set to 0 to "
 "make upgrades free."
 msgstr ""
-"Bir kullanıcı mevcut bir listing'i Öne Çıkartılmış olarak yükseltirken tahsil"
-" edilir. Yükseltmeleri ücretsiz yapmak için 0'a ayarlayın."
+"Bir kullanıcı mevcut bir ilanı Öne Çıkartılmış olarak yükseltirken tahsil "
+"edilir. Yükseltmeleri ücretsiz yapmak için 0'a ayarlayın."
 
 #: includes/admin/class-credits-settings-tab.php:103
 msgid "Featured duration"
@@ -2509,7 +2509,7 @@ msgid "Field"
 msgstr "Alan"
 
 #: includes/admin/class-credits-settings-tab.php:196
-#: assets/js/admin/type-editor.js:393 assets/js/admin/type-editor.js:489
+#: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "Gerekli"
 
@@ -2750,7 +2750,7 @@ msgstr "Fiyatlandırma Planlarını Yönet"
 msgid ""
 "Bundle credits + listing limits into named plans assigned at submission time."
 msgstr ""
-"Kredileri + listing sınırlamalarını gönderim sırasında atanan adlandırılmış "
+"Kredileri + ilan sınırlamalarını gönderim sırasında atanan adlandırılmış "
 "planlar halinde paketleyin."
 
 #: includes/admin/class-credits-settings-tab.php:286
@@ -2775,14 +2775,14 @@ msgstr "Kredi ayarları"
 
 #: includes/admin/class-credits-settings-tab.php:374
 msgid "Listing Limits per Role"
-msgstr "Rol Başına Listing Sınırlamaları"
+msgstr "Rol Başına İlan Sınırlamaları"
 
 #: includes/admin/class-credits-settings-tab.php:375
 msgid ""
 "Configure how many listings each role can submit per period. Beyond the "
 "limit, block the submission or allow overflow in exchange for credits."
 msgstr ""
-"Her rolün dönem başına kaç listing gönderebileceğini yapılandırın. Limitin "
+"Her rolün dönem başına kaç ilan gönderebileceğini yapılandırın. Limitin "
 "ötesinde, gönderimi engelleyin veya krediler karşılığında taşmaya izin verin."
 
 #: includes/admin/class-credits-settings-tab.php:381
@@ -2799,7 +2799,7 @@ msgstr "Yaşam Boyu"
 
 #: includes/admin/class-credits-settings-tab.php:389
 msgid "count every listing a user has ever submitted."
-msgstr "bir kullanıcının hiç gönderdikleri her listing'i say."
+msgstr "bir kullanıcının şimdiye kadar gönderdiği her ilanı say."
 
 #: includes/admin/class-credits-settings-tab.php:393
 msgid "Calendar month"
@@ -2827,7 +2827,7 @@ msgstr "Rol"
 
 #: includes/admin/class-credits-settings-tab.php:414
 msgid "Listings per period"
-msgstr "Dönem Başına Listing"
+msgstr "Dönem Başına İlan"
 
 #: includes/admin/class-credits-settings-tab.php:420
 msgid "No roles registered."
@@ -2904,7 +2904,7 @@ msgstr "Kredi Maliyeti ile İzin Ver"
 
 #: includes/admin/class-credits-settings-tab.php:548
 msgid "user pays the credit cost below for each additional listing."
-msgstr "kullanıcı her ek listing için aşağıdaki kredi maliyetini öder."
+msgstr "kullanıcı her ek ilan için aşağıdaki kredi maliyetini öder."
 
 #: includes/admin/class-credits-settings-tab.php:557
 msgid "Overflow cost"
@@ -2916,7 +2916,7 @@ msgstr "Kapalı"
 
 #: includes/admin/class-credits-settings-tab.php:560
 msgid "credits per extra listing"
-msgstr "ekstra listing başına kredi"
+msgstr "ekstra ilan başına kredi"
 
 #: includes/admin/class-credits-settings-tab.php:561
 msgid ""
@@ -2947,7 +2947,7 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:50
 msgid "Importing demo listings in the background…"
-msgstr "Demo listing'leri arka planda içe aktarılıyor…"
+msgstr "Demo ilanlar arka planda içe aktarılıyor…"
 
 #: includes/admin/class-demo-import-admin.php:58
 #: includes/admin/class-setup-wizard.php:1120
@@ -2957,7 +2957,7 @@ msgstr "Demo İçe Aktarma Ilerlemesi"
 #: includes/admin/class-demo-import-admin.php:64
 #: includes/admin/class-import-export-tabs.php:185
 msgid "listings imported"
-msgstr "listing'ler içe aktarıldı"
+msgstr "ilan içe aktarıldı"
 
 #: includes/admin/class-demo-import-admin.php:70
 msgid "Delete demo data"
@@ -2977,11 +2977,11 @@ msgid_plural ""
 "Permanently removes the %d demo listings (and their demo images) loaded by "
 "the setup wizard. Your own listings are never touched."
 msgstr[0] ""
-"Kurulum sihirbazı tarafından yüklenen %d demo listing'ini (ve demo "
-"görüntülerini) kalıcı olarak kaldırır. Kendi listing'leriniz asla dokunulmaz."
+"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo görüntülerini)"
+" kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
 msgstr[1] ""
-"Kurulum sihirbazı tarafından yüklenen %d demo listing'lerini (ve demo "
-"görüntülerini) kalıcı olarak kaldırır. Kendi listing'leriniz asla dokunulmaz."
+"Kurulum sihirbazı tarafından yüklenen %d demo ilanını (ve demo görüntülerini)"
+" kalıcı olarak kaldırır. Kendi ilanlarınıza asla dokunulmaz."
 
 #: includes/admin/class-demo-import-admin.php:97
 msgid ""
@@ -3474,7 +3474,7 @@ msgstr "Temel Özellikler"
 #: includes/admin/class-features-settings-tab.php:46
 #: includes/class-features.php:150
 msgid "SEO & Meta"
-msgstr "SEO & Meta"
+msgstr "SEO ve Meta"
 
 #: includes/admin/class-features-settings-tab.php:133
 #: includes/admin/class-settings-page.php:754
@@ -4280,7 +4280,7 @@ msgstr "Görüntü"
 #: includes/rest/class-search-controller.php:917
 #: templates/blocks/listing-detail/sidebar.php:111
 #: templates/blocks/listing-search/search-bar.php:95
-#: assets/js/admin/type-editor.js:139
+#: assets/js/admin/type-editor.js:140
 msgid "Location"
 msgstr "Konum"
 
@@ -4471,7 +4471,7 @@ msgstr "Harita Sağlayıcısı"
 #: includes/admin/class-map-settings-tab.php:39
 msgid "The tile service used to render listing maps across the directory."
 msgstr ""
-"Dizin genelinde listing haritalarını işlemek için kullanılan karo hizmeti."
+"Dizin genelinde ilan haritalarını işlemek için kullanılan karo hizmeti."
 
 #: includes/admin/class-map-settings-tab.php:44
 #: includes/core/class-listing-type-defaults.php:1382
@@ -4590,7 +4590,7 @@ msgstr ""
 "genellikle 12-14 kullanır."
 
 #: includes/admin/class-map-settings-tab.php:179
-#: assets/js/admin/type-editor.js:688
+#: assets/js/admin/type-editor.js:691
 msgid "Options"
 msgstr "Seçenekler"
 
@@ -4896,7 +4896,7 @@ msgid "License could not be validated. Check the key and try again."
 msgstr "Lisans doğrulanamadı. Anahtarı kontrol edin ve tekrar deneyin."
 
 #: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:776
-#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1016
+#: includes/class-assets.php:854 assets/js/admin/type-editor.js:1019
 msgid "Network error. Please try again."
 msgstr "Ağ hatası. Lütfen tekrar deneyin."
 
@@ -5040,12 +5040,9 @@ msgid "Everything in Free is in Pro. Pro adds the surfaces below."
 msgstr "Ücretsiz'deki her şey Pro'da vardır. Pro aşağıdaki yüzeyleri ekler."
 
 #: includes/admin/class-pro-promotion.php:372
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
-#: includes/class-template-helpers.php:1563
-#: includes/class-template-helpers.php:2932
-#: templates/blocks/user-dashboard/tab-listings.php:632
+msgctxt "plugin edition name"
 msgid "Free"
-msgstr "Ücretsiz"
+msgstr "Free"
 
 #: includes/admin/class-pro-promotion.php:384
 msgid "Included in Free"
@@ -5788,7 +5785,7 @@ msgstr "Süre (dk)"
 #: includes/rest/class-search-controller.php:894
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
-#: assets/js/admin/type-editor.js:560
+#: assets/js/admin/type-editor.js:563
 msgid "Category"
 msgstr "Kategori"
 
@@ -5872,6 +5869,13 @@ msgstr "Başlangıç"
 #: templates/blocks/user-dashboard/tab-listings.php:631
 msgid "Hourly"
 msgstr "Saatlik"
+
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:382
+#: includes/class-template-helpers.php:1563
+#: includes/class-template-helpers.php:2932
+#: templates/blocks/user-dashboard/tab-listings.php:632
+msgid "Free"
+msgstr "Ücretsiz"
 
 #: includes/admin/class-services-metabox.php:424
 #: includes/class-template-helpers.php:2935
@@ -6048,24 +6052,24 @@ msgstr ""
 
 #: includes/admin/class-settings-page.php:928
 msgid "Listings per page"
-msgstr "Sayfa Başına Listing Sayısı"
+msgstr "Sayfa Başına İlan Sayısı"
 
 #: includes/admin/class-settings-page.php:931
 msgid "Number of listings shown per page in archive, search, and grid views."
 msgstr ""
-"Arşiv, arama ve ızgara görünümlerinde sayfa başına gösterilen listing sayısı."
+"Arşiv, arama ve ızgara görünümlerinde sayfa başına gösterilen ilan sayısı."
 
 #: includes/admin/class-settings-page.php:944
 msgid "Listing URL slug"
-msgstr "Listing URL Slug'u"
+msgstr "İlan URL Slug'u"
 
 #: includes/admin/class-settings-page.php:947
 msgid ""
 "Single listing URL segment (e.g. /listing/{slug}/). Changing this re-flushes "
 "rewrite rules."
 msgstr ""
-"Tek listing URL segmenti (ör. /listing/{slug}/). Bunu değiştirmek yeniden "
-"yazma kurallarını temizler."
+"Tek ilan URL segmenti (ör. /listing/{slug}/). Bunu değiştirmek yeniden yazma "
+"kurallarını temizler."
 
 #: includes/admin/class-settings-page.php:951
 #: includes/admin/class-setup-wizard.php:561
@@ -6166,7 +6170,7 @@ msgstr ""
 
 #: includes/admin/class-settings-page.php:1012
 msgid "Listing Lifecycle"
-msgstr "Listing Yaşam Döngüsü"
+msgstr "İlan Yaşam Döngüsü"
 
 #: includes/admin/class-settings-page.php:1013
 msgid ""
@@ -6179,11 +6183,11 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1018
 #: includes/admin/class-settings-page.php:1021
 msgid "Listing expiration"
-msgstr "Listing Süresi Sonu"
+msgstr "İlan Süresi Sonu"
 
 #: includes/admin/class-settings-page.php:1025
 msgid "Enable automatic listing expiration"
-msgstr "Otomatik listing süresi sonunu etkinleştir"
+msgstr "Otomatik ilan süresi sonunu etkinleştir"
 
 #: includes/admin/class-settings-page.php:1028
 msgid ""
@@ -6432,8 +6436,8 @@ msgstr "Adım adım sihirbaz"
 msgid ""
 "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
-"ilerleme çubuğu ile kılavuz adımlar. Listing türlerinin birçok alanı "
-"olduğunda en iyisi."
+"ilerleme çubuğu ile kılavuz adımlar. İlan türlerinin birçok alanı olduğunda "
+"en iyisi."
 
 #: includes/admin/class-settings-page.php:1241
 msgid "Single page form"
@@ -6450,7 +6454,7 @@ msgid ""
 "A Listing Submission block whose author explicitly chose a layout in the "
 "editor keeps that choice."
 msgstr ""
-"Yazar tarafından editörde açıkça bir düzen seçen Listing Gönderim bloğu bu "
+"Yazar tarafından editörde açıkça bir düzen seçen İlan Gönderimi bloğu bu "
 "seçimi tutar."
 
 #: includes/admin/class-settings-page.php:1258
@@ -6484,8 +6488,7 @@ msgstr "En Fazla Galeri Görselleri"
 #: includes/admin/class-settings-page.php:1279
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
-"Bir kullanıcının tek bir listing'e ekleyebileceği maksimum galeri görüntü "
-"sayısı."
+"Bir kullanıcının tek bir ilana ekleyebileceği maksimum galeri görüntü sayısı."
 
 #: includes/admin/class-settings-page.php:1283
 msgid "CAPTCHA provider"
@@ -6625,8 +6628,8 @@ msgid ""
 "Whether listing owners can publicly respond to reviews left on their "
 "listings."
 msgstr ""
-"Listing sahiplerinin, listing'lerine bırakılan incelemelere herkese açık "
-"şekilde yanıt verebilmesi gerekip gerekmediği."
+"İlan sahiplerinin, ilanlarına bırakılan incelemelere herkese açık şekilde "
+"yanıt verip veremeyeceği."
 
 #: includes/admin/class-settings-page.php:1415
 msgid "Enable replies"
@@ -6635,16 +6638,15 @@ msgstr "Yanıtları Etkinleştir"
 #: includes/admin/class-settings-page.php:1420
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr ""
-"Listing sahiplerinin incelemelere herkese açık şekilde yanıt vermesine izin "
-"ver"
+"İlan sahiplerinin incelemelere herkese açık şekilde yanıt vermesine izin ver"
 
 #: includes/admin/class-settings-page.php:1422
 msgid ""
 "Replies appear beneath each review. Owners are notified by email when a "
 "review is left on their listing."
 msgstr ""
-"Yanıtlar her incelemenin altında görünür. Sahipleri, listing'lerine bir "
-"inceleme bırakıldığında e-posta ile bilgilendirilir."
+"Yanıtlar her incelemenin altında görünür. Sahipleri, ilanlarına bir inceleme "
+"bırakıldığında e-posta ile bilgilendirilir."
 
 #. translators: %s: email name.
 #: includes/admin/class-settings-page.php:1469
@@ -7219,15 +7221,15 @@ msgstr "%2$s öğeden %1$s seçildi"
 msgid "Nothing matches."
 msgstr "Eşleşen yok."
 
-#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:111
+#: includes/admin/class-type-editor.php:228 assets/js/admin/type-editor.js:112
 msgid "key (e.g. food)"
 msgstr "anahtar (ör. food)"
 
-#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:112
+#: includes/admin/class-type-editor.php:229 assets/js/admin/type-editor.js:113
 msgid "Label (e.g. Food Quality)"
 msgstr "Etiket (ör. Yemek Kalitesi)"
 
-#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:113
+#: includes/admin/class-type-editor.php:230 assets/js/admin/type-editor.js:114
 msgid "Remove criterion"
 msgstr "Ölçütü kaldır"
 
@@ -7348,7 +7350,7 @@ msgid "Delete type"
 msgstr "Türü sil"
 
 #. translators: %s: type name.
-#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:416
+#: includes/admin/class-type-editor.php:384 assets/js/admin/type-editor.js:419
 #, php-format
 msgid "Delete %s"
 msgstr "%s öğesini sil"
@@ -7375,8 +7377,8 @@ msgstr "Türlere Geri Dön"
 msgid "Edit: %s"
 msgstr "Düzenle: %s"
 
-#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:989
-#: assets/js/admin/type-editor.js:1012
+#: includes/admin/class-type-editor.php:466 assets/js/admin/type-editor.js:992
+#: assets/js/admin/type-editor.js:1015
 msgid "Save Type"
 msgstr "Türü Kaydet"
 
@@ -7984,12 +7986,12 @@ msgid "Move photo later"
 msgstr "Fotoğrafı arkaya taşı"
 
 #. translators: %s: preview section name
-#: includes/class-assets.php:235 assets/js/admin/type-editor.js:408
+#: includes/class-assets.php:235 assets/js/admin/type-editor.js:411
 #, php-format
 msgid "Edit %s"
 msgstr "%s düzenle"
 
-#: includes/class-assets.php:236 assets/js/admin/type-editor.js:374
+#: includes/class-assets.php:236 assets/js/admin/type-editor.js:377
 msgid "Untitled"
 msgstr "Başlıksız"
 
@@ -8267,7 +8269,7 @@ msgstr "Yenileniyor..."
 msgid "Redirecting..."
 msgstr "Yönlendirilyor..."
 
-#: includes/class-assets.php:352 assets/js/admin/type-editor.js:970
+#: includes/class-assets.php:352 assets/js/admin/type-editor.js:973
 msgid "Saving..."
 msgstr "Kaydediliyor..."
 
@@ -8902,17 +8904,17 @@ msgstr "İlan sahipleriyle iletişim kurma bu sitede kapalı."
 #: includes/class-contact-form.php:197
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:234
-#: includes/rest/class-listings-controller.php:849
-#: includes/rest/class-listings-controller.php:866
-#: includes/rest/class-listings-controller.php:1159
-#: includes/rest/class-listings-controller.php:1228
-#: includes/rest/class-listings-controller.php:1313
-#: includes/rest/class-listings-controller.php:1403
-#: includes/rest/class-listings-controller.php:1533
-#: includes/rest/class-listings-controller.php:1619
-#: includes/rest/class-listings-controller.php:1726
-#: includes/rest/class-listings-controller.php:2025
-#: includes/rest/class-listings-controller.php:2046
+#: includes/rest/class-listings-controller.php:852
+#: includes/rest/class-listings-controller.php:869
+#: includes/rest/class-listings-controller.php:1162
+#: includes/rest/class-listings-controller.php:1231
+#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1406
+#: includes/rest/class-listings-controller.php:1536
+#: includes/rest/class-listings-controller.php:1622
+#: includes/rest/class-listings-controller.php:1729
+#: includes/rest/class-listings-controller.php:2028
+#: includes/rest/class-listings-controller.php:2049
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -9113,7 +9115,7 @@ msgstr ""
 
 #: includes/class-features.php:122
 msgid "Sitemap (XML)"
-msgstr "Sitemap (XML)"
+msgstr "Site Haritası (XML)"
 
 #: includes/class-features.php:123
 msgid "Add listings to the XML sitemap so search engines can discover them."
@@ -10957,7 +10959,7 @@ msgstr "Saat"
 
 #: includes/core/class-field-registry.php:142
 #: includes/core/class-field-registry.php:281
-#: assets/js/admin/type-editor.js:136
+#: assets/js/admin/type-editor.js:137
 msgid "Date & Time"
 msgstr "Tarih & Saat"
 
@@ -10983,7 +10985,7 @@ msgstr "Dosya Yükleme"
 #: includes/db/class-migrator.php:325 includes/db/class-migrator.php:372
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
-msgstr "Video URL"
+msgstr "Video URL'si"
 
 #: includes/core/class-field-registry.php:172
 msgid "Map Location"
@@ -10998,27 +11000,27 @@ msgid "Color Picker"
 msgstr "Renk Seçici"
 
 #: includes/core/class-field-registry.php:279
-#: assets/js/admin/type-editor.js:134
+#: assets/js/admin/type-editor.js:135
 msgid "Basic"
 msgstr "Temel"
 
 #: includes/core/class-field-registry.php:280
-#: assets/js/admin/type-editor.js:135
+#: assets/js/admin/type-editor.js:136
 msgid "Choice"
 msgstr "Seçim"
 
 #: includes/core/class-field-registry.php:282
-#: assets/js/admin/type-editor.js:137
+#: assets/js/admin/type-editor.js:138
 msgid "Money"
 msgstr "Para"
 
 #: includes/core/class-field-registry.php:285
-#: assets/js/admin/type-editor.js:140
+#: assets/js/admin/type-editor.js:141
 msgid "Structured"
 msgstr "Yapılandırılmış"
 
 #: includes/core/class-field-registry.php:286
-#: assets/js/admin/type-editor.js:141 src/blocks/listing-card/index.js:54
+#: assets/js/admin/type-editor.js:142 src/blocks/listing-card/index.js:54
 #: src/blocks/listing-categories/index.js:50
 #: src/blocks/listing-grid/index.js:77 src/blocks/listing-reviews/index.js:49
 #: src/blocks/listing-submission/index.js:94
@@ -11027,7 +11029,7 @@ msgid "Display"
 msgstr "Görüntüleme"
 
 #: includes/core/class-field-registry.php:287
-#: assets/js/admin/type-editor.js:142
+#: assets/js/admin/type-editor.js:143
 msgid "Custom"
 msgstr "Özel"
 
@@ -12146,7 +12148,7 @@ msgid "Item Details"
 msgstr "Ürün Detayları"
 
 #: includes/core/class-listing-type-defaults.php:1689
-#: assets/js/admin/type-editor.js:646
+#: assets/js/admin/type-editor.js:649
 msgid "Condition"
 msgstr "Durum"
 
@@ -13617,12 +13619,12 @@ msgid_plural ""
 "Their hours were not imported; the original values are kept on those listings"
 " so they can be converted later."
 msgstr[0] ""
-"%1$d Listing, Listora'nın okuyamadığı %2$s biçiminde açılış saatlerine sahip."
-" Saatleri içe aktarılmadı; orijinal değer Listing'te tutulur, böylece daha "
-"sonra dönüştürülebilir."
+"%1$d ilanda, Listora'nın okuyamadığı %2$s biçiminde açılış saatleri vardı. "
+"Saatleri içe aktarılmadı; orijinal değer ilanda tutulur, böylece daha sonra "
+"dönüştürülebilir."
 msgstr[1] ""
-"%1$d Listing, Listora'nın okuyamadığı %2$s biçiminde açılış saatlerine sahip."
-" Saatleri içe aktarılmadı; orijinal değerler Listingleri tutulur, böylece "
+"%1$d ilanda, Listora'nın okuyamadığı %2$s biçiminde açılış saatleri vardı. "
+"Saatleri içe aktarılmadı; orijinal değerler bu ilanlarda tutulur, böylece "
 "daha sonra dönüştürülebilir."
 
 #: includes/import-export/import-helpers.php:142
@@ -14408,74 +14410,75 @@ msgid "Could not unfeature this listing."
 msgstr "Bu listelemein öne çıkarması kaldırılamadı."
 
 #: includes/rest/class-listings-controller.php:669
-msgid "Could not move listing to trash."
-msgstr "Listeleme çöpe taşınamadı."
-
-#: includes/rest/class-listings-controller.php:672
-msgid "Unknown moderation action."
-msgstr "Bilinmeyen denetleme eylemi."
-
-#: includes/rest/class-listings-controller.php:1210
-msgid "You must be logged in to delete a listing."
-msgstr "Bir listelemesi silmek için oturum açmalısınız."
-
-#: includes/rest/class-listings-controller.php:1211
+#: includes/rest/class-listings-controller.php:1214
 msgid "You do not have permission to delete this listing."
 msgstr "Bu listelemesi silmek için izniniz yok."
 
-#: includes/rest/class-listings-controller.php:1250
+#: includes/rest/class-listings-controller.php:672
+msgid "Could not move listing to trash."
+msgstr "Listeleme çöpe taşınamadı."
+
+#: includes/rest/class-listings-controller.php:675
+msgid "Unknown moderation action."
+msgstr "Bilinmeyen denetleme eylemi."
+
+#: includes/rest/class-listings-controller.php:1213
+msgid "You must be logged in to delete a listing."
+msgstr "Bir listelemesi silmek için oturum açmalısınız."
+
+#: includes/rest/class-listings-controller.php:1253
 msgid "Unable to delete listing. Please try again."
 msgstr "Listeleme silinemedi. Lütfen tekrar deneyiniz."
 
-#: includes/rest/class-listings-controller.php:1278
+#: includes/rest/class-listings-controller.php:1281
 msgid "Listing deleted successfully."
 msgstr "Listeleme başarıyla silindi."
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1297
 msgid "You must be logged in to deactivate a listing."
 msgstr "Bir listelemesi devre dışı bırakmak için oturum açmalısınız."
 
-#: includes/rest/class-listings-controller.php:1295
+#: includes/rest/class-listings-controller.php:1298
 msgid "You do not have permission to deactivate this listing."
 msgstr "Bu listelemesi devre dışı bırakmak için izniniz yok."
 
-#: includes/rest/class-listings-controller.php:1325
+#: includes/rest/class-listings-controller.php:1328
 msgid "Listing is already deactivated."
 msgstr "Listeleme zaten devre dışı bırakılmıştır."
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1341
 msgid "Only a published listing can be deactivated."
 msgstr "Yalnızca yayımlanmış bir ilan devre dışı bırakılabilir."
 
-#: includes/rest/class-listings-controller.php:1367
+#: includes/rest/class-listings-controller.php:1370
 msgid "Listing deactivated successfully."
 msgstr "Listeleme başarıyla devre dışı bırakıldı."
 
-#: includes/rest/class-listings-controller.php:1388
+#: includes/rest/class-listings-controller.php:1391
 msgid "Listing reports are not enabled."
 msgstr "Listeleme raporları etkinleştirilmemiştir."
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1414
 msgid "You cannot report your own listing."
 msgstr "Kendi listelemenizi bildiremezsiniz."
 
-#: includes/rest/class-listings-controller.php:1450
+#: includes/rest/class-listings-controller.php:1453
 msgid "You have already reported this listing."
 msgstr "Bu listelemesi zaten bildirdiniz."
 
-#: includes/rest/class-listings-controller.php:1511
+#: includes/rest/class-listings-controller.php:1514
 msgid "You must be logged in to reactivate a listing."
 msgstr "Bir listelemesi yeniden etkinleştirmek için oturum açmalısınız."
 
-#: includes/rest/class-listings-controller.php:1512
+#: includes/rest/class-listings-controller.php:1515
 msgid "You do not have permission to reactivate this listing."
 msgstr "Bu listelemesi yeniden etkinleştirmek için izniniz yok."
 
-#: includes/rest/class-listings-controller.php:1544
+#: includes/rest/class-listings-controller.php:1547
 msgid "Listing is already active."
 msgstr "Listeleme zaten etkindir."
 
-#: includes/rest/class-listings-controller.php:1553
+#: includes/rest/class-listings-controller.php:1556
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use Renew"
 " instead."
@@ -14483,60 +14486,60 @@ msgstr ""
 "Yalnızca devre dışı bırakılan listeleme yeniden etkinleştirilebilir. Süresi "
 "dolan listeleme için bunun yerine Yenile'yi kullanınız."
 
-#: includes/rest/class-listings-controller.php:1582
+#: includes/rest/class-listings-controller.php:1585
 msgid "Listing reactivated successfully."
 msgstr "Listeleme başarıyla yeniden etkinleştirildi."
 
-#: includes/rest/class-listings-controller.php:1598
+#: includes/rest/class-listings-controller.php:1601
 msgid "You must be logged in to feature a listing."
 msgstr "Bir listelemesi öne çıkarmak için oturum açmalısınız."
 
-#: includes/rest/class-listings-controller.php:1599
+#: includes/rest/class-listings-controller.php:1602
 msgid "You do not have permission to feature this listing."
 msgstr "Bu listelemesi öne çıkarmak için izniniz yok."
 
-#: includes/rest/class-listings-controller.php:1646
+#: includes/rest/class-listings-controller.php:1649
 msgid "This listing is already featured."
 msgstr "Bu listeleme zaten öne çıkarılmıştır."
 
-#: includes/rest/class-listings-controller.php:1659
+#: includes/rest/class-listings-controller.php:1662
 msgid "Featuring is not available for this listing."
 msgstr "Bu ilan için öne çıkarma kullanılamıyor."
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1673
+#: includes/rest/class-listings-controller.php:1676
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "Öne çıkarma yükseltmesi: %s"
 
-#: includes/rest/class-listings-controller.php:1682
+#: includes/rest/class-listings-controller.php:1685
 msgid "Unable to feature this listing. Please try again."
 msgstr "Bu listeleme öne çıkarılamadı. Lütfen tekrar deneyiniz."
 
-#: includes/rest/class-listings-controller.php:1699
+#: includes/rest/class-listings-controller.php:1702
 msgid "Your listing is now featured permanently."
 msgstr "Listelemeniz artık kalıcı olarak öne çıkarılmıştır."
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1702
+#: includes/rest/class-listings-controller.php:1705
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "Listelemeniz artık %s'ye kadar öne çıkarılmıştır."
 
-#: includes/rest/class-listings-controller.php:1902
+#: includes/rest/class-listings-controller.php:1905
 msgid "You must be logged in to renew a listing."
 msgstr "Bir listelemesi yenilemek için oturum açmalısınız."
 
-#: includes/rest/class-listings-controller.php:1903
+#: includes/rest/class-listings-controller.php:1906
 msgid "You do not have permission to renew this listing."
 msgstr "Bu listelemesi yenilemek için izniniz yok."
 
-#: includes/rest/class-listings-controller.php:1970
-#: includes/rest/class-listings-controller.php:2054
+#: includes/rest/class-listings-controller.php:1973
+#: includes/rest/class-listings-controller.php:2057
 msgid "Renewal is disabled on this site."
 msgstr "Yenileme bu sitede devre dışı bırakılmıştır."
 
-#: includes/rest/class-listings-controller.php:1975
+#: includes/rest/class-listings-controller.php:1978
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
@@ -14544,32 +14547,32 @@ msgstr ""
 "şey yok."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1985
+#: includes/rest/class-listings-controller.php:1988
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "Son kullanım tarihinden sonra %d gün içinde yenileyebilirsiniz."
 
-#: includes/rest/class-listings-controller.php:2086
+#: includes/rest/class-listings-controller.php:2089
 msgid "Listing not ready to renew yet."
 msgstr "Listeleme henüz yenilemeye hazır değildir."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2137
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Yenileme: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2138
+#: includes/rest/class-listings-controller.php:2141
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr "İlanınızı yenileyemedik. Ücret alınmadı. Lütfen tekrar deneyin."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2239
+#: includes/rest/class-listings-controller.php:2242
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Listeleme %s'ye kadar yenilendi."
 
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2245
 msgid "Listing renewed. It no longer expires."
 msgstr "İlan yenilendi. Artık süresi dolmaz."
 
@@ -15422,7 +15425,7 @@ msgstr "24 Kas - 30 Kas 2026"
 #: includes/workflow/class-notifications.php:1688
 #, php-format
 msgid "%1$s via %2$s"
-msgstr "%1$s via %2$s"
+msgstr "%1$s (%2$s aracılığıyla)"
 
 #. translators: %s: number of views.
 #. translators: %s: number of views on this listing
@@ -16170,6 +16173,14 @@ msgstr "Minimum Derecelendirme"
 #: templates/blocks/listing-search/filters.php:107
 msgid "Any"
 msgstr "Herhangi"
+
+#. translators: %s: star symbols.
+#: templates/blocks/listing-search/filters.php:108
+#: templates/blocks/listing-search/filters.php:109
+#: templates/blocks/listing-search/filters.php:110
+#, php-format
+msgid "%s & up"
+msgstr "%s ve üzeri"
 
 #. translators: %s: number of features in the full list.
 #: templates/blocks/listing-search/filters.php:177
@@ -17096,7 +17107,7 @@ msgstr "Yenilemeyi Onayla"
 
 #: templates/blocks/user-dashboard/tab-listings.php:826
 msgid "Listings pagination"
-msgstr "Listings sayfalandırması"
+msgstr "İlan sayfalandırması"
 
 #: templates/blocks/user-dashboard/tab-profile.php:33
 msgid "Email address updated."
@@ -17920,11 +17931,11 @@ msgstr ""
 "Bu ilanın Konuma Göre Göz At bölümünde ve konum filtrelerinde nerede "
 "görüneceğini denetler. İlanda gösterilen adres, Adres alanından gelir."
 
-#: assets/js/admin/type-editor.js:179
+#: assets/js/admin/type-editor.js:180
 msgid "Add Field Group"
 msgstr "Alan Grubu Ekle"
 
-#: assets/js/admin/type-editor.js:185
+#: assets/js/admin/type-editor.js:186
 msgid ""
 "A group shows as a tab when it has something to show. Contact details and the"
 " map location appear in the sidebar, so a group made only of those gets no "
@@ -17934,162 +17945,169 @@ msgstr ""
 "bilgileri ve harita konumu kenar çubuğunda görünür, bu yüzden yalnızca "
 "bunlardan oluşan bir grup sekme almaz."
 
-#: assets/js/admin/type-editor.js:205 assets/js/admin/type-editor.js:334
+#: assets/js/admin/type-editor.js:206 assets/js/admin/type-editor.js:337
 msgid "Move up"
 msgstr "Yukarı taşı"
 
-#: assets/js/admin/type-editor.js:221 assets/js/admin/type-editor.js:351
+#: assets/js/admin/type-editor.js:222 assets/js/admin/type-editor.js:354
 msgid "Move down"
 msgstr "Aşağı taşı"
 
-#: assets/js/admin/type-editor.js:241
+#: assets/js/admin/type-editor.js:242
 msgid "Untitled Group"
 msgstr "Başlıksız Grup"
 
-#: assets/js/admin/type-editor.js:245
+#: assets/js/admin/type-editor.js:246
 msgid "Rename group"
 msgstr "Grubu yeniden adlandır"
 
-#: assets/js/admin/type-editor.js:260
+#. translators: %d: number of fields in a field group.
+#: assets/js/admin/type-editor.js:256
+msgid "%d field"
+msgid_plural "%d fields"
+msgstr[0] "%d alan"
+msgstr[1] "%d alan"
+
+#: assets/js/admin/type-editor.js:263
 msgid "Toggle"
 msgstr "Aç/Kapat"
 
-#: assets/js/admin/type-editor.js:268 assets/js/admin/type-editor.js:274
+#: assets/js/admin/type-editor.js:271 assets/js/admin/type-editor.js:277
 msgid "Delete group"
 msgstr "Grubu sil"
 
-#: assets/js/admin/type-editor.js:272
+#: assets/js/admin/type-editor.js:275
 msgid "Delete field group?"
 msgstr "Alan grubu silinsin mi?"
 
-#: assets/js/admin/type-editor.js:273
+#: assets/js/admin/type-editor.js:276
 msgid "This will remove the group and all its fields. This cannot be undone."
 msgstr "Bu işlem grubu ve tüm alanlarını kaldırır. Geri alınamaz."
 
-#: assets/js/admin/type-editor.js:300
+#: assets/js/admin/type-editor.js:303
 msgid "No fields yet. Click \"Add Field\" below."
 msgstr "Henüz alan yok. Aşağıdaki \"Alan Ekle\"ye tıklayın."
 
-#: assets/js/admin/type-editor.js:310 assets/js/admin/type-editor.js:754
+#: assets/js/admin/type-editor.js:313 assets/js/admin/type-editor.js:757
 msgid "Add Field"
 msgstr "Alan Ekle"
 
-#: assets/js/admin/type-editor.js:394
+#: assets/js/admin/type-editor.js:397
 msgid "On card"
 msgstr "Kartta"
 
-#: assets/js/admin/type-editor.js:395
+#: assets/js/admin/type-editor.js:398
 msgid "Filter"
 msgstr "Filtrele"
 
-#: assets/js/admin/type-editor.js:408
+#: assets/js/admin/type-editor.js:411
 msgid "Edit field"
 msgstr "Alanı düzenle"
 
-#: assets/js/admin/type-editor.js:408 assets/js/admin/type-editor.js:416
+#: assets/js/admin/type-editor.js:411 assets/js/admin/type-editor.js:419
 msgid "field"
 msgstr "alan"
 
-#: assets/js/admin/type-editor.js:416 assets/js/admin/type-editor.js:422
+#: assets/js/admin/type-editor.js:419 assets/js/admin/type-editor.js:425
 msgid "Delete field"
 msgstr "Alanı sil"
 
-#: assets/js/admin/type-editor.js:420
+#: assets/js/admin/type-editor.js:423
 msgid "Delete field?"
 msgstr "Alan silinsin mi?"
 
-#: assets/js/admin/type-editor.js:421
+#: assets/js/admin/type-editor.js:424
 msgid ""
 "Existing data in this field will remain in the database but will no longer be"
 " shown."
 msgstr ""
 "Bu alandaki mevcut veriler veritabanında kalır ancak artık gösterilmez."
 
-#: assets/js/admin/type-editor.js:453
+#: assets/js/admin/type-editor.js:456
 msgid "Key"
 msgstr "Anahtar"
 
-#: assets/js/admin/type-editor.js:463
+#: assets/js/admin/type-editor.js:466
 msgid "Label"
 msgstr "Etiket"
 
-#: assets/js/admin/type-editor.js:490
+#: assets/js/admin/type-editor.js:493
 msgid "Searchable"
 msgstr "Aranabilir"
 
-#: assets/js/admin/type-editor.js:491
+#: assets/js/admin/type-editor.js:494
 msgid "Filterable"
 msgstr "Filtrelenebilir"
 
-#: assets/js/admin/type-editor.js:492
+#: assets/js/admin/type-editor.js:495
 msgid "Show on Card"
 msgstr "Kartta Göster"
 
-#: assets/js/admin/type-editor.js:496
+#: assets/js/admin/type-editor.js:499
 msgid "Show in API"
 msgstr "API'de Göster"
 
-#: assets/js/admin/type-editor.js:498
+#: assets/js/admin/type-editor.js:501
 msgid "Hidden from the API because the field is hidden on the listing page."
 msgstr "Alan ilan sayfasında gizli olduğu için API'den gizlendi."
 
-#: assets/js/admin/type-editor.js:512
+#: assets/js/admin/type-editor.js:515
 msgid "Show on listing page"
 msgstr "İlan sayfasında göster"
 
-#: assets/js/admin/type-editor.js:517
+#: assets/js/admin/type-editor.js:520
 msgid "Show as money (site currency)"
 msgstr "Para olarak göster (site para birimi)"
 
-#: assets/js/admin/type-editor.js:524
+#: assets/js/admin/type-editor.js:527
 msgid "Schema.org property"
 msgstr "Schema.org özelliği"
 
-#: assets/js/admin/type-editor.js:529
+#: assets/js/admin/type-editor.js:532
 msgid "Placeholder"
 msgstr "Yer tutucu"
 
-#: assets/js/admin/type-editor.js:534
+#: assets/js/admin/type-editor.js:537
 msgid "Help text"
 msgstr "Yardım metni"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is ticked"
 msgstr "işaretli"
 
-#: assets/js/admin/type-editor.js:581
+#: assets/js/admin/type-editor.js:584
 msgid "is not ticked"
 msgstr "işaretli değil"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "includes"
 msgstr "içeriyor"
 
-#: assets/js/admin/type-editor.js:584
+#: assets/js/admin/type-editor.js:587
 msgid "does not include"
 msgstr "içermiyor"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is"
 msgstr "eşittir"
 
-#: assets/js/admin/type-editor.js:586
+#: assets/js/admin/type-editor.js:589
 msgid "is not"
 msgstr "eşit değildir"
 
-#: assets/js/admin/type-editor.js:607
+#: assets/js/admin/type-editor.js:610
 msgid "Show this field only when"
 msgstr "Bu alanı yalnızca şu durumda göster"
 
-#: assets/js/admin/type-editor.js:620
+#: assets/js/admin/type-editor.js:623
 msgid "Always show it"
 msgstr "Her zaman göster"
 
-#: assets/js/admin/type-editor.js:632
+#: assets/js/admin/type-editor.js:635
 msgid "Field to watch"
 msgstr "İzlenecek alan"
 
-#: assets/js/admin/type-editor.js:637
+#: assets/js/admin/type-editor.js:640
 msgid ""
 "The field this waits for is gone or has no answers to choose from, so this "
 "field is always shown. Pick another field, or choose \"Always show it\"."
@@ -18098,15 +18116,15 @@ msgstr ""
 " bu alan her zaman gösterilir. Başka bir alan seçin veya \"Her zaman göster\""
 " seçeneğini kullanın."
 
-#: assets/js/admin/type-editor.js:661
+#: assets/js/admin/type-editor.js:664
 msgid "Pick an answer"
 msgstr "Bir yanıt seçin"
 
-#: assets/js/admin/type-editor.js:666
+#: assets/js/admin/type-editor.js:669
 msgid "Answer"
 msgstr "Yanıt"
 
-#: assets/js/admin/type-editor.js:669
+#: assets/js/admin/type-editor.js:672
 msgid ""
 "The answer this waits for was removed, so this field is always shown. Pick "
 "another answer, or choose \"Always show it\"."
@@ -18114,7 +18132,7 @@ msgstr ""
 "Bu alanın beklediği yanıt kaldırıldı, bu yüzden bu alan her zaman gösterilir."
 " Başka bir yanıt seçin veya \"Her zaman göster\" seçeneğini kullanın."
 
-#: assets/js/admin/type-editor.js:679
+#: assets/js/admin/type-editor.js:682
 msgid ""
 "Members see the field only when the answer matches. You can watch the "
 "listing's category, or a field with answers to choose from. A listing in a "
@@ -18124,31 +18142,31 @@ msgstr ""
 "seçilebilecek yanıtları olan bir alanı izleyebilirsiniz. Alt kategorideki bir"
 " ilan, üst kategoride de sayılır."
 
-#: assets/js/admin/type-editor.js:730
+#: assets/js/admin/type-editor.js:733
 msgid "Add Option"
 msgstr "Seçenek Ekle"
 
-#: assets/js/admin/type-editor.js:857
+#: assets/js/admin/type-editor.js:860
 msgid "Group name..."
 msgstr "Grup adı..."
 
-#: assets/js/admin/type-editor.js:864
+#: assets/js/admin/type-editor.js:867
 msgid "Add Group"
 msgstr "Grup Ekle"
 
-#: assets/js/admin/type-editor.js:965
+#: assets/js/admin/type-editor.js:968
 msgid "Please enter a type name."
 msgstr "Lütfen bir tür adı girin."
 
-#: assets/js/admin/type-editor.js:994
+#: assets/js/admin/type-editor.js:997
 msgid "Type saved successfully."
 msgstr "Tür başarıyla kaydedildi."
 
-#: assets/js/admin/type-editor.js:1005
+#: assets/js/admin/type-editor.js:1008
 msgid "Error saving type."
 msgstr "Tür kaydedilirken hata oluştu."
 
-#: assets/js/admin/type-editor.js:1015 src/utils/abortable-fetch.js:124
+#: assets/js/admin/type-editor.js:1018 src/utils/abortable-fetch.js:124
 msgid "Network is slow - please try again."
 msgstr "Ağ yavaş - lütfen tekrar deneyin."
 

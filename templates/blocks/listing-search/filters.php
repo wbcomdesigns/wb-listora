@@ -105,9 +105,9 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 		>
 			<?php $url_min = (int) ( $url_min_rating ?? 0 ); ?>
 			<option value=""<?php selected( $url_min, 0 ); ?>><?php esc_html_e( 'Any', 'wb-listora' ); ?></option>
-			<option value="4"<?php selected( $url_min, 4 ); ?>>&#9733;&#9733;&#9733;&#9733; &amp; up</option>
-			<option value="3"<?php selected( $url_min, 3 ); ?>>&#9733;&#9733;&#9733; &amp; up</option>
-			<option value="2"<?php selected( $url_min, 2 ); ?>>&#9733;&#9733; &amp; up</option>
+			<option value="4"<?php selected( $url_min, 4 ); ?>><?php /* translators: %s: star symbols. */ printf( esc_html__( '%s & up', 'wb-listora' ), '&#9733;&#9733;&#9733;&#9733;' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal star entities. ?></option>
+			<option value="3"<?php selected( $url_min, 3 ); ?>><?php /* translators: %s: star symbols. */ printf( esc_html__( '%s & up', 'wb-listora' ), '&#9733;&#9733;&#9733;' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal star entities. ?></option>
+			<option value="2"<?php selected( $url_min, 2 ); ?>><?php /* translators: %s: star symbols. */ printf( esc_html__( '%s & up', 'wb-listora' ), '&#9733;&#9733;' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal star entities. ?></option>
 		</select>
 	</div>
 
