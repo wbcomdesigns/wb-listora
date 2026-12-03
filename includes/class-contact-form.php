@@ -434,7 +434,7 @@ class Contact_Form {
 			return;
 		}
 		?>
-		<div class="listora-contact-form" data-wp-interactive="listora/directory">
+		<div class="listora-contact-form" id="listora-contact" data-wp-interactive="listora/directory">
 			<h3 class="listora-contact-form__title"><?php esc_html_e( 'Contact owner', 'wb-listora' ); ?></h3>
 
 			<form
@@ -442,7 +442,7 @@ class Contact_Form {
 				data-wp-on--submit="actions.submitContactForm"
 				data-wp-context='<?php echo esc_attr( $context ); ?>'
 			>
-				<div class="listora-form-field">
+				<div class="listora-form-field listora-contact-form__short">
 					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-name' ); ?>">
 						<?php esc_html_e( 'Your name', 'wb-listora' ); ?> *
 					</label>
@@ -450,14 +450,14 @@ class Contact_Form {
 					<input type="text" id="<?php echo esc_attr( $uid . '-name' ); ?>" name="name" class="listora-form-field__input" autocomplete="name" value="<?php echo esc_attr( wp_get_current_user()->display_name ); ?>" required />
 				</div>
 
-				<div class="listora-form-field">
+				<div class="listora-form-field listora-contact-form__short">
 					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-email' ); ?>">
 						<?php esc_html_e( 'Your email', 'wb-listora' ); ?> *
 					</label>
 					<input type="email" id="<?php echo esc_attr( $uid . '-email' ); ?>" name="email" class="listora-form-field__input" autocomplete="email" value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>" required />
 				</div>
 
-				<div class="listora-form-field">
+				<div class="listora-form-field listora-contact-form__short">
 					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-phone' ); ?>">
 						<?php esc_html_e( 'Phone (optional)', 'wb-listora' ); ?>
 					</label>
@@ -468,7 +468,7 @@ class Contact_Form {
 					<label class="listora-form-field__label" for="<?php echo esc_attr( $uid . '-message' ); ?>">
 						<?php esc_html_e( 'Message', 'wb-listora' ); ?> *
 					</label>
-					<textarea class="listora-form-field__textarea" id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" rows="4" required></textarea>
+					<textarea class="listora-form-field__textarea" id="<?php echo esc_attr( $uid . '-message' ); ?>" name="message" rows="3" required></textarea>
 				</div>
 
 				<div style="position:absolute;inset-inline-start:-9999px;" aria-hidden="true"><?php // Logical side: a physical left offset widens an RTL page by 10,000px. ?>

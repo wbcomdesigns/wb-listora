@@ -268,6 +268,30 @@
 	gap: var(--listora-space-4);
 }
 
+/* Where the form has room: name, email and phone share a row, and Send keeps its own width. */
+.listora-contact-form {
+	container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+	.listora-contact-form__form {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.listora-contact-form__form > * {
+		grid-column: 1 / -1;
+	}
+
+	.listora-contact-form__form > .listora-contact-form__short {
+		grid-column: auto;
+	}
+
+	.listora-contact-form__form > button[type="submit"] {
+		justify-self: start;
+	}
+}
+
 /* The sidebar column's own gap spaces its cards. */
 .listora-detail__sidebar .listora-contact-form {
 	margin-block-start: 0;

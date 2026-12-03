@@ -223,6 +223,24 @@
 		}
 	}
 
+	// The "More" menu closes once something is chosen, on a click elsewhere and on Escape.
+	document.addEventListener( 'click', function ( event ) {
+		document.querySelectorAll( '.listora-detail__more[open]' ).forEach( function ( menu ) {
+			if ( ! menu.querySelector( 'summary' ).contains( event.target ) ) {
+				menu.open = false;
+			}
+		} );
+	} );
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( 'Escape' !== event.key ) {
+			return;
+		}
+		document.querySelectorAll( '.listora-detail__more[open]' ).forEach( function ( menu ) {
+			menu.open = false;
+			menu.querySelector( 'summary' ).focus();
+		} );
+	} );
+
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', init );
 	} else {
