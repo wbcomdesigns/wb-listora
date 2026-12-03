@@ -752,6 +752,24 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				'tab'  => 'credits',
 			);
 		}
+		// With every tile at zero, five zeros say nothing: one panel with the next step instead.
+		$listora_new_member = ! $listora_todos && 0 === (int) $listings_total_all && ! $review_total_count && ! $favorite_count && ! $claim_count
+			&& 0 !== $limit_remaining && wb_listora_can_offer_submission();
+		if ( $listora_new_member ) {
+			wb_listora_render_empty_state(
+				array(
+					'icon'        => 'plus',
+					'title'       => __( 'Add your first listing', 'wb-listora' ),
+					'description' => __( 'Your listings, reviews and messages will show here.', 'wb-listora' ),
+					'cta'         => array(
+						'label' => __( 'Add Listing', 'wb-listora' ),
+						'url'   => wb_listora_get_dashboard_add_url(),
+					),
+				)
+			);
+		} elseif ( ! $listora_todos ) {
+			echo '<p class="listora-dashboard__caught-up">' . esc_html__( 'You are all caught up. Nothing is waiting for you.', 'wb-listora' ) . '</p>';
+		}
 		if ( $listora_todos ) :
 			?>
 		<section class="listora-dashboard__todos" aria-labelledby="listora-dashboard-todos-title">
@@ -768,6 +786,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			</ul>
 		</section>
 		<?php endif; ?>
+		<?php if ( ! $listora_new_member ) : ?>
 		<div class="listora-dashboard__stats" role="group" aria-label="<?php esc_attr_e( 'Dashboard summary — click a card to open its tab', 'wb-listora' ); ?>">
 			<a class="listora-dashboard__stat"
 				<?php
@@ -896,17 +915,17 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			</a>
 		</div>
 
-		<?php // ─── Listing Limit Card ─── ?>
-		<?php
-		$limit_classes = 'listora-dashboard__limit';
-		if ( $limit_unlimited ) {
-			$limit_classes .= ' listora-dashboard__limit--unlimited';
-		} elseif ( 0 === $limit_remaining ) {
-			$limit_classes .= ' listora-dashboard__limit--exhausted';
-		} elseif ( $limit_remaining > 0 && $limit_remaining <= 2 ) {
-			$limit_classes .= ' listora-dashboard__limit--low';
-		}
-		?>
+			<?php // ─── Listing Limit Card ─── ?>
+			<?php
+			$limit_classes = 'listora-dashboard__limit';
+			if ( $limit_unlimited ) {
+				$limit_classes .= ' listora-dashboard__limit--unlimited';
+			} elseif ( 0 === $limit_remaining ) {
+				$limit_classes .= ' listora-dashboard__limit--exhausted';
+			} elseif ( $limit_remaining > 0 && $limit_remaining <= 2 ) {
+				$limit_classes .= ' listora-dashboard__limit--low';
+			}
+			?>
 		<div class="<?php echo esc_attr( $limit_classes ); ?>" role="region" aria-labelledby="listora-limit-heading">
 			<div class="listora-dashboard__limit-main">
 				<span class="listora-dashboard__limit-icon" aria-hidden="true">
@@ -1007,6 +1026,27 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				</div>
 			<?php endif; ?>
 		</div>
+			<?php
+			wb_listora_get_template(
+				'blocks/user-dashboard/overview-recent.php',
+				array(
+					'recent_listings' => $listings_total_all ? get_posts(
+						array_merge(
+							array(
+								'post_type'      => 'listora_listing',
+								'post_status'    => $listings_statuses,
+								'author'         => $user_id,
+								'posts_per_page' => 3,
+							),
+							$dashboard_type_args
+						)
+					) : array(),
+					'recent_reviews'  => $show_reviews ? \WBListora\Core\Dashboard_Data::list_reviews_received( $user_id, 3 ) : array(),
+					'status_map'      => $status_map,
+				)
+			);
+		endif;
+		?>
 		</div><?php // close dash-panel-overview ?>
 
 		<?php

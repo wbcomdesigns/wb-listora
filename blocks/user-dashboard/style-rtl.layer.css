@@ -2900,4 +2900,24 @@
 	font-size: var(--listora-text-size-sm);
 	color: var(--listora-fg-muted);
 }
+
+/* Overview: recent listings and reviews, and the nothing-waiting line. */
+.listora-dashboard__recent {
+	margin-block-start: var(--listora-space-6);
+}
+
+.listora-dashboard__recent-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--listora-space-3);
+}
+
+.listora-dashboard__caught-up {
+	margin: 0 0 var(--listora-space-4);
+	padding: var(--listora-space-3) var(--listora-space-4);
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-lg);
+}
 }
