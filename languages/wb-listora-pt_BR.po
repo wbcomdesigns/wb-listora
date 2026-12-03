@@ -2331,7 +2331,7 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:32
 msgid "Sell more than credits"
-msgstr "Vender mais que Credits"
+msgstr "Venda mais do que créditos"
 
 #: includes/admin/class-credits-settings-tab.php:33
 msgid ""
@@ -2359,14 +2359,14 @@ msgstr "Log de transações + ferramentas de reembolso"
 
 #: includes/admin/class-credits-settings-tab.php:65
 msgid "Credit Costs"
-msgstr "Custos de Credits"
+msgstr "Custos em créditos"
 
 #: includes/admin/class-credits-settings-tab.php:66
 msgid ""
 "Credits charged for submitting listings and upgrading them to Featured. Set "
 "any cost to 0 to make that action free."
 msgstr ""
-"Credits cobrados pelo envio de listagens e sua atualização para Destaque. "
+"Créditos cobrados pelo envio de listagens e por colocá-las em Destaque. "
 "Defina qualquer custo como 0 para tornar essa ação gratuita."
 
 #: includes/admin/class-credits-settings-tab.php:71
@@ -2378,7 +2378,7 @@ msgstr "Custo de envio de listagem"
 #: includes/admin/class-credits-settings-tab.php:135
 #: includes/admin/class-settings-page.php:1075
 msgid "credits"
-msgstr "Credits"
+msgstr "créditos"
 
 #: includes/admin/class-credits-settings-tab.php:83
 msgid ""

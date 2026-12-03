@@ -3623,7 +3623,7 @@ msgstr ""
 
 #: includes/admin/class-health-check.php:201
 msgid "Unverified listings cron"
-msgstr "Niet-geverifieerde listings-cron"
+msgstr "Cron voor niet-geverifieerde vermeldingen"
 
 #: includes/admin/class-health-check.php:202
 msgid ""
@@ -4441,8 +4441,10 @@ msgstr "Stuur verlengingsherinnering"
 #, php-format
 msgid "Sent renewal reminder to %d listing owner."
 msgid_plural "Sent renewal reminders to %d listing owners."
-msgstr[0] "Verlengingsherinnering verzonden naar %d listing-eigenaar."
-msgstr[1] "Verlengingsherinneringen verzonden naar %d listing-eigenaren."
+msgstr[0] ""
+"Verlengingsherinnering verzonden naar %d eigenaar van een vermelding."
+msgstr[1] ""
+"Verlengingsherinneringen verzonden naar %d eigenaren van vermeldingen."
 
 #: includes/admin/class-listing-columns.php:932
 msgid "Listing marked verified."
@@ -5625,17 +5627,18 @@ msgid ""
 "Add a configurable lead form to listing detail pages so visitors can message "
 "owners directly. Per-listing routing, spam protection, and an admin inbox."
 msgstr ""
-"Voeg een configureerbaar leadformulier toe aan listingdetailpagina's zodat "
-"bezoekers direct kunnen berichten naar eigenaren. Per-listing routing, "
-"spambeveiliging en een beheerderspagina."
+"Voeg een instelbaar leadformulier toe aan de detailpagina's van vermeldingen,"
+" zodat bezoekers eigenaren direct een bericht kunnen sturen. Routering per "
+"vermelding, spambeveiliging en een inbox in het beheer."
 
 #: includes/admin/class-pro-promotion.php:825
 msgid ""
 "Bundle listing notifications into a daily/weekly digest email instead of one-"
 "per-event - better for owners with many listings."
 msgstr ""
-"Bundel listingmeldingen in een dagelijkse/wekelijkse samenvattingse-mail in "
-"plaats van één per event - beter voor eigenaren met veel listings."
+"Bundel meldingen over vermeldingen in een dagelijkse of wekelijkse "
+"samenvattingsmail in plaats van één per gebeurtenis - beter voor eigenaren "
+"met veel vermeldingen."
 
 #: includes/admin/class-pro-promotion.php:830
 msgid ""
@@ -6636,10 +6639,10 @@ msgid ""
 "submission form, the listing sidebar, the dashboard profile tab and the "
 "structured data. Links members already saved are kept, just not displayed."
 msgstr ""
-"Welke platforms het veld Sociale links biedt. Als je er een uitvinkt, "
-"verbergt het zich in het inzendingsformulier, de listing-zijbalk, het tabblad"
-" dashboard-profiel en de gestructureerde gegevens. Koppelingen die leden al "
-"hebben opgeslagen, blijven behouden, alleen niet weergegeven."
+"Welke platforms het veld Sociale links aanbiedt. Vink je er een uit, dan "
+"verdwijnt het uit het inzendformulier, de zijbalk van de vermelding, het "
+"profieltabblad van het dashboard en de gestructureerde gegevens. Links die "
+"leden al hebben opgeslagen, blijven bewaard maar worden niet getoond."
 
 #: includes/admin/class-settings-page.php:1328
 msgid "Platforms"
@@ -9052,7 +9055,7 @@ msgstr "Dit bericht kan niet worden verzonden."
 
 #: includes/class-contact-form.php:340
 msgid "Your message has been sent to the listing owner."
-msgstr "Je bericht is verzonden naar de eigenaar van de listing."
+msgstr "Je bericht is verzonden naar de eigenaar van de vermelding."
 
 #: includes/class-contact-form.php:447
 msgid "Your name"
@@ -14904,7 +14907,7 @@ msgstr[1] ""
 
 #: includes/rest/class-submission-controller.php:375
 msgid "Listing submission is currently disabled."
-msgstr "Het indienen van listings is momenteel uitgeschakeld."
+msgstr "Het indienen van vermeldingen is momenteel uitgeschakeld."
 
 #: includes/rest/class-submission-controller.php:390
 msgid "Please log in to submit a listing."
@@ -15186,7 +15189,8 @@ msgstr "Voeg de profiel-URL's toe voor elk platform dat je gebruikt."
 msgid ""
 "Up to 20 photos (JPG, PNG, WebP). The first image becomes the listing cover."
 msgstr ""
-"Tot 20 foto's (JPG, PNG, WebP). De eerste afbeelding wordt de listing-cover."
+"Maximaal 20 foto's (JPG, PNG, WebP). De eerste afbeelding wordt de omslag van"
+" de vermelding."
 
 #: includes/submission-field-renderer.php:53
 msgid "Maximum group size. Shown in search filters."
@@ -16431,11 +16435,11 @@ msgstr "Druk na elke tag op Enter of een komma."
 
 #: templates/blocks/listing-submission/step-basic.php:132
 msgid "Describe your listing..."
-msgstr "Beschrijf je listing..."
+msgstr "Beschrijf je vermelding..."
 
 #: templates/blocks/listing-submission/step-details.php:72
 msgid "Provide additional details about your listing."
-msgstr "Geef aanvullende informatie over je listing."
+msgstr "Geef aanvullende informatie over je vermelding."
 
 #: templates/blocks/listing-submission/step-details.php:91
 msgid "Select a listing type above to see the fields for that type."

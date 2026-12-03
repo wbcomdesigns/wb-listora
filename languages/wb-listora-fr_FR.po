@@ -2218,9 +2218,9 @@ msgid ""
 "Time-to-live for cached search results and facet counts. Higher values "
 "improve performance but delay new-listing visibility."
 msgstr ""
-"Durée de vie pour les résultats de recherche en cache et les nombres de "
-"facettes. Les valeurs plus élevées améliorent les performances mais retardent"
-" la visibilité des nouvelles Listings."
+"Durée de vie des résultats de recherche et des compteurs de facettes en "
+"cache. Des valeurs plus élevées améliorent les performances mais retardent "
+"l'affichage des nouvelles annonces."
 
 #: includes/admin/class-advanced-settings-tab.php:205
 msgid "Search results TTL"
@@ -2825,7 +2825,7 @@ msgstr "Réglages des crédits"
 
 #: includes/admin/class-credits-settings-tab.php:374
 msgid "Listing Limits per Role"
-msgstr "Limites des Listings par rôle"
+msgstr "Limites d'annonces par rôle"
 
 #: includes/admin/class-credits-settings-tab.php:375
 msgid ""
@@ -6289,7 +6289,7 @@ msgstr ""
 
 #: includes/admin/class-settings-page.php:1012
 msgid "Listing Lifecycle"
-msgstr "Cycle de vie des Listings"
+msgstr "Cycle de vie des annonces"
 
 #: includes/admin/class-settings-page.php:1013
 msgid ""
@@ -6617,7 +6617,7 @@ msgstr "Images galerie max"
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 "Nombre maximum d'images de galerie qu'un utilisateur peut joindre à une seule"
-" Listing."
+" annonce."
 
 #: includes/admin/class-settings-page.php:1283
 msgid "CAPTCHA provider"
@@ -19218,8 +19218,8 @@ msgid ""
 "Interactive map showing listing locations with markers, clustering, and "
 "search integration."
 msgstr ""
-"Carte interactive affichant les emplacements des Listings avec marqueurs, "
-"regroupement et intégration de recherche."
+"Carte interactive montrant l'emplacement des annonces avec marqueurs, "
+"regroupement et recherche intégrée."
 
 #: blocks/listing-map/block.json
 msgctxt "block keyword"
