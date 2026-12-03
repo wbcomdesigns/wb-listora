@@ -89,6 +89,12 @@ function activateDashTab( dashboard, tabId, syncUrl ) {
 			( tab.textContent || '' ).replace( /\s+/g, ' ' ).trim()
 		).trim();
 		if ( tabLabel ) {
+			// The phone switcher names the section and closes once one is chosen.
+			const switcher = dashboard.querySelector( '.listora-dashboard__switcher' );
+			if ( switcher ) {
+				switcher.querySelector( '.listora-dashboard__switcher-label' ).textContent = tabLabel;
+				switcher.open = false;
+			}
 			if ( ! dashboard.dataset.listoraBaseTitle ) {
 				// Everything after the first separator is the site name.
 				dashboard.dataset.listoraBaseTitle =

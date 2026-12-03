@@ -1519,75 +1519,105 @@
 
 /* ─── Responsive ─── */
 
-/* 900px, not 768: an iPad held upright (820) kept the 260px rail and left
-   about 500px for the content (card 10337190578). */
-@media (max-width: 900px) {
+/* The nav is never a sideways strip: it hid most sections. */
+.listora-dashboard__switcher {
+	display: none;
+}
+
+/* 768-900, an iPad held upright: a slim rail, so the content keeps its room
+   (the full 260px rail left about 500px, card 10337190578). */
+@media (min-width: 768px) and (max-width: 900px) {
+	.listora-dashboard {
+		grid-template-columns: 200px minmax(0, 1fr);
+		gap: var(--listora-space-4);
+	}
+
+	.listora-dashboard__sidebar {
+		padding: var(--listora-space-3);
+	}
+
+	.listora-dashboard__user-email {
+		display: block;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 767px) {
 	.listora-dashboard {
 		grid-template-columns: minmax(0, 1fr);
 		min-height: auto;
 	}
 
-	.listora-dashboard__nav-group {
-		display: contents;
-	}
-
-	.listora-dashboard__nav-group-title {
-		display: none;
-	}
-
-	/* Sidebar becomes horizontal scroll tabs on mobile */
-	.listora-dashboard__sidebar {
-		flex-direction: row;
-		overflow-x: auto;
-		scrollbar-width: none;
-		padding: var(--listora-space-2);
-		gap: var(--listora-space-1);
-		position: static;
+	.listora-dashboard__switcher {
+		display: block;
+		background: var(--listora-bg-elevated);
+		border: 1px solid var(--listora-border-default);
 		border-radius: var(--listora-radius-lg);
 	}
 
-	.listora-dashboard__sidebar::-webkit-scrollbar {
+	.listora-dashboard__switcher summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--listora-space-2);
+		min-height: 44px;
+		padding-inline: var(--listora-space-4);
+		font-weight: var(--listora-text-weight-semibold, 600);
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.listora-dashboard__switcher summary::-webkit-details-marker {
 		display: none;
 	}
 
-	/*
-	 * Scroll-fade hint on the trailing edge.
-	 *
-	 * The direction goes through a custom property because rtlcss does NOT
-	 * flip gradients inside mask-image — it handles background-image, but the
-	 * mask properties are not in its default set. So the generated RTL twin
-	 * kept `to right` and the fade appeared on the wrong edge, hinting at
-	 * content in the direction the sidebar does not scroll (BC 10208376041).
-	 *
-	 * `[dir="rtl"]` is read from the document rather than the stylesheet, so
-	 * this stays correct in the generated twin AND on any site that flips
-	 * direction per-section without swapping stylesheets.
-	 */
-	.listora-dashboard__sidebar {
-		--listora-scroll-fade-dir: to right;
-		-webkit-mask-image: linear-gradient(var(--listora-scroll-fade-dir), black 85%, transparent 100%);
-		mask-image: linear-gradient(var(--listora-scroll-fade-dir), black 85%, transparent 100%);
-		padding-inline-end: 2rem;
+	.listora-dashboard__switcher-label {
+		margin-inline-end: auto;
 	}
 
-	[dir="rtl"] .listora-dashboard__sidebar {
-		--listora-scroll-fade-dir: to left;
+	/* The switcher already names the section; the heading and greeting stay
+	   for screen readers. */
+	.listora-dashboard__switcher ~ .listora-dashboard__main .listora-dashboard__heading-group {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.listora-dashboard__switcher[open] summary svg:last-child {
+		transform: rotate(-180deg);
+	}
+
+	/* Sibling selectors, so a theme override of nav.php without the switcher
+	   keeps a visible list. */
+	.listora-dashboard__switcher:not([open]) ~ .listora-dashboard__sidebar {
+		display: none;
+	}
+
+	.listora-dashboard__switcher[open] ~ .listora-dashboard__sidebar {
+		margin-block-start: calc(var(--listora-space-2) - var(--listora-space-6));
+	}
+
+	.listora-dashboard__sidebar {
+		position: static;
+		padding: var(--listora-space-2);
+		border-radius: var(--listora-radius-lg);
 	}
 
 	.listora-dashboard__sidebar-header {
 		display: none;
 	}
 
-	/* Same (0,2,0) selector as the base rule, or its `all: unset` wins and
-	   two-word tabs ("My Listings") wrap inside the scroll strip. */
 	.listora-dashboard__sidebar .listora-dashboard__nav-item {
-		flex: 0 0 auto;
-		width: auto;
-		white-space: nowrap;
-		padding: 0.4rem 0.8rem;
-		font-size: var(--listora-text-size-xs);
+		min-height: 44px;
 	}
+}
 
+@media (max-width: 900px) {
 	.listora-dashboard__stats {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -2485,16 +2515,14 @@
    Desktop only: at 900px and under the rail is a horizontal strip and the
    groups dissolve (display: contents, in the media query above). */
 
-@media (min-width: 901px) {
-	.listora-dashboard__nav-group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--listora-space-1);
-	}
+.listora-dashboard__nav-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-1);
+}
 
-	.listora-dashboard__nav-group + .listora-dashboard__nav-group {
-		margin-block-start: var(--listora-space-3);
-	}
+.listora-dashboard__nav-group + .listora-dashboard__nav-group {
+	margin-block-start: var(--listora-space-3);
 }
 
 .listora-dashboard__nav-group-title {

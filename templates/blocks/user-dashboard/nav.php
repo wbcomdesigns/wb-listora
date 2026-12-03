@@ -110,6 +110,15 @@ $listora_nav_group = static function ( $group, $title, $items ) use ( $user_id )
 
 do_action( 'wb_listora_before_dashboard_nav', $view_data );
 ?>
+<?php // Phones: one row naming the section; open it for the whole list. Native, so it works without script. ?>
+<details class="listora-dashboard__switcher">
+	<summary>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+		<span class="screen-reader-text"><?php esc_html_e( 'Dashboard section:', 'wb-listora' ); ?></span>
+		<span class="listora-dashboard__switcher-label"><?php echo esc_html( $listora_tab_labels[ $default_tab ] ?? ucfirst( $default_tab ) ); ?></span>
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+	</summary>
+</details>
 <nav class="listora-dashboard__sidebar" aria-label="<?php esc_attr_e( 'Dashboard navigation', 'wb-listora' ); ?>" role="tablist" aria-orientation="vertical">
 	<div class="listora-dashboard__sidebar-header">
 		<p class="listora-dashboard__user-name"><?php echo esc_html( $user->display_name ); ?></p>
