@@ -787,7 +787,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 		</section>
 		<?php endif; ?>
 		<?php if ( ! $listora_new_member ) : ?>
-		<div class="listora-dashboard__stats" role="group" aria-label="<?php esc_attr_e( 'Dashboard summary — click a card to open its tab', 'wb-listora' ); ?>">
+		<div class="listora-dashboard__stats" role="group" aria-label="<?php esc_attr_e( 'Dashboard summary - click a card to open its tab', 'wb-listora' ); ?>">
 			<a class="listora-dashboard__stat"
 				<?php
 				/*

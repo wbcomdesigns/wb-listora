@@ -245,7 +245,7 @@ class Pro_Promotion {
 					<?php esc_html_e( 'Unlock the full WB Listora experience', 'wb-listora' ); ?>
 				</h1>
 				<p class="listora-promo-hero__subtitle">
-					<?php esc_html_e( 'Pro extends Free with two-sided marketplace, credit monetization, multi-criteria & photo reviews, Google Maps, Quick View, side-by-side comparison, BuddyPress integration, audit logs, outgoing webhooks, and more — all on top of the data you already have.', 'wb-listora' ); ?>
+					<?php esc_html_e( 'Pro extends Free with two-sided marketplace, credit monetization, multi-criteria & photo reviews, Google Maps, Quick View, side-by-side comparison, BuddyPress integration, audit logs, outgoing webhooks, and more - all on top of the data you already have.', 'wb-listora' ); ?>
 				</p>
 				<div class="listora-promo-hero__actions">
 					<a href="<?php echo esc_url( $upgrade_url ); ?>" target="_blank" rel="noopener" class="listora-btn wp-element-button listora-btn--primary listora-promo-hero__cta">
@@ -308,13 +308,13 @@ class Pro_Promotion {
 			array(
 				'icon'  => 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z M12 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
 				'title' => __( 'Google Maps + Quick View + Compare', 'wb-listora' ),
-				'desc'  => __( 'Premium discovery surfaces — Google Maps tiles, modal previews, side-by-side listing comparison.', 'wb-listora' ),
+				'desc'  => __( 'Premium discovery surfaces - Google Maps tiles, modal previews, side-by-side listing comparison.', 'wb-listora' ),
 				'slug'  => 'discovery',
 			),
 			array(
 				'icon'  => 'M9 12l2 2 4-4 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
 				'title' => __( 'Audit Log + Outgoing Webhooks', 'wb-listora' ),
-				'desc'  => __( '90-day audit log of every action. 11 outgoing webhook events — Zapier-ready out of the box.', 'wb-listora' ),
+				'desc'  => __( '90-day audit log of every action. 11 outgoing webhook events - Zapier-ready out of the box.', 'wb-listora' ),
 				'slug'  => 'ops',
 			),
 			array(
@@ -328,7 +328,7 @@ class Pro_Promotion {
 		<section class="listora-promo-section" id="highlights">
 			<div class="listora-promo-section__head">
 				<h2><?php esc_html_e( 'What Pro unlocks', 'wb-listora' ); ?></h2>
-				<p><?php esc_html_e( 'Six headline upgrades — every one of them production-grade and shipping today.', 'wb-listora' ); ?></p>
+				<p><?php esc_html_e( 'Six headline upgrades - every one of them production-grade and shipping today.', 'wb-listora' ); ?></p>
 			</div>
 			<div class="listora-promo-cards">
 				<?php foreach ( $cards as $card ) : ?>
@@ -358,7 +358,7 @@ class Pro_Promotion {
 		?>
 		<section class="listora-promo-section" id="comparison">
 			<div class="listora-promo-section__head">
-				<h2><?php esc_html_e( 'Free vs Pro — feature by feature', 'wb-listora' ); ?></h2>
+				<h2><?php esc_html_e( 'Free vs Pro - feature by feature', 'wb-listora' ); ?></h2>
 				<p><?php esc_html_e( 'Everything in Free is in Pro. Pro adds the surfaces below.', 'wb-listora' ); ?></p>
 			</div>
 
@@ -415,7 +415,7 @@ class Pro_Promotion {
 					<?php
 					printf(
 						/* translators: %s: link to wbcomdesigns.com account */
-						esc_html__( 'Two steps: (1) download the Pro plugin .zip from %s, (2) upload it under Plugins → Add New → Upload, then activate. Activating Pro will walk you through entering your license key inside the plugin. The form below is only for checking that a license key is valid before you go through the download flow — it does not install anything.', 'wb-listora' ),
+						esc_html__( 'Two steps: (1) download the Pro plugin .zip from %s, (2) upload it under Plugins → Add New → Upload, then activate. Activating Pro will walk you through entering your license key inside the plugin. The form below is only for checking that a license key is valid before you go through the download flow - it does not install anything.', 'wb-listora' ),
 						'<a href="' . esc_url( $account_url ) . '" target="_blank" rel="noopener">your wbcomdesigns.com account</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 					);
 					?>
@@ -442,7 +442,7 @@ class Pro_Promotion {
 						</button>
 					</div>
 					<p class="listora-promo-activation__help">
-						<?php esc_html_e( 'This only confirms your key is valid — it does not download or install anything. To get Pro, download the plugin zip from your account, then upload it under Plugins → Add New → Upload Plugin.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'This only confirms your key is valid - it does not download or install anything. To get Pro, download the plugin zip from your account, then upload it under Plugins → Add New → Upload Plugin.', 'wb-listora' ); ?>
 					</p>
 					<div id="listora-promo-license-status" class="listora-promo-activation__status" role="status" aria-live="polite"></div>
 				</form>
@@ -466,11 +466,11 @@ class Pro_Promotion {
 		$faqs = array(
 			array(
 				'q' => __( 'Do I keep my data when upgrading?', 'wb-listora' ),
-				'a' => __( 'Yes. Pro extends Free — every listing, review, claim, and setting stays exactly where it is. Pro adds new tables and settings around the existing data.', 'wb-listora' ),
+				'a' => __( 'Yes. Pro extends Free - every listing, review, claim, and setting stays exactly where it is. Pro adds new tables and settings around the existing data.', 'wb-listora' ),
 			),
 			array(
 				'q' => __( 'Can I try Pro before buying?', 'wb-listora' ),
-				'a' => __( 'Pro ships with a 14-day money-back guarantee — no questions asked. If it is not the right fit, request a refund from your wbcomdesigns.com account.', 'wb-listora' ),
+				'a' => __( 'Pro ships with a 14-day money-back guarantee - no questions asked. If it is not the right fit, request a refund from your wbcomdesigns.com account.', 'wb-listora' ),
 			),
 			array(
 				'q' => __( 'What happens if my license expires?', 'wb-listora' ),
@@ -478,7 +478,7 @@ class Pro_Promotion {
 			),
 			array(
 				'q' => __( 'How many sites can I use Pro on?', 'wb-listora' ),
-				'a' => __( 'Licenses are per-site. Multi-site bundles are available — see the pricing table on the upgrade page.', 'wb-listora' ),
+				'a' => __( 'Licenses are per-site. Multi-site bundles are available - see the pricing table on the upgrade page.', 'wb-listora' ),
 			),
 			array(
 				'q' => __( 'How do I get support?', 'wb-listora' ),
@@ -722,12 +722,12 @@ class Pro_Promotion {
 		return array(
 			'google-maps'      => array(
 				'title'       => __( 'Google Maps', 'wb-listora' ),
-				'description' => __( 'Switch your directory map from OpenStreetMap to Google Maps tiles, with Places autocomplete on submission, Street View previews on detail pages, and Places-powered geocoding. Free uses OSM tiles which are great for most directories — Pro is for teams that want premium imagery and the familiar Google UI.', 'wb-listora' ),
+				'description' => __( 'Switch your directory map from OpenStreetMap to Google Maps tiles, with Places autocomplete on submission, Street View previews on detail pages, and Places-powered geocoding. Free uses OSM tiles which are great for most directories - Pro is for teams that want premium imagery and the familiar Google UI.', 'wb-listora' ),
 				'anchor'      => 'feature-google-maps',
 			),
 			'multi-criteria'   => array(
 				'title'       => __( 'Multi-criteria reviews', 'wb-listora' ),
-				'description' => __( 'Replace the single 1-5 star rating with per-criterion ratings tailored to each listing type — restaurant food/service/ambiance, hotel rooms/cleanliness/staff, etc. Aggregate scores, criterion breakdowns on detail pages, and search filtering by criterion average.', 'wb-listora' ),
+				'description' => __( 'Replace the single 1-5 star rating with per-criterion ratings tailored to each listing type - restaurant food/service/ambiance, hotel rooms/cleanliness/staff, etc. Aggregate scores, criterion breakdowns on detail pages, and search filtering by criterion average.', 'wb-listora' ),
 				'anchor'      => 'feature-multi-criteria',
 			),
 			'photo-reviews'    => array(
@@ -742,7 +742,7 @@ class Pro_Promotion {
 			),
 			'credits'          => array(
 				'title'       => __( 'Credit system + ledger', 'wb-listora' ),
-				'description' => __( 'Charge users in credits for listing submission, featured upgrades, and renewal. Built on the shared Wbcom Credits SDK — Stripe-ready, hold-and-settle ledger, refund support, and admin override tools.', 'wb-listora' ),
+				'description' => __( 'Charge users in credits for listing submission, featured upgrades, and renewal. Built on the shared Wbcom Credits SDK - Stripe-ready, hold-and-settle ledger, refund support, and admin override tools.', 'wb-listora' ),
 				'anchor'      => 'feature-credits',
 			),
 			'plans'            => array(
@@ -757,12 +757,12 @@ class Pro_Promotion {
 			),
 			'audit-log'        => array(
 				'title'       => __( 'Audit Log', 'wb-listora' ),
-				'description' => __( 'Every listing/review/claim action — created, edited, deleted, status changed — written to a 90-day rolling audit log with user, IP, and before/after snapshot. Filter by entity, user, or date range.', 'wb-listora' ),
+				'description' => __( 'Every listing/review/claim action - created, edited, deleted, status changed - written to a 90-day rolling audit log with user, IP, and before/after snapshot. Filter by entity, user, or date range.', 'wb-listora' ),
 				'anchor'      => 'feature-audit-log',
 			),
 			'webhooks-out'     => array(
 				'title'       => __( 'Outgoing Webhooks', 'wb-listora' ),
-				'description' => __( 'Fire HTTP POST webhooks on 11 events — listing.created, listing.updated, review.created, claim.submitted, etc. Includes signing secret, retry queue, and a request log so you can debug deliveries.', 'wb-listora' ),
+				'description' => __( 'Fire HTTP POST webhooks on 11 events - listing.created, listing.updated, review.created, claim.submitted, etc. Includes signing secret, retry queue, and a request log so you can debug deliveries.', 'wb-listora' ),
 				'anchor'      => 'feature-webhooks-out',
 			),
 			'moderators'       => array(
@@ -777,7 +777,7 @@ class Pro_Promotion {
 			),
 			'visibility'       => array(
 				'title'       => __( 'Visibility Modes', 'wb-listora' ),
-				'description' => __( 'Put the directory into Private (logged-in users only) or Coming Soon (admins only) mode in one click — useful for staging directories and pre-launch campaigns.', 'wb-listora' ),
+				'description' => __( 'Put the directory into Private (logged-in users only) or Coming Soon (admins only) mode in one click - useful for staging directories and pre-launch campaigns.', 'wb-listora' ),
 				'anchor'      => 'feature-visibility',
 			),
 			'analytics'        => array(
@@ -787,12 +787,12 @@ class Pro_Promotion {
 			),
 			'reverse-listings' => array(
 				'title'       => __( 'Reverse Listings (Post-a-Need)', 'wb-listora' ),
-				'description' => __( 'Two-sided marketplace mode — buyers post what they need, vendors quote, the buyer accepts the best offer. Includes lead-form integration, vendor reputation, and credit-based vendor responses.', 'wb-listora' ),
+				'description' => __( 'Two-sided marketplace mode - buyers post what they need, vendors quote, the buyer accepts the best offer. Includes lead-form integration, vendor reputation, and credit-based vendor responses.', 'wb-listora' ),
 				'anchor'      => 'feature-reverse-listings',
 			),
 			'buddypress'       => array(
 				'title'       => __( 'BuddyPress / BuddyBoss integration', 'wb-listora' ),
-				'description' => __( 'Native integration — listings appear in the activity stream, members get a "My Listings" profile tab, and follow/unfollow notifications fire when listings are updated. Works with both BuddyPress and BuddyBoss.', 'wb-listora' ),
+				'description' => __( 'Native integration - listings appear in the activity stream, members get a "My Listings" profile tab, and follow/unfollow notifications fire when listings are updated. Works with both BuddyPress and BuddyBoss.', 'wb-listora' ),
 				'anchor'      => 'feature-buddypress',
 			),
 			'quick-view'       => array(
@@ -802,7 +802,7 @@ class Pro_Promotion {
 			),
 			'compare'          => array(
 				'title'       => __( 'Side-by-side comparison', 'wb-listora' ),
-				'description' => __( 'Users add up to 4 listings to a comparison tray and view them side-by-side — fields, photos, ratings, and meta — on a dedicated comparison page.', 'wb-listora' ),
+				'description' => __( 'Users add up to 4 listings to a comparison tray and view them side-by-side - fields, photos, ratings, and meta - on a dedicated comparison page.', 'wb-listora' ),
 				'anchor'      => 'feature-compare',
 			),
 			'saved-searches'   => array(
@@ -812,7 +812,7 @@ class Pro_Promotion {
 			),
 			'pseo'             => array(
 				'title'       => __( 'Programmatic SEO pages', 'wb-listora' ),
-				'description' => __( 'Auto-generated landing pages for every category × location combination — "Italian restaurants in Brooklyn", "Hotels in Lisbon" — with proper schema, breadcrumbs, and canonical tags.', 'wb-listora' ),
+				'description' => __( 'Auto-generated landing pages for every category × location combination - "Italian restaurants in Brooklyn", "Hotels in Lisbon" - with proper schema, breadcrumbs, and canonical tags.', 'wb-listora' ),
 				'anchor'      => 'feature-pseo',
 			),
 			'lead-form'        => array(
@@ -822,27 +822,27 @@ class Pro_Promotion {
 			),
 			'digest'           => array(
 				'title'       => __( 'Notification Digest', 'wb-listora' ),
-				'description' => __( 'Bundle listing notifications into a daily/weekly digest email instead of one-per-event — better for owners with many listings.', 'wb-listora' ),
+				'description' => __( 'Bundle listing notifications into a daily/weekly digest email instead of one-per-event - better for owners with many listings.', 'wb-listora' ),
 				'anchor'      => 'feature-digest',
 			),
 			'infinite-scroll'  => array(
 				'title'       => __( 'Infinite Scroll', 'wb-listora' ),
-				'description' => __( 'Replace the listing-grid pagination with smooth infinite scroll — listings auto-load as the user scrolls, with a back-to-top button and proper SEO fallback.', 'wb-listora' ),
+				'description' => __( 'Replace the listing-grid pagination with smooth infinite scroll - listings auto-load as the user scrolls, with a back-to-top button and proper SEO fallback.', 'wb-listora' ),
 				'anchor'      => 'feature-infinite-scroll',
 			),
 			'google-places'    => array(
 				'title'       => __( 'Google Places Importer', 'wb-listora' ),
-				'description' => __( 'Search Google Places by category and area, then bulk-import the results as listings — name, address, phone, hours, photos, and ratings all pre-filled.', 'wb-listora' ),
+				'description' => __( 'Search Google Places by category and area, then bulk-import the results as listings - name, address, phone, hours, photos, and ratings all pre-filled.', 'wb-listora' ),
 				'anchor'      => 'feature-google-places',
 			),
 			'csv-mapper'       => array(
 				'title'       => __( 'Visual CSV Field Mapper', 'wb-listora' ),
-				'description' => __( 'Drag-and-drop UI for mapping CSV columns to Listora fields — preview rows, transform values, and validate before import.', 'wb-listora' ),
+				'description' => __( 'Drag-and-drop UI for mapping CSV columns to Listora fields - preview rows, transform values, and validate before import.', 'wb-listora' ),
 				'anchor'      => 'feature-csv-mapper',
 			),
 			'migrators'        => array(
 				'title'       => __( '4 Competitor Migrators', 'wb-listora' ),
-				'description' => __( 'One-click visual migration from GeoDirectory, Business Directory Plugin, Listify, and HivePress — listings, taxonomies, reviews, and media.', 'wb-listora' ),
+				'description' => __( 'One-click visual migration from GeoDirectory, Business Directory Plugin, Listify, and HivePress - listings, taxonomies, reviews, and media.', 'wb-listora' ),
 				'anchor'      => 'feature-migrators',
 			),
 		);
@@ -915,7 +915,7 @@ class Pro_Promotion {
 			<div class="listora-pro-cta__body">
 				<h3 class="listora-pro-cta__title"><?php esc_html_e( 'Want to charge for listings?', 'wb-listora' ); ?></h3>
 				<p class="listora-pro-cta__description">
-					<?php esc_html_e( 'Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK — turn submissions into recurring revenue.', 'wb-listora' ); ?>
+					<?php esc_html_e( 'Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn submissions into recurring revenue.', 'wb-listora' ); ?>
 				</p>
 			</div>
 			<div class="listora-pro-cta__actions">

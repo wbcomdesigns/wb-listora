@@ -61,7 +61,7 @@ class CSV_Importer {
 			'tags'        => __( 'Tags', 'wb-listora' ),
 			'location'    => __( 'Location', 'wb-listora' ),
 			'image_url'   => __( 'Featured Image URL', 'wb-listora' ),
-			'_skip'       => __( '— Skip this column —', 'wb-listora' ),
+			'_skip'       => __( ' - Skip this column - ', 'wb-listora' ),
 		);
 
 		if ( $type_slug ) {

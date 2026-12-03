@@ -76,7 +76,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	public function get_collection_params() {
 		$params           = parent::get_collection_params();
 		$params['cursor'] = array(
-			'description' => __( 'Cursor pagination — last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC, in O(1) regardless of page depth.', 'wb-listora' ),
+			'description' => __( 'Cursor pagination - last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC, in O(1) regardless of page depth.', 'wb-listora' ),
 			'type'        => 'integer',
 			'minimum'     => 0,
 		);

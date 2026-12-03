@@ -1012,7 +1012,7 @@
 				saveBtn.appendChild( document.createTextNode( ' ' + __( 'Save Type', 'wb-listora' ) ) );
 				refreshIcons();
 				listoraToast( isAbortError( err )
-					? __( 'Network is slow — please try again.', 'wb-listora' )
+					? __( 'Network is slow - please try again.', 'wb-listora' )
 					: __( 'Network error. Please try again.', 'wb-listora' ), 'error' );
 			} );
 		} );

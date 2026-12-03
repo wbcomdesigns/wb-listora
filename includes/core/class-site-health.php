@@ -116,7 +116,7 @@ class Site_Health {
 		$result['label']          = __( 'WooCommerce charges in a different currency from the one your prices show', 'wb-listora' );
 		$result['description']    = '<p>' . sprintf(
 			/* translators: 1: product currency code, 2: WooCommerce currency code, 3: product name. */
-			esc_html__( '%3$s shows prices in %1$s. WooCommerce is set to %2$s, so anything bought through WooCommerce is charged in %2$s — a member can see one currency and be billed in another.', 'wb-listora' ),
+			esc_html__( '%3$s shows prices in %1$s. WooCommerce is set to %2$s, so anything bought through WooCommerce is charged in %2$s - a member can see one currency and be billed in another.', 'wb-listora' ),
 			'<code>' . esc_html( strtoupper( $site ) ) . '</code>',
 			'<code>' . esc_html( strtoupper( $store ) ) . '</code>',
 			esc_html( wb_listora_brand_name() )

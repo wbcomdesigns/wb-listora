@@ -66,7 +66,7 @@ class Reviews_Controller extends WP_REST_Controller {
 						'cursor'     => array(
 							'type'        => 'integer',
 							'minimum'     => 0,
-							'description' => __( 'Cursor pagination — last-seen review ID (only valid with sort=newest).', 'wb-listora' ),
+							'description' => __( 'Cursor pagination - last-seen review ID (only valid with sort=newest).', 'wb-listora' ),
 						),
 					),
 				),

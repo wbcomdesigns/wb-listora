@@ -138,7 +138,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 						'cursor'       => array(
 							'type'        => 'integer',
 							'minimum'     => 0,
-							'description' => __( 'Cursor pagination — last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC.', 'wb-listora' ),
+							'description' => __( 'Cursor pagination - last-seen listing ID. When present, results are returned with id < cursor ORDER BY id DESC.', 'wb-listora' ),
 						),
 					),
 				),
@@ -173,7 +173,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 						'cursor'   => array(
 							'type'        => 'integer',
 							'minimum'     => 0,
-							'description' => __( 'Cursor pagination — last-seen review ID for the written list.', 'wb-listora' ),
+							'description' => __( 'Cursor pagination - last-seen review ID for the written list.', 'wb-listora' ),
 						),
 					),
 				),

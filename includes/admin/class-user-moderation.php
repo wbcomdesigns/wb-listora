@@ -419,7 +419,7 @@ class User_Moderation {
 						<?php esc_html_e( 'Prevent this member from posting or editing content', 'wb-listora' ); ?>
 					</label>
 					<p class="description">
-						<?php esc_html_e( 'They can still sign in and browse. Existing reviews and listings stay published — remove those separately if you need to.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'They can still sign in and browse. Existing reviews and listings stay published - remove those separately if you need to.', 'wb-listora' ); ?>
 					</p>
 
 					<p style="margin-top:1em;">

@@ -139,7 +139,7 @@ class Import_Export_Tabs {
 						<span class="listora-impex__card-icon"><i data-lucide="file-up"></i></span>
 						<h4 class="listora-impex__card-title"><?php esc_html_e( 'Import Listings', 'wb-listora' ); ?></h4>
 					</div>
-					<p class="listora-impex__card-desc"><?php esc_html_e( 'Bulk-create listings from CSV. First row must be column headers. Large files import in the background — watch the progress bar below.', 'wb-listora' ); ?></p>
+					<p class="listora-impex__card-desc"><?php esc_html_e( 'Bulk-create listings from CSV. First row must be column headers. Large files import in the background - watch the progress bar below.', 'wb-listora' ); ?></p>
 					<div class="listora-impex__field">
 						<label for="listora-csv-import-type"><?php esc_html_e( 'Listing type', 'wb-listora' ); ?> <span class="listora-required">*</span></label>
 						<select id="listora-csv-import-type" required>

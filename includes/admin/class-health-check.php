@@ -535,7 +535,7 @@ class Health_Check {
 				'state'       => self::STATE_PASS,
 				'description' => sprintf(
 					/* translators: 1: PHP version, 2: minimum PHP version */
-					__( 'Running PHP %1$s — meets the %2$s minimum.', 'wb-listora' ),
+					__( 'Running PHP %1$s - meets the %2$s minimum.', 'wb-listora' ),
 					$version,
 					WB_LISTORA_MIN_PHP
 				),
@@ -547,7 +547,7 @@ class Health_Check {
 			'state'       => self::STATE_FAIL,
 			'description' => sprintf(
 				/* translators: 1: PHP version, 2: product name, 3: minimum PHP version */
-				__( 'PHP %1$s detected — %2$s requires %3$s or newer. Ask your host to upgrade.', 'wb-listora' ),
+				__( 'PHP %1$s detected - %2$s requires %3$s or newer. Ask your host to upgrade.', 'wb-listora' ),
 				$version,
 				wb_listora_brand_name(),
 				WB_LISTORA_MIN_PHP
@@ -571,7 +571,7 @@ class Health_Check {
 				'state'       => self::STATE_PASS,
 				'description' => sprintf(
 					/* translators: %s: memory limit */
-					__( 'PHP memory_limit = %s — comfortably above the 128M minimum.', 'wb-listora' ),
+					__( 'PHP memory_limit = %s - comfortably above the 128M minimum.', 'wb-listora' ),
 					$raw
 				),
 			);

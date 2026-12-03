@@ -47,11 +47,11 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				'website'          => __( 'Public site or booking URL. Opens in a new tab.', 'wb-listora' ),
 				'business_hours'   => __( "Customers see an 'Open now' badge based on these hours, in the listing's time zone.", 'wb-listora' ),
 				'price_range'      => __( 'Helps customers filter by budget.', 'wb-listora' ),
-				'year_established' => __( 'Optional — adds a credibility signal customers value.', 'wb-listora' ),
+				'year_established' => __( 'Optional - adds a credibility signal customers value.', 'wb-listora' ),
 				'social_links'     => __( 'Add the profile URLs for each platform you use.', 'wb-listora' ),
 				'gallery'          => __( 'Up to 20 photos (JPG, PNG, WebP). The first image becomes the listing cover.', 'wb-listora' ),
 				'capacity'         => __( 'Maximum group size. Shown in search filters.', 'wb-listora' ),
-				'cuisine'          => __( 'Pick all that apply — customers search by cuisine.', 'wb-listora' ),
+				'cuisine'          => __( 'Pick all that apply - customers search by cuisine.', 'wb-listora' ),
 				'amenities'        => __( 'Tick every amenity the listing offers. Each one is a search facet.', 'wb-listora' ),
 				'features'         => __( 'Tick every feature this listing offers. Each one is a search facet.', 'wb-listora' ),
 				'bedrooms'         => __( 'Used by the search filters.', 'wb-listora' ),
@@ -59,7 +59,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				'square_feet'      => __( 'Total area. Used by the search filters.', 'wb-listora' ),
 				'event_start'      => __( 'When the event begins. Shown on the listing detail page.', 'wb-listora' ),
 				'event_end'        => __( 'When the event finishes. Calendar uses this for spans.', 'wb-listora' ),
-				'job_type'         => __( 'Full-time, part-time, contract — used as a search filter.', 'wb-listora' ),
+				'job_type'         => __( 'Full-time, part-time, contract - used as a search filter.', 'wb-listora' ),
 				'salary'           => __( 'Optional but improves applicant signal.', 'wb-listora' ),
 			);
 

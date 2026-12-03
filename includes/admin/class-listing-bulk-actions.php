@@ -113,7 +113,7 @@ class Listing_Bulk_Actions {
 				<label class="inline-edit-group">
 					<span class="title"><?php esc_html_e( 'Listing Type', 'wb-listora' ); ?></span>
 					<select name="<?php echo esc_attr( self::TYPE_REQUEST_KEY ); ?>">
-						<option value=""><?php esc_html_e( '— No Change —', 'wb-listora' ); ?></option>
+						<option value=""><?php esc_html_e( ' - No Change - ', 'wb-listora' ); ?></option>
 						<?php foreach ( $types as $type ) : ?>
 							<option value="<?php echo esc_attr( $type->get_slug() ); ?>">
 								<?php echo esc_html( $type->get_name() ); ?>

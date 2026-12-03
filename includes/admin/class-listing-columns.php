@@ -357,7 +357,7 @@ class Listing_Columns {
 						esc_attr(
 							sprintf(
 								/* translators: %s: number of views. */
-								_n( '%s view — open the listing', '%s views — open the listing', $views, 'wb-listora' ),
+								_n( '%s view - open the listing', '%s views - open the listing', $views, 'wb-listora' ),
 								number_format_i18n( $views )
 							)
 						),
@@ -423,14 +423,14 @@ class Listing_Columns {
 						esc_attr(
 							sprintf(
 								/* translators: %d: number of reports. */
-								_n( '%d report — click to review', '%d reports — click to review', $listora_report_count, 'wb-listora' ),
+								_n( '%d report - click to review', '%d reports - click to review', $listora_report_count, 'wb-listora' ),
 								$listora_report_count
 							)
 						),
 						(int) $listora_report_count
 					);
 				} else {
-					echo '<span class="listora-listing-col__placeholder">—</span>';
+					echo '<span class="listora-listing-col__placeholder"> - </span>';
 				}
 				break;
 

@@ -204,7 +204,7 @@ class Credits_Settings_Tab {
 								<tr><td><code>gateway</code></td><td><?php esc_html_e( 'recommended', 'wb-listora' ); ?></td><td><code>stripe</code>, <code>paypal</code>, <code>woocommerce</code>, <?php esc_html_e( 'or your own slug.', 'wb-listora' ); ?></td></tr>
 								<tr><td><code>plan_slug</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'If set, also assigns the matching Pricing Plan + applies its featured/duration perks.', 'wb-listora' ); ?></td></tr>
 								<tr><td><code>event</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Defaults to `payment.completed`. Used in audit-log entries.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>timestamp</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header — handy for providers that strip custom headers.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>timestamp</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header - handy for providers that strip custom headers.', 'wb-listora' ); ?></td></tr>
 							</tbody>
 						</table>
 
@@ -212,7 +212,7 @@ class Credits_Settings_Tab {
 						<ol>
 							<li><?php esc_html_e( 'Stripe Dashboard → Developers → Webhooks → Add endpoint.', 'wb-listora' ); ?></li>
 							<li><?php esc_html_e( 'Paste the Webhook URL above; subscribe to event `checkout.session.completed` (or `payment_intent.succeeded` if you use raw PaymentIntents).', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read that header — you need a tiny relay (Cloudflare Worker, custom mu-plugin, or Pipedream) that re-signs Stripe\'s payload as `<timestamp>.<body>` with the Listora secret and POSTs here. A 20-line example lives in `docs/integrations/stripe-relay.md`.', 'wb-listora' ); ?></li>
+							<li><?php esc_html_e( 'Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or Pipedream) that re-signs Stripe\'s payload as `<timestamp>.<body>` with the Listora secret and POSTs here. A 20-line example lives in `docs/integrations/stripe-relay.md`.', 'wb-listora' ); ?></li>
 							<li><?php esc_html_e( 'In the relay, map Stripe fields → Listora fields:', 'wb-listora' ); ?> <code>customer_email → user_email</code>, <code>amount_total/100 → amount</code>, <code>payment_intent → transaction_id</code>, <code>"stripe" → gateway</code>.</li>
 						</ol>
 
@@ -240,7 +240,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 	-H "X-Listora-Timestamp: $TS" \
 	-H "X-Listora-Signature: $SIG" \
 	-d "$BODY"</code></pre>
-						<p class="description"><?php esc_html_e( 'Expected response: HTTP 200 with `{"success":true,"credits_added":10,...}`. Errors return a JSON body with `code` and `message` — check the Audit Log (Listora → Audit Log) for rejection reasons.', 'wb-listora' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Expected response: HTTP 200 with `{"success":true,"credits_added":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora → Audit Log) for rejection reasons.', 'wb-listora' ); ?></p>
 					</div>
 				</details>
 			</section>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WB Listora
  * Plugin URI:  https://wbcomdesigns.com/downloads/listora/
- * Description: The complete WordPress directory plugin. Create any type of listing directory — business, restaurant, hotel, real estate, jobs, events, and more.
+ * Description: The complete WordPress directory plugin. Create any type of listing directory - business, restaurant, hotel, real estate, jobs, events, and more.
  * Version:     2.1.2
  * Requires at least: 6.9
  * Requires PHP: 8.1

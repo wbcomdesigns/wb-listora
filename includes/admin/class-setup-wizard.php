@@ -746,8 +746,8 @@ class Setup_Wizard {
 			<?php
 			echo esc_html(
 				$all_exist
-					? __( 'Each one comes with the right blocks already in place — open them in the block editor any time to change the copy and layout.', 'wb-listora' )
-					: __( 'Anything missing below is created when you continue. Each page comes with the right blocks already in place — open them in the block editor any time to change the copy and layout.', 'wb-listora' )
+					? __( 'Each one comes with the right blocks already in place - open them in the block editor any time to change the copy and layout.', 'wb-listora' )
+					: __( 'Anything missing below is created when you continue. Each page comes with the right blocks already in place - open them in the block editor any time to change the copy and layout.', 'wb-listora' )
 			);
 			?>
 		</p>
@@ -958,7 +958,7 @@ class Setup_Wizard {
 			<label class="listora-wizard__option-card">
 				<input type="radio" name="import_demo" value="0" />
 				<div>
-					<span class="listora-wizard__option-card__desc"><?php esc_html_e( 'Skip demo content — I will add my own listings', 'wb-listora' ); ?></span>
+					<span class="listora-wizard__option-card__desc"><?php esc_html_e( 'Skip demo content - I will add my own listings', 'wb-listora' ); ?></span>
 				</div>
 			</label>
 		</div>

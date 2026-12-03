@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="listora-submission__duplicate-review" data-step="duplicate-review" hidden>
 	<h2 class="listora-submission__duplicate-review-heading">
-		<?php esc_html_e( 'We found similar listings — is yours different?', 'wb-listora' ); ?>
+		<?php esc_html_e( 'We found similar listings - is yours different?', 'wb-listora' ); ?>
 	</h2>
 	<p class="listora-submission__duplicate-review-intro">
 		<?php esc_html_e( 'These existing listings look similar to what you entered. Please review them before submitting.', 'wb-listora' ); ?>
@@ -43,7 +43,7 @@ defined( 'ABSPATH' ) || exit;
 		<label class="listora-submission__label">
 			<?php esc_html_e( 'Briefly explain how it\'s different', 'wb-listora' ); ?>
 			<span class="listora-submission__field-hint">
-				<?php esc_html_e( '(helps our review team — at least 20 characters)', 'wb-listora' ); ?>
+				<?php esc_html_e( '(helps our review team - at least 20 characters)', 'wb-listora' ); ?>
 			</span>
 		</label>
 		<textarea
@@ -60,7 +60,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<div class="listora-submission__duplicate-review-actions">
 		<button type="button" class="listora-btn listora-btn--secondary listora-submission__duplicate-cancel">
-			<?php esc_html_e( 'Cancel — change my listing', 'wb-listora' ); ?>
+			<?php esc_html_e( 'Cancel - change my listing', 'wb-listora' ); ?>
 		</button>
 		<button type="button" class="listora-btn listora-btn--primary listora-submission__duplicate-submit-anyway">
 			<?php esc_html_e( 'Submit anyway', 'wb-listora' ); ?>

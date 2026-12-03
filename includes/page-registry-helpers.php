@@ -331,7 +331,7 @@ add_action(
 				'owner'           => 'free',
 				'menu_candidate'  => true,
 				'role'            => 'frontend',
-				'description'     => __( 'Public directory landing page — search, map, and listing grid.', 'wb-listora' ),
+				'description'     => __( 'Public directory landing page - search, map, and listing grid.', 'wb-listora' ),
 			)
 		);
 
@@ -361,7 +361,7 @@ add_action(
 				'owner'           => 'free',
 				'menu_candidate'  => true,
 				'role'            => 'frontend',
-				'description'     => __( 'Logged-in user dashboard — listings, reviews, favorites, credits, and profile tabs.', 'wb-listora' ),
+				'description'     => __( 'Logged-in user dashboard - listings, reviews, favorites, credits, and profile tabs.', 'wb-listora' ),
 			)
 		);
 

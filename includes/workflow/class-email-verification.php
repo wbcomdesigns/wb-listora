@@ -367,7 +367,7 @@ class Email_Verification {
 		if ( is_wp_error( $confirmed ) ) {
 			$pages = array(
 				'not_found'     => array( 'invalid', __( 'Verification link is invalid', 'wb-listora' ), __( 'We could not find the listing this link refers to.', 'wb-listora' ) ),
-				'not_pending'   => array( 'already', __( 'This listing is already verified', 'wb-listora' ), __( 'No further action needed — your email was confirmed earlier.', 'wb-listora' ) ),
+				'not_pending'   => array( 'already', __( 'This listing is already verified', 'wb-listora' ), __( 'No further action needed - your email was confirmed earlier.', 'wb-listora' ) ),
 				'expired'       => array( 'expired', __( 'This verification link has expired', 'wb-listora' ), __( 'Use the button below to send yourself a fresh verification email.', 'wb-listora' ) ),
 				'invalid_token' => array( 'invalid', __( 'Verification link is invalid', 'wb-listora' ), __( 'The token in this link does not match. Request a fresh email below.', 'wb-listora' ) ),
 				'update_failed' => array( 'invalid', __( 'Could not verify your email', 'wb-listora' ), $confirmed->get_error_message() ),
@@ -388,7 +388,7 @@ class Email_Verification {
 			$title   = __( 'Your listing is live', 'wb-listora' );
 			$message = __( 'Thanks for verifying your email. Your listing has been published.', 'wb-listora' );
 		} else {
-			$title   = __( 'Email verified — your listing is being reviewed', 'wb-listora' );
+			$title   = __( 'Email verified - your listing is being reviewed', 'wb-listora' );
 			$message = __( 'Thanks for verifying your email. Our team will review and publish your listing shortly.', 'wb-listora' );
 		}
 

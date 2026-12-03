@@ -385,7 +385,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<div class="listora-dashboard__paused-head">
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>
 						<strong class="listora-dashboard__paused-title">
-							<?php esc_html_e( 'Paused — credits needed to activate', 'wb-listora' ); ?>
+							<?php esc_html_e( 'Paused - credits needed to activate', 'wb-listora' ); ?>
 						</strong>
 					</div>
 					<?php if ( $pending_plan_name && $pending_plan_cost > 0 ) : ?>
@@ -393,7 +393,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php
 						printf(
 							/* translators: 1: plan name, 2: plan cost in credits */
-							esc_html__( 'Plan: %1$s — costs %2$s credits to activate.', 'wb-listora' ),
+							esc_html__( 'Plan: %1$s - costs %2$s credits to activate.', 'wb-listora' ),
 							'<strong>' . esc_html( $pending_plan_name ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 							'<strong>' . esc_html( number_format_i18n( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 						);
@@ -414,11 +414,11 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					</div>
 					<?php if ( $plan_missing ) : ?>
 					<p class="listora-dashboard__paused-explainer listora-dashboard__paused-explainer--blocked">
-						<?php esc_html_e( 'The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner — buying credits will not resolve this.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner - buying credits will not resolve this.', 'wb-listora' ); ?>
 					</p>
 					<?php elseif ( $can_activate_now ) : ?>
 					<p class="listora-dashboard__paused-explainer">
-						<?php esc_html_e( 'You already have enough credits for this plan. Activate it now — no further payment is needed.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'You already have enough credits for this plan. Activate it now - no further payment is needed.', 'wb-listora' ); ?>
 					</p>
 					<button
 						type="button"
@@ -429,7 +429,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					</button>
 					<?php else : ?>
 					<p class="listora-dashboard__paused-explainer">
-						<?php esc_html_e( 'Top up credits and this listing activates automatically — no further action needed. There is no separate payment for plans; credits are the only currency.', 'wb-listora' ); ?>
+						<?php esc_html_e( 'Top up credits and this listing activates automatically - no further action needed. There is no separate payment for plans; credits are the only currency.', 'wb-listora' ); ?>
 					</p>
 					<?php endif; ?>
 					<?php if ( ! empty( $show_credits ) && ! $plan_missing && ! $can_activate_now ) : ?>

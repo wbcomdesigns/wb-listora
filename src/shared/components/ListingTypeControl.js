@@ -54,7 +54,7 @@ export default function ListingTypeControl( {
 		return (
 			<TextControl
 				label={ label }
-				help={ __( 'Could not load your listing types, so enter the slug by hand — for example "restaurant".', 'wb-listora' ) }
+				help={ __( 'Could not load your listing types, so enter the slug by hand - for example "restaurant".', 'wb-listora' ) }
 				value={ value }
 				onChange={ onChange }
 				__nextHasNoMarginBottom

@@ -1399,7 +1399,7 @@ class Admin {
 			echo '<h2 class="listora-welcome-banner__title">';
 			printf(
 				/* translators: %s: user display name */
-				esc_html__( 'Welcome, %s — your directory is live.', 'wb-listora' ),
+				esc_html__( 'Welcome, %s - your directory is live.', 'wb-listora' ),
 				esc_html( $current_user->display_name )
 			);
 			echo '</h2>';

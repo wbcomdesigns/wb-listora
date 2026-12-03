@@ -184,7 +184,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				</span>
 			<?php elseif ( 'cancel' === $purchase_status ) : ?>
 				<strong><?php esc_html_e( 'Checkout canceled.', 'wb-listora' ); ?></strong>
-				<?php esc_html_e( 'No charge was made — pick a pack below to try again.', 'wb-listora' ); ?>
+				<?php esc_html_e( 'No charge was made - pick a pack below to try again.', 'wb-listora' ); ?>
 			<?php else : // error ?>
 				<strong><?php esc_html_e( 'We couldn\'t process your purchase.', 'wb-listora' ); ?></strong>
 				<?php esc_html_e( 'Please try again or contact support if the issue persists.', 'wb-listora' ); ?>
@@ -244,7 +244,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					<?php
 					printf(
 						/* translators: %d: low credit threshold value. */
-						esc_html__( 'Low balance — top up soon (threshold: %d).', 'wb-listora' ),
+						esc_html__( 'Low balance - top up soon (threshold: %d).', 'wb-listora' ),
 						(int) $credit_threshold
 					);
 					?>

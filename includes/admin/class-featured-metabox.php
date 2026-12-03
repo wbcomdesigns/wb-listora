@@ -107,7 +107,7 @@ class Featured_Metabox {
 			</p>
 		<?php elseif ( $is_featured ) : ?>
 			<p class="wb-listora-featured-metabox__until">
-				<em><?php esc_html_e( 'Permanent — no expiration set.', 'wb-listora' ); ?></em>
+				<em><?php esc_html_e( 'Permanent - no expiration set.', 'wb-listora' ); ?></em>
 			</p>
 		<?php endif; ?>
 		<?php
