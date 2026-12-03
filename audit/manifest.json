@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.0.0",
+    "version": "2.1.3",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -32,7 +32,7 @@
     "rest_namespace": "listora/v1",
     "table_prefix": "listora_",
     "meta_prefix": "_listora_",
-    "min_php": "7.4",
+    "min_php": "8.1",
     "min_wp": "6.9",
     "notes": [
       "1.6.0 delta (targeted, agent-enumerated): +3 fired hooks (wb_listora_require_terms_acceptance, wb_listora_before/after_related_listings). +3 public template helpers: wb_listora_render_icon(), wb_listora_get_icon_choices(), wb_listora_get_review_criteria(). +1 public static Lucide_Icons::get_names(). +1 post meta _listora_terms_accepted (written by submit_listing). Search args gain 'tags' (REST arg on /search, consumed by Search_Engine::filter_taxonomies and wb_listora_search_args_from_url). Facets gain a 'tag' group. wb_listora_get_listing_cards() featured_image gains medium_large + thumbnail keys and 'medium' now means WP's 300px medium. Card payload gains 'tags'. .listora-tag-badge promoted from blocks/listing-detail/style.css to src/components/badge.css (shared: listing-detail + listing-card).",
@@ -8691,6 +8691,22 @@
   "generated_at": "2026-09-30",
   "hooks_fired_count": 416,
   "static_utilities": [
+    {
+      "class": "(global) time helpers",
+      "entry": "wb_listora_date_label(), wb_listora_wall_date(), wb_listora_display_timezone(), wb_listora_site_date(), wb_listora_datetime_format()",
+      "purpose": "2.1.3: every shown time goes through these. Wall dates (typed local dates and hours) are never converted. Filter wb_listora_display_timezone."
+    },
+    {
+      "class": "(global) includes/query-helpers.php",
+      "entry": "wb_listora_setup_prompt_pending()",
+      "purpose": "2.1.3: true while setup is not finished; Pro holds its own start-up notices on it.",
+      "consumers": "Pro Setup_Wizard, Feature_Manager::license_notice_waits()"
+    },
+    {
+      "class": "(global) 2.1.3 helpers",
+      "entry": "wb_listora_public_rating(), wb_listora_email_preferences_url()",
+      "purpose": "Rating shown only for types with reviews on; one link to the dashboard email notification settings."
+    },
     {
       "class": "WBListora\\Rate_Limiter",
       "entry": "::check( $action )",

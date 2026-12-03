@@ -44,7 +44,7 @@ Simpler listing pages and dashboard, new owner tools, and a security fix for who
 
 * New      - Pricing plans can limit photos, description length and which fields a listing shows.
 * New      - Owners get a weekly summary email about their listings. On by default; quiet weeks are skipped.
-* New      - Listing owners can reply to contact messages from their dashboard, and admins from wp-admin.
+* New      - Listing owners can reply to contact messages from their dashboard, and admins from wp-admin. The sender gets the reply by email and can answer the writer directly; member replies pass the anti-spam check.
 * New      - The dashboard has a "Get more reviews" card with a review link, Copy and a printable QR code.
 * New      - Settings let the owner choose what a listing is called, for example Business and Businesses.
 * New      - Conditional fields: a field can show only for chosen categories or answers.
@@ -60,6 +60,7 @@ Simpler listing pages and dashboard, new owner tools, and a security fix for who
 * Improve  - Any logged-in member can add listings until the owner narrows the roles.
 * Improve  - Imports keep incomplete listings as drafts and say why.
 * Improve  - Admin screens share one header, accent and button size.
+* Improve  - A new site shows one start-up message at a time, and the review-your-pages notice is gone.
 * Improve  - All ten bundled languages are fully translated.
 * Fix      - Product listings publish a complete offer in structured data, with the currency.
 * Fix      - Ratings no longer show for listing types with reviews turned off.
@@ -67,6 +68,7 @@ Simpler listing pages and dashboard, new owner tools, and a security fix for who
 * Fix      - Required fields of a listing type are enforced when a listing is saved.
 * Fix      - Deleting a listing removes only its own uploads, never a file used elsewhere.
 * Fix      - Signing in from an email link returns to the linked dashboard tab.
+* Fix      - The menu suggestion no longer offers pages already linked by a custom link or set as the front page.
 * Fix      - "Featured until" is stored and shown at the right moment on sites outside UTC; existing values are converted on update.
 * Fix      - Dates follow one timezone rule across pages, emails and admin screens.
 * Security - Moderators and Editors can no longer delete other members' listings through the REST API. Grant `delete_others_listora_listings` to a role that should.
