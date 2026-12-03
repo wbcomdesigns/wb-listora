@@ -143,6 +143,8 @@ if ( ! function_exists( 'wb_listora_get_registered_pages' ) ) {
  *
  * @since 1.0.0
  * @return void
+ *
+ * @deprecated 2.1.3 The "review your pages" notice is no longer shown.
  */
 function wb_listora_mark_pages_review_pending(): void {
 	set_transient( 'wb_listora_pages_review_pending', '1', 7 * DAY_IN_SECONDS );
@@ -158,6 +160,8 @@ function wb_listora_mark_pages_review_pending(): void {
  *
  * @since 1.0.0
  * @return bool
+ *
+ * @deprecated 2.1.3 The "review your pages" notice is no longer shown.
  */
 function wb_listora_should_show_pages_review_notice(): bool {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -213,7 +217,6 @@ function wb_listora_enqueue_pages_review_notice_script(): void {
 		true
 	);
 }
-add_action( 'admin_enqueue_scripts', 'wb_listora_enqueue_pages_review_notice_script' );
 
 function wb_listora_render_pages_review_notice(): void {
 	if ( ! wb_listora_should_show_pages_review_notice() ) {
@@ -260,7 +263,8 @@ function wb_listora_render_pages_review_notice(): void {
 	// assets/js/admin/pages-review-notice.js (enqueued above) wires it to the
 	// same nonce'd endpoint as the "Dismiss" link so it actually persists.
 }
-add_action( 'admin_notices', 'wb_listora_render_pages_review_notice' );
+// Not hooked since 2.1.3: the setup wizard and Settings > General > Pages cover it, and
+// it called a site "set up" beside the notice asking to run setup.
 
 /**
  * Handle "Dismiss" link on the review-pages notice.

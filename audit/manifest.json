@@ -5591,7 +5591,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/page-registry-helpers.php:430",
+      "where": "includes/page-registry-helpers.php:434",
       "purpose": "Extension hook fired after Free registers its 3 canonical pages — consumers (Pro / themes) hook here and call wb_listora_register_page() instead of touching Page_Registry::register directly. Closes architecture invariant INV-3.",
       "consumed_by": [
         {
@@ -6812,7 +6812,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/query-helpers.php:295",
+      "where": "includes/query-helpers.php:309",
       "purpose": "Hook for extension",
       "consumed_by": []
     },

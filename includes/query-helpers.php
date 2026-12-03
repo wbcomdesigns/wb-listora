@@ -46,6 +46,20 @@ function wb_listora_email_preferences_url(): string {
 }
 
 /**
+ * Whether the current user is still being asked to run Listora's setup. Other
+ * start-up notices wait while this is true, so an owner reads one at a time.
+ *
+ * @since 2.1.3
+ *
+ * @return bool
+ */
+function wb_listora_setup_prompt_pending(): bool {
+	return current_user_can( 'manage_listora_settings' )
+		&& ! wb_listora_is_setup_complete()
+		&& ! get_user_meta( get_current_user_id(), \WBListora\Admin\Activation_Redirect::USER_DISMISS, true );
+}
+
+/**
  * Count one hit against a rate-limited action (Free's limiter, for add-ons).
  *
  * Actions and their caps live in Rate_Limiter::DEFAULTS; tune them with
