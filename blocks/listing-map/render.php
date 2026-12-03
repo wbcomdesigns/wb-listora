@@ -153,7 +153,7 @@ foreach ( $marker_rows as $row ) {
 		'typeName' => $type_obj ? $type_obj->get_name() : '',
 		'color'    => $type_obj ? $type_obj->get_color() : '#0073aa',
 		'icon'     => $type_obj ? $type_obj->get_icon() : '',
-		'rating'   => (float) $row['avg_rating'],
+		'rating'   => wb_listora_public_rating( $listing_id, (float) $row['avg_rating'], 0 )['average'],
 		'featured' => (bool) $row['is_featured'],
 		'url'      => get_permalink( $listing_id ),
 		'image'    => $thumbnail_url ? $thumbnail_url : '',

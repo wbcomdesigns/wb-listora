@@ -63,6 +63,13 @@ class Rate_Limiter {
 			'ip_max'      => 10,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),
+		// Member photo uploads: well above a full gallery, low enough that one account cannot fill the disk.
+		'media_upload'        => array(
+			'user_max'    => 200,
+			'user_window' => HOUR_IN_SECONDS,
+			'ip_max'      => 300,
+			'ip_window'   => HOUR_IN_SECONDS,
+		),
 		'review_create'       => array(
 			'user_max'    => 30,
 			'user_window' => HOUR_IN_SECONDS,

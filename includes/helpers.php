@@ -1080,17 +1080,19 @@ if ( ! function_exists( 'wb_listora_event_label' ) ) {
 	}
 }
 
-/**
- * Listings favourited most since a date: totals only, for analytics.
- *
- * @since 2.0.0
- *
- * @param string $since_gmt UTC datetime or date.
- * @param int    $limit     Rows to return.
- * @return array<int, array{listing_id: int, title: string, count: int}>
- */
-function wb_listora_most_favorited( string $since_gmt, int $limit = 10 ): array {
-	return \WBListora\Core\Listing_Data::most_favorited( $since_gmt, $limit );
+if ( ! function_exists( 'wb_listora_most_favorited' ) ) {
+	/**
+	 * Listings favourited most since a date: totals only, for analytics.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param string $since_gmt UTC datetime or date.
+	 * @param int    $limit     Rows to return.
+	 * @return array<int, array{listing_id: int, title: string, count: int}>
+	 */
+	function wb_listora_most_favorited( string $since_gmt, int $limit = 10 ): array {
+		return \WBListora\Core\Listing_Data::most_favorited( $since_gmt, $limit );
+	}
 }
 
 /**
@@ -1117,40 +1119,44 @@ function wb_listora_favorite_counts( array $listing_ids ): array {
 	return \WBListora\Core\Listing_Data::get_favorite_counts( $listing_ids );
 }
 
-/**
- * Handle a contact-form message: the one send path, for any route that accepts one.
- *
- * @since 2.0.0
- *
- * @param \WP_REST_Request $request Request with id, name, email, phone, message, hp.
- * @return \WP_REST_Response|\WP_Error
- */
-function wb_listora_submit_contact_message( \WP_REST_Request $request ) {
-	return \WBListora\Contact_Form::handle_submit( $request );
-}
-
-/**
- * Whether listings expire after their plan's or type's duration.
- *
- * Off on a free directory, so listings stay up until removed. An add-on
- * that sells listing time turns it on through the filter while it is
- * active; turning that off returns to the owner's setting and leaves
- * expiry dates already written alone. Listings with an end date (events,
- * job deadlines) end on that date either way.
- *
- * @since 2.0.0
- *
- * @return bool
- */
-function wb_listora_expiration_enabled(): bool {
+if ( ! function_exists( 'wb_listora_submit_contact_message' ) ) {
 	/**
-	 * Filter whether listing expiration is on.
+	 * Handle a contact-form message: the one send path, for any route that accepts one.
 	 *
 	 * @since 2.0.0
 	 *
-	 * @param bool $enabled The Settings > General value.
+	 * @param \WP_REST_Request $request Request with id, name, email, phone, message, hp.
+	 * @return \WP_REST_Response|\WP_Error
 	 */
-	return (bool) apply_filters( 'wb_listora_expiration_enabled', (bool) wb_listora_get_setting( 'enable_expiration', false ) );
+	function wb_listora_submit_contact_message( \WP_REST_Request $request ) {
+		return \WBListora\Contact_Form::handle_submit( $request );
+	}
+}
+
+if ( ! function_exists( 'wb_listora_expiration_enabled' ) ) {
+	/**
+	 * Whether listings expire after their plan's or type's duration.
+	 *
+	 * Off on a free directory, so listings stay up until removed. An add-on
+	 * that sells listing time turns it on through the filter while it is
+	 * active; turning that off returns to the owner's setting and leaves
+	 * expiry dates already written alone. Listings with an end date (events,
+	 * job deadlines) end on that date either way.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @return bool
+	 */
+	function wb_listora_expiration_enabled(): bool {
+		/**
+		 * Filter whether listing expiration is on.
+		 *
+		 * @since 2.0.0
+		 *
+		 * @param bool $enabled The Settings > General value.
+		 */
+		return (bool) apply_filters( 'wb_listora_expiration_enabled', (bool) wb_listora_get_setting( 'enable_expiration', false ) );
+	}
 }
 
 if ( ! function_exists( 'wb_listora_brand_name' ) ) {

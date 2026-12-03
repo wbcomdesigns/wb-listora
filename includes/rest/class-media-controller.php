@@ -93,6 +93,11 @@ class Media_Controller extends WP_REST_Controller {
 	 * @return \WP_REST_Response|WP_Error
 	 */
 	public function upload( $request ) {
+		$limit = \WBListora\Rate_Limiter::check( 'media_upload' );
+		if ( is_wp_error( $limit ) ) {
+			return $limit;
+		}
+
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';

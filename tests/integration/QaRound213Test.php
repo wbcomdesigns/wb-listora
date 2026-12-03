@@ -1,0 +1,66 @@
+<?php
+/**
+ * Ratings hidden for types with reviews off, a limit on photo uploads, released helpers that a
+ * site may already define, and theme excerpts that obey a plan's description length.
+ *
+ * @package WBListora\Tests
+ */
+
+/**
+ * @group listora
+ */
+class QaRound213Test extends WP_UnitTestCase {
+
+	public function test_a_rating_is_empty_when_reviews_are_off() {
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		$this->assertSame( 4.5, wb_listora_public_rating( $id, 4.5, 2 )['average'] );
+
+		add_filter( 'wb_listora_feature_reviews_enabled', '__return_false' );
+		$this->assertSame(
+			array(
+				'average' => 0.0,
+				'count'   => 0,
+			),
+			wb_listora_public_rating( $id, 4.5, 2 )
+		);
+		remove_filter( 'wb_listora_feature_reviews_enabled', '__return_false' );
+	}
+
+	public function test_photo_uploads_are_rate_limited() {
+		$one = static function ( $config, $action ) {
+			return 'media_upload' === $action ? array_merge( $config, array( 'user_max' => 1, 'ip_max' => 0 ) ) : $config;
+		};
+		add_filter( 'wb_listora_rate_limit_config', $one, 10, 2 );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+
+		$request = new WP_REST_Request( 'POST', '/listora/v1/media' );
+		$this->assertSame( 400, rest_do_request( $request )->get_status(), 'The first call reaches the file check.' );
+		$this->assertSame( 429, rest_do_request( $request )->get_status() );
+		remove_filter( 'wb_listora_rate_limit_config', $one, 10 );
+	}
+
+	public function test_released_helpers_stay_overridable() {
+		$source = file_get_contents( WB_LISTORA_PLUGIN_DIR . 'includes/helpers.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local source file.
+		foreach ( array( 'wb_listora_most_favorited', 'wb_listora_submit_contact_message', 'wb_listora_expiration_enabled' ) as $name ) {
+			$this->assertStringContainsString( "if ( ! function_exists( '{$name}' ) ) {", $source );
+		}
+	}
+
+	public function test_a_theme_excerpt_obeys_the_plan_description_length() {
+		$limit = static function ( $e ) {
+			$e['max_description'] = 20;
+			return $e;
+		};
+		add_filter( 'wb_listora_plan_entitlements', $limit );
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'listora_listing',
+				'post_excerpt' => str_repeat( 'word ', 30 ),
+			)
+		);
+		update_post_meta( $id, '_listora_plan_id', 987 );
+
+		$this->assertLessThanOrEqual( 21, mb_strlen( get_the_excerpt( $id ) ) );
+		remove_filter( 'wb_listora_plan_entitlements', $limit );
+	}
+}

@@ -48,6 +48,19 @@ class Entitlements {
 		add_filter( 'rest_prepare_listora_listing', array( __CLASS__, 'filter_rest' ), 10, 2 );
 		add_filter( 'the_content_feed', array( __CLASS__, 'filter_feed_content' ) );
 		add_filter( 'the_excerpt_rss', array( __CLASS__, 'filter_feed_excerpt' ) );
+		// A theme's archive or search results print the excerpt directly.
+		add_filter( 'get_the_excerpt', array( __CLASS__, 'filter_theme_excerpt' ), 20, 2 );
+	}
+
+	/**
+	 * A listing's excerpt cut at its plan's description length.
+	 *
+	 * @param string        $excerpt Excerpt.
+	 * @param \WP_Post|null $post    Post.
+	 * @return string
+	 */
+	public static function filter_theme_excerpt( $excerpt, $post = null ) {
+		return $post && 'listora_listing' === $post->post_type ? self::excerpt( (int) $post->ID, (string) $excerpt ) : $excerpt;
 	}
 
 	/**

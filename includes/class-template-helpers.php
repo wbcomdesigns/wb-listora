@@ -1201,6 +1201,14 @@ if ( ! function_exists( 'wb_listora_card_index_row' ) ) {
 			return $cache[ $post_id ];
 		}
 
+		// A listing whose type has reviews off shows no rating anywhere.
+		if ( ! wb_listora_listing_reviews_enabled( $post_id ) ) {
+			return array(
+				'avg_rating'   => 0.0,
+				'review_count' => 0,
+			);
+		}
+
 		if ( ! array_key_exists( $post_id, $cache ) ) {
 			$map               = \WBListora\Search\Search_Indexer::get_index_rows_for_ids( array( $post_id ) );
 			$cache[ $post_id ] = $map[ $post_id ] ?? array(
@@ -1692,10 +1700,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				// One canonical shape across endpoints — see Image_Schema. This
 				// builder omitted `large`, which the detail builder returned.
 				'featured_image'    => \WBListora\Core\Image_Schema::for_attachment( $thumb_id ),
-				'rating'            => array(
-					'average' => round( (float) $index['avg_rating'], 1 ),
-					'count'   => (int) $index['review_count'],
-				),
+				'rating'            => wb_listora_public_rating( (int) $listing_id, (float) $index['avg_rating'], (int) $index['review_count'] ),
 				'listing_type'      => $type,
 				'listing_type_name' => $type_object ? $type_object->get_name() : '',
 				'is_featured'       => (bool) $index['is_featured'],

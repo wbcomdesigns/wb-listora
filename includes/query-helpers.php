@@ -9,6 +9,24 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * A listing's rating as it may be shown: nothing when its type has reviews off.
+ *
+ * @since 2.1.3
+ *
+ * @param int   $listing_id Listing ID.
+ * @param float $average    Stored average.
+ * @param int   $count      Stored review count.
+ * @return array{average: float, count: int}
+ */
+function wb_listora_public_rating( int $listing_id, float $average, int $count ): array {
+	$on = wb_listora_listing_reviews_enabled( $listing_id );
+	return array(
+		'average' => $on ? round( $average, 1 ) : 0.0,
+		'count'   => $on ? $count : 0,
+	);
+}
+
+/**
  * Count one hit against a rate-limited action (Free's limiter, for add-ons).
  *
  * Actions and their caps live in Rate_Limiter::DEFAULTS; tune them with

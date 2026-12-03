@@ -684,6 +684,8 @@ class Search_Controller extends WP_REST_Controller {
 				$listing['rating']['count']   = (int) $ratings_map[ $post->ID ]['review_count'];
 			}
 
+			$listing['rating'] = wb_listora_public_rating( (int) $post->ID, (float) $listing['rating']['average'], (int) $listing['rating']['count'] );
+
 			// Add distance if available.
 			if ( isset( $distances[ $post->ID ] ) ) {
 				$listing['distance'] = $distances[ $post->ID ];
