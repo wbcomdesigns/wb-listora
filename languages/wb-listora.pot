@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T14:41:20+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:56:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -3216,8 +3216,8 @@ msgid "Save Changes"
 msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:245
-#: includes/admin/class-menu-prompt.php:301
-#: includes/admin/class-menu-prompt.php:351
+#: includes/admin/class-menu-prompt.php:319
+#: includes/admin/class-menu-prompt.php:369
 #: includes/admin/class-pages-settings.php:199
 msgid "You do not have permission to do that."
 msgstr ""
@@ -4264,44 +4264,44 @@ msgid "My own or another provider"
 msgstr ""
 
 #. translators: %d: number of pages added to the menu.
-#: includes/admin/class-menu-prompt.php:201
+#: includes/admin/class-menu-prompt.php:219
 #, php-format
 msgid "%d page added to your menu."
 msgid_plural "%d pages added to your menu."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-menu-prompt.php:202
+#: includes/admin/class-menu-prompt.php:220
 msgid "Those pages were already in your menu."
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:238
+#: includes/admin/class-menu-prompt.php:256
 msgid "These pages exist but nothing on your site links to them."
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:243
+#: includes/admin/class-menu-prompt.php:261
 msgid "they work, but a visitor has no way to reach them until they are in a menu."
 msgstr ""
 
 #. translators: %s: one or more quoted menu names, comma separated.
-#: includes/admin/class-menu-prompt.php:261
+#: includes/admin/class-menu-prompt.php:279
 #, php-format
 msgid "Add them to %s"
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:268
+#: includes/admin/class-menu-prompt.php:286
 msgid "Choose a different menu"
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:271
+#: includes/admin/class-menu-prompt.php:289
 msgid "This theme has no menu assigned yet, so there is nowhere to add them."
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:273
+#: includes/admin/class-menu-prompt.php:291
 msgid "Set up a menu"
 msgstr ""
 
-#: includes/admin/class-menu-prompt.php:277
+#: includes/admin/class-menu-prompt.php:295
 msgid "No thanks"
 msgstr ""
 

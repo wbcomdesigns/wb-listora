@@ -20,6 +20,8 @@ Open **Listora > Settings > General**. The tab holds **Basics**, **What you call
 
 Use the word your visitors use: Businesses, Jobs, Properties, Places.
 
+![The What you call listings fields in Settings > General](../images/settings-listing-words.webp)
+
 | Setting | What it does |
 |---|---|
 | **One** | The word for one, as in "Add Listing". |

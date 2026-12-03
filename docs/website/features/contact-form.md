@@ -44,6 +44,8 @@ Listing owners and site owners can answer a message without leaving the site. Th
 2. Click **Reply** on the message. The newest unanswered message has its reply box open already.
 3. Write the reply and click **Send reply**. The message is then marked **Replied** with the date, your reply shows under it, and **Reply again** sends another.
 
+![Replying to a lead from the dashboard Leads tab](../images/lead-reply-dashboard.webp)
+
 **Or reply from your own email** opens your mail app instead.
 
 ### From wp-admin (site owner)
@@ -51,6 +53,8 @@ Listing owners and site owners can answer a message without leaving the site. Th
 1. Open **Listora > Listings > Leads**. Each lead shows **Awaiting reply** or **Replied** with the date.
 2. Click **Reply** on the row (**View** once it has been answered).
 3. Read the message, write in the reply box and click **Send reply**.
+
+![Replying to a lead from the Listora Leads screen in wp-admin](../images/lead-reply-admin.webp)
 
 If the site team replies for an owner, the owner sees it on their dashboard as **Reply from the site team**.
 

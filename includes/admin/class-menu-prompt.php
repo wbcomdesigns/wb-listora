@@ -121,6 +121,18 @@ class Menu_Prompt {
 	}
 
 	/**
+	 * A link reduced to host and path, so a relative menu link and a permalink compare.
+	 *
+	 * @param string $url URL, absolute or relative to this site.
+	 * @return string
+	 */
+	private static function path_of( string $url ): string {
+		$parts = (array) wp_parse_url( $url );
+		$host  = strtolower( (string) ( $parts['host'] ?? wp_parse_url( home_url(), PHP_URL_HOST ) ) );
+		return $host . '/' . trim( (string) ( $parts['path'] ?? '' ), '/' ) . ( empty( $parts['query'] ) ? '' : '?' . $parts['query'] );
+	}
+
+	/**
 	 * Destination pages that exist, work, and are in no menu at all.
 	 *
 	 * Checked against EVERY assigned menu, not just the target one: a page the
@@ -141,11 +153,14 @@ class Menu_Prompt {
 		// deliberate choice, which is the whole thing this prompt exists not to
 		// do. A page in one menu has been placed. A page in none has not.
 		$in_a_menu = array();
+		$linked    = array();
 
 		foreach ( $targets as $menu_id ) {
 			foreach ( (array) wp_get_nav_menu_items( (int) $menu_id ) as $item ) {
 				if ( 'page' === $item->object ) {
 					$in_a_menu[ (int) $item->object_id ] = true;
+				} elseif ( 'custom' === $item->object ) {
+					$linked[ self::path_of( (string) $item->url ) ] = true;
 				}
 			}
 		}
@@ -165,7 +180,10 @@ class Menu_Prompt {
 
 			$page_id = Page_Registry::get_id( $key );
 
-			if ( $page_id <= 0 || isset( $in_a_menu[ $page_id ] ) ) {
+			// The front page is reached from the site logo; a Custom Link to a page places it too.
+			if ( $page_id <= 0 || isset( $in_a_menu[ $page_id ] )
+				|| ( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $page_id )
+				|| isset( $linked[ self::path_of( (string) get_permalink( $page_id ) ) ] ) ) {
 				continue;
 			}
 

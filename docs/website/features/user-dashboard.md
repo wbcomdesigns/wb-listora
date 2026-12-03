@@ -27,6 +27,8 @@ The User Dashboard gives listing owners a self-service frontend panel to manage 
 
 Log in and go to the Dashboard page. The navigation on the left is grouped as below. On an upright tablet it narrows to a slim rail. On a phone it becomes one row that names the current section; tap it to open the whole list and pick another.
 
+![The dashboard section switcher open on a phone](../images/dashboard-switcher-phone.webp)
+
 The groups are:
 
 | Group | Tabs |

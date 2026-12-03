@@ -61,6 +61,8 @@ Moderators can set a review date when they add a review in wp-admin. The `wb_lis
 
 An owner with a published listing sees a **Get more reviews** card on **Dashboard > Reviews** while reviews are on.
 
+![The Get more reviews card with the review link, Copy and the QR code](../images/review-share.webp)
+
 1. With more than one listing, pick it under **Listing**.
 2. Under **Your review link**, click **Copy link** and send it to customers who have visited. It opens the review form on the listing; they sign in or create an account to post.
 3. Click **Print QR card** for a card with the listing name and a QR code that opens the same link, ready for a table, receipt or counter.

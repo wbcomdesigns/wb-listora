@@ -81,6 +81,8 @@ The Pricing Plans list shows each plan's cost, duration, what it includes, the t
 
 Under **What this plan includes** in the plan editor:
 
+![The plan editor with photo, description length and shown-field limits](../images/plan-limits.webp)
+
 | Setting | What it does |
 |---|---|
 | **Photos** | The most photos a listing on the plan may have, cover photo included. Leave empty for no limit. |

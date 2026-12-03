@@ -58,6 +58,8 @@ When the page loads, the map zooms to fit the listings. With ten or more markers
 
 This is a block setting, not a tab setting. Edit your directory page, select the **Listing Map** block and switch on **Start with the map closed**. Visitors then open it with a **Show map** button beside **Filters**.
 
+![The directory with the map closed and a Show map button beside Filters](../images/directory-map-closed.webp)
+
 ## Google Maps settings (Pro)
 
 With Google Maps selected:
