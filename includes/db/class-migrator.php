@@ -33,7 +33,14 @@ class Migrator {
 
 		foreach ( $migrations as $version => $callback ) {
 			if ( version_compare( $current_db_version, $version, '<' ) ) {
-				call_user_func( $callback );
+				// A step returns false when it could not finish: the version stays, and it is retried.
+				if ( false === call_user_func( $callback ) ) {
+					set_transient( 'wb_listora_migration_retry', 1, 10 * MINUTE_IN_SECONDS );
+					if ( function_exists( 'wb_listora_log' ) ) {
+						wb_listora_log( "Migration {$version} failed and will be retried." );
+					}
+					return;
+				}
 
 				if ( function_exists( 'wb_listora_log' ) ) {
 					wb_listora_log( "Migration {$version} completed." );
@@ -1264,30 +1271,43 @@ class Migrator {
 	 * `_listora_featured_until` was written with the site's UTC offset added, so a
 	 * featured period ended and displayed that many hours off. Make it a real timestamp.
 	 *
-	 * The values and the "done" flag are written in one transaction: a run cut short
-	 * leaves nothing converted, and a repeated run cannot take the offset off twice.
+	 * The "done" flag is claimed first, inside the transaction that converts: its unique
+	 * key holds back every other request until this one commits (they then find it taken)
+	 * or rolls back. So the offset comes off once, however many requests arrive together.
+	 *
+	 * @return bool False when it could not finish; nothing is converted then.
 	 */
-	public static function migrate_1_9_1_24(): void {
+	public static function migrate_1_9_1_24(): bool {
 		global $wpdb;
-		if ( get_option( 'wb_listora_featured_until_utc' ) ) {
-			return;
-		}
+		$flag = 'wb_listora_featured_until_utc';
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade inside a transaction; caches are cleared after it.
 		$wpdb->query( 'START TRANSACTION' );
+		$claimed = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, '1', 'no')", $flag ) );
+		if ( 1 !== $claimed ) {
+			$wpdb->query( 'ROLLBACK' );
+			return 0 === $claimed; // 0: another run has already done it.
+		}
+
 		$rows = (array) $wpdb->get_results( "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_listora_featured_until' AND meta_value > 0 FOR UPDATE" );
-		foreach ( $rows as $row ) {
+		$ok   = '' === $wpdb->last_error;
+		foreach ( $ok ? $rows : array() as $row ) {
 			$stored = (int) $row->meta_value;
 			$offset = wp_timezone()->getOffset( new \DateTimeImmutable( '@' . $stored ) );
 			if ( 0 !== $offset && false === $wpdb->update( $wpdb->postmeta, array( 'meta_value' => $stored - $offset ), array( 'meta_id' => (int) $row->meta_id ) ) ) { // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- written by primary key.
-				$wpdb->query( 'ROLLBACK' );
-				return;
+				$ok = false;
+				break;
 			}
 		}
-		add_option( 'wb_listora_featured_until_utc', 1, '', false );
-		$wpdb->query( 'COMMIT' );
+		if ( ! $ok || false === $wpdb->query( 'COMMIT' ) ) {
+			$wpdb->query( 'ROLLBACK' );
+			return false;
+		}
 		// phpcs:enable
+		wp_cache_delete( $flag, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
 		foreach ( $rows as $row ) {
 			wp_cache_delete( (int) $row->post_id, 'post_meta' );
 		}
+		return true;
 	}
 }
