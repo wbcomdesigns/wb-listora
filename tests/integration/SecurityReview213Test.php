@@ -27,6 +27,8 @@ class SecurityReview213Test extends WP_UnitTestCase {
 		$method->setAccessible( true );
 		$this->assertFalse( $method->invoke( null, 'get-coupon-usage', true ) );
 		$this->assertFalse( $method->invoke( null, 'list-moderators', true ) );
+		$this->assertFalse( $method->invoke( null, 'list-leads', true ) );
+		$this->assertFalse( $method->invoke( null, 'get-lead', true ) );
 	}
 
 	public function test_the_visitor_answers_whoever_wrote_the_reply() {

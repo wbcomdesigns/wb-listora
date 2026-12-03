@@ -1,7 +1,7 @@
 <?php
 /**
  * Email template: the listing owner's reply to a contact-form message, sent from
- * "{listing} via {site}" with Reply-To the owner.
+ * "{listing} via {site}" with Reply-To whoever wrote it (the owner, or a manager replying).
  *
  * Variables: $site_name, $site_url, $listing_title, $listing_url, $sender_name (the visitor),
  * $message (what they wrote), $reply_text, $owner_name, $colors, $variant, $is_marketing,
