@@ -98,7 +98,7 @@
 		} else if ( data.status === 'failed' ) {
 			root.classList.add( 'is-failed' );
 			if ( text ) {
-				text.textContent = __( 'Import finished with errors — check Tools → Health Check.' );
+				text.textContent = __( 'Import finished with errors - check Tools → Health Check.' );
 			}
 		}
 	}

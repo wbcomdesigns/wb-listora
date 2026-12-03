@@ -82,4 +82,24 @@ class QaRound213Test extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'listora-card__media--blank', do_blocks( '<!-- wp:listora/listing-card {"listingId":' . $id . '} /-->' ), 'A site\'s own placeholder is kept.' );
 		remove_filter( 'wb_listora_placeholder_url', $own );
 	}
+
+	public function test_email_preference_links_open_email_notifications() {
+		$url = wb_listora_email_preferences_url();
+		$this->assertStringContainsString( 'tab=profile', $url );
+		$this->assertStringEndsWith( '#listora-notifications', $url );
+
+		$footer = wb_listora_get_template_html(
+			'emails/parts/footer.php',
+			array(
+				'is_marketing'    => true,
+				'unsubscribe_url' => $url,
+				'site_url'        => home_url( '/' ),
+				'site_name'       => 'Site',
+				'footer_text'     => '',
+				'colors'          => \WBListora\Workflow\Notifications::get_palette(),
+			)
+		);
+		$this->assertStringContainsString( '#listora-notifications', $footer );
+		$this->assertStringNotContainsString( 'Unsubscribe', $footer, 'No Unsubscribe link that only opens preferences.' );
+	}
 }

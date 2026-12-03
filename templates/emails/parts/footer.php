@@ -38,7 +38,7 @@ $footer_text     = $footer_text ?? '';
 					<?php endif; ?>
 				</p>
 				<?php if ( $is_marketing && $unsubscribe_url ) : ?>
-					<?php $preferences_url = wb_listora_get_dashboard_url( 'profile' ); ?>
+					<?php $preferences_url = wb_listora_email_preferences_url(); ?>
 				<p style="margin:0.4rem 0 0;font-size:0.75rem;color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
 					<a href="<?php echo esc_url( $preferences_url ); ?>" style="color:<?php echo esc_attr( $colors['text_subtle'] ); ?>;">
 						<?php esc_html_e( 'Manage email preferences', 'wb-listora' ); ?>

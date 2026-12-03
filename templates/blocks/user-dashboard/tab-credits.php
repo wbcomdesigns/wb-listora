@@ -458,7 +458,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				$row_class .= ' listora-dashboard__transaction--' . $type_info['sign'];
 
 				$timestamp     = $created ? strtotime( $created . ' UTC' ) : 0;
-				$date_display  = $timestamp ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ) : esc_html__( '—', 'wb-listora' );
+				$date_display  = $timestamp ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ) : '-';
 				$amount_prefix = $amount > 0 ? '+' : ( $amount < 0 ? '' : '' );
 				?>
 			<div class="<?php echo esc_attr( $row_class ); ?>" role="row" style="--row-index: <?php echo (int) $row_index; ?>">

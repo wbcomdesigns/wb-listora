@@ -1566,10 +1566,7 @@ class Notifications {
 		// map the recipient email back to a user to mint the per-user token;
 		// when the recipient isn't a known user (or the event isn't
 		// marketing), fall back to the dashboard preferences page.
-		$dashboard_url   = function_exists( 'wb_listora_get_dashboard_url' )
-			? add_query_arg( 'tab', 'profile', wb_listora_get_dashboard_url() ) . '#listora-notifications'
-			: home_url( '/' );
-		$unsubscribe_url = $dashboard_url;
+		$unsubscribe_url = wb_listora_email_preferences_url();
 		if ( $is_marketing && class_exists( '\\WBListora\\REST\\Unsubscribe_Controller' ) ) {
 			$recipient_email = is_array( $to ) ? ( $to[0] ?? '' ) : (string) $to;
 			$recipient_user  = $recipient_email ? get_user_by( 'email', $recipient_email ) : false;

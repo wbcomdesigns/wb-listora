@@ -155,7 +155,7 @@ class Listing_Type_Metabox {
 		// empty option only so the current state is representable, and label it
 		// as the problem it is rather than as a neutral "none".
 		if ( '' === $current_slug ) {
-			echo '<option value="">' . esc_html__( ' - No type set - ', 'wb-listora' ) . '</option>';
+			echo '<option value="">' . esc_html__( '- No type set -', 'wb-listora' ) . '</option>';
 		}
 
 		foreach ( $types as $type ) {

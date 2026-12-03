@@ -89,7 +89,7 @@ class Pages_Settings {
 							</th>
 							<td>
 								<select id="page-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $option_key ); ?>" class="regular-text">
-									<option value="0"><?php esc_html_e( ' - Not mapped - ', 'wb-listora' ); ?></option>
+									<option value="0"><?php esc_html_e( '- Not mapped -', 'wb-listora' ); ?></option>
 									<?php foreach ( $all_pages as $wp_page ) : ?>
 										<option value="<?php echo esc_attr( (string) $wp_page->ID ); ?>" <?php selected( $current_id, (int) $wp_page->ID ); ?>>
 											<?php echo esc_html( $wp_page->post_title ? $wp_page->post_title : sprintf( '#%d', $wp_page->ID ) ); ?>
@@ -117,7 +117,7 @@ class Pages_Settings {
 											?>
 											<strong><?php esc_html_e( 'Detected:', 'wb-listora' ); ?></strong>
 											<?php echo esc_html( $orphan_post ? $orphan_post->post_title : '#' . $orphan_id ); ?>
-											— <?php esc_html_e( 'select it from the dropdown above and Save Changes to relink.', 'wb-listora' ); ?>
+											- <?php esc_html_e( 'select it from the dropdown above and Save Changes to relink.', 'wb-listora' ); ?>
 										<?php endif; ?>
 									<?php elseif ( 'inactive' === $status ) : ?>
 										<em><?php esc_html_e( 'This page exists but its feature is switched off, so it has nothing to show and the site returns a 404 for it. Turn the feature back on, or delete the page.', 'wb-listora' ); ?></em>

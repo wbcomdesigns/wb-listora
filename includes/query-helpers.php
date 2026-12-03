@@ -27,6 +27,18 @@ function wb_listora_public_rating( int $listing_id, float $average, int $count )
 }
 
 /**
+ * Where an email sends a member to change which emails they get: the dashboard
+ * profile with Email Notifications open.
+ *
+ * @since 2.1.3
+ *
+ * @return string
+ */
+function wb_listora_email_preferences_url(): string {
+	return add_query_arg( 'tab', 'profile', wb_listora_get_dashboard_url() ) . '#listora-notifications';
+}
+
+/**
  * Count one hit against a rate-limited action (Free's limiter, for add-ons).
  *
  * Actions and their caps live in Rate_Limiter::DEFAULTS; tune them with

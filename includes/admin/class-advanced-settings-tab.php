@@ -149,7 +149,7 @@ class Advanced_Settings_Tab {
 										'name'             => esc_attr( $opt ) . '[legal_terms_page_id]',
 										'id'               => 'legal_terms_page_id',
 										'selected'         => (int) $terms_page_id,
-										'show_option_none' => esc_html__( ' - Select your terms page - ', 'wb-listora' ),
+										'show_option_none' => esc_html__( '- Select your terms page -', 'wb-listora' ),
 										'option_none_value' => '0',
 										'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
 									)

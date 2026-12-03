@@ -285,7 +285,7 @@ class Unsubscribe_Controller {
 		status_header( $status > 0 ? (int) $status : ( $success ? 200 : 400 ) );
 
 		$site_name  = get_bloginfo( 'name' );
-		$dashboard  = function_exists( 'wb_listora_get_dashboard_url' ) ? wb_listora_get_dashboard_url( 'profile' ) : home_url( '/' );
+		$dashboard  = wb_listora_email_preferences_url();
 		$icon       = $success ? '✓' : '✗';
 		$icon_color = $success ? '#00a32a' : '#d63638';
 

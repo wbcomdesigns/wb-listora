@@ -386,17 +386,17 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="lifetime" <?php checked( 'lifetime', $period ); ?> />
 										<strong><?php esc_html_e( 'Lifetime', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> — <?php esc_html_e( 'count every listing a user has ever submitted.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"> - <?php esc_html_e( 'count every listing a user has ever submitted.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="calendar_month" <?php checked( 'calendar_month', $period ); ?> />
 										<strong><?php esc_html_e( 'Calendar month', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> — <?php esc_html_e( 'resets on the 1st of each month.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"> - <?php esc_html_e( 'resets on the 1st of each month.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="rolling_30d" <?php checked( 'rolling_30d', $period ); ?> />
 										<strong><?php esc_html_e( 'Rolling 30 days', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> — <?php esc_html_e( 'counts submissions in the last 30 days from today.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"> - <?php esc_html_e( 'counts submissions in the last 30 days from today.', 'wb-listora' ); ?></span>
 									</label>
 								</div>
 							</fieldset>
@@ -533,7 +533,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 											<?php checked( 'block', $behavior ); ?>
 										/>
 										<strong><?php esc_html_e( 'Block submission', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> — <?php esc_html_e( 'show "You have reached your limit" and stop the submission.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"> - <?php esc_html_e( 'show "You have reached your limit" and stop the submission.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input
@@ -545,7 +545,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 											<?php checked( 'credits', $behavior ); ?>
 										/>
 										<strong><?php esc_html_e( 'Allow with credit cost', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> — <?php esc_html_e( 'user pays the credit cost below for each additional listing.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"> - <?php esc_html_e( 'user pays the credit cost below for each additional listing.', 'wb-listora' ); ?></span>
 									</label>
 								</div>
 							</fieldset>
