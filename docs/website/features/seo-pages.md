@@ -11,13 +11,12 @@ Most directory sites lose the entire "long-tail search" segment - people who Goo
 
 When enabled, WB Listora Pro:
 
-- **Registers rewrite rules** that turn URL patterns like `/{type}-in-{location}/` (configurable) into real WordPress routes that resolve server-side.
-- **Renders a filtered listing grid inside your active theme** (since 1.1.0) - each page loads through the theme's header, footer, and layout instead of a bare standalone template, so generated pages match the rest of your site.
-- **Emits meta tags, page titles, descriptions, Open Graph + Twitter Card markup** matched to the page's combination - every page is uniquely titled and crawlable. When a known SEO plugin (Yoast SEO or Rank Math) is active, the head meta and schema defer to it so nothing is double-injected.
+- **Registers rewrite rules** that turn a URL pattern such as `/{type}-in-{location}/` into real WordPress routes that resolve server-side. Only your listing-type slugs match, so an ordinary post such as `/things-to-do-in-leeds/` is left alone.
+- **Renders a filtered listing grid inside your active theme** - each page loads through the theme's header, footer, and layout, so generated pages match the rest of your site.
+- **Prints the page title, meta description and canonical link** for each type and location combination. When Yoast SEO or Rank Math is active, they print the head tags instead and receive Listora's title and description through their own filters, so nothing is printed twice.
+- **Marks thin pages `noindex, follow`** - a page with fewer listings than the minimum you set stays out of search results, whether WordPress, Yoast SEO or Rank Math prints the robots tag.
 - **Outputs JSON-LD structured data** (`ItemList` + `BreadcrumbList`) so Google understands the page as a directory listing, not a generic article.
-- **Registers a sitemap provider** through `wp_register_sitemap_provider()` so Google discovers every generated page automatically - works with WP core sitemaps + Yoast SEO + Rank Math.
-- **Emits paginated `rel="prev"` / `rel="next"` links** that honour the active search filters, so multi-page result sets are crawled correctly.
-- **Integrates with Yoast / Rank Math title + description filters** so existing SEO workflows keep working.
+- **Registers a sitemap provider** through `wp_register_sitemap_provider()` so search engines discover every page that meets the minimum.
 
 Why this matters: directory plugins that don't ship this leave thousands of long-tail searches on the table. With it on, the same 500 listings produce hundreds of indexed landing pages.
 
@@ -25,39 +24,40 @@ Why this matters: directory plugins that don't ship this leave thousands of long
 
 ### As a site owner - enable + configure
 
-1. **Enable the feature:** WordPress admin → **Listora → Settings → Features** → toggle **Programmatic SEO Pages** to on. (It is on by default.)
-2. **Configure the URL pattern:** Settings → **SEO Pages** tab. Choose the URL shape - common patterns:
+1. **Turn the feature on:** WordPress admin → **Listora → Settings → Features** → toggle **Programmatic SEO Pages**. (It is off by default.)
+2. **Enable the pages:** Settings → **SEO** tab → tick **Enable programmatic pages**. (Also off by default.)
+3. **Choose the URL pattern** on the same tab:
 - `/{type}-in-{location}/` → `/hotels-in-london/`
-- `/{location}/{type}/` → `/london/hotels/`
+- `/{type}/{location}/` → `/hotels/london/`
 - `/find/{type}/{location}/` → `/find/hotels/london/`
-3. **Flush rewrite rules:** WordPress admin → **Settings → Permalinks** → click Save. (One-time, required after any URL-pattern change.)
 4. **Set page-title + meta-description templates** with the placeholders `{type}`, `{location}`, `{count}`, `{site_name}`. Example:
 - Title: `Best {type} in {location} ({count} listed) - {site_name}`
 - Description: `Browse {count} {type} in {location}. Read reviews, get directions, contact owners directly.`
-5. **Save settings.** Every type × location combination is now a live URL.
+5. **Save settings.** The rewrite rules refresh on the next page load, and again whenever you add, rename or delete a listing type. There is no need to re-save Permalinks.
 
 ### As a marketer - verify discoverability
 
 - Visit one of the generated URLs in an incognito window - confirm the page renders the right listings + title.
-- View page source - confirm the `<title>`, `<meta name="description">`, Open Graph tags, and JSON-LD `ItemList` are present.
-- Check `https://yoursite.com/wp-sitemap.xml` (or your SEO plugin's sitemap) - generated pages appear automatically.
+- View page source - confirm the `<title>`, `<meta name="description">`, canonical link and JSON-LD `ItemList` are present, and that a page below the minimum carries `noindex, follow`.
+- Check `https://yoursite.com/wp-sitemap.xml` (or your SEO plugin's sitemap) - pages that meet the minimum appear automatically.
 - Submit the sitemap to Google Search Console; pages typically begin getting impressions within 1-2 weeks.
 
 ## Settings & options
 
 | Setting | Location | Default | Notes |
 |---|---|---|---|
-| Feature toggle | Settings → Features → Programmatic SEO Pages | On | Required for the rest to take effect. |
-| URL pattern | Settings → SEO Pages → URL Pattern | `/{type}-in-{location}/` | Permalinks must be flushed after changing. |
-| Title template | Settings → SEO Pages → Title Template | (placeholder) | Supports `{type}`, `{location}`, `{count}`, `{site_name}`. |
-| Description template | Settings → SEO Pages → Description Template | (placeholder) | Same placeholders. |
-| Sitemap provider | (auto) | On | Registers with WP core, Yoast, Rank Math automatically. |
+| Feature toggle | Settings → Features → Programmatic SEO Pages | Off | Required for the rest to take effect. |
+| Enable programmatic pages | Settings → SEO | Off | Turning it off removes the pages from rewrites and the sitemap. |
+| URL pattern | Settings → SEO → URL Pattern | `/{type}-in-{location}/` | Rules refresh automatically after saving. |
+| Minimum listings | Settings → SEO | 3 | Pages with fewer listings are `noindex, follow` and left out of the sitemap. |
+| Title template | Settings → SEO → Title Template | `{type} in {location} \| {site_name}` | Supports `{type}`, `{location}`, `{count}`, `{site_name}`. |
+| Description template | Settings → SEO → Description Template | (placeholder) | Same placeholders. |
+| Sitemap | Settings → SEO | On | Registers with WP core sitemaps; Yoast and Rank Math read it. |
 
 Hook filters available for developers:
 
-- `wb_listora_pro_seo_pages_title` - override the `<title>` per page.
-- `wb_listora_pro_seo_pages_description` - override the meta description.
-- `wb_listora_pro_seo_pages_schema` - modify the JSON-LD payload.
+- `wb_listora_pro_seo_page_use_theme_template` - return `false` to render the page as a standalone document instead of inside the theme.
+- `wb_listora_pro_seo_theme_provides_title` - tell Listora whether your theme already prints the page heading.
 
 ## Related
 
