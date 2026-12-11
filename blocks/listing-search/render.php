@@ -66,7 +66,8 @@ if ( $active_type_slug ) {
 				continue;
 			}
 			$type_filters[] = array(
-				'key'     => $field->get_key(),
+				// The param, not the raw key: the panel, URL and REST search all use this name.
+				'key'     => wb_listora_field_filter_param( $field->get_key() ),
 				'label'   => $field->get_label(),
 				'type'    => $ftype,
 				'options' => $field->get( 'options' ) ?: array(),

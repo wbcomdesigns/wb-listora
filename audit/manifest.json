@@ -1728,7 +1728,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1096",
+      "where": "includes/rest/class-submission-controller.php:1108",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2333,7 +2333,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1419",
+      "where": "includes/rest/class-submission-controller.php:1464",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2690,7 +2690,7 @@
         "mixed($title) $title",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:905",
+      "where": "includes/rest/class-submission-controller.php:917",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3074,7 +3074,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1215",
+      "where": "includes/rest/class-submission-controller.php:1251",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -4945,7 +4945,7 @@
         "mixed",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1411",
+      "where": "includes/rest/class-submission-controller.php:1456",
       "purpose": "Plugin extension hook",
       "consumed_by": []
     },
@@ -5559,7 +5559,7 @@
         "int[] $disallowed",
         "string $type_slug"
       ],
-      "where": "includes/rest/class-submission-controller.php:501",
+      "where": "includes/rest/class-submission-controller.php:508",
       "purpose": "Return false to drop disallowed feature terms silently instead of returning 400.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -5673,7 +5673,7 @@
       "type": "filter",
       "args_count": 2,
       "args_signature": "(bool $required, WP_REST_Request $request)",
-      "where": "includes/rest/class-submission-controller.php:784",
+      "where": "includes/rest/class-submission-controller.php:796",
       "purpose": "Escape hatch for the 1.6.0 listing_type requirement on /submit (production rule 3).",
       "consumed_by": []
     },
@@ -5698,7 +5698,7 @@
         "bool $required",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:646",
+      "where": "includes/rest/class-submission-controller.php:653",
       "purpose": "Escape hatch for the 1.6.0 Terms of Service gate. Production rule 3: honouring a previously-ignored parameter is a behaviour change. Return false to restore pre-1.6.0 behaviour — needed by integrators posting to /submit from their own client, and by sites whose submission block sets showTerms=false (a block attribute the REST layer cannot read; the block also emits a hidden agree_terms=1 for that case).",
       "consumed_by": []
     },

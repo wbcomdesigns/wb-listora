@@ -30,6 +30,13 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 								'label'      => 'Cuisine',
 								'filterable' => true,
 							),
+							// Keyed like the listing-type argument (support: the type tab came back empty).
+							array(
+								'key'        => 'type',
+								'type'       => 'radio',
+								'label'      => 'Offer',
+								'filterable' => true,
+							),
 						),
 					),
 				)
@@ -68,5 +75,37 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		$_GET        = array();
 
 		$this->assertSame( array( $key => 'chinese' ), $args['field_filters'] );
+	}
+
+	public function test_the_type_tab_is_not_read_as_a_field_keyed_type() {
+		$_GET = array( 'listora_type' => self::TYPE );
+		$args = wb_listora_search_args_from_url();
+		$_GET = array();
+
+		$this->assertSame( array(), $args['field_filters'], 'listora_type is the listing type, not the Offer field.' );
+	}
+
+	public function test_a_field_keyed_type_travels_as_field_type() {
+		$this->assertSame( 'field_type', wb_listora_field_filter_param( 'type' ) );
+		$this->assertSame( 'cuisine', wb_listora_field_filter_param( 'cuisine' ) );
+
+		$_GET = array( 'listora_type' => self::TYPE, 'listora_field_type' => 'offered' );
+		$args = wb_listora_search_args_from_url();
+		$_GET = array();
+
+		$this->assertSame( array( 'type' => 'offered' ), $args['field_filters'] );
+		$this->assertSame( array( 'type' => 'offered' ), wb_listora_field_filters( self::TYPE, array( 'type' => self::TYPE, 'field_type' => 'offered' ) ), 'REST search names.' );
+	}
+
+	public function test_field_filters_round_trip_through_their_params() {
+		$params = wb_listora_field_filter_params(
+			array(
+				'type'    => 'offered',
+				'cuisine' => array( 'a', 'b' ),
+			)
+		);
+
+		$this->assertSame( array( 'field_type' => 'offered', 'cuisine' => 'a,b' ), $params );
+		$this->assertSame( array( 'cuisine' => array( 'a', 'b' ), 'type' => 'offered' ), wb_listora_field_filters( self::TYPE, $params ) );
 	}
 }

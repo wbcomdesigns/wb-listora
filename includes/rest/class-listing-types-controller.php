@@ -820,6 +820,8 @@ class Listing_Types_Controller extends WP_REST_Controller {
 				function ( $field ) {
 					return array(
 						'key'     => $field->get_key(),
+						// Send the filter as this /search param: a field keyed like a search argument is renamed.
+						'param'   => wb_listora_field_filter_param( $field->get_key() ),
 						'label'   => $field->get_label(),
 						'type'    => $field->get_type(),
 						'options' => $field->get( 'options' ) ?: array(),

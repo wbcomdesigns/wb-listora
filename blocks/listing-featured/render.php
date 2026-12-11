@@ -110,7 +110,7 @@ $archive_args = array_filter(
 	)
 );
 if ( $follow_filters ) {
-	// Scalar page filters only; a type's own fields ride along as listora_<field_key>.
+	// Scalar page filters only; a type's own fields ride along under their filter params.
 	$carry = array_diff_key(
 		$page_filters,
 		array(
@@ -118,9 +118,7 @@ if ( $follow_filters ) {
 			'bounds'        => 1,
 		)
 	);
-	foreach ( (array) ( $page_filters['field_filters'] ?? array() ) as $field_key => $field_value ) {
-		$carry[ $field_key ] = $field_value;
-	}
+	$carry = array_merge( $carry, wb_listora_field_filter_params( (array) ( $page_filters['field_filters'] ?? array() ) ) );
 	$archive_args = array_merge( wb_listora_url_args( array_filter( $carry, 'is_scalar' ) ), $archive_args );
 }
 $archive_link = add_query_arg( $archive_args, wb_listora_get_directory_url() );

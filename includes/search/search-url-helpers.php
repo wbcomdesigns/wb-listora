@@ -232,9 +232,55 @@ if ( ! function_exists( 'wb_listora_search_args_from_query' ) ) {
 }
 
 /**
+ * The request param a filterable field travels under.
+ *
+ * A field keyed like a directory argument (`type`, `category`, `page`, ...) shares
+ * its name: on the page URL `listora_type` is the listing type, so a filterable
+ * field keyed `type` read the type slug as its own value and the type tab
+ * returned nothing. Those fields travel as `field_<key>`; every other field keeps
+ * its key, so existing links and app requests are unchanged.
+ *
+ * @since 2.1.4
+ *
+ * @param string $field_key Field key.
+ * @return string Param name, without the `listora_` page prefix.
+ */
+function wb_listora_field_filter_param( $field_key ) {
+	$reserved = array_merge(
+		\WBListora\Search\Search_Engine::FILTER_KEYS,
+		array( 'page', 'per_page', 'sort', 'radius', 'featured', 'facets' )
+	);
+
+	return in_array( (string) $field_key, $reserved, true ) ? 'field_' . $field_key : (string) $field_key;
+}
+
+/**
+ * Field filters as request params, for links that land on a filtered directory.
+ *
+ * @since 2.1.4
+ *
+ * @param array<string, mixed> $field_filters Field key => value, as wb_listora_field_filters() returns.
+ * @return array<string, mixed> Param => value; ranges become `<param>_min` / `<param>_max`.
+ */
+function wb_listora_field_filter_params( array $field_filters ) {
+	$out = array();
+	foreach ( $field_filters as $field_key => $value ) {
+		$param = wb_listora_field_filter_param( (string) $field_key );
+		if ( is_array( $value ) && ( isset( $value['min'] ) || isset( $value['max'] ) ) ) {
+			$out[ $param . '_min' ] = (string) ( $value['min'] ?? '' );
+			$out[ $param . '_max' ] = (string) ( $value['max'] ?? '' );
+		} else {
+			$out[ $param ] = is_array( $value ) ? implode( ',', $value ) : $value;
+		}
+	}
+
+	return $out;
+}
+
+/**
  * Per-type field filters from a set of request params.
  *
- * Any param named after a filterable field of the type becomes a filter; `<key>_min` / `<key>_max`
+ * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter; `<key>_min` / `<key>_max`
  * make a range and a comma list a multi-value. The one parser behind the REST search route and the
  * directory page URL, so a filter that works in one works in the other.
  *
@@ -263,9 +309,10 @@ function wb_listora_field_filters( $type, array $params ) {
 	$filters = array();
 	foreach ( $listing_type->get_filterable_fields() as $field ) {
 		$key   = $field->get_key();
-		$value = $read( $key );
-		$min   = $read( $key . '_min' );
-		$max   = $read( $key . '_max' );
+		$param = wb_listora_field_filter_param( $key );
+		$value = $read( $param );
+		$min   = $read( $param . '_min' );
+		$max   = $read( $param . '_max' );
 
 		if ( null !== $min || null !== $max ) {
 			$filters[ $key ] = array(
