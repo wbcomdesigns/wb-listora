@@ -216,8 +216,7 @@ if ( $type && ! $type->get_prop( 'map_enabled' ) ) {
 // before this render runs, and initDetailMap reads the registry when the
 // Map tab opens, so there is no late-registration race here.
 if ( $show_map && $has_coords && ! \WBListora\Core\Map_Provider_Registry::is_sdk( $map_provider ) ) {
-	wp_enqueue_style( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.css', array(), '1.9.4' );
-	wp_enqueue_script( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.js', array(), '1.9.4', true );
+	\WBListora\Assets::enqueue_leaflet();
 }
 
 // Gallery.

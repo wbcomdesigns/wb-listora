@@ -14,8 +14,7 @@ wp_enqueue_style( 'listora-base' );
 wp_enqueue_style( generate_block_asset_handle( 'listora/listing-card', 'style' ) );
 
 // Enqueue Leaflet assets for the map_location field picker.
-wp_enqueue_style( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.css', array(), '1.9.4' );
-wp_enqueue_script( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.js', array(), '1.9.4', true );
+\WBListora\Assets::enqueue_leaflet();
 
 // flatpickr gives the business_hours field a real click-to-pick time
 // picker; Firefox renders <input type="time"> as a bare numeric spinner.

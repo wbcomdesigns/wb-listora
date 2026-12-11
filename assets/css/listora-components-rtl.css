@@ -1267,6 +1267,47 @@ body.listora-modal-open {
 	transform: translateY(-50%);
 }
 
+/* === src/components/map-hint.css === */
+/**
+ * WB Listora — .listora-map-wheel-hint
+ *
+ * "Use Ctrl + scroll to zoom the map", shown over a Leaflet map when a visitor
+ * scrolls the page across it (assets/js/map-wheel.js). Matches the overlay
+ * Google Maps shows in cooperative mode.
+ *
+ * @since 2.1.4
+ */
+
+.listora-map-wheel-hint {
+	position: absolute;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--listora-space-4);
+
+	background: color-mix(in srgb, var(--listora-bg-inverse) 55%, transparent);
+	color: var(--listora-fg-inverse);
+	font-size: var(--listora-text-size-sm);
+	font-weight: var(--listora-weight-medium);
+	text-align: center;
+
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--listora-transition-fast);
+}
+
+.listora-map-wheel-hint.is-visible {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.listora-map-wheel-hint {
+		transition: none;
+	}
+}
+
 /* === src/components/table.css === */
 /**
  * WB Listora — .listora-table primitive

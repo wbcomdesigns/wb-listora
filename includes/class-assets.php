@@ -15,6 +15,46 @@ defined( 'ABSPATH' ) || exit;
 class Assets {
 
 	/**
+	 * Load Leaflet, once, with the wheel rule every Listora map shares.
+	 *
+	 * The one place Leaflet is registered: the directory map, listing map, Add
+	 * Listing picker and the wp-admin location field all call this, so they load
+	 * the same files and get map-wheel.js (plain wheel scrolls the page,
+	 * Ctrl/Cmd + wheel zooms).
+	 *
+	 * @since 2.1.4
+	 *
+	 * @param bool $cluster Also load the marker-cluster plugin.
+	 * @return void
+	 */
+	public static function enqueue_leaflet( bool $cluster = false ): void {
+		if ( ! wp_script_is( 'leaflet', 'registered' ) ) {
+			wp_register_style( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.css', array(), '1.9.4' );
+			wp_register_script( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.js', array(), '1.9.4', true );
+			wp_register_script( 'listora-map-wheel', WB_LISTORA_PLUGIN_URL . 'assets/js/map-wheel.js', array( 'leaflet' ), WB_LISTORA_VERSION, true );
+			wp_localize_script(
+				'listora-map-wheel',
+				'listoraMapWheel',
+				array(
+					'mac'   => __( 'Use ⌘ + scroll to zoom the map', 'wb-listora' ),
+					'other' => __( 'Use Ctrl + scroll to zoom the map', 'wb-listora' ),
+				)
+			);
+			wp_register_style( 'leaflet-markercluster', WB_LISTORA_PLUGIN_URL . 'assets/vendor/MarkerCluster.css', array( 'leaflet' ), '1.5.3' );
+			wp_register_style( 'leaflet-markercluster-default', WB_LISTORA_PLUGIN_URL . 'assets/vendor/MarkerCluster.Default.css', array( 'leaflet-markercluster' ), '1.5.3' );
+			wp_register_script( 'leaflet-markercluster', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.markercluster.js', array( 'leaflet' ), '1.5.3', true );
+		}
+
+		wp_enqueue_style( 'leaflet' );
+		wp_enqueue_script( 'leaflet' );
+		wp_enqueue_script( 'listora-map-wheel' );
+		if ( $cluster ) {
+			wp_enqueue_style( 'leaflet-markercluster-default' );
+			wp_enqueue_script( 'leaflet-markercluster' );
+		}
+	}
+
+	/**
 	 * Enqueue frontend assets.
 	 * Block-specific assets are loaded via block.json — this handles shared assets only.
 	 */
