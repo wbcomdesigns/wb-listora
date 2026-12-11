@@ -111,14 +111,14 @@ $archive_args = array_filter(
 );
 if ( $follow_filters ) {
 	// Scalar page filters only; a type's own fields ride along under their filter params.
-	$carry = array_diff_key(
+	$carry        = array_diff_key(
 		$page_filters,
 		array(
 			'field_filters' => 1,
 			'bounds'        => 1,
 		)
 	);
-	$carry = array_merge( $carry, wb_listora_field_filter_params( (array) ( $page_filters['field_filters'] ?? array() ) ) );
+	$carry        = array_merge( $carry, wb_listora_field_filter_params( (array) ( $page_filters['field_filters'] ?? array() ) ) );
 	$archive_args = array_merge( wb_listora_url_args( array_filter( $carry, 'is_scalar' ) ), $archive_args );
 }
 $archive_link = add_query_arg( $archive_args, wb_listora_get_directory_url() );
