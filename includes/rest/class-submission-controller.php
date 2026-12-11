@@ -684,13 +684,20 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		// ─── CAPTCHA verification ───
+		//
+		// Only on the request that takes the listing out of draft. Turnstile and
+		// reCAPTCHA v2 tokens are single-use, so verifying every Save Draft spent
+		// the token and refused the next save or the final Submit while the widget
+		// still read Success. A draft is never public, its author is signed in,
+		// and a new draft still passes the submission rate limit below.
+		if ( 'draft' !== $request->get_param( 'status' ) ) {
+			$captcha_token    = sanitize_text_field( $request->get_param( 'listora_captcha_token' ) ?? '' );
+			$captcha_provider = sanitize_text_field( $request->get_param( 'listora_captcha_provider' ) ?? '' );
 
-		$captcha_token    = sanitize_text_field( $request->get_param( 'listora_captcha_token' ) ?? '' );
-		$captcha_provider = sanitize_text_field( $request->get_param( 'listora_captcha_provider' ) ?? '' );
-
-		$captcha_result = \WBListora\Captcha::verify( $captcha_token, $captcha_provider );
-		if ( is_wp_error( $captcha_result ) ) {
-			return $captcha_result;
+			$captcha_result = \WBListora\Captcha::verify( $captcha_token, $captcha_provider );
+			if ( is_wp_error( $captcha_result ) ) {
+				return $captcha_result;
+			}
 		}
 
 		// ─── Anti-spam (Akismet + keyword + URL density) ───

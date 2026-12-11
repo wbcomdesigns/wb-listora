@@ -15,7 +15,7 @@ import {
 	initBusinessHoursPickers,
 	renumberHoursRanges,
 } from '../../utils/business-hours-builder.js';
-import { captchaFields } from '../../utils/captcha.js';
+import { captchaFields, resetCaptcha } from '../../utils/captcha.js';
 import {
 	abortableApiFetch,
 	abortableFetch,
@@ -385,6 +385,8 @@ store( 'listora/directory', {
 					successDiv.hidden = false;
 				}
 			} catch ( error ) {
+				// The refused request used the single-use token; the retry needs a new one.
+				resetCaptcha( formEl );
 				// Detect duplicate-detected response (HTTP 409 with code "listora_duplicate_detected").
 				const isDuplicate =
 					error?.code === 'listora_duplicate_detected' ||
