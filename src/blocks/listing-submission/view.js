@@ -219,6 +219,7 @@ store( 'listora/directory', {
 					// Placeholder-only while the fetch is in flight — do not
 					// block Continue on a control that has not loaded yet.
 					syncCategoryApplicability();
+					setUpCategoryPicker( categorySelect );
 
 					abortableApiFetch( {
 						path: `/listora/v1/listing-types/${ slug }/categories`,
@@ -246,6 +247,7 @@ store( 'listora/directory', {
 							// error — hide the field rather than demanding a
 							// choice that does not exist.
 							syncCategoryApplicability();
+							setUpCategoryPicker( categorySelect );
 						} )
 						.catch( () => {
 							// Silently fail — user can still pick a type
@@ -1958,6 +1960,111 @@ if ( document.readyState === 'loading' ) {
 }
 
 /**
+ * Parent first, then a child of it, over the one `category` select.
+ *
+ * A long tree in one select was hard to scan and members filed listings under a
+ * parent. The `category` select stays the field the server, the conditional
+ * fields and edit mode read: a "Category" select of top-level terms is added in
+ * front of it, and it is narrowed to the chosen parent and its children, with
+ * the parent itself pre-selected. A flat list is left as it is.
+ *
+ * @param {HTMLSelectElement|null} select The form's `category` select.
+ */
+function setUpCategoryPicker( select ) {
+	const field = select?.closest( '.listora-submission__field' );
+	if ( ! field ) {
+		return;
+	}
+	const label = field.querySelector( 'label[for]' );
+	let parentSelect = field.querySelector( '.listora-submission__category-parent' );
+
+	// The full list, parents before children with depth, as the server or REST sent it.
+	const all = Array.from( select.options )
+		.slice( 1 )
+		.map( ( o ) => ( { value: o.value, name: o.textContent.trim(), depth: Number( o.dataset.depth ) || 0 } ) );
+	const groups = [];
+	all.forEach( ( cat ) => {
+		if ( 0 === cat.depth || ! groups.length ) {
+			groups.push( { parent: cat, items: [ cat ] } );
+		} else {
+			groups[ groups.length - 1 ].items.push( cat );
+		}
+	} );
+
+	if ( ! all.some( ( cat ) => cat.depth > 0 ) ) {
+		if ( parentSelect ) {
+			parentSelect.remove();
+			select.hidden = false;
+			select.removeAttribute( 'aria-label' );
+			if ( label ) {
+				label.htmlFor = select.id;
+			}
+		}
+		return;
+	}
+
+	const placeholder = select.options[ 0 ];
+	const required = select.required;
+	const chosen = select.value;
+
+	if ( ! parentSelect ) {
+		parentSelect = document.createElement( 'select' );
+		parentSelect.className = 'listora-input listora-select listora-submission__category-parent';
+		parentSelect.id = select.id + '-parent';
+		select.before( parentSelect );
+		parentSelect.addEventListener( 'change', () => {
+			fill( groups.find( ( g ) => g.parent.value === parentSelect.value ) );
+			select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		} );
+	}
+	if ( label ) {
+		label.htmlFor = parentSelect.id;
+	}
+	select.setAttribute( 'aria-label', t( 'jsSubcategory', 'Subcategory' ) );
+	parentSelect.required = required;
+	// The parent select is what the member fills; the narrowed one always holds a value once it shows.
+	select.required = false;
+
+	parentSelect.replaceChildren( new Option( placeholder.textContent, '' ) );
+	groups.forEach( ( g ) => parentSelect.append( new Option( g.parent.name, g.parent.value ) ) );
+
+	function fill( group ) {
+		select.replaceChildren( placeholder );
+		if ( ! group ) {
+			select.value = '';
+			select.hidden = true;
+			return;
+		}
+		group.items.forEach( ( cat ) => {
+			const text = 0 === cat.depth ? tf( 'jsCategoryAllOf', 'All of %s', cat.name ) : '\u00a0\u00a0'.repeat( cat.depth - 1 ) + cat.name;
+			const option = new Option( text, cat.value );
+			option.dataset.depth = String( cat.depth );
+			option.dataset.name = cat.name;
+			select.append( option );
+		} );
+		select.value = group.parent.value;
+		select.hidden = 1 === group.items.length;
+	}
+
+	const current = groups.find( ( g ) => g.items.some( ( cat ) => cat.value === chosen ) );
+	parentSelect.value = current ? current.parent.value : '';
+	fill( current );
+	if ( current ) {
+		select.value = chosen;
+	}
+}
+
+function initCategoryPickers() {
+	document.querySelectorAll( '.listora-submission__form [name="category"]' ).forEach( setUpCategoryPicker );
+}
+
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', initCategoryPickers );
+} else {
+	initCategoryPickers();
+}
+
+/**
  * "Copy Monday to all days / weekdays" for the hours builder.
  * The first card is Monday; each target gets Monday's
  * range rows cloned (names re-keyed to its own day), its toggles copied,
@@ -2473,7 +2580,8 @@ function buildPreviewCard( formEl, i18n ) {
 	}
 
 	const categoryEl = formEl.querySelector( '[name="category"] option:checked' );
-	const category = categoryEl && categoryEl.value ? categoryEl.textContent.trim() : '';
+	// dataset.name: the picker labels a parent "All of …" in the narrowed list.
+	const category = categoryEl && categoryEl.value ? ( categoryEl.dataset.name || categoryEl.textContent.trim() ) : '';
 	if ( category ) {
 		const meta = document.createElement( 'div' );
 		meta.className = 'listora-card__meta';

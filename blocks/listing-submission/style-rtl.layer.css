@@ -2214,4 +2214,10 @@
 		min-height: var(--listora-tap-target, 40px);
 	}
 }
+
+/* Parent-then-child category picker (view.js setUpCategoryPicker): the narrowed
+ * child select sits under the parent one. */
+.listora-submission__category-parent + .listora-select {
+	margin-block-start: var(--listora-space-2);
+}
 }

@@ -391,6 +391,9 @@ class Assets {
 				'jsRedirecting'              => __( 'Redirecting...', 'wb-listora' ),
 				'jsSaving'                   => __( 'Saving...', 'wb-listora' ),
 				'jsSaveDraft'                => __( 'Save Draft', 'wb-listora' ),
+				'jsSubcategory'              => __( 'Subcategory', 'wb-listora' ),
+				/* translators: %s: parent category name, e.g. Restaurants. */
+				'jsCategoryAllOf'            => __( 'All of %s', 'wb-listora' ),
 				'jsDraftNotSaved'            => __( 'Your draft could not be saved. Please try again.', 'wb-listora' ),
 				'jsDraftSaved'               => __( 'Draft saved', 'wb-listora' ),
 				'jsResumeDraftMessage'       => __( 'You have an unfinished listing draft. Resume it, or start a new one?', 'wb-listora' ),
