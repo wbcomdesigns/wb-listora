@@ -25,7 +25,7 @@ supersedes: ["ora:regression/review-minlength-reads-setting.md", "ora:regression
 The review form and REST must follow the owner's Settings > Reviews choices (minimum length, auto-approve, one per listing, replies); a form that ignores them, or a pending review that looks lost, loses reviews and trust.
 
 ## Setup
-- Resolve placeholders from docs/qa/sites/<site>.json (see README). Settings key `wb_listora_settings['reviews']` (`min_length`, `auto_approve`, `one_per_listing`, `allow_reply`; `require_login` no longer exists: login is always required).
+- Resolve placeholders from docs/qa/sites/<site>.json (see README). Settings key `wb_listora_settings['reviews']` (`min_length`, `auto_approve`, `allow_reply`; `one_per_listing` is unused: one review per member per listing is always enforced; `require_login` no longer exists: login is always required).
 - The listing page Reviews tab and the Reviews block share ONE template, `templates/blocks/listing-reviews/review-form.php` (`form_id` `listora-detail-review` -> `#listora-detail-review-content`; default `listora-review`).
 - Restore `min_length=20`, `auto_approve=false` at the end.
 
@@ -60,9 +60,9 @@ The review form and REST must follow the owner's Settings > Reviews choices (min
 - **Expect**: `201 "status":"approved"`, page reloads after ~2s, review visible, count incremented. A fix that never reloads hides published reviews.
 - **Read-back**: row `status='approved'`.
 
-### 7. one_per_listing
-- **Action**: second review by the same member with `one_per_listing` ON, then OFF.
-- **Expect**: ON `409 listora_already_reviewed`; OFF `201`. (`wb_listora_one_review_per_listing()`, `wb-listora.php:494`.)
+### 7. One review per member
+- **Action**: second review by the same member on the same listing.
+- **Expect**: `409 listora_already_reviewed`. There is no switch: the reviews table's unique key enforces it and `reviews.one_per_listing` is ignored (`wb_listora_one_review_per_listing()` is deprecated and always true).
 
 ### 8. allow_reply
 - **Action**: `allow_reply` OFF, then ON; owner opens the dashboard Reviews tab and calls `POST /reviews/<id>/reply`.
@@ -89,7 +89,7 @@ The review form and REST must follow the owner's Settings > Reviews choices (min
 ## Pass criteria
 1. Textarea attributes and placeholder follow `min_length` (N, 1, 0) on both surfaces.
 2. A pending review keeps the page, shows the server message and "Awaiting approval"; `auto_approve` ON reloads.
-3. `one_per_listing` and `allow_reply` each enforce on REST and in the UI.
+3. `allow_reply` enforces on REST and in the UI; a second review by the same member is refused (409) whatever `one_per_listing` holds.
 4. Step 3 is the one known failing step (listing-page rating-only submit).
 
 ## Fail diagnostics
@@ -104,4 +104,4 @@ The review form and REST must follow the owner's Settings > Reviews choices (min
 Steps 3, 4-6, 8-10 in a browser (REST halves of 1, 2, 4 were run); 390px layout.
 
 ## Cleanup
-Restore `reviews.min_length=20`, `auto_approve=false`, `one_per_listing`, `allow_reply`; delete the QA reviews.
+Restore `reviews.min_length=20`, `auto_approve=false`, `allow_reply`; delete the QA reviews.

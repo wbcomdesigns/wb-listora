@@ -645,6 +645,8 @@ class Search_Controller extends WP_REST_Controller {
 				// need full body fetch /listings/{id}/detail.
 				'excerpt'           => \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
 				'link'              => get_permalink( $post->ID ),
+				// Same value under the name the detail and favourites routes use; `link` stays for existing clients.
+				'url'               => get_permalink( $post->ID ),
 				'status'            => $post->post_status,
 				'author'            => (int) $post->post_author,
 				'date'              => $post->post_date,
