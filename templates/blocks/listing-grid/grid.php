@@ -19,6 +19,7 @@
  * @var int    $columns                Number of grid columns.
  * @var string $default_view           Default view mode ('grid' or 'list').
  * @var string $card_layout            Card layout style.
+ * @var string $card_badge             What each card's badge names: type, category or both.
  * @var array  $sort_options           Sort options as value => label pairs.
  * @var array  $listings_data          Array of listing data arrays.
  * @var array  $grid_fav_counts        Favorite counts keyed by listing ID.
@@ -55,7 +56,7 @@ defined( 'ABSPATH' ) || exit;
 				$current_layout = wb_listora_grid_card_layout( $default_view, $card_layout );
 
 				// Render the card directly using card render.php.
-				$card_attrs = wb_listora_grid_card_attributes( $listing, $current_layout, $card_index, (int) ( $grid_fav_counts[ $listing['id'] ] ?? 0 ) );
+				$card_attrs = wb_listora_grid_card_attributes( $listing, $current_layout, $card_index, (int) ( $grid_fav_counts[ $listing['id'] ] ?? 0 ), (string) ( $card_badge ?? 'type' ) );
 
 				// Include the card render template.
 				$attributes = $card_attrs; // phpcs:ignore WordPress.WP.GlobalVariablesOverride -- template runs in function scope, so this is a local, not the global.

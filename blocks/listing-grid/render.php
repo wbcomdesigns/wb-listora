@@ -22,6 +22,7 @@ $show_result_count = $attributes['showResultCount'] ?? true;
 $show_sort         = $attributes['showSort'] ?? true;
 $show_pagination   = $attributes['showPagination'] ?? true;
 $card_layout       = $attributes['cardLayout'] ?? 'standard';
+$card_badge        = wb_listora_card_badge( $attributes['cardBadge'] ?? 'type' );
 
 // Read current page from URL param for server-side rendering and SEO.
 $current_page = max( 1, (int) wb_listora_url_arg( 'page' ) );
@@ -176,6 +177,7 @@ $grid_context = array(
 	'gridViewMode'    => 'list' === $default_view ? 'list' : 'grid',
 	// Load More and Infinite Scroll append cards in this layout (page 1 uses the same function).
 	'gridCardLayout'  => wb_listora_grid_card_layout( (string) $default_view, (string) $card_layout ),
+	'gridCardBadge'   => $card_badge,
 	'gridLoadingMore' => false,
 );
 
@@ -266,6 +268,7 @@ $view_data = array(
 	'columns'               => $columns,
 	'default_view'          => $default_view,
 	'card_layout'           => $card_layout,
+	'card_badge'            => $card_badge,
 	'sort_options'          => $sort_options,
 	'effective_sort'        => $effective_sort,
 	'listings_data'         => $listings_data,

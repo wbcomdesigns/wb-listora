@@ -1486,7 +1486,7 @@
       "name": "wb_listora_abbreviate_price",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/class-template-helpers.php:2035",
+      "where": "includes/class-template-helpers.php:2085",
       "purpose": "Turn K/M price abbreviation off entirely — for directories where the exact figure is the product (1.5.0).",
       "consumed_by": []
     },
@@ -1681,7 +1681,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/listing-card/card-content.php:166",
+      "where": "templates/blocks/listing-card/card-content.php:183",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2038,7 +2038,7 @@
         "mixed $show_favorite",
         "mixed $show_type"
       ],
-      "where": "blocks/listing-card/render.php:231",
+      "where": "blocks/listing-card/render.php:236",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -2077,7 +2077,7 @@
       "args_signature": [
         "mixed($grid_block_attributes) $grid_block_attributes"
       ],
-      "where": "blocks/listing-grid/render.php:292",
+      "where": "blocks/listing-grid/render.php:297",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2088,7 +2088,7 @@
       "args_signature": [
         "mixed($attributes) $attributes"
       ],
-      "where": "blocks/listing-map/render.php:296",
+      "where": "blocks/listing-map/render.php:292",
       "purpose": "Post-action hook for extension [2026-06-10 refresh: stale consumed_by cleared — no current listener in Free or Pro; Free pro-promotion CTAs on this hook were retired]",
       "consumed_by": []
     },
@@ -2919,7 +2919,7 @@
         "mixed $show_favorite",
         "mixed $show_type"
       ],
-      "where": "blocks/listing-card/render.php:208",
+      "where": "blocks/listing-card/render.php:213",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -2930,7 +2930,7 @@
       "args_signature": [
         "mixed($grid_block_attributes) $grid_block_attributes"
       ],
-      "where": "blocks/listing-grid/render.php:285",
+      "where": "blocks/listing-grid/render.php:290",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -2941,7 +2941,7 @@
       "args_signature": [
         "mixed($attributes) $attributes"
       ],
-      "where": "blocks/listing-map/render.php:234",
+      "where": "blocks/listing-map/render.php:229",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3262,7 +3262,7 @@
         "int $post_id",
         "WP_Post|int $post"
       ],
-      "where": "includes/class-template-helpers.php:1500",
+      "where": "includes/class-template-helpers.php:1550",
       "purpose": "Card data transformation",
       "consumed_by": []
     },
@@ -3490,7 +3490,7 @@
       "args_signature": [
         "array<string,string> $currencies"
       ],
-      "where": "includes/class-template-helpers.php:1888",
+      "where": "includes/class-template-helpers.php:1938",
       "purpose": "Currencies Listora offers and can render (code => symbol); one list feeds both the admin dropdown and render-time symbols.",
       "since": "1.7.0",
       "consumed_by": []
@@ -3499,7 +3499,7 @@
       "name": "wb_listora_currency_format",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:1939",
+      "where": "includes/class-template-helpers.php:1989",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4417,7 +4417,7 @@
         "mixed $is_listora",
         "mixed $screen"
       ],
-      "where": "includes/class-template-helpers.php:2461",
+      "where": "includes/class-template-helpers.php:2567",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5074,7 +5074,7 @@
       "name": "wb_listora_map_tiles",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:1821",
+      "where": "includes/class-template-helpers.php:1871",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5709,7 +5709,7 @@
       "args_signature": [
         "array<string,string> $messages"
       ],
-      "where": "includes/class-assets.php:289",
+      "where": "includes/class-assets.php:329",
       "purpose": "Per-field validation prompts for custom-required submission fields (featured_image, gallery) localized to the submission JS (1.2.0)",
       "consumed_by": []
     },
@@ -5835,7 +5835,7 @@
         "mixed($listing) $listing",
         "WP_Post|int $post"
       ],
-      "where": "includes/rest/class-search-controller.php:723",
+      "where": "includes/rest/class-search-controller.php:727",
       "purpose": "REST API functionality",
       "consumed_by": [
         {
@@ -6026,7 +6026,7 @@
         "$user_id",
         "$user"
       ],
-      "where": "includes/class-template-helpers.php:2402",
+      "where": "includes/class-template-helpers.php:2452",
       "purpose": "Display name shown as a review's author.",
       "consumed_by": []
     },
@@ -6038,7 +6038,7 @@
         "array",
         "mixed($listing_type_slug) $listing_type_slug"
       ],
-      "where": "includes/class-template-helpers.php:2688",
+      "where": "includes/class-template-helpers.php:2738",
       "purpose": "Review rating criteria configuration",
       "consumed_by": [
         {
@@ -6801,7 +6801,7 @@
         "mixed $active_theme",
         "mixed $bridge_path"
       ],
-      "where": "includes/class-assets.php:135",
+      "where": "includes/class-assets.php:175",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -7166,7 +7166,7 @@
       "args_signature": [
         "array $vars"
       ],
-      "where": "includes/class-assets.php:481",
+      "where": "includes/class-assets.php:524",
       "purpose": "Site values for --listora-* CSS variables, printed on :root (1.9.1)",
       "consumed_by": []
     },

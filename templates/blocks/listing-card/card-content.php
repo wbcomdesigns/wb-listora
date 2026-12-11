@@ -12,7 +12,9 @@
  * @var string $link            Listing permalink.
  * @var string $excerpt         Listing excerpt.
  * @var string $layout          Card layout ('standard' or 'horizontal').
- * @var bool   $show_type       Whether to show the listing type badge.
+ * @var bool   $show_type       Whether to show the card's badge.
+ * @var string $card_badge      What the badge names: type, category or both.
+ * @var string $category_name   The listing's most specific category, '' for none.
  * @var string $type_name       Listing type name.
  * @var bool   $show_features   Whether to show features.
  * @var string $location        Location string.
@@ -35,10 +37,25 @@ do_action( 'wb_listora_before_card_content', $view_data );
 ?>
 <div class="listora-card__body">
 
-	<?php if ( $show_type && $type_name ) : ?>
-	<span class="listora-badge listora-badge--type listora-card__type">
-		<?php echo esc_html( $type_name ); ?>
-	</span>
+	<?php
+	$card_badge    = $card_badge ?? 'type';
+	$category_name = $category_name ?? '';
+	$badge_type    = $show_type && $type_name && 'category' !== $card_badge;
+	$badge_cat     = $show_type && '' !== $category_name && 'type' !== $card_badge;
+	?>
+	<?php if ( $badge_type || $badge_cat ) : ?>
+	<div class="listora-card__badges">
+		<?php if ( $badge_type ) : ?>
+		<span class="listora-badge listora-badge--type listora-card__type">
+			<?php echo esc_html( $type_name ); ?>
+		</span>
+		<?php endif; ?>
+		<?php if ( $badge_cat ) : ?>
+		<span class="listora-badge listora-badge--neutral listora-card__category">
+			<?php echo esc_html( $category_name ); ?>
+		</span>
+		<?php endif; ?>
+	</div>
 	<?php endif; ?>
 
 	<h3 class="listora-card__title" itemprop="name">

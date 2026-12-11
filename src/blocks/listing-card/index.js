@@ -67,6 +67,19 @@ registerBlockType( metadata.name, {
 							checked={ attributes.showType }
 							onChange={ ( showType ) => setAttributes( { showType } ) }
 						/>
+						{ attributes.showType && (
+							<SelectControl
+								label={ __( 'Card badge', 'wb-listora' ) }
+								help={ __( 'What the badge on each card names.', 'wb-listora' ) }
+								value={ attributes.cardBadge }
+								options={ [
+									{ label: __( 'Listing type', 'wb-listora' ), value: 'type' },
+									{ label: __( 'Category', 'wb-listora' ), value: 'category' },
+									{ label: __( 'Type and category', 'wb-listora' ), value: 'both' },
+								] }
+								onChange={ ( cardBadge ) => setAttributes( { cardBadge } ) }
+							/>
+						) }
 						<ToggleControl
 							label={ __( 'Show Features', 'wb-listora' ) }
 							checked={ attributes.showFeatures }

@@ -32,6 +32,11 @@
 			"type": "boolean",
 			"default": true
 		},
+		"cardBadge": {
+			"type": "string",
+			"enum": [ "type", "category", "both" ],
+			"default": "type"
+		},
 		"showType": {
 			"type": "boolean",
 			"default": true

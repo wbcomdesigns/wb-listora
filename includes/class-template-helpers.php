@@ -1221,6 +1221,8 @@ if ( ! function_exists( 'wb_listora_prime_card_index_rows' ) ) {
 	 * @return void
 	 */
 	function wb_listora_prime_card_index_rows( array $ids ): void {
+		// Every card's terms in one query, so the card's category is a cache hit.
+		update_object_term_cache( $ids, 'listora_listing' );
 		$map = \WBListora\Search\Search_Indexer::get_index_rows_for_ids( $ids );
 		foreach ( $map as $listing_id => $row ) {
 			wb_listora_card_index_row( (int) $listing_id, $row );
@@ -1279,6 +1281,51 @@ if ( ! function_exists( 'wb_listora_card_index_row' ) ) {
 
 
 /**
+ * What a card's badge names: the listing type, its category, or both.
+ *
+ * The one reader of the card and grid blocks' `cardBadge` option, so page 1 and
+ * Load More / Infinite Scroll pages agree. Anything unknown means type, the
+ * badge every card showed before the option existed.
+ *
+ * @since 2.1.4
+ *
+ * @param mixed $value The stored or requested option.
+ * @return string type, category or both.
+ */
+function wb_listora_card_badge( $value ): string {
+	return is_string( $value ) && in_array( $value, array( 'category', 'both' ), true ) ? $value : 'type';
+}
+
+/**
+ * The category a card names: the listing's most specific one.
+ *
+ * A listing filed under "Restaurants > Italian" also carries "Restaurants";
+ * the card says "Italian". Reads the term cache, which the grid primes for the
+ * whole page in one query.
+ *
+ * @since 2.1.4
+ *
+ * @param int $post_id Listing post ID.
+ * @return array{name: string, slug: string}|null Null when the listing has no category.
+ */
+function wb_listora_card_category( int $post_id ): ?array {
+	$terms = get_the_terms( $post_id, 'listora_listing_cat' );
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return null;
+	}
+	$parents = wp_list_pluck( $terms, 'parent' );
+	foreach ( $terms as $term ) {
+		if ( ! in_array( $term->term_id, $parents, true ) ) {
+			return array(
+				'name' => wb_listora_decode_text( $term->name ),
+				'slug' => $term->slug,
+			);
+		}
+	}
+	return null;
+}
+
+/**
  * The place a listing shows on a card: "city, state".
  *
  * The one rule for it, so the web card and the REST card helper (favourites, related) cannot
@@ -1328,12 +1375,14 @@ function wb_listora_grid_card_layout( string $default_view, string $card_layout 
  * @param string               $layout    Card layout.
  * @param int                  $index     Card position, for the staggered entrance.
  * @param int                  $fav_count The listing's favourite count.
+ * @param string               $badge     What the card's badge names: type, category or both.
  * @return array<string, mixed>
  */
-function wb_listora_grid_card_attributes( array $listing, string $layout, int $index, int $fav_count ): array {
+function wb_listora_grid_card_attributes( array $listing, string $layout, int $index, int $fav_count, string $badge = 'type' ): array {
 	return array(
 		'listingId'     => (int) $listing['id'],
 		'layout'        => $layout,
+		'cardBadge'     => wb_listora_card_badge( $badge ),
 		'showRating'    => true,
 		'showFavorite'  => true,
 		'showType'      => true,
@@ -1454,6 +1503,7 @@ if ( ! function_exists( 'wb_listora_prepare_card_data' ) ) {
 
 		$card_data = array(
 			'id'          => $post_id,
+			'category'    => wb_listora_card_category( $post_id ),
 			'title'       => wb_listora_decode_text( $post->post_title ),
 			'link'        => get_permalink( $post_id ),
 			'excerpt'     => \WBListora\Core\Entitlements::excerpt( (int) $post_id, wb_listora_decode_text( get_the_excerpt( $post ) ) ),

@@ -62,7 +62,7 @@ WB Listora uses WordPress blocks to build directory pages. You can combine block
 
 Each block has settings in the sidebar:
 
-- **Listing Grid:** listing type, **Per Page**, **Columns** (1 to 6), **Default View** (**Grid** or **List**) and **Card Layout** (**Standard**, **Compact** or **Overlay**). Under **Display**, switch the view toggle, result count, sort and pagination on or off. The grid has no default sort setting. Sorting is chosen by the visitor.
+- **Listing Grid:** listing type, **Per Page**, **Columns** (1 to 6), **Default View** (**Grid** or **List**) and **Card Layout** (**Standard**, **Compact** or **Horizontal**) and **Card badge** (**Listing type**, **Category** or **Type and category**: what the small label above each card's title names; Listing type by default). Under **Display**, switch the view toggle, result count, sort and pagination on or off. The grid has no default sort setting. Sorting is chosen by the visitor.
 - **Listing Search:** under **Search Settings**, **Layout** (**Horizontal Bar** or **Stacked**), **Pre-filter by Listing Type**, **Placeholder Text** and **Default Sort**. Under **Visibility**, **Show Keyword Search**, **Show Location Search**, **Show Type Filter**, **Show More Filters** and **Show Near Me Button**.
 - **Listing Map:** **Map Height**, **Default Zoom**, **Center Latitude**, **Center Longitude**, **Marker Clustering**, **Show Near Me** and **Show Fullscreen**.
 
