@@ -87,6 +87,38 @@ class CaptchaDraftSaveTest extends WP_UnitTestCase {
 		$this->assertSame( 0, $this->verifications, 'A draft save must not spend the token.' );
 	}
 
+	public function test_put_cannot_take_a_draft_live_without_the_captcha() {
+		$id = (int) ( $this->submit( 'draft' )->get_data()['id'] ?? 0 );
+
+		$req = new WP_REST_Request( 'PUT', '/listora/v1/submit/' . $id );
+		$req->set_header( 'content-type', 'application/json' );
+		$req->set_body( (string) wp_json_encode( array( 'status' => 'publish', 'agree_terms' => true ) ) );
+		$response = rest_do_request( $req );
+
+		$this->assertSame( 'listora_captcha_missing', $response->as_error()->get_error_code() );
+		$this->assertSame( 'draft', get_post_status( $id ) );
+	}
+
+	public function test_post_submit_of_a_draft_checks_the_captcha_once() {
+		remove_all_filters( 'pre_http_request' );
+		add_filter(
+			'pre_http_request',
+			function () {
+				++$this->verifications;
+				return array(
+					'response' => array( 'code' => 200 ),
+					'body'     => wp_json_encode( array( 'success' => true ) ),
+				);
+			}
+		);
+		$id = (int) ( $this->submit( 'draft' )->get_data()['id'] ?? 0 );
+
+		$response = $this->submit( 'publish', $id );
+
+		$this->assertLessThan( 300, $response->get_status(), wp_json_encode( $response->get_data() ) );
+		$this->assertSame( 1, $this->verifications, 'Routed through update_listing, the token is verified once.' );
+	}
+
 	public function test_submit_still_checks_the_captcha() {
 		$response = $this->submit( 'publish' );
 
