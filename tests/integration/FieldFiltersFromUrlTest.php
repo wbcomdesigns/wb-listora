@@ -10,7 +10,7 @@
  */
 class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 
-	private const TYPE = 'fieldfilter_test';
+	private const TYPE = 'fieldfilter-test';
 
 	public function set_up() {
 		parent::set_up();
@@ -107,5 +107,15 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 
 		$this->assertSame( array( 'field_type' => 'offered', 'cuisine' => 'a,b' ), $params );
 		$this->assertSame( array( 'cuisine' => array( 'a', 'b' ), 'type' => 'offered' ), wb_listora_field_filters( self::TYPE, $params ) );
+	}
+
+	public function test_the_fields_route_names_each_filters_search_param() {
+		do_action( 'rest_api_init' );
+		$response = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/listing-types/' . self::TYPE . '/fields' ) );
+		$this->assertSame( 200, $response->get_status(), wp_json_encode( $response->get_data() ) );
+		$params = wp_list_pluck( $response->get_data()['filters'], 'param', 'key' );
+		// The store fetches this route on a type-chip switch; a raw `type` would be read as the listing type.
+		$this->assertSame( 'field_type', $params['type'] ?? null );
+		$this->assertSame( 'cuisine', $params['cuisine'] ?? null );
 	}
 }

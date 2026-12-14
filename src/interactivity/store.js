@@ -1261,9 +1261,10 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 					const config = await abortableApiFetch( {
 						path: `/listora/v1/listing-types/${ slug }/fields`,
 					} );
+					// File each filter under its /search param, as the server context does.
 					state.typeFilters = {
 						...state.typeFilters,
-						[ slug ]: config.filters,
+						[ slug ]: ( config.filters || [] ).map( ( f ) => ( { ...f, key: f.param || f.key } ) ),
 					};
 					state.typeFieldConfig = {
 						...state.typeFieldConfig,
