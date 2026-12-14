@@ -1858,8 +1858,25 @@ a.listora-stat-card:focus-visible {
  * and the primary action, and these rules bring the rest to the size and shape used everywhere else. */
 
 .listora-list-screen-header {
+	/* Spans the full-width core table below it; the 1600px cap left the action short of the table edge. */
+	max-width: none;
+	clear: both;
 	margin-block-start: 20px;
 	margin-inline-end: 20px;
+}
+
+/* Our 40px fields are taller than core's 30px toolbar box; let the box hold them and keep the table clear. */
+.listora-admin-screen .tablenav {
+	height: auto;
+}
+
+.listora-admin-screen .tablenav.top {
+	margin-block-end: 12px;
+}
+
+/* Core's 9px under the pager would make the gap differ between screens with and without paging. */
+.listora-admin-screen .tablenav .tablenav-pages {
+	margin-block-end: 0;
 }
 
 .listora-admin-screen #wpbody-content .wrap > h1,
