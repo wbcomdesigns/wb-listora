@@ -2216,8 +2216,8 @@
 }
 
 /* Parent-then-child category picker (view.js setUpCategoryPicker): the narrowed
- * child select sits under the parent one. */
-.listora-submission__category-parent + .listora-select {
+ * child select sits under the parent one, also when a field error is shown between them. */
+.listora-submission__category-parent ~ .listora-select {
 	margin-block-start: var(--listora-space-2);
 }
 }
