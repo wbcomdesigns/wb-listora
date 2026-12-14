@@ -36,6 +36,10 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 								'type'       => 'radio',
 								'label'      => 'Offer',
 								'filterable' => true,
+								'options'    => array(
+									array( 'value' => 'offered', 'label' => 'Offered' ),
+									array( 'value' => 'wanted', 'label' => 'Wanted' ),
+								),
 							),
 						),
 					),
@@ -107,6 +111,15 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 
 		$this->assertSame( array( 'field_type' => 'offered', 'cuisine' => 'a,b' ), $params );
 		$this->assertSame( array( 'cuisine' => array( 'a', 'b' ), 'type' => 'offered' ), wb_listora_field_filters( self::TYPE, $params ) );
+	}
+
+	public function test_the_filter_panel_shows_the_urls_choice() {
+		$_GET = array( 'listora_type' => self::TYPE, 'listora_field_type' => 'wanted' );
+		$html = render_block( array( 'blockName' => 'listora/listing-search', 'attrs' => array( 'listingType' => self::TYPE ), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
+		$_GET = array();
+		// A shared or reloaded filtered link showed "All" while the results were filtered.
+		$this->assertMatchesRegularExpression( '/<option value="wanted"\s+selected/', $html );
+		$this->assertDoesNotMatchRegularExpression( '/<option value="offered"\s+selected/', $html );
 	}
 
 	public function test_the_fields_route_names_each_filters_search_param() {

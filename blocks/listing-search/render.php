@@ -59,6 +59,9 @@ $type_filters     = array();
 if ( $active_type_slug ) {
 	$type_obj = $registry->get( $active_type_slug );
 	if ( $type_obj ) {
+		// What the URL already filters by, so a shared or reloaded link shows its choices in the panel.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
+		$url_field_values = wb_listora_field_filters( $active_type_slug, wp_unslash( $_GET ) );
 		foreach ( $type_obj->get_filterable_fields() as $field ) {
 			$ftype = $field->get_type();
 			// Skip complex types that don't render as simple filters.
@@ -71,6 +74,8 @@ if ( $active_type_slug ) {
 				'label'   => $field->get_label(),
 				'type'    => $ftype,
 				'options' => $field->get( 'options' ) ?: array(),
+				// String, list of strings, or {min, max} for a range, as wb_listora_field_filters() reads it.
+				'value'   => $url_field_values[ $field->get_key() ] ?? '',
 			);
 		}
 	}

@@ -3628,7 +3628,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Restore field filter values from URL.
 			if ( state.selectedType && state.typeFilters[ state.selectedType ] ) {
-				const typeFilterKeys = state.typeFilters[ state.selectedType ].map( ( f ) => f.key );
+				// Range filters ride the URL as <key>_min / <key>_max.
+				const typeFilterKeys = state.typeFilters[ state.selectedType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {

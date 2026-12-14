@@ -210,6 +210,8 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			$filter_label   = $filter['label'];
 			$filter_type    = $filter['type'];
 			$filter_options = $filter['options'];
+			$filter_value   = $filter['value'] ?? '';
+			$filter_values  = array_map( 'strval', (array) $filter_value );
 			?>
 			<div class="listora-search__filter-group">
 				<span class="listora-search__filter-label" id="<?php echo esc_attr( $id_prefix . 'filter-' . $filter_key . '-label' ); ?>">
@@ -225,7 +227,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 				>
 					<option value=""><?php esc_html_e( 'All', 'wb-listora' ); ?></option>
 					<?php foreach ( $filter_options as $opt ) : ?>
-					<option value="<?php echo esc_attr( $opt['value'] ); ?>">
+					<option value="<?php echo esc_attr( $opt['value'] ); ?>"<?php selected( in_array( (string) $opt['value'], $filter_values, true ) ); ?>>
 						<?php echo esc_html( $opt['label'] ); ?>
 					</option>
 					<?php endforeach; ?>
@@ -238,6 +240,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 						<input
 							type="checkbox"
 							value="<?php echo esc_attr( $opt['value'] ); ?>"
+							<?php checked( in_array( (string) $opt['value'], $filter_values, true ) ); ?>
 							data-wp-on--change="actions.setFilterCheckbox"
 							<?php
 							echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute.
@@ -257,6 +260,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 				<label class="listora-search__filter-toggle">
 					<input
 						type="checkbox"
+						<?php checked( '' !== $filter_value && array() !== $filter_value ); ?>
 						data-wp-on--change="actions.setFilterToggle"
 						<?php echo wp_interactivity_data_wp_context( array( 'filterKey' => $filter_key ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 					/>
@@ -279,6 +283,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 						type="number"
 						class="listora-input listora-search__range-input"
 						placeholder="<?php esc_attr_e( 'Min', 'wb-listora' ); ?>"
+						value="<?php echo esc_attr( is_array( $filter_value ) ? (string) ( $filter_value['min'] ?? '' ) : '' ); ?>"
 						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: filter label */ __( 'Minimum %s', 'wb-listora' ), $filter_label ) ); ?>"
 						data-wp-on--change="actions.setFilterSelect"
 						<?php echo wp_interactivity_data_wp_context( array( 'filterKey' => $filter_key . '_min' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
@@ -288,6 +293,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 						type="number"
 						class="listora-input listora-search__range-input"
 						placeholder="<?php esc_attr_e( 'Max', 'wb-listora' ); ?>"
+						value="<?php echo esc_attr( is_array( $filter_value ) ? (string) ( $filter_value['max'] ?? '' ) : '' ); ?>"
 						aria-label="<?php echo esc_attr( sprintf( /* translators: %s: filter label */ __( 'Maximum %s', 'wb-listora' ), $filter_label ) ); ?>"
 						data-wp-on--change="actions.setFilterSelect"
 						<?php echo wp_interactivity_data_wp_context( array( 'filterKey' => $filter_key . '_max' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
