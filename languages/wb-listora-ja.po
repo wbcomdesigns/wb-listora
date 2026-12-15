@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T05:40:15+00:00\n"
+"POT-Creation-Date: 2026-12-15T06:20:40+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1080,12 +1080,14 @@ msgid "More actions for %s"
 msgstr "%sのその他の操作"
 
 #: includes/admin/class-admin-table.php:553
+#: includes/class-render-helpers.php:463 includes/class-render-helpers.php:465
 #: templates/blocks/listing-grid/pagination.php:44
 #: templates/blocks/listing-grid/pagination.php:55
 msgid "Previous page"
 msgstr "前のページ"
 
 #: includes/admin/class-admin-table.php:554
+#: includes/class-render-helpers.php:510 includes/class-render-helpers.php:512
 #: templates/blocks/listing-grid/pagination.php:138
 #: templates/blocks/listing-grid/pagination.php:149
 msgid "Next page"
@@ -8056,14 +8058,12 @@ msgstr "結果を表示"
 msgid "More Filters"
 msgstr "詳細フィルター"
 
-#: includes/class-assets.php:321 includes/class-render-helpers.php:467
-#: includes/class-render-helpers.php:472
+#: includes/class-assets.php:321
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "前へ"
 
-#: includes/class-assets.php:322 includes/class-render-helpers.php:519
-#: includes/class-render-helpers.php:524
+#: includes/class-assets.php:322
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "次へ"
@@ -9116,41 +9116,41 @@ msgstr "このサイトではクレジットを販売していません。"
 msgid "No results found"
 msgstr "結果が見つかりません"
 
-#: includes/class-render-helpers.php:161
+#: includes/class-render-helpers.php:160
 msgid "Log In"
 msgstr "ログイン"
 
-#: includes/class-render-helpers.php:167
+#: includes/class-render-helpers.php:166
 msgid "Create Account"
 msgstr "アカウントを作成"
 
 #. translators: %s: rating out of 5
 #. translators: %s: average rating number
-#: includes/class-render-helpers.php:283
+#: includes/class-render-helpers.php:281
 #: templates/blocks/listing-card/card-image.php:103
 #, php-format
 msgid "Rated %s out of 5"
 msgstr "5点満点中 %s"
 
-#: includes/class-render-helpers.php:437
+#: includes/class-render-helpers.php:435
 #: templates/blocks/listing-grid/pagination.php:31
 msgid "Pagination"
 msgstr "ページネーション"
 
 #. translators: %s: page number
-#: includes/class-render-helpers.php:491
+#: includes/class-render-helpers.php:483
 #, php-format
 msgid "Page %s"
 msgstr "%sページ"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
-#: includes/class-render-helpers.php:501
+#: includes/class-render-helpers.php:493
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
 msgstr "%2$sページ中 %1$sページ（%3$s件）"
 
 #. translators: 1: current page number, 2: total page count
-#: includes/class-render-helpers.php:509
+#: includes/class-render-helpers.php:501
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "%2$s ページ中 %1$s ページ目"

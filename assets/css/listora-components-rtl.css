@@ -1750,54 +1750,108 @@ body.listora-modal-open {
 /**
  * WB Listora — .listora-pagination primitive
  *
- * Markup comes from wb_listora_render_pagination(): Previous, numbered pages,
- * Next and a status line. Every server-rendered pager on the frontend (member
- * dashboard, Needs, SEO pages, BuddyPress profile tabs, the no-JS fallback of
- * infinite scroll) prints it, so it lives here rather than in one block.
+ * One pager look for every surface: the directory grid (templates/blocks/listing-grid/pagination.php)
+ * and every server pager from wb_listora_render_pagination() (member dashboard, Needs, SEO pages,
+ * BuddyPress profile tabs, the no-JS fallback of infinite scroll). Square page numbers, a filled
+ * current page, icon-only Previous / Next, and the "Page X of Y" status on its own line underneath
+ * so the row does not wrap on a phone (see the 480px rule).
  */
 
 .listora-pagination {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--listora-space-4);
-	margin-block-start: var(--listora-space-5);
 	flex-wrap: wrap;
+	gap: var(--listora-space-2) var(--listora-space-1);
+	margin-block-start: var(--listora-space-5);
 }
 
 .listora-pagination__pages {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--listora-space-1);
 	flex-wrap: wrap;
-}
-
-.listora-pagination__page {
-	min-width: var(--listora-tap-target, 40px);
 	justify-content: center;
+	gap: var(--listora-space-1);
 }
 
-.listora-pagination__gap {
-	padding-inline: 0.25rem;
-	color: var(--listora-fg-faint);
-}
-
-.listora-pagination__status {
+/* Doubled class: beats theme button and link rules without !important. */
+.listora-pagination__page.listora-pagination__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+	padding: 0 0.6rem;
+	background: transparent;
+	color: var(--listora-fg-default);
+	border: 1px solid var(--listora-border-subtle);
+	border-radius: var(--listora-radius-md, 8px);
 	font-size: var(--listora-text-size-sm);
-	color: var(--listora-fg-muted);
-	white-space: nowrap;
+	font-weight: var(--listora-weight-medium);
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+	text-shadow: none;
+	cursor: pointer;
+	transition: background var(--listora-transition-fast), border-color var(--listora-transition-fast), color var(--listora-transition-fast);
 }
 
-.listora-pagination [aria-disabled="true"] {
-	opacity: 0.5;
-	pointer-events: none;
+.listora-pagination__page.listora-pagination__page:hover {
+	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-text);
+}
+
+.listora-pagination__page.listora-pagination__page.is-current {
+	background: var(--listora-primary-fill, var(--listora-primary));
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-fg);
+	font-weight: var(--listora-weight-semibold);
 	cursor: default;
 }
 
+.listora-pagination__prev,
+.listora-pagination__next {
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+}
+
+.listora-pagination__prev svg,
+.listora-pagination__next svg {
+	flex-shrink: 0;
+}
+
+.listora-pagination__gap {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: 0.25rem;
+	color: var(--listora-fg-muted);
+}
+
+/* Its own line under the row. */
+.listora-pagination__status {
+	flex-basis: 100%;
+	order: 1;
+	text-align: center;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+/* A phone shows Previous, the pages either side of the current one, and Next; the status
+   line says where you are. Every page is still a link on wider screens and without CSS. */
 @media (max-width: 480px) {
-	.listora-pagination {
-		gap: var(--listora-space-2);
+	.listora-pagination__page.is-far,
+	.listora-pagination__gap {
+		display: none;
 	}
+}
+
+.listora-pagination [aria-disabled="true"],
+.listora-pagination button:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: default;
 }
 
 /* === src/components/return-notice.css === */
@@ -2393,14 +2447,9 @@ body.listora-modal-open {
 }
 
 /* ============================================================
- * UNIFORM MODERN PAGINATION (since 1.0.5, Phase 2)
- * One numbered-pagination treatment across every surface — the grid's custom
- * classes AND WP-core paginate_links() output (`.page-numbers`, used by the Pro
- * needs grid). Current page = primary fill; others = subtle outline; nav = icon.
- * Theme-independent via doubled-class + block-ancestor specificity (no
- * !important); pagination anchors are excluded from theme-isolation's reset.
+ * Pagination: WP-core paginate_links() output (`.page-numbers`, used by Pro's needs grid and
+ * coupon log) takes the same look as `.listora-pagination__page` (src/components/pagination.css).
  * ============================================================ */
-.listora-grid__page-num.listora-grid__page-num,
 [class*="wp-block-listora"] a.page-numbers,
 [class*="wp-block-listora"] span.page-numbers {
 	display: inline-flex;
@@ -2418,14 +2467,11 @@ body.listora-modal-open {
 	box-shadow: none;
 	text-shadow: none;
 }
-.listora-grid__page-num.listora-grid__page-num:hover,
 [class*="wp-block-listora"] a.page-numbers:hover {
 	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
 	border-color: var(--listora-primary);
 	color: var(--listora-primary-text);
 }
-.listora-grid__page-num.listora-grid__page-num.is-active,
-.listora-grid__page-num.listora-grid__page-num[aria-current="page"],
 [class*="wp-block-listora"] span.page-numbers.current {
 	background: var(--listora-primary-fill, var(--listora-primary));
 	color: var(--listora-primary-fg, #fff);
@@ -2433,28 +2479,21 @@ body.listora-modal-open {
 }
 
 /* ------------------------------------------------------------------
- * Theme-defence for pagination COLOR (since 1.1.0).
- * theme-isolation.css intentionally excludes [class*="page-num"] from its
- * anchor reset, so pagination anchors fall back to the rules above (0,2–3,0).
- * Aggressive themes that recolor `.entry-content a:not()×3` out-specify those
- * (BuddyX 5.x = 0,4,1) and repaint the ACTIVE page in the theme link color —
- * blue text on the primary-fill background = invisible. Re-assert pagination
- * color at 0,5,1 (block-ancestor + element + doubled class/state), the same
- * tier theme-isolation.css uses. Specificity only — no !important. Only the
- * anchor variants need this; WP-core renders the current page as a <span>,
- * which `.entry-content a` never matches.
+ * Theme-defence for pagination COLOR. Aggressive themes that recolor
+ * `.entry-content a:not()x3` (BuddyX 5.x = 0,4,1) out-specify the pager rules and repaint the
+ * current page in the theme link colour: blue text on the primary fill, invisible. Re-assert at
+ * 0,5,1 (block ancestor + element + doubled class/state). Specificity only, no !important.
  * ------------------------------------------------------------------ */
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num:not(.is-active):not(.is-disabled),
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current),
 [class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):not(.dots) {
 	color: var(--listora-fg-default, #1a1a1a);
 	text-decoration: none;
 }
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num:not(.is-active):hover,
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current):hover,
 [class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):hover {
 	color: var(--listora-primary-text);
 }
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num.is-active.is-active,
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num[aria-current="page"][aria-current="page"],
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page.is-current.is-current,
 [class*="wp-block-listora"] a.page-numbers.page-numbers.current.current {
 	background: var(--listora-primary-fill, var(--listora-primary));
 	color: var(--listora-primary-fg, #fff);
@@ -2462,8 +2501,7 @@ body.listora-modal-open {
 	text-decoration: none;
 }
 
-/* Ellipsis / dots — plain muted text, no button chrome. */
-.listora-grid__page-ellipsis,
+/* Ellipsis / dots: plain muted text, no button chrome. */
 [class*="wp-block-listora"] span.page-numbers.dots {
 	display: inline-flex;
 	align-items: center;

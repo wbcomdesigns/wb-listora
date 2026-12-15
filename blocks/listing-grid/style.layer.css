@@ -308,66 +308,6 @@
 
 /* ─── Pagination ─── */
 
-.listora-grid__pagination {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--listora-space-1);
-	padding-block-start: var(--listora-space-4);
-}
-
-.listora-grid__page-btn {
-	font-size: var(--listora-card-meta-size);
-	padding: 0.4em 0.8em;
-}
-
-.listora-grid__page-btn svg {
-	flex-shrink: 0;
-}
-
-.listora-grid__page-info {
-	font-size: var(--listora-card-meta-size);
-	color: var(--listora-fg-muted);
-}
-
-/* Page number buttons */
-.listora-grid__page-numbers {
-	display: flex;
-	align-items: center;
-	gap: var(--listora-space-1);
-}
-
-.listora-grid__page-num {
-	all: unset;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 2rem;
-	height: 2rem;
-	font-size: var(--listora-text-size-sm);
-	font-weight: var(--listora-weight-medium);
-	color: var(--listora-fg-muted);
-	border-radius: var(--listora-radius-md);
-	transition: background var(--listora-transition-fast), color var(--listora-transition-fast);
-}
-
-.listora-grid__page-num:hover {
-	background: var(--listora-bg-surface);
-	color: var(--listora-fg-default);
-}
-
-.listora-grid__page-num.is-active {
-	background: var(--listora-primary-fill, var(--listora-primary));
-	color: var(--listora-primary-fg);
-	font-weight: var(--listora-weight-semibold);
-}
-
-.listora-grid__page-ellipsis {
-	color: var(--listora-fg-faint);
-	padding: 0 0.25rem;
-}
-
 /* Load More button */
 .listora-grid__load-more {
 	display: flex;
@@ -402,16 +342,6 @@
 		min-width: 0;
 		flex: 1;
 		min-height: 2.75rem;
-	}
-
-	.listora-grid__page-numbers {
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-
-	.listora-grid__page-num {
-		min-width: 2.75rem;
-		height: 2.75rem;
 	}
 }
 

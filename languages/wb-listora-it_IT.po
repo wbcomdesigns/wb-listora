@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T05:40:15+00:00\n"
+"POT-Creation-Date: 2026-12-15T06:20:40+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1094,12 +1094,14 @@ msgid "More actions for %s"
 msgstr "Altre azioni per %s"
 
 #: includes/admin/class-admin-table.php:553
+#: includes/class-render-helpers.php:463 includes/class-render-helpers.php:465
 #: templates/blocks/listing-grid/pagination.php:44
 #: templates/blocks/listing-grid/pagination.php:55
 msgid "Previous page"
 msgstr "Pagina precedente"
 
 #: includes/admin/class-admin-table.php:554
+#: includes/class-render-helpers.php:510 includes/class-render-helpers.php:512
 #: templates/blocks/listing-grid/pagination.php:138
 #: templates/blocks/listing-grid/pagination.php:149
 msgid "Next page"
@@ -8246,14 +8248,12 @@ msgstr "Mostra risultati"
 msgid "More Filters"
 msgstr "Altri filtri"
 
-#: includes/class-assets.php:321 includes/class-render-helpers.php:467
-#: includes/class-render-helpers.php:472
+#: includes/class-assets.php:321
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "Precedente"
 
-#: includes/class-assets.php:322 includes/class-render-helpers.php:519
-#: includes/class-render-helpers.php:524
+#: includes/class-assets.php:322
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "Successivo"
@@ -9301,41 +9301,41 @@ msgstr "Questo sito non vende crediti."
 msgid "No results found"
 msgstr "Nessun risultato trovato"
 
-#: includes/class-render-helpers.php:161
+#: includes/class-render-helpers.php:160
 msgid "Log In"
 msgstr "Accedi"
 
-#: includes/class-render-helpers.php:167
+#: includes/class-render-helpers.php:166
 msgid "Create Account"
 msgstr "Crea account"
 
 #. translators: %s: rating out of 5
 #. translators: %s: average rating number
-#: includes/class-render-helpers.php:283
+#: includes/class-render-helpers.php:281
 #: templates/blocks/listing-card/card-image.php:103
 #, php-format
 msgid "Rated %s out of 5"
 msgstr "Valutato %s su 5"
 
-#: includes/class-render-helpers.php:437
+#: includes/class-render-helpers.php:435
 #: templates/blocks/listing-grid/pagination.php:31
 msgid "Pagination"
 msgstr "Paginazione"
 
 #. translators: %s: page number
-#: includes/class-render-helpers.php:491
+#: includes/class-render-helpers.php:483
 #, php-format
 msgid "Page %s"
 msgstr "Pagina %s"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
-#: includes/class-render-helpers.php:501
+#: includes/class-render-helpers.php:493
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
 msgstr "Pagina %1$s di %2$s (%3$s elementi)"
 
 #. translators: 1: current page number, 2: total page count
-#: includes/class-render-helpers.php:509
+#: includes/class-render-helpers.php:501
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Pagina %1$s di %2$s"

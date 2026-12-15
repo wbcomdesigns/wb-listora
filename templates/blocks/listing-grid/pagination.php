@@ -28,7 +28,7 @@ if ( ! $show_pagination || $pages <= 1 ) {
 
 $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1, $base_url ) : '';
 ?>
-<nav class="listora-grid__pagination" aria-label="<?php esc_attr_e( 'Pagination', 'wb-listora' ); ?>" data-wp-class--is-hidden="!state.showPagination">
+<nav class="listora-pagination listora-grid__pagination" aria-label="<?php esc_attr_e( 'Pagination', 'wb-listora' ); ?>" data-wp-class--is-hidden="!state.showPagination">
 	<?php
 	/*
 	 * A link when it goes somewhere, a disabled BUTTON when it does not. An
@@ -39,7 +39,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 	<?php if ( $prev_url ) : ?>
 	<a
 		href="<?php echo esc_url( $prev_url ); ?>"
-		class="listora-btn listora-btn--icon listora-grid__page-btn"
+		class="listora-btn listora-btn--icon listora-pagination__prev"
 		data-wp-on--click="actions.prevPage"
 		aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"
 	>
@@ -51,7 +51,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 	<button
 		type="button"
 		disabled
-		class="listora-btn listora-btn--icon listora-grid__page-btn"
+		class="listora-btn listora-btn--icon listora-pagination__prev"
 		aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"
 	>
 		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -60,7 +60,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 	</button>
 	<?php endif; ?>
 
-	<div class="listora-grid__page-numbers">
+	<div class="listora-pagination__pages">
 		<?php
 		// Render page number links (max 7 visible), centered on the current
 		// page and clamped to the last full window, so the active page is always
@@ -75,7 +75,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 			$page_url = add_query_arg( 'listora_page', 1, $base_url );
 			?>
 			<a href="<?php echo esc_url( $page_url ); ?>"
-				class="listora-grid__page-num<?php echo 1 === $current_page ? ' is-active' : ''; ?>"
+				class="listora-pagination__page<?php echo esc_attr( 1 === $current_page ? ' is-current' : ( $current_page > 2 ? ' is-far' : '' ) ); ?>"
 				data-wp-on--click="actions.setPage"
 				<?php echo wp_interactivity_data_wp_context( array( 'page' => 1 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 				<?php
@@ -84,7 +84,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 					aria-current="page"<?php endif; ?>
 			>1</a>
 			<?php if ( $start > 2 ) : ?>
-			<span class="listora-grid__page-ellipsis">&hellip;</span>
+			<span class="listora-pagination__gap" aria-hidden="true">&hellip;</span>
 				<?php
 			endif;
 		endif;
@@ -97,7 +97,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 			?>
 			<a
 				href="<?php echo esc_url( $page_url ); ?>"
-				class="listora-grid__page-num<?php echo esc_attr( $p === $current_page ? ' is-active' : '' ); ?>"
+				class="listora-pagination__page<?php echo esc_attr( $p === $current_page ? ' is-current' : ( abs( $p - $current_page ) > 1 ? ' is-far' : '' ) ); ?>"
 				data-wp-on--click="actions.setPage"
 				<?php echo wp_interactivity_data_wp_context( array( 'page' => $p ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 				<?php
@@ -111,14 +111,14 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 		if ( $end < $pages ) :
 			if ( $end < $pages - 1 ) :
 				?>
-			<span class="listora-grid__page-ellipsis">&hellip;</span>
+			<span class="listora-pagination__gap" aria-hidden="true">&hellip;</span>
 				<?php
 			endif;
 			$page_url = add_query_arg( 'listora_page', $pages, $base_url );
 			?>
 			<a
 				href="<?php echo esc_url( $page_url ); ?>"
-				class="listora-grid__page-num<?php echo esc_attr( $pages === $current_page ? ' is-active' : '' ); ?>"
+				class="listora-pagination__page<?php echo esc_attr( $pages === $current_page ? ' is-current' : ( $pages - $current_page > 1 ? ' is-far' : '' ) ); ?>"
 				data-wp-on--click="actions.setPage"
 				<?php echo wp_interactivity_data_wp_context( array( 'page' => $pages ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 				<?php
@@ -133,7 +133,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 	<?php if ( $next_url ) : ?>
 	<a
 		href="<?php echo esc_url( $next_url ); ?>"
-		class="listora-btn listora-btn--icon listora-grid__page-btn"
+		class="listora-btn listora-btn--icon listora-pagination__next"
 		data-wp-on--click="actions.nextPage"
 		aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"
 	>
@@ -145,7 +145,7 @@ $prev_url = $current_page > 1 ? add_query_arg( 'listora_page', $current_page - 1
 	<button
 		type="button"
 		disabled
-		class="listora-btn listora-btn--icon listora-grid__page-btn"
+		class="listora-btn listora-btn--icon listora-pagination__next"
 		aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"
 	>
 		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

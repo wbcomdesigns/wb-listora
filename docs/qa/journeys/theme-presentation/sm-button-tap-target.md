@@ -34,7 +34,7 @@ Source: `src/components/button.css` (`.listora-btn.listora-btn--sm, a.listora-bt
 
 ### 1. Render the Directory at 390
 - **Action**: 390x844, open the Directory as {guest}.
-- **Expect**: 200; filter bar and pagination (`.listora-grid__page-numbers` with `.listora-grid__page-num`, from `templates/blocks/listing-grid/pagination.php`) render.
+- **Expect**: 200; filter bar and pagination (`.listora-pagination__pagebers` with `.listora-pagination__page`, from `templates/blocks/listing-grid/pagination.php`) render.
 
 ### 2. Every customer-facing --sm button is >= 40px tall
 - **Action**: for each `.listora-btn--sm` not inside `.wb-listora-admin`, read `getBoundingClientRect().height`; repeat as {owner} on the member dashboard (Edit/Delete `--sm` buttons: more than the public page).
@@ -45,7 +45,7 @@ Source: `src/components/button.css` (`.listora-btn.listora-btn--sm, a.listora-bt
 - **Expect**: the rule present and admin buttons 34px; the 40px floor is customer-facing only.
 
 ### 4. No mis-tap overlap on filter controls and pagination
-- **Expect**: no two interactive rects among the filter `--sm` buttons/chips overlap; adjacent `.listora-grid__page-num` rects do not overlap and each is >= 40px at 390.
+- **Expect**: no two interactive rects among the filter `--sm` buttons/chips overlap; adjacent `.listora-pagination__page` rects do not overlap and each is >= 40px at 390.
 
 ### 5. Large set
 - **Action**: open the last page of the Directory (`?listora_page=<pages>`), where `pages` = ceil(published / per_page).

@@ -37,7 +37,7 @@ An old bookmark (`?listora_page=99`) after listings were removed rendered an emp
 
 ### 1. Directory (guest, 1440)
 - **Action**: open `$SITE_URL/listings/?listora_page=1`, `?listora_page=LAST`, `?listora_page=LAST+1`, `?listora_page=999999`.
-- **Expect**: page 1 "Showing 1-20 of PUB listings"; LAST reads "Showing <20*(LAST-1)+1>-PUB of PUB listings"; both beyond-the-end URLs render the SAME as LAST (same count text, cards, and `a.listora-grid__page-num.is-active[aria-current="page"]` = LAST). Never "Showing N-M" with N > M, never a blank grid.
+- **Expect**: page 1 "Showing 1-20 of PUB listings"; LAST reads "Showing <20*(LAST-1)+1>-PUB of PUB listings"; both beyond-the-end URLs render the SAME as LAST (same count text, cards, and `a.listora-pagination__page.is-active[aria-current="page"]` = LAST). Never "Showing N-M" with N > M, never a blank grid.
 - **Positive control**: page 2 reads "Showing 21-40" in the same run.
 - **Expect**: `listora_page=0`, `-3`, `abc` behave as page 1.
 - **Pager**: "Previous page" enabled and "Next page" disabled on the last page; at most 7 numbered links with ellipses; every link keeps active filters.

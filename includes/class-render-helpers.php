@@ -460,15 +460,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 		?>
 		<nav class="<?php echo esc_attr( trim( 'listora-pagination ' . ( isset( $args['base_url'] ) ? '' : 'listora-dashboard__pagination ' ) . ( $args['class'] ?? '' ) ) ); ?>" aria-label="<?php echo esc_attr( $label ); ?>">
 			<?php if ( $has_prev ) : ?>
-			<a href="<?php echo esc_url( $prev_url ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__prev" rel="prev">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-				<?php esc_html_e( 'Previous', 'wb-listora' ); ?>
-			</a>
+			<a href="<?php echo esc_url( $prev_url ); ?>" class="listora-btn listora-btn--icon listora-pagination__prev" rel="prev" aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
 			<?php else : ?>
-			<span class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__prev" aria-disabled="true">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-				<?php esc_html_e( 'Previous', 'wb-listora' ); ?>
-			</span>
+			<button type="button" disabled class="listora-btn listora-btn--icon listora-pagination__prev" aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
 			<?php endif; ?>
 
 			<span class="listora-pagination__pages">
@@ -483,9 +477,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 					$previous_number = $n;
 					if ( $n === $page ) :
 						?>
-				<span class="listora-btn listora-btn--primary listora-btn--sm listora-pagination__page is-current" aria-current="page"><?php echo esc_html( number_format_i18n( $n ) ); ?></span>
+				<span class="listora-pagination__page is-current" aria-current="page"><?php echo esc_html( number_format_i18n( $n ) ); ?></span>
 					<?php else : ?>
-				<a href="<?php echo esc_url( add_query_arg( $page_arg, $n, $base ) ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__page"
+				<a href="<?php echo esc_url( add_query_arg( $page_arg, $n, $base ) ); ?>" class="listora-pagination__page<?php echo abs( $n - $page ) > 1 ? ' is-far' : ''; ?>"
 					aria-label="<?php echo esc_attr( sprintf( /* translators: %s: page number */ __( 'Page %s', 'wb-listora' ), number_format_i18n( $n ) ) ); ?>"><?php echo esc_html( number_format_i18n( $n ) ); ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
@@ -513,15 +507,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 			</span>
 
 			<?php if ( $has_next ) : ?>
-			<a href="<?php echo esc_url( $next_url ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__next" rel="next">
-				<?php esc_html_e( 'Next', 'wb-listora' ); ?>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-			</a>
+			<a href="<?php echo esc_url( $next_url ); ?>" class="listora-btn listora-btn--icon listora-pagination__next" rel="next" aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
 			<?php else : ?>
-			<span class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__next" aria-disabled="true">
-				<?php esc_html_e( 'Next', 'wb-listora' ); ?>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-			</span>
+			<button type="button" disabled class="listora-btn listora-btn--icon listora-pagination__next" aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 			<?php endif; ?>
 		</nav>
 		<?php
