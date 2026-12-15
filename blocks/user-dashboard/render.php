@@ -571,7 +571,8 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			ob_start();
 			// Adding a listing is the task on these tabs only: elsewhere Add Listing is secondary (one
 			// filled button per view, e.g. Credits has Buy Credits) and a phone hides the actions.
-			$listora_task_tabs = array( 'overview', 'listings' );
+			// With no listings yet, My Listings' empty card carries its own Add button.
+			$listora_task_tabs = 0 === $listings_total_all ? array( 'overview' ) : array( 'overview', 'listings' );
 			$listora_on_task   = in_array( $default_tab, $listora_task_tabs, true );
 			?>
 				<?php
