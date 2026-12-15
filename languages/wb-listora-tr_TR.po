@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T05:31:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:40:15+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -154,7 +154,7 @@ msgstr "Bunu sahip olarak görüntülüyorsunuz."
 msgid "You're viewing this as a site manager."
 msgstr "Bunu site yöneticisi olarak görüntülüyorsunuz."
 
-#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:450
+#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:449
 #: includes/class-assets.php:390 includes/workflow/class-status-manager.php:634
 msgid "Published"
 msgstr "Yayımlanmış"
@@ -163,7 +163,7 @@ msgstr "Yayımlanmış"
 msgid "Pending review"
 msgstr "İnceleme Beklemede"
 
-#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:458
+#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:457
 #: includes/admin/class-type-editor.php:389
 #: includes/workflow/class-status-manager.php:632
 msgid "Draft"
@@ -173,20 +173,20 @@ msgstr "Taslak"
 msgid "Awaiting credits"
 msgstr "Kredi Bekleniyor"
 
-#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:462
+#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:461
 #: includes/admin/class-listing-columns.php:630 includes/helpers.php:667
 #: templates/blocks/user-dashboard/tab-listings.php:139
 msgid "Expired"
 msgstr "Süresi Dolmuş"
 
-#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:466
+#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:465
 #: includes/admin/class-admin.php:1744 includes/admin/class-admin.php:1892
 #: includes/admin/class-admin.php:2157 includes/admin/class-admin.php:2266
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr "Reddedildi"
 
-#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:470
+#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:469
 #: includes/admin/class-listing-columns.php:632
 msgid "Deactivated"
 msgstr "Pasifleştirildi"
@@ -272,7 +272,7 @@ msgid "Save"
 msgstr "Kaydet"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1116
-#: blocks/user-dashboard/render.php:878
+#: blocks/user-dashboard/render.php:877
 #: includes/privacy/class-privacy-exporter.php:442
 msgid "Saved"
 msgstr "Kaydedildi"
@@ -559,23 +559,15 @@ msgid ""
 "listings are unaffected."
 msgstr "Bu dizin şu anda yeni ilan kabul etmiyor. Mevcut ilanlar etkilenmez."
 
-#: blocks/listing-submission/render.php:193
+#: blocks/listing-submission/render.php:171
 msgid "Add Your Listing"
 msgstr "İlanınızı Ekleyin"
 
-#: blocks/listing-submission/render.php:194
-msgid "Please log in or create an account to submit a listing."
-msgstr "Bir ilan göndermek için lütfen giriş yapın veya hesap oluşturun."
+#: blocks/listing-submission/render.php:172
+msgid "Log in to add your listing and manage it from your dashboard."
+msgstr ""
 
-#: blocks/listing-submission/render.php:197 blocks/user-dashboard/render.php:44
-msgid "Log In"
-msgstr "Giriş Yap"
-
-#: blocks/listing-submission/render.php:201
-msgid "Create Account"
-msgstr "Hesap Oluştur"
-
-#: blocks/listing-submission/render.php:223
+#: blocks/listing-submission/render.php:193
 msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
@@ -583,26 +575,26 @@ msgstr ""
 "Hesabınızın bu sitede ilan ekleme izni yok. Olması gerektiğini "
 "düşünüyorsanız lütfen site sahibiyle iletişime geçin."
 
-#: blocks/listing-submission/render.php:232
+#: blocks/listing-submission/render.php:202
 msgid "You cannot add listings"
 msgstr "İlan ekleyemezsiniz"
 
-#: blocks/listing-submission/render.php:236
+#: blocks/listing-submission/render.php:206
 msgid "Go to My Dashboard"
 msgstr "Panoma Git"
 
-#: blocks/listing-submission/render.php:309
+#: blocks/listing-submission/render.php:279
 msgid "Submissions are not open"
 msgstr "Başvurular açık değil"
 
-#: blocks/listing-submission/render.php:310
+#: blocks/listing-submission/render.php:280
 msgid ""
 "No listing type is currently accepting submissions. Please check back later."
 msgstr ""
 "Şu anda hiçbir ilan türü başvuru kabul etmiyor. Lütfen daha sonra tekrar "
 "kontrol edin."
 
-#: blocks/listing-submission/render.php:313
+#: blocks/listing-submission/render.php:283
 msgid ""
 "You are seeing this because no listing type has frontend submission enabled. "
 "Turn it on for at least one type under Listora → Listing Types."
@@ -610,7 +602,7 @@ msgstr ""
 "Bunu görüyorsunuz çünkü hiçbir ilan türünde ön uç başvurusu etkin değil. "
 "Listora → İlan Türleri altında en az bir tür için açın."
 
-#: blocks/listing-submission/render.php:329
+#: blocks/listing-submission/render.php:299
 #: includes/admin/class-listing-columns.php:176
 #: includes/admin/class-services-metabox.php:147
 #: includes/admin/class-services-metabox.php:236
@@ -622,18 +614,18 @@ msgstr ""
 msgid "Type"
 msgstr "Tür"
 
-#: blocks/listing-submission/render.php:335
+#: blocks/listing-submission/render.php:305
 msgid "Basic Info"
 msgstr "Temel Bilgiler"
 
-#: blocks/listing-submission/render.php:340
+#: blocks/listing-submission/render.php:310
 #: includes/admin/class-admin-table.php:482 includes/class-assets.php:282
 #: templates/blocks/listing-detail/tabs.php:441
 #: templates/blocks/listing-submission/step-details.php:71
 msgid "Details"
 msgstr "Ayrıntılar"
 
-#: blocks/listing-submission/render.php:345
+#: blocks/listing-submission/render.php:315
 #: includes/core/class-field-registry.php:283
 #: includes/core/class-listing-type-defaults.php:155
 #: includes/core/class-listing-type-defaults.php:388
@@ -649,36 +641,36 @@ msgstr "Ayrıntılar"
 msgid "Media"
 msgstr "Medya"
 
-#: blocks/listing-submission/render.php:350
+#: blocks/listing-submission/render.php:320
 #: includes/admin/class-settings-page.php:1523
 msgid "Preview"
 msgstr "Önizleme"
 
-#: blocks/user-dashboard/render.php:41
+#: blocks/user-dashboard/render.php:40
 #: includes/admin/class-health-check.php:455
 #: includes/admin/class-setup-wizard.php:720
 #: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr "Panom"
 
-#: blocks/user-dashboard/render.php:42
-msgid "Please log in to view your dashboard."
-msgstr "Panonuzu görüntülemek için lütfen giriş yapın."
+#: blocks/user-dashboard/render.php:41
+msgid "Log in to see your listings, reviews and saved places."
+msgstr ""
 
-#: blocks/user-dashboard/render.php:454
+#: blocks/user-dashboard/render.php:453
 #: includes/workflow/class-status-manager.php:633
 msgid "Pending Review"
 msgstr "İnceleme Beklemede"
 
-#: blocks/user-dashboard/render.php:474
+#: blocks/user-dashboard/render.php:473
 msgid "Pending Verification"
 msgstr "Doğrulama Beklemede"
 
-#: blocks/user-dashboard/render.php:478
+#: blocks/user-dashboard/render.php:477
 msgid "Awaiting Credits"
 msgstr "Kredi Bekleniyor"
 
-#: blocks/user-dashboard/render.php:539 includes/admin/class-admin-hubs.php:58
+#: blocks/user-dashboard/render.php:538 includes/admin/class-admin-hubs.php:58
 #: includes/admin/class-admin.php:381 includes/admin/class-admin.php:382
 #: includes/admin/class-admin.php:1422
 #: src/blocks/listing-submission/index.js:71
@@ -686,12 +678,12 @@ msgid "Dashboard"
 msgstr "Pano"
 
 #. translators: %s: user display name
-#: blocks/user-dashboard/render.php:553
+#: blocks/user-dashboard/render.php:552
 #, php-format
 msgid "Hello, %s!"
 msgstr "Merhaba, %s!"
 
-#: blocks/user-dashboard/render.php:584 blocks/user-dashboard/render.php:767
+#: blocks/user-dashboard/render.php:583 blocks/user-dashboard/render.php:766
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -701,13 +693,13 @@ msgid "Add Listing"
 msgstr "İlan Ekle"
 
 #. translators: %s: the section name from the link
-#: blocks/user-dashboard/render.php:621
+#: blocks/user-dashboard/render.php:620
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
 msgstr "Panonuzda \"%s\" bölümü yok. Bunun yerine Genel Bakış gösteriliyor."
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:660
+#: blocks/user-dashboard/render.php:659
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
 msgid_plural "%d listings are paused and need credits to go live"
@@ -715,7 +707,7 @@ msgstr[0] "%d ilan duraklatıldı ve yayına girmek için krediye ihtiyaç duyuy
 msgstr[1] "%d ilan duraklatıldı ve yayına girmek için krediye ihtiyaç duyuyor"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:673
+#: blocks/user-dashboard/render.php:672
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
 msgid_plural "%d listings are waiting for you to verify your email"
@@ -723,7 +715,7 @@ msgstr[0] "%d ilan e-postanızı doğrulamanızı bekliyor"
 msgstr[1] "%d ilan e-postanızı doğrulamanızı bekliyor"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:686
+#: blocks/user-dashboard/render.php:685
 #, php-format
 msgid "%d listing is awaiting review by the site team"
 msgid_plural "%d listings are awaiting review by the site team"
@@ -731,7 +723,7 @@ msgstr[0] "%d ilan site ekibinin incelemesini bekliyor"
 msgstr[1] "%d ilan site ekibinin incelemesini bekliyor"
 
 #. translators: %d: number of messages
-#: blocks/user-dashboard/render.php:703
+#: blocks/user-dashboard/render.php:702
 #, php-format
 msgid "%d message is waiting for your reply"
 msgid_plural "%d messages are waiting for your reply"
@@ -739,7 +731,7 @@ msgstr[0] "%d mesaj yanıtınızı bekliyor"
 msgstr[1] "%d mesaj yanıtınızı bekliyor"
 
 #. translators: %d: number of reviews
-#: blocks/user-dashboard/render.php:711
+#: blocks/user-dashboard/render.php:710
 #, php-format
 msgid "%d review of your listings has no reply"
 msgid_plural "%d reviews of your listings have no reply"
@@ -747,7 +739,7 @@ msgstr[0] "İlanlarınıza ait %d yorum yanıtsız"
 msgstr[1] "İlanlarınıza ait %d yorum yanıtsız"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:719
+#: blocks/user-dashboard/render.php:718
 #, php-format
 msgid "%d listing expires soon"
 msgid_plural "%d listings expire soon"
@@ -755,7 +747,7 @@ msgstr[0] "%d ilanın süresi yakında doluyor"
 msgstr[1] "%d ilanın süresi yakında doluyor"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:732
+#: blocks/user-dashboard/render.php:731
 #, php-format
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
@@ -763,7 +755,7 @@ msgstr[0] "%d ilanın süresi doldu ve yenilenebilir"
 msgstr[1] "%d ilanın süresi doldu ve yenilenebilir"
 
 #. translators: %d: number of claims
-#: blocks/user-dashboard/render.php:745
+#: blocks/user-dashboard/render.php:744
 #, php-format
 msgid "%d claim is awaiting a decision"
 msgid_plural "%d claims are awaiting a decision"
@@ -771,40 +763,40 @@ msgstr[0] "%d başvuru karar bekliyor"
 msgstr[1] "%d başvuru karar bekliyor"
 
 #. translators: %s: credit balance
-#: blocks/user-dashboard/render.php:752
+#: blocks/user-dashboard/render.php:751
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
 msgstr ""
 "Kredi bakiyeniz düşük (%s). İlanlarınızın yayında kalması için bakiye "
 "yükleyin."
 
-#: blocks/user-dashboard/render.php:764
+#: blocks/user-dashboard/render.php:763
 msgid "Add your first listing"
 msgstr "İlk ilanınızı ekleyin"
 
-#: blocks/user-dashboard/render.php:765
+#: blocks/user-dashboard/render.php:764
 msgid "Your listings, reviews and messages will show here."
 msgstr "İlanlarınız, yorumlarınız ve mesajlarınız burada görünür."
 
-#: blocks/user-dashboard/render.php:773
+#: blocks/user-dashboard/render.php:772
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr "Her şey güncel. Sizi bekleyen bir şey yok."
 
-#: blocks/user-dashboard/render.php:778
+#: blocks/user-dashboard/render.php:777
 msgid "Next steps"
 msgstr "Sonraki adımlar"
 
-#: blocks/user-dashboard/render.php:792
+#: blocks/user-dashboard/render.php:791
 msgid "Dashboard summary - click a card to open its tab"
 msgstr "Pano özeti - sekmesini açmak için bir karta tıklayın"
 
 #. translators: %d: count of active listings
-#: blocks/user-dashboard/render.php:814
+#: blocks/user-dashboard/render.php:813
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr "Aktif ilanlar: %d. İlanlarımı Açın."
 
-#: blocks/user-dashboard/render.php:822
+#: blocks/user-dashboard/render.php:821
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: templates/blocks/user-dashboard/tab-listings.php:137
@@ -812,24 +804,24 @@ msgid "Active"
 msgstr "Aktif"
 
 #. translators: %d: count of listings not live yet
-#: blocks/user-dashboard/render.php:834
+#: blocks/user-dashboard/render.php:833
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr "Beklemede: %d. İlanlarım sayfasını açın."
 
-#: blocks/user-dashboard/render.php:842 includes/admin/class-admin.php:1742
+#: blocks/user-dashboard/render.php:841 includes/admin/class-admin.php:1742
 #: includes/admin/class-admin.php:1891 includes/admin/class-admin.php:2155
 #: includes/admin/class-admin.php:2265
 msgid "Pending"
 msgstr "Beklemede"
 
 #. translators: %d: count of reviews
-#: blocks/user-dashboard/render.php:852
+#: blocks/user-dashboard/render.php:851
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr "Yorumlar: %d. Yorumlar sekmesini açın."
 
-#: blocks/user-dashboard/render.php:860 includes/admin/class-admin.php:451
+#: blocks/user-dashboard/render.php:859 includes/admin/class-admin.php:451
 #: includes/admin/class-admin.php:452 includes/admin/class-admin.php:901
 #: includes/admin/class-admin.php:1453 includes/admin/class-admin.php:1727
 #: includes/admin/class-email-templates-page.php:348
@@ -848,24 +840,24 @@ msgid "Reviews"
 msgstr "Yorumlar"
 
 #. translators: %d: count of saved listings
-#: blocks/user-dashboard/render.php:870
+#: blocks/user-dashboard/render.php:869
 #, php-format
 msgid "Saved listings: %d. Open Favorites tab."
 msgstr "Kaydedilen ilanlar: %d. Favoriler sekmesini açın."
 
 #. translators: 1: total claims, 2: claims awaiting review
-#: blocks/user-dashboard/render.php:895
+#: blocks/user-dashboard/render.php:894
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
 msgstr "Başvurular: %1$d, %2$d inceleme bekliyor. Başvurular sekmesini açın."
 
 #. translators: %d: claims awaiting review
-#: blocks/user-dashboard/render.php:908
+#: blocks/user-dashboard/render.php:907
 #, php-format
 msgid "Claims (%d pending)"
 msgstr "Başvurular (%d beklemede)"
 
-#: blocks/user-dashboard/render.php:912 includes/admin/class-admin.php:461
+#: blocks/user-dashboard/render.php:911 includes/admin/class-admin.php:461
 #: includes/admin/class-admin.php:462 includes/admin/class-admin.php:2140
 #: includes/admin/class-email-templates-page.php:385
 #: includes/admin/class-email-templates-page.php:392
@@ -874,57 +866,57 @@ msgstr "Başvurular (%d beklemede)"
 msgid "Claims"
 msgstr "Başvurular"
 
-#: blocks/user-dashboard/render.php:942
+#: blocks/user-dashboard/render.php:941
 msgid "Your listings this month"
 msgstr "Bu ayın ilanlarınız"
 
-#: blocks/user-dashboard/render.php:944
+#: blocks/user-dashboard/render.php:943
 msgid "Your listings (last 30 days)"
 msgstr "İlanlarınız (son 30 gün)"
 
-#: blocks/user-dashboard/render.php:946
+#: blocks/user-dashboard/render.php:945
 msgid "Your Listings"
 msgstr "İlanlarınız"
 
-#: blocks/user-dashboard/render.php:956
+#: blocks/user-dashboard/render.php:955
 msgid "Active + Pending"
 msgstr "Aktif + Beklemede"
 
 #. translators: period label such as "this month" or "in last 30 days".
-#: blocks/user-dashboard/render.php:959
+#: blocks/user-dashboard/render.php:958
 #, php-format
 msgid "Used %s"
 msgstr "Kullanılmış %s"
 
-#: blocks/user-dashboard/render.php:966
+#: blocks/user-dashboard/render.php:965
 msgid "∞"
 msgstr "∞"
 
-#: blocks/user-dashboard/render.php:968
+#: blocks/user-dashboard/render.php:967
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr "Sınır"
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:971
 #: includes/admin/class-credits-settings-tab.php:413
 #: includes/admin/class-credits-settings-tab.php:455
 #: includes/admin/class-credits-settings-tab.php:502
 msgid "Unlimited"
 msgstr "Sınırsız"
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:973
 msgid "Remaining"
 msgstr "Kalan"
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:987
+#: blocks/user-dashboard/render.php:986
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credits."
 msgstr ""
 "Sınırınıza ulaştınız. Başka bir ilan göndermek için %d kredi gereklidir."
 
 #. translators: 1: period label, 2: credits cost.
-#: blocks/user-dashboard/render.php:993
+#: blocks/user-dashboard/render.php:992
 #, php-format
 msgid ""
 "You have reached your limit %1$s. Submit another listing for %2$d credits."
@@ -932,7 +924,7 @@ msgstr ""
 "Sınırınıza ulaştınız %1$s. Başka bir ilan göndermek için %2$d kredi "
 "gereklidir."
 
-#: blocks/user-dashboard/render.php:1002
+#: blocks/user-dashboard/render.php:1001
 #: includes/class-template-helpers.php:702
 #: templates/blocks/user-dashboard/tab-credits.php:258
 #: templates/blocks/user-dashboard/tab-credits.php:311
@@ -940,24 +932,24 @@ msgid "Buy Credits"
 msgstr "Kredi Satın Al"
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1009
+#: blocks/user-dashboard/render.php:1008
 #, php-format
 msgid "Submit for %d credits"
 msgstr "%d krediye gönder"
 
-#: blocks/user-dashboard/render.php:1020
+#: blocks/user-dashboard/render.php:1019
 msgid ""
 "You have reached your listing limit. Contact an administrator to request "
 "more."
 msgstr ""
 "İlan sınırınıza ulaştınız. Daha fazla için lütfen bir yöneticiye başvurun."
 
-#: blocks/user-dashboard/render.php:1022
+#: blocks/user-dashboard/render.php:1021
 msgid ""
 "You have reached your listing limit for this month. It will reset on the 1st."
 msgstr "Bu ay için ilan sınırınıza ulaştınız. 1. tarihte sıfırlanacaktır."
 
-#: blocks/user-dashboard/render.php:1024
+#: blocks/user-dashboard/render.php:1023
 msgid ""
 "You have reached your listing limit for the last 30 days. Older listings "
 "will roll off the window soon."
@@ -3652,11 +3644,13 @@ msgstr "Arama Dizinini Yeniden Oluştur →"
 #: includes/admin/class-health-check.php:357
 #, php-format
 msgid ""
+"The index is empty while %s published listing exists, so search returns no "
+"results. Rebuild it."
+msgid_plural ""
 "The index is empty while %s published listings exist, so search returns no "
 "results. Rebuild it."
-msgstr ""
-"%s yayımlanmış ilan varken dizin boş, bu yüzden arama sonuç döndürmüyor. "
-"Dizini yeniden oluşturun."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/admin/class-health-check.php:372
 msgid ""
@@ -8163,14 +8157,14 @@ msgstr "Sonuçları göster"
 msgid "More Filters"
 msgstr "Daha Fazla Filtre"
 
-#: includes/class-assets.php:321 includes/class-render-helpers.php:413
-#: includes/class-render-helpers.php:418
+#: includes/class-assets.php:321 includes/class-render-helpers.php:467
+#: includes/class-render-helpers.php:472
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "Önceki"
 
-#: includes/class-assets.php:322 includes/class-render-helpers.php:465
-#: includes/class-render-helpers.php:470
+#: includes/class-assets.php:322 includes/class-render-helpers.php:519
+#: includes/class-render-helpers.php:524
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "Sonraki"
@@ -9211,37 +9205,45 @@ msgstr "Krediler kullanılamıyor"
 msgid "This site does not sell credits."
 msgstr "Bu site kredi satmıyor."
 
-#: includes/class-render-helpers.php:62
+#: includes/class-render-helpers.php:63
 msgid "No results found"
 msgstr "Sonuç bulunamadı"
 
+#: includes/class-render-helpers.php:161
+msgid "Log In"
+msgstr "Giriş Yap"
+
+#: includes/class-render-helpers.php:167
+msgid "Create Account"
+msgstr "Hesap Oluştur"
+
 #. translators: %s: rating out of 5
 #. translators: %s: average rating number
-#: includes/class-render-helpers.php:229
+#: includes/class-render-helpers.php:283
 #: templates/blocks/listing-card/card-image.php:103
 #, php-format
 msgid "Rated %s out of 5"
 msgstr "5 üzerinden %s puan"
 
-#: includes/class-render-helpers.php:383
+#: includes/class-render-helpers.php:437
 #: templates/blocks/listing-grid/pagination.php:31
 msgid "Pagination"
 msgstr "Sayfalandırma"
 
 #. translators: %s: page number
-#: includes/class-render-helpers.php:437
+#: includes/class-render-helpers.php:491
 #, php-format
 msgid "Page %s"
 msgstr "Sayfa %s"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
-#: includes/class-render-helpers.php:447
+#: includes/class-render-helpers.php:501
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
 msgstr "Sayfa %1$s / %2$s (%3$s öğe)"
 
 #. translators: 1: current page number, 2: total page count
-#: includes/class-render-helpers.php:455
+#: includes/class-render-helpers.php:509
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Sayfa %1$s / %2$s"
@@ -19147,6 +19149,20 @@ msgstr "hesap"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "benim ilanlarım"
+
+#~ msgid "Please log in or create an account to submit a listing."
+#~ msgstr "Bir ilan göndermek için lütfen giriş yapın veya hesap oluşturun."
+
+#~ msgid "Please log in to view your dashboard."
+#~ msgstr "Panonuzu görüntülemek için lütfen giriş yapın."
+
+#, php-format
+#~ msgid ""
+#~ "The index is empty while %s published listings exist, so search returns "
+#~ "no results. Rebuild it."
+#~ msgstr ""
+#~ "%s yayımlanmış ilan varken dizin boş, bu yüzden arama sonuç döndürmüyor. "
+#~ "Dizini yeniden oluşturun."
 
 #, php-format
 #~ msgid "%s listings indexed, with the FULLTEXT index in place."

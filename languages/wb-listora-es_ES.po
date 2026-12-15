@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T05:31:52+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:40:15+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -154,7 +154,7 @@ msgstr "Estás viendo esto como propietario."
 msgid "You're viewing this as a site manager."
 msgstr "Estás viendo esto como gestor del sitio."
 
-#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:450
+#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:449
 #: includes/class-assets.php:390 includes/workflow/class-status-manager.php:634
 msgid "Published"
 msgstr "Publicado"
@@ -163,7 +163,7 @@ msgstr "Publicado"
 msgid "Pending review"
 msgstr "Pendiente de revisión"
 
-#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:458
+#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:457
 #: includes/admin/class-type-editor.php:389
 #: includes/workflow/class-status-manager.php:632
 msgid "Draft"
@@ -173,20 +173,20 @@ msgstr "Borrador"
 msgid "Awaiting credits"
 msgstr "Esperando créditos"
 
-#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:462
+#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:461
 #: includes/admin/class-listing-columns.php:630 includes/helpers.php:667
 #: templates/blocks/user-dashboard/tab-listings.php:139
 msgid "Expired"
 msgstr "Expirado"
 
-#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:466
+#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:465
 #: includes/admin/class-admin.php:1744 includes/admin/class-admin.php:1892
 #: includes/admin/class-admin.php:2157 includes/admin/class-admin.php:2266
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr "Rechazado"
 
-#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:470
+#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:469
 #: includes/admin/class-listing-columns.php:632
 msgid "Deactivated"
 msgstr "Desactivado"
@@ -273,7 +273,7 @@ msgid "Save"
 msgstr "Guardar"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1116
-#: blocks/user-dashboard/render.php:878
+#: blocks/user-dashboard/render.php:877
 #: includes/privacy/class-privacy-exporter.php:442
 msgid "Saved"
 msgstr "Guardado"
@@ -561,23 +561,15 @@ msgstr ""
 "Este directorio no acepta nuevos listados por el momento. Los listados "
 "existentes no se ven afectados."
 
-#: blocks/listing-submission/render.php:193
+#: blocks/listing-submission/render.php:171
 msgid "Add Your Listing"
 msgstr "Añade Tu Listado"
 
-#: blocks/listing-submission/render.php:194
-msgid "Please log in or create an account to submit a listing."
-msgstr "Por favor inicia sesión o crea una cuenta para enviar un listado."
+#: blocks/listing-submission/render.php:172
+msgid "Log in to add your listing and manage it from your dashboard."
+msgstr ""
 
-#: blocks/listing-submission/render.php:197 blocks/user-dashboard/render.php:44
-msgid "Log In"
-msgstr "Iniciar sesión"
-
-#: blocks/listing-submission/render.php:201
-msgid "Create Account"
-msgstr "Crear cuenta"
-
-#: blocks/listing-submission/render.php:223
+#: blocks/listing-submission/render.php:193
 msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
@@ -585,26 +577,26 @@ msgstr ""
 "Tu cuenta no tiene permiso para añadir listados en este sitio. Si crees que "
 "deberías tenerlo, ponte en contacto con el propietario del sitio."
 
-#: blocks/listing-submission/render.php:232
+#: blocks/listing-submission/render.php:202
 msgid "You cannot add listings"
 msgstr "No puedes añadir listados"
 
-#: blocks/listing-submission/render.php:236
+#: blocks/listing-submission/render.php:206
 msgid "Go to My Dashboard"
 msgstr "Ir a mi panel"
 
-#: blocks/listing-submission/render.php:309
+#: blocks/listing-submission/render.php:279
 msgid "Submissions are not open"
 msgstr "Los envíos no están abiertos"
 
-#: blocks/listing-submission/render.php:310
+#: blocks/listing-submission/render.php:280
 msgid ""
 "No listing type is currently accepting submissions. Please check back later."
 msgstr ""
 "Ningún tipo de listado está aceptando envíos en este momento. Por favor, "
 "vuelve más tarde."
 
-#: blocks/listing-submission/render.php:313
+#: blocks/listing-submission/render.php:283
 msgid ""
 "You are seeing this because no listing type has frontend submission enabled. "
 "Turn it on for at least one type under Listora → Listing Types."
@@ -612,7 +604,7 @@ msgstr ""
 "Ves esto porque ningún tipo de listado tiene activado el envío desde la "
 "parte pública. Actívalo para al menos un tipo en Listora → Tipos de Listado."
 
-#: blocks/listing-submission/render.php:329
+#: blocks/listing-submission/render.php:299
 #: includes/admin/class-listing-columns.php:176
 #: includes/admin/class-services-metabox.php:147
 #: includes/admin/class-services-metabox.php:236
@@ -624,18 +616,18 @@ msgstr ""
 msgid "Type"
 msgstr "Tipo"
 
-#: blocks/listing-submission/render.php:335
+#: blocks/listing-submission/render.php:305
 msgid "Basic Info"
 msgstr "Información básica"
 
-#: blocks/listing-submission/render.php:340
+#: blocks/listing-submission/render.php:310
 #: includes/admin/class-admin-table.php:482 includes/class-assets.php:282
 #: templates/blocks/listing-detail/tabs.php:441
 #: templates/blocks/listing-submission/step-details.php:71
 msgid "Details"
 msgstr "Detalles"
 
-#: blocks/listing-submission/render.php:345
+#: blocks/listing-submission/render.php:315
 #: includes/core/class-field-registry.php:283
 #: includes/core/class-listing-type-defaults.php:155
 #: includes/core/class-listing-type-defaults.php:388
@@ -651,36 +643,36 @@ msgstr "Detalles"
 msgid "Media"
 msgstr "Medios"
 
-#: blocks/listing-submission/render.php:350
+#: blocks/listing-submission/render.php:320
 #: includes/admin/class-settings-page.php:1523
 msgid "Preview"
 msgstr "Vista previa"
 
-#: blocks/user-dashboard/render.php:41
+#: blocks/user-dashboard/render.php:40
 #: includes/admin/class-health-check.php:455
 #: includes/admin/class-setup-wizard.php:720
 #: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr "Mi panel"
 
-#: blocks/user-dashboard/render.php:42
-msgid "Please log in to view your dashboard."
-msgstr "Por favor inicia sesión para ver tu panel."
+#: blocks/user-dashboard/render.php:41
+msgid "Log in to see your listings, reviews and saved places."
+msgstr ""
 
-#: blocks/user-dashboard/render.php:454
+#: blocks/user-dashboard/render.php:453
 #: includes/workflow/class-status-manager.php:633
 msgid "Pending Review"
 msgstr "Pendiente de revisión"
 
-#: blocks/user-dashboard/render.php:474
+#: blocks/user-dashboard/render.php:473
 msgid "Pending Verification"
 msgstr "Pendiente de verificación"
 
-#: blocks/user-dashboard/render.php:478
+#: blocks/user-dashboard/render.php:477
 msgid "Awaiting Credits"
 msgstr "Esperando créditos"
 
-#: blocks/user-dashboard/render.php:539 includes/admin/class-admin-hubs.php:58
+#: blocks/user-dashboard/render.php:538 includes/admin/class-admin-hubs.php:58
 #: includes/admin/class-admin.php:381 includes/admin/class-admin.php:382
 #: includes/admin/class-admin.php:1422
 #: src/blocks/listing-submission/index.js:71
@@ -688,12 +680,12 @@ msgid "Dashboard"
 msgstr "Panel"
 
 #. translators: %s: user display name
-#: blocks/user-dashboard/render.php:553
+#: blocks/user-dashboard/render.php:552
 #, php-format
 msgid "Hello, %s!"
 msgstr "¡Hola, %s!"
 
-#: blocks/user-dashboard/render.php:584 blocks/user-dashboard/render.php:767
+#: blocks/user-dashboard/render.php:583 blocks/user-dashboard/render.php:766
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -703,14 +695,14 @@ msgid "Add Listing"
 msgstr "Añadir listado"
 
 #. translators: %s: the section name from the link
-#: blocks/user-dashboard/render.php:621
+#: blocks/user-dashboard/render.php:620
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
 msgstr ""
 "No hay ninguna sección \"%s\" en tu panel. Se muestra Resumen en su lugar."
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:660
+#: blocks/user-dashboard/render.php:659
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
 msgid_plural "%d listings are paused and need credits to go live"
@@ -718,7 +710,7 @@ msgstr[0] "%d listado está en pausa y necesita créditos para publicarse"
 msgstr[1] "%d listados están en pausa y necesitan créditos para publicarse"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:673
+#: blocks/user-dashboard/render.php:672
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
 msgid_plural "%d listings are waiting for you to verify your email"
@@ -726,7 +718,7 @@ msgstr[0] "%d listado está esperando a que verifiques tu correo"
 msgstr[1] "%d listados están esperando a que verifiques tu correo"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:686
+#: blocks/user-dashboard/render.php:685
 #, php-format
 msgid "%d listing is awaiting review by the site team"
 msgid_plural "%d listings are awaiting review by the site team"
@@ -734,7 +726,7 @@ msgstr[0] "%d listado está pendiente de revisión por el equipo del sitio"
 msgstr[1] "%d listados están pendientes de revisión por el equipo del sitio"
 
 #. translators: %d: number of messages
-#: blocks/user-dashboard/render.php:703
+#: blocks/user-dashboard/render.php:702
 #, php-format
 msgid "%d message is waiting for your reply"
 msgid_plural "%d messages are waiting for your reply"
@@ -742,7 +734,7 @@ msgstr[0] "%d mensaje espera tu respuesta"
 msgstr[1] "%d mensajes esperan tu respuesta"
 
 #. translators: %d: number of reviews
-#: blocks/user-dashboard/render.php:711
+#: blocks/user-dashboard/render.php:710
 #, php-format
 msgid "%d review of your listings has no reply"
 msgid_plural "%d reviews of your listings have no reply"
@@ -750,7 +742,7 @@ msgstr[0] "%d reseña de tus listados no tiene respuesta"
 msgstr[1] "%d reseñas de tus listados no tienen respuesta"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:719
+#: blocks/user-dashboard/render.php:718
 #, php-format
 msgid "%d listing expires soon"
 msgid_plural "%d listings expire soon"
@@ -758,7 +750,7 @@ msgstr[0] "%d listado caduca pronto"
 msgstr[1] "%d listados caducan pronto"
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:732
+#: blocks/user-dashboard/render.php:731
 #, php-format
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
@@ -766,7 +758,7 @@ msgstr[0] "%d listado ha caducado y se puede renovar"
 msgstr[1] "%d listados han caducado y se pueden renovar"
 
 #. translators: %d: number of claims
-#: blocks/user-dashboard/render.php:745
+#: blocks/user-dashboard/render.php:744
 #, php-format
 msgid "%d claim is awaiting a decision"
 msgid_plural "%d claims are awaiting a decision"
@@ -774,40 +766,40 @@ msgstr[0] "%d reclamación está pendiente de decisión"
 msgstr[1] "%d reclamaciones están pendientes de decisión"
 
 #. translators: %s: credit balance
-#: blocks/user-dashboard/render.php:752
+#: blocks/user-dashboard/render.php:751
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
 msgstr ""
 "Tu saldo de créditos es bajo (%s). Recarga para que los listados sigan "
 "activos."
 
-#: blocks/user-dashboard/render.php:764
+#: blocks/user-dashboard/render.php:763
 msgid "Add your first listing"
 msgstr "Añade tu primer listado"
 
-#: blocks/user-dashboard/render.php:765
+#: blocks/user-dashboard/render.php:764
 msgid "Your listings, reviews and messages will show here."
 msgstr "Tus listados, reseñas y mensajes aparecerán aquí."
 
-#: blocks/user-dashboard/render.php:773
+#: blocks/user-dashboard/render.php:772
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr "Estás al día. No hay nada esperándote."
 
-#: blocks/user-dashboard/render.php:778
+#: blocks/user-dashboard/render.php:777
 msgid "Next steps"
 msgstr "Próximos pasos"
 
-#: blocks/user-dashboard/render.php:792
+#: blocks/user-dashboard/render.php:791
 msgid "Dashboard summary - click a card to open its tab"
 msgstr "Resumen del panel - haz clic en una tarjeta para abrir su pestaña"
 
 #. translators: %d: count of active listings
-#: blocks/user-dashboard/render.php:814
+#: blocks/user-dashboard/render.php:813
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr "Listados activos: %d. Abre Mis Listados."
 
-#: blocks/user-dashboard/render.php:822
+#: blocks/user-dashboard/render.php:821
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: templates/blocks/user-dashboard/tab-listings.php:137
@@ -815,24 +807,24 @@ msgid "Active"
 msgstr "Activo"
 
 #. translators: %d: count of listings not live yet
-#: blocks/user-dashboard/render.php:834
+#: blocks/user-dashboard/render.php:833
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr "Pendientes: %d. Abre Mis listados."
 
-#: blocks/user-dashboard/render.php:842 includes/admin/class-admin.php:1742
+#: blocks/user-dashboard/render.php:841 includes/admin/class-admin.php:1742
 #: includes/admin/class-admin.php:1891 includes/admin/class-admin.php:2155
 #: includes/admin/class-admin.php:2265
 msgid "Pending"
 msgstr "Pendiente"
 
 #. translators: %d: count of reviews
-#: blocks/user-dashboard/render.php:852
+#: blocks/user-dashboard/render.php:851
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr "Reseñas: %d. Abre la pestaña Reseñas."
 
-#: blocks/user-dashboard/render.php:860 includes/admin/class-admin.php:451
+#: blocks/user-dashboard/render.php:859 includes/admin/class-admin.php:451
 #: includes/admin/class-admin.php:452 includes/admin/class-admin.php:901
 #: includes/admin/class-admin.php:1453 includes/admin/class-admin.php:1727
 #: includes/admin/class-email-templates-page.php:348
@@ -851,13 +843,13 @@ msgid "Reviews"
 msgstr "Reseñas"
 
 #. translators: %d: count of saved listings
-#: blocks/user-dashboard/render.php:870
+#: blocks/user-dashboard/render.php:869
 #, php-format
 msgid "Saved listings: %d. Open Favorites tab."
 msgstr "Listados guardados: %d. Abre la pestaña Favoritos."
 
 #. translators: 1: total claims, 2: claims awaiting review
-#: blocks/user-dashboard/render.php:895
+#: blocks/user-dashboard/render.php:894
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
 msgstr ""
@@ -865,12 +857,12 @@ msgstr ""
 "Reclamaciones."
 
 #. translators: %d: claims awaiting review
-#: blocks/user-dashboard/render.php:908
+#: blocks/user-dashboard/render.php:907
 #, php-format
 msgid "Claims (%d pending)"
 msgstr "Reclamaciones (%d pendientes)"
 
-#: blocks/user-dashboard/render.php:912 includes/admin/class-admin.php:461
+#: blocks/user-dashboard/render.php:911 includes/admin/class-admin.php:461
 #: includes/admin/class-admin.php:462 includes/admin/class-admin.php:2140
 #: includes/admin/class-email-templates-page.php:385
 #: includes/admin/class-email-templates-page.php:392
@@ -879,62 +871,62 @@ msgstr "Reclamaciones (%d pendientes)"
 msgid "Claims"
 msgstr "Reclamaciones"
 
-#: blocks/user-dashboard/render.php:942
+#: blocks/user-dashboard/render.php:941
 msgid "Your listings this month"
 msgstr "Tus listados este mes"
 
-#: blocks/user-dashboard/render.php:944
+#: blocks/user-dashboard/render.php:943
 msgid "Your listings (last 30 days)"
 msgstr "Tus listados (últimos 30 días)"
 
-#: blocks/user-dashboard/render.php:946
+#: blocks/user-dashboard/render.php:945
 msgid "Your Listings"
 msgstr "Tus Listados"
 
-#: blocks/user-dashboard/render.php:956
+#: blocks/user-dashboard/render.php:955
 msgid "Active + Pending"
 msgstr "Activo + Pendiente"
 
 #. translators: period label such as "this month" or "in last 30 days".
-#: blocks/user-dashboard/render.php:959
+#: blocks/user-dashboard/render.php:958
 #, php-format
 msgid "Used %s"
 msgstr "Usado %s"
 
-#: blocks/user-dashboard/render.php:966
+#: blocks/user-dashboard/render.php:965
 msgid "∞"
 msgstr "∞"
 
-#: blocks/user-dashboard/render.php:968
+#: blocks/user-dashboard/render.php:967
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr "Límite"
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:971
 #: includes/admin/class-credits-settings-tab.php:413
 #: includes/admin/class-credits-settings-tab.php:455
 #: includes/admin/class-credits-settings-tab.php:502
 msgid "Unlimited"
 msgstr "Ilimitado"
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:973
 msgid "Remaining"
 msgstr "Restante"
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:987
+#: blocks/user-dashboard/render.php:986
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credits."
 msgstr "Has alcanzado tu límite. Envía otro listado por %d créditos."
 
 #. translators: 1: period label, 2: credits cost.
-#: blocks/user-dashboard/render.php:993
+#: blocks/user-dashboard/render.php:992
 #, php-format
 msgid ""
 "You have reached your limit %1$s. Submit another listing for %2$d credits."
 msgstr "Has alcanzado tu límite %1$s. Envía otro listado por %2$d créditos."
 
-#: blocks/user-dashboard/render.php:1002
+#: blocks/user-dashboard/render.php:1001
 #: includes/class-template-helpers.php:702
 #: templates/blocks/user-dashboard/tab-credits.php:258
 #: templates/blocks/user-dashboard/tab-credits.php:311
@@ -942,12 +934,12 @@ msgid "Buy Credits"
 msgstr "Comprar créditos"
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1009
+#: blocks/user-dashboard/render.php:1008
 #, php-format
 msgid "Submit for %d credits"
 msgstr "Enviar por %d créditos"
 
-#: blocks/user-dashboard/render.php:1020
+#: blocks/user-dashboard/render.php:1019
 msgid ""
 "You have reached your listing limit. Contact an administrator to request "
 "more."
@@ -955,13 +947,13 @@ msgstr ""
 "Has alcanzado tu límite de listados. Contacta a un administrador para "
 "solicitar más."
 
-#: blocks/user-dashboard/render.php:1022
+#: blocks/user-dashboard/render.php:1021
 msgid ""
 "You have reached your listing limit for this month. It will reset on the 1st."
 msgstr ""
 "Has alcanzado tu límite de listados para este mes. Se restablecerá el 1."
 
-#: blocks/user-dashboard/render.php:1024
+#: blocks/user-dashboard/render.php:1023
 msgid ""
 "You have reached your listing limit for the last 30 days. Older listings "
 "will roll off the window soon."
@@ -3678,11 +3670,13 @@ msgstr "Reconstruir índice de búsqueda →"
 #: includes/admin/class-health-check.php:357
 #, php-format
 msgid ""
+"The index is empty while %s published listing exists, so search returns no "
+"results. Rebuild it."
+msgid_plural ""
 "The index is empty while %s published listings exist, so search returns no "
 "results. Rebuild it."
-msgstr ""
-"El índice está vacío aunque existen %s listados publicados, así que la "
-"búsqueda no devuelve resultados. Reconstrúyelo."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/admin/class-health-check.php:372
 msgid ""
@@ -8222,14 +8216,14 @@ msgstr "Mostrar resultados"
 msgid "More Filters"
 msgstr "Más Filtros"
 
-#: includes/class-assets.php:321 includes/class-render-helpers.php:413
-#: includes/class-render-helpers.php:418
+#: includes/class-assets.php:321 includes/class-render-helpers.php:467
+#: includes/class-render-helpers.php:472
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "Anterior"
 
-#: includes/class-assets.php:322 includes/class-render-helpers.php:465
-#: includes/class-render-helpers.php:470
+#: includes/class-assets.php:322 includes/class-render-helpers.php:519
+#: includes/class-render-helpers.php:524
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "Siguiente"
@@ -9282,37 +9276,45 @@ msgstr "Los créditos no están disponibles"
 msgid "This site does not sell credits."
 msgstr "Este sitio no vende créditos."
 
-#: includes/class-render-helpers.php:62
+#: includes/class-render-helpers.php:63
 msgid "No results found"
 msgstr "Sin resultados encontrados"
 
+#: includes/class-render-helpers.php:161
+msgid "Log In"
+msgstr "Iniciar sesión"
+
+#: includes/class-render-helpers.php:167
+msgid "Create Account"
+msgstr "Crear cuenta"
+
 #. translators: %s: rating out of 5
 #. translators: %s: average rating number
-#: includes/class-render-helpers.php:229
+#: includes/class-render-helpers.php:283
 #: templates/blocks/listing-card/card-image.php:103
 #, php-format
 msgid "Rated %s out of 5"
 msgstr "Valorado con %s de 5"
 
-#: includes/class-render-helpers.php:383
+#: includes/class-render-helpers.php:437
 #: templates/blocks/listing-grid/pagination.php:31
 msgid "Pagination"
 msgstr "Paginación"
 
 #. translators: %s: page number
-#: includes/class-render-helpers.php:437
+#: includes/class-render-helpers.php:491
 #, php-format
 msgid "Page %s"
 msgstr "Página %s"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
-#: includes/class-render-helpers.php:447
+#: includes/class-render-helpers.php:501
 #, php-format
 msgid "Page %1$s of %2$s (%3$s items)"
 msgstr "Página %1$s de %2$s (%3$s elementos)"
 
 #. translators: 1: current page number, 2: total page count
-#: includes/class-render-helpers.php:455
+#: includes/class-render-helpers.php:509
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Página %1$s de %2$s"
@@ -19269,6 +19271,20 @@ msgstr "cuenta"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "mis anuncios"
+
+#~ msgid "Please log in or create an account to submit a listing."
+#~ msgstr "Por favor inicia sesión o crea una cuenta para enviar un listado."
+
+#~ msgid "Please log in to view your dashboard."
+#~ msgstr "Por favor inicia sesión para ver tu panel."
+
+#, php-format
+#~ msgid ""
+#~ "The index is empty while %s published listings exist, so search returns "
+#~ "no results. Rebuild it."
+#~ msgstr ""
+#~ "El índice está vacío aunque existen %s listados publicados, así que la "
+#~ "búsqueda no devuelve resultados. Reconstrúyelo."
 
 #, php-format
 #~ msgid "%s listings indexed, with the FULLTEXT index in place."

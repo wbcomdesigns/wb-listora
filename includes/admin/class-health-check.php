@@ -354,7 +354,7 @@ class Health_Check {
 				'state'       => self::STATE_FAIL,
 				'description' => sprintf(
 					/* translators: %s: number of published listings */
-					__( 'The index is empty while %s published listings exist, so search returns no results. Rebuild it.', 'wb-listora' ),
+					_n( 'The index is empty while %s published listing exists, so search returns no results. Rebuild it.', 'The index is empty while %s published listings exist, so search returns no results. Rebuild it.', (int) $published, 'wb-listora' ),
 					number_format_i18n( $published )
 				),
 				'fix_url'     => $fix_url,
