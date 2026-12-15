@@ -34,6 +34,23 @@ class HiddenCreditsChargeNothingTest extends WP_UnitTestCase {
 		$this->assertFalse( wb_listora_member_can_feature( $listing, $member ), 'Featuring is not given away free.' );
 	}
 
+	public function test_hidden_credits_do_not_open_the_listing_cap() {
+		$member = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $member, 'post_status' => 'publish' ) );
+		wp_set_current_user( $member );
+		add_filter( 'wb_listora_user_listing_limit', static fn() => 1 );
+		$s = (array) get_option( 'wb_listora_settings', array() );
+		$s['listing_beyond_limit_behavior'] = 'credits';
+		update_option( 'wb_listora_settings', $s );
+		update_option( \WBListora\Core\Listing_Limits::OVERFLOW_COST_OPTION, 3 );
+		add_filter( 'wb_listora_show_credits', '__return_false' );
+
+		// Over-cap listings cost 0 while credits are hidden, so paying past the cap must not be the way through.
+		$check = \WBListora\Core\Listing_Limits::enforce_on_create( true, 'Second' );
+		$this->assertWPError( $check );
+		$this->assertSame( 'limit_reached', $check->get_error_code() );
+	}
+
 	public function test_visible_credits_keep_their_prices() {
 		$member  = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $member ) );

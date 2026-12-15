@@ -192,8 +192,9 @@ class Listing_Limits {
 		$count      = self::get_user_count( $user_id );
 		$period_lbl = self::get_period_label();
 
-		// Admin chose to hard-block when the cap is reached — no credit override.
-		if ( 'block' === $behavior ) {
+		// Admin chose to hard-block when the cap is reached — no credit override. Paying past the cap
+		// needs credits members can see and buy; while they are hidden the cap holds (listings cost 0 then).
+		if ( 'block' === $behavior || ! wb_listora_should_show_member_credits() ) {
 
 			$message = sprintf(
 				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */

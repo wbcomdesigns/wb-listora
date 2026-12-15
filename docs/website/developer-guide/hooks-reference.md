@@ -66,8 +66,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_expired` | action | int $post_id | `includes/workflow/class-expiration-cron.php:218` | `wb-listora-pro` |
 | `wb_listora_listing_expiring` | action | int, mixed($days) $days | `includes/admin/class-listing-columns.php:897` | - |
 | `wb_listora_listing_indexed` | action | int $post_id | `includes/search/class-search-indexer.php:287` | - |
-| `wb_listora_listing_limit_counted_statuses` | filter | array | `includes/core/class-listing-limits.php:395` | - |
-| `wb_listora_listing_limit_overflow` | action | int $user_id, mixed($overflow_cost) $overflow_cost | `includes/core/class-listing-limits.php:253` | - |
+| `wb_listora_listing_limit_counted_statuses` | filter | array | `includes/core/class-listing-limits.php:396` | - |
+| `wb_listora_listing_limit_overflow` | action | int $user_id, mixed($overflow_cost) $overflow_cost | `includes/core/class-listing-limits.php:254` | - |
 | `wb_listora_listing_media_deleted` | action | int $post_id, array $deleted, array $considered | `includes/core/class-listing-data-eraser.php:356` | - |
 | `wb_listora_listing_owner_name` | filter | string $name, int $post_id | `includes/helpers.php:549` | - |
 | `wb_listora_listing_owner_url` | filter | string $url, int $post_id, int $author | `includes/helpers.php:584` | - |
@@ -105,7 +105,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_rest_prepare_listing_type` | filter | mixed($type_data) $type_data, mixed($type) $type, WP_REST_Request $request | `includes/rest/class-listing-types-controller.php:159` | - |
 | `wb_listora_should_expire_listing` | filter | bool $should_expire, int $post_id | `includes/workflow/class-expiration-cron.php:202` | `wb-listora-pro` |
 | `wb_listora_unverified_listing_cleaned` | action | int $post_id, mixed($action) $action | `includes/workflow/class-email-verification.php:559` | - |
-| `wb_listora_user_listing_limit` | filter | mixed($best) $best, int $user_id | `includes/core/class-listing-limits.php:347` | - |
+| `wb_listora_user_listing_limit` | filter | mixed($best) $best, int $user_id | `includes/core/class-listing-limits.php:348` | - |
 
 ### Submission (17)
 
@@ -236,7 +236,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_purchasable_credit_packs` | filter | (, a, r, r, a, y, [, ], , $, p, a, c, k, s, ) | `includes/class-template-helpers.php:788` | - |
 | `wb_listora_show_credit_record` | filter | bool $show, int $user_id | `wb-listora.php:557` | - |
 | `wb_listora_show_credits` | filter | bool $show | `wb-listora.php:459` | `wb-listora-pro` |
-| `wb_listora_user_credit_balance` | filter | mixed($balance) $balance, int $user_id | `includes/core/class-listing-limits.php:519` | `wb-listora.php:418` |
+| `wb_listora_user_credit_balance` | filter | mixed($balance) $balance, int $user_id | `includes/core/class-listing-limits.php:520` | `wb-listora.php:418` |
 
 ### Members & Roles (22)
 
