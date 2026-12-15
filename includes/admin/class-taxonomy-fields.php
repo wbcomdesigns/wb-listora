@@ -110,7 +110,8 @@ class Taxonomy_Fields {
 	 * @return int[]
 	 */
 	private static function allowed( $type, $taxonomy ) {
-		$ids = 'listora_listing_cat' === $taxonomy ? $type->get_allowed_categories() : $type->get_allowed_features();
+		// Allowing a parent category allows its children too.
+		$ids = 'listora_listing_cat' === $taxonomy ? wb_listora_expand_category_ids_with_descendants( $type->get_allowed_categories() ) : $type->get_allowed_features();
 		return array_map( 'intval', (array) $ids );
 	}
 

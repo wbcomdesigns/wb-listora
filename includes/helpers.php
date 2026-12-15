@@ -229,7 +229,8 @@ if ( ! function_exists( 'wb_listora_get_terms_for_listing_type' ) ) {
 			if ( $type ) {
 				$include = array();
 				if ( 'listora_listing_cat' === $taxonomy ) {
-					$include = array_values( array_filter( array_map( 'absint', $type->get_allowed_categories() ) ) );
+					// Allowing a parent category allows its children too.
+					$include = array_values( array_filter( wb_listora_expand_category_ids_with_descendants( $type->get_allowed_categories() ) ) );
 				} elseif ( 'listora_listing_feature' === $taxonomy && method_exists( $type, 'get_allowed_features' ) ) {
 					$include = array_values( array_filter( array_map( 'absint', $type->get_allowed_features() ) ) );
 				}

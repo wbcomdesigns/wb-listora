@@ -44,7 +44,8 @@ $registry = \WBListora\Core\Listing_Type_Registry::instance();
 if ( $listing_type ) {
 	$type = $registry->get( $listing_type );
 	if ( $type ) {
-		$allowed = $type->get_allowed_categories();
+		// Allowing a parent category allows its children too.
+		$allowed = wb_listora_expand_category_ids_with_descendants( $type->get_allowed_categories() );
 		if ( ! empty( $allowed ) ) {
 			$term_args['include'] = $allowed;
 		}
@@ -58,7 +59,7 @@ $categories = get_terms( $term_args );
 // colour when the category has none, and the expanded list groups by it.
 $listora_cat_type = array();
 foreach ( $registry->get_active() as $listora_type ) {
-	foreach ( $listora_type->get_allowed_categories() as $listora_cat_id ) {
+	foreach ( wb_listora_expand_category_ids_with_descendants( $listora_type->get_allowed_categories() ) as $listora_cat_id ) {
 		if ( ! isset( $listora_cat_type[ (int) $listora_cat_id ] ) ) {
 			$listora_cat_type[ (int) $listora_cat_id ] = $listora_type;
 		}
