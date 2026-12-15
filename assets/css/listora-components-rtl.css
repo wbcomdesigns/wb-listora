@@ -2022,62 +2022,34 @@ body.listora-modal-open {
 	color: var(--listora-danger-fg);
 }
 
-/* ─── .listora-tag-badge ─────────────────────────────────────────────────────
-   Interactive tag chip. A LINK, not a status pill, which is why it is its own
-   name rather than a `.listora-badge` variant: it carries hover, focus-visible
-   and a 40px tap target, and none of those belong on a static badge.
+/* ─── .listora-feature-badge--link ──────────────────────────────────────────
+   A feature chip that is a link (the listing's Tags). Same look as the Features chips beside it;
+   adds hover, focus and a 40px touch region drawn by ::after, so the chip does not grow. */
 
-   Lives here rather than in a block stylesheet because two blocks render it —
-   listing-detail (the Tags section) and listing-card (chips under the meta
-   row). It was defined only in listing-detail/style.css when the card gained
-   chips, and that sheet does not load on a directory grid, so the card chips
-   would have rendered as bare underlined links. Same asset-boundary class as
-   the favourite heart: markup that outlives the block owning its CSS.
-
-   Direction-neutral (logical properties only), so the RTL twin is identical. */
-
-.listora-tag-badge {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--listora-tap-target, 40px);
-	padding-inline: var(--listora-space-3);
-	border: 1px solid var(--listora-border-default);
-	border-radius: 999px;
-	background: var(--listora-bg-elevated);
-	color: var(--listora-text);
-	font-size: var(--listora-text-size-sm);
+.listora-feature-badge--link {
+	position: relative;
 	text-decoration: none;
-	transition: border-color 0.2s, color 0.2s, background 0.2s;
+	transition: color 0.2s, background 0.2s;
 }
 
-.listora-tag-badge:hover,
-.listora-tag-badge:focus-visible {
-	border-color: var(--listora-primary);
+.listora-feature-badge--link::after {
+	content: '';
+	position: absolute;
+	inset: 50% 0 auto;
+	min-height: var(--listora-tap-target, 40px);
+	height: 100%;
+	transform: translateY(-50%);
+}
+
+.listora-feature-badge--link:hover,
+.listora-feature-badge--link:focus-visible {
 	color: var(--listora-primary-text);
-	background: color-mix(in srgb, var(--listora-primary) 8%, transparent);
+	background: color-mix(in srgb, var(--listora-primary) 10%, var(--listora-bg-muted));
 }
 
-.listora-tag-badge:focus-visible {
+.listora-feature-badge--link:focus-visible {
 	outline: 2px solid var(--listora-primary);
 	outline-offset: 2px;
-}
-
-/* Card variant.
-   A card is a summary and stacks several of these under an excerpt, so the
-   chip is smaller. The 40px floor is deliberately KEPT — the contract is about
-   how big the touch region is, not how big the text is, and these are the
-   densest tappable targets on a grid. Height comes from the tap target; the
-   type just gets quieter. */
-.listora-tag-badge--sm {
-	padding-inline: var(--listora-space-2);
-	font-size: var(--listora-text-size-xs);
-}
-
-/* "+3" overflow indicator — not a link, so no hover or focus affordance. */
-.listora-tag-badge--more {
-	color: var(--listora-text-muted, var(--listora-text));
-	border-style: dashed;
-	cursor: default;
 }
 
 /* === src/components/admin-settings-layout.css === */
