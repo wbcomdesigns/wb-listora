@@ -990,13 +990,13 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 						if ( 'lifetime' === $limit_period ) {
 							printf(
 								/* translators: %d: credits cost. */
-								esc_html__( 'You have reached your limit. Submit another listing for %d credits.', 'wb-listora' ),
+								esc_html( _n( 'You have reached your limit. Submit another listing for %d credit.', 'You have reached your limit. Submit another listing for %d credits.', (int) $limit_overflow, 'wb-listora' ) ),
 								(int) $limit_overflow
 							);
 						} else {
 							printf(
 								/* translators: 1: period label, 2: credits cost. */
-								esc_html__( 'You have reached your limit %1$s. Submit another listing for %2$d credits.', 'wb-listora' ),
+								esc_html( _n( 'You have reached your limit %1$s. Submit another listing for %2$d credit.', 'You have reached your limit %1$s. Submit another listing for %2$d credits.', (int) $limit_overflow, 'wb-listora' ) ),
 								esc_html( $limit_period_label ),
 								(int) $limit_overflow
 							);
@@ -1012,7 +1012,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 						<?php
 						printf(
 							/* translators: %d: credits cost. */
-							esc_html__( 'Submit for %d credits', 'wb-listora' ),
+							esc_html( _n( 'Submit for %d credit', 'Submit for %d credits', (int) $limit_overflow, 'wb-listora' ) ),
 							(int) $limit_overflow
 						);
 						?>

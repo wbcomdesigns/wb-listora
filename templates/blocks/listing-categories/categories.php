@@ -126,7 +126,7 @@ $listora_render_tile = static function ( $cat, $cat_index, $with_type = false ) 
 				<?php
 				printf(
 					/* translators: %s: number of categories */
-					esc_html__( 'View all %s categories', 'wb-listora' ),
+					esc_html( _n( 'View all %s category', 'View all %s categories', (int) $total_count, 'wb-listora' ) ),
 					esc_html( number_format_i18n( (int) $total_count ) )
 				);
 				?>

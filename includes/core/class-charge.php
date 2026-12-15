@@ -138,7 +138,7 @@ final class Charge {
 				(string) ( $args['insufficient_code'] ?? 'insufficient_credits' ),
 				sprintf(
 					/* translators: 1: credits required, 2: credits available */
-					__( 'You need %1$s credits for this (you have %2$s).', 'wb-listora' ),
+					_n( 'You need %1$s credit for this (you have %2$s).', 'You need %1$s credits for this (you have %2$s).', wb_listora_plural_n( $amount ), 'wb-listora' ),
 					wb_listora_format_credits( $amount ),
 					wb_listora_format_credits( $balance )
 				),

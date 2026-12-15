@@ -264,7 +264,7 @@ class Listing_Limits {
 
 		$message = sprintf(
 			/* translators: 1: required credits, 2: current balance. */
-			__( 'You need %1$d credits to submit an additional listing (you have %2$d).', 'wb-listora' ),
+			_n( 'You need %1$d credit to submit an additional listing (you have %2$d).', 'You need %1$d credits to submit an additional listing (you have %2$d).', (int) $overflow_cost, 'wb-listora' ),
 			$overflow_cost,
 			$balance
 		);

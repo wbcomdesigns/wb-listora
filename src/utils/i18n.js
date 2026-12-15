@@ -69,3 +69,25 @@ export function fmt( template, ...args ) {
 export function tf( key, fallback, ...args ) {
 	return fmt( t( key, fallback ), ...args );
 }
+
+/**
+ * Look up a counted string and pick the plural form the count needs.
+ *
+ * The key holds the translated forms from wb_listora_js_plural();
+ * window.wbListoraPlural (wb_listora_enqueue_plural_script()) picks the one the
+ * count takes in the site language.
+ *
+ * @param {string}             key    Key in the listoraI18n object.
+ * @param {string}             one    English singular, same placeholders.
+ * @param {string}             other  English plural, same placeholders.
+ * @param {number}             count  The number that picks the form.
+ * @param {...(string|number)} args   Values in source order.
+ * @return {string}                   Localized, interpolated string.
+ */
+export function tn( key, one, other, count, ...args ) {
+	const bag = typeof window !== 'undefined' ? window.listoraI18n : null;
+	const forms = bag && Array.isArray( bag[ key ] ) ? bag[ key ] : [ one, other ];
+	const plural = typeof window !== 'undefined' ? window.wbListoraPlural : null;
+	const form = plural ? plural.pick( forms, count ) : forms[ Number( count ) === 1 ? 0 : 1 ];
+	return fmt( form, ...args );
+}

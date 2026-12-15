@@ -761,7 +761,7 @@ if ( ! function_exists( 'wb_listora_get_purchasable_credit_packs' ) ) {
 			if ( '' === $pack['item_label'] ) {
 				$pack['item_label'] = sprintf(
 					/* translators: %d: number of credits */
-					__( '%d credits', 'wb-listora' ),
+					_n( '%d credit', '%d credits', (int) $pack['credits'], 'wb-listora' ),
 					$pack['credits']
 				);
 			}

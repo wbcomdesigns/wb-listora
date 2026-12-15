@@ -1164,7 +1164,7 @@ class Submission_Controller extends WP_REST_Controller {
 			'insufficient_credits',
 			sprintf(
 				/* translators: 1: credits required, 2: current balance */
-				__( 'Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then submit again.', 'wb-listora' ),
+				_n( 'Submitting a listing costs %1$s credit and you have %2$s. Buy credits, then submit again.', 'Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then submit again.', wb_listora_plural_n( $cost ), 'wb-listora' ),
 				wb_listora_format_credits( $cost ),
 				wb_listora_format_credits( $balance )
 			),

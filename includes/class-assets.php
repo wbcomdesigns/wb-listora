@@ -258,7 +258,7 @@ class Assets {
 
 		// i18n strings for JS — delivered via a lightweight classic script shim
 		// because wp_localize_script does not work with script module handles.
-		wp_register_script( 'listora-i18n', false, array(), WB_LISTORA_VERSION, true );
+		wp_register_script( 'listora-i18n', false, array( wb_listora_enqueue_plural_script() ), WB_LISTORA_VERSION, true );
 		wp_enqueue_script( 'listora-i18n' );
 		wp_localize_script(
 			'listora-i18n',
@@ -282,8 +282,14 @@ class Assets {
 				'details'                    => __( 'Details', 'wb-listora' ),
 				'yes'                        => __( 'Yes', 'wb-listora' ),
 				'selectOptionError'          => __( 'Please choose an option to continue.', 'wb-listora' ),
-				'result'                     => __( 'result', 'wb-listora' ),
-				'results'                    => __( 'results', 'wb-listora' ),
+				// Counted strings: forms per plural index, picked by tn().
+				/* translators: %s: number of results */
+				'resultCount'                => wb_listora_js_plural( _n_noop( '%s result', '%s results', 'wb-listora' ) ),
+				/* translators: 1: first result number, 2: last result number, 3: total results */
+				'gridShowing'                => wb_listora_js_plural( _n_noop( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ) ),
+				'creditNoun'                 => wb_listora_js_plural( _n_noop( 'credit', 'credits', 'wb-listora' ) ),
+				/* translators: %s: number of similar listings not shown */
+				'similarMore'                => wb_listora_js_plural( _n_noop( '+ %s more similar listing not shown.', '+ %s more similar listings not shown.', 'wb-listora' ) ),
 				'searchError'                => __( 'Search failed. Please try again.', 'wb-listora' ),
 				'geoNotSupported'            => __( 'Geolocation is not supported by your browser.', 'wb-listora' ),
 				// Address search on the location picker.
@@ -419,19 +425,19 @@ class Assets {
 				/* translators: %s: email address the verification link was sent to. */
 				'jsVerifySentTo'             => __( 'We sent a verification link to %s. Click the link in the email to publish your listing.', 'wb-listora' ),
 				/* translators: 1: credits required, 2: credits the member currently holds. */
-				'jsNeedCredits'              => __( 'You need %1$s credits to renew (you have %2$s).', 'wb-listora' ),
+				'jsNeedCredits'              => wb_listora_js_plural( _n_noop( 'You need %1$s credit to renew (you have %2$s).', 'You need %1$s credits to renew (you have %2$s).', 'wb-listora' ) ),
 				'jsBuyCredits'               => __( 'Buy credits', 'wb-listora' ),
 				'jsRenewDefaultPlan'         => __( 'Standard', 'wb-listora' ),
 				'jsRenewFree'                => __( 'Free', 'wb-listora' ),
 				/* translators: %s: number of credits */
-				'jsRenewCredits'             => __( '%s credits', 'wb-listora' ),
+				'jsRenewCredits'             => wb_listora_js_plural( _n_noop( '%s credit', '%s credits', 'wb-listora' ) ),
 				/* translators: %s: number of days */
-				'jsRenewDays'                => __( '%s days', 'wb-listora' ),
+				'jsRenewDays'                => wb_listora_js_plural( _n_noop( '%s day', '%s days', 'wb-listora' ) ),
 				'jsRenewNoExpiry'            => __( 'No expiry', 'wb-listora' ),
 				/* translators: %s: expiry date */
 				'jsRenewedUntil'             => __( 'Renewed until %s', 'wb-listora' ),
 				/* translators: %d: seconds the member must wait before requesting another email. */
-				'jsResendWait'               => __( 'Please wait %d seconds before requesting another email.', 'wb-listora' ),
+				'jsResendWait'               => wb_listora_js_plural( _n_noop( 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', 'wb-listora' ) ),
 				// LISTING report reasons only. Reviews have their own enum in
 				// wb_listora_get_review_report_reasons() (a review cannot be "permanently
 				// closed" or a "duplicate listing"), which the review modal reads directly.
@@ -469,9 +475,9 @@ class Assets {
 				// N images from the media library cannot bypass it.
 				'maxGalleryImages'           => max( 1, (int) wb_listora_get_setting( 'max_gallery_images', 20 ) ),
 				/* translators: %d: maximum number of gallery images */
-				'galleryLimitReached'        => __( 'You can upload a maximum of %d gallery images.', 'wb-listora' ),
+				'galleryLimitReached'        => wb_listora_js_plural( _n_noop( 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', 'wb-listora' ) ),
 				/* translators: 1: images that can still be added, 2: images selected */
-				'galleryLimitWouldExceed'    => __( 'You can add %1$d more image(s). You selected %2$d.', 'wb-listora' ),
+				'galleryLimitWouldExceed'    => wb_listora_js_plural( _n_noop( 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', 'wb-listora' ) ),
 				'removeGalleryImage'         => __( 'Remove gallery image', 'wb-listora' ),
 				'uploadPrompt'               => __( 'Click to upload or drag & drop', 'wb-listora' ),
 				/* translators: %s: the server's upload limit, e.g. "64 MB" */

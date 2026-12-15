@@ -1954,7 +1954,7 @@ class Notifications {
 			'listing_reported'      => ( (int) ( $vars['report_count'] ?? 1 ) > 1 )
 				? sprintf(
 					/* translators: 1: listing title, 2: number of reports on it */
-					__( 'Listing reported %2$d times: %1$s', 'wb-listora' ),
+					_n( 'Listing reported %2$d time: %1$s', 'Listing reported %2$d times: %1$s', (int) $vars['report_count'], 'wb-listora' ),
 					$title,
 					(int) $vars['report_count']
 				)

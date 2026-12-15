@@ -1138,7 +1138,7 @@ class Admin {
 		echo '<p class="listora-card__desc">';
 		printf(
 			/* translators: 1: completed count, 2: total count */
-			esc_html__( '%1$d of %2$d steps completed', 'wb-listora' ),
+			esc_html( _n( '%1$d of %2$d step completed', '%1$d of %2$d steps completed', (int) $total, 'wb-listora' ) ),
 			$completed, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integer used with %d format specifier.
 			$total // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integer used with %d format specifier.
 		);

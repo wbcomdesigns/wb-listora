@@ -199,6 +199,10 @@ wp_interactivity_state(
 		'gridCountFrom'  => $listora_grid_count( 'gridPageFrom' ),
 		'gridCountTo'    => $listora_grid_count( 'gridPageTo' ),
 		'gridCountTotal' => $listora_grid_count( 'gridTotalItems' ),
+		'gridCountText'  => static function () {
+			$ctx = wp_interactivity_get_context();
+			return wb_listora_grid_count_text( (int) ( $ctx['gridPageFrom'] ?? 0 ), (int) ( $ctx['gridPageTo'] ?? 0 ), (int) ( $ctx['gridTotalItems'] ?? 0 ) );
+		},
 	)
 );
 

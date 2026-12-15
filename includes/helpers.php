@@ -1239,5 +1239,97 @@ if ( ! function_exists( 'wb_listora_listing_reviews_enabled' ) ) {
 	}
 }
 
+/**
+ * Which plural form each count takes in the current language, for counts 0-199.
+ *
+ * Script modules cannot load @wordpress/i18n, so scripts get this table (through
+ * wb_listora_enqueue_plural_script()) plus each counted string's translated
+ * forms (wb_listora_js_plural()). Gettext
+ * plural rules read n, n%10 and n%100, so a count of 200 or more uses the same
+ * form as 100 + n%100.
+ *
+ * @since 2.1.4
+ *
+ * @return int[] Plural form index, keyed by count.
+ */
+function wb_listora_plural_table(): array {
+	static $table = array();
+	$locale       = determine_locale();
+	if ( isset( $table[ $locale ] ) ) {
+		return $table[ $locale ];
+	}
+	$headers    = get_translations_for_domain( 'wb-listora' )->headers;
+	$expression = 'n != 1';
+	if ( ! empty( $headers['Plural-Forms'] ) ) {
+		$expression = rtrim( ( new Gettext_Translations() )->nplurals_and_expression_from_header( $headers['Plural-Forms'] )[1], ' ;' );
+	}
+	try {
+		$rule = new Plural_Forms( $expression );
+		$rows = array_map( array( $rule, 'get' ), range( 0, 199 ) );
+	} catch ( \Exception $e ) {
+		$rows = array_map( static fn( $n ) => (int) ( 1 !== $n ), range( 0, 199 ) );
+	}
+	$table[ $locale ] = $rows;
+	return $rows;
+}
+
+/**
+ * Enqueue `listora-plural`: window.wbListoraPlural.pick( forms, count ) picks the
+ * form from wb_listora_js_plural() that a count takes in the site language.
+ *
+ * The one plural rule for every Listora script, Free and Pro, modules included.
+ * A fractional count (credits can be 12.5) takes the last form, which is
+ * "other" in every gettext catalogue.
+ *
+ * @since 2.1.4
+ *
+ * @return string Script handle, to list as a dependency.
+ */
+function wb_listora_enqueue_plural_script(): string {
+	if ( ! wp_script_is( 'listora-plural', 'registered' ) ) {
+		wp_register_script( 'listora-plural', false, array(), WB_LISTORA_VERSION, false );
+		wp_add_inline_script(
+			'listora-plural',
+			'window.wbListoraPlural={table:' . wp_json_encode( wb_listora_plural_table() ) . ',pick:function(forms,count){var n=Math.abs(Number(count)),i=Number.isInteger(n)?this.table[n<200?n:100+n%100]:forms.length-1;return forms[i]!==undefined?forms[i]:forms[forms.length-1];}};'
+		);
+	}
+	wp_enqueue_script( 'listora-plural' );
+	return 'listora-plural';
+}
+
+/**
+ * The count to hand _n() for an amount that can be fractional, such as credits.
+ *
+ * _n() takes an integer; 1.5 credits must read "credits", not "credit", so a
+ * fraction rounds up. Negative balances count by their size.
+ *
+ * @since 2.1.4
+ *
+ * @param int|float|string $amount Amount.
+ * @return int
+ */
+function wb_listora_plural_n( $amount ): int {
+	return (int) ceil( abs( (float) $amount ) );
+}
+
+/**
+ * A counted string's translated forms, for wbListoraPlural.pick() in scripts.
+ *
+ * @since 2.1.4
+ *
+ * @param array<int|string, mixed> $nooped A plural from _n_noop().
+ * @return string[] One translated form per plural index.
+ */
+function wb_listora_js_plural( array $nooped ): array {
+	$forms = array();
+	foreach ( wb_listora_plural_table() as $count => $index ) {
+		if ( ! isset( $forms[ $index ] ) ) {
+			$forms[ $index ] = html_entity_decode( translate_nooped_plural( $nooped, $count, $nooped['domain'] ), ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	ksort( $forms );
+	return array_values( $forms );
+}
+
 // Request, query and listing helpers live beside this file.
 require_once __DIR__ . '/query-helpers.php';

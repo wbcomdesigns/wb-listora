@@ -490,7 +490,7 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 				if ( $total_items > 0 ) {
 					printf(
 						/* translators: 1: current page number, 2: total page count, 3: total item count */
-						esc_html__( 'Page %1$s of %2$s (%3$s items)', 'wb-listora' ),
+						esc_html( _n( 'Page %1$s of %2$s (%3$s item)', 'Page %1$s of %2$s (%3$s items)', (int) $total_items, 'wb-listora' ) ),
 						esc_html( number_format_i18n( $page ) ),
 						esc_html( number_format_i18n( $total_pages ) ),
 						esc_html( number_format_i18n( $total_items ) )
@@ -566,4 +566,29 @@ function wb_listora_detail_id_suffix(): string {
  */
 function wb_listora_render_login_modal( int $listing_id = 0, string $return_url = '' ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- kept for signature compatibility.
 	_deprecated_function( __FUNCTION__, '2.1.2', 'wb_listora_login_url()' );
+}
+
+/**
+ * The listing grid's result count: "Showing 1-10 of 24 listings", or "0 results".
+ *
+ * One sentence so the noun follows the total in every language; the grid's
+ * interactivity state (gridCountText) and the store getter of the same name
+ * print the same strings.
+ *
+ * @since 2.1.4
+ *
+ * @param int $from  First listing on the page.
+ * @param int $to    Last listing on the page.
+ * @param int $total Matching listings.
+ * @return string Plain text.
+ */
+function wb_listora_grid_count_text( int $from, int $to, int $total ): string {
+	if ( $total > 0 ) {
+		/* translators: 1: first result number, 2: last result number, 3: total results */
+		$text = sprintf( _n( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', $total, 'wb-listora' ), number_format_i18n( $from ), number_format_i18n( $to ), number_format_i18n( $total ) );
+	} else {
+		/* translators: %s: number of results */
+		$text = sprintf( _n( '%s result', '%s results', $total, 'wb-listora' ), number_format_i18n( $total ) );
+	}
+	return html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
 }

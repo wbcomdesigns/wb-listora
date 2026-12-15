@@ -8,7 +8,7 @@
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
-import { t, tf } from '../../utils/i18n.js';
+import { t, tf, tn } from '../../utils/i18n.js';
 import { initMapPickers } from '../../utils/map-picker.js';
 import {
 	initBusinessHoursBuilder,
@@ -987,10 +987,7 @@ function applyPickedAttachments( target, picked ) {
 	const remaining = galleryRoom();
 
 	if ( remaining === 0 ) {
-		const msg = (
-			( window.listoraI18n && window.listoraI18n.galleryLimitReached ) ||
-			'You can upload a maximum of %d gallery images.'
-		).replace( '%d', String( maxGallery ) );
+		const msg = tn( 'galleryLimitReached', 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', maxGallery, maxGallery );
 		if ( window.listoraToast ) {
 			window.listoraToast( msg, 'error' );
 		} else {
@@ -1000,12 +997,7 @@ function applyPickedAttachments( target, picked ) {
 	}
 
 	if ( picked.length > remaining ) {
-		const tpl =
-			( window.listoraI18n && window.listoraI18n.galleryLimitWouldExceed ) ||
-			'You can add %1$d more image(s). You selected %2$d.';
-		const msg = tpl
-			.replace( '%1$d', String( remaining ) )
-			.replace( '%2$d', String( picked.length ) );
+		const msg = tn( 'galleryLimitWouldExceed', 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', remaining, remaining, picked.length );
 		if ( window.listoraToast ) {
 			window.listoraToast( msg, 'error' );
 		} else {
@@ -1169,12 +1161,7 @@ function openRestUploader( target ) {
 			const room = galleryRoom();
 			if ( queue.length > room ) {
 				refused.push(
-					(
-						window.listoraI18n?.galleryLimitWouldExceed ||
-						'You can add %1$d more image(s). You selected %2$d.'
-					)
-						.replace( '%1$d', String( room ) )
-						.replace( '%2$d', String( queue.length ) )
+					tn( 'galleryLimitWouldExceed', 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', room, room, queue.length )
 				);
 				queue = queue.slice( 0, room );
 			}
@@ -1653,14 +1640,13 @@ function updateNavButtons( form, idx, total ) {
 }
 
 /**
- * Pluralize a translatable word client-side.
+ * "credit" or "credits" in the site language, for the banner's trailing noun.
  *
- * Keeps the banner readable when the amount flips between 1 and N; mirrors
- * the server-side _n() call. English-only fallback — translations are applied
- * to the surrounding PHP-rendered labels, not these inline nouns.
+ * @param {number} count Credits.
+ * @return {string} The noun.
  */
 function pluralizeCredits( count ) {
-	return count === 1 ? 'credit' : 'credits';
+	return tn( 'creditNoun', 'credit', 'credits', count );
 }
 
 /**
@@ -3919,7 +3905,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	if ( overflow > 0 ) {
 		const more = document.createElement( 'p' );
 		more.className = 'listora-submission__duplicate-more';
-		more.textContent = '+ ' + overflow + ' more similar listing' + ( overflow === 1 ? '' : 's' ) + ' not shown.';
+		more.textContent = tn( 'similarMore', '+ %s more similar listing not shown.', '+ %s more similar listings not shown.', overflow, overflow );
 		panel.appendChild( more );
 	}
 
@@ -4336,7 +4322,7 @@ function handleResend( btn, response, statusEl ) {
 			const retry = result.retry_after || 60;
 			if ( statusEl ) {
 				statusEl.hidden = false;
-				statusEl.textContent = tf( 'jsResendWait', 'Please wait %d seconds before requesting another email.', retry );
+				statusEl.textContent = tn( 'jsResendWait', 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', retry, retry );
 			}
 			btn.textContent = originalLabel;
 			startResendCooldown( btn, originalLabel, retry );
@@ -4362,7 +4348,7 @@ function handleResend( btn, response, statusEl ) {
 			const retry = ( data && data.retry_after ) || 60;
 			if ( statusEl ) {
 				statusEl.hidden = false;
-				statusEl.textContent = tf( 'jsResendWait', 'Please wait %d seconds before requesting another email.', retry );
+				statusEl.textContent = tn( 'jsResendWait', 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', retry, retry );
 			}
 			startResendCooldown( btn, originalLabel, retry );
 		} else {

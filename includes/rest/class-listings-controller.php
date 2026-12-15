@@ -1989,7 +1989,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		} else {
 			$reason = sprintf(
 				/* translators: %d: number of days */
-				__( 'You can renew within %d days of expiry.', 'wb-listora' ),
+				_n( 'You can renew within %d day of expiry.', 'You can renew within %d days of expiry.', (int) $window_days, 'wb-listora' ),
 				$window_days
 			);
 		}

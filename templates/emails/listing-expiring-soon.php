@@ -29,7 +29,7 @@ $header_title = $is_urgent
 	? __( 'Your listing expires tomorrow', 'wb-listora' )
 	: sprintf(
 		/* translators: %d: number of days until expiration */
-		__( 'Your listing expires in %d days', 'wb-listora' ),
+		_n( 'Your listing expires in %d day', 'Your listing expires in %d days', (int) $days, 'wb-listora' ),
 		(int) $days
 	);
 $cta_color    = $is_urgent ? $colors['danger'] : $colors['primary'];

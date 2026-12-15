@@ -383,7 +383,7 @@ class Health_Check {
 				'state'       => self::STATE_WARN,
 				'description' => sprintf(
 					/* translators: 1: indexed rows, 2: published listings */
-					__( 'Only %1$s of %2$s published listings are indexed, so search results are incomplete.', 'wb-listora' ),
+					_n( 'Only %1$s of %2$s published listing is indexed, so search results are incomplete.', 'Only %1$s of %2$s published listings are indexed, so search results are incomplete.', (int) $published, 'wb-listora' ),
 					number_format_i18n( $indexed ),
 					number_format_i18n( $published )
 				),

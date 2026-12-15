@@ -8,7 +8,7 @@
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
-import { t, tf } from '../../utils/i18n.js';
+import { t, tf, tn } from '../../utils/i18n.js';
 import {
 	abortableApiFetch,
 	abortableFetch,
@@ -474,10 +474,10 @@ function initRenewalFlow() {
 			const quote = await apiFetch( { path: '/listora/v1/listings/' + activeListingId + '/renewal-quote' } );
 			activeQuote = quote;
 			planEl.textContent = quote.plan_name ? quote.plan_name : t( 'jsRenewDefaultPlan', 'Standard' );
-			costEl.textContent = ( quote.cost > 0 ) ? tf( 'jsRenewCredits', '%s credits', quote.cost ) : t( 'jsRenewFree', 'Free' );
+			costEl.textContent = ( quote.cost > 0 ) ? tn( 'jsRenewCredits', '%s credit', '%s credits', quote.cost, quote.cost ) : t( 'jsRenewFree', 'Free' );
 			// 0 = the listing no longer expires after renewing.
-			durEl.textContent = quote.duration_days > 0 ? tf( 'jsRenewDays', '%s days', quote.duration_days ) : t( 'jsRenewNoExpiry', 'No expiry' );
-			balEl.textContent = tf( 'jsRenewCredits', '%s credits', quote.balance );
+			durEl.textContent = quote.duration_days > 0 ? tn( 'jsRenewDays', '%s day', '%s days', quote.duration_days, quote.duration_days ) : t( 'jsRenewNoExpiry', 'No expiry' );
+			balEl.textContent = tn( 'jsRenewCredits', '%s credit', '%s credits', quote.balance, quote.balance );
 			balEl.hidden = balLabelEl.hidden = ! ( quote.cost > 0 );
 
 			if ( ! quote.can_renew_now ) {
@@ -489,7 +489,7 @@ function initRenewalFlow() {
 
 			if ( quote.cost > 0 && quote.balance < quote.cost ) {
 				errEl.hidden = false;
-				errEl.textContent = tf( 'jsNeedCredits', 'You need %1$s credits to renew (you have %2$s).', quote.cost, quote.balance );
+				errEl.textContent = tn( 'jsNeedCredits', 'You need %1$s credit to renew (you have %2$s).', 'You need %1$s credits to renew (you have %2$s).', quote.cost, quote.cost, quote.balance );
 				confirmBtn.disabled = true;
 				if ( quote.purchase_url ) {
 					buyBtn.href = quote.purchase_url;
@@ -565,7 +565,7 @@ function initRenewalFlow() {
 				errEl.hidden = false;
 				errEl.textContent = err.message || 'Insufficient credits.';
 				if ( data.balance !== undefined && balEl ) {
-					balEl.textContent = tf( 'jsRenewCredits', '%s credits', data.balance );
+					balEl.textContent = tn( 'jsRenewCredits', '%s credit', '%s credits', data.balance, data.balance );
 				}
 				if ( data.purchase_url ) {
 					buyBtn.href = data.purchase_url;

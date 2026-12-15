@@ -233,7 +233,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					// can be paid for until it is topped back up.
 					printf(
 						/* translators: %s: credits owed */
-						esc_html__( 'You owe %s credits. Paid actions are paused until you top up.', 'wb-listora' ),
+						esc_html( _n( 'You owe %s credit. Paid actions are paused until you top up.', 'You owe %s credits. Paid actions are paused until you top up.', wb_listora_plural_n( $credit_balance ), 'wb-listora' ) ),
 						esc_html( wb_listora_format_credits( abs( $credit_balance ) ) )
 					);
 					?>

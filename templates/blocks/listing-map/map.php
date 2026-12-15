@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 		echo esc_attr(
 			sprintf(
 			/* translators: %d: number of markers */
-				__( 'Map showing %d listing locations', 'wb-listora' ),
+				_n( 'Map showing %d listing location', 'Map showing %d listing locations', (int) $markers_count, 'wb-listora' ),
 				$markers_count
 			)
 		);

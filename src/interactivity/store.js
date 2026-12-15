@@ -8,7 +8,7 @@
  */
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
-import { t } from '../utils/i18n.js';
+import { t, tn } from '../utils/i18n.js';
 import { captchaFields, resetCaptcha } from '../utils/captcha.js';
 import {
 	abortableApiFetch,
@@ -757,19 +757,16 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		get gridCountTotal() {
 			return formatCount( gridCountValue( 'totalResults', 'gridTotalItems' ) );
 		},
+		// The whole sentence, so the noun follows the count (wb_listora_grid_count_text()).
+		get gridCountText() {
+			const total = gridCountValue( 'totalResults', 'gridTotalItems' ) || 0;
+			if ( total > 0 ) {
+				return tn( 'gridShowing', 'Showing %1$s\u2013%2$s of %3$s listing', 'Showing %1$s\u2013%2$s of %3$s listings', total, state.gridCountFrom, state.gridCountTo, formatCount( total ) );
+			}
+			return tn( 'resultCount', '%s result', '%s results', 0, formatCount( 0 ) );
+		},
 		get showPagination() {
 			return ( state.totalPages || 0 ) > 1;
-		},
-		get resultCountText() {
-			if ( state.isLoading ) {
-				return '';
-			}
-			if ( state.totalResults === 0 ) {
-				return state.hasSearched ? listoraI18n.noResults : '';
-			}
-			return state.totalResults === 1
-				? '1 ' + listoraI18n.result
-				: state.totalResults + ' ' + listoraI18n.results;
 		},
 	},
 
@@ -3747,8 +3744,6 @@ function listoraCloseServicesModal( panel ) {
  */
 const listoraI18n = window.listoraI18n || {
 	noResults: 'No listings found',
-	result: 'result',
-	results: 'results',
 	searchError: 'Search failed. Please try again.',
 	geoNotSupported: 'Geolocation is not supported by your browser.',
 	geoDenied: 'Location access denied. Use the location search instead.',

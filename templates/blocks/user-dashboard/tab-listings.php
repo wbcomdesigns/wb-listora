@@ -393,7 +393,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php
 						printf(
 							/* translators: 1: plan name, 2: plan cost in credits */
-							esc_html__( 'Plan: %1$s - costs %2$s credits to activate.', 'wb-listora' ),
+							esc_html( _n( 'Plan: %1$s - costs %2$s credit to activate.', 'Plan: %1$s - costs %2$s credits to activate.', wb_listora_plural_n( $pending_plan_cost ), 'wb-listora' ) ),
 							'<strong>' . esc_html( $pending_plan_name ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 							'<strong>' . esc_html( number_format_i18n( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 						);
@@ -439,7 +439,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						echo esc_html(
 							$credits_short > 0
 								/* translators: %s: credits needed */
-								? sprintf( __( 'Buy %s credits to resume', 'wb-listora' ), wb_listora_format_credits( $credits_short ) )
+								? sprintf( _n( 'Buy %s credit to resume', 'Buy %s credits to resume', wb_listora_plural_n( $credits_short ), 'wb-listora' ), wb_listora_format_credits( $credits_short ) )
 								: __( 'Buy credits', 'wb-listora' )
 						);
 						?>
