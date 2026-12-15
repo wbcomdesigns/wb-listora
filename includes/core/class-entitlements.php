@@ -231,7 +231,7 @@ class Entitlements {
 	 * @return int
 	 */
 	public static function text_length( string $html ): int {
-		return mb_strlen( trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES ) ) );
+		return mb_strlen( trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES ) ) ); // decode-ok: tags stripped first; used only to count characters.
 	}
 
 	/**
@@ -262,7 +262,7 @@ class Entitlements {
 				return new \WP_Error(
 					'listora_plan_description_limit',
 					/* translators: 1: plan name, 2: characters allowed, 3: characters sent. */
-					sprintf( __( 'The %1$s plan includes a description of up to %2$s characters; yours has %3$s. Shorten it or choose a bigger plan.', 'wb-listora' ), $name, number_format_i18n( $e['max_description'] ), number_format_i18n( $length ) ),
+					sprintf( _n( 'The %1$s plan includes a description of up to %2$s character; yours has %3$s. Shorten it or choose a bigger plan.', 'The %1$s plan includes a description of up to %2$s characters; yours has %3$s. Shorten it or choose a bigger plan.', (int) $e['max_description'], 'wb-listora' ), $name, number_format_i18n( $e['max_description'] ), number_format_i18n( $length ) ),
 					array(
 						'status' => 400,
 						'limit'  => $e['max_description'],

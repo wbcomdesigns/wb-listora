@@ -30,7 +30,7 @@ Does NOT cover: the content or flow inside an overlay (listing-detail owns Claim
 
 ## Components on each surface
 1. Plain page head: `<link>` per Listora sheet (`listora-variables`, `listora-theme-bridge`, `listora-components`, `listora-isolation` unlayered, `listora-base`, block sheets) ending `.layer.css`; no inline `<style>` with `@import`; Additional CSS printed twice (plain + `@layer listora-overrides`).
-2. Directory: `.listora-block` root, search bar (`.listora-search__input`, Search button), type pills, filter chips and `.listora-btn--sm` buttons, `.listora-card` grid (`.listora-card__title`, type badge, secondary buttons), `.listora-grid__page-numbers` with `.listora-grid__page-num`, Load more `.listora-loadmore__btn` (Pro).
+2. Directory: `.listora-block` root, search bar (`.listora-search__input`, Search button), type pills, filter chips and `.listora-btn--sm` buttons, `.listora-card` grid (`.listora-card__title`, type badge, secondary buttons), `.listora-pagination__pages` with `.listora-pagination__page`, Load more `.listora-loadmore__btn` (Pro).
 3. Home: hero search, type chips and arrows, category tiles, grids - read tokens `--listora-primary`, `--listora-surface`, `--listora-border`, `--listora-text`.
 4. Listing detail: header badges, `.listora-detail__actions` row (Edit, Share, Save, Claim, Report as `a.listora-btn` and `button.listora-btn`), fixed Call/Visit/Save bar, gallery `dialog.listora-detail__lightbox` (prev, next, "n / N" counter), `#listora-claim-modal`, `#listora-report-modal`, `#listora-login-modal`, `#listora-report-review-modal` containing `#listora-report-review-dialog` (opened by `button.listora-detail__review-report-btn` on the Reviews tab), `.listora-detail__modal.is-open [role=dialog]`, Contact form Send button.
 5. Add Listing Details step: `input[type=date]`, `input[type=datetime-local]`, `input[type=time]`, `.listora-form-field`, its label and `.listora-form-field__control`.
@@ -96,7 +96,7 @@ Then run: wb-listora-pro/docs/qa/journeys/theme-presentation/_group.md
 - G-07 Primary button white text on the true brand measures 3.87:1 with the default accent and is NOT a defect (owner decision); do not report it, report only if the escape hatch rule fails to raise it.
 - G-08 `--listora-fg-muted` computed value on `.listora-block` is Listora's own, not the theme muted token.
 - G-09 The three date/time inputs on the Details step each report the same `colorScheme` as the root.
-- G-10 Page numbers in `.listora-grid__page-numbers`: neighbouring rects do not overlap at 390 and each is >= 40 x 40; the active page number is >= 4.5:1.
+- G-10 Page numbers in `.listora-pagination__pages`: neighbouring rects do not overlap at 390 and each is >= 40 x 40; the active page number is >= 4.5:1.
 - G-11 With a modal open, `document.body.style.overflow` is `hidden`; after Escape it is `''` and focus is on the trigger (a programmatic `.click()` hides this; use real key presses).
 - G-12 For each overlay, `document.elementFromPoint` at the centre of the close button and of the primary action returns that element, with the WP admin bar present, at 1280 and 390.
 - G-13 The first `.listora-modal` / `.listora-confirm-overlay` z-index is above the admin bar (99999) when opened by a logged-in user; `src/components/modal.css` sets 9999, so verify the overlay is not under the bar.

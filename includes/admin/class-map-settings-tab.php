@@ -119,7 +119,9 @@ class Map_Settings_Tab {
 			// The same picker members use when they add a listing: search a place
 			// or drag the pin, and the coordinates and zoom below fill themselves.
 			Listing_Fields_Metabox::enqueue_map_picker_assets();
-			$listora_tiles = wb_listora_get_map_tiles();
+			// The preview is always Leaflet, so it draws the raster source even when an SDK
+			// provider (Google, Kakao...) is active; that provider's own tiles never reach it.
+			$listora_tiles = wb_listora_get_map_tiles( 'osm' );
 			?>
 			<section class="listora-settings-block">
 				<div class="listora-settings-block__head">

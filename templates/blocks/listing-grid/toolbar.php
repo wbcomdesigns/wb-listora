@@ -26,23 +26,9 @@ defined( 'ABSPATH' ) || exit;
 	<?php if ( $show_result_count ) : ?>
 	<div class="listora-grid__count" aria-live="polite" role="status">
 		<?php
-		if ( $total > 0 ) {
-			$from = ( $current_page - 1 ) * $per_page + 1;
-			$to   = min( $current_page * $per_page, $total );
-			printf(
-				/* translators: 1: first result number, 2: last result number, 3: total results */
-				__( 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped spans.
-				'<span data-wp-text="state.gridCountFrom">' . esc_html( number_format_i18n( $from ) ) . '</span>',
-				'<span data-wp-text="state.gridCountTo">' . esc_html( number_format_i18n( $to ) ) . '</span>',
-				'<span data-wp-text="state.gridCountTotal">' . esc_html( number_format_i18n( $total ) ) . '</span>'
-			);
-		} else {
-			printf(
-				/* translators: %s: number of results */
-				esc_html( _n( '%s result', '%s results', $total, 'wb-listora' ) ),
-				'<span data-wp-text="state.gridCountTotal">' . esc_html( number_format_i18n( $total ) ) . '</span>'
-			);
-		}
+		$from = $total > 0 ? ( $current_page - 1 ) * $per_page + 1 : 0;
+		$to   = min( $current_page * $per_page, $total );
+		echo '<span data-wp-text="state.gridCountText">' . esc_html( wb_listora_grid_count_text( $from, $to, $total ) ) . '</span>';
 		?>
 	</div>
 	<?php endif; ?>

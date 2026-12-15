@@ -1138,7 +1138,7 @@ class Admin {
 		echo '<p class="listora-card__desc">';
 		printf(
 			/* translators: 1: completed count, 2: total count */
-			esc_html__( '%1$d of %2$d steps completed', 'wb-listora' ),
+			esc_html( _n( '%1$d of %2$d step completed', '%1$d of %2$d steps completed', (int) $total, 'wb-listora' ) ),
 			$completed, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integer used with %d format specifier.
 			$total // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- integer used with %d format specifier.
 		);
@@ -1546,7 +1546,7 @@ class Admin {
 				echo '<li class="listora-activity-item">';
 				echo '<div class="listora-activity-item__icon"><i data-lucide="' . esc_attr( (string) $item['icon'] ) . '"></i></div>';
 				echo '<div class="listora-activity-item__text">' . wp_kses_post( (string) $item['html'] ) . '</div>';
-				/* translators: %s: time difference, e.g. "5 mins". */
+				/* translators: %s: human-readable time difference, e.g. "3 days". */
 				echo '<span class="listora-activity-item__time">' . esc_html( sprintf( __( '%s ago', 'wb-listora' ), human_time_diff( (int) $item['time'] ) ) ) . '</span>';
 				echo '</li>';
 			}

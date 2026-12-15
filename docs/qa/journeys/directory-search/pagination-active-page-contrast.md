@@ -24,7 +24,7 @@ site_profile: required
 # The active page number stays readable under aggressive theme link rules
 
 ## Why
-Themes that recolour `.entry-content a:not()x3` (BuddyX 5.x, specificity 0,4,1) repainted the active page number in the link colour on the primary fill. The Directory renders the current page as `<a class="listora-grid__page-num is-active" aria-current="page">`, defended in `src/components/theme-hardening.css:251-259` (0,5,1, no `!important`), compiled to `assets/css/listora-components.css` (+ `-rtl`; never hand-edit).
+Themes that recolour `.entry-content a:not()x3` (BuddyX 5.x, specificity 0,4,1) repainted the active page number in the link colour on the primary fill. The Directory renders the current page as `<a class="listora-pagination__page is-current" aria-current="page">`, defended in `src/components/theme-hardening.css (the pagination theme-defence block)` (0,5,1, no `!important`), compiled to `assets/css/listora-components.css` (+ `-rtl`; never hand-edit).
 
 ## Setup
 - Resolve placeholders from docs/qa/sites/<site>.json (see README).
@@ -34,10 +34,10 @@ Themes that recolour `.entry-content a:not()x3` (BuddyX 5.x, specificity 0,4,1) 
 
 ### 1. Open the Directory (1440)
 - **Action**: navigate `$SITE_URL{directory}`.
-- **Expect**: `nav.listora-grid__pagination[aria-label="Pagination"]` with `.listora-grid__page-numbers` links `a.listora-grid__page-num` whose href is `{directory}?listora_page=N`; no console errors.
+- **Expect**: `nav.listora-grid__pagination[aria-label="Pagination"]` with `.listora-pagination__pagebers` links `a.listora-pagination__page` whose href is `{directory}?listora_page=N`; no console errors.
 
 ### 2. Exactly one active page
-- **Action**: `document.querySelectorAll('.listora-grid__page-num.is-active')`.
+- **Action**: `document.querySelectorAll('.listora-pagination__page.is-current')`.
 - **Expect**: 1 element, `<A>`, `aria-current="page"`, text `1`.
 
 ### 3. Contrast, light mode
@@ -49,7 +49,7 @@ Themes that recolour `.entry-content a:not()x3` (BuddyX 5.x, specificity 0,4,1) 
 - **Expect**: ratio >= 4.5:1.
 
 ### 5. Non-active numbers are readable links
-- **Expect**: a non-active `.listora-grid__page-num` uses `--listora-fg-default` with contrast >= 4.5:1 against its background.
+- **Expect**: a non-active `.listora-pagination__page` uses `--listora-fg-default` with contrast >= 4.5:1 against its background.
 
 ### 6. Tap targets and overflow (390)
 - **Expect**: each page number >= 40px square (`min-width: 40px; height: 40px`), no horizontal scroll.
@@ -70,7 +70,7 @@ Pagination is identical for every role; {guest} is the actor, {owner} (member) i
 ## Fail diagnostics
 | Symptom | Likely cause | File |
 |---|---|---|
-| Active text is the theme link colour | theme out-specifies pagination | `src/components/theme-hardening.css:251-259`; rebuild `npm run build:css` |
+| Active text is the theme link colour | theme out-specifies pagination | `src/components/theme-hardening.css (the pagination theme-defence block)`; rebuild `npm run build:css` |
 | Fix in `src/` not on page | compiled CSS stale | `assets/css/listora-components.css` (+ `-rtl`) |
 | Fails in dark | hard-coded hex | block must read `var(--listora-primary-fill)` / `var(--listora-primary-fg)` |
 | No pagination | too few listings | seed more or lower `listings_per_page` |

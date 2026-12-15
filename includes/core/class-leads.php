@@ -281,7 +281,7 @@ class Leads {
 		}
 		if ( mb_strlen( $reply ) > self::MAX_REPLY ) {
 			/* translators: %s: maximum number of characters. */
-			return new \WP_Error( 'listora_lead_reply_long', sprintf( __( 'Keep the reply under %s characters.', 'wb-listora' ), number_format_i18n( self::MAX_REPLY ) ), array( 'status' => 400 ) );
+			return new \WP_Error( 'listora_lead_reply_long', sprintf( _n( 'Keep the reply under %s character.', 'Keep the reply under %s characters.', self::MAX_REPLY, 'wb-listora' ), number_format_i18n( self::MAX_REPLY ) ), array( 'status' => 400 ) );
 		}
 		if ( ! is_email( (string) $lead['email'] ) ) {
 			return new \WP_Error( 'listora_lead_no_email', __( 'This lead has no valid email address to reply to.', 'wb-listora' ), array( 'status' => 400 ) );
@@ -537,7 +537,7 @@ class Leads {
 		return array(
 			'id'            => (int) $row['id'],
 			'listing_id'    => (int) $row['listing_id'],
-			'listing_title' => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ),
+			'listing_title' => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ), // decode-ok: plain text for email and REST; admin prints it with esc_html().
 			'owner_id'      => (int) $row['owner_id'],
 			'sender_id'     => (int) $row['sender_id'],
 			'name'          => (string) $row['name'],

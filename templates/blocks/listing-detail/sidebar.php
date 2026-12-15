@@ -104,7 +104,8 @@ do_action( 'wb_listora_before_detail_sidebar', $view_data );
 	if ( $sidebar_show_map ) :
 		$sidebar_map_provider = isset( $map_provider ) ? (string) $map_provider : 'osm';
 		$sidebar_map_zoom     = isset( $map_default_zoom ) ? (int) $map_default_zoom : (int) wb_listora_get_setting( 'map_default_zoom' );
-		$sidebar_map_tiles    = wb_listora_get_map_tiles( $sidebar_map_provider );
+		// Only Leaflet reads the tile URL (also the fallback when an SDK provider declines).
+		$sidebar_map_tiles    = wb_listora_get_map_tiles( 'osm' );
 		$sidebar_location     = isset( $location ) ? (string) $location : '';
 		?>
 	<div class="listora-detail__map-card">

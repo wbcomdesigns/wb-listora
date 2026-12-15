@@ -81,6 +81,7 @@ rsync -a --delete \
   --exclude='.editorconfig' \
   --exclude='.distignore' \
   --exclude='.wbcom-i18n.json' \
+  --exclude='.wbcom-i18n-glossary.json' \
   --exclude='.DS_Store' \
   --exclude='.phpunit.result.cache' \
   --exclude='.idea/' \

@@ -103,7 +103,7 @@ defined( 'ABSPATH' ) || exit;
 						printf(
 							'<span class="listora-calendar__more" aria-label="%s">+%d</span>',
 							/* translators: %d: number of additional events */
-							esc_attr( sprintf( __( '%d more events', 'wb-listora' ), $overflow ) ),
+							esc_attr( sprintf( _n( '%d more event', '%d more events', (int) $overflow, 'wb-listora' ), $overflow ) ),
 							(int) $overflow
 						);
 					}

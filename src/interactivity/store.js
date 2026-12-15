@@ -8,8 +8,8 @@
  */
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
-import { t } from '../utils/i18n.js';
-import { captchaFields } from '../utils/captcha.js';
+import { t, tn } from '../utils/i18n.js';
+import { captchaFields, resetCaptcha } from '../utils/captcha.js';
 import {
 	abortableApiFetch,
 	isAbortError,
@@ -757,19 +757,16 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		get gridCountTotal() {
 			return formatCount( gridCountValue( 'totalResults', 'gridTotalItems' ) );
 		},
+		// The whole sentence, so the noun follows the count (wb_listora_grid_count_text()).
+		get gridCountText() {
+			const total = gridCountValue( 'totalResults', 'gridTotalItems' ) || 0;
+			if ( total > 0 ) {
+				return tn( 'gridShowing', 'Showing %1$s\u2013%2$s of %3$s listing', 'Showing %1$s\u2013%2$s of %3$s listings', total, state.gridCountFrom, state.gridCountTo, formatCount( total ) );
+			}
+			return tn( 'resultCount', '%s result', '%s results', 0, formatCount( 0 ) );
+		},
 		get showPagination() {
 			return ( state.totalPages || 0 ) > 1;
-		},
-		get resultCountText() {
-			if ( state.isLoading ) {
-				return '';
-			}
-			if ( state.totalResults === 0 ) {
-				return state.hasSearched ? listoraI18n.noResults : '';
-			}
-			return state.totalResults === 1
-				? '1 ' + listoraI18n.result
-				: state.totalResults + ' ' + listoraI18n.results;
 		},
 	},
 
@@ -1261,9 +1258,10 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 					const config = await abortableApiFetch( {
 						path: `/listora/v1/listing-types/${ slug }/fields`,
 					} );
+					// File each filter under its /search param, as the server context does.
 					state.typeFilters = {
 						...state.typeFilters,
-						[ slug ]: config.filters,
+						[ slug ]: ( config.filters || [] ).map( ( f ) => ( { ...f, key: f.param || f.key } ) ),
 					};
 					state.typeFieldConfig = {
 						...state.typeFieldConfig,
@@ -3021,6 +3019,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 					submitBtn.textContent = t( 'jsReviewPending', 'Awaiting approval' );
 				}
 			} catch ( error ) {
+				resetCaptcha( form );
 				const errMsg = isAbortError( error )
 					? NETWORK_SLOW_MESSAGE
 					: ( error.message || 'Failed to submit review.' );
@@ -3626,7 +3625,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Restore field filter values from URL.
 			if ( state.selectedType && state.typeFilters[ state.selectedType ] ) {
-				const typeFilterKeys = state.typeFilters[ state.selectedType ].map( ( f ) => f.key );
+				// Range filters ride the URL as <key>_min / <key>_max.
+				const typeFilterKeys = state.typeFilters[ state.selectedType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {
@@ -3744,8 +3744,6 @@ function listoraCloseServicesModal( panel ) {
  */
 const listoraI18n = window.listoraI18n || {
 	noResults: 'No listings found',
-	result: 'result',
-	results: 'results',
 	searchError: 'Search failed. Please try again.',
 	geoNotSupported: 'Geolocation is not supported by your browser.',
 	geoDenied: 'Location access denied. Use the location search instead.',

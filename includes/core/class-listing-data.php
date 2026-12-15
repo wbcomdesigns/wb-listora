@@ -196,7 +196,7 @@ class Listing_Data {
 			static function ( $row ) {
 				return array(
 					'listing_id' => (int) $row['listing_id'],
-					'title'      => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ),
+					'title'      => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ), // decode-ok: plain text for callers, which escape at print.
 					'count'      => (int) $row['cnt'],
 				);
 			},

@@ -126,13 +126,16 @@ class Captcha {
 	 * Verify a CAPTCHA token from a request.
 	 *
 	 * @param string $token    The CAPTCHA response token.
-	 * @param string $provider The provider ('recaptcha_v2', 'recaptcha_v3' or 'cloudflare_turnstile').
+	 * @param string $provider Ignored: the site's configured provider is always used.
 	 * @return true|\WP_Error True on success, WP_Error on failure.
 	 */
 	public static function verify( $token, $provider = '' ) {
 		if ( ! self::is_enabled() ) {
 			return true;
 		}
+		// Never trust the request to say which check to run: naming another provider
+		// skipped the check, and naming v2 on a v3 site dropped the score.
+		$provider = self::get_provider();
 
 		/**
 		 * Allow trusted requests to bypass CAPTCHA. Native apps, scripted
@@ -161,10 +164,6 @@ class Captcha {
 			return true;
 		}
 
-		if ( empty( $provider ) ) {
-			$provider = self::get_provider();
-		}
-
 		if ( 'none' === $provider || empty( $token ) ) {
 			if ( self::is_enabled() && empty( $token ) ) {
 				return new \WP_Error(
@@ -184,11 +183,12 @@ class Captcha {
 
 		if ( 'recaptcha_v3' === $provider || 'recaptcha_v2' === $provider ) {
 			return self::verify_recaptcha( $token, $secret_key, 'recaptcha_v3' === $provider );
-		} elseif ( 'cloudflare_turnstile' === $provider ) {
+		}
+		if ( 'cloudflare_turnstile' === $provider ) {
 			return self::verify_turnstile( $token, $secret_key );
 		}
 
-		return true;
+		return new \WP_Error( 'listora_captcha_failed', __( 'CAPTCHA verification failed. Please try again.', 'wb-listora' ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -200,25 +200,9 @@ class Captcha {
 	 * @return bool
 	 */
 	private static function is_application_password_request(): bool {
-		// Fastest path — WordPress sets this global once app-password auth
-		// succeeds (see WP_Application_Passwords::authenticate).
-		if ( ! empty( $GLOBALS['wp_application_password_used'] ) ) {
-			return true;
-		}
-
-		// Fallback: inspect the current request header. We can't reuse WP's
-		// own parser here because it runs before our verify() call, but we
-		// can at least recognise a Basic auth header intended for an app
-		// password. Header is read-only — we never echo it.
-		$auth_header = isset( $_SERVER['HTTP_AUTHORIZATION'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_AUTHORIZATION'] ) ) : '';
-		if ( '' !== $auth_header && 0 === stripos( $auth_header, 'basic ' ) ) {
-			// Basic auth present + REST context = almost certainly an app-password flow.
-			if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-				return true;
-			}
-		}
-
-		return false;
+		// Set by WP_Application_Passwords only after the password checked out. A bare
+		// Basic header is not proof: a cookie session could add a junk one to skip the check.
+		return ! empty( $GLOBALS['wp_application_password_used'] );
 	}
 
 	/**

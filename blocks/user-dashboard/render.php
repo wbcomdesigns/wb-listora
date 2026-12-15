@@ -34,16 +34,15 @@ if ( ! is_user_logged_in() ) {
 	$listora_return = add_query_arg( rawurlencode_deep( map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ) ), (string) get_permalink() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view parameters carried back to this page.
 	?>
 	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
-		<div class="listora-dashboard__login-prompt">
-			<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-			</svg>
-			<h2><?php esc_html_e( 'My Dashboard', 'wb-listora' ); ?></h2>
-			<p><?php esc_html_e( 'Please log in to view your dashboard.', 'wb-listora' ); ?></p>
-			<a href="<?php echo esc_url( wp_login_url( $listora_return ) ); ?>" class="listora-btn listora-btn--primary">
-				<?php esc_html_e( 'Log In', 'wb-listora' ); ?>
-			</a>
-		</div>
+		<?php
+		wb_listora_render_login_prompt(
+			array(
+				'title'       => __( 'My Dashboard', 'wb-listora' ),
+				'description' => __( 'Log in to see your listings, reviews and saved places.', 'wb-listora' ),
+				'return_url'  => $listora_return,
+			)
+		);
+		?>
 	</div>
 	<?php
 	return;
@@ -541,7 +540,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			<div class="listora-dashboard__heading-group">
 			<?php
 			// A block theme prints the page title above the block; do not show the same words twice.
-			$listora_page_title = wp_is_block_theme() && is_page() ? wp_specialchars_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES ) : '';
+			$listora_page_title = wp_is_block_theme() && is_page() ? wp_specialchars_decode( get_the_title( get_queried_object_id() ), ENT_QUOTES ) : ''; // decode-ok: only compared with the heading and printed through esc_attr().
 			?>
 			<h1 class="listora-dashboard__title<?php echo $listora_page_title === $listora_dash_heading ? ' is-page-title' : ''; ?>" data-listora-dash-heading data-page-title="<?php echo esc_attr( $listora_page_title ); ?>">
 				<?php echo esc_html( $listora_dash_heading ); ?>
@@ -570,6 +569,11 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			 * so the only honest test is to run it and look.
 			 */
 			ob_start();
+			// Adding a listing is the task on these tabs only: elsewhere Add Listing is secondary (one
+			// filled button per view, e.g. Credits has Buy Credits) and a phone hides the actions.
+			// With no listings yet, My Listings' empty card carries its own Add button.
+			$listora_task_tabs = 0 === $listings_total_all ? array( 'overview' ) : array( 'overview', 'listings' );
+			$listora_on_task   = in_array( $default_tab, $listora_task_tabs, true );
 			?>
 				<?php
 				/*
@@ -579,7 +583,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				 */
 				if ( wb_listora_can_offer_submission() ) :
 					?>
-				<a href="<?php echo esc_url( wb_listora_get_dashboard_add_url() ); ?>" class="listora-btn listora-btn--primary">
+				<a href="<?php echo esc_url( wb_listora_get_dashboard_add_url() ); ?>" class="listora-btn <?php echo $listora_on_task ? 'listora-btn--primary' : 'listora-btn--secondary'; ?> listora-dashboard__add-listing">
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
 					<?php esc_html_e( 'Add Listing', 'wb-listora' ); ?>
 				</a>
@@ -606,7 +610,9 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 
 			if ( '' !== $listora_header_actions ) {
 				printf(
-					'<div class="listora-dashboard__header-actions">%s</div>',
+					'<div class="listora-dashboard__header-actions%1$s" data-listora-task-tabs="%2$s">%3$s</div>',
+					$listora_on_task ? '' : ' is-off-task',
+					esc_attr( implode( ' ', $listora_task_tabs ) ),
 					$listora_header_actions // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup already escaped at each of its own output points.
 				);
 			}
@@ -984,13 +990,13 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 						if ( 'lifetime' === $limit_period ) {
 							printf(
 								/* translators: %d: credits cost. */
-								esc_html__( 'You have reached your limit. Submit another listing for %d credits.', 'wb-listora' ),
+								esc_html( _n( 'You have reached your limit. Submit another listing for %d credit.', 'You have reached your limit. Submit another listing for %d credits.', (int) $limit_overflow, 'wb-listora' ) ),
 								(int) $limit_overflow
 							);
 						} else {
 							printf(
 								/* translators: 1: period label, 2: credits cost. */
-								esc_html__( 'You have reached your limit %1$s. Submit another listing for %2$d credits.', 'wb-listora' ),
+								esc_html( _n( 'You have reached your limit %1$s. Submit another listing for %2$d credit.', 'You have reached your limit %1$s. Submit another listing for %2$d credits.', (int) $limit_overflow, 'wb-listora' ) ),
 								esc_html( $limit_period_label ),
 								(int) $limit_overflow
 							);
@@ -1006,7 +1012,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 						<?php
 						printf(
 							/* translators: %d: credits cost. */
-							esc_html__( 'Submit for %d credits', 'wb-listora' ),
+							esc_html( _n( 'Submit for %d credit', 'Submit for %d credits', (int) $limit_overflow, 'wb-listora' ) ),
 							(int) $limit_overflow
 						);
 						?>

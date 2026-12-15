@@ -192,12 +192,13 @@ class Listing_Limits {
 		$count      = self::get_user_count( $user_id );
 		$period_lbl = self::get_period_label();
 
-		// Admin chose to hard-block when the cap is reached — no credit override.
-		if ( 'block' === $behavior ) {
+		// Admin chose to hard-block when the cap is reached — no credit override. Paying past the cap
+		// needs credits members can see and buy; while they are hidden the cap holds (listings cost 0 then).
+		if ( 'block' === $behavior || ! wb_listora_should_show_member_credits() ) {
 
 			$message = sprintf(
 				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
-				__( 'You have reached your limit of %1$d listings %2$s.', 'wb-listora' ),
+				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
 				$limit,
 				$period_lbl
 			);
@@ -221,8 +222,8 @@ class Listing_Limits {
 		if ( $overflow_cost <= 0 ) {
 
 			$message = sprintf(
-				/* translators: 1: limit count, 2: period label. */
-				__( 'You have reached your limit of %1$d listings %2$s.', 'wb-listora' ),
+				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
+				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
 				$limit,
 				$period_lbl
 			);
@@ -263,7 +264,7 @@ class Listing_Limits {
 
 		$message = sprintf(
 			/* translators: 1: required credits, 2: current balance. */
-			__( 'You need %1$d credits to submit an additional listing (you have %2$d).', 'wb-listora' ),
+			_n( 'You need %1$d credit to submit an additional listing (you have %2$d).', 'You need %1$d credits to submit an additional listing (you have %2$d).', (int) $overflow_cost, 'wb-listora' ),
 			$overflow_cost,
 			$balance
 		);

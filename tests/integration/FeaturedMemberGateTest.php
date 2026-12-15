@@ -17,6 +17,8 @@ class FeaturedMemberGateTest extends WP_UnitTestCase {
 
 	public function set_up() {
 		parent::set_up();
+		// Members are charged only while they can see and buy credits (Pro supplies that on a real site).
+		add_filter( 'wb_listora_show_credits', '__return_true' );
 		$this->settings = get_option( 'wb_listora_settings', null );
 		$current        = is_array( $this->settings ) ? $this->settings : array();
 		update_option( 'wb_listora_settings', array_merge( $current, array( 'featured_credit_cost' => 5 ) ) );
@@ -31,6 +33,7 @@ class FeaturedMemberGateTest extends WP_UnitTestCase {
 	}
 
 	public function tear_down() {
+		remove_filter( 'wb_listora_show_credits', '__return_true' );
 		if ( null === $this->settings ) {
 			delete_option( 'wb_listora_settings' );
 		} else {

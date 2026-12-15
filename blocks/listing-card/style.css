@@ -255,10 +255,24 @@
 	flex: 1;
 }
 
-/* Type badge */
-.listora-card__type {
-	font-size: 0.7rem;
+/* Type and category badges (cardBadge option) */
+.listora-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-1);
 	align-self: flex-start;
+	min-width: 0;
+}
+
+.listora-card__type,
+.listora-card__category {
+	font-size: 0.7rem;
+}
+
+.listora-card__category {
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 /* Title */
@@ -484,7 +498,8 @@
 	min-width: 0;
 }
 
-.listora-card--compact .listora-card__type {
+.listora-card--compact .listora-card__type,
+.listora-card--compact .listora-card__category {
 	font-size: 0.65rem;
 }
 

@@ -14,8 +14,7 @@ wp_enqueue_style( 'listora-base' );
 wp_enqueue_style( generate_block_asset_handle( 'listora/listing-card', 'style' ) );
 
 // Enqueue Leaflet assets for the map_location field picker.
-wp_enqueue_style( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.css', array(), '1.9.4' );
-wp_enqueue_script( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.js', array(), '1.9.4', true );
+\WBListora\Assets::enqueue_leaflet();
 
 // flatpickr gives the business_hours field a real click-to-pick time
 // picker; Firefox renders <input type="time"> as a bare numeric spinner.
@@ -164,46 +163,16 @@ $is_guest                 = ! is_user_logged_in();
 
 if ( $is_guest ) {
 	$wrapper_attrs = get_block_wrapper_attributes( array( 'class' => 'listora-block listora-submission listora-submission--login-required' ) );
-
-	$submission_current_permalink = (string) get_permalink();
-	$submission_login_url         = wp_login_url( $submission_current_permalink );
-	// Always render Create Account, let WordPress show "Registration currently not allowed"
-	// on the destination page when users_can_register=0. Filter the URL
-	// so invite-only sites can swap or suppress it.
-	$submission_register_url = function_exists( 'wp_registration_url' ) ? wp_registration_url() : '/wp-login.php?action=register';
-
-	/**
-	 * Filters the "Create Account" URL surfaced on the submission block's
-	 * login-required prompt.
-	 *
-	 * Return an empty string to suppress the Create Account CTA entirely
-	 * (e.g. an invite-only directory).
-	 *
-	 * @since 1.0.5
-	 *
-	 * @param string $submission_register_url Resolved registration URL.
-	 * @param string $current_permalink       Permalink the user will return to after auth.
-	 */
-	$submission_register_url = apply_filters( 'wb_listora_submission_register_url', $submission_register_url, $submission_current_permalink );
 	?>
 	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
-		<div class="listora-submission__login-prompt">
-			<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-			</svg>
-			<h2><?php esc_html_e( 'Add Your Listing', 'wb-listora' ); ?></h2>
-			<p><?php esc_html_e( 'Please log in or create an account to submit a listing.', 'wb-listora' ); ?></p>
-			<div class="listora-submission__login-buttons">
-				<a href="<?php echo esc_url( $submission_login_url ); ?>" class="listora-btn listora-btn--primary">
-					<?php esc_html_e( 'Log In', 'wb-listora' ); ?>
-				</a>
-				<?php if ( $submission_register_url ) : ?>
-				<a href="<?php echo esc_url( $submission_register_url ); ?>" class="listora-btn listora-btn--secondary">
-					<?php esc_html_e( 'Create Account', 'wb-listora' ); ?>
-				</a>
-				<?php endif; ?>
-			</div>
-		</div>
+		<?php
+		wb_listora_render_login_prompt(
+			array(
+				'title'       => __( 'Add Your Listing', 'wb-listora' ),
+				'description' => __( 'Log in to add your listing and manage it from your dashboard.', 'wb-listora' ),
+			)
+		);
+		?>
 	</div>
 	<?php
 	return;
@@ -503,7 +472,13 @@ if (
 	// MAJOR units, so it is comparable with $credit_default_cost below and reads
 	// as credits rather than the ledger's minor units.
 	$credit_balance      = wb_listora_credit_balance( get_current_user_id() );
-	$credit_default_cost = (int) wb_listora_get_setting( 'default_listing_credit_cost', 0 );
+	// What submitting this form charges, by the save routes' rule: a new listing pays the member's
+	// cost, a saved draft pays when submitted, and editing a listing already submitted is free.
+	if ( ! $is_edit_mode ) {
+		$credit_default_cost = wb_listora_member_listing_cost( get_current_user_id(), 1 );
+	} elseif ( 'draft' === get_post_status( $edit_listing_id ) ) {
+		$credit_default_cost = wb_listora_listing_submission_cost( $edit_listing_id );
+	}
 	$credit_purchase_url = function_exists( 'wb_listora_get_credits_purchase_url' )
 		? wb_listora_get_credits_purchase_url()
 		: '';

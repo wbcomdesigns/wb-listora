@@ -3,7 +3,7 @@
  * Plugin Name: WB Listora
  * Plugin URI:  https://wbcomdesigns.com/downloads/listora/
  * Description: The complete WordPress directory plugin. Create any type of listing directory - business, restaurant, hotel, real estate, jobs, events, and more.
- * Version:     2.1.3
+ * Version:     2.1.4
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Author:      Wbcom Designs
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'WB_LISTORA_VERSION', '2.1.3' );
+define( 'WB_LISTORA_VERSION', '2.1.4' );
 define( 'WB_LISTORA_DB_VERSION', '1.9.1.24' );
 define( 'WB_LISTORA_PLUGIN_FILE', __FILE__ );
 define( 'WB_LISTORA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -718,6 +718,7 @@ function wb_listora_near_me_radius_options() {
 function wb_listora_get_default_settings() {
 	return array(
 		'per_page'                       => 20,
+		// Unused: the Search block's own Default sort decides. Kept so code reading it keeps working.
 		'default_sort'                   => 'featured',
 		'default_country'                => '',
 		'default_city'                   => '',
@@ -822,6 +823,7 @@ function wb_listora_get_default_settings() {
 		// minimum 20-character reviews to filter spam, NOT auto-approved
 		// (admin reviews everything in Listora → Reviews).
 		'reviews'                        => array(
+			// Unused: one review per member per listing is always enforced (Reviews_Controller). Kept for readers.
 			'one_per_listing' => true,
 			'allow_reply'     => true,
 			'min_length'      => 20,
@@ -1127,6 +1129,11 @@ add_filter(
  * @return int
  */
 function wb_listora_member_listing_cost( $user_id, $extra = 0 ) {
+	// Members are never charged credits they cannot see or buy (Pro off, monetization off, no store).
+	if ( ! wb_listora_should_show_member_credits() ) {
+		return 0;
+	}
+
 	$user_id = (int) $user_id;
 	if ( $user_id > 0 && 'credits' === \WBListora\Core\Listing_Limits::get_beyond_limit_behavior() ) {
 		$cap   = \WBListora\Core\Listing_Limits::get_user_limit( $user_id );

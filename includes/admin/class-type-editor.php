@@ -281,7 +281,7 @@ class Type_Editor {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display flags from our own redirect.
 		if ( isset( $_GET['type_deleted'] ) ) {
 			$moved = isset( $_GET['moved'] ) ? absint( $_GET['moved'] ) : 0;
-			/* translators: %d: listings moved. */
+			/* translators: %d: number of listings moved to another type. */
 			$text = $moved ? sprintf( _n( 'Type deleted. %d listing was moved to the type you chose.', 'Type deleted. %d listings were moved to the type you chose.', $moved, 'wb-listora' ), $moved ) : __( 'Type deleted.', 'wb-listora' );
 			echo '<div class="notice notice-success listora-notice is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
 		} elseif ( isset( $_GET['type_error'] ) ) {

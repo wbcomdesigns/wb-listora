@@ -18,29 +18,6 @@
 	display: block;
 }
 
-.listora-dashboard__login-prompt {
-	text-align: center;
-	padding: var(--listora-space-12);
-	background: var(--listora-bg-elevated);
-	border: var(--listora-card-border);
-	border-radius: var(--listora-radius-xl);
-	animation: listora-fadeInScale 0.4s ease;
-}
-
-.listora-dashboard__login-prompt svg {
-	color: var(--listora-fg-faint);
-	margin-block-end: var(--listora-space-4);
-}
-
-.listora-dashboard__login-prompt h2 {
-	margin: 0 0 0.5rem;
-}
-
-.listora-dashboard__login-prompt p {
-	color: var(--listora-fg-muted);
-	margin: 0 0 var(--listora-space-4);
-}
-
 /* ─── Sidebar ─── */
 
 .listora-dashboard__sidebar {
@@ -1029,7 +1006,16 @@
 	.listora-dashboard__header-actions > :first-child {
 		flex-basis: 100%;
 	}
+}
 
+/* A phone shows the header actions only where adding is the task; other tabs start with their content. */
+@media (max-width: 480px) {
+	.listora-dashboard__header-actions.is-off-task {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
 	/* A label too long to sit beside its icon moves under it and keeps whole words. */
 	.listora-dashboard__stat {
 		flex-wrap: wrap;

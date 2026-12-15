@@ -22,9 +22,10 @@
 	color: var(--listora-fg-faint);
 }
 
-.listora-detail__breadcrumb li + li::before {
+.listora-detail__breadcrumb li:not(:last-child)::after {
+	/* Inside the item before it, so a wrapped line never starts with the separator. */
 	content: '›';
-	margin-inline-end: 0.3em;
+	margin-inline-start: 0.3em;
 }
 
 .listora-detail__breadcrumb a {
@@ -584,6 +585,30 @@
 	display: none;
 }
 
+/* A phone keeps the tabs on one row that scrolls sideways; a fade marks the edge where more
+   tabs are hidden (has-more-left / has-more-right, set by the store). */
+@media (max-width: 480px) {
+	.listora-detail__tabs {
+		flex-wrap: nowrap;
+	}
+
+	.listora-detail__tabs .listora-detail__tab {
+		flex: none;
+	}
+
+	.listora-detail__tabs.has-more-right {
+		mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+	}
+
+	.listora-detail__tabs.has-more-left {
+		mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+	}
+
+	.listora-detail__tabs.has-more-left.has-more-right {
+		mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+	}
+}
+
 /* Specificity-boosted via descendant chain `.listora-detail__tabs
  * .listora-detail__tab` (0,2,0) so the tab pill styling wins against
  * any theme's compiled `.wp-element-button` rule (0,1,0). Explicit
@@ -701,7 +726,14 @@
 	gap: 0.4rem;
 }
 
-.listora-detail__features-list .listora-feature-badge {
+.listora-detail__features-list,
+.listora-detail__tags-list {
+	gap: var(--listora-space-2);
+}
+
+/* Features and Tags: one chip. */
+:is(.listora-detail__features-list, .listora-detail__tags-list) .listora-feature-badge {
+	min-height: 2rem;
 	font-size: var(--listora-text-size-sm);
 	padding: 0.3em 0.7em;
 }
@@ -1945,9 +1977,8 @@
    Tag chips under Features & Amenities. Each links into the directory's own
    `?tags=` filter, so a visitor can finally browse by a tag they can see.
 
-   The `.listora-tag-badge` chip itself lives in src/components/badge.css — the
-   listing-card block renders it too, and this sheet does not load on a grid.
-   Only the section layout is block-specific and stays here. */
+   They use the Features chip (.listora-feature-badge--link in src/components/badge.css),
+   so the panel shows one chip style. */
 
 .listora-detail__tags {
 	margin-block-start: var(--listora-space-6);
@@ -1956,7 +1987,6 @@
 .listora-detail__tags-list {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--listora-space-2);
 	margin-block-start: var(--listora-space-3);
 }
 

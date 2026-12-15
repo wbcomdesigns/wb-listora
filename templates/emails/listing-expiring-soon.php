@@ -29,7 +29,7 @@ $header_title = $is_urgent
 	? __( 'Your listing expires tomorrow', 'wb-listora' )
 	: sprintf(
 		/* translators: %d: number of days until expiration */
-		__( 'Your listing expires in %d days', 'wb-listora' ),
+		_n( 'Your listing expires in %d day', 'Your listing expires in %d days', (int) $days, 'wb-listora' ),
 		(int) $days
 	);
 $cta_color    = $is_urgent ? $colors['danger'] : $colors['primary'];
@@ -41,7 +41,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 		<p style="margin:0 0 1rem;font-size:1rem;color:<?php echo esc_attr( $colors['text'] ); ?>;">
 			<?php
 			printf(
-				/* translators: %s: author display name */
+				/* translators: %s: display name of the person the email is sent to. */
 				esc_html__( 'Hi %s,', 'wb-listora' ),
 				esc_html( $author_name )
 			);

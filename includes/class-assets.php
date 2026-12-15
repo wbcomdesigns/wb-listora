@@ -15,6 +15,46 @@ defined( 'ABSPATH' ) || exit;
 class Assets {
 
 	/**
+	 * Load Leaflet, once, with the wheel rule every Listora map shares.
+	 *
+	 * The one place Leaflet is registered: the directory map, listing map, Add
+	 * Listing picker and the wp-admin location field all call this, so they load
+	 * the same files and get map-wheel.js (plain wheel scrolls the page,
+	 * Ctrl/Cmd + wheel zooms).
+	 *
+	 * @since 2.1.4
+	 *
+	 * @param bool $cluster Also load the marker-cluster plugin.
+	 * @return void
+	 */
+	public static function enqueue_leaflet( bool $cluster = false ): void {
+		if ( ! wp_script_is( 'leaflet', 'registered' ) ) {
+			wp_register_style( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.css', array(), '1.9.4' );
+			wp_register_script( 'leaflet', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.js', array(), '1.9.4', true );
+			wp_register_script( 'listora-map-wheel', WB_LISTORA_PLUGIN_URL . 'assets/js/map-wheel.js', array( 'leaflet' ), WB_LISTORA_VERSION, true );
+			wp_localize_script(
+				'listora-map-wheel',
+				'listoraMapWheel',
+				array(
+					'mac'   => __( 'Use ⌘ + scroll to zoom the map', 'wb-listora' ),
+					'other' => __( 'Use Ctrl + scroll to zoom the map', 'wb-listora' ),
+				)
+			);
+			wp_register_style( 'leaflet-markercluster', WB_LISTORA_PLUGIN_URL . 'assets/vendor/MarkerCluster.css', array( 'leaflet' ), '1.5.3' );
+			wp_register_style( 'leaflet-markercluster-default', WB_LISTORA_PLUGIN_URL . 'assets/vendor/MarkerCluster.Default.css', array( 'leaflet-markercluster' ), '1.5.3' );
+			wp_register_script( 'leaflet-markercluster', WB_LISTORA_PLUGIN_URL . 'assets/vendor/leaflet.markercluster.js', array( 'leaflet' ), '1.5.3', true );
+		}
+
+		wp_enqueue_style( 'leaflet' );
+		wp_enqueue_script( 'leaflet' );
+		wp_enqueue_script( 'listora-map-wheel' );
+		if ( $cluster ) {
+			wp_enqueue_style( 'leaflet-markercluster-default' );
+			wp_enqueue_script( 'leaflet-markercluster' );
+		}
+	}
+
+	/**
 	 * Enqueue frontend assets.
 	 * Block-specific assets are loaded via block.json — this handles shared assets only.
 	 */
@@ -218,7 +258,7 @@ class Assets {
 
 		// i18n strings for JS — delivered via a lightweight classic script shim
 		// because wp_localize_script does not work with script module handles.
-		wp_register_script( 'listora-i18n', false, array(), WB_LISTORA_VERSION, true );
+		wp_register_script( 'listora-i18n', false, array( wb_listora_enqueue_plural_script() ), WB_LISTORA_VERSION, true );
 		wp_enqueue_script( 'listora-i18n' );
 		wp_localize_script(
 			'listora-i18n',
@@ -242,8 +282,18 @@ class Assets {
 				'details'                    => __( 'Details', 'wb-listora' ),
 				'yes'                        => __( 'Yes', 'wb-listora' ),
 				'selectOptionError'          => __( 'Please choose an option to continue.', 'wb-listora' ),
-				'result'                     => __( 'result', 'wb-listora' ),
-				'results'                    => __( 'results', 'wb-listora' ),
+				// Counted strings: forms per plural index, picked by tn().
+				/* translators: %s: number of results */
+				'resultCount'                => wb_listora_js_plural( _n_noop( '%s result', '%s results', 'wb-listora' ) ),
+				/* translators: 1: first result number, 2: last result number, 3: total results */
+				'gridShowing'                => wb_listora_js_plural( _n_noop( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ) ),
+				'duplicateNoDetails'         => __( 'This title looks like a listing that already exists. Change the title and try again.', 'wb-listora' ),
+				'duplicateConfirm'           => __( 'Please confirm this is not a duplicate.', 'wb-listora' ),
+				'duplicateExplain'           => __( 'Please explain how your business is different (at least 20 characters).', 'wb-listora' ),
+				'duplicateIntro'             => __( 'These existing listings look similar to what you entered. Please review them before submitting.', 'wb-listora' ),
+				'creditNoun'                 => wb_listora_js_plural( _n_noop( 'credit', 'credits', 'wb-listora' ) ),
+				/* translators: %s: number of similar listings not shown */
+				'similarMore'                => wb_listora_js_plural( _n_noop( '+ %s more similar listing not shown.', '+ %s more similar listings not shown.', 'wb-listora' ) ),
 				'searchError'                => __( 'Search failed. Please try again.', 'wb-listora' ),
 				'geoNotSupported'            => __( 'Geolocation is not supported by your browser.', 'wb-listora' ),
 				// Address search on the location picker.
@@ -351,6 +401,9 @@ class Assets {
 				'jsRedirecting'              => __( 'Redirecting...', 'wb-listora' ),
 				'jsSaving'                   => __( 'Saving...', 'wb-listora' ),
 				'jsSaveDraft'                => __( 'Save Draft', 'wb-listora' ),
+				'jsSubcategory'              => __( 'Subcategory', 'wb-listora' ),
+				/* translators: %s: parent category name, e.g. Restaurants. */
+				'jsCategoryAllOf'            => __( 'All of %s', 'wb-listora' ),
 				'jsDraftNotSaved'            => __( 'Your draft could not be saved. Please try again.', 'wb-listora' ),
 				'jsDraftSaved'               => __( 'Draft saved', 'wb-listora' ),
 				'jsResumeDraftMessage'       => __( 'You have an unfinished listing draft. Resume it, or start a new one?', 'wb-listora' ),
@@ -376,19 +429,21 @@ class Assets {
 				/* translators: %s: email address the verification link was sent to. */
 				'jsVerifySentTo'             => __( 'We sent a verification link to %s. Click the link in the email to publish your listing.', 'wb-listora' ),
 				/* translators: 1: credits required, 2: credits the member currently holds. */
-				'jsNeedCredits'              => __( 'You need %1$s credits to renew (you have %2$s).', 'wb-listora' ),
+				'jsNeedCredits'              => wb_listora_js_plural( _n_noop( 'You need %1$s credit to renew (you have %2$s).', 'You need %1$s credits to renew (you have %2$s).', 'wb-listora' ) ),
 				'jsBuyCredits'               => __( 'Buy credits', 'wb-listora' ),
 				'jsRenewDefaultPlan'         => __( 'Standard', 'wb-listora' ),
 				'jsRenewFree'                => __( 'Free', 'wb-listora' ),
 				/* translators: %s: number of credits */
-				'jsRenewCredits'             => __( '%s credits', 'wb-listora' ),
+				'jsRenewCredits'             => wb_listora_js_plural( _n_noop( '%s credit', '%s credits', 'wb-listora' ) ),
 				/* translators: %s: number of days */
-				'jsRenewDays'                => __( '%s days', 'wb-listora' ),
+				'jsRenewDays'                => wb_listora_js_plural( _n_noop( '%s day', '%s days', 'wb-listora' ) ),
+				'jsRenewLoadFailed'          => __( 'Could not load renewal pricing.', 'wb-listora' ),
+				'jsRenewFailed'              => __( 'Renewal failed. Try again.', 'wb-listora' ),
 				'jsRenewNoExpiry'            => __( 'No expiry', 'wb-listora' ),
 				/* translators: %s: expiry date */
 				'jsRenewedUntil'             => __( 'Renewed until %s', 'wb-listora' ),
 				/* translators: %d: seconds the member must wait before requesting another email. */
-				'jsResendWait'               => __( 'Please wait %d seconds before requesting another email.', 'wb-listora' ),
+				'jsResendWait'               => wb_listora_js_plural( _n_noop( 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', 'wb-listora' ) ),
 				// LISTING report reasons only. Reviews have their own enum in
 				// wb_listora_get_review_report_reasons() (a review cannot be "permanently
 				// closed" or a "duplicate listing"), which the review modal reads directly.
@@ -426,9 +481,9 @@ class Assets {
 				// N images from the media library cannot bypass it.
 				'maxGalleryImages'           => max( 1, (int) wb_listora_get_setting( 'max_gallery_images', 20 ) ),
 				/* translators: %d: maximum number of gallery images */
-				'galleryLimitReached'        => __( 'You can upload a maximum of %d gallery images.', 'wb-listora' ),
+				'galleryLimitReached'        => wb_listora_js_plural( _n_noop( 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', 'wb-listora' ) ),
 				/* translators: 1: images that can still be added, 2: images selected */
-				'galleryLimitWouldExceed'    => __( 'You can add %1$d more image(s). You selected %2$d.', 'wb-listora' ),
+				'galleryLimitWouldExceed'    => wb_listora_js_plural( _n_noop( 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', 'wb-listora' ) ),
 				'removeGalleryImage'         => __( 'Remove gallery image', 'wb-listora' ),
 				'uploadPrompt'               => __( 'Click to upload or drag & drop', 'wb-listora' ),
 				/* translators: %s: the server's upload limit, e.g. "64 MB" */
@@ -618,8 +673,9 @@ class Assets {
 				if ( 'listora-components' !== $handle ) {
 					return $tag;
 				}
-				$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) );
+				$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 				return sprintf(
+					// gate-ok: a linked stylesheet can only join a cascade layer through @import; this wraps an enqueued file, it adds no CSS.
 					'<style id="listora-components-css" media="%1$s">@import url("%2$s") layer(listora-primitives);</style>' . "\n",
 					esc_attr( $media ? $media : 'all' ),
 					$url

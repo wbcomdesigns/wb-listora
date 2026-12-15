@@ -92,7 +92,7 @@ body.wp-theme-buddyx-pro .entry-content .listora-page--booking {
 }
 
 /* Controls that drew their own pill follow the button corner. Chips and badges stay pills. */
-html:root :is(.listora-quick-view-btn, .listora-compare-btn, .listora-needs__pill, .listora-detail__tab, .listora-detail__tabs, .listora-analytics-detail__period-btn) {
+html:root :is(.listora-quick-view-btn, .listora-compare-btn, .listora-detail__tab, .listora-detail__tabs, .listora-analytics-detail__period-btn) {
 	border-radius: var(--listora-button-radius);
 }
 

@@ -261,7 +261,7 @@
 				var more       = document.createElement( 'button' );
 				more.type      = 'button';
 				more.className = 'listora-icon-picker__more';
-				more.textContent = 'Show more (' + ( filtered.length - limit ) + ' remaining)';
+				more.textContent = window.wbListoraPlural.pick( window.listoraTaxonomyFieldsI18n.showMore, filtered.length - limit ).replace( '%s', filtered.length - limit );
 				$grid.append( more );
 			}
 		}

@@ -422,7 +422,7 @@ class Expiration_Cron {
 			wb_listora_log(
 				sprintf(
 					/* translators: 1: number of deleted rows, 2: retention days */
-					__( 'Pruned %1$d analytics records older than %2$d days.', 'wb-listora' ),
+					_n( 'Pruned %1$d analytics record older than %2$d days.', 'Pruned %1$d analytics records older than %2$d days.', (int) $deleted, 'wb-listora' ),
 					$deleted,
 					$retention
 				)

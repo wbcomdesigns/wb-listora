@@ -42,7 +42,7 @@ do_action( 'wb_listora_before_reviews', $view_data );
 				<?php wb_listora_render_stars( (float) $avg, 18 ); ?>
 			</div>
 			<span class="listora-reviews__total">
-				<?php /* translators: %s: number of reviews */ ?>
+				<?php /* translators: %s: number of reviews. */ ?>
 				<?php echo esc_html( sprintf( _n( '%s review', '%s reviews', $total, 'wb-listora' ), number_format_i18n( $total ) ) ); ?>
 			</span>
 		</div>

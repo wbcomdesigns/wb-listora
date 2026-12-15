@@ -126,7 +126,14 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 		<label for="listora-listings-status" class="listora-sr-only"><?php esc_html_e( 'Status', 'wb-listora' ); ?></label>
 		<select id="listora-listings-status" name="listings_status" class="listora-input listora-dashboard__filter-select" data-listora-listing-filter>
 			<option value=""><?php esc_html_e( 'All statuses', 'wb-listora' ); ?></option>
-			<?php foreach ( wb_listora_member_listing_statuses() as $listora_status_key ) : ?>
+			<?php
+			$listora_hide_payment = ! wb_listora_should_show_member_credits() && 'listora_payment' !== $listings_status;
+			foreach ( wb_listora_member_listing_statuses() as $listora_status_key ) :
+				// Awaiting Credits is a filter choice only where members can buy credits; the status itself stays counted and queried.
+				if ( $listora_hide_payment && 'listora_payment' === $listora_status_key ) {
+					continue;
+				}
+				?>
 			<option value="<?php echo esc_attr( $listora_status_key ); ?>" <?php selected( $listings_status, $listora_status_key ); ?>><?php echo esc_html( $status_map[ $listora_status_key ]['label'] ?? $listora_status_key ); ?></option>
 			<?php endforeach; ?>
 		</select>
@@ -258,7 +265,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							esc_html_e( 'Featured', 'wb-listora' );
 						} else {
 							printf(
-								/* translators: %s: date listing stays featured until */
+								/* translators: %s: date the listing stays featured until. */
 								esc_html__( 'Featured until %s', 'wb-listora' ),
 								esc_html( wb_listora_date_label( (int) $listora_featured_until, '' ) )
 							);
@@ -277,7 +284,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<span class="listora-dashboard__services-count">
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'wrench', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php
-						/* translators: %d: number of services on this listing */
+						/* translators: %d: number of services on this listing. */
 						printf( esc_html( _n( '%d service', '%d services', $dash_svc_count, 'wb-listora' ) ), (int) $dash_svc_count );
 						?>
 					</span>
@@ -303,7 +310,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'eye', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php
 						printf(
-							/* translators: %s: number of views on this listing */
+							/* translators: %s: number of views. */
 							esc_html( _n( '%s view', '%s views', $listora_view_count, 'wb-listora' ) ),
 							esc_html( number_format_i18n( $listora_view_count ) )
 						);
@@ -393,7 +400,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php
 						printf(
 							/* translators: 1: plan name, 2: plan cost in credits */
-							esc_html__( 'Plan: %1$s - costs %2$s credits to activate.', 'wb-listora' ),
+							esc_html( _n( 'Plan: %1$s - costs %2$s credit to activate.', 'Plan: %1$s - costs %2$s credits to activate.', wb_listora_plural_n( $pending_plan_cost ), 'wb-listora' ) ),
 							'<strong>' . esc_html( $pending_plan_name ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 							'<strong>' . esc_html( number_format_i18n( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 						);
@@ -439,7 +446,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						echo esc_html(
 							$credits_short > 0
 								/* translators: %s: credits needed */
-								? sprintf( __( 'Buy %s credits to resume', 'wb-listora' ), wb_listora_format_credits( $credits_short ) )
+								? sprintf( _n( 'Buy %s credit to resume', 'Buy %s credits to resume', wb_listora_plural_n( $credits_short ), 'wb-listora' ), wb_listora_format_credits( $credits_short ) )
 								: __( 'Buy credits', 'wb-listora' )
 						);
 						?>

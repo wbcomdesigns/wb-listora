@@ -1,0 +1,8 @@
+{"journey":"browse-and-favourite-a-listing","ran_at":"2026-12-15","env":{"site":"http://listora.local","theme":"reign-theme 8.1.3","free":"2.1.4","pro":"2.1.4","persona":"anonymous, journey_other (subscriber)"},"results":{
+"directory renders for anon with cards, pager, one row at 1440 and 390":{"result":"pass","evidence":"/listings/ 27 cards, .listora-pagination one row, icon prev/next, no horizontal scroll"},
+"keyword and facet narrowing":{"result":"pass","evidence":"REST search total 97 / restaurant 22 / hotel 20 / keyword bbq 3 / geo 5km 19; UI keyword zzzxqj shows empty card with Add a listing + Clear All Filters"},
+"anonymous Save prompts login":{"result":"pass","evidence":"click Save -> wp-login.php?redirect_to=<listing>"},
+"member Save then dashboard then Unsave":{"result":"pass","evidence":"POST favorites 201, badge Favorites 1 and 1 card, remove 200, badge 0 + empty state 'No saved listings'"},
+"detail page for 9 listing types, no raw IDs":{"result":"pass","evidence":"business, restaurant, hotel, real estate, job, place, education, healthcare, classified all 200 at 1440 and 390, tabs on one row, no raw ID text"},
+"compare 3 listings":{"result":"pass","evidence":"/compare-listings/?compare=8378,8366,8360 table 4 columns; one listing shows empty state"}},
+"proposed_checks":["Walk the grid Load More / infinite scroll with Pro infinite_scroll ON for duplicates"]}

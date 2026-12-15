@@ -119,7 +119,7 @@ class Services_Metabox {
 		// unseen before the owner's copy is fetched. The next save clears it.
 		$errors = (array) get_transient( 'wb_listora_svc_errors_' . $listing_id . '_' . get_current_user_id() );
 
-		// Translators: %d is the count of services attached to this listing.
+		/* translators: %d: number of services on this listing. */
 		$count_text = sprintf( _n( '%d service', '%d services', count( $services ), 'wb-listora' ), count( $services ) );
 
 		?>

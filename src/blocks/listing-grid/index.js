@@ -69,9 +69,20 @@ registerBlockType( metadata.name, {
 							options={ [
 								{ label: __( 'Standard', 'wb-listora' ), value: 'standard' },
 								{ label: __( 'Compact', 'wb-listora' ), value: 'compact' },
-								{ label: __( 'Overlay', 'wb-listora' ), value: 'overlay' },
+								{ label: __( 'Horizontal', 'wb-listora' ), value: 'horizontal' },
 							] }
 							onChange={ ( cardLayout ) => setAttributes( { cardLayout } ) }
+						/>
+						<SelectControl
+							label={ __( 'Card badge', 'wb-listora' ) }
+							help={ __( 'What the badge on each card names.', 'wb-listora' ) }
+							value={ attributes.cardBadge }
+							options={ [
+								{ label: __( 'Listing type', 'wb-listora' ), value: 'type' },
+								{ label: __( 'Category', 'wb-listora' ), value: 'category' },
+								{ label: __( 'Type and category', 'wb-listora' ), value: 'both' },
+							] }
+							onChange={ ( cardBadge ) => setAttributes( { cardBadge } ) }
 						/>
 					</PanelBody>
 					<PanelBody title={ __( 'Display', 'wb-listora' ) } initialOpen={ false }>

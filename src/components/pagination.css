@@ -1,52 +1,106 @@
 /**
  * WB Listora — .listora-pagination primitive
  *
- * Markup comes from wb_listora_render_pagination(): Previous, numbered pages,
- * Next and a status line. Every server-rendered pager on the frontend (member
- * dashboard, Needs, SEO pages, BuddyPress profile tabs, the no-JS fallback of
- * infinite scroll) prints it, so it lives here rather than in one block.
+ * One pager look for every surface: the directory grid (templates/blocks/listing-grid/pagination.php)
+ * and every server pager from wb_listora_render_pagination() (member dashboard, Needs, SEO pages,
+ * BuddyPress profile tabs, the no-JS fallback of infinite scroll). Square page numbers, a filled
+ * current page, icon-only Previous / Next, and the "Page X of Y" status on its own line underneath
+ * so the row does not wrap on a phone (see the 480px rule).
  */
 
 .listora-pagination {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--listora-space-4);
-	margin-block-start: var(--listora-space-5);
 	flex-wrap: wrap;
+	gap: var(--listora-space-2) var(--listora-space-1);
+	margin-block-start: var(--listora-space-5);
 }
 
 .listora-pagination__pages {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--listora-space-1);
 	flex-wrap: wrap;
-}
-
-.listora-pagination__page {
-	min-width: var(--listora-tap-target, 40px);
 	justify-content: center;
+	gap: var(--listora-space-1);
 }
 
-.listora-pagination__gap {
-	padding-inline: 0.25rem;
-	color: var(--listora-fg-faint);
-}
-
-.listora-pagination__status {
+/* Doubled class: beats theme button and link rules without !important. */
+.listora-pagination__page.listora-pagination__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+	padding: 0 0.6rem;
+	background: transparent;
+	color: var(--listora-fg-default);
+	border: 1px solid var(--listora-border-subtle);
+	border-radius: var(--listora-radius-md, 8px);
 	font-size: var(--listora-text-size-sm);
-	color: var(--listora-fg-muted);
-	white-space: nowrap;
+	font-weight: var(--listora-weight-medium);
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+	text-shadow: none;
+	cursor: pointer;
+	transition: background var(--listora-transition-fast), border-color var(--listora-transition-fast), color var(--listora-transition-fast);
 }
 
-.listora-pagination [aria-disabled="true"] {
-	opacity: 0.5;
-	pointer-events: none;
+.listora-pagination__page.listora-pagination__page:hover {
+	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-text);
+}
+
+.listora-pagination__page.listora-pagination__page.is-current {
+	background: var(--listora-primary-fill, var(--listora-primary));
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-fg);
+	font-weight: var(--listora-weight-semibold);
 	cursor: default;
 }
 
+.listora-pagination__prev,
+.listora-pagination__next {
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+}
+
+.listora-pagination__prev svg,
+.listora-pagination__next svg {
+	flex-shrink: 0;
+}
+
+.listora-pagination__gap {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: 0.25rem;
+	color: var(--listora-fg-muted);
+}
+
+/* Its own line under the row. */
+.listora-pagination__status {
+	flex-basis: 100%;
+	order: 1;
+	text-align: center;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+/* A phone shows Previous, the pages either side of the current one, and Next; the status
+   line says where you are. Every page is still a link on wider screens and without CSS. */
 @media (max-width: 480px) {
-	.listora-pagination {
-		gap: var(--listora-space-2);
+	.listora-pagination__page.is-far,
+	.listora-pagination__gap {
+		display: none;
 	}
+}
+
+.listora-pagination [aria-disabled="true"],
+.listora-pagination button:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: default;
 }

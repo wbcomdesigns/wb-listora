@@ -490,7 +490,7 @@ class Privacy_Exporter {
 		}
 
 		if ( '' === (string) $title ) {
-			/* translators: %d: listing ID. */
+			/* translators: %d: listing ID, shown when a listing has no title. */
 			$title = sprintf( __( 'Listing #%d', 'wb-listora' ), $listing_id );
 		}
 

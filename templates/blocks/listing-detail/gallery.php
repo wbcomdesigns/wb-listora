@@ -71,7 +71,7 @@ do_action( 'wb_listora_before_detail_gallery', $view_data );
 			if ( '' === trim( $gallery_main_alt ) ) {
 				$gallery_main_alt = '' !== trim( (string) $post->post_title )
 					? $post->post_title
-					/* translators: %d: listing ID, used as an alt-text fallback for an untitled listing */
+					/* translators: %d: listing ID, shown when a listing has no title. */
 					: sprintf( __( 'Listing #%d', 'wb-listora' ), (int) $post_id );
 			}
 			?>
@@ -160,7 +160,7 @@ do_action( 'wb_listora_before_detail_gallery', $view_data );
 		// untitled listing renders "Listing #ID photo N", never " photo N".
 		$gallery_alt_title = '' !== trim( (string) $post->post_title )
 			? $post->post_title
-			/* translators: %d: listing ID, used as an alt-text fallback for an untitled listing */
+			/* translators: %d: listing ID, shown when a listing has no title. */
 			: sprintf( __( 'Listing #%d', 'wb-listora' ), (int) $post_id );
 		?>
 		<?php

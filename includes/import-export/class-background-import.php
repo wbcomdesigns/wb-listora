@@ -326,7 +326,7 @@ class Background_Import {
 						$run_id,
 						sprintf(
 							/* translators: %d: number of failed attempts at the same import chunk. */
-							__( 'Import failed after %d attempts at the same chunk.', 'wb-listora' ),
+							_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', (int) $retries, 'wb-listora' ),
 							$retries
 						)
 					);

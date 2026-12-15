@@ -9,7 +9,7 @@
 import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
 import { t } from '../../utils/i18n.js';
-import { captchaFields } from '../../utils/captcha.js';
+import { captchaFields, resetCaptcha } from '../../utils/captcha.js';
 import {
 	abortableApiFetch,
 	isAbortError,
@@ -124,6 +124,7 @@ store( 'listora/directory', {
 				}, 2000 );
 
 			} catch ( error ) {
+				resetCaptcha( form );
 				const errMsg = isAbortError( error )
 					? NETWORK_SLOW_MESSAGE
 					: ( error.message || 'Failed to submit review.' );

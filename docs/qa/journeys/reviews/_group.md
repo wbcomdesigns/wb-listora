@@ -68,7 +68,7 @@ Not covered here: the rest of the listing page (`listing-detail`), cards and gri
 | Listing type Moderation (`global` / manual / auto) | 3 | review is unaffected; LISTING status on submit (see `reviews-and-moderation-switches-take-effect`) |
 | `wb_listora_settings['reviews']['min_length']` | 0, 1, N | textarea `required`/`minlength`, placeholder text, REST 400 |
 | `...['auto_approve']` | on / off | 201 `approved` + page reload vs `pending` + "Awaiting approval" |
-| `...['one_per_listing']` | on / off | 409 `listora_already_reviewed` vs 201; Write button visibility |
+| `...['one_per_listing']` | ignored (no switch) | a second review by the same member is always 409 `listora_already_reviewed` |
 | `...['allow_reply']` | on / off | Reply UI on dashboard tab and block, `403 listora_replies_disabled` |
 | `wb_listora_dashboard_per_page` filter | int | dashboard pagers |
 | `wb_listora_detail_reviews_limit` filter (default 20) | int | number of reviews on surface 1 |
@@ -78,7 +78,7 @@ Not covered here: the rest of the listing page (`listing-detail`), cards and gri
 - `wp eval-file $WP_PATH/wp-content/plugins/wb-listora/docs/qa/fixtures/2.0-fixtures.php seed` creates the {listing} with `review_published` and `review_pending`; run `clean` afterwards.
 - Seed extra QA rows with titles `QA-J1 <status>`; remove with `DELETE FROM ${PREFIX}listora_reviews WHERE title LIKE 'QA-J1 %'` then `Listing_Data::recompute_rating_aggregate( LISTING_ID )`.
 - Flush the object cache before reading dashboard counts (`wp cache flush`). One browser context per persona (autologin is ignored while a session cookie exists).
-- Restore afterwards: `reviews.min_length=20`, `auto_approve=false`, `one_per_listing`, `allow_reply`, the type Reviews/Moderation selects, the Features switch, any block, any edited review `user_id`.
+- Restore afterwards: `reviews.min_length=20`, `auto_approve=false`, `allow_reply`, the type Reviews/Moderation selects, the Features switch, any block, any edited review `user_id`.
 
 ## Run order
 1. `reviews/write-and-reply-to-a-review.md` - browser, critical: write, approve, vote, reply, edit, criteria, scale.

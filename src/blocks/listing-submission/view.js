@@ -8,14 +8,14 @@
 
 import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
-import { t, tf } from '../../utils/i18n.js';
+import { t, tf, tn } from '../../utils/i18n.js';
 import { initMapPickers } from '../../utils/map-picker.js';
 import {
 	initBusinessHoursBuilder,
 	initBusinessHoursPickers,
 	renumberHoursRanges,
 } from '../../utils/business-hours-builder.js';
-import { captchaFields } from '../../utils/captcha.js';
+import { captchaFields, resetCaptcha } from '../../utils/captcha.js';
 import {
 	abortableApiFetch,
 	abortableFetch,
@@ -219,6 +219,7 @@ store( 'listora/directory', {
 					// Placeholder-only while the fetch is in flight — do not
 					// block Continue on a control that has not loaded yet.
 					syncCategoryApplicability();
+					setUpCategoryPicker( categorySelect );
 
 					abortableApiFetch( {
 						path: `/listora/v1/listing-types/${ slug }/categories`,
@@ -246,6 +247,7 @@ store( 'listora/directory', {
 							// error — hide the field rather than demanding a
 							// choice that does not exist.
 							syncCategoryApplicability();
+							setUpCategoryPicker( categorySelect );
 						} )
 						.catch( () => {
 							// Silently fail — user can still pick a type
@@ -385,6 +387,8 @@ store( 'listora/directory', {
 					successDiv.hidden = false;
 				}
 			} catch ( error ) {
+				// The refused request used the single-use token; the retry needs a new one.
+				resetCaptcha( formEl );
 				// Detect duplicate-detected response (HTTP 409 with code "listora_duplicate_detected").
 				const isDuplicate =
 					error?.code === 'listora_duplicate_detected' ||
@@ -983,10 +987,7 @@ function applyPickedAttachments( target, picked ) {
 	const remaining = galleryRoom();
 
 	if ( remaining === 0 ) {
-		const msg = (
-			( window.listoraI18n && window.listoraI18n.galleryLimitReached ) ||
-			'You can upload a maximum of %d gallery images.'
-		).replace( '%d', String( maxGallery ) );
+		const msg = tn( 'galleryLimitReached', 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', maxGallery, maxGallery );
 		if ( window.listoraToast ) {
 			window.listoraToast( msg, 'error' );
 		} else {
@@ -996,12 +997,7 @@ function applyPickedAttachments( target, picked ) {
 	}
 
 	if ( picked.length > remaining ) {
-		const tpl =
-			( window.listoraI18n && window.listoraI18n.galleryLimitWouldExceed ) ||
-			'You can add %1$d more image(s). You selected %2$d.';
-		const msg = tpl
-			.replace( '%1$d', String( remaining ) )
-			.replace( '%2$d', String( picked.length ) );
+		const msg = tn( 'galleryLimitWouldExceed', 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', remaining, remaining, picked.length );
 		if ( window.listoraToast ) {
 			window.listoraToast( msg, 'error' );
 		} else {
@@ -1165,12 +1161,7 @@ function openRestUploader( target ) {
 			const room = galleryRoom();
 			if ( queue.length > room ) {
 				refused.push(
-					(
-						window.listoraI18n?.galleryLimitWouldExceed ||
-						'You can add %1$d more image(s). You selected %2$d.'
-					)
-						.replace( '%1$d', String( room ) )
-						.replace( '%2$d', String( queue.length ) )
+					tn( 'galleryLimitWouldExceed', 'You can add %1$d more image. You selected %2$d.', 'You can add %1$d more images. You selected %2$d.', room, room, queue.length )
 				);
 				queue = queue.slice( 0, room );
 			}
@@ -1649,14 +1640,13 @@ function updateNavButtons( form, idx, total ) {
 }
 
 /**
- * Pluralize a translatable word client-side.
+ * "credit" or "credits" in the site language, for the banner's trailing noun.
  *
- * Keeps the banner readable when the amount flips between 1 and N; mirrors
- * the server-side _n() call. English-only fallback — translations are applied
- * to the surrounding PHP-rendered labels, not these inline nouns.
+ * @param {number} count Credits.
+ * @return {string} The noun.
  */
 function pluralizeCredits( count ) {
-	return count === 1 ? 'credit' : 'credits';
+	return tn( 'creditNoun', 'credit', 'credits', count );
 }
 
 /**
@@ -1953,6 +1943,111 @@ if ( document.readyState === 'loading' ) {
 	document.addEventListener( 'DOMContentLoaded', initTagChips );
 } else {
 	initTagChips();
+}
+
+/**
+ * Parent first, then a child of it, over the one `category` select.
+ *
+ * A long tree in one select was hard to scan and members filed listings under a
+ * parent. The `category` select stays the field the server, the conditional
+ * fields and edit mode read: a "Category" select of top-level terms is added in
+ * front of it, and it is narrowed to the chosen parent and its children, with
+ * the parent itself pre-selected. A flat list is left as it is.
+ *
+ * @param {HTMLSelectElement|null} select The form's `category` select.
+ */
+function setUpCategoryPicker( select ) {
+	const field = select?.closest( '.listora-submission__field' );
+	if ( ! field ) {
+		return;
+	}
+	const label = field.querySelector( 'label[for]' );
+	let parentSelect = field.querySelector( '.listora-submission__category-parent' );
+
+	// The full list, parents before children with depth, as the server or REST sent it.
+	const all = Array.from( select.options )
+		.slice( 1 )
+		.map( ( o ) => ( { value: o.value, name: o.textContent.trim(), depth: Number( o.dataset.depth ) || 0 } ) );
+	const groups = [];
+	all.forEach( ( cat ) => {
+		if ( 0 === cat.depth || ! groups.length ) {
+			groups.push( { parent: cat, items: [ cat ] } );
+		} else {
+			groups[ groups.length - 1 ].items.push( cat );
+		}
+	} );
+
+	if ( ! all.some( ( cat ) => cat.depth > 0 ) ) {
+		if ( parentSelect ) {
+			parentSelect.remove();
+			select.hidden = false;
+			select.removeAttribute( 'aria-label' );
+			if ( label ) {
+				label.htmlFor = select.id;
+			}
+		}
+		return;
+	}
+
+	const placeholder = select.options[ 0 ];
+	const required = select.required;
+	const chosen = select.value;
+
+	if ( ! parentSelect ) {
+		parentSelect = document.createElement( 'select' );
+		parentSelect.className = 'listora-input listora-select listora-submission__category-parent';
+		parentSelect.id = select.id + '-parent';
+		select.before( parentSelect );
+		parentSelect.addEventListener( 'change', () => {
+			fill( groups.find( ( g ) => g.parent.value === parentSelect.value ) );
+			select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		} );
+	}
+	if ( label ) {
+		label.htmlFor = parentSelect.id;
+	}
+	select.setAttribute( 'aria-label', t( 'jsSubcategory', 'Subcategory' ) );
+	parentSelect.required = required;
+	// The parent select is what the member fills; the narrowed one always holds a value once it shows.
+	select.required = false;
+
+	parentSelect.replaceChildren( new Option( placeholder.textContent, '' ) );
+	groups.forEach( ( g ) => parentSelect.append( new Option( g.parent.name, g.parent.value ) ) );
+
+	function fill( group ) {
+		select.replaceChildren( placeholder );
+		if ( ! group ) {
+			select.value = '';
+			select.hidden = true;
+			return;
+		}
+		group.items.forEach( ( cat ) => {
+			const text = 0 === cat.depth ? tf( 'jsCategoryAllOf', 'All of %s', cat.name ) : '\u00a0\u00a0'.repeat( cat.depth - 1 ) + cat.name;
+			const option = new Option( text, cat.value );
+			option.dataset.depth = String( cat.depth );
+			option.dataset.name = cat.name;
+			select.append( option );
+		} );
+		select.value = group.parent.value;
+		select.hidden = 1 === group.items.length;
+	}
+
+	const current = groups.find( ( g ) => g.items.some( ( cat ) => cat.value === chosen ) );
+	parentSelect.value = current ? current.parent.value : '';
+	fill( current );
+	if ( current ) {
+		select.value = chosen;
+	}
+}
+
+function initCategoryPickers() {
+	document.querySelectorAll( '.listora-submission__form [name="category"]' ).forEach( setUpCategoryPicker );
+}
+
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', initCategoryPickers );
+} else {
+	initCategoryPickers();
 }
 
 /**
@@ -2471,7 +2566,8 @@ function buildPreviewCard( formEl, i18n ) {
 	}
 
 	const categoryEl = formEl.querySelector( '[name="category"] option:checked' );
-	const category = categoryEl && categoryEl.value ? categoryEl.textContent.trim() : '';
+	// dataset.name: the picker labels a parent "All of …" in the narrowed list.
+	const category = categoryEl && categoryEl.value ? ( categoryEl.dataset.name || categoryEl.textContent.trim() ) : '';
 	if ( category ) {
 		const meta = document.createElement( 'div' );
 		meta.className = 'listora-card__meta';
@@ -3776,7 +3872,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 		if ( errorDiv ) {
 			errorDiv.hidden = false;
 			const p = errorDiv.querySelector( 'p' );
-			if ( p ) p.textContent = 'Potential duplicate listing(s) found, but no details available. Please change your title and try again.';
+			if ( p ) p.textContent = t( 'duplicateNoDetails', 'This title looks like a listing that already exists. Change the title and try again.' );
 		}
 		return;
 	}
@@ -3796,7 +3892,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 
 	const intro = document.createElement( 'p' );
 	intro.className = 'listora-submission__duplicate-review-intro';
-	intro.textContent = 'These existing listings look similar to what you entered. Please review them before submitting.';
+	intro.textContent = t( 'duplicateIntro', 'These existing listings look similar to what you entered. Please review them before submitting.' );
 	panel.appendChild( intro );
 
 	const list = document.createElement( 'ul' );
@@ -3809,7 +3905,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	if ( overflow > 0 ) {
 		const more = document.createElement( 'p' );
 		more.className = 'listora-submission__duplicate-more';
-		more.textContent = '+ ' + overflow + ' more similar listing' + ( overflow === 1 ? '' : 's' ) + ' not shown.';
+		more.textContent = tn( 'similarMore', '+ %s more similar listing not shown.', '+ %s more similar listings not shown.', overflow, overflow );
 		panel.appendChild( more );
 	}
 
@@ -4060,7 +4156,7 @@ function submitAnywayImpl( form ) {
 
 	if ( ! confirmCheckbox || ! confirmCheckbox.checked ) {
 		valid = false;
-		messages.push( 'Please confirm this is not a duplicate.' );
+		messages.push( t( 'duplicateConfirm', 'Please confirm this is not a duplicate.' ) );
 		if ( confirmCheckbox ) {
 			confirmCheckbox.closest( '.listora-submission__field' )?.classList.add( 'listora-submission__field--error' );
 		}
@@ -4069,7 +4165,7 @@ function submitAnywayImpl( form ) {
 	const explanation = explanationField ? explanationField.value.trim() : '';
 	if ( ! explanation || explanation.length < 20 ) {
 		valid = false;
-		messages.push( 'Please explain how your business is different (at least 20 characters).' );
+		messages.push( t( 'duplicateExplain', 'Please explain how your business is different (at least 20 characters).' ) );
 		if ( explanationField ) {
 			explanationField.closest( '.listora-submission__field' )?.classList.add( 'listora-submission__field--error' );
 		}
@@ -4226,7 +4322,7 @@ function handleResend( btn, response, statusEl ) {
 			const retry = result.retry_after || 60;
 			if ( statusEl ) {
 				statusEl.hidden = false;
-				statusEl.textContent = tf( 'jsResendWait', 'Please wait %d seconds before requesting another email.', retry );
+				statusEl.textContent = tn( 'jsResendWait', 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', retry, retry );
 			}
 			btn.textContent = originalLabel;
 			startResendCooldown( btn, originalLabel, retry );
@@ -4252,7 +4348,7 @@ function handleResend( btn, response, statusEl ) {
 			const retry = ( data && data.retry_after ) || 60;
 			if ( statusEl ) {
 				statusEl.hidden = false;
-				statusEl.textContent = tf( 'jsResendWait', 'Please wait %d seconds before requesting another email.', retry );
+				statusEl.textContent = tn( 'jsResendWait', 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', retry, retry );
 			}
 			startResendCooldown( btn, originalLabel, retry );
 		} else {

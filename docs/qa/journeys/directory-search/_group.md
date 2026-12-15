@@ -57,7 +57,7 @@ Check every item below on every surface it appears on; this is the MICRO_CHECKS 
 2. Results `.listora-grid__results.listora-grid[role=list][aria-busy]` containing `article.listora-card` per listing (card internals are browse-blocks).
 3. Skeletons `.listora-grid__skeletons` (up to 6 `.listora-card--skeleton`, `aria-hidden`, visible only while loading).
 4. Empty state `.listora-card.listora-card--empty.listora-grid__empty[role=status]`: icon, title, description, "Add a listing" link (only when submission is on for the viewer), "Clear All Filters" button (omitted on a grid pinned to a type); carries `is-hidden` when results exist.
-5. Pager `nav.listora-grid__pagination[aria-label=Pagination]` (absent when pages <= 1): prev (`a` or disabled `button`, aria-label "Previous page"), `.listora-grid__page-numbers` (max 7 `a.listora-grid__page-num`, active one `.is-active[aria-current=page]`, `.listora-grid__page-ellipsis`), next.
+5. Pager `nav.listora-grid__pagination[aria-label=Pagination]` (absent when pages <= 1): prev (`a` or disabled `button`, aria-label "Previous page"), `.listora-pagination__pages` (max 7 `a.listora-pagination__page`, active one `.is-active[aria-current=page]`, `.listora-pagination__page`), next.
 
 **Term page (S8)** adds above the blocks: `body.listora-term-archive.listora-term-archive--{taxonomy}`, `<h1>` term name, `nav.listora-term-archive__crumbs[aria-label=Breadcrumb]` ("Directory > term"), optional `.listora-term-archive__desc`.
 
@@ -141,7 +141,7 @@ No Pro folder exists for this group; Pro extends these surfaces from `browse-blo
 | G-05 | Suggest debounce is 300 ms: typing with key gaps under 300 ms fires one `/search/suggest` request; gaps over 300 ms fire one per pause. Both requests carry `q=` and `type=`. |
 | G-06 | `#listora-keyword` has `role=combobox`, `aria-controls=listora-suggestions`, `aria-expanded` toggles with the listbox; each `.listora-search__suggestion-item` has `role=option` and an `href` equal to the suggestion `url`; the listbox is not focusable inside a clipped container (not cut by the actions row). |
 | G-07 | The pager shows at most 7 numbered links; with 8+ pages page 1 and LAST stay reachable with an ellipsis only when a gap of 2+ pages exists (no ellipsis between 1 and 2). |
-| G-08 | Active page number size: `.listora-grid__page-num` is 32 x 32 px at 1440 (2rem) and 44 x 44 px at 390 (2.75rem); report 32 px at 1440 as informational, 44 px at 390 as the pass line. The prev/next `listora-btn--icon` buttons are >= 40 px at 390. |
+| G-08 | Active page number size: `.listora-pagination__page` is 44 x 44 px at 1440 and 390 (the tap-target token); smaller than 40 px is a fail. The prev/next `listora-btn--icon` buttons are >= 40 px at 390. |
 | G-09 | Disabled prev on page 1 and disabled next on the last page are `<button disabled>` (not anchors) with aria-label "Previous page"/"Next page"; enabled ones are `<a href>` whose href keeps every active `listora_*` filter and drops `listora_page` only for page 1 or keeps `=1` consistently. |
 | G-10 | The sort select's visible value equals the URL `listora_sort` (or the block `defaultSort`) on first paint; "Nearest" appears only when the result carries distances; choosing a sort writes `listora_sort` and resets `listora_page`. |
 | G-11 | "Show all features (N)": N in the summary equals the number of `.listora-search__filter-checkbox[data-listora-feature-id]` in the group; the first 8 are ordered by usage count descending; the `<details>` is `open` on load exactly when a hidden feature is in `listora_features`. |

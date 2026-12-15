@@ -42,7 +42,7 @@ final class Email_Body_Formatter {
 		$with_links = preg_replace( '#<a[^>]*href=[\'"]([^\'"]+)[\'"][^>]*>(.*?)</a>#is', '$2 ($1)', $html );
 		$text       = wp_strip_all_tags( (string) $with_links );
 		// Plain text has no entities: &quot; and &amp; would show literally.
-		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // decode-ok: tags stripped first; plain-text email body.
 		$text = preg_replace( "/[ \t]+/", ' ', $text );
 		// Table layout leaves lines of only spaces; drop them before collapsing.
 		$text = preg_replace( '/^ +| +$/m', '', (string) $text );

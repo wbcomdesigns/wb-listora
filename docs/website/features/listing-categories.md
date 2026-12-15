@@ -54,6 +54,8 @@ On **Listora > Taxonomies > Categories** and **Listora > Taxonomies > Features**
 
 Which types offer a term is set on each type, in the [Listing Type editor](type-editor.md). Nothing is stored on the term itself.
 
+Ticking a parent category for a type also offers its sub-categories, at every level, in the submission form, the filters and the admin. On **Add Listing**, members pick the parent first, then one of its children.
+
 ## Settings & options
 
 | Setting | Location | Default | Notes |

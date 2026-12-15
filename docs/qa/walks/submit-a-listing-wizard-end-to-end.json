@@ -1,0 +1,13 @@
+{"journey":"submit-a-listing-wizard-end-to-end","ran_at":"2026-12-15","env":{"site":"http://listora.local","theme":"reign-theme 8.1.3","free":"2.1.4","pro":"2.1.4","persona":"elena.garcia (subscriber, 160 credits)","viewport":"1440 (390 not walked for the wizard)"},"results":{
+"type step lists 10 types, Continue":{"result":"pass","evidence":"Business radio + Continue reached Basic Info"},
+"basic info required fields (title, category, description)":{"result":"pass","evidence":"filled; Continue reached Details; category select lists parents only for Business (no children to test)"},
+"business hours picker opens 24h / 15 min":{"result":"pass","evidence":".flatpickr-calendar.open, minute step 15, no am/pm (Chromium)"},
+"featured image drop upload":{"result":"pass","evidence":"DataTransfer drop on upload-trigger: preview img uploads/2026/12/qa-rft-smoke-300x225.png; attachment parent = listing"},
+"plan step + credit preview":{"result":"pass","evidence":"Basic Listing 10 credits; preview 'This listing will cost: 10 credits, Remaining after submit: 150'"},
+"submit without Terms refused":{"result":"pass","evidence":"'Please accept the Terms of Service to continue.' no POST"},
+"submit":{"result":"pass","evidence":"POST /listora/v1/submit 201; post 13712 publish, author 195, cat Services, type Business, search_index row 1; ledger hold -1000, release +1000, deduction -1000 (net 10 credits); dashboard My Listings 1 and Credits 150 agree"},
+"edit prefilled and no cost banner on a live listing":{"result":"pass","evidence":"?tab=listings&action=edit&id=13712 title/category prefilled; preview has no 'will cost' text"},
+"empty optional number field stays empty":{"result":"fail","evidence":"Year Established left blank saved as _listora_year_established=0 and the edit-mode Preview prints 'Year Established 0'"},
+"390px wizard":{"result":"untested","evidence":"not walked at 390"},
+"map pin / geo row":{"result":"untested","evidence":"no pin placed; listora_geo has 0 rows for the new listing, as expected without a pin"}},
+"proposed_checks":["Optional number/price fields left blank must save as empty, never 0, and the Preview must hide them","After a successful review submit the form should clear (title and body stay filled today)"]}

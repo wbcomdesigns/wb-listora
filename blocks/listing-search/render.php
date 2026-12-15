@@ -59,6 +59,9 @@ $type_filters     = array();
 if ( $active_type_slug ) {
 	$type_obj = $registry->get( $active_type_slug );
 	if ( $type_obj ) {
+		// What the URL already filters by, so a shared or reloaded link shows its choices in the panel.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
+		$url_field_values = wb_listora_field_filters( $active_type_slug, wp_unslash( $_GET ) );
 		foreach ( $type_obj->get_filterable_fields() as $field ) {
 			$ftype = $field->get_type();
 			// Skip complex types that don't render as simple filters.
@@ -66,10 +69,13 @@ if ( $active_type_slug ) {
 				continue;
 			}
 			$type_filters[] = array(
-				'key'     => $field->get_key(),
+				// The param, not the raw key: the panel, URL and REST search all use this name.
+				'key'     => wb_listora_field_filter_param( $field->get_key() ),
 				'label'   => $field->get_label(),
 				'type'    => $ftype,
 				'options' => $field->get( 'options' ) ?: array(),
+				// String, list of strings, or {min, max} for a range, as wb_listora_field_filters() reads it.
+				'value'   => $url_field_values[ $field->get_key() ] ?? '',
 			);
 		}
 	}
@@ -94,6 +100,15 @@ $search_url_keyword    = $search_url_args['keyword'];
 $search_url_type       = $search_url_args['type'];
 $search_url_category   = $search_url_args['category'];
 $search_url_location   = $search_url_args['location'];
+// Archive and shared links carry a location's slug; the field shows its name. The search resolves a
+// name through its slug, so keep the slug when the name would land on a different term.
+$listora_location_term = '' !== $search_url_location ? get_term_by( 'slug', $search_url_location, 'listora_listing_location' ) : false;
+if ( $listora_location_term instanceof \WP_Term ) {
+	$listora_name_term = get_term_by( 'slug', sanitize_title( $listora_location_term->name ), 'listora_listing_location' );
+	if ( $listora_name_term instanceof \WP_Term && $listora_name_term->term_id === $listora_location_term->term_id ) {
+		$search_url_location = $listora_location_term->name;
+	}
+}
 $search_url_sort       = wb_listora_search_sort_from_url( '' );
 $search_url_min_rating = $search_url_args['min_rating'];
 // Features comes in as a comma- or space-separated list of slugs from

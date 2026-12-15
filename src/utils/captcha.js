@@ -49,6 +49,45 @@ export async function captchaFields( formEl, action ) {
 }
 
 /**
+ * Give the form a fresh CAPTCHA after a request has used its token.
+ *
+ * Turnstile and reCAPTCHA v2 tokens are single-use: the provider refuses one it
+ * has already seen, while the widget still shows Success. Call this after every
+ * request that sent the token and may be followed by another (a failed submit,
+ * a refused review), so the next request does not resend a spent token.
+ * reCAPTCHA v3 needs nothing: captchaFields() executes a new token each time.
+ *
+ * @param {HTMLElement} formEl Form (or the element holding the widget).
+ */
+export function resetCaptcha( formEl ) {
+	const provider = formEl?.querySelector( '[name="listora_captcha_provider"]' )?.value || '';
+	const tokenInput = formEl?.querySelector( '[name="listora_captcha_token"]' );
+	if ( ! tokenInput || ( 'cloudflare_turnstile' !== provider && 'recaptcha_v2' !== provider ) ) {
+		return;
+	}
+	tokenInput.value = '';
+
+	try {
+		if ( 'cloudflare_turnstile' === provider ) {
+			const widget = formEl.querySelector( '.cf-turnstile' );
+			if ( widget && window.turnstile ) {
+				window.turnstile.reset( widget );
+			}
+		} else {
+			// Implicit render numbers v2 widgets in page order.
+			const widget = formEl.querySelector( '.g-recaptcha' );
+			const id = Array.from( document.querySelectorAll( '.g-recaptcha' ) ).indexOf( widget );
+			if ( id >= 0 && window.grecaptcha?.reset ) {
+				window.grecaptcha.reset( id );
+			}
+		}
+	} catch {
+		// A widget that cannot reset leaves the token empty; the endpoint then
+		// asks for verification and the member solves it again.
+	}
+}
+
+/**
  * Store a solved widget's token on the forms that use that provider.
  *
  * @param {string} provider Provider value of the widget ('cloudflare_turnstile', 'recaptcha_v2').

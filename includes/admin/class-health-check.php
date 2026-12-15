@@ -354,7 +354,7 @@ class Health_Check {
 				'state'       => self::STATE_FAIL,
 				'description' => sprintf(
 					/* translators: %s: number of published listings */
-					__( 'The index is empty while %s published listings exist, so search returns no results. Rebuild it.', 'wb-listora' ),
+					_n( 'The index is empty while %s published listing exists, so search returns no results. Rebuild it.', 'The index is empty while %s published listings exist, so search returns no results. Rebuild it.', (int) $published, 'wb-listora' ),
 					number_format_i18n( $published )
 				),
 				'fix_url'     => $fix_url,
@@ -383,7 +383,7 @@ class Health_Check {
 				'state'       => self::STATE_WARN,
 				'description' => sprintf(
 					/* translators: 1: indexed rows, 2: published listings */
-					__( 'Only %1$s of %2$s published listings are indexed, so search results are incomplete.', 'wb-listora' ),
+					_n( 'Only %1$s of %2$s published listing is indexed, so search results are incomplete.', 'Only %1$s of %2$s published listings are indexed, so search results are incomplete.', (int) $published, 'wb-listora' ),
 					number_format_i18n( $indexed ),
 					number_format_i18n( $published )
 				),
@@ -397,7 +397,7 @@ class Health_Check {
 			'state'       => self::STATE_PASS,
 			'description' => sprintf(
 				/* translators: %s: number of indexed listings */
-				__( '%s listings indexed, with the FULLTEXT index in place.', 'wb-listora' ),
+				_n( '%s listing indexed, with the FULLTEXT index in place.', '%s listings indexed, with the FULLTEXT index in place.', (int) $indexed, 'wb-listora' ),
 				number_format_i18n( $indexed )
 			),
 		);

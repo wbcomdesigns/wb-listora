@@ -25,6 +25,13 @@ class Submission_Controller extends WP_REST_Controller {
 	protected $rest_base = 'submit';
 
 	/**
+	 * The request whose CAPTCHA already passed (see verify_captcha()).
+	 *
+	 * @var WP_REST_Request|null
+	 */
+	private $captcha_passed = null;
+
+	/**
 	 * Register routes.
 	 */
 	public function register_routes() {
@@ -684,13 +691,18 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		// ─── CAPTCHA verification ───
-
-		$captcha_token    = sanitize_text_field( $request->get_param( 'listora_captcha_token' ) ?? '' );
-		$captcha_provider = sanitize_text_field( $request->get_param( 'listora_captcha_provider' ) ?? '' );
-
-		$captcha_result = \WBListora\Captcha::verify( $captcha_token, $captcha_provider );
-		if ( is_wp_error( $captcha_result ) ) {
-			return $captcha_result;
+		//
+		// Only on the request that takes the listing out of draft. Turnstile and
+		// reCAPTCHA v2 tokens are single-use, so verifying every Save Draft spent
+		// the token and refused the next save or the final Submit while the widget
+		// still read Success. A draft is never public, its author is signed in,
+		// and a new draft still passes the submission rate limit below.
+		// update_listing() runs the same check for PUT /submit/{id}.
+		if ( 'draft' !== $request->get_param( 'status' ) ) {
+			$captcha_result = $this->verify_captcha( $request );
+			if ( is_wp_error( $captcha_result ) ) {
+				return $captcha_result;
+			}
 		}
 
 		// ─── Anti-spam (Akismet + keyword + URL density) ───
@@ -1152,7 +1164,7 @@ class Submission_Controller extends WP_REST_Controller {
 			'insufficient_credits',
 			sprintf(
 				/* translators: 1: credits required, 2: current balance */
-				__( 'Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then submit again.', 'wb-listora' ),
+				_n( 'Submitting a listing costs %1$s credit and you have %2$s. Buy credits, then submit again.', 'Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then submit again.', wb_listora_plural_n( $cost ), 'wb-listora' ),
 				wb_listora_format_credits( $cost ),
 				wb_listora_format_credits( $balance )
 			),
@@ -1182,6 +1194,30 @@ class Submission_Controller extends WP_REST_Controller {
 			default:
 				return __( 'Your listing was submitted and is waiting for review. We will email you when it is approved.', 'wb-listora' );
 		}
+	}
+
+	/**
+	 * Verify the request's CAPTCHA once.
+	 *
+	 * POST /submit with a listing_id is checked in submit_listing() and then
+	 * routed here; a second siteverify call on the same single-use token would
+	 * be refused, so a request that already passed is not sent again.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return true|WP_Error
+	 */
+	private function verify_captcha( $request ) {
+		if ( $this->captcha_passed === $request ) {
+			return true;
+		}
+		$result = \WBListora\Captcha::verify(
+			sanitize_text_field( (string) ( $request->get_param( 'listora_captcha_token' ) ?? '' ) ),
+			sanitize_text_field( (string) ( $request->get_param( 'listora_captcha_provider' ) ?? '' ) )
+		);
+		if ( true === $result ) {
+			$this->captcha_passed = $request;
+		}
+		return $result;
 	}
 
 	/**
@@ -1314,6 +1350,15 @@ class Submission_Controller extends WP_REST_Controller {
 		$was_draft            = ( 'draft' === $post->post_status );
 		$saving_as_draft      = ( 'draft' === $request->get_param( 'status' ) );
 		$is_submit_transition = $was_draft && ! $saving_as_draft;
+
+		// Taking a draft live is the request that proves a person: drafts skip
+		// CAPTCHA, so PUT /submit/{id} must not publish one without it.
+		if ( $is_submit_transition ) {
+			$captcha_result = $this->verify_captcha( $request );
+			if ( is_wp_error( $captcha_result ) ) {
+				return $captcha_result;
+			}
+		}
 
 		if ( ! $saving_as_draft ) {
 			$listora_required_check = $this->missing_required_fields(
@@ -1675,7 +1720,7 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 		$description = $request->get_param( 'description' );
 		if ( null !== $description && $post_id ) {
-			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) );
+			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) ); // decode-ok: tags stripped first; used only to compare two texts.
 			if ( $plain( $description ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
 				$description = null;
 			}

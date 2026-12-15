@@ -54,6 +54,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 	 *     actions?: callable,           // Echoes escaped buttons instead of cta/secondary_cta
 	 *     class?: string, attrs?: string, // Extra classes; extra escaped attributes (role, data-wp-*)
 	 *     wrapper_attributes?: string,  // Escaped block wrapper attributes; replaces class
+	 *     heading?: string,             // 'h1', 'h2' or 'h3' (default) - h1 when the card is the page's only content
 	 * } $args Empty-state configuration.
 	 * @return void
 	 */
@@ -65,6 +66,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 		$secondary_cta = isset( $args['secondary_cta'] ) && is_array( $args['secondary_cta'] ) ? $args['secondary_cta'] : null;
 		$extra_class   = (string) ( $args['class'] ?? '' );
 		$actions       = $args['actions'] ?? null;
+		$heading       = in_array( $args['heading'] ?? '', array( 'h1', 'h2', 'h3' ), true ) ? $args['heading'] : 'h3';
 
 		$wrapper = isset( $args['wrapper_attributes'] )
 			? (string) $args['wrapper_attributes']
@@ -82,7 +84,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 					</div>
 				<?php endif; ?>
 
-				<h3 class="listora-empty__title"><?php echo esc_html( $title ); ?></h3>
+				<<?php echo tag_escape( $heading ); ?> class="listora-empty__title"><?php echo esc_html( $title ); ?></<?php echo tag_escape( $heading ); ?>>
 
 				<?php if ( '' !== $description ) : ?>
 					<p class="listora-empty__desc"><?php echo esc_html( $description ); ?></p>
@@ -116,6 +118,56 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 		</div>
 		<?php
 	}
+}
+
+/**
+ * Render the one "log in to continue" card every guest-gated block shows.
+ *
+ * Built on the empty-state card: a user icon, the title as the page's h1 (the card is the
+ * page's only content), one sentence, Log In, and Create Account while registration is open.
+ *
+ * @since 2.1.4
+ *
+ * @param array{
+ *     title:               string, // What the visitor came to do, e.g. "Add Your Listing"
+ *     description:         string, // One sentence
+ *     return_url?:         string, // Where login returns to (default: this page)
+ * } $args Prompt configuration.
+ * @return void
+ */
+function wb_listora_render_login_prompt( array $args ): void {
+	$return_url   = (string) ( $args['return_url'] ?? get_permalink() );
+	$register_url = get_option( 'users_can_register' ) ? wp_registration_url() : '';
+
+	/**
+	 * Filters the Create Account link on the guest login prompt. Return '' to hide it, or a
+	 * URL to show one when core registration is off (an invite or membership signup page).
+	 *
+	 * @since 1.0.5 Add Listing only; every login prompt since 2.1.4.
+	 *
+	 * @param string $register_url Registration URL, '' while registration is closed.
+	 * @param string $return_url   Page the visitor returns to after logging in.
+	 */
+	$register_url = (string) apply_filters( 'wb_listora_submission_register_url', $register_url, $return_url );
+
+	$prompt = array(
+		'icon'        => 'user',
+		'heading'     => 'h1',
+		'title'       => (string) ( $args['title'] ?? '' ),
+		'description' => (string) ( $args['description'] ?? '' ),
+		'class'       => 'listora-login-prompt',
+		'cta'         => array(
+			'label' => __( 'Log In', 'wb-listora' ),
+			'url'   => wp_login_url( $return_url ),
+		),
+	);
+	if ( '' !== $register_url ) {
+		$prompt['secondary_cta'] = array(
+			'label' => __( 'Create Account', 'wb-listora' ),
+			'url'   => $register_url,
+		);
+	}
+	wb_listora_render_empty_state( $prompt );
 }
 
 if ( ! function_exists( 'wb_listora_render_tabs' ) ) {
@@ -225,7 +277,7 @@ if ( ! function_exists( 'wb_listora_render_tabs' ) ) {
  */
 function wb_listora_render_stars( $rating, int $size = 14, string $class = '' ): void {
 	$filled = (int) round( max( 0, min( 5, (float) $rating ) ) );
-	/* translators: %s: rating out of 5 */
+	/* translators: %s: average rating, out of 5. */
 	$label = sprintf( __( 'Rated %s out of 5', 'wb-listora' ), number_format_i18n( (float) $rating, 0.0 === fmod( (float) $rating, 1.0 ) ? 0 : 1 ) );
 
 	echo '<span class="' . esc_attr( trim( 'listora-rating ' . $class ) ) . '" role="img" aria-label="' . esc_attr( $label ) . '">';
@@ -408,15 +460,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 		?>
 		<nav class="<?php echo esc_attr( trim( 'listora-pagination ' . ( isset( $args['base_url'] ) ? '' : 'listora-dashboard__pagination ' ) . ( $args['class'] ?? '' ) ) ); ?>" aria-label="<?php echo esc_attr( $label ); ?>">
 			<?php if ( $has_prev ) : ?>
-			<a href="<?php echo esc_url( $prev_url ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__prev" rel="prev">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-				<?php esc_html_e( 'Previous', 'wb-listora' ); ?>
-			</a>
+			<a href="<?php echo esc_url( $prev_url ); ?>" class="listora-btn listora-btn--icon listora-pagination__prev" rel="prev" aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
 			<?php else : ?>
-			<span class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__prev" aria-disabled="true">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-				<?php esc_html_e( 'Previous', 'wb-listora' ); ?>
-			</span>
+			<button type="button" disabled class="listora-btn listora-btn--icon listora-pagination__prev" aria-label="<?php esc_attr_e( 'Previous page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
 			<?php endif; ?>
 
 			<span class="listora-pagination__pages">
@@ -431,9 +477,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 					$previous_number = $n;
 					if ( $n === $page ) :
 						?>
-				<span class="listora-btn listora-btn--primary listora-btn--sm listora-pagination__page is-current" aria-current="page"><?php echo esc_html( number_format_i18n( $n ) ); ?></span>
+				<span class="listora-pagination__page is-current" aria-current="page"><?php echo esc_html( number_format_i18n( $n ) ); ?></span>
 					<?php else : ?>
-				<a href="<?php echo esc_url( add_query_arg( $page_arg, $n, $base ) ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__page"
+				<a href="<?php echo esc_url( add_query_arg( $page_arg, $n, $base ) ); ?>" class="listora-pagination__page<?php echo abs( $n - $page ) > 1 ? ' is-far' : ''; ?>"
 					aria-label="<?php echo esc_attr( sprintf( /* translators: %s: page number */ __( 'Page %s', 'wb-listora' ), number_format_i18n( $n ) ) ); ?>"><?php echo esc_html( number_format_i18n( $n ) ); ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
@@ -444,7 +490,7 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 				if ( $total_items > 0 ) {
 					printf(
 						/* translators: 1: current page number, 2: total page count, 3: total item count */
-						esc_html__( 'Page %1$s of %2$s (%3$s items)', 'wb-listora' ),
+						esc_html( _n( 'Page %1$s of %2$s (%3$s item)', 'Page %1$s of %2$s (%3$s items)', (int) $total_items, 'wb-listora' ) ),
 						esc_html( number_format_i18n( $page ) ),
 						esc_html( number_format_i18n( $total_pages ) ),
 						esc_html( number_format_i18n( $total_items ) )
@@ -461,15 +507,9 @@ if ( ! function_exists( 'wb_listora_render_pagination' ) ) {
 			</span>
 
 			<?php if ( $has_next ) : ?>
-			<a href="<?php echo esc_url( $next_url ); ?>" class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__next" rel="next">
-				<?php esc_html_e( 'Next', 'wb-listora' ); ?>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-			</a>
+			<a href="<?php echo esc_url( $next_url ); ?>" class="listora-btn listora-btn--icon listora-pagination__next" rel="next" aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
 			<?php else : ?>
-			<span class="listora-btn listora-btn--secondary listora-btn--sm listora-pagination__next" aria-disabled="true">
-				<?php esc_html_e( 'Next', 'wb-listora' ); ?>
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-			</span>
+			<button type="button" disabled class="listora-btn listora-btn--icon listora-pagination__next" aria-label="<?php esc_attr_e( 'Next page', 'wb-listora' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 			<?php endif; ?>
 		</nav>
 		<?php
@@ -526,4 +566,29 @@ function wb_listora_detail_id_suffix(): string {
  */
 function wb_listora_render_login_modal( int $listing_id = 0, string $return_url = '' ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- kept for signature compatibility.
 	_deprecated_function( __FUNCTION__, '2.1.2', 'wb_listora_login_url()' );
+}
+
+/**
+ * The listing grid's result count: "Showing 1-10 of 24 listings", or "0 results".
+ *
+ * One sentence so the noun follows the total in every language; the grid's
+ * interactivity state (gridCountText) and the store getter of the same name
+ * print the same strings.
+ *
+ * @since 2.1.4
+ *
+ * @param int $from  First listing on the page.
+ * @param int $to    Last listing on the page.
+ * @param int $total Matching listings.
+ * @return string Plain text.
+ */
+function wb_listora_grid_count_text( int $from, int $to, int $total ): string {
+	if ( $total > 0 ) {
+		/* translators: 1: first result number, 2: last result number, 3: total results */
+		$text = sprintf( _n( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', $total, 'wb-listora' ), number_format_i18n( $from ), number_format_i18n( $to ), number_format_i18n( $total ) );
+	} else {
+		/* translators: %s: number of results */
+		$text = sprintf( _n( '%s result', '%s results', $total, 'wb-listora' ), number_format_i18n( $total ) );
+	}
+	return html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ); // decode-ok: translated text with numbers; printed with esc_html() and data-wp-text.
 }

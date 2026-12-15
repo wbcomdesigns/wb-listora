@@ -1269,6 +1269,47 @@ body.listora-modal-open {
 	transform: translateY(-50%);
 }
 
+/* === src/components/map-hint.css === */
+/**
+ * WB Listora — .listora-map-wheel-hint
+ *
+ * "Use Ctrl + scroll to zoom the map", shown over a Leaflet map when a visitor
+ * scrolls the page across it (assets/js/map-wheel.js). Matches the overlay
+ * Google Maps shows in cooperative mode.
+ *
+ * @since 2.1.4
+ */
+
+.listora-map-wheel-hint {
+	position: absolute;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--listora-space-4);
+
+	background: color-mix(in srgb, var(--listora-bg-inverse) 55%, transparent);
+	color: var(--listora-fg-inverse);
+	font-size: var(--listora-text-size-sm);
+	font-weight: var(--listora-weight-medium);
+	text-align: center;
+
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity var(--listora-transition-fast);
+}
+
+.listora-map-wheel-hint.is-visible {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.listora-map-wheel-hint {
+		transition: none;
+	}
+}
+
 /* === src/components/table.css === */
 /**
  * WB Listora — .listora-table primitive
@@ -1591,11 +1632,30 @@ body.listora-modal-open {
  * intentional" rather than "broken / empty". Subtle entrance rise
  * fades the surface in over 220ms — respects prefers-reduced-motion. */
 .listora-card--empty {
+	/* Its own card chrome: .listora-card's lives in the listing-card block stylesheet, which
+	   pages without a listing card (Pro's Post a Need, Buy Credits) never load. */
+	display: flex;
+	flex-direction: column;
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-xl, 16px);
 	/* One height for every empty surface, flat: it is a message, not an object. */
 	min-height: 320px;
 	box-shadow: none;
 	align-items: center;
 	justify-content: center;
+}
+
+/* The login prompt is a whole page's content: one width on every page, centred in the theme
+   column. Its wrapper drops its own reading width (Post a Need's sits on the left edge). */
+:is(.listora-block, .listora-page):has(> .listora-login-prompt) {
+	max-width: none;
+}
+
+.listora-login-prompt {
+	width: 100%;
+	max-width: 560px;
+	margin-inline: auto;
 }
 
 .listora-empty {
@@ -1692,54 +1752,108 @@ body.listora-modal-open {
 /**
  * WB Listora — .listora-pagination primitive
  *
- * Markup comes from wb_listora_render_pagination(): Previous, numbered pages,
- * Next and a status line. Every server-rendered pager on the frontend (member
- * dashboard, Needs, SEO pages, BuddyPress profile tabs, the no-JS fallback of
- * infinite scroll) prints it, so it lives here rather than in one block.
+ * One pager look for every surface: the directory grid (templates/blocks/listing-grid/pagination.php)
+ * and every server pager from wb_listora_render_pagination() (member dashboard, Needs, SEO pages,
+ * BuddyPress profile tabs, the no-JS fallback of infinite scroll). Square page numbers, a filled
+ * current page, icon-only Previous / Next, and the "Page X of Y" status on its own line underneath
+ * so the row does not wrap on a phone (see the 480px rule).
  */
 
 .listora-pagination {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--listora-space-4);
-	margin-block-start: var(--listora-space-5);
 	flex-wrap: wrap;
+	gap: var(--listora-space-2) var(--listora-space-1);
+	margin-block-start: var(--listora-space-5);
 }
 
 .listora-pagination__pages {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--listora-space-1);
 	flex-wrap: wrap;
-}
-
-.listora-pagination__page {
-	min-width: var(--listora-tap-target, 40px);
 	justify-content: center;
+	gap: var(--listora-space-1);
 }
 
-.listora-pagination__gap {
-	padding-inline: 0.25rem;
-	color: var(--listora-fg-faint);
-}
-
-.listora-pagination__status {
+/* Doubled class: beats theme button and link rules without !important. */
+.listora-pagination__page.listora-pagination__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+	padding: 0 0.6rem;
+	background: transparent;
+	color: var(--listora-fg-default);
+	border: 1px solid var(--listora-border-subtle);
+	border-radius: var(--listora-radius-md, 8px);
 	font-size: var(--listora-text-size-sm);
-	color: var(--listora-fg-muted);
-	white-space: nowrap;
+	font-weight: var(--listora-weight-medium);
+	line-height: 1;
+	text-decoration: none;
+	box-shadow: none;
+	text-shadow: none;
+	cursor: pointer;
+	transition: background var(--listora-transition-fast), border-color var(--listora-transition-fast), color var(--listora-transition-fast);
 }
 
-.listora-pagination [aria-disabled="true"] {
-	opacity: 0.5;
-	pointer-events: none;
+.listora-pagination__page.listora-pagination__page:hover {
+	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-text);
+}
+
+.listora-pagination__page.listora-pagination__page.is-current {
+	background: var(--listora-primary-fill, var(--listora-primary));
+	border-color: var(--listora-primary);
+	color: var(--listora-primary-fg);
+	font-weight: var(--listora-weight-semibold);
 	cursor: default;
 }
 
+.listora-pagination__prev,
+.listora-pagination__next {
+	min-width: var(--listora-tap-target, 40px);
+	height: var(--listora-tap-target, 40px);
+}
+
+.listora-pagination__prev svg,
+.listora-pagination__next svg {
+	flex-shrink: 0;
+}
+
+.listora-pagination__gap {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: 0.25rem;
+	color: var(--listora-fg-muted);
+}
+
+/* Its own line under the row. */
+.listora-pagination__status {
+	flex-basis: 100%;
+	order: 1;
+	text-align: center;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-muted);
+}
+
+/* A phone shows Previous, the pages either side of the current one, and Next; the status
+   line says where you are. Every page is still a link on wider screens and without CSS. */
 @media (max-width: 480px) {
-	.listora-pagination {
-		gap: var(--listora-space-2);
+	.listora-pagination__page.is-far,
+	.listora-pagination__gap {
+		display: none;
 	}
+}
+
+.listora-pagination [aria-disabled="true"],
+.listora-pagination button:disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: default;
 }
 
 /* === src/components/return-notice.css === */
@@ -1910,62 +2024,34 @@ body.listora-modal-open {
 	color: var(--listora-danger-fg);
 }
 
-/* ─── .listora-tag-badge ─────────────────────────────────────────────────────
-   Interactive tag chip. A LINK, not a status pill, which is why it is its own
-   name rather than a `.listora-badge` variant: it carries hover, focus-visible
-   and a 40px tap target, and none of those belong on a static badge.
+/* ─── .listora-feature-badge--link ──────────────────────────────────────────
+   A feature chip that is a link (the listing's Tags). Same look as the Features chips beside it;
+   adds hover, focus and a 40px touch region drawn by ::after, so the chip does not grow. */
 
-   Lives here rather than in a block stylesheet because two blocks render it —
-   listing-detail (the Tags section) and listing-card (chips under the meta
-   row). It was defined only in listing-detail/style.css when the card gained
-   chips, and that sheet does not load on a directory grid, so the card chips
-   would have rendered as bare underlined links. Same asset-boundary class as
-   the favourite heart: markup that outlives the block owning its CSS.
-
-   Direction-neutral (logical properties only), so the RTL twin is identical. */
-
-.listora-tag-badge {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--listora-tap-target, 40px);
-	padding-inline: var(--listora-space-3);
-	border: 1px solid var(--listora-border-default);
-	border-radius: 999px;
-	background: var(--listora-bg-elevated);
-	color: var(--listora-text);
-	font-size: var(--listora-text-size-sm);
+.listora-feature-badge--link {
+	position: relative;
 	text-decoration: none;
-	transition: border-color 0.2s, color 0.2s, background 0.2s;
+	transition: color 0.2s, background 0.2s;
 }
 
-.listora-tag-badge:hover,
-.listora-tag-badge:focus-visible {
-	border-color: var(--listora-primary);
+.listora-feature-badge--link::after {
+	content: '';
+	position: absolute;
+	inset: 50% 0 auto;
+	min-height: var(--listora-tap-target, 40px);
+	height: 100%;
+	transform: translateY(-50%);
+}
+
+.listora-feature-badge--link:hover,
+.listora-feature-badge--link:focus-visible {
 	color: var(--listora-primary-text);
-	background: color-mix(in srgb, var(--listora-primary) 8%, transparent);
+	background: color-mix(in srgb, var(--listora-primary) 10%, var(--listora-bg-muted));
 }
 
-.listora-tag-badge:focus-visible {
+.listora-feature-badge--link:focus-visible {
 	outline: 2px solid var(--listora-primary);
 	outline-offset: 2px;
-}
-
-/* Card variant.
-   A card is a summary and stacks several of these under an excerpt, so the
-   chip is smaller. The 40px floor is deliberately KEPT — the contract is about
-   how big the touch region is, not how big the text is, and these are the
-   densest tappable targets on a grid. Height comes from the tap target; the
-   type just gets quieter. */
-.listora-tag-badge--sm {
-	padding-inline: var(--listora-space-2);
-	font-size: var(--listora-text-size-xs);
-}
-
-/* "+3" overflow indicator — not a link, so no hover or focus affordance. */
-.listora-tag-badge--more {
-	color: var(--listora-text-muted, var(--listora-text));
-	border-style: dashed;
-	cursor: default;
 }
 
 /* === src/components/admin-settings-layout.css === */
@@ -2334,85 +2420,24 @@ body.listora-modal-open {
 	background: color-mix(in srgb, var(--listora-primary) 18%, transparent);
 }
 
-/* ============================================================
- * UNIFORM MODERN PAGINATION (since 1.0.5, Phase 2)
- * One numbered-pagination treatment across every surface — the grid's custom
- * classes AND WP-core paginate_links() output (`.page-numbers`, used by the Pro
- * needs grid). Current page = primary fill; others = subtle outline; nav = icon.
- * Theme-independent via doubled-class + block-ancestor specificity (no
- * !important); pagination anchors are excluded from theme-isolation's reset.
- * ============================================================ */
-.listora-grid__page-num.listora-grid__page-num,
-[class*="wp-block-listora"] a.page-numbers,
-[class*="wp-block-listora"] span.page-numbers {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 40px;
-	height: 40px;
-	padding: 0 0.6rem;
-	background: transparent;
-	color: var(--listora-fg-default, #1a1a1a);
-	border: 1px solid var(--listora-border-subtle, rgba(0, 0, 0, 0.12));
-	border-radius: var(--listora-radius-md, 8px);
-	font-weight: var(--listora-weight-medium, 500);
-	text-decoration: none;
-	box-shadow: none;
-	text-shadow: none;
-}
-.listora-grid__page-num.listora-grid__page-num:hover,
-[class*="wp-block-listora"] a.page-numbers:hover {
-	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
-	border-color: var(--listora-primary);
-	color: var(--listora-primary-text);
-}
-.listora-grid__page-num.listora-grid__page-num.is-active,
-.listora-grid__page-num.listora-grid__page-num[aria-current="page"],
-[class*="wp-block-listora"] span.page-numbers.current {
-	background: var(--listora-primary-fill, var(--listora-primary));
-	color: var(--listora-primary-fg, #fff);
-	border-color: var(--listora-primary);
-}
-
 /* ------------------------------------------------------------------
- * Theme-defence for pagination COLOR (since 1.1.0).
- * theme-isolation.css intentionally excludes [class*="page-num"] from its
- * anchor reset, so pagination anchors fall back to the rules above (0,2–3,0).
- * Aggressive themes that recolor `.entry-content a:not()×3` out-specify those
- * (BuddyX 5.x = 0,4,1) and repaint the ACTIVE page in the theme link color —
- * blue text on the primary-fill background = invisible. Re-assert pagination
- * color at 0,5,1 (block-ancestor + element + doubled class/state), the same
- * tier theme-isolation.css uses. Specificity only — no !important. Only the
- * anchor variants need this; WP-core renders the current page as a <span>,
- * which `.entry-content a` never matches.
+ * Theme-defence for pagination COLOR. Aggressive themes that recolor
+ * `.entry-content a:not()x3` (BuddyX 5.x = 0,4,1) out-specify the pager rules and repaint the
+ * current page in the theme link colour: blue text on the primary fill, invisible. Re-assert at
+ * 0,5,1 (block ancestor + element + doubled class/state). Specificity only, no !important.
  * ------------------------------------------------------------------ */
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num:not(.is-active):not(.is-disabled),
-[class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):not(.dots) {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current) {
 	color: var(--listora-fg-default, #1a1a1a);
 	text-decoration: none;
 }
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num:not(.is-active):hover,
-[class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):hover {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current):hover {
 	color: var(--listora-primary-text);
 }
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num.is-active.is-active,
-[class*="wp-block-listora"] a.listora-grid__page-num.listora-grid__page-num[aria-current="page"][aria-current="page"],
-[class*="wp-block-listora"] a.page-numbers.page-numbers.current.current {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page.is-current.is-current {
 	background: var(--listora-primary-fill, var(--listora-primary));
 	color: var(--listora-primary-fg, #fff);
 	border-color: var(--listora-primary);
 	text-decoration: none;
-}
-
-/* Ellipsis / dots — plain muted text, no button chrome. */
-.listora-grid__page-ellipsis,
-[class*="wp-block-listora"] span.page-numbers.dots {
-	display: inline-flex;
-	align-items: center;
-	min-width: auto;
-	background: transparent;
-	border: none;
-	color: var(--listora-fg-muted, #6b7280);
 }
 
 /*
@@ -2427,6 +2452,15 @@ body.listora-modal-open {
  */
 .listora-has-dashboard .entry-title,
 .listora-has-dashboard .page-title {
+	display: none;
+}
+
+/*
+ * A guest-gated page (Add Listing, Dashboard, Post a Need, Buy Credits) shows only the
+ * login prompt, whose title is the page's h1; the theme's page title would be a second one.
+ */
+body:has(.listora-login-prompt) .entry-title,
+body:has(.listora-login-prompt) .page-title {
 	display: none;
 }
 }

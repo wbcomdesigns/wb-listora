@@ -577,11 +577,13 @@ class Field {
 	// ─── Sanitize helpers ───
 
 	/**
+	 * A blank optional number stays blank; an explicit 0 stays 0.
+	 *
 	 * @param mixed $value Number value.
-	 * @return float
+	 * @return float|string Float, or '' when nothing (or nothing numeric) was entered.
 	 */
 	public function sanitize_number( $value ) {
-		return is_numeric( $value ) ? floatval( $value ) : 0;
+		return is_numeric( $value ) ? floatval( $value ) : '';
 	}
 
 	/**

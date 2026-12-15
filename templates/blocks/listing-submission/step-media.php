@@ -92,7 +92,7 @@ defined( 'ABSPATH' ) || exit;
 			<?php
 			printf(
 				/* translators: %d: max gallery images */
-				esc_html__( 'Gallery (up to %d photos)', 'wb-listora' ),
+				esc_html( _n( 'Gallery (up to %d photo)', 'Gallery (up to %d photos)', (int) wb_listora_get_setting( 'max_gallery_images', 20 ), 'wb-listora' ) ),
 				(int) wb_listora_get_setting( 'max_gallery_images', 20 )
 			);
 			?>

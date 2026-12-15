@@ -218,6 +218,7 @@ class Pro_Promotion {
 					'licenseError' => __( 'License could not be validated. Check the key and try again.', 'wb-listora' ),
 					'networkError' => __( 'Network error. Please try again.', 'wb-listora' ),
 					'enterKey'     => __( 'Please enter a license key.', 'wb-listora' ),
+					'openDownload' => __( 'Open download page', 'wb-listora' ),
 				),
 			)
 		);

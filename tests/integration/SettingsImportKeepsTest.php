@@ -89,12 +89,13 @@ class SettingsImportKeepsTest extends WP_UnitTestCase {
 
 		$wrong['map_tile_url'] = 'https://tiles.example.com/{z}/{x}/{y}.png?key=YOUR_KEY';
 
-		foreach ( array( array( 'PUT', '/listora/v1/settings', $wrong ), array( 'POST', '/listora/v1/settings/import', array( 'settings' => $wrong ) ) ) as $call ) {
+		// PUT refuses the request (400) and saves nothing; an import skips the bad values and applies the rest.
+		foreach ( array( array( 'PUT', '/listora/v1/settings', $wrong, 400 ), array( 'POST', '/listora/v1/settings/import', array( 'settings' => $wrong ), 200 ) ) as $call ) {
 			update_option( 'wb_listora_settings', $chosen );
 			$request = new WP_REST_Request( $call[0], $call[1] );
 			$request->set_header( 'content-type', 'application/json' );
 			$request->set_body( wp_json_encode( $call[2] ) );
-			$this->assertSame( 200, rest_do_request( $request )->get_status(), $call[1] );
+			$this->assertSame( $call[3], rest_do_request( $request )->get_status(), $call[1] );
 
 			$saved = get_option( 'wb_listora_settings' );
 			foreach ( $chosen as $key => $value ) {

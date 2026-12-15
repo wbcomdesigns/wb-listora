@@ -23,8 +23,9 @@ class List_Screen_Header {
 	 * Register hooks.
 	 */
 	public static function init(): void {
-		// After the hub tab row (priority 5), before the screen's own content.
-		add_action( 'in_admin_header', array( self::class, 'render' ), 6 );
+		// Below core's Screen Options strip (printed after in_admin_header, where the hub tabs sit) and
+		// above the notices, so Screen Options keeps its place above the title instead of the search row.
+		add_action( 'all_admin_notices', array( self::class, 'render' ), 0 );
 		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
 	}
 

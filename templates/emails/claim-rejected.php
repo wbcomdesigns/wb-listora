@@ -26,7 +26,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 		<p style="margin:0 0 1rem;font-size:1rem;color:<?php echo esc_attr( $colors['text'] ); ?>;">
 			<?php
 			printf(
-				/* translators: %s: claimant display name */
+				/* translators: %s: display name of the person the email is sent to. */
 				esc_html__( 'Hi %s,', 'wb-listora' ),
 				esc_html( $author_name )
 			);

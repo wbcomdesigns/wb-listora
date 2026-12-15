@@ -34,6 +34,7 @@ $layout        = $attributes['layout'] ?? 'standard';
 $show_rating   = $attributes['showRating'] ?? true;
 $show_favorite = $attributes['showFavorite'] ?? true;
 $show_type     = $attributes['showType'] ?? true;
+$card_badge    = wb_listora_card_badge( $attributes['cardBadge'] ?? 'type' );
 
 // Site-wide favorites-feature gate. The Favorites toggle is registered
 // in wb_listora_features_registry() but had ZERO consumers — meaning
@@ -102,6 +103,8 @@ $type_name  = $type ? $type['name'] : '';
 $type_color = $type ? $type['color'] : '#0073aa';
 $type_icon  = $type ? $type['icon'] : '';
 
+$category_name = is_array( $listing['category'] ?? null ) ? (string) ( $listing['category']['name'] ?? '' ) : '';
+
 // Card fields configured for this type.
 $card_fields = $listing['card_fields'] ?? array();
 
@@ -157,6 +160,8 @@ $view_data = array(
 	'max_meta'        => $max_meta,
 	'type'            => $type,
 	'type_name'       => $type_name,
+	'card_badge'      => $card_badge,
+	'category_name'   => $category_name,
 	'type_color'      => $type_color,
 	'type_slug'       => $type ? ( $type['slug'] ?? '' ) : '',
 	'type_icon'       => $type_icon,

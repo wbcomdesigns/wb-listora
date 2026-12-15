@@ -12,6 +12,34 @@
  * script behaves identically whether enqueued in <head> or footer.
  */
 ( function () {
+	/*
+	 * On a phone the tabs are one row that scrolls sideways. Mark which edges hide tabs so CSS
+	 * can fade them; measured by position, so RTL needs nothing extra.
+	 */
+	function markTabEdges( strip ) {
+		var tabs = strip.querySelectorAll( '.listora-detail__tab' );
+		if ( ! tabs.length ) {
+			return;
+		}
+		var box = strip.getBoundingClientRect();
+		var first = tabs[ 0 ].getBoundingClientRect();
+		var last = tabs[ tabs.length - 1 ].getBoundingClientRect();
+		strip.classList.toggle( 'has-more-left', Math.min( first.left, last.left ) < box.left - 1 );
+		strip.classList.toggle( 'has-more-right', Math.max( first.right, last.right ) > box.right + 1 );
+	}
+
+	// Scroll the tab row (only the row, never the page) so the active tab is in view.
+	function revealTab( tab ) {
+		var strip = tab.closest( '.listora-detail__tabs' );
+		if ( ! strip || strip.scrollWidth <= strip.clientWidth ) {
+			return;
+		}
+		var box = strip.getBoundingClientRect();
+		var rect = tab.getBoundingClientRect();
+		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		strip.scrollBy( { left: rect.left + rect.width / 2 - ( box.left + box.width / 2 ), behavior: reduce ? 'auto' : 'smooth' } );
+	}
+
 	function init() {
 		var d = document.querySelector( '.listora-detail' );
 		if ( ! d ) {
@@ -34,6 +62,7 @@
 				} );
 				tab.classList.add( 'is-active' );
 				tab.setAttribute( 'aria-selected', 'true' );
+				revealTab( tab );
 				var panel = d.querySelector( '#panel-' + tabId );
 				if ( panel ) {
 					panel.hidden = false;
@@ -198,6 +227,16 @@
 		// force the Reviews panel open under another tab.
 		// Set first, so nothing below can leave it unset.
 		d.classList.add( 'is-tabs-ready' );
+
+		var strip = d.querySelector( '.listora-detail__tabs' );
+		if ( strip ) {
+			var mark = function () {
+				markTabEdges( strip );
+			};
+			strip.addEventListener( 'scroll', mark, { passive: true } );
+			window.addEventListener( 'resize', mark, { passive: true } );
+			mark();
+		}
 
 		// Open the tab the URL points into: a tab id (#reviews), or any element
 		// inside a panel (#review-123, #oldest-unanswered from the reminder

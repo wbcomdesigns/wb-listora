@@ -53,3 +53,4 @@ CHANGELOG.md
 /audit
 .contract-audit-baseline.json
 languages/GLOSSARY-*.md
+.wbcom-i18n-glossary.json

@@ -246,10 +246,12 @@ class Menu_Prompt {
 			}
 		}
 
-		$return    = 'dashboard' === $return_to ? 'dashboard' : 'settings';
-		$add_url   = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_add_pages_to_menu&return=' . $return ), 'wb_listora_add_pages_to_menu' );
-		$dismiss   = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_dismiss_menu_prompt&return=' . $return ), 'wb_listora_dismiss_menu_prompt' );
-		$menus_url = admin_url( 'nav-menus.php' );
+		$return  = 'dashboard' === $return_to ? 'dashboard' : 'settings';
+		$add_url = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_add_pages_to_menu&return=' . $return ), 'wb_listora_add_pages_to_menu' );
+		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=wb_listora_dismiss_menu_prompt&return=' . $return ), 'wb_listora_dismiss_menu_prompt' );
+		// A block theme keeps its menus in the Site Editor; nav-menus.php answers it with an error page.
+		$block_theme = wp_is_block_theme() && ! current_theme_supports( 'menus' );
+		$menus_url   = $block_theme ? admin_url( 'site-editor.php?p=%2Fnavigation' ) : admin_url( 'nav-menus.php' );
 
 		?>
 			<p>
@@ -285,11 +287,18 @@ class Menu_Prompt {
 					<a href="<?php echo esc_url( $menus_url ); ?>" class="button button-secondary">
 						<?php esc_html_e( 'Choose a different menu', 'wb-listora' ); ?>
 					</a>
-				<?php else : ?>
+				<?php elseif ( $block_theme ) : ?>
+					<em><?php esc_html_e( 'Your theme builds its menus in the Site Editor. Add these pages to its Navigation block there.', 'wb-listora' ); ?></em>
+					<a href="<?php echo esc_url( $menus_url ); ?>" class="button button-primary">
+						<?php esc_html_e( 'Open Navigation', 'wb-listora' ); ?>
+					</a>
+				<?php elseif ( current_theme_supports( 'menus' ) ) : ?>
 					<em><?php esc_html_e( 'This theme has no menu assigned yet, so there is nowhere to add them.', 'wb-listora' ); ?></em>
 					<a href="<?php echo esc_url( $menus_url ); ?>" class="button button-primary">
 						<?php esc_html_e( 'Set up a menu', 'wb-listora' ); ?>
 					</a>
+				<?php else : ?>
+					<em><?php esc_html_e( 'This theme has no menus. Link these pages from your theme or page builder.', 'wb-listora' ); ?></em>
 				<?php endif; ?>
 				<a href="<?php echo esc_url( $dismiss ); ?>" class="button button-secondary">
 					<?php esc_html_e( 'No thanks', 'wb-listora' ); ?>
