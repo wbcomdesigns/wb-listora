@@ -262,7 +262,7 @@ class Import_Export_Tabs {
 				echo '<div class="listora-migration-card__count">';
 				printf(
 					/* translators: %s: formatted listing count */
-					esc_html__( '%s listings available for migration.', 'wb-listora' ),
+					esc_html( _n( '%s listing available for migration.', '%s listings available for migration.', (int) $count, 'wb-listora' ) ),
 					'<strong>' . esc_html( number_format_i18n( $count ) ) . '</strong>'
 				);
 				echo '</div>';

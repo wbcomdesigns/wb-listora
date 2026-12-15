@@ -397,7 +397,7 @@ class Health_Check {
 			'state'       => self::STATE_PASS,
 			'description' => sprintf(
 				/* translators: %s: number of indexed listings */
-				__( '%s listings indexed, with the FULLTEXT index in place.', 'wb-listora' ),
+				_n( '%s listing indexed, with the FULLTEXT index in place.', '%s listings indexed, with the FULLTEXT index in place.', (int) $indexed, 'wb-listora' ),
 				number_format_i18n( $indexed )
 			),
 		);

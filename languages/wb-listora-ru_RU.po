@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-11T10:29:32+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:31:52+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -136,7 +136,7 @@ msgstr "Пятница"
 msgid "Saturday"
 msgstr "Суббота"
 
-#: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:497
+#: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:501
 #: includes/class-assets.php:308 includes/submission-field-renderer.php:514
 #: includes/submission-field-renderer.php:572
 msgid "Closed"
@@ -219,250 +219,7 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr "Хлебные крошки"
 
-#: blocks/listing-detail/render.php:482 includes/class-assets.php:316
-#: includes/import-export/class-hivepress-migrator.php:280
-#: includes/search/search-url-helpers.php:172
-msgid "Verified"
-msgstr "Подтверждено"
-
-#: blocks/listing-detail/render.php:492 blocks/listing-detail/render.php:493
-#: includes/search/search-url-helpers.php:170
-msgid "Open now"
-msgstr "Открыто сейчас"
-
-#: blocks/listing-detail/render.php:496
-msgid "Currently closed"
-msgstr "Сейчас закрыто"
-
-#. translators: 1: average rating, 2: number of reviews
-#: blocks/listing-detail/render.php:520
-#, php-format
-msgid "Rated %1$s out of 5 based on %2$s review"
-msgid_plural "Rated %1$s out of 5 based on %2$s reviews"
-msgstr[0] "Оценка %1$s из 5 на основе %2$s отзыва"
-msgstr[1] "Оценка %1$s из 5 на основе %2$s отзывов"
-msgstr[2] "Оценка %1$s из 5 на основе %2$s отзывов"
-
-#: blocks/listing-detail/render.php:544 includes/class-contact-form.php:438
-msgid "Contact owner"
-msgstr "Связаться с владельцем"
-
-#: blocks/listing-detail/render.php:550
-msgid "Directions"
-msgstr "Маршрут"
-
-#: blocks/listing-detail/render.php:555 blocks/listing-detail/render.php:1110
-#: includes/class-assets.php:294
-#: templates/blocks/listing-card/card-image.php:91
-msgid "Save to favorites"
-msgstr "Добавить в избранное"
-
-#: blocks/listing-detail/render.php:557 blocks/listing-detail/render.php:1111
-#: includes/admin/class-email-log-page.php:125
-#: includes/admin/class-leads-page.php:136
-msgid "Save"
-msgstr "Сохранить"
-
-#: blocks/listing-detail/render.php:558 blocks/listing-detail/render.php:1112
-#: blocks/user-dashboard/render.php:878
-#: includes/privacy/class-privacy-exporter.php:442
-msgid "Saved"
-msgstr "Сохранено"
-
-#: blocks/listing-detail/render.php:574 includes/class-assets.php:297
-msgid "Share"
-msgstr "Поделиться"
-
-#: blocks/listing-detail/render.php:608
-msgid "Claim"
-msgstr "Заявка"
-
-#: blocks/listing-detail/render.php:622
-#: templates/blocks/listing-detail/tabs.php:694
-#: templates/blocks/listing-reviews/review-card.php:86
-msgid "Report"
-msgstr "Пожаловаться"
-
-#: blocks/listing-detail/render.php:640
-#: includes/admin/class-settings-page.php:567
-#: templates/blocks/user-dashboard/tab-listings.php:504
-msgid "More"
-msgstr "Ещё"
-
-#. translators: %d: credit cost
-#: blocks/listing-detail/render.php:660
-#, php-format
-msgid "Feature This Listing (%d credit)"
-msgid_plural "Feature This Listing (%d credits)"
-msgstr[0] "Сделать объявление рекомендуемым (%d кредит)"
-msgstr[1] "Сделать объявление рекомендуемым (%d кредита)"
-msgstr[2] "Сделать объявление рекомендуемым (%d кредитов)"
-
-#. translators: 1: credit cost, 2: duration in days
-#: blocks/listing-detail/render.php:670
-#, php-format
-msgid "Feature for %1$d credit · %2$d days"
-msgid_plural "Feature for %1$d credits · %2$d days"
-msgstr[0] "Рекомендуемое за %1$d кредит · %2$d дней"
-msgstr[1] "Рекомендуемое за %1$d кредита · %2$d дней"
-msgstr[2] "Рекомендуемое за %1$d кредитов · %2$d дней"
-
-#: blocks/listing-detail/render.php:696
-msgid "Featured (permanent)"
-msgstr "Рекомендуемое (постоянно)"
-
-#. translators: %s: date the listing stays featured until
-#. translators: %s: human-friendly expiration date.
-#. translators: %s: date listing stays featured until
-#: blocks/listing-detail/render.php:700
-#: includes/admin/class-listing-columns.php:378
-#: templates/blocks/user-dashboard/tab-listings.php:262
-#, php-format
-msgid "Featured until %s"
-msgstr "Рекомендуемое до %s"
-
-#: blocks/listing-detail/render.php:894
-msgid "Related Listings"
-msgstr "Похожие объявления"
-
-#: blocks/listing-detail/render.php:1024 blocks/listing-detail/render.php:1060
-#: includes/admin/class-admin-table.php:229
-#: includes/admin/class-pro-promotion.php:212
-#: includes/admin/class-pro-promotion.php:869
-#: includes/admin/class-settings-page.php:1579 includes/class-assets.php:315
-#: templates/blocks/reviews/report-modal.php:21
-#: templates/blocks/user-dashboard/tab-listings.php:572
-#: templates/blocks/user-dashboard/tab-listings.php:775
-msgid "Close"
-msgstr "Закрыть"
-
-#: blocks/listing-detail/render.php:1030
-msgid "Claim This Business"
-msgstr "Заявить права на этот бизнес"
-
-#: blocks/listing-detail/render.php:1031
-msgid ""
-"Prove you own or manage this business. Once approved, you can edit the "
-"listing and reply to its reviews."
-msgstr ""
-"Подтвердите, что вы владеете этим бизнесом или управляете им. После "
-"одобрения вы сможете редактировать объявление и отвечать на отзывы."
-
-#: blocks/listing-detail/render.php:1035
-msgid "Proof of Ownership"
-msgstr "Подтверждение права собственности"
-
-#: blocks/listing-detail/render.php:1037
-msgid ""
-"Explain how you are connected to this business (e.g., I am the owner, I "
-"manage the location at...)"
-msgstr ""
-"Объясните, как вы связаны с этим бизнесом (например, я владелец, я управляю "
-"точкой по адресу...)"
-
-#: blocks/listing-detail/render.php:1040
-msgid "Upload proof document"
-msgstr "Загрузить подтверждающий документ"
-
-#: blocks/listing-detail/render.php:1041
-msgid ""
-"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
-"or PDF, max 5 MB)."
-msgstr ""
-"Лицензия на ведение бизнеса, счёт за коммунальные услуги или официальный "
-"документ (JPEG, PNG, GIF, WebP или PDF, не более 5 МБ)."
-
-#: blocks/listing-detail/render.php:1045 includes/class-assets.php:347
-msgid "Submit Claim"
-msgstr "Отправить заявку"
-
-#: blocks/listing-detail/render.php:1046 blocks/listing-detail/render.php:1087
-#: includes/class-assets.php:387 includes/class-assets.php:497
-#: templates/blocks/listing-reviews/review-form.php:124
-#: templates/blocks/reviews/reply-form.php:55
-#: templates/blocks/reviews/report-modal.php:43
-#: templates/blocks/user-dashboard/tab-listings.php:671
-#: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:873
-msgid "Cancel"
-msgstr "Отмена"
-
-#: blocks/listing-detail/render.php:1066
-msgid "Report This Listing"
-msgstr "Пожаловаться на это объявление"
-
-#: blocks/listing-detail/render.php:1067
-#: templates/blocks/reviews/report-modal.php:28
-msgid "Tell us what is wrong so our team can review it."
-msgstr "Расскажите нам, что не так, чтобы наша команда могла это проверить."
-
-#: blocks/listing-detail/render.php:1071
-#: templates/blocks/reviews/report-modal.php:32
-msgid "Reason"
-msgstr "Причина"
-
-#: blocks/listing-detail/render.php:1073
-#: includes/admin/class-report-metabox.php:53
-msgid "Inaccurate information"
-msgstr "Неточная информация"
-
-#: blocks/listing-detail/render.php:1074
-#: includes/admin/class-report-metabox.php:54
-msgid "Spam or misleading"
-msgstr "Спам или введение в заблуждение"
-
-#: blocks/listing-detail/render.php:1075
-#: includes/admin/class-report-metabox.php:55
-msgid "Permanently closed"
-msgstr "Навсегда закрыто"
-
-#: blocks/listing-detail/render.php:1076
-#: includes/admin/class-report-metabox.php:56
-msgid "Duplicate listing"
-msgstr "Дублирующееся объявление"
-
-#: blocks/listing-detail/render.php:1077
-#: includes/admin/class-report-metabox.php:57
-msgid "Offensive or inappropriate"
-msgstr "Оскорбительный или неприемлемый контент"
-
-#: blocks/listing-detail/render.php:1078
-#: includes/admin/class-report-metabox.php:58
-#: includes/class-template-helpers.php:868
-msgid "Something else"
-msgstr "Другое"
-
-#: blocks/listing-detail/render.php:1082
-msgid "Details (optional)"
-msgstr "Подробности (необязательно)"
-
-#: blocks/listing-detail/render.php:1083
-msgid "Add anything that helps us review this listing."
-msgstr ""
-"Добавьте любую информацию, которая поможет нам проверить это объявление."
-
-#: blocks/listing-detail/render.php:1086 includes/class-assets.php:351
-#: templates/blocks/reviews/report-modal.php:42
-msgid "Submit Report"
-msgstr "Отправить жалобу"
-
-#: blocks/listing-detail/render.php:1101
-msgid "Call"
-msgstr "Позвонить"
-
-#: blocks/listing-detail/render.php:1106
-msgid "Visit"
-msgstr "Посетить"
-
-#: blocks/listing-featured/render.php:88
-msgid "No featured listings yet"
-msgstr "Пока нет рекомендуемых объявлений"
-
-#: blocks/listing-featured/render.php:89
-msgid "Listings marked as featured will appear here."
-msgstr "Здесь появятся объявления, отмеченные как рекомендуемые."
-
-#: blocks/listing-grid/render.php:221
+#: blocks/listing-detail/render.php:482 blocks/listing-grid/render.php:221
 #: includes/admin/class-featured-metabox.php:42
 #: includes/admin/class-listing-columns.php:180 includes/class-assets.php:313
 #: includes/import-export/class-hivepress-migrator.php:274
@@ -473,6 +230,249 @@ msgstr "Здесь появятся объявления, отмеченные �
 #: src/blocks/listing-search/index.js:54
 msgid "Featured"
 msgstr "Рекомендуемое"
+
+#: blocks/listing-detail/render.php:486 includes/class-assets.php:316
+#: includes/import-export/class-hivepress-migrator.php:280
+#: includes/search/search-url-helpers.php:172
+msgid "Verified"
+msgstr "Подтверждено"
+
+#: blocks/listing-detail/render.php:496 blocks/listing-detail/render.php:497
+#: includes/search/search-url-helpers.php:170
+msgid "Open now"
+msgstr "Открыто сейчас"
+
+#: blocks/listing-detail/render.php:500
+msgid "Currently closed"
+msgstr "Сейчас закрыто"
+
+#. translators: 1: average rating, 2: number of reviews
+#: blocks/listing-detail/render.php:524
+#, php-format
+msgid "Rated %1$s out of 5 based on %2$s review"
+msgid_plural "Rated %1$s out of 5 based on %2$s reviews"
+msgstr[0] "Оценка %1$s из 5 на основе %2$s отзыва"
+msgstr[1] "Оценка %1$s из 5 на основе %2$s отзывов"
+msgstr[2] "Оценка %1$s из 5 на основе %2$s отзывов"
+
+#: blocks/listing-detail/render.php:548 includes/class-contact-form.php:438
+msgid "Contact owner"
+msgstr "Связаться с владельцем"
+
+#: blocks/listing-detail/render.php:554
+msgid "Directions"
+msgstr "Маршрут"
+
+#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:1114
+#: includes/class-assets.php:294
+#: templates/blocks/listing-card/card-image.php:91
+msgid "Save to favorites"
+msgstr "Добавить в избранное"
+
+#: blocks/listing-detail/render.php:561 blocks/listing-detail/render.php:1115
+#: includes/admin/class-email-log-page.php:125
+#: includes/admin/class-leads-page.php:136
+msgid "Save"
+msgstr "Сохранить"
+
+#: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1116
+#: blocks/user-dashboard/render.php:878
+#: includes/privacy/class-privacy-exporter.php:442
+msgid "Saved"
+msgstr "Сохранено"
+
+#: blocks/listing-detail/render.php:578 includes/class-assets.php:297
+msgid "Share"
+msgstr "Поделиться"
+
+#: blocks/listing-detail/render.php:612
+msgid "Claim"
+msgstr "Заявка"
+
+#: blocks/listing-detail/render.php:626
+#: templates/blocks/listing-detail/tabs.php:694
+#: templates/blocks/listing-reviews/review-card.php:86
+msgid "Report"
+msgstr "Пожаловаться"
+
+#: blocks/listing-detail/render.php:644
+#: includes/admin/class-settings-page.php:567
+#: templates/blocks/user-dashboard/tab-listings.php:504
+msgid "More"
+msgstr "Ещё"
+
+#. translators: %d: credit cost
+#: blocks/listing-detail/render.php:664
+#, php-format
+msgid "Feature This Listing (%d credit)"
+msgid_plural "Feature This Listing (%d credits)"
+msgstr[0] "Сделать объявление рекомендуемым (%d кредит)"
+msgstr[1] "Сделать объявление рекомендуемым (%d кредита)"
+msgstr[2] "Сделать объявление рекомендуемым (%d кредитов)"
+
+#. translators: 1: credit cost, 2: duration in days
+#: blocks/listing-detail/render.php:674
+#, php-format
+msgid "Feature for %1$d credit · %2$d days"
+msgid_plural "Feature for %1$d credits · %2$d days"
+msgstr[0] "Рекомендуемое за %1$d кредит · %2$d дней"
+msgstr[1] "Рекомендуемое за %1$d кредита · %2$d дней"
+msgstr[2] "Рекомендуемое за %1$d кредитов · %2$d дней"
+
+#: blocks/listing-detail/render.php:700
+msgid "Featured (permanent)"
+msgstr "Рекомендуемое (постоянно)"
+
+#. translators: %s: date the listing stays featured until
+#. translators: %s: human-friendly expiration date.
+#. translators: %s: date listing stays featured until
+#: blocks/listing-detail/render.php:704
+#: includes/admin/class-listing-columns.php:378
+#: templates/blocks/user-dashboard/tab-listings.php:262
+#, php-format
+msgid "Featured until %s"
+msgstr "Рекомендуемое до %s"
+
+#: blocks/listing-detail/render.php:898
+msgid "Related Listings"
+msgstr "Похожие объявления"
+
+#: blocks/listing-detail/render.php:1028 blocks/listing-detail/render.php:1064
+#: includes/admin/class-admin-table.php:229
+#: includes/admin/class-pro-promotion.php:212
+#: includes/admin/class-pro-promotion.php:869
+#: includes/admin/class-settings-page.php:1579 includes/class-assets.php:315
+#: templates/blocks/reviews/report-modal.php:21
+#: templates/blocks/user-dashboard/tab-listings.php:572
+#: templates/blocks/user-dashboard/tab-listings.php:775
+msgid "Close"
+msgstr "Закрыть"
+
+#: blocks/listing-detail/render.php:1034
+msgid "Claim This Business"
+msgstr "Заявить права на этот бизнес"
+
+#: blocks/listing-detail/render.php:1035
+msgid ""
+"Prove you own or manage this business. Once approved, you can edit the "
+"listing and reply to its reviews."
+msgstr ""
+"Подтвердите, что вы владеете этим бизнесом или управляете им. После "
+"одобрения вы сможете редактировать объявление и отвечать на отзывы."
+
+#: blocks/listing-detail/render.php:1039
+msgid "Proof of Ownership"
+msgstr "Подтверждение права собственности"
+
+#: blocks/listing-detail/render.php:1041
+msgid ""
+"Explain how you are connected to this business (e.g., I am the owner, I "
+"manage the location at...)"
+msgstr ""
+"Объясните, как вы связаны с этим бизнесом (например, я владелец, я управляю "
+"точкой по адресу...)"
+
+#: blocks/listing-detail/render.php:1044
+msgid "Upload proof document"
+msgstr "Загрузить подтверждающий документ"
+
+#: blocks/listing-detail/render.php:1045
+msgid ""
+"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
+"or PDF, max 5 MB)."
+msgstr ""
+"Лицензия на ведение бизнеса, счёт за коммунальные услуги или официальный "
+"документ (JPEG, PNG, GIF, WebP или PDF, не более 5 МБ)."
+
+#: blocks/listing-detail/render.php:1049 includes/class-assets.php:347
+msgid "Submit Claim"
+msgstr "Отправить заявку"
+
+#: blocks/listing-detail/render.php:1050 blocks/listing-detail/render.php:1091
+#: includes/class-assets.php:387 includes/class-assets.php:497
+#: templates/blocks/listing-reviews/review-form.php:124
+#: templates/blocks/reviews/reply-form.php:55
+#: templates/blocks/reviews/report-modal.php:43
+#: templates/blocks/user-dashboard/tab-listings.php:671
+#: templates/blocks/user-dashboard/tab-listings.php:801
+#: assets/js/admin/type-editor.js:873
+msgid "Cancel"
+msgstr "Отмена"
+
+#: blocks/listing-detail/render.php:1070
+msgid "Report This Listing"
+msgstr "Пожаловаться на это объявление"
+
+#: blocks/listing-detail/render.php:1071
+#: templates/blocks/reviews/report-modal.php:28
+msgid "Tell us what is wrong so our team can review it."
+msgstr "Расскажите нам, что не так, чтобы наша команда могла это проверить."
+
+#: blocks/listing-detail/render.php:1075
+#: templates/blocks/reviews/report-modal.php:32
+msgid "Reason"
+msgstr "Причина"
+
+#: blocks/listing-detail/render.php:1077
+#: includes/admin/class-report-metabox.php:53
+msgid "Inaccurate information"
+msgstr "Неточная информация"
+
+#: blocks/listing-detail/render.php:1078
+#: includes/admin/class-report-metabox.php:54
+msgid "Spam or misleading"
+msgstr "Спам или введение в заблуждение"
+
+#: blocks/listing-detail/render.php:1079
+#: includes/admin/class-report-metabox.php:55
+msgid "Permanently closed"
+msgstr "Навсегда закрыто"
+
+#: blocks/listing-detail/render.php:1080
+#: includes/admin/class-report-metabox.php:56
+msgid "Duplicate listing"
+msgstr "Дублирующееся объявление"
+
+#: blocks/listing-detail/render.php:1081
+#: includes/admin/class-report-metabox.php:57
+msgid "Offensive or inappropriate"
+msgstr "Оскорбительный или неприемлемый контент"
+
+#: blocks/listing-detail/render.php:1082
+#: includes/admin/class-report-metabox.php:58
+#: includes/class-template-helpers.php:868
+msgid "Something else"
+msgstr "Другое"
+
+#: blocks/listing-detail/render.php:1086
+msgid "Details (optional)"
+msgstr "Подробности (необязательно)"
+
+#: blocks/listing-detail/render.php:1087
+msgid "Add anything that helps us review this listing."
+msgstr ""
+"Добавьте любую информацию, которая поможет нам проверить это объявление."
+
+#: blocks/listing-detail/render.php:1090 includes/class-assets.php:351
+#: templates/blocks/reviews/report-modal.php:42
+msgid "Submit Report"
+msgstr "Отправить жалобу"
+
+#: blocks/listing-detail/render.php:1105
+msgid "Call"
+msgstr "Позвонить"
+
+#: blocks/listing-detail/render.php:1110
+msgid "Visit"
+msgstr "Посетить"
+
+#: blocks/listing-featured/render.php:88
+msgid "No featured listings yet"
+msgstr "Пока нет рекомендуемых объявлений"
+
+#: blocks/listing-featured/render.php:89
+msgid "Listings marked as featured will appear here."
+msgstr "Здесь появятся объявления, отмеченные как рекомендуемые."
 
 #: blocks/listing-grid/render.php:222 src/blocks/listing-featured/index.js:54
 #: src/blocks/listing-reviews/index.js:41 src/blocks/listing-search/index.js:55
@@ -539,7 +539,7 @@ msgstr "Открыть настройки карты"
 msgid "Search listings..."
 msgstr "Поиск объявлений..."
 
-#: blocks/listing-search/render.php:177
+#: blocks/listing-search/render.php:191
 msgid "Search listings"
 msgstr "Поиск объявлений"
 
@@ -703,7 +703,7 @@ msgstr "Здравствуйте, %s!"
 #: blocks/user-dashboard/render.php:584 blocks/user-dashboard/render.php:767
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -998,7 +998,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:332
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -1157,7 +1157,7 @@ msgid "Listora"
 msgstr "Listora"
 
 #: includes/admin/class-admin.php:394 includes/admin/class-admin.php:395
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 #: includes/core/class-taxonomies.php:91
 #: includes/import-export/class-bdp-migrator.php:273
 #: includes/import-export/class-directorist-migrator.php:279
@@ -1168,7 +1168,7 @@ msgid "Categories"
 msgstr "Категории"
 
 #: includes/admin/class-admin.php:413 includes/admin/class-admin.php:414
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 #: includes/core/class-taxonomies.php:192
 #: includes/import-export/class-directorist-migrator.php:285
 msgid "Locations"
@@ -1176,7 +1176,7 @@ msgstr "Местоположения"
 
 #: includes/admin/class-admin.php:422 includes/admin/class-admin.php:423
 #: includes/admin/class-features-settings-tab.php:221
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 #: includes/admin/class-settings-page.php:483
 #: includes/core/class-taxonomies.php:240
 #: templates/blocks/listing-search/filters.php:162
@@ -1184,7 +1184,7 @@ msgid "Features"
 msgstr "Удобства"
 
 #: includes/admin/class-admin.php:431 includes/admin/class-admin.php:432
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 #: includes/core/class-taxonomies.php:139
 #: includes/import-export/class-bdp-migrator.php:279
 #: includes/import-export/class-csv-importer.php:61
@@ -1196,7 +1196,7 @@ msgid "Tags"
 msgstr "Метки"
 
 #: includes/admin/class-admin.php:442 includes/admin/class-admin.php:443
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 #: includes/core/class-taxonomies.php:300
 msgid "Service Categories"
 msgstr "Категории услуг"
@@ -1537,7 +1537,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1741 includes/admin/class-admin.php:2154
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-leads-page.php:153
-#: templates/blocks/listing-search/filters.php:226
+#: templates/blocks/listing-search/filters.php:228
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:184
 #: src/shared/components/SpacingControl.js:51
@@ -1653,7 +1653,7 @@ msgstr "Статус"
 #: includes/admin/class-admin.php:1811
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:310
+#: templates/blocks/listing-search/filters.php:316
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -3074,12 +3074,12 @@ msgstr ""
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
 #: includes/rest/class-import-export-controller.php:420
-#: includes/rest/class-listing-types-controller.php:315
-#: includes/rest/class-listing-types-controller.php:323
-#: includes/rest/class-listing-types-controller.php:341
-#: includes/rest/class-listing-types-controller.php:349
-#: includes/rest/class-listing-types-controller.php:367
-#: includes/rest/class-listing-types-controller.php:375
+#: includes/rest/class-listing-types-controller.php:317
+#: includes/rest/class-listing-types-controller.php:325
+#: includes/rest/class-listing-types-controller.php:343
+#: includes/rest/class-listing-types-controller.php:351
+#: includes/rest/class-listing-types-controller.php:369
+#: includes/rest/class-listing-types-controller.php:377
 #: includes/rest/class-reviews-controller.php:1201
 #: includes/rest/class-reviews-controller.php:1282
 #: includes/rest/class-services-controller.php:536
@@ -3770,8 +3770,11 @@ msgstr ""
 #. translators: %s: number of indexed listings
 #: includes/admin/class-health-check.php:400
 #, php-format
-msgid "%s listings indexed, with the FULLTEXT index in place."
-msgstr "Проиндексировано объявлений: %s, индекс FULLTEXT на месте."
+msgid "%s listing indexed, with the FULLTEXT index in place."
+msgid_plural "%s listings indexed, with the FULLTEXT index in place."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: 1: cron hook name, 2: product name
 #: includes/admin/class-health-check.php:430
@@ -4006,8 +4009,11 @@ msgstr "Не обнаружено"
 #. translators: %s: formatted listing count
 #: includes/admin/class-import-export-tabs.php:265
 #, php-format
-msgid "%s listings available for migration."
-msgstr "Для миграции доступно объявлений: %s."
+msgid "%s listing available for migration."
+msgid_plural "%s listings available for migration."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/admin/class-import-export-tabs.php:276
 msgid "Dry run (validate without importing)"
@@ -4204,60 +4210,60 @@ msgstr ""
 msgid "Send reply"
 msgstr "Отправить ответ"
 
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 msgid "Every listing in your directory: review, edit, feature or remove."
 msgstr ""
 "Все объявления вашего каталога: проверяйте, редактируйте, рекомендуйте или "
 "удаляйте."
 
-#: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-list-screen-header.php:41
 msgid "Pricing Plans"
 msgstr "Тарифные планы"
 
-#: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-list-screen-header.php:41
 msgid "Add Plan"
 msgstr "Добавить тариф"
 
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 msgid "Group listings so visitors can browse and filter them."
 msgstr ""
 "Группируйте объявления, чтобы посетители могли просматривать и фильтровать "
 "их."
 
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 msgid "Add Category"
 msgstr "Добавить категорию"
 
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 msgid "The places your listings are in, for browsing and filtering."
 msgstr "Места, где находятся ваши объявления, для просмотра и фильтрации."
 
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 msgid "Add Location"
 msgstr "Добавить местоположение"
 
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 msgid "Amenities a listing can offer, such as parking or Wi-Fi."
 msgstr ""
 "Удобства, которые может предлагать объявление, например парковка или Wi-Fi."
 
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 msgid "Add Feature"
 msgstr "Добавить особенность"
 
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 msgid "Free-form labels visitors can search and filter by."
 msgstr "Произвольные метки, по которым посетители могут искать и фильтровать."
 
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 msgid "Add Tag"
 msgstr "Добавить метку"
 
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 msgid "Group the services a listing offers."
 msgstr "Группируйте услуги, которые предлагает объявление."
 
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 msgid "Add Service Category"
 msgstr "Добавить категорию услуг"
 
@@ -7391,7 +7397,7 @@ msgstr "Добавить новый тип"
 #. translators: %d: listings moved.
 #. translators: %d: number of listings moved to another type.
 #: includes/admin/class-type-editor.php:285
-#: includes/rest/class-listing-types-controller.php:556
+#: includes/rest/class-listing-types-controller.php:558
 #, php-format
 msgid "Type deleted. %d listing was moved to the type you chose."
 msgid_plural "Type deleted. %d listings were moved to the type you chose."
@@ -7401,7 +7407,7 @@ msgstr[2] "Тип удалён. %d объявлений перенесено в 
 
 #. translators: %d: listings moved.
 #: includes/admin/class-type-editor.php:285
-#: includes/rest/class-listing-types-controller.php:557
+#: includes/rest/class-listing-types-controller.php:559
 msgid "Type deleted."
 msgstr "Тип удалён."
 
@@ -8274,7 +8280,7 @@ msgid "Please log in to continue."
 msgstr "Пожалуйста, войдите, чтобы продолжить."
 
 #: includes/class-assets.php:307
-#: templates/blocks/listing-search/filters.php:273
+#: templates/blocks/listing-search/filters.php:277
 msgid "Open Now"
 msgstr "Открыто сейчас"
 
@@ -9095,8 +9101,8 @@ msgstr "Связь с владельцами объявлений на этом 
 #: includes/rest/class-listings-controller.php:1536
 #: includes/rest/class-listings-controller.php:1622
 #: includes/rest/class-listings-controller.php:1729
-#: includes/rest/class-listings-controller.php:2028
-#: includes/rest/class-listings-controller.php:2049
+#: includes/rest/class-listings-controller.php:2032
+#: includes/rest/class-listings-controller.php:2053
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -11338,14 +11344,17 @@ msgstr "всего"
 
 #. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
 #. translators: 1: limit count, 2: period label.
-#: includes/core/class-listing-limits.php:200
-#: includes/core/class-listing-limits.php:225
+#: includes/core/class-listing-limits.php:201
+#: includes/core/class-listing-limits.php:226
 #, php-format
-msgid "You have reached your limit of %1$d listings %2$s."
-msgstr "Вы достигли лимита в %1$d объявлений %2$s."
+msgid "You have reached your limit of %1$d listing %2$s."
+msgid_plural "You have reached your limit of %1$d listings %2$s."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: 1: required credits, 2: current balance.
-#: includes/core/class-listing-limits.php:266
+#: includes/core/class-listing-limits.php:267
 #, php-format
 msgid "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr ""
@@ -12495,9 +12504,9 @@ msgstr "Выберите другой тип объявлений, в котор
 #: includes/core/class-listing-type-registry.php:764
 #: includes/rest/class-listing-types-controller.php:177
 #: includes/rest/class-listing-types-controller.php:206
-#: includes/rest/class-listing-types-controller.php:263
-#: includes/rest/class-listing-types-controller.php:442
-#: includes/rest/class-listing-types-controller.php:514
+#: includes/rest/class-listing-types-controller.php:265
+#: includes/rest/class-listing-types-controller.php:444
+#: includes/rest/class-listing-types-controller.php:516
 msgid "Listing type not found."
 msgstr "Тип объявления не найден."
 
@@ -14515,16 +14524,16 @@ msgstr ""
 "Тип, в который нужно перенести объявления этого типа. Обязателен, если у "
 "типа есть объявления."
 
-#: includes/rest/class-listing-types-controller.php:400
+#: includes/rest/class-listing-types-controller.php:402
 msgid "A type with this slug already exists."
 msgstr "Тип с таким ярлыком (slug) уже существует."
 
-#: includes/rest/class-listing-types-controller.php:420
+#: includes/rest/class-listing-types-controller.php:422
 msgid "Failed to create listing type."
 msgstr "Не удалось создать тип объявления."
 
 #. translators: %d: number of listings.
-#: includes/rest/class-listing-types-controller.php:530
+#: includes/rest/class-listing-types-controller.php:532
 #, php-format
 msgid ""
 "%d listing uses this type. Choose a type to move it to (reassign_to) before "
@@ -14542,11 +14551,11 @@ msgstr[2] ""
 "Этот тип используется в %d объявлениях. Перед удалением выберите тип, в "
 "который их нужно перенести (reassign_to)."
 
-#: includes/rest/class-listing-types-controller.php:669
+#: includes/rest/class-listing-types-controller.php:671
 msgid "Display name for the listing type."
 msgstr "Отображаемое имя для типа объявления."
 
-#: includes/rest/class-listing-types-controller.php:675
+#: includes/rest/class-listing-types-controller.php:677
 msgid "URL-safe slug. Auto-generated from name if omitted."
 msgstr ""
 "Ярлык (slug), безопасный для URL. Генерируется автоматически из названия, "
@@ -14760,45 +14769,45 @@ msgstr "Для продления объявления необходимо во
 msgid "You do not have permission to renew this listing."
 msgstr "У вас нет прав для продления этого объявления."
 
-#: includes/rest/class-listings-controller.php:1973
-#: includes/rest/class-listings-controller.php:2057
+#: includes/rest/class-listings-controller.php:1977
+#: includes/rest/class-listings-controller.php:2061
 msgid "Renewal is disabled on this site."
 msgstr "Продление отключено на этом сайте."
 
-#: includes/rest/class-listings-controller.php:1978
+#: includes/rest/class-listings-controller.php:1982
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 "Срок действия этого объявления не ограничен, поэтому продлевать нечего."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1988
+#: includes/rest/class-listings-controller.php:1992
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "Вы можете продлить объявление в течение %d дней до истечения срока."
 
-#: includes/rest/class-listings-controller.php:2089
+#: includes/rest/class-listings-controller.php:2093
 msgid "Listing not ready to renew yet."
 msgstr "Объявление еще не готово к продлению."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2137
+#: includes/rest/class-listings-controller.php:2141
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Продление: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2141
+#: includes/rest/class-listings-controller.php:2145
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "Не удалось продлить ваше объявление. Деньги не списаны. Повторите попытку."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2246
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Объявление продлено до %s."
 
-#: includes/rest/class-listings-controller.php:2245
+#: includes/rest/class-listings-controller.php:2249
 msgid "Listing renewed. It no longer expires."
 msgstr "Объявление продлено. Срок его действия больше не истекает."
 
@@ -15240,7 +15249,7 @@ msgid "Near a location"
 msgstr "Рядом с местом"
 
 #: includes/search/search-url-helpers.php:183
-#: templates/blocks/listing-search/filters.php:324
+#: templates/blocks/listing-search/filters.php:330
 msgid "Today"
 msgstr "Сегодня"
 
@@ -16248,7 +16257,7 @@ msgid "Add a listing"
 msgstr "Добавить объявление"
 
 #: templates/blocks/listing-grid/grid.php:128
-#: templates/blocks/listing-search/filters.php:378
+#: templates/blocks/listing-search/filters.php:384
 msgid "Clear All Filters"
 msgstr "Сбросить все фильтры"
 
@@ -16429,43 +16438,43 @@ msgstr "%s и выше"
 msgid "Show all features (%s)"
 msgstr "Показать все особенности (%s)"
 
-#: templates/blocks/listing-search/filters.php:281
+#: templates/blocks/listing-search/filters.php:285
 msgid "Min"
 msgstr "Мин"
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:282
+#: templates/blocks/listing-search/filters.php:287
 #, php-format
 msgid "Minimum %s"
 msgstr "Минимум %s"
 
-#: templates/blocks/listing-search/filters.php:290
+#: templates/blocks/listing-search/filters.php:295
 msgid "Max"
 msgstr "Макс"
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:291
+#: templates/blocks/listing-search/filters.php:297
 #, php-format
 msgid "Maximum %s"
 msgstr "Максимум %s"
 
-#: templates/blocks/listing-search/filters.php:336
+#: templates/blocks/listing-search/filters.php:342
 msgid "This Weekend"
 msgstr "В эти выходные"
 
-#: templates/blocks/listing-search/filters.php:348
+#: templates/blocks/listing-search/filters.php:354
 msgid "Happening Now"
 msgstr "Происходит сейчас"
 
-#: templates/blocks/listing-search/filters.php:355
+#: templates/blocks/listing-search/filters.php:361
 msgid "From date"
 msgstr "С даты"
 
-#: templates/blocks/listing-search/filters.php:363
+#: templates/blocks/listing-search/filters.php:369
 msgid "To date"
 msgstr "По дату"
 
-#: templates/blocks/listing-search/filters.php:385
+#: templates/blocks/listing-search/filters.php:391
 msgid "Apply Filters"
 msgstr "Применить фильтры"
 
@@ -18149,7 +18158,7 @@ msgstr ""
 "функции, которые он обеспечивает, отключены. Переустановите WB Listora из "
 "полного zip-архива, чтобы восстановить их."
 
-#: wb-listora.php:1266
+#: wb-listora.php:1271
 msgid ""
 "Another payment on your account is still being processed. Please try again "
 "in a moment."
@@ -18158,7 +18167,7 @@ msgstr ""
 "чуть позже."
 
 #. translators: %s: plugin folder name that bundles the older library.
-#: wb-listora.php:1341
+#: wb-listora.php:1346
 #, php-format
 msgid ""
 "WB Listora: credits are disabled because the plugin in %s is loading an "
@@ -18169,7 +18178,7 @@ msgstr ""
 "копию библиотеки Wbcom Credits. Обновите этот плагин до последней версии, "
 "чтобы восстановить балансы кредитов, заморозки и покупки."
 
-#: wb-listora.php:1344
+#: wb-listora.php:1349
 msgid ""
 "WB Listora: credits are disabled because another plugin on this site is "
 "loading an older copy of the Wbcom Credits library. Update your Wbcom "
@@ -19372,6 +19381,18 @@ msgstr "аккаунт"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "мои объявления"
+
+#, php-format
+#~ msgid "%s listings indexed, with the FULLTEXT index in place."
+#~ msgstr "Проиндексировано объявлений: %s, индекс FULLTEXT на месте."
+
+#, php-format
+#~ msgid "%s listings available for migration."
+#~ msgstr "Для миграции доступно объявлений: %s."
+
+#, php-format
+#~ msgid "You have reached your limit of %1$d listings %2$s."
+#~ msgstr "Вы достигли лимита в %1$d объявлений %2$s."
 
 #~ msgid "Overlay"
 #~ msgstr "Наложение"

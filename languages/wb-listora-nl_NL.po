@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-11T10:29:32+00:00\n"
+"POT-Creation-Date: 2026-12-15T05:31:52+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -134,7 +134,7 @@ msgstr "Vrijdag"
 msgid "Saturday"
 msgstr "Zaterdag"
 
-#: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:497
+#: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:501
 #: includes/class-assets.php:308 includes/submission-field-renderer.php:514
 #: includes/submission-field-renderer.php:572
 msgid "Closed"
@@ -215,246 +215,7 @@ msgstr "Deze vermelding is verlopen, dus de gegevens zijn mogelijk verouderd."
 msgid "Breadcrumb"
 msgstr "Breadcrumb"
 
-#: blocks/listing-detail/render.php:482 includes/class-assets.php:316
-#: includes/import-export/class-hivepress-migrator.php:280
-#: includes/search/search-url-helpers.php:172
-msgid "Verified"
-msgstr "Geverifieerd"
-
-#: blocks/listing-detail/render.php:492 blocks/listing-detail/render.php:493
-#: includes/search/search-url-helpers.php:170
-msgid "Open now"
-msgstr "Nu open"
-
-#: blocks/listing-detail/render.php:496
-msgid "Currently closed"
-msgstr "Momenteel gesloten"
-
-#. translators: 1: average rating, 2: number of reviews
-#: blocks/listing-detail/render.php:520
-#, php-format
-msgid "Rated %1$s out of 5 based on %2$s review"
-msgid_plural "Rated %1$s out of 5 based on %2$s reviews"
-msgstr[0] "Beoordeeld met %1$s van 5 op basis van %2$s beoordeling"
-msgstr[1] "Beoordeeld met %1$s van 5 op basis van %2$s beoordelingen"
-
-#: blocks/listing-detail/render.php:544 includes/class-contact-form.php:438
-msgid "Contact owner"
-msgstr "Eigenaar contacteren"
-
-#: blocks/listing-detail/render.php:550
-msgid "Directions"
-msgstr "Routebeschrijving"
-
-#: blocks/listing-detail/render.php:555 blocks/listing-detail/render.php:1110
-#: includes/class-assets.php:294
-#: templates/blocks/listing-card/card-image.php:91
-msgid "Save to favorites"
-msgstr "Opslaan naar favorieten"
-
-#: blocks/listing-detail/render.php:557 blocks/listing-detail/render.php:1111
-#: includes/admin/class-email-log-page.php:125
-#: includes/admin/class-leads-page.php:136
-msgid "Save"
-msgstr "Opslaan"
-
-#: blocks/listing-detail/render.php:558 blocks/listing-detail/render.php:1112
-#: blocks/user-dashboard/render.php:878
-#: includes/privacy/class-privacy-exporter.php:442
-msgid "Saved"
-msgstr "Opgeslagen"
-
-#: blocks/listing-detail/render.php:574 includes/class-assets.php:297
-msgid "Share"
-msgstr "Delen"
-
-#: blocks/listing-detail/render.php:608
-msgid "Claim"
-msgstr "Opeisen"
-
-#: blocks/listing-detail/render.php:622
-#: templates/blocks/listing-detail/tabs.php:694
-#: templates/blocks/listing-reviews/review-card.php:86
-msgid "Report"
-msgstr "Melden"
-
-#: blocks/listing-detail/render.php:640
-#: includes/admin/class-settings-page.php:567
-#: templates/blocks/user-dashboard/tab-listings.php:504
-msgid "More"
-msgstr "Meer"
-
-#. translators: %d: credit cost
-#: blocks/listing-detail/render.php:660
-#, php-format
-msgid "Feature This Listing (%d credit)"
-msgid_plural "Feature This Listing (%d credits)"
-msgstr[0] "Markeer deze vermelding (%d credit)"
-msgstr[1] "Markeer deze vermelding (%d credits)"
-
-#. translators: 1: credit cost, 2: duration in days
-#: blocks/listing-detail/render.php:670
-#, php-format
-msgid "Feature for %1$d credit · %2$d days"
-msgid_plural "Feature for %1$d credits · %2$d days"
-msgstr[0] "Markeer voor %1$d credit · %2$d dagen"
-msgstr[1] "Markeer voor %1$d credits · %2$d dagen"
-
-#: blocks/listing-detail/render.php:696
-msgid "Featured (permanent)"
-msgstr "Uitgelicht (permanent)"
-
-#. translators: %s: date the listing stays featured until
-#. translators: %s: human-friendly expiration date.
-#. translators: %s: date listing stays featured until
-#: blocks/listing-detail/render.php:700
-#: includes/admin/class-listing-columns.php:378
-#: templates/blocks/user-dashboard/tab-listings.php:262
-#, php-format
-msgid "Featured until %s"
-msgstr "Uitgelicht tot %s"
-
-#: blocks/listing-detail/render.php:894
-msgid "Related Listings"
-msgstr "Gerelateerde vermeldingen"
-
-#: blocks/listing-detail/render.php:1024 blocks/listing-detail/render.php:1060
-#: includes/admin/class-admin-table.php:229
-#: includes/admin/class-pro-promotion.php:212
-#: includes/admin/class-pro-promotion.php:869
-#: includes/admin/class-settings-page.php:1579 includes/class-assets.php:315
-#: templates/blocks/reviews/report-modal.php:21
-#: templates/blocks/user-dashboard/tab-listings.php:572
-#: templates/blocks/user-dashboard/tab-listings.php:775
-msgid "Close"
-msgstr "Sluiten"
-
-#: blocks/listing-detail/render.php:1030
-msgid "Claim This Business"
-msgstr "Opeisen van dit bedrijf"
-
-#: blocks/listing-detail/render.php:1031
-msgid ""
-"Prove you own or manage this business. Once approved, you can edit the "
-"listing and reply to its reviews."
-msgstr ""
-"Bewijs dat je dit bedrijf bezit of beheert. Na goedkeuring kun je de "
-"vermelding bewerken en reageren op de beoordelingen."
-
-#: blocks/listing-detail/render.php:1035
-msgid "Proof of Ownership"
-msgstr "Eigendomsbewijs"
-
-#: blocks/listing-detail/render.php:1037
-msgid ""
-"Explain how you are connected to this business (e.g., I am the owner, I "
-"manage the location at...)"
-msgstr ""
-"Leg uit hoe je met dit bedrijf bent verbonden (bijv. ik ben de eigenaar, ik "
-"beheer de locatie op...)"
-
-#: blocks/listing-detail/render.php:1040
-msgid "Upload proof document"
-msgstr "Bewijsdocument uploaden"
-
-#: blocks/listing-detail/render.php:1041
-msgid ""
-"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
-"or PDF, max 5 MB)."
-msgstr ""
-"Bedrijfsvergunning, energierekening of officieel document (JPEG, PNG, GIF, "
-"WebP of PDF, max. 5 MB)."
-
-#: blocks/listing-detail/render.php:1045 includes/class-assets.php:347
-msgid "Submit Claim"
-msgstr "Opeising indienen"
-
-#: blocks/listing-detail/render.php:1046 blocks/listing-detail/render.php:1087
-#: includes/class-assets.php:387 includes/class-assets.php:497
-#: templates/blocks/listing-reviews/review-form.php:124
-#: templates/blocks/reviews/reply-form.php:55
-#: templates/blocks/reviews/report-modal.php:43
-#: templates/blocks/user-dashboard/tab-listings.php:671
-#: templates/blocks/user-dashboard/tab-listings.php:801
-#: assets/js/admin/type-editor.js:873
-msgid "Cancel"
-msgstr "Annuleren"
-
-#: blocks/listing-detail/render.php:1066
-msgid "Report This Listing"
-msgstr "Deze vermelding melden"
-
-#: blocks/listing-detail/render.php:1067
-#: templates/blocks/reviews/report-modal.php:28
-msgid "Tell us what is wrong so our team can review it."
-msgstr "Vertel ons wat er mis is zodat ons team het kan bekijken."
-
-#: blocks/listing-detail/render.php:1071
-#: templates/blocks/reviews/report-modal.php:32
-msgid "Reason"
-msgstr "Reden"
-
-#: blocks/listing-detail/render.php:1073
-#: includes/admin/class-report-metabox.php:53
-msgid "Inaccurate information"
-msgstr "Onnauwkeurige informatie"
-
-#: blocks/listing-detail/render.php:1074
-#: includes/admin/class-report-metabox.php:54
-msgid "Spam or misleading"
-msgstr "Spam of misleidend"
-
-#: blocks/listing-detail/render.php:1075
-#: includes/admin/class-report-metabox.php:55
-msgid "Permanently closed"
-msgstr "Permanent gesloten"
-
-#: blocks/listing-detail/render.php:1076
-#: includes/admin/class-report-metabox.php:56
-msgid "Duplicate listing"
-msgstr "Dubbele vermelding"
-
-#: blocks/listing-detail/render.php:1077
-#: includes/admin/class-report-metabox.php:57
-msgid "Offensive or inappropriate"
-msgstr "Beledigend of ongepast"
-
-#: blocks/listing-detail/render.php:1078
-#: includes/admin/class-report-metabox.php:58
-#: includes/class-template-helpers.php:868
-msgid "Something else"
-msgstr "Iets anders"
-
-#: blocks/listing-detail/render.php:1082
-msgid "Details (optional)"
-msgstr "Details (optioneel)"
-
-#: blocks/listing-detail/render.php:1083
-msgid "Add anything that helps us review this listing."
-msgstr "Voeg alles toe wat ons helpt deze vermelding te controleren."
-
-#: blocks/listing-detail/render.php:1086 includes/class-assets.php:351
-#: templates/blocks/reviews/report-modal.php:42
-msgid "Submit Report"
-msgstr "Rapport indienen"
-
-#: blocks/listing-detail/render.php:1101
-msgid "Call"
-msgstr "Bellen"
-
-#: blocks/listing-detail/render.php:1106
-msgid "Visit"
-msgstr "Bezoeken"
-
-#: blocks/listing-featured/render.php:88
-msgid "No featured listings yet"
-msgstr "Nog geen uitgelichte vermeldingen"
-
-#: blocks/listing-featured/render.php:89
-msgid "Listings marked as featured will appear here."
-msgstr "Vermeldingen gemarkeerd als uitgelicht verschijnen hier."
-
-#: blocks/listing-grid/render.php:221
+#: blocks/listing-detail/render.php:482 blocks/listing-grid/render.php:221
 #: includes/admin/class-featured-metabox.php:42
 #: includes/admin/class-listing-columns.php:180 includes/class-assets.php:313
 #: includes/import-export/class-hivepress-migrator.php:274
@@ -465,6 +226,245 @@ msgstr "Vermeldingen gemarkeerd als uitgelicht verschijnen hier."
 #: src/blocks/listing-search/index.js:54
 msgid "Featured"
 msgstr "Uitgelicht"
+
+#: blocks/listing-detail/render.php:486 includes/class-assets.php:316
+#: includes/import-export/class-hivepress-migrator.php:280
+#: includes/search/search-url-helpers.php:172
+msgid "Verified"
+msgstr "Geverifieerd"
+
+#: blocks/listing-detail/render.php:496 blocks/listing-detail/render.php:497
+#: includes/search/search-url-helpers.php:170
+msgid "Open now"
+msgstr "Nu open"
+
+#: blocks/listing-detail/render.php:500
+msgid "Currently closed"
+msgstr "Momenteel gesloten"
+
+#. translators: 1: average rating, 2: number of reviews
+#: blocks/listing-detail/render.php:524
+#, php-format
+msgid "Rated %1$s out of 5 based on %2$s review"
+msgid_plural "Rated %1$s out of 5 based on %2$s reviews"
+msgstr[0] "Beoordeeld met %1$s van 5 op basis van %2$s beoordeling"
+msgstr[1] "Beoordeeld met %1$s van 5 op basis van %2$s beoordelingen"
+
+#: blocks/listing-detail/render.php:548 includes/class-contact-form.php:438
+msgid "Contact owner"
+msgstr "Eigenaar contacteren"
+
+#: blocks/listing-detail/render.php:554
+msgid "Directions"
+msgstr "Routebeschrijving"
+
+#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:1114
+#: includes/class-assets.php:294
+#: templates/blocks/listing-card/card-image.php:91
+msgid "Save to favorites"
+msgstr "Opslaan naar favorieten"
+
+#: blocks/listing-detail/render.php:561 blocks/listing-detail/render.php:1115
+#: includes/admin/class-email-log-page.php:125
+#: includes/admin/class-leads-page.php:136
+msgid "Save"
+msgstr "Opslaan"
+
+#: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1116
+#: blocks/user-dashboard/render.php:878
+#: includes/privacy/class-privacy-exporter.php:442
+msgid "Saved"
+msgstr "Opgeslagen"
+
+#: blocks/listing-detail/render.php:578 includes/class-assets.php:297
+msgid "Share"
+msgstr "Delen"
+
+#: blocks/listing-detail/render.php:612
+msgid "Claim"
+msgstr "Opeisen"
+
+#: blocks/listing-detail/render.php:626
+#: templates/blocks/listing-detail/tabs.php:694
+#: templates/blocks/listing-reviews/review-card.php:86
+msgid "Report"
+msgstr "Melden"
+
+#: blocks/listing-detail/render.php:644
+#: includes/admin/class-settings-page.php:567
+#: templates/blocks/user-dashboard/tab-listings.php:504
+msgid "More"
+msgstr "Meer"
+
+#. translators: %d: credit cost
+#: blocks/listing-detail/render.php:664
+#, php-format
+msgid "Feature This Listing (%d credit)"
+msgid_plural "Feature This Listing (%d credits)"
+msgstr[0] "Markeer deze vermelding (%d credit)"
+msgstr[1] "Markeer deze vermelding (%d credits)"
+
+#. translators: 1: credit cost, 2: duration in days
+#: blocks/listing-detail/render.php:674
+#, php-format
+msgid "Feature for %1$d credit · %2$d days"
+msgid_plural "Feature for %1$d credits · %2$d days"
+msgstr[0] "Markeer voor %1$d credit · %2$d dagen"
+msgstr[1] "Markeer voor %1$d credits · %2$d dagen"
+
+#: blocks/listing-detail/render.php:700
+msgid "Featured (permanent)"
+msgstr "Uitgelicht (permanent)"
+
+#. translators: %s: date the listing stays featured until
+#. translators: %s: human-friendly expiration date.
+#. translators: %s: date listing stays featured until
+#: blocks/listing-detail/render.php:704
+#: includes/admin/class-listing-columns.php:378
+#: templates/blocks/user-dashboard/tab-listings.php:262
+#, php-format
+msgid "Featured until %s"
+msgstr "Uitgelicht tot %s"
+
+#: blocks/listing-detail/render.php:898
+msgid "Related Listings"
+msgstr "Gerelateerde vermeldingen"
+
+#: blocks/listing-detail/render.php:1028 blocks/listing-detail/render.php:1064
+#: includes/admin/class-admin-table.php:229
+#: includes/admin/class-pro-promotion.php:212
+#: includes/admin/class-pro-promotion.php:869
+#: includes/admin/class-settings-page.php:1579 includes/class-assets.php:315
+#: templates/blocks/reviews/report-modal.php:21
+#: templates/blocks/user-dashboard/tab-listings.php:572
+#: templates/blocks/user-dashboard/tab-listings.php:775
+msgid "Close"
+msgstr "Sluiten"
+
+#: blocks/listing-detail/render.php:1034
+msgid "Claim This Business"
+msgstr "Opeisen van dit bedrijf"
+
+#: blocks/listing-detail/render.php:1035
+msgid ""
+"Prove you own or manage this business. Once approved, you can edit the "
+"listing and reply to its reviews."
+msgstr ""
+"Bewijs dat je dit bedrijf bezit of beheert. Na goedkeuring kun je de "
+"vermelding bewerken en reageren op de beoordelingen."
+
+#: blocks/listing-detail/render.php:1039
+msgid "Proof of Ownership"
+msgstr "Eigendomsbewijs"
+
+#: blocks/listing-detail/render.php:1041
+msgid ""
+"Explain how you are connected to this business (e.g., I am the owner, I "
+"manage the location at...)"
+msgstr ""
+"Leg uit hoe je met dit bedrijf bent verbonden (bijv. ik ben de eigenaar, ik "
+"beheer de locatie op...)"
+
+#: blocks/listing-detail/render.php:1044
+msgid "Upload proof document"
+msgstr "Bewijsdocument uploaden"
+
+#: blocks/listing-detail/render.php:1045
+msgid ""
+"Business license, utility bill, or official document (JPEG, PNG, GIF, WebP "
+"or PDF, max 5 MB)."
+msgstr ""
+"Bedrijfsvergunning, energierekening of officieel document (JPEG, PNG, GIF, "
+"WebP of PDF, max. 5 MB)."
+
+#: blocks/listing-detail/render.php:1049 includes/class-assets.php:347
+msgid "Submit Claim"
+msgstr "Opeising indienen"
+
+#: blocks/listing-detail/render.php:1050 blocks/listing-detail/render.php:1091
+#: includes/class-assets.php:387 includes/class-assets.php:497
+#: templates/blocks/listing-reviews/review-form.php:124
+#: templates/blocks/reviews/reply-form.php:55
+#: templates/blocks/reviews/report-modal.php:43
+#: templates/blocks/user-dashboard/tab-listings.php:671
+#: templates/blocks/user-dashboard/tab-listings.php:801
+#: assets/js/admin/type-editor.js:873
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: blocks/listing-detail/render.php:1070
+msgid "Report This Listing"
+msgstr "Deze vermelding melden"
+
+#: blocks/listing-detail/render.php:1071
+#: templates/blocks/reviews/report-modal.php:28
+msgid "Tell us what is wrong so our team can review it."
+msgstr "Vertel ons wat er mis is zodat ons team het kan bekijken."
+
+#: blocks/listing-detail/render.php:1075
+#: templates/blocks/reviews/report-modal.php:32
+msgid "Reason"
+msgstr "Reden"
+
+#: blocks/listing-detail/render.php:1077
+#: includes/admin/class-report-metabox.php:53
+msgid "Inaccurate information"
+msgstr "Onnauwkeurige informatie"
+
+#: blocks/listing-detail/render.php:1078
+#: includes/admin/class-report-metabox.php:54
+msgid "Spam or misleading"
+msgstr "Spam of misleidend"
+
+#: blocks/listing-detail/render.php:1079
+#: includes/admin/class-report-metabox.php:55
+msgid "Permanently closed"
+msgstr "Permanent gesloten"
+
+#: blocks/listing-detail/render.php:1080
+#: includes/admin/class-report-metabox.php:56
+msgid "Duplicate listing"
+msgstr "Dubbele vermelding"
+
+#: blocks/listing-detail/render.php:1081
+#: includes/admin/class-report-metabox.php:57
+msgid "Offensive or inappropriate"
+msgstr "Beledigend of ongepast"
+
+#: blocks/listing-detail/render.php:1082
+#: includes/admin/class-report-metabox.php:58
+#: includes/class-template-helpers.php:868
+msgid "Something else"
+msgstr "Iets anders"
+
+#: blocks/listing-detail/render.php:1086
+msgid "Details (optional)"
+msgstr "Details (optioneel)"
+
+#: blocks/listing-detail/render.php:1087
+msgid "Add anything that helps us review this listing."
+msgstr "Voeg alles toe wat ons helpt deze vermelding te controleren."
+
+#: blocks/listing-detail/render.php:1090 includes/class-assets.php:351
+#: templates/blocks/reviews/report-modal.php:42
+msgid "Submit Report"
+msgstr "Rapport indienen"
+
+#: blocks/listing-detail/render.php:1105
+msgid "Call"
+msgstr "Bellen"
+
+#: blocks/listing-detail/render.php:1110
+msgid "Visit"
+msgstr "Bezoeken"
+
+#: blocks/listing-featured/render.php:88
+msgid "No featured listings yet"
+msgstr "Nog geen uitgelichte vermeldingen"
+
+#: blocks/listing-featured/render.php:89
+msgid "Listings marked as featured will appear here."
+msgstr "Vermeldingen gemarkeerd als uitgelicht verschijnen hier."
 
 #: blocks/listing-grid/render.php:222 src/blocks/listing-featured/index.js:54
 #: src/blocks/listing-reviews/index.js:41 src/blocks/listing-search/index.js:55
@@ -531,7 +531,7 @@ msgstr "Kaartinstellingen openen"
 msgid "Search listings..."
 msgstr "Vermeldingen doorzoeken..."
 
-#: blocks/listing-search/render.php:177
+#: blocks/listing-search/render.php:191
 msgid "Search listings"
 msgstr "Vermeldingen doorzoeken"
 
@@ -695,7 +695,7 @@ msgstr "Hallo, %s!"
 #: blocks/user-dashboard/render.php:584 blocks/user-dashboard/render.php:767
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -981,7 +981,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:332
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -1140,7 +1140,7 @@ msgid "Listora"
 msgstr "Listora"
 
 #: includes/admin/class-admin.php:394 includes/admin/class-admin.php:395
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 #: includes/core/class-taxonomies.php:91
 #: includes/import-export/class-bdp-migrator.php:273
 #: includes/import-export/class-directorist-migrator.php:279
@@ -1151,7 +1151,7 @@ msgid "Categories"
 msgstr "Categorieën"
 
 #: includes/admin/class-admin.php:413 includes/admin/class-admin.php:414
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 #: includes/core/class-taxonomies.php:192
 #: includes/import-export/class-directorist-migrator.php:285
 msgid "Locations"
@@ -1159,7 +1159,7 @@ msgstr "Locaties"
 
 #: includes/admin/class-admin.php:422 includes/admin/class-admin.php:423
 #: includes/admin/class-features-settings-tab.php:221
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 #: includes/admin/class-settings-page.php:483
 #: includes/core/class-taxonomies.php:240
 #: templates/blocks/listing-search/filters.php:162
@@ -1167,7 +1167,7 @@ msgid "Features"
 msgstr "Voorzieningen"
 
 #: includes/admin/class-admin.php:431 includes/admin/class-admin.php:432
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 #: includes/core/class-taxonomies.php:139
 #: includes/import-export/class-bdp-migrator.php:279
 #: includes/import-export/class-csv-importer.php:61
@@ -1179,7 +1179,7 @@ msgid "Tags"
 msgstr "Labels"
 
 #: includes/admin/class-admin.php:442 includes/admin/class-admin.php:443
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 #: includes/core/class-taxonomies.php:300
 msgid "Service Categories"
 msgstr "Servicecategorieën"
@@ -1515,7 +1515,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1741 includes/admin/class-admin.php:2154
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-leads-page.php:153
-#: templates/blocks/listing-search/filters.php:226
+#: templates/blocks/listing-search/filters.php:228
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:184
 #: src/shared/components/SpacingControl.js:51
@@ -1629,7 +1629,7 @@ msgstr "Status"
 #: includes/admin/class-admin.php:1811
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:310
+#: templates/blocks/listing-search/filters.php:316
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -3021,12 +3021,12 @@ msgstr ""
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
 #: includes/rest/class-import-export-controller.php:420
-#: includes/rest/class-listing-types-controller.php:315
-#: includes/rest/class-listing-types-controller.php:323
-#: includes/rest/class-listing-types-controller.php:341
-#: includes/rest/class-listing-types-controller.php:349
-#: includes/rest/class-listing-types-controller.php:367
-#: includes/rest/class-listing-types-controller.php:375
+#: includes/rest/class-listing-types-controller.php:317
+#: includes/rest/class-listing-types-controller.php:325
+#: includes/rest/class-listing-types-controller.php:343
+#: includes/rest/class-listing-types-controller.php:351
+#: includes/rest/class-listing-types-controller.php:369
+#: includes/rest/class-listing-types-controller.php:377
 #: includes/rest/class-reviews-controller.php:1201
 #: includes/rest/class-reviews-controller.php:1282
 #: includes/rest/class-services-controller.php:536
@@ -3720,8 +3720,10 @@ msgstr ""
 #. translators: %s: number of indexed listings
 #: includes/admin/class-health-check.php:400
 #, php-format
-msgid "%s listings indexed, with the FULLTEXT index in place."
-msgstr "%s vermeldingen geïndexeerd, met de FULLTEXT-index aanwezig."
+msgid "%s listing indexed, with the FULLTEXT index in place."
+msgid_plural "%s listings indexed, with the FULLTEXT index in place."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: cron hook name, 2: product name
 #: includes/admin/class-health-check.php:430
@@ -3955,8 +3957,10 @@ msgstr "Niet gedetecteerd"
 #. translators: %s: formatted listing count
 #: includes/admin/class-import-export-tabs.php:265
 #, php-format
-msgid "%s listings available for migration."
-msgstr "%s vermeldingen beschikbaar voor migratie."
+msgid "%s listing available for migration."
+msgid_plural "%s listings available for migration."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/admin/class-import-export-tabs.php:276
 msgid "Dry run (validate without importing)"
@@ -4151,60 +4155,60 @@ msgstr ""
 msgid "Send reply"
 msgstr "Antwoord verzenden"
 
-#: includes/admin/class-list-screen-header.php:39
+#: includes/admin/class-list-screen-header.php:40
 msgid "Every listing in your directory: review, edit, feature or remove."
 msgstr ""
 "Alle vermeldingen in je directory: controleren, bewerken, uitlichten of "
 "verwijderen."
 
-#: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-list-screen-header.php:41
 msgid "Pricing Plans"
 msgstr "Prijsplannen"
 
-#: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-list-screen-header.php:41
 msgid "Add Plan"
 msgstr "Plan toevoegen"
 
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 msgid "Group listings so visitors can browse and filter them."
 msgstr ""
 "Groepeer vermeldingen zodat bezoekers erdoor kunnen bladeren en filteren."
 
-#: includes/admin/class-list-screen-header.php:41
+#: includes/admin/class-list-screen-header.php:42
 msgid "Add Category"
 msgstr "Categorie toevoegen"
 
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 msgid "The places your listings are in, for browsing and filtering."
 msgstr ""
 "De plaatsen waar je vermeldingen zich bevinden, om te bladeren en te "
 "filteren."
 
-#: includes/admin/class-list-screen-header.php:42
+#: includes/admin/class-list-screen-header.php:43
 msgid "Add Location"
 msgstr "Locatie toevoegen"
 
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 msgid "Amenities a listing can offer, such as parking or Wi-Fi."
 msgstr "Voorzieningen die een vermelding kan bieden, zoals parkeren of wifi."
 
-#: includes/admin/class-list-screen-header.php:43
+#: includes/admin/class-list-screen-header.php:44
 msgid "Add Feature"
 msgstr "Voorziening toevoegen"
 
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 msgid "Free-form labels visitors can search and filter by."
 msgstr "Vrije labels waarop bezoekers kunnen zoeken en filteren."
 
-#: includes/admin/class-list-screen-header.php:44
+#: includes/admin/class-list-screen-header.php:45
 msgid "Add Tag"
 msgstr "Tag toevoegen"
 
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 msgid "Group the services a listing offers."
 msgstr "Groepeer de services die een vermelding aanbiedt."
 
-#: includes/admin/class-list-screen-header.php:45
+#: includes/admin/class-list-screen-header.php:46
 msgid "Add Service Category"
 msgstr "Servicecategorie toevoegen"
 
@@ -7341,7 +7345,7 @@ msgstr "Nieuw type toevoegen"
 #. translators: %d: listings moved.
 #. translators: %d: number of listings moved to another type.
 #: includes/admin/class-type-editor.php:285
-#: includes/rest/class-listing-types-controller.php:556
+#: includes/rest/class-listing-types-controller.php:558
 #, php-format
 msgid "Type deleted. %d listing was moved to the type you chose."
 msgid_plural "Type deleted. %d listings were moved to the type you chose."
@@ -7354,7 +7358,7 @@ msgstr[1] ""
 
 #. translators: %d: listings moved.
 #: includes/admin/class-type-editor.php:285
-#: includes/rest/class-listing-types-controller.php:557
+#: includes/rest/class-listing-types-controller.php:559
 msgid "Type deleted."
 msgstr "Type verwijderd."
 
@@ -8218,7 +8222,7 @@ msgid "Please log in to continue."
 msgstr "Meld je aan om door te gaan."
 
 #: includes/class-assets.php:307
-#: templates/blocks/listing-search/filters.php:273
+#: templates/blocks/listing-search/filters.php:277
 msgid "Open Now"
 msgstr "Nu geopend"
 
@@ -9039,8 +9043,8 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:1536
 #: includes/rest/class-listings-controller.php:1622
 #: includes/rest/class-listings-controller.php:1729
-#: includes/rest/class-listings-controller.php:2028
-#: includes/rest/class-listings-controller.php:2049
+#: includes/rest/class-listings-controller.php:2032
+#: includes/rest/class-listings-controller.php:2053
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:485
 #: includes/rest/class-services-controller.php:228
@@ -11290,14 +11294,16 @@ msgstr "totaal"
 
 #. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
 #. translators: 1: limit count, 2: period label.
-#: includes/core/class-listing-limits.php:200
-#: includes/core/class-listing-limits.php:225
+#: includes/core/class-listing-limits.php:201
+#: includes/core/class-listing-limits.php:226
 #, php-format
-msgid "You have reached your limit of %1$d listings %2$s."
-msgstr "Je hebt je limiet van %1$d aanbiedingen %2$s bereikt."
+msgid "You have reached your limit of %1$d listing %2$s."
+msgid_plural "You have reached your limit of %1$d listings %2$s."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: required credits, 2: current balance.
-#: includes/core/class-listing-limits.php:266
+#: includes/core/class-listing-limits.php:267
 #, php-format
 msgid "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr ""
@@ -12449,9 +12455,9 @@ msgstr ""
 #: includes/core/class-listing-type-registry.php:764
 #: includes/rest/class-listing-types-controller.php:177
 #: includes/rest/class-listing-types-controller.php:206
-#: includes/rest/class-listing-types-controller.php:263
-#: includes/rest/class-listing-types-controller.php:442
-#: includes/rest/class-listing-types-controller.php:514
+#: includes/rest/class-listing-types-controller.php:265
+#: includes/rest/class-listing-types-controller.php:444
+#: includes/rest/class-listing-types-controller.php:516
 msgid "Listing type not found."
 msgstr "Aanbiedingstype niet gevonden."
 
@@ -14448,16 +14454,16 @@ msgstr ""
 "Type waarnaar de vermeldingen van dit type worden verplaatst. Vereist "
 "wanneer het type vermeldingen heeft."
 
-#: includes/rest/class-listing-types-controller.php:400
+#: includes/rest/class-listing-types-controller.php:402
 msgid "A type with this slug already exists."
 msgstr "Een type met deze slug bestaat al."
 
-#: includes/rest/class-listing-types-controller.php:420
+#: includes/rest/class-listing-types-controller.php:422
 msgid "Failed to create listing type."
 msgstr "Kan itemtype niet maken."
 
 #. translators: %d: number of listings.
-#: includes/rest/class-listing-types-controller.php:530
+#: includes/rest/class-listing-types-controller.php:532
 #, php-format
 msgid ""
 "%d listing uses this type. Choose a type to move it to (reassign_to) before "
@@ -14472,11 +14478,11 @@ msgstr[1] ""
 "%d vermeldingen gebruiken dit type. Kies een type om ze naartoe te "
 "verplaatsen (reassign_to) voordat je verwijdert."
 
-#: includes/rest/class-listing-types-controller.php:669
+#: includes/rest/class-listing-types-controller.php:671
 msgid "Display name for the listing type."
 msgstr "Weergavenaam voor het itemtype."
 
-#: includes/rest/class-listing-types-controller.php:675
+#: includes/rest/class-listing-types-controller.php:677
 msgid "URL-safe slug. Auto-generated from name if omitted."
 msgstr ""
 "URL-veilige slug. Automatisch gegenereerd op basis van naam indien "
@@ -14685,12 +14691,12 @@ msgstr "Je moet ingelogd zijn om een item te verlengen."
 msgid "You do not have permission to renew this listing."
 msgstr "Je bent niet gemachtigd om dit item te verlengen."
 
-#: includes/rest/class-listings-controller.php:1973
-#: includes/rest/class-listings-controller.php:2057
+#: includes/rest/class-listings-controller.php:1977
+#: includes/rest/class-listings-controller.php:2061
 msgid "Renewal is disabled on this site."
 msgstr "Verlenging is op deze site uitgeschakeld."
 
-#: includes/rest/class-listings-controller.php:1978
+#: includes/rest/class-listings-controller.php:1982
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
@@ -14698,34 +14704,34 @@ msgstr ""
 "verlengen."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1988
+#: includes/rest/class-listings-controller.php:1992
 #, php-format
 msgid "You can renew within %d days of expiry."
 msgstr "Je kunt verlengen binnen %d dagen na verlopen."
 
-#: includes/rest/class-listings-controller.php:2089
+#: includes/rest/class-listings-controller.php:2093
 msgid "Listing not ready to renew yet."
 msgstr "Item is nog niet klaar om te verlengen."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2137
+#: includes/rest/class-listings-controller.php:2141
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Verlenging: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2141
+#: includes/rest/class-listings-controller.php:2145
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "We konden je vermelding niet verlengen. Er is niets in rekening gebracht. "
 "Probeer het opnieuw."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2242
+#: includes/rest/class-listings-controller.php:2246
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Item verlengd tot %s."
 
-#: includes/rest/class-listings-controller.php:2245
+#: includes/rest/class-listings-controller.php:2249
 msgid "Listing renewed. It no longer expires."
 msgstr "Vermelding verlengd. Ze verloopt niet meer."
 
@@ -15168,7 +15174,7 @@ msgid "Near a location"
 msgstr "Bij een locatie in de buurt"
 
 #: includes/search/search-url-helpers.php:183
-#: templates/blocks/listing-search/filters.php:324
+#: templates/blocks/listing-search/filters.php:330
 msgid "Today"
 msgstr "Vandaag"
 
@@ -16172,7 +16178,7 @@ msgid "Add a listing"
 msgstr "Voeg een vermelding toe"
 
 #: templates/blocks/listing-grid/grid.php:128
-#: templates/blocks/listing-search/filters.php:378
+#: templates/blocks/listing-search/filters.php:384
 msgid "Clear All Filters"
 msgstr "Wis alle filters"
 
@@ -16349,43 +16355,43 @@ msgstr "%s en hoger"
 msgid "Show all features (%s)"
 msgstr "Alle kenmerken tonen (%s)"
 
-#: templates/blocks/listing-search/filters.php:281
+#: templates/blocks/listing-search/filters.php:285
 msgid "Min"
 msgstr "Min"
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:282
+#: templates/blocks/listing-search/filters.php:287
 #, php-format
 msgid "Minimum %s"
 msgstr "Minimaal %s"
 
-#: templates/blocks/listing-search/filters.php:290
+#: templates/blocks/listing-search/filters.php:295
 msgid "Max"
 msgstr "Max"
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:291
+#: templates/blocks/listing-search/filters.php:297
 #, php-format
 msgid "Maximum %s"
 msgstr "Maximaal %s"
 
-#: templates/blocks/listing-search/filters.php:336
+#: templates/blocks/listing-search/filters.php:342
 msgid "This Weekend"
 msgstr "Dit weekend"
 
-#: templates/blocks/listing-search/filters.php:348
+#: templates/blocks/listing-search/filters.php:354
 msgid "Happening Now"
 msgstr "Gaande nu"
 
-#: templates/blocks/listing-search/filters.php:355
+#: templates/blocks/listing-search/filters.php:361
 msgid "From date"
 msgstr "Van datum"
 
-#: templates/blocks/listing-search/filters.php:363
+#: templates/blocks/listing-search/filters.php:369
 msgid "To date"
 msgstr "Tot datum"
 
-#: templates/blocks/listing-search/filters.php:385
+#: templates/blocks/listing-search/filters.php:391
 msgid "Apply Filters"
 msgstr "Pas filters toe"
 
@@ -18052,7 +18058,7 @@ msgstr ""
 "geladen, dus de functies die het aandrijft, zijn uitgeschakeld. Installeer "
 "WB Listora opnieuw vanaf een volledige zip om deze terug te zetten."
 
-#: wb-listora.php:1266
+#: wb-listora.php:1271
 msgid ""
 "Another payment on your account is still being processed. Please try again "
 "in a moment."
@@ -18061,7 +18067,7 @@ msgstr ""
 "opnieuw."
 
 #. translators: %s: plugin folder name that bundles the older library.
-#: wb-listora.php:1341
+#: wb-listora.php:1346
 #, php-format
 msgid ""
 "WB Listora: credits are disabled because the plugin in %s is loading an "
@@ -18072,7 +18078,7 @@ msgstr ""
 "versie van de Wbcom Credits-bibliotheek laadt. Werk die plugin bij naar de "
 "nieuwste versie om creditsaldo's, reserveringen en aankopen te herstellen."
 
-#: wb-listora.php:1344
+#: wb-listora.php:1349
 msgid ""
 "WB Listora: credits are disabled because another plugin on this site is "
 "loading an older copy of the Wbcom Credits library. Update your Wbcom "
@@ -19277,6 +19283,18 @@ msgstr "account"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "mijn vermeldingen"
+
+#, php-format
+#~ msgid "%s listings indexed, with the FULLTEXT index in place."
+#~ msgstr "%s vermeldingen geïndexeerd, met de FULLTEXT-index aanwezig."
+
+#, php-format
+#~ msgid "%s listings available for migration."
+#~ msgstr "%s vermeldingen beschikbaar voor migratie."
+
+#, php-format
+#~ msgid "You have reached your limit of %1$d listings %2$s."
+#~ msgstr "Je hebt je limiet van %1$d aanbiedingen %2$s bereikt."
 
 #~ msgid "Overlay"
 #~ msgstr "Overlay"
