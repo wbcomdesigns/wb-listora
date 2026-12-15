@@ -673,7 +673,7 @@ class Assets {
 				if ( 'listora-components' !== $handle ) {
 					return $tag;
 				}
-				$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) );
+				$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 				return sprintf(
 					'<style id="listora-components-css" media="%1$s">@import url("%2$s") layer(listora-primitives);</style>' . "\n",
 					esc_attr( $media ? $media : 'all' ),

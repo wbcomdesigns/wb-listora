@@ -690,7 +690,7 @@ class Demo_Seeder {
 		if ( null === $map ) {
 			$map = (array) require __DIR__ . '/photos.php';
 		}
-		$title = html_entity_decode( (string) get_post_field( 'post_title', $post_id, 'raw' ), ENT_QUOTES, 'UTF-8' );
+		$title = html_entity_decode( (string) get_post_field( 'post_title', $post_id, 'raw' ), ENT_QUOTES, 'UTF-8' ); // decode-ok: array key lookup only, never printed.
 		return array_values( (array) ( $map[ $title ] ?? array() ) );
 	}
 

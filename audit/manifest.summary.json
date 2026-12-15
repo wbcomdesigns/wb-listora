@@ -4,7 +4,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.1.3",
+    "version": "2.1.4",
     "namespace": "WBListora",
     "extends": null
   },

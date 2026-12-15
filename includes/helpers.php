@@ -1330,7 +1330,7 @@ function wb_listora_js_plural( array $nooped ): array {
 	$forms = array();
 	foreach ( wb_listora_plural_table() as $count => $index ) {
 		if ( ! isset( $forms[ $index ] ) ) {
-			$forms[ $index ] = html_entity_decode( translate_nooped_plural( $nooped, $count, $nooped['domain'] ), ENT_QUOTES, 'UTF-8' );
+			$forms[ $index ] = html_entity_decode( translate_nooped_plural( $nooped, $count, $nooped['domain'] ), ENT_QUOTES, 'UTF-8' ); // decode-ok: translated plural forms; JS sets them with textContent.
 		}
 	}
 	ksort( $forms );

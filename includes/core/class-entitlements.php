@@ -231,7 +231,7 @@ class Entitlements {
 	 * @return int
 	 */
 	public static function text_length( string $html ): int {
-		return mb_strlen( trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES ) ) );
+		return mb_strlen( trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES ) ) ); // decode-ok: tags stripped first; used only to count characters.
 	}
 
 	/**

@@ -590,5 +590,5 @@ function wb_listora_grid_count_text( int $from, int $to, int $total ): string {
 		/* translators: %s: number of results */
 		$text = sprintf( _n( '%s result', '%s results', $total, 'wb-listora' ), number_format_i18n( $total ) );
 	}
-	return html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+	return html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ); // decode-ok: translated text with numbers; printed with esc_html() and data-wp-text.
 }

@@ -1720,7 +1720,7 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 		$description = $request->get_param( 'description' );
 		if ( null !== $description && $post_id ) {
-			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) );
+			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) ); // decode-ok: tags stripped first; used only to compare two texts.
 			if ( $plain( $description ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
 				$description = null;
 			}

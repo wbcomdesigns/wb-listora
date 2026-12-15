@@ -99,7 +99,7 @@ class Review_Share {
 				? sprintf( _n( 'Your listing has %1$s review, average %2$s.', 'Your listing has %1$s reviews, average %2$s.', $count, 'wb-listora' ), number_format_i18n( $count ), number_format_i18n( $ratings[ $id ]['avg_rating'], 1 ) )
 				: __( 'No reviews yet. Share the link to get your first one.', 'wb-listora' );
 			$out[ $id ] = array(
-				'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES ),
+				'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES ), // decode-ok: plain text; the template prints it with esc_html().
 				'url'   => self::review_url( $id ),
 				'qr'    => self::qr_url( $id ),
 				'print' => self::qr_url( $id, true ),

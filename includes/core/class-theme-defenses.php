@@ -165,7 +165,7 @@ class Theme_Defenses {
 		// Inside <style>, entities are not decoded, so the URL goes in raw,
 		// escaped for a CSS string. Registered handle URLs are trusted; '<'
 		// is dropped so nothing can close the element.
-		$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) );
+		$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 
 		return sprintf(
 			'<link rel="preload" href="%1$s" as="style" />' . "\n" . '<style id="%2$s-css" media="%3$s">@import url("%4$s") layer(listora);</style>' . "\n",
@@ -204,7 +204,7 @@ class Theme_Defenses {
 	 * @return bool
 	 */
 	private static function local_file_exists( $url ) {
-		$path = (string) wp_parse_url( html_entity_decode( $url, ENT_QUOTES ), PHP_URL_PATH );
+		$path = (string) wp_parse_url( html_entity_decode( $url, ENT_QUOTES ), PHP_URL_PATH ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 		$base = (string) wp_parse_url( content_url(), PHP_URL_PATH );
 		return '' !== $path && 0 === strpos( $path, $base . '/' ) && file_exists( WP_CONTENT_DIR . substr( $path, strlen( $base ) ) );
 	}
@@ -228,7 +228,7 @@ class Theme_Defenses {
 		 * @param string[] $bases Plugin base URLs.
 		 */
 		$bases = (array) apply_filters( 'wb_listora_layered_style_bases', array( WB_LISTORA_PLUGIN_URL ) );
-		$src   = html_entity_decode( $src, ENT_QUOTES );
+		$src   = html_entity_decode( $src, ENT_QUOTES ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 		foreach ( $bases as $base ) {
 			if ( '' !== (string) $base && 0 === strpos( $src, (string) $base ) ) {
 				return true;

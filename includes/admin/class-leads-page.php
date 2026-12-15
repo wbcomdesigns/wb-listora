@@ -329,7 +329,7 @@ class Leads_Page {
 			. '<textarea id="' . esc_attr( $field ) . '" name="reply" rows="6" required maxlength="' . esc_attr( (string) Leads::MAX_REPLY ) . '" class="large-text"></textarea>'
 			. '<p class="description">'
 			/* translators: 1: listing title, 2: site name, 3: visitor name. */
-			. esc_html( sprintf( __( 'Sent from your site as "%1$s via %2$s". When %3$s answers, it comes to your email, so they will see your email address.', 'wb-listora' ), $lead['listing_title'], wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $lead['name'] ) )
+			. esc_html( sprintf( __( 'Sent from your site as "%1$s via %2$s". When %3$s answers, it comes to your email, so they will see your email address.', 'wb-listora' ), $lead['listing_title'], wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), $lead['name'] ) ) // decode-ok: inside esc_html().
 			. '</p><p><button type="submit" class="listora-btn listora-btn--primary">' . esc_html__( 'Send reply', 'wb-listora' ) . '</button></p></form>';
 
 		return $html;

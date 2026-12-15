@@ -103,7 +103,7 @@ class Email_Change {
 		$subject = sprintf(
 			/* translators: %s: site name */
 			__( 'Confirm your new email address on %s', 'wb-listora' ),
-			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
+			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) // decode-ok: email subject is plain text.
 		);
 
 		$body = sprintf(

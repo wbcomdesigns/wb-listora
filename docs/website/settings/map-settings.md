@@ -54,6 +54,8 @@ When there are more listings than the marker limit, the map says **Showing 500 o
 
 When the page loads, the map zooms to fit the listings. With ten or more markers it frames the busy middle of the group and ignores a few far-away outliers, so one listing on another continent does not shrink everything else to a dot. Markers outside the frame are still there. Zoom out to see them.
 
+On maps drawn with Leaflet, the mouse wheel scrolls the page, so a visitor scrolling past the map is never caught by it. Hold **Ctrl** (or **Cmd** on a Mac) while turning the wheel to zoom, or use the + and - buttons.
+
 ## Start the directory map closed
 
 This is a block setting, not a tab setting. Edit your directory page, select the **Listing Map** block and switch on **Start with the map closed**. Visitors then open it with a **Show map** button beside **Filters**.

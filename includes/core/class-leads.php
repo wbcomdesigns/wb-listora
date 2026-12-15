@@ -537,7 +537,7 @@ class Leads {
 		return array(
 			'id'            => (int) $row['id'],
 			'listing_id'    => (int) $row['listing_id'],
-			'listing_title' => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ),
+			'listing_title' => wp_specialchars_decode( get_the_title( (int) $row['listing_id'] ), ENT_QUOTES ), // decode-ok: plain text for email and REST; admin prints it with esc_html().
 			'owner_id'      => (int) $row['owner_id'],
 			'sender_id'     => (int) $row['sender_id'],
 			'name'          => (string) $row['name'],

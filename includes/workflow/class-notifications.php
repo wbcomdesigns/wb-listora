@@ -1637,7 +1637,7 @@ class Notifications {
 
 		// A subject is plain text: get_bloginfo( 'name' ) and stored titles arrive
 		// HTML-escaped, so "Tom & Jerry" would read "Tom &amp; Jerry" in the inbox.
-		$subject = wp_specialchars_decode( (string) $subject, ENT_QUOTES );
+		$subject = wp_specialchars_decode( (string) $subject, ENT_QUOTES ); // decode-ok: email subject and From header are plain text.
 
 		/**
 		 * Filter email content (global).
@@ -1678,7 +1678,7 @@ class Notifications {
 		 */
 		$from_address = (string) apply_filters( 'wb_listora_email_from_address', get_option( 'admin_email' ), $event, $vars );
 		// A header is plain text, like the subject: decode the "&amp;" get_bloginfo() returns.
-		$from_name = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( $from_name, ENT_QUOTES ) );
+		$from_name = str_replace( array( "\r", "\n" ), '', wp_specialchars_decode( $from_name, ENT_QUOTES ) ); // decode-ok: email subject and From header are plain text.
 		if ( $from_name && $from_address && is_email( $from_address ) ) {
 			$headers[] = sprintf( 'From: %s <%s>', $from_name, $from_address );
 		}
@@ -1689,7 +1689,7 @@ class Notifications {
 				array( "\r", "\n" ),
 				'',
 				/* translators: 1: listing title, 2: site name. */
-				wp_specialchars_decode( sprintf( __( '%1$s via %2$s', 'wb-listora' ), (string) ( $vars['listing_title'] ?? '' ), $site_name ), ENT_QUOTES )
+				wp_specialchars_decode( sprintf( __( '%1$s via %2$s', 'wb-listora' ), (string) ( $vars['listing_title'] ?? '' ), $site_name ), ENT_QUOTES ) // decode-ok: email subject and From header are plain text.
 			);
 			if ( $from_address && is_email( $from_address ) ) {
 				$headers   = array_values( array_filter( $headers, static fn( $h ) => 0 !== stripos( $h, 'From:' ) ) );

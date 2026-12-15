@@ -38,7 +38,7 @@ final class Term_Helper {
 	 * @return string Normalized term name (may be empty).
 	 */
 	public static function normalize_name( string $raw ): string {
-		$decoded = wp_specialchars_decode( $raw, ENT_QUOTES );
+		$decoded = wp_specialchars_decode( $raw, ENT_QUOTES ); // decode-ok: sanitize_text_field() runs on the result.
 		$decoded = wp_unslash( $decoded );
 		return sanitize_text_field( $decoded );
 	}
