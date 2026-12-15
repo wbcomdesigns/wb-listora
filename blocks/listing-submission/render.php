@@ -502,7 +502,13 @@ if (
 	// MAJOR units, so it is comparable with $credit_default_cost below and reads
 	// as credits rather than the ledger's minor units.
 	$credit_balance      = wb_listora_credit_balance( get_current_user_id() );
-	$credit_default_cost = (int) wb_listora_get_setting( 'default_listing_credit_cost', 0 );
+	// What submitting this form charges, by the save routes' rule: a new listing pays the member's
+	// cost, a saved draft pays when submitted, and editing a listing already submitted is free.
+	if ( ! $is_edit_mode ) {
+		$credit_default_cost = wb_listora_member_listing_cost( get_current_user_id(), 1 );
+	} elseif ( 'draft' === get_post_status( $edit_listing_id ) ) {
+		$credit_default_cost = wb_listora_listing_submission_cost( $edit_listing_id );
+	}
 	$credit_purchase_url = function_exists( 'wb_listora_get_credits_purchase_url' )
 		? wb_listora_get_credits_purchase_url()
 		: '';

@@ -198,10 +198,10 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_grid_query_args` | filter | mixed($search_args) $search_args, mixed($attributes) $attributes | `blocks/listing-grid/render.php:68` | - |
 | `wb_listora_map_query_args` | filter | $map_search_args, $attributes | `blocks/listing-map/render.php:91` | - |
 | `wb_listora_rest_prepare_search_result` | filter | mixed($response_data) $response_data, WP_REST_Request $request | `includes/rest/class-search-controller.php:518` | `wb-listora-pro` |
-| `wb_listora_search_after_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:248` | - |
+| `wb_listora_search_after_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:257` | - |
 | `wb_listora_search_args` | filter | array $args, WP_REST_Request $request | `includes/rest/class-search-controller.php:451` | `wb-listora-pro` |
 | `wb_listora_search_author_filter_enabled` | filter | _(none)_ | `includes/rest/class-search-controller.php:351` | - |
-| `wb_listora_search_before_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:228` | - |
+| `wb_listora_search_before_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:237` | - |
 | `wb_listora_search_features_visible` | filter | _(none)_ | `templates/blocks/listing-search/filters.php:165` | - |
 | `wb_listora_search_orderby` | filter | string $order_by, array $args, array $order_params | `includes/search/class-search-engine.php:753` | - |
 | `wb_listora_search_parse_args` | filter | array $args | `includes/search/class-search-engine.php:234` | - |
@@ -838,7 +838,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_service_booking_url` | filter | '', $service_id, $listing_id | `includes/features/class-services-pro.php:275` | - |
 | `wb_listora_pro_trust_proxy_headers` | filter | bool $trust | `includes/class-pro-plugin.php:55` | - |
 | `wb_listora_pro_visibility_rest_allowed_routes` | filter | array, string | `includes/features/class-coming-soon.php:154` | - |
-| `wb_listora_pro_visibility_should_gate` | filter | true, $mode | `includes/features/class-coming-soon.php:390` | - |
+| `wb_listora_pro_visibility_should_gate` | filter | true, $mode | `includes/features/class-coming-soon.php:396` | - |
 | `wb_listora_pro_white_label_pro_suffix` | filter | string, string | `includes/features/class-white-label.php:344` | - |
 | `wb_listora_rest_prepare_analytics_event` | filter | $response, $request, (int) $listing_id, (string) $event_type | `includes/features/class-analytics.php:505` | - |
 | `wb_listora_rest_prepare_analytics_summary` | filter | $response, $request, (int) $listing_id | `includes/features/class-analytics.php:599` | - |

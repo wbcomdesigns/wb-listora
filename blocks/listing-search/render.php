@@ -100,6 +100,15 @@ $search_url_keyword    = $search_url_args['keyword'];
 $search_url_type       = $search_url_args['type'];
 $search_url_category   = $search_url_args['category'];
 $search_url_location   = $search_url_args['location'];
+// Archive and shared links carry a location's slug; the field shows its name. The search resolves a
+// name through its slug, so keep the slug when the name would land on a different term.
+$listora_location_term = '' !== $search_url_location ? get_term_by( 'slug', $search_url_location, 'listora_listing_location' ) : false;
+if ( $listora_location_term instanceof \WP_Term ) {
+	$listora_name_term = get_term_by( 'slug', sanitize_title( $listora_location_term->name ), 'listora_listing_location' );
+	if ( $listora_name_term instanceof \WP_Term && $listora_name_term->term_id === $listora_location_term->term_id ) {
+		$search_url_location = $listora_location_term->name;
+	}
+}
 $search_url_sort       = wb_listora_search_sort_from_url( '' );
 $search_url_min_rating = $search_url_args['min_rating'];
 // Features comes in as a comma- or space-separated list of slugs from
