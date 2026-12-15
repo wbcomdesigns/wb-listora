@@ -1,0 +1,175 @@
+{
+ "walk": "release-2-1-4-free",
+ "ran_at": "2026-12-15T17:47:49Z",
+ "commits": {
+  "free": "f32396ec",
+  "pro": "21b342f"
+ },
+ "mode": "free",
+ "executed_rows": {
+  "core": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "C.anon.directory-home",
+   "C.anon.listing-detail",
+   "C.anon.search-facets",
+   "C.member.submit-listing",
+   "C.member.dashboard",
+   "C.member.review-create",
+   "C.member.favorites",
+   "C.admin.settings-each-tab",
+   "C.rest.contract"
+  ],
+  "release_d": [
+   "D.filter-panel-shows-url-choice",
+   "D.location-field-shows-name",
+   "D.featured-badge-one-look",
+   "D.dark-muted-surface",
+   "D.dashboard-header-actions",
+   "D.one-login-prompt",
+   "D.single-listing-390",
+   "D.captcha-draft-reuse",
+   "D.field-key-collides-with-arg",
+   "D.map-wheel-cooperative",
+   "D.category-picker-parent-child",
+   "D.card-category-badge",
+   "D.grid-card-layout-options",
+   "D.list-screen-header-placement",
+   "D.hidden-credits-charge-nothing",
+   "D.one-pager",
+   "D.parent-category-allows-children",
+   "D.plural-forms",
+   "D.js-literals-translatable"
+  ],
+  "older_d": [
+   "D.settings-bad-choice",
+   "D.settings-rest-notice",
+   "D.select-settings-keep-listed-values",
+   "D.settings-import-keeps",
+   "D.required-fields-server",
+   "D.location-zero-pair",
+   "D.delete-others-listing",
+   "D.is-favorited-batched",
+   "D.search-hours-additive",
+   "D.app-config-app-enabled-fail-closed",
+   "D.app-config-pro-flag-leak",
+   "D.map-provider-registry",
+   "D.i18n-catalogue-gate",
+   "D.setting-default-single-source",
+   "D.release-tag-on-main",
+   "D.settings-help-text",
+   "D.settings-notices-on-their-tab",
+   "D.features-reset",
+   "D.product-schema",
+   "D.core-printed-tags",
+   "D.listing-hero-height",
+   "D.phone-save-reachable",
+   "D.listing-actions",
+   "D.category-cards",
+   "D.dashboard-section-switcher",
+   "D.uniform-sections",
+   "D.review-share",
+   "D.profile-folds",
+   "D.card-no-photo",
+   "D.empty-state-next-step",
+   "D.any-member-can-submit",
+   "D.listing-surfaces-agree",
+   "D.abilities",
+   "D.abilities-moderation",
+   "D.one-startup-notice",
+   "D.signin-keeps-tab",
+   "D.rest-strings-arrive-decoded",
+   "D.submission-off-hides-invitations",
+   "D.submission-off-still-allows-owner-edit",
+   "D.claim-cta-visible-to-anonymous",
+   "D.search-enter-key-filters",
+   "D.review-pending-confirms-success",
+   "D.submission-featured-image-drag-drop",
+   "D.member-reviews-tab-agrees",
+   "D.no-translation-at-bootstrap",
+   "D.save-draft-not-rate-limited",
+   "D.listed-by-never-shows-login"
+  ],
+  "a": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "b": [
+   "B2",
+   "B4"
+  ],
+  "c_extra": [
+   "C.anon.search-suggest",
+   "C.anon.empty-state",
+   "C.anon.submission-gated",
+   "C.rest.app-config",
+   "C.admin.cpt-list",
+   "C.admin.taxonomies",
+   "FREE.no-pro-ghost-ui (FAIL)",
+   "FREE.wizard-no-plan-step",
+   "FREE.blank-year-established",
+   "FREE.settings-save-one-key",
+   "FREE.rest-free-only",
+   "FREE.dark-mode",
+   "FREE.debug-log-clean"
+  ],
+  "f": [
+   "F.chromium"
+  ]
+ },
+ "not_applicable_release_d": [
+  {
+   "id": "D.plan-featured-reach",
+   "reason": "Needs Pro plans (wb-listora-pro deactivated)"
+  },
+  {
+   "id": "D.seo-pages-routing",
+   "reason": "Pro SEO pages feature (Pro off)"
+  },
+  {
+   "id": "D.seo-pages-own-head",
+   "reason": "Pro SEO pages feature (Pro off)"
+  },
+  {
+   "id": "D.needs-free-components",
+   "reason": "Pro Needs screens (Pro off); /needs/ 404s by design with Pro off"
+  },
+  {
+   "id": "D.credit-banner-follows-charge",
+   "reason": "Credit banner is a Pro/monetization surface; Free-alone half covered by D.hidden-credits-charge-nothing (no banner, no charge)"
+  },
+  {
+   "id": "D.card-actions-narrow",
+   "reason": "Quick view and Compare buttons are Pro; with Pro off cards show no action row (checked at 360/390/1440 on /featured-listings/ and Home)"
+  },
+  {
+   "id": "D.leaflet-tiles-any-provider",
+   "reason": "Needs Google provider (Pro). Free half: Settings > Maps preview with OSM drew 10 raster tiles; Google radio disabled 'requires the Pro add-on'"
+  },
+  {
+   "id": "D.menu-offer-block-theme",
+   "reason": "Needs a block theme (Twenty Twenty-Five); theme must stay Reign. No 'Set up a menu' card shown on Reign because the Directory pages are already in the menu"
+  }
+ ],
+ "observations": [
+  "Submission OFF: the empty directory state drops the 'Add a listing' button (row passes) but the sentence still reads 'Try adjusting your filters, or be the first to add a listing.'",
+  "listora_moderator role still exists with Pro deactivated (the role row persists from the earlier combo activation); A6 treats absence as the Free pass, so this is a leftover-state note, not a defect",
+  "Pro-created pages (needs, buy-credits, compare-listings) stay published and are listed in wp-sitemap-posts-page-1.xml but return 404 with Pro off (Page_Availability, by design); the sitemap lists URLs that 404",
+  "Free ships a Credits settings tab (Credit costs, 'Sell more than credits' Upgrade card) and 'Default credit cost for renewals' on General with Pro off; by design as far as seen, owner call",
+  "Anonymous click on Claim goes to wp-login.php?redirect_to=<listing> rather than opening a login modal (runbook wording says modal); returns to the listing after login",
+  "Dashboard rail measures 173px at 850 and 224px at 1200; runbook row says 200px rail between 768 and 900",
+  "Action Scheduler holds 8 pending wb_listora_* jobs (runbook B4 says 6): check_expirations, draft_reminder, daily_cleanup, prune_email_log, review_reminder, cleanup_unverified, expire_featured, weekly_summary; wp cron has none",
+  "Directory panel after a type-chip switch on /listings/ shows Category, Minimum rating and Features only, never the type's own fields (Condition for Classified, Kind for the throwaway type); fields appear on a page pinned to the type (/classified/ shows Condition and Price)",
+  "/listings/?s=<text> returns the theme 404 (core search param on a page); the plugin's own param listora_keyword works (0 results, 1 listing, 2 listings text correct)",
+  "Product JSON-LD on the checked classified carried price, priceCurrency and itemCondition as a schema.org URL; no availability because that listing has none",
+  "A captcha_provider value that is not none/recaptcha_v2/recaptcha_v3/cloudflare_turnstile (I mistakenly set 'turnstile' via CLI) enables nothing visible: no widget and no script, yet Submit answers 'CAPTCHA verification is required' (only reachable through WP-CLI, not the settings UI)",
+  "Featured 'Featured' badge appears once in the single-listing header (amber gradient, same as card); a second badge on the page belongs to a related card",
+  "Review form kept title and text after 'Review submitted and pending approval' was not re-checked (combo manual item)"
+ ],
+ "screenshots_dir": "/Users/vapvarun/Local Sites/listora/app/qa-artifacts/2.1.4/smoke-free/"
+}

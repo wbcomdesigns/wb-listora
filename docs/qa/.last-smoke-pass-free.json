@@ -1,17 +1,18 @@
 {
   "mode": "free",
-  "release_version": "2.1.1",
-  "walker": "final-free",
-  "ran_at": "2026-11-10T11:00:00Z",
-  "heads": {
-    "free": "4df24ddc",
-    "pro": "891309d"
+  "release_version": "2.1.4",
+  "pro_version": null,
+  "ran_at": "2026-12-15T17:57:42Z",
+  "commits": {
+    "free": "f7530dff",
+    "pro": "9371102 (inactive in free mode)"
   },
+  "theme": "reign-theme 8.1.3",
   "sections": {
     "A_fresh_install": {
       "pass": 5,
       "fail": 0,
-      "skipped": 3
+      "skipped": 2
     },
     "B_upgrade": {
       "pass": 2,
@@ -19,907 +20,40 @@
       "skipped": 2
     },
     "C_core_flows": {
-      "pass": 36,
+      "pass": 22,
       "fail": 0,
-      "skipped": 9
+      "skipped": 29
     },
     "D_regression_guards": {
-      "pass": 25,
+      "pass": 66,
       "fail": 0,
-      "skipped": 9
-    },
-    "E_pro_smoke": {
-      "pass": 7,
-      "fail": 0,
-      "skipped": 1
-    },
-    "S_pro_supplements": {
-      "pass": 3,
-      "fail": 0,
-      "skipped": 1
+      "skipped": 282
     },
     "F_cross_browser": {
-      "pass": 3,
+      "pass": 1,
       "fail": 0,
-      "skipped": 5
+      "skipped": 4
     }
   },
-  "rows": [
-    {
-      "id": "A1",
-      "section": "A",
-      "result": "pass",
-      "core": true,
-      "how": "Pro deactivated via wp-cli; Free-alone /listings/ /add-listing/ /my-dashboard/ all 200, no fatal",
-      "evidence": ""
-    },
-    {
-      "id": "A2",
-      "section": "A",
-      "result": "pass",
-      "core": true,
-      "how": "23 listora_ tables present with Pro off; db_version 1.9.1.21",
-      "evidence": ""
-    },
-    {
-      "id": "A5",
-      "section": "A",
-      "result": "pass",
-      "core": true,
-      "how": "Directory/Add Listing/My Dashboard pages publish and render 200 at 1440 and 390",
-      "evidence": ""
-    },
-    {
-      "id": "A6",
-      "section": "A",
-      "result": "pass",
-      "core": true,
-      "how": "wp eval roles: administrator manage_listora_settings, editor moderate/claims, subscriber+author submit_listora_listing",
-      "evidence": ""
-    },
-    {
-      "id": "A7",
-      "section": "A",
-      "result": "pass",
-      "core": false,
-      "how": "Add-listing step 1 offers 10 seeded listing types",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-add-1440.png"
-    },
-    {
-      "id": "A3",
-      "section": "A",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (combo-only row)",
-      "evidence": ""
-    },
-    {
-      "id": "A4",
-      "section": "A",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; not a first activation on this shared site",
-      "evidence": ""
-    },
-    {
-      "id": "A8",
-      "section": "A",
-      "result": "skipped",
-      "core": false,
-      "how": "Demo seed would add data on shared site",
-      "evidence": ""
-    },
-    {
-      "id": "B1",
-      "section": "B",
-      "result": "pass",
-      "core": false,
-      "how": "db_version 1.9.1.21 equals latest migration; price-range term meta stored with hyphen; no migration noise in debug.log delta",
-      "evidence": ""
-    },
-    {
-      "id": "B3",
-      "section": "B",
-      "result": "pass",
-      "core": false,
-      "how": "Capabilities present after Pro deactivate/reactivate cycle (wp eval roles)",
-      "evidence": ""
-    },
-    {
-      "id": "B2",
-      "section": "B",
-      "result": "skipped",
-      "core": false,
-      "how": "Settings format migration needs an old-format fixture; not run",
-      "evidence": ""
-    },
-    {
-      "id": "B4",
-      "section": "B",
-      "result": "skipped",
-      "core": false,
-      "how": "Cron transport flip needs a pre-upgrade fixture; not run",
-      "evidence": ""
-    },
-    {
-      "id": "C.anon.directory-home",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "/listings/ 200 at 1440/390, 27 cards, sort select present, no hscroll, no failed requests",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-listings-1440.png"
-    },
-    {
-      "id": "C.anon.listing-detail",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "Detail pages 200: map embed, Directions, Plus Code on Location card, no failed requests",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-detail-1440.png"
-    },
-    {
-      "id": "C.anon.search-facets",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "Keyword Smoke -> 4 listings; category American + Apply -> 1 listing (URL listora_category=american); 390 no hscroll",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-search-1440.png"
-    },
-    {
-      "id": "C.anon.search-suggest",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "GET /listora/v1/search/suggest?q=Smo 200",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.submit-listing",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "207: type > basics > details (address pick sets lat/lng) > media upload > preview > submit; \"Listing Submitted!\" pending; admin publish; listing 8759",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-submitted-1440.png"
-    },
-    {
-      "id": "C.member.submit-map-pin",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Leaflet tiles load on step 3, address Enter picks Nominatim result and fills meta_address[lat/lng]",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-map-1440.png"
-    },
-    {
-      "id": "C.member.edit-own-listing",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 edit ?edit=8759 title change -> Listing Updated, DB title updated; 193 on ?edit=8619 gets \"You can't edit this listing\"",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "207 Free-alone dashboard 7 tabs (overview, listings, reviews, claims, leads, favorites, profile) at 1440 and 390, no hscroll/errors; ?tab=credits/analytics fall back to Overview with notice",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-dashboard-390.png"
-    },
-    {
-      "id": "C.member.review-create",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "193 Write a Review on 8759 -> review row pending; owner 207 sees it in dashboard Reviews tab and /dashboard/reviews; 0 ip_address",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-owner-reviews-1440.png"
-    },
-    {
-      "id": "C.member.favorites",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "193 favorite toggle on 8759: aria-pressed true, favorites row inserted",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-reviews-193-1440.png"
-    },
-    {
-      "id": "C.member.claim",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "193 Claim modal submit -> 201 claim pending id 47",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.report",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "193 Report modal submit -> 200 {\"reported\":true}",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-report-modal-1440.png"
-    },
-    {
-      "id": "C.member.credits",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Free-alone: /wbcom-credits/v1/wb-listora/balance 200 for 207 = 0 minor units, history 200; Pro plans/coupons routes absent; no dead Buy UI",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-each-tab",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "11 settings tabs x 1440/390 load, no errors; General per_page 20->21 saved via UI (Settings saved, DB 21) then restored to 20",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-settings-maps-1440.png"
-    },
-    {
-      "id": "C.admin.setup-wizard-revisit",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Wizard steps types > location > map provider (OSM, Google marked PRO) > pages; options unchanged afterwards",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-wizard-1440.png"
-    },
-    {
-      "id": "C.admin.pages-load",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "16 admin screens x 1440/390: 200, no PHP text, no listora failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.rest.contract",
-      "section": "C",
-      "result": "pass",
-      "core": true,
-      "how": "Free-alone namespace: 29 GET routes -> 19x200, 6x401/403, 4x400, zero 404/5xx; no Pro routes registered",
-      "evidence": ""
-    },
-    {
-      "id": "C.anon.geo-distance",
-      "section": "C",
-      "result": "fail",
-      "core": false,
-      "how": "lat=51.5&lng=0&radius=25 filters (3 vs 110 without) but includes lat-only listing 8764",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-general",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab general loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-features",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab features loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-submissions",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab submissions loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-reviews",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab reviews loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-maps",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab maps loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-credits",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab credits loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-notifications",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab notifications loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-integrations",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab integrations loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-import-export",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab import-export loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-migration",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab migration loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.settings-tab-advanced",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "Settings tab advanced loads at 1440 and 390: no PHP text, no hscroll, no failed listora requests (page-load level)",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-overview",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=overview loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-listings",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=listings loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-reviews",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=reviews loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-claims",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=claims loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-leads",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=leads loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-favorites",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=favorites loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-tab-profile",
-      "section": "C",
-      "result": "pass",
-      "core": false,
-      "how": "207 /my-dashboard/?tab=profile loads at 1440 and 390 Free-alone: no PHP text, no hscroll, no failed requests",
-      "evidence": ""
-    },
-    {
-      "id": "C.anon.empty-state",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.guest.submission-with-email-verify",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.renewal",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.member.dashboard-pagination",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.import-export",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.admin.background-import",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.cron",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.cli",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "C.automation.triggers",
-      "section": "C",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run in this Free-alone pass",
-      "evidence": ""
-    },
-    {
-      "id": "D.map-provider-registry",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Settings>Maps and wizard list OSM selectable and Google marked \"requires the Pro add-on\" with Pro absent; tile source list renders; no fatal",
-      "evidence": ""
-    },
-    {
-      "id": "D.plus-code-search",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Central Park Plus Code 87G8Q2FH+4G typed in search -> 5 nearby listings incl. Central Park; Location card shows Plus Code",
-      "evidence": ""
-    },
-    {
-      "id": "D.no-translation-at-bootstrap",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "debug.log delta has no \"translation loaded too early\" lines across the walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.site-language-built-in-text",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "de_DE/nl_NL/ja add-listing: built-in type names, field labels, options, placeholders in locale; only stored term names English",
-      "evidence": ""
-    },
-    {
-      "id": "D.i18n-catalogue-gate",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "python3 bin/check-i18n-catalogue.py -> \"i18n catalogue gate: ok (floor 95%)\", all locales 100%",
-      "evidence": ""
-    },
-    {
-      "id": "R211.resume-draft-notice",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Notice shows on reload with draft, absent after Resume and on Listing Submitted screen",
-      "evidence": ""
-    },
-    {
-      "id": "R211.price-labels-no-em-dash",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Source label \"$$ - Moderate\" and stored term meta use hyphen; page shows U+2013 en dash only because WordPress wptexturize converts \" - \"; no U+2014 em dash",
-      "evidence": ""
-    },
-    {
-      "id": "R211.first-run-map",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Add-listing step 3, Settings>Maps render Leaflet with loaded tiles by default (OSM)",
-      "evidence": ""
-    },
-    {
-      "id": "R211.plus-code-location-card",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Detail Location card shows Plus Code 9C3XGV3C+9W and 9F32G222+22 (lng 0)",
-      "evidence": ""
-    },
-    {
-      "id": "R211.dashboard-tab-link-no-address-rewrite",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Click Favorites tab: URL equals link href ?tab=favorites, no rewrite, at 1440 and 390",
-      "evidence": ""
-    },
-    {
-      "id": "R211.footer-clear-of-sticky-bar-390",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "390 detail: mobile bar top 780, footer bottom 768, no overlap scrolled to bottom",
-      "evidence": ""
-    },
-    {
-      "id": "R211.listing-grid-sort",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Grid on /listings/ shows sort select at 1440 and 390; Newest reorders (?listora_sort=newest)",
-      "evidence": ""
-    },
-    {
-      "id": "R211.review-ip-address-not-exposed",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Review with ip 127.0.0.1: owner dashboard HTML, /dashboard/reviews and public reviews REST contain 0 ip_address / 127.0.0.1",
-      "evidence": ""
-    },
-    {
-      "id": "R211.map-card-lng-zero",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Listing lat 51.5 lng exactly 0: map embed + Directions at 1440 and 390",
-      "evidence": ""
-    },
-    {
-      "id": "R211.map-card-absent-lat-only",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "Lat-only listing: no map embed, no Directions",
-      "evidence": ""
-    },
-    {
-      "id": "R211.radius-no-latlng-returns-all",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "No lat/lng returns 110; radius=25 at 51.5/0 returns 3; far point returns a different set",
-      "evidence": ""
-    },
-    {
-      "id": "R211.i18n-select-type-error",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "de_DE \"Bitte w\u00e4hle einen Eintragstyp aus, um fortzufahren.\"; nl_NL \"Selecteer een vermeldingstype om verder te gaan.\"; ja translated",
-      "evidence": ""
-    },
-    {
-      "id": "R211.i18n-field-help-shown-to-everyone",
-      "section": "D",
-      "result": "pass",
-      "core": false,
-      "how": "EN \"Shown to everyone on the listing.\"; de \"Wird f\u00fcr alle im Eintrag angezeigt.\"; nl \"Voor iedereen zichtbaar bij de vermelding.\"; ja translated",
-      "evidence": ""
-    },
-    {
-      "id": "R211.radius-search-lat-only-indexed-at-lng0",
-      "section": "D",
-      "result": "fail",
-      "core": false,
-      "how": "Lat-only listing 8764 returned by radius search around lng 0; same as combo-walk finding",
-      "evidence": ""
-    },
-    {
-      "id": "D.edit-live-listing-no-plan-step",
-      "section": "D",
-      "result": "pass",
-      "core": true,
-      "how": "Edited live listing 8759 as owner: no plan step, direct Listing Updated",
-      "evidence": ""
-    },
-    {
-      "id": "D.edit-permission-one-rule",
-      "section": "D",
-      "result": "pass",
-      "core": true,
-      "how": "193 opening ?edit=8619 gets \"You can't edit this listing\"; owner 207 loads form",
-      "evidence": ""
-    },
-    {
-      "id": "D.credit-balance-rest-units",
-      "section": "D",
-      "result": "pass",
-      "core": true,
-      "how": "balance REST returns balance_units minor, balance_money 0, currency USD",
-      "evidence": ""
-    },
-    {
-      "id": "D.save-draft-not-rate-limited",
-      "section": "D",
-      "result": "pass",
-      "core": true,
-      "how": "Save Draft clicked repeatedly in one walk without 429",
-      "evidence": ""
-    },
-    {
-      "id": "D.refund-cache-flush",
-      "section": "D",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (needs Pro gateway refund path); covered in combo walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.credit-units-everywhere",
-      "section": "D",
-      "result": "skipped",
-      "core": true,
-      "how": "Not executed Free-alone: needs credit top-up/spend (would alter shared balances); covered by combo walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.credits-low-balance-alert",
-      "section": "D",
-      "result": "skipped",
-      "core": true,
-      "how": "Not executed Free-alone: needs credit top-up/spend (would alter shared balances); covered by combo walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.credit-spends-serialised",
-      "section": "D",
-      "result": "skipped",
-      "core": true,
-      "how": "Not executed Free-alone: needs credit top-up/spend (would alter shared balances); covered by combo walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.currency-decimals-from-sdk",
-      "section": "D",
-      "result": "skipped",
-      "core": true,
-      "how": "Not executed Free-alone: needs credit top-up/spend (would alter shared balances); covered by combo walk",
-      "evidence": ""
-    },
-    {
-      "id": "D.plan-submit-charged-once",
-      "section": "D",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (pricing plans and coupons are Pro; no plan step offered)",
-      "evidence": ""
-    },
-    {
-      "id": "D.plan-charged-once-with-coupon",
-      "section": "D",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (pricing plans and coupons are Pro; no plan step offered)",
-      "evidence": ""
-    },
-    {
-      "id": "D.plan-required-on-submit",
-      "section": "D",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (pricing plans and coupons are Pro; no plan step offered)",
-      "evidence": ""
-    },
-    {
-      "id": "D.draft-forged-plan-id",
-      "section": "D",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode (pricing plans and coupons are Pro; no plan step offered)",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-degradation-menu",
-      "section": "E",
-      "result": "pass",
-      "core": false,
-      "how": "Admin menu Free-alone: Dashboard..Settings + Upgrade to Pro only; no Pro screens; Upgrade links are real wbcomdesigns.com URLs",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-degradation-routes",
-      "section": "E",
-      "result": "pass",
-      "core": false,
-      "how": "No Pro REST routes registered; zero failed listora requests on 17 front pages and 16 admin screens",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-degradation-pages",
-      "section": "E",
-      "result": "pass",
-      "core": false,
-      "how": "Pro-owned pages /buy-credits/ and /compare-listings/ return themed 404, no fatal or raw block comment; dashboard ?tab=credits|analytics fall back to Overview with notice",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-compare-404-1440.png"
-    },
-    {
-      "id": "E.monetization",
-      "section": "E",
-      "result": "pass",
-      "core": true,
-      "how": "Free-alone: Settings>Credits shows cost fields + Pro upsell card, Transactions note; no plan UI that acts; no Plan step in add-listing",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-settings-credits-1440.png"
-    },
-    {
-      "id": "E.credit-system",
-      "section": "E",
-      "result": "pass",
-      "core": true,
-      "how": "Free SDK credits REST (balance/history) 200 for 207 with Pro off; ledger rows unchanged (50)",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-version-lockstep",
-      "section": "E",
-      "result": "pass",
-      "core": true,
-      "how": "Before: both 2.1.1 active; after: wb-listora-pro reactivated, both active, site 200",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-dependency-guard",
-      "section": "E",
-      "result": "pass",
-      "core": false,
-      "how": "Pro off: Free boots with zero PHP fatals/notices in debug.log delta",
-      "evidence": ""
-    },
-    {
-      "id": "E.pro-cross-coupling",
-      "section": "E",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode",
-      "evidence": ""
-    },
-    {
-      "id": "S1",
-      "section": "S",
-      "result": "pass",
-      "core": true,
-      "how": "Lockstep: both 2.1.1 listed active before and after the walk",
-      "evidence": ""
-    },
-    {
-      "id": "S5",
-      "section": "S",
-      "result": "pass",
-      "core": true,
-      "how": "Free-alone REST permission posture: 6 gated GETs 401/403 for subscriber, 19 public 200, 4 param 400, none 5xx",
-      "evidence": ""
-    },
-    {
-      "id": "S11",
-      "section": "S",
-      "result": "pass",
-      "core": true,
-      "how": "Free-alone: no Pro route or admin screen reachable; Pro-owned pages 404 cleanly",
-      "evidence": ""
-    },
-    {
-      "id": "S.pro-supplements",
-      "section": "S",
-      "result": "skipped",
-      "core": false,
-      "how": "Pro-only; Free-alone mode",
-      "evidence": ""
-    },
-    {
-      "id": "F.chromium",
-      "section": "F",
-      "result": "pass",
-      "core": false,
-      "how": "All sweeps in Playwright Chromium",
-      "evidence": ""
-    },
-    {
-      "id": "F.phone-390",
-      "section": "F",
-      "result": "pass",
-      "core": false,
-      "how": "add-listing, detail, directory, dashboard, admin and settings at 390: no hscroll; footer clears sticky bar",
-      "evidence": ""
-    },
-    {
-      "id": "F.locale-de-nl-ja-390",
-      "section": "F",
-      "result": "pass",
-      "core": false,
-      "how": "add-listing at 390 under de_DE, nl_NL, ja: chrome translated, no hscroll",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-free-i18n-de_DE-390.png"
-    },
-    {
-      "id": "F.tablet-1024",
-      "section": "F",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run (1440 and 390 only)",
-      "evidence": ""
-    },
-    {
-      "id": "F.firefox-desktop",
-      "section": "F",
-      "result": "skipped",
-      "core": false,
-      "how": "Not available in Playwright Chromium MCP session",
-      "evidence": ""
-    },
-    {
-      "id": "F.safari-ios",
-      "section": "F",
-      "result": "skipped",
-      "core": false,
-      "how": "Not available",
-      "evidence": ""
-    },
-    {
-      "id": "F.rtl",
-      "section": "F",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run",
-      "evidence": ""
-    },
-    {
-      "id": "F.a11y",
-      "section": "F",
-      "result": "skipped",
-      "core": false,
-      "how": "Not run",
-      "evidence": ""
-    }
-  ],
   "core_rows": {
-    "executed": [
+    "total": 16,
+    "executed": 13,
+    "not_executed": [],
+    "not_applicable": [
+      {
+        "id": "E.monetization",
+        "reason": "free mode"
+      },
+      {
+        "id": "E.credit-system",
+        "reason": "free mode"
+      },
+      {
+        "id": "E.pro-version-lockstep",
+        "reason": "free mode"
+      }
+    ],
+    "ids": [
       "A1",
       "A2",
       "A5",
@@ -933,288 +67,272 @@
       "C.member.favorites",
       "C.admin.settings-each-tab",
       "C.rest.contract",
-      "D.edit-live-listing-no-plan-step",
-      "D.edit-permission-one-rule",
-      "D.credit-balance-rest-units",
-      "D.save-draft-not-rate-limited",
       "E.monetization",
       "E.credit-system",
-      "E.pro-version-lockstep",
-      "S1",
-      "S5",
-      "S11",
-      "D.credit-spends-serialised",
-      "D.currency-decimals-from-sdk"
-    ],
-    "not_executed": [],
-    "not_applicable_free_alone": [
-      "D.plan-submit-charged-once",
-      "D.plan-charged-once-with-coupon",
-      "D.plan-required-on-submit",
-      "D.draft-forged-plan-id",
-      {
-        "id": "D.credit-units-everywhere",
-        "reason": "the /credits route and the dashboard Credits tab need Pro; surface proven absent with Pro off; SDK-level units checked; covered in the combo stamp"
-      },
-      {
-        "id": "D.credits-low-balance-alert",
-        "reason": "sender is Pro Credit_Notifier; with Pro off no mail is sent and the Free settings field is now hidden; covered in the combo stamp"
-      }
+      "E.pro-version-lockstep"
     ]
   },
   "release_d_rows": {
-    "version": "2.1.1",
+    "version": "2.1.4",
     "executed": [
-      "D.map-provider-registry",
-      "D.plus-code-search",
-      "D.no-translation-at-bootstrap",
-      "D.site-language-built-in-text",
-      "D.i18n-catalogue-gate"
+      "D.filter-panel-shows-url-choice",
+      "D.location-field-shows-name",
+      "D.featured-badge-one-look",
+      "D.dark-muted-surface",
+      "D.dashboard-header-actions",
+      "D.one-login-prompt",
+      "D.single-listing-390",
+      "D.captcha-draft-reuse",
+      "D.field-key-collides-with-arg",
+      "D.map-wheel-cooperative",
+      "D.category-picker-parent-child",
+      "D.card-category-badge",
+      "D.grid-card-layout-options",
+      "D.list-screen-header-placement",
+      "D.hidden-credits-charge-nothing",
+      "D.one-pager",
+      "D.parent-category-allows-children",
+      "D.plural-forms",
+      "D.js-literals-translatable"
     ],
     "not_executed": [],
-    "not_applicable_free_alone": [
+    "not_applicable": [
       {
-        "id": "D.refund-cache-flush",
-        "reason": "Pro-only surface; covered in the combo stamp"
+        "id": "D.plan-featured-reach",
+        "reason": "Needs Pro plans (wb-listora-pro deactivated)"
+      },
+      {
+        "id": "D.seo-pages-routing",
+        "reason": "Pro SEO pages feature (Pro off)"
+      },
+      {
+        "id": "D.seo-pages-own-head",
+        "reason": "Pro SEO pages feature (Pro off)"
+      },
+      {
+        "id": "D.needs-free-components",
+        "reason": "Pro Needs screens (Pro off); /needs/ 404s by design with Pro off"
+      },
+      {
+        "id": "D.credit-banner-follows-charge",
+        "reason": "Credit banner is a Pro/monetization surface; Free-alone half covered by D.hidden-credits-charge-nothing (no banner, no charge)"
+      },
+      {
+        "id": "D.card-actions-narrow",
+        "reason": "Quick view and Compare buttons are Pro; with Pro off cards show no action row (checked at 360/390/1440 on /featured-listings/ and Home)"
+      },
+      {
+        "id": "D.leaflet-tiles-any-provider",
+        "reason": "Needs Google provider (Pro). Free half: Settings > Maps preview with OSM drew 10 raster tiles; Google radio disabled 'requires the Pro add-on'"
+      },
+      {
+        "id": "D.menu-offer-block-theme",
+        "reason": "Needs a block theme (Twenty Twenty-Five); theme must stay Reign. No 'Set up a menu' card shown on Reign because the Directory pages are already in the menu"
+      }
+    ],
+    "older_d_rows_executed": [
+      "D.settings-bad-choice",
+      "D.settings-rest-notice",
+      "D.select-settings-keep-listed-values",
+      "D.settings-import-keeps",
+      "D.required-fields-server",
+      "D.location-zero-pair",
+      "D.delete-others-listing",
+      "D.is-favorited-batched",
+      "D.search-hours-additive",
+      "D.app-config-app-enabled-fail-closed",
+      "D.app-config-pro-flag-leak",
+      "D.map-provider-registry",
+      "D.i18n-catalogue-gate",
+      "D.setting-default-single-source",
+      "D.release-tag-on-main",
+      "D.settings-help-text",
+      "D.settings-notices-on-their-tab",
+      "D.features-reset",
+      "D.product-schema",
+      "D.core-printed-tags",
+      "D.listing-hero-height",
+      "D.phone-save-reachable",
+      "D.listing-actions",
+      "D.category-cards",
+      "D.dashboard-section-switcher",
+      "D.uniform-sections",
+      "D.review-share",
+      "D.profile-folds",
+      "D.card-no-photo",
+      "D.empty-state-next-step",
+      "D.any-member-can-submit",
+      "D.listing-surfaces-agree",
+      "D.abilities",
+      "D.abilities-moderation",
+      "D.one-startup-notice",
+      "D.signin-keeps-tab",
+      "D.rest-strings-arrive-decoded",
+      "D.submission-off-hides-invitations",
+      "D.submission-off-still-allows-owner-edit",
+      "D.claim-cta-visible-to-anonymous",
+      "D.search-enter-key-filters",
+      "D.review-pending-confirms-success",
+      "D.submission-featured-image-drag-drop",
+      "D.member-reviews-tab-agrees",
+      "D.no-translation-at-bootstrap",
+      "D.save-draft-not-rate-limited",
+      "D.listed-by-never-shows-login"
+    ]
+  },
+  "hard_fails": [],
+  "untested": [
+    {
+      "id": "A4/A8",
+      "reason": "fresh-site rows (wizard redirect transient, demo seed); localhost:8899 not used",
+      "needs": "fresh site"
+    },
+    {
+      "id": "B1/B3",
+      "reason": "no previous-release zip; long-lived site",
+      "needs": "upgrade from 2.1.3 zip on a throwaway site"
+    },
+    {
+      "id": "D.captcha-draft-reuse",
+      "reason": "PARTIAL - counted executed. Turnstile test keys: Save Draft x2 (POST /submit 201 then 200) then Submit 200 with token XXXX.DUMMY.TOK. Review-form half and PHPUnit CaptchaDraftSaveTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.field-key-collides-with-arg",
+      "reason": "PARTIAL - type tab showed 2 of 2, /search field_type=A and =B returned 1 each, /listing-types/{slug}/fields filters[].param = field_type. The panel radio itself was not exercised: the generic /listings/ panel shows no type-specific filters for any type (Classified Condition also absent) and no pinned page exists for the throwaway type",
+      "needs": "pinned-type page"
+    },
+    {
+      "id": "D.map-wheel-cooperative",
+      "reason": "PARTIAL - directory map only (page scrolled 300px, hint 'Use \u2318 + scroll to zoom the map', one leaflet script). Listing sidebar, Add Listing picker, wp-admin field not walked",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.one-pager",
+      "reason": "PARTIAL - directory pager 1440/390 only; dashboard ?tab=listings pager needs 30+ listings",
+      "needs": "seed 30 listings"
+    },
+    {
+      "id": "D.plural-forms",
+      "reason": "PARTIAL - directory count 0/1/2 only; Load More, balances, renewal not applicable or not walked; PHPUnit not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.js-literals-translatable",
+      "reason": "PARTIAL - grep sweep found 0 English literals assigned via textContent/innerText/innerHTML in Free JS outside vendor; duplicate-title text is now a server __() string; no browser check of the duplicate warning",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.category-picker-parent-child",
+      "reason": "PARTIAL - parents-only select, 'All of <parent>' + children, edit round trip (674/1333 restored), 1440 and 390 walked; flat-list type, no-categories type and required-error gap not walked",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.i18n-catalogue-gate / D.setting-default-single-source / D.release-tag-on-main",
+      "reason": "PARTIAL - the passing half only (script exit 0; branch-not-released exit 0). Negative halves (inject a violation) not run because no code edits are allowed. v2.1.4 tag does not exist yet so rev-list could not run",
+      "needs": "developer"
+    },
+    {
+      "id": "D.no-translation-at-bootstrap / D.save-draft-not-rate-limited / D.phone-save-reachable / D.features-reset / D.empty-state-next-step / D.search-hours-additive",
+      "reason": "PARTIAL - counted executed, see walk record for the half that was seen",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "Live external Upgrade-to-Pro URLs",
+      "reason": "wbcomdesigns.com and docs.wbcomdesigns.com answer curl with 403 from this machine (bot block); targets could not be confirmed",
+      "needs": "manual click-through"
+    },
+    {
+      "id": "F.firefox-desktop / F.safari-ios / F.rtl / F.a11y",
+      "reason": "only Chromium; no RTL locale; no axe pass",
+      "needs": "other browsers"
+    },
+    {
+      "id": "PHPUnit named in D rows",
+      "reason": "not run (no composer)",
+      "needs": "composer ci"
+    }
+  ],
+  "coverage": {
+    "browsers": "Chromium only",
+    "viewports": "1440 and 390 on directory home, listing details, dashboard tabs, submission wizard, admin screens; 1024 on directory home and listing detail; 1280/1920 on admin list screens; 360 on featured carousel; 700/850/1200 on dashboard",
+    "dark": "Reign bx-color-mode=dark (body.dark-mode) on home, directory, listing detail, dashboard, add listing at 1440 and 390: no horizontal overflow; listing chips #2a2a2a on #1e1e1e; restored to light",
+    "rtl": "not run",
+    "a11y": "not run",
+    "roles": "anonymous, elena.garcia (subscriber), journey_other (subscriber), journey_editor (editor), admin; each confirmed via /wp/v2/users/me",
+    "captcha": "Cloudflare Turnstile test keys",
+    "themes": "Reign 8.1.3 only",
+    "users_confirmed_via": "/wp-json/wp/v2/users/me with X-WP-Nonce"
+  },
+  "verdict": "SHIP",
+  "top3": [
+    "No hard fail and no Listora-written debug.log line; all 13 applicable CORE rows and all 19 applicable 2.1.4 D rows ran Free-alone; 8 Pro-only 2.1.4 rows and 3 Pro CORE rows are not_applicable.",
+    "Free-alone is clean of Pro ghost UI except one: the member dashboard My Listings status filter offers 'Awaiting Credits' with Pro off (low severity).",
+    "Submission wizard ends at Preview (5 steps, no Plan step), lands pending per moderation=manual, blank Year Established saves '' and previews no 0, and a configured listing cost of 2 charged nothing (ledger rows 87 and max id 350 unchanged)."
+  ],
+  "failures": [],
+  "debug_log_issues": [],
+  "manual_required": [
+    "Live Upgrade to Pro / docs URLs return 403 to curl from this machine: click through in a normal browser",
+    "Settings and Email Log pages print ~190 'Blocked script execution in about:blank' console errors from sandboxed preview iframes (same harness artifact as the combo walk)",
+    "Firefox, Safari, RTL, a11y pass",
+    "PHPUnit guards named in D rows",
+    "Owner call: should a Free-only site show the Credits settings tab (credit costs + Upgrade card) and General 'Default credit cost for renewals'?"
+  ],
+  "observations": [
+    "Submission OFF: the empty directory state drops the 'Add a listing' button (row passes) but the sentence still reads 'Try adjusting your filters, or be the first to add a listing.'",
+    "listora_moderator role still exists with Pro deactivated (the role row persists from the earlier combo activation); A6 treats absence as the Free pass, so this is a leftover-state note, not a defect",
+    "Pro-created pages (needs, buy-credits, compare-listings) stay published and are listed in wp-sitemap-posts-page-1.xml but return 404 with Pro off (Page_Availability, by design); the sitemap lists URLs that 404",
+    "Free ships a Credits settings tab (Credit costs, 'Sell more than credits' Upgrade card) and 'Default credit cost for renewals' on General with Pro off; by design as far as seen, owner call",
+    "Anonymous click on Claim goes to wp-login.php?redirect_to=<listing> rather than opening a login modal (runbook wording says modal); returns to the listing after login",
+    "Dashboard rail measures 173px at 850 and 224px at 1200; runbook row says 200px rail between 768 and 900",
+    "Action Scheduler holds 8 pending wb_listora_* jobs (runbook B4 says 6): check_expirations, draft_reminder, daily_cleanup, prune_email_log, review_reminder, cleanup_unverified, expire_featured, weekly_summary; wp cron has none",
+    "Directory panel after a type-chip switch on /listings/ shows Category, Minimum rating and Features only, never the type's own fields (Condition for Classified, Kind for the throwaway type); fields appear on a page pinned to the type (/classified/ shows Condition and Price)",
+    "/listings/?s=<text> returns the theme 404 (core search param on a page); the plugin's own param listora_keyword works (0 results, 1 listing, 2 listings text correct)",
+    "Product JSON-LD on the checked classified carried price, priceCurrency and itemCondition as a schema.org URL; no availability because that listing has none",
+    "A captcha_provider value that is not none/recaptcha_v2/recaptcha_v3/cloudflare_turnstile (I mistakenly set 'turnstile' via CLI) enables nothing visible: no widget and no script, yet Submit answers 'CAPTCHA verification is required' (only reachable through WP-CLI, not the settings UI)",
+    "Featured 'Featured' badge appears once in the single-listing header (amber gradient, same as card); a second badge on the page belongs to a related card",
+    "Review form kept title and text after 'Review submitted and pending approval' was not re-checked (combo manual item)"
+  ],
+  "method": "Playwright (single Chromium) for UI, fetch with X-WP-Nonce for REST as each role, curl for anonymous REST, WP-CLI wrapper for state; settings changed (default_listing_credit_cost, reviews.min_length, captcha_*, features.submission) were backed up and restored byte-exact (diff identical)",
+  "commit_note": "Final heads: Free 9bb53ee5 (fd759f61 settings refusal + languages only), Pro 9371102 (SEO og:type). The rows those commits touch were re-run on them; see rerun_on_final_heads. f7530dff (dashboard filter template only) re-verified in the browser with Pro off and on.",
+  "rerun_on_final_heads": {
+    "commits": {
+      "free": "f7530dff",
+      "pro": "9371102"
+    },
+    "rows": [
+      {
+        "id": "D.settings-bad-choice",
+        "result": "pass",
+        "evidence": "PUT /listora/v1/settings with a bad value for each of the 8 allowed_choices keys -> 400 listora_invalid_setting naming the key + data.allowed; a mixed request (reviews_min_length 37 + bad map_provider) -> 400, and reviews_min_length stayed 20; a valid {distance_unit:mi} -> 200 {updated:true} and stored; anonymous -> 401; the de_DE message is translated; option restored byte-identical"
+      },
+      {
+        "id": "D.seo-pages-own-head (og:type)",
+        "result": "pass",
+        "evidence": "/restaurant-in-brooklyn/ and /job-in-brooklyn/ 200: with no SEO plugin, canonical 1, description 1, robots noindex,follow and no OG set; with Yoast, og:type exactly one website plus canonical 1 and og:url 1; with Rank Math, og:type exactly one website plus noindex,follow; a normal post and a listing keep og:type article under both plugins; both plugins removed with their options and tables; seo_pages restored, so the page 404s again"
+      },
+      {
+        "id": "FREE.ghost-ui.awaiting-credits-status-option",
+        "result": "pass",
+        "evidence": "f7530dff: Pro off -> no Awaiting Credits option at 1440/390; an old listora_payment listing still listed under All; with ?listings_status=listora_payment the option stays selected; Pro on -> option back, and the filter shows the listing"
       }
     ]
   },
-  "failures": [],
-  "debug_log_issues": [
+  "resolved_after_walk": [
     {
-      "section": "all",
-      "level": "warning",
-      "origin": "for",
-      "line": "WordPress database error Table local.wp_listora_field_options doesn't exist (my own wp eval probe query)",
-      "file": "wp-cli eval harness, not plugin code"
+      "id": "FREE.ghost-ui.awaiting-credits-status-option",
+      "origin": "from",
+      "severity": "low",
+      "triage_note": "With wb-listora-pro deactivated the member dashboard status filter still lists 'Awaiting Credits'; Free hard-codes listora_payment in blocks/user-dashboard/render.php (status map ~line 477) and Status_Manager. A Free-only member can pick a credit state that cannot exist; D.hidden-credits-charge-nothing says members see no credit surface",
+      "expected": "No credit wording anywhere on Free-alone member surfaces, or the option offered only when a credit/monetization unit is active",
+      "actual": "My Dashboard > My Listings status <select> contains option 'Awaiting Credits' (computed-visible), Pro off, listing cost 0",
+      "url": "http://listora.local/my-dashboard/?tab=listings",
+      "screenshot": "/Users/vapvarun/Local Sites/listora/app/qa-artifacts/2.1.4/smoke-free/dash-listings-390.png",
+      "card": "10609539250",
+      "qa_verified": "code: helpers.php:358 always lists listora_payment; tab-listings.php:129 prints it, with no should_show_member_credits() gate",
+      "status": "fixed",
+      "fixed_in": "f7530dff"
     }
-  ],
-  "debug_log": {
-    "bytes_before": 87822942,
-    "bytes_after": 87823666,
-    "new_lines": 1,
-    "new_lines_from_wb_listora_files": 0,
-    "textdomain_too_early_lines": 0
-  },
-  "restores": [
-    {
-      "what": "wb-listora-pro",
-      "changed": "deactivated 3 times during walk",
-      "restored": "reactivated; both plugins active; site, /listings/, /buy-credits/, /compare-listings/ all 200 with Pro on"
-    },
-    {
-      "what": "wb_listora_settings[per_page]",
-      "changed": "20 -> 21 via Settings UI",
-      "restored": "20 (DB read-back 20); settings and features options equal to pre-walk snapshot after wizard walk"
-    },
-    {
-      "what": "mu-plugin zz-qa-locale.php",
-      "changed": "created",
-      "restored": "deleted; mu-plugins holds only dev-auto-login.php and local-no-auto-updates.php"
-    },
-    {
-      "what": "QA-RFT data",
-      "changed": "listing 8759 (+attachments 8760, 8761), lng-zero 8763, lat-only 8764, review 149, claim 47, favorite 193/8759, report",
-      "restored": "all deleted"
-    },
-    {
-      "what": "credits",
-      "changed": "none (no top-up/spend)",
-      "restored": "ledger row count still 50; 207 REST balance 0; 193 untouched"
-    },
-    {
-      "what": ".playwright-mcp/qa-rft-feat.png",
-      "changed": "temp upload source under doc root",
-      "restored": "deleted"
-    }
-  ],
-  "not_restored": [
-    "Pre-existing QA-RFT leftovers from earlier walks remain, not mine: draft 8668 (207), attachments 8673, 8674 (author 202), 8716 (207)",
-    "Audit/analytics/email_log may hold rows from the walk (append-only)"
-  ],
-  "observations": [
-    "Preview step shows \"Year Established 0\" when the optional field is empty (cosmetic; not verified as a defect).",
-    "Result count reads \"1 listings\" (no singular).",
-    "Settings page still shows \"Unsaved changes\" labels after a successful save (also in combo walk).",
-    "Admin edit-listing requests woocommerce-gateway-dummy blocks.js 404 (environment).",
-    "Settings preview iframe sandbox console errors are Playwright noise.",
-    "Price labels display en dash because WordPress wptexturize converts the stored hyphen."
-  ],
-  "top3": [
-    "Free-alone degrades cleanly: no fatals, zero failed listora requests on 17 front pages and 16 admin screens at 1440 and 390, no Pro REST routes, Pro-owned pages 404 cleanly, dashboard falls back to Overview, upgrade prompts only on Settings and Upgrade screens.",
-    "All 2.1.1 fixes (a)-(g) plus the i18n select-type error and field-help copy verified in the browser (de_DE, nl_NL, ja translated); 1 failure remains and it is ours: lat-only listing indexed at lng 0 appears in radius search (low severity, same as combo walk).",
-    "Gate caveats: D.refund-cache-flush is Pro-only so release_d_rows has 1 not_executed; 4 CORE credit D rows (units-everywhere, low-balance-alert, spends-serialised, currency-decimals) were not run because they need balance changes; 4 plan rows treated as not applicable Free-alone."
-  ],
-  "coverage": {
-    "total_runbook_rows": 489,
-    "executed": 81,
-    "percent": 16.6
-  },
-  "resolved_failures": [
-    {
-      "id": "R211.radius-search-lat-only-indexed-at-lng0",
-      "origin": "from",
-      "found_on": "free 4a419c2a / 07169e4a",
-      "fixed_in": "free 259b4e25 (filters) + 4df24ddc (sort and distances)",
-      "verified": "delta pass G1-G6, P2 rows (REST radius, bounds, clusters, Pro on and off); QA live check on 4df24ddc: ungeocoded listings 8579 and 8572 rank last with no distance, 105 located listings in ascending order"
-    },
-    {
-      "id": "R211.i18n-select-type-error-untranslated",
-      "origin": "from",
-      "found_on": "free 4a419c2a",
-      "fixed_in": "free 07169e4a (12 listoraI18n keys sent from PHP, key gate added to bin/check-i18n-catalogue.py)",
-      "verified": "free-alone walk: de_DE and nl_NL read the translated error in the browser; catalogue gate green, every locale 100%"
-    },
-    {
-      "id": "C.submit-field-help-vs-visibility",
-      "origin": "from",
-      "found_on": "free 4a419c2a",
-      "fixed_in": "free 07169e4a (help text now says shown to everyone on the listing)",
-      "verified": "free-alone walk: English source and de_DE, nl_NL, ja help text read correctly"
-    },
-    {
-      "id": "S16",
-      "origin": "from (documentation drift)",
-      "found_on": "pro runbook",
-      "fixed_in": "pro 891309d (runbook says the legacy hooks do not fire)",
-      "verified": "runbook text re-read; legacy hooks observed silent in the combo walk"
-    },
-    {
-      "id": "G7-P2.sort-distance-lat-only-first",
-      "origin": "from",
-      "found_on": "free 259b4e25",
-      "fixed_in": "free 4df24ddc",
-      "verified": "QA re-check on 4df24ddc, Pro active: sort=distance puts the two listings with no geo row last (positions 106 and 107 of 107) with distance null"
-    },
-    {
-      "id": "D.credits-low-balance-alert-ungated-field",
-      "origin": "from",
-      "found_on": "free 259b4e25",
-      "fixed_in": "free 4df24ddc (Payments section and sub-tab only with Pro; hidden input keeps the stored threshold)",
-      "verified": "QA re-check on 4df24ddc: Pro on shows Pricing, Limits, Payments, Receipts, Needs and the alert field; Pro off shows only Pricing and Limits, no alert field, no Payment Webhook text, hidden input keeps the stored value"
-    }
-  ],
-  "heads_walked": {
-    "free": "07169e4a",
-    "pro": "891309d (deactivated for walk, reactivated)"
-  },
-  "final_heads": {
-    "free": "4df24ddc",
-    "pro": "891309d"
-  },
-  "commits_after_walk": {
-    "free": [
-      "259b4e25 geo filters ask the geo table",
-      "4df24ddc distance sort and credits settings gating"
-    ],
-    "pro": []
-  },
-  "delta_rows": [
-    {
-      "id": "G1.rest-radius-L1",
-      "mode": "free",
-      "result": "pass",
-      "how": "lat=51.5&lng=0&radius=25 -> total 1 [8766 L1]; L2 8767 and L3 8768 absent, L4 8769 absent",
-      "evidence": ""
-    },
-    {
-      "id": "G2.rest-radius-0,0",
-      "mode": "free",
-      "result": "pass",
-      "how": "lat=0&lng=0&radius=25 -> total 0; L2/L3 not returned",
-      "evidence": ""
-    },
-    {
-      "id": "G3.rest-equator",
-      "mode": "free",
-      "result": "pass",
-      "how": "lat=0&lng=10&radius=25 -> total 1 [8769 L4]; with sort=distance same",
-      "evidence": ""
-    },
-    {
-      "id": "G4.rest-no-geo-all",
-      "mode": "free",
-      "result": "pass",
-      "how": "no lat/lng -> total 111, L1-L4 (8766-8769) all present incl. L2/L3",
-      "evidence": ""
-    },
-    {
-      "id": "G5.rest-bounds",
-      "mode": "free",
-      "result": "pass",
-      "how": "bounds 51..52/-1..1 -> [8766]; bounds -1..1/9..11 -> [8769]; bounds around 0,0 -> total 0 (L2/L3 excluded)",
-      "evidence": ""
-    },
-    {
-      "id": "G6.rest-map-clusters",
-      "mode": "free",
-      "result": "pass",
-      "how": "GET /search/map-clusters world box -> total 2 points [8766 (51.5,0), 8769 (0,10)], no 8767/8768",
-      "evidence": ""
-    },
-    {
-      "id": "G7.sort-distance-centre",
-      "mode": "free",
-      "result": "fail",
-      "how": "sort=distance&lat=51.5&lng=0 lists all 111 (total ok) but ranks lat-only L2 8767 FIRST at distance 0, tied with L1 8766 (0); real next is 8315 at 5272.8 km. search_index row for L2 holds lat 51.5 lng 0 (indexer stores lat when lng missing), ORDER BY distance uses the index columns, not the geo EXISTS",
-      "evidence": "delta/geo-free.txt"
-    },
-    {
-      "id": "G8.browser-map",
-      "mode": "free",
-      "result": "pass",
-      "how": "/listings/ map block data blob contains id 8766 (51.5,0) and 8769 (0,10), no QA-RFT geo L2/L3; Leaflet markers 10 / tiles loaded at 1440 and 390, no hscroll, 0 console errors",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-listings-1440.png ; /Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-listings-390.png"
-    },
-    {
-      "id": "D.credit-spends-serialised",
-      "mode": "free",
-      "result": "pass",
-      "how": "Free-alone legs run: Featured race on throwaway user 224, balance 25 credits, cost 25, two parallel HTTP POST /listings/{8770,8771}/feature with widened race window (temp mu-plugin): one 200, one 402 listora_insufficient_credits, balance 0, never negative. Plan race, forced-failure plan leg and need-response leg are Pro surfaces, not run. No negative control run on the old code",
-      "evidence": ""
-    },
-    {
-      "id": "D.credits-low-balance-alert",
-      "mode": "free",
-      "result": "not_applicable",
-      "how": "Listener lives in Pro (includes/notifications/class-credit-notifier.php). With Pro off: threshold 5, balance 20 -> spend 18 (deduct path) -> 0 mails (pre_wp_mail), hold path -> 0 mails, wbcom_credits_low has no listener, Credit_Notifier class absent. Throw-away user 224; threshold restored to 0. See failure F2: the Free settings tab still shows the Low Balance Alert field",
-      "evidence": "delta/low.php ; /Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-credits-settings-1440.png"
-    },
-    {
-      "id": "D.credit-units-everywhere",
-      "mode": "free",
-      "result": "not_applicable",
-      "how": "Major-unit surfaces are Pro-only: /listora/v1/credits route absent, dashboard Credits tab absent for user 224 holding 15 credits and 25 ledger rows (wb_listora_should_show_member_credit_record requires wb_listora_is_pro_active). Free SDK level observed: topup_money(15) -> ledger 1500 minor, balance REST balance 1476 balance_units minor balance_money 14.76, history amounts -1 minor, consistent",
-      "evidence": "delta/setup.php ; /Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-credits-tab-1440.png"
-    },
-    {
-      "id": "D.currency-decimals-from-sdk",
-      "mode": "free",
-      "result": "pass",
-      "how": "wb_listora_format_currency: USD $1,234.50, JPY \u00a51,234, KWD 1.234 (added via wb_listora_currencies); SDK Money::decimals_for USD/JPY/KWD = 2/0/3; to_minor KWD 1.234 = 1234. Pro packs UI/GET /credit-packs/price step legs not applicable Free-alone (route absent)",
-      "evidence": "delta/low.php"
-    },
-    {
-      "id": "REG.search-page",
-      "mode": "free",
-      "result": "pass",
-      "how": "/listings/?keyword=hotel 200, 27 cards, no hscroll, no PHP text, 0 console errors at 1440 and 390 (note ?s=hotel on any page 404s: WordPress core, same on sample-page)",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-search-1440.png ; /Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-search-390.png"
-    },
-    {
-      "id": "REG.listing-detail",
-      "mode": "free",
-      "result": "pass",
-      "how": "/listing/qa-rft-geo-l1/ 200 at 1440 and 390, h1 correct, map embed present (lng 0), 0 console errors, no hscroll",
-      "evidence": "/Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-detail-1440.png ; /Users/vapvarun/work-artifacts/screenshots/2026-11/smoke-211-delta-free-detail-390.png"
-    },
-    {
-      "id": "REG.debug-log",
-      "mode": "free",
-      "result": "pass",
-      "how": "debug.log 87837227 bytes before and after Part 1 (0 new lines) and after the whole run",
-      "evidence": ""
-    }
-  ],
-  "qa_notes": "Final QA stamp for 2.1.1. Walked on earlier commits, then every failure was fixed and re-verified on the final heads (see resolved_failures, commits_after_walk). Compiled by QA from observed results of three walker runs plus QA's own checks; nothing was marked pass from reading code. Page-load level rows (per settings tab, per dashboard tab) are counted in sections; the section and row counts come from the walker, QA did not re-count each."
+  ]
 }

@@ -1,0 +1,170 @@
+{
+  "walk": "release-2-1-4-combo-topup",
+  "ran_at": "2026-12-15T17:25:00Z",
+  "commits": {
+    "free": "b32899d2",
+    "pro": "21b342f"
+  },
+  "executed_rows": [
+    "D.filter-panel-shows-url-choice",
+    "D.location-field-shows-name",
+    "D.featured-badge-one-look",
+    "D.dark-muted-surface",
+    "D.dashboard-header-actions",
+    "D.one-login-prompt",
+    "D.single-listing-390",
+    "D.captcha-draft-reuse",
+    "D.plan-featured-reach",
+    "D.field-key-collides-with-arg",
+    "D.menu-offer-block-theme",
+    "D.map-wheel-cooperative",
+    "D.seo-pages-routing",
+    "D.category-picker-parent-child",
+    "D.card-category-badge",
+    "D.grid-card-layout-options",
+    "D.list-screen-header-placement",
+    "D.credit-banner-follows-charge",
+    "D.hidden-credits-charge-nothing",
+    "D.one-pager",
+    "D.card-actions-narrow",
+    "D.needs-free-components",
+    "D.leaflet-tiles-any-provider",
+    "D.parent-category-allows-children",
+    "D.plural-forms",
+    "D.js-literals-translatable",
+    "D.seo-pages-own-head",
+    "D.block-theme-pages",
+    "D.delete-others-listing",
+    "D.services-staff",
+    "D.moderator-activate-role",
+    "D.abilities",
+    "D.abilities-moderation",
+    "D.location-zero-pair",
+    "D.required-fields-server",
+    "D.coupon-needs-a-plan",
+    "D.contact-listing-without-owner",
+    "D.settings-bad-choice",
+    "D.settings-import-keeps",
+    "D.listing-words",
+    "D.rename-word-tokens",
+    "D.i18n-catalogue-gate",
+    "D.setting-default-single-source",
+    "D.card-no-photo",
+    "D.settings-help-text",
+    "D.select-settings-keep-listed-values",
+    "D.page-2-matches-page-1",
+    "D.empty-state-heading",
+    "D.empty-state-next-step",
+    "D.map-provider-registry",
+    "D.no-translation-at-bootstrap",
+    "D.site-language-built-in-text",
+    "D.listing-surfaces-agree",
+    "D.any-member-can-submit",
+    "D.settings-notices-on-their-tab",
+    "D.one-startup-notice",
+    "D.release-tag-on-main"
+  ],
+  "partial_notes": [
+    {
+      "id": "D.captcha-draft-reuse",
+      "reason": "PARTIAL - row counted as executed. Not covered: review-form half not run; Turnstile test token is a constant so a re-solve cannot be shown by token change; PHPUnit CaptchaDraftSaveTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.plan-featured-reach",
+      "reason": "PARTIAL - row counted as executed. Not covered: real dashboard renewal not run (plan never expires); renewal covered by firing wb_listora_after_renew_listing; PHPUnit PlanPerkReachTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.map-wheel-cooperative",
+      "reason": "PARTIAL - row counted as executed. Not covered: Add Listing picker not reached; Google provider not tested",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.seo-pages-routing",
+      "reason": "PARTIAL - row counted as executed. Not covered: PHPUnit SeoPagesRoutingTest not run (PHPUnit-only, developer to run)",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.seo-pages-own-head",
+      "reason": "PARTIAL - row counted as executed. Not covered: checked with no SEO plugin, Yoast and Rank Math one at a time (both removed afterwards)",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.category-picker-parent-child",
+      "reason": "PARTIAL - row counted as executed. Not covered: flat-list type, no-categories type and the required-error gap not walked",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.card-category-badge",
+      "reason": "PARTIAL - row counted as executed. Not covered: verified by server render of the block attrs; Load More and the editor option not clicked; PHPUnit CardCategoryBadgeTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.hidden-credits-charge-nothing",
+      "reason": "PARTIAL - row counted as executed. Not covered: monetization-off case only; Free-without-Pro case not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.one-pager",
+      "reason": "PARTIAL - row counted as executed. Not covered: verified on the directory and the dashboard Credits pager; ?tab=listings pager needs 30+ listings, not seeded",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.needs-free-components",
+      "reason": "PARTIAL - row counted as executed. Not covered: no open needs exist so card urgency pills and open/pending/fulfilled statuses not seen; RTL chevron untestable (no ar core language pack)",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.plural-forms",
+      "reason": "PARTIAL - row counted as executed. Not covered: Load More, Quick View review count, renewal modal, coupon and badge sentence not walked; PHPUnit PluralFormsTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.js-literals-translatable",
+      "reason": "PARTIAL - row counted as executed. Not covered: Quick View announcement not browser-verified",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.leaflet-tiles-any-provider",
+      "reason": "PARTIAL - row counted as executed. Not covered: Settings > Maps preview draws 10 raster tiles with Google selected and a dummy key; Pro Google sidebar map +/- and fullscreen button not checked (needs a real key)",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.field-key-collides-with-arg",
+      "reason": "PARTIAL - row counted as executed. Not covered: PHPUnit FieldFiltersFromUrlTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.parent-category-allows-children",
+      "reason": "PARTIAL - row counted as executed. Not covered: PHPUnit ParentCategoryAllowsChildrenTest not run",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.grid-card-layout-options",
+      "reason": "PARTIAL - row counted as executed. Not covered: editor option checked in source and built JS, not clicked in the block editor",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.one-startup-notice",
+      "reason": "PARTIAL - row counted as executed. Not covered: not a fresh install; only confirmed no 'pages are mapped' notice and at most one Listora notice on Dashboard/Plugins",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.abilities-moderation",
+      "reason": "PARTIAL - row counted as executed. Not covered: checked guest/subscriber/editor/admin permission callbacks via wp eval; no moderation ability allowed for subscriber",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.release-tag-on-main",
+      "reason": "PARTIAL - row counted as executed. Not covered: tag v2.1.2 is reachable from origin/main and bin/check-branch-not-released.sh exits 0; built-zip tree equality not checked",
+      "needs": "optional follow-up"
+    },
+    {
+      "id": "D.i18n-catalogue-gate",
+      "reason": "PARTIAL - row counted as executed. Not covered: bin/ script read-only run, exit 0, all languages 99%+",
+      "needs": "optional follow-up"
+    }
+  ],
+  "screenshots": "/Users/vapvarun/Local Sites/listora/app/qa-artifacts/2.1.4/smoke-combo-topup/"
+}
