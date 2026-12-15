@@ -287,6 +287,9 @@ class Assets {
 				'resultCount'                => wb_listora_js_plural( _n_noop( '%s result', '%s results', 'wb-listora' ) ),
 				/* translators: 1: first result number, 2: last result number, 3: total results */
 				'gridShowing'                => wb_listora_js_plural( _n_noop( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ) ),
+				'duplicateNoDetails'         => __( 'This title looks like a listing that already exists. Change the title and try again.', 'wb-listora' ),
+				'duplicateConfirm'           => __( 'Please confirm this is not a duplicate.', 'wb-listora' ),
+				'duplicateIntro'             => __( 'These existing listings look similar to what you entered. Please review them before submitting.', 'wb-listora' ),
 				'creditNoun'                 => wb_listora_js_plural( _n_noop( 'credit', 'credits', 'wb-listora' ) ),
 				/* translators: %s: number of similar listings not shown */
 				'similarMore'                => wb_listora_js_plural( _n_noop( '+ %s more similar listing not shown.', '+ %s more similar listings not shown.', 'wb-listora' ) ),
@@ -433,6 +436,8 @@ class Assets {
 				'jsRenewCredits'             => wb_listora_js_plural( _n_noop( '%s credit', '%s credits', 'wb-listora' ) ),
 				/* translators: %s: number of days */
 				'jsRenewDays'                => wb_listora_js_plural( _n_noop( '%s day', '%s days', 'wb-listora' ) ),
+				'jsRenewLoadFailed'          => __( 'Could not load renewal pricing.', 'wb-listora' ),
+				'jsRenewFailed'              => __( 'Renewal failed. Try again.', 'wb-listora' ),
 				'jsRenewNoExpiry'            => __( 'No expiry', 'wb-listora' ),
 				/* translators: %s: expiry date */
 				'jsRenewedUntil'             => __( 'Renewed until %s', 'wb-listora' ),

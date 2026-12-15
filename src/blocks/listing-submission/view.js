@@ -3872,7 +3872,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 		if ( errorDiv ) {
 			errorDiv.hidden = false;
 			const p = errorDiv.querySelector( 'p' );
-			if ( p ) p.textContent = 'Potential duplicate listing(s) found, but no details available. Please change your title and try again.';
+			if ( p ) p.textContent = t( 'duplicateNoDetails', 'This title looks like a listing that already exists. Change the title and try again.' );
 		}
 		return;
 	}
@@ -3892,7 +3892,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 
 	const intro = document.createElement( 'p' );
 	intro.className = 'listora-submission__duplicate-review-intro';
-	intro.textContent = 'These existing listings look similar to what you entered. Please review them before submitting.';
+	intro.textContent = t( 'duplicateIntro', 'These existing listings look similar to what you entered. Please review them before submitting.' );
 	panel.appendChild( intro );
 
 	const list = document.createElement( 'ul' );
@@ -4156,7 +4156,7 @@ function submitAnywayImpl( form ) {
 
 	if ( ! confirmCheckbox || ! confirmCheckbox.checked ) {
 		valid = false;
-		messages.push( 'Please confirm this is not a duplicate.' );
+		messages.push( t( 'duplicateConfirm', 'Please confirm this is not a duplicate.' ) );
 		if ( confirmCheckbox ) {
 			confirmCheckbox.closest( '.listora-submission__field' )?.classList.add( 'listora-submission__field--error' );
 		}

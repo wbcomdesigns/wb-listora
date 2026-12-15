@@ -5709,7 +5709,7 @@
       "args_signature": [
         "array<string,string> $messages"
       ],
-      "where": "includes/class-assets.php:335",
+      "where": "includes/class-assets.php:338",
       "purpose": "Per-field validation prompts for custom-required submission fields (featured_image, gallery) localized to the submission JS (1.2.0)",
       "consumed_by": []
     },
@@ -7166,7 +7166,7 @@
       "args_signature": [
         "array $vars"
       ],
-      "where": "includes/class-assets.php:530",
+      "where": "includes/class-assets.php:535",
       "purpose": "Site values for --listora-* CSS variables, printed on :root (1.9.1)",
       "consumed_by": []
     },

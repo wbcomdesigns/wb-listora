@@ -503,7 +503,7 @@ function initRenewalFlow() {
 			errEl.hidden = false;
 			errEl.textContent = isAbortError( err )
 				? NETWORK_SLOW_MESSAGE
-				: ( ( err && err.message ) ? err.message : 'Could not load renewal pricing.' );
+				: ( ( err && err.message ) ? err.message : t( 'jsRenewLoadFailed', 'Could not load renewal pricing.' ) );
 		}
 	};
 
@@ -575,7 +575,7 @@ function initRenewalFlow() {
 			}
 
 			errEl.hidden = false;
-			errEl.textContent = ( err && err.message ) ? err.message : 'Renewal failed. Try again.';
+			errEl.textContent = ( err && err.message ) ? err.message : t( 'jsRenewFailed', 'Renewal failed. Try again.' );
 			showToast( errEl.textContent, 'error' );
 		}
 	};

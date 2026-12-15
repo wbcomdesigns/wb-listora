@@ -315,7 +315,7 @@
 							link.href = dlUrl;
 							link.target = '_blank';
 							link.rel = 'noopener';
-							link.textContent = 'Open download page →';
+							link.textContent = ( ( promoData.i18n && promoData.i18n.openDownload ) || 'Open download page' ) + ' \u2192';
 							statusEl.appendChild( link );
 						}
 						return;

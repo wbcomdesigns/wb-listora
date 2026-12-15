@@ -259,7 +259,7 @@ class Taxonomy_Fields {
 		wp_enqueue_script(
 			'listora-taxonomy-fields',
 			WB_LISTORA_PLUGIN_URL . 'assets/js/admin/taxonomy-fields.js',
-			array( 'jquery', 'wp-media-utils', 'lucide' ),
+			array( 'jquery', 'wp-media-utils', 'lucide', wb_listora_enqueue_plural_script() ),
 			WB_LISTORA_VERSION,
 			true
 		);
@@ -277,6 +277,14 @@ class Taxonomy_Fields {
 			'listora-taxonomy-fields',
 			'listoraIconChoices',
 			function_exists( 'wb_listora_get_icon_choices' ) ? wb_listora_get_icon_choices() : array()
+		);
+		wp_localize_script(
+			'listora-taxonomy-fields',
+			'listoraTaxonomyFieldsI18n',
+			array(
+				/* translators: %s: number of icons not shown yet */
+				'showMore' => wb_listora_js_plural( _n_noop( 'Show more (%s remaining)', 'Show more (%s remaining)', 'wb-listora' ) ),
+			)
 		);
 
 		wp_add_inline_style( 'wp-admin', $this->get_icon_picker_css() );
