@@ -2,9 +2,9 @@
   "mode": "free",
   "release_version": "2.1.4",
   "pro_version": null,
-  "ran_at": "2026-12-15T20:14:16Z",
+  "ran_at": "2026-12-15T20:39:37Z",
   "commits": {
-    "free": "8b3d1218",
+    "free": "c8bba129",
     "pro": "957b084"
   },
   "theme": "reign-theme 8.1.3",
@@ -299,5 +299,34 @@
     "Anonymous Claim click goes to wp-login.php?redirect_to=<listing> rather than a modal; returns to the listing after login",
     "A test of my own wrote 'credits'/'charged' into a listing description, which makes a naive page-text search for 'credit' false-positive on the Preview and Edit screens; real credit wording check was done on element text and found none"
   ],
-  "method": "Playwright (single Chromium) for UI, fetch with X-WP-Nonce for REST as each role, curl for anonymous REST and sitemaps, WP-CLI wrapper for state. Changed settings were backed up and restored: wb_listora_settings restored from the byte backup (md5 d829215e385301970de74b4f4df72823, diff identical), wb_listora_features diff identical, page 8467 content restored byte-exact (md5 06e0f713..., post_modified unchanged)"
+  "method": "Playwright (single Chromium) for UI, fetch with X-WP-Nonce for REST as each role, curl for anonymous REST and sitemaps, WP-CLI wrapper for state. Changed settings were backed up and restored: wb_listora_settings restored from the byte backup (md5 d829215e385301970de74b4f4df72823, diff identical), wb_listora_features diff identical, page 8467 content restored byte-exact (md5 06e0f713..., post_modified unchanged)",
+  "commit_note": "c8bba129 (dashboard fallback title, unknown-key refusal on settings PUT, Free-alone beyond-limit radio hidden, runbook rows) re-verified by QA on the touched surfaces, Pro on and off.",
+  "rerun_on_final_heads": {
+    "commits": {
+      "free": "c8bba129",
+      "pro": "957b084"
+    },
+    "rows": [
+      {
+        "id": "D.dashboard-fallback-title",
+        "result": "pass",
+        "evidence": "journey_owner: all 12 tabs are titled by their own label (Overview, My Listings, Reviews, My Claims, Leads, Analytics, Favorites, My Needs, My Responses, Saved Searches, Credits, Profile); ?tab=bogus -> Overview; the in-page switch to Leads -> \"Leads \u2013 Listora\"; elena (no Leads tab) ?tab=leads -> \"Overview \u2013 Listora\" + \"Showing Overview instead.\""
+      },
+      {
+        "id": "D.settings-put-refuses-bad-choice (unknown keys)",
+        "result": "pass",
+        "evidence": "PUT {\"settings\":{...}}, a typo key, and valid+unknown each -> 400 listora_unknown_setting naming the keys, nothing saved; valid flat -> 200 and stored; a GET-all -> PUT-all round trip -> 200; every stored option key is in known_keys(); option restored byte-identical"
+      },
+      {
+        "id": "D.credits-settings-need-pro (beyond-limit radio)",
+        "result": "pass",
+        "evidence": "Pro on: Credits > Limits keeps the radio (block/credits) and the number overflow cost. Pro off: no radio and no text, the hidden fields carry behavior=credits and overflow=7, a UI Save Changes gives \"Settings saved.\" and the values stay credits/7; no overflow at 390. Options restored; Pro reactivated"
+      },
+      {
+        "id": "D.needs-free-components (pills)",
+        "result": "pass",
+        "evidence": "Needs 8564/8565 open: /needs/ lists both at 1440/390 with no overflow; urgency badges Normal=info and Flexible=success; urgency chips with one aria-pressed; clicking Flexible -> ?need_urgency=flexible, Flexible active, and only the Two-bedroom need shown"
+      }
+    ]
+  }
 }
