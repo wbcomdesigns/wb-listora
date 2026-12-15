@@ -248,7 +248,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_blocked_member_route_allowed` | filter | _(none)_ | `includes/core/class-member-suspension.php:366` | - |
 | `wb_listora_blocked_members` | filter | $ids, $user_id | `includes/core/class-member-blocks.php:71` | - |
 | `wb_listora_can_moderate_members` | filter | _(none)_ | `includes/admin/class-user-moderation.php:72` | - |
-| `wb_listora_captcha_bypass` | filter | mixed($bypass) $bypass, mixed($provider) $provider | `includes/class-captcha.php:160` | - |
+| `wb_listora_captcha_bypass` | filter | mixed($bypass) $bypass, mixed($provider) $provider | `includes/class-captcha.php:163` | - |
 | `wb_listora_is_member_suspended` | filter | _(none)_ | `includes/core/class-member-suspension.php:88` | - |
 | `wb_listora_member_blocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:214` | - |
 | `wb_listora_member_can_feature` | filter | bool $allowed, int $listing_id, int $user_id | `includes/query-helpers.php:263` | - |

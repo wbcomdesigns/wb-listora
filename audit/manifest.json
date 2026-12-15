@@ -3222,7 +3222,7 @@
         "mixed($bypass) $bypass",
         "mixed($provider) $provider"
       ],
-      "where": "includes/class-captcha.php:160",
+      "where": "includes/class-captcha.php:163",
       "purpose": "CAPTCHA handling",
       "consumed_by": []
     },
