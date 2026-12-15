@@ -1126,23 +1126,19 @@ class Settings_Page {
 	 * @param string $opt Option key for field names.
 	 */
 	private static function render_listing_words_section( array $s, string $opt ): void {
+		// The preview is the real interface text, translated and with the saved words
+		// swapped in, so it shows exactly what members see on this site's language.
+		$samples                               = array(
+			__( 'Button', 'wb-listora' )           => __( 'Add Listing', 'wb-listora' ),
+			__( 'Member dashboard', 'wb-listora' ) => __( 'My Listings', 'wb-listora' ),
+			__( 'Admin menu', 'wb-listora' )       => __( 'Listings', 'wb-listora' ),
+			__( 'Search', 'wb-listora' )           => __( 'Search listings...', 'wb-listora' ),
+			/* translators: %s: listing title */
+			__( 'Emails', 'wb-listora' )           => sprintf( __( 'Your listing "%s" was approved', 'wb-listora' ), '…' ),
+		);
 		\WBListora\Core\Listing_Words::$paused = true;
 		$one                                   = trim( (string) ( $s['label_singular'] ?? '' ) );
 		$many                                  = trim( (string) ( $s['label_plural'] ?? '' ) );
-		$show1                                 = '' === $one ? \WBListora\Core\Listing_Words::DEFAULT_ONE : $one;
-		$show2                                 = '' === $many ? \WBListora\Core\Listing_Words::DEFAULT_MANY : $many;
-		$lower2                                = mb_strtolower( $show2 );
-		$samples                               = array(
-			/* translators: %s: the singular word, e.g. Business. */
-			__( 'Button', 'wb-listora' )           => sprintf( __( 'Add %s', 'wb-listora' ), $show1 ),
-			/* translators: %s: the plural word, e.g. Businesses. */
-			__( 'Member dashboard', 'wb-listora' ) => sprintf( __( 'My %s', 'wb-listora' ), $show2 ),
-			__( 'Admin menu', 'wb-listora' )       => $show2,
-			/* translators: %s: the plural word in lower case, e.g. businesses. */
-			__( 'Search', 'wb-listora' )           => sprintf( __( 'Search %s…', 'wb-listora' ), $lower2 ),
-			/* translators: %s: the singular word in lower case, e.g. business. */
-			__( 'Emails', 'wb-listora' )           => sprintf( __( 'Your %s was approved', 'wb-listora' ), mb_strtolower( $show1 ) ),
-		);
 		?>
 		<section class="listora-settings-block">
 			<div class="listora-settings-block__head">
@@ -1154,14 +1150,14 @@ class Settings_Page {
 					<tr>
 						<th scope="row"><label for="label_singular"><?php esc_html_e( 'One', 'wb-listora' ); ?></label></th>
 						<td>
-							<input type="text" id="label_singular" name="<?php echo esc_attr( $opt ); ?>[label_singular]" value="<?php echo esc_attr( $one ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_ONE ); ?>" class="regular-text" />
+							<input type="text" id="label_singular" name="<?php echo esc_attr( $opt ); ?>[label_singular]" value="<?php echo esc_attr( $one ); ?>" placeholder="<?php esc_attr_e( 'Listing', 'wb-listora' ); ?>" class="regular-text" />
 							<p class="description"><?php esc_html_e( 'The word for one, as in "Add Listing".', 'wb-listora' ); ?></p>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="label_plural"><?php esc_html_e( 'Many', 'wb-listora' ); ?></label></th>
 						<td>
-							<input type="text" id="label_plural" name="<?php echo esc_attr( $opt ); ?>[label_plural]" value="<?php echo esc_attr( $many ); ?>" placeholder="<?php echo esc_attr( \WBListora\Core\Listing_Words::DEFAULT_MANY ); ?>" class="regular-text" />
+							<input type="text" id="label_plural" name="<?php echo esc_attr( $opt ); ?>[label_plural]" value="<?php echo esc_attr( $many ); ?>" placeholder="<?php esc_attr_e( 'Listings', 'wb-listora' ); ?>" class="regular-text" />
 							<p class="description"><?php esc_html_e( 'Defaults: Listing / Listings. Clear both to go back. On a translated site, only text still in English changes.', 'wb-listora' ); ?></p>
 						</td>
 					</tr>

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T10:36:16+00:00\n"
+"POT-Creation-Date: 2026-12-15T15:06:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -356,7 +356,7 @@ msgstr ""
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1579
+#: includes/admin/class-settings-page.php:1575
 #: includes/class-assets.php:325
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:572
@@ -538,6 +538,7 @@ msgid "Open Map settings"
 msgstr ""
 
 #: blocks/listing-search/render.php:34
+#: includes/admin/class-settings-page.php:1135
 #: src/blocks/listing-search/index.js:145
 msgid "Search listings..."
 msgstr ""
@@ -640,7 +641,7 @@ msgid "Media"
 msgstr ""
 
 #: blocks/listing-submission/render.php:320
-#: includes/admin/class-settings-page.php:1523
+#: includes/admin/class-settings-page.php:1519
 msgid "Preview"
 msgstr ""
 
@@ -688,6 +689,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-settings-page.php:1132
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -971,6 +973,8 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
 #: includes/admin/class-list-screen-header.php:40
+#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1160
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -990,9 +994,9 @@ msgid "Taxonomies"
 msgstr ""
 
 #: includes/admin/class-admin-hubs.php:72
-#: includes/admin/class-settings-page.php:1242
-#: includes/admin/class-settings-page.php:1245
-#: includes/admin/class-settings-page.php:1404
+#: includes/admin/class-settings-page.php:1238
+#: includes/admin/class-settings-page.php:1241
+#: includes/admin/class-settings-page.php:1400
 #: includes/admin/class-type-editor.php:690
 msgid "Moderation"
 msgstr ""
@@ -1050,9 +1054,8 @@ msgstr ""
 msgid "Filter by status"
 msgstr ""
 
-#. translators: %s: the plural word in lower case, e.g. businesses.
 #: includes/admin/class-admin-table.php:400
-#: includes/admin/class-settings-page.php:1142
+#: includes/admin/class-settings-page.php:1135
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
 #: assets/js/admin/type-editor.js:399
@@ -1599,6 +1602,7 @@ msgstr ""
 #: includes/admin/class-admin.php:2176
 #: includes/admin/class-leads-page.php:175
 #: includes/admin/class-leads-page.php:306
+#: includes/admin/class-settings-page.php:1153
 #: includes/core/class-leads.php:467
 #: includes/privacy/class-privacy-exporter.php:229
 #: includes/privacy/class-privacy-exporter.php:326
@@ -2853,7 +2857,7 @@ msgstr ""
 
 #: includes/admin/class-email-log-page.php:184
 #: includes/admin/class-leads-page.php:304
-#: includes/admin/class-settings-page.php:1543
+#: includes/admin/class-settings-page.php:1539
 #: includes/class-template-helpers.php:603
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
@@ -5486,226 +5490,214 @@ msgstr ""
 msgid "Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) override this per plan."
 msgstr ""
 
-#. translators: %s: the singular word, e.g. Business.
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1132
 msgid "Button"
 msgstr ""
 
-#. translators: %s: the singular word, e.g. Business.
-#: includes/admin/class-settings-page.php:1137
-#, php-format
-msgid "Add %s"
-msgstr ""
-
-#. translators: %s: the plural word, e.g. Businesses.
-#: includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1133
 msgid "Member dashboard"
 msgstr ""
 
-#. translators: %s: the plural word, e.g. Businesses.
-#: includes/admin/class-settings-page.php:1139
-#, php-format
-msgid "My %s"
+#: includes/admin/class-settings-page.php:1133
+#: includes/class-template-helpers.php:484
+#: templates/blocks/user-dashboard/nav.php:141
+msgid "My Listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1140
+#: includes/admin/class-settings-page.php:1134
 msgid "Admin menu"
 msgstr ""
 
-#. translators: %s: the plural word in lower case, e.g. businesses.
-#: includes/admin/class-settings-page.php:1142
-#, php-format
-msgid "Search %s…"
-msgstr ""
-
-#. translators: %s: the singular word in lower case, e.g. business.
-#: includes/admin/class-settings-page.php:1144
+#. translators: %s: listing title
+#: includes/admin/class-settings-page.php:1137
 msgid "Emails"
 msgstr ""
 
-#. translators: %s: the singular word in lower case, e.g. business.
-#: includes/admin/class-settings-page.php:1144
+#. translators: %s: listing title
+#: includes/admin/class-settings-page.php:1137
+#: includes/rest/class-dashboard-controller.php:991
+#: includes/workflow/class-suite-notifications.php:62
 #, php-format
-msgid "Your %s was approved"
+msgid "Your listing \"%s\" was approved"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1149
+#: includes/admin/class-settings-page.php:1145
 msgid "What you call listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1150
+#: includes/admin/class-settings-page.php:1146
 msgid "Use the word your visitors use: Businesses, Jobs, Properties, Places. Only the words change: page addresses and saved links stay the same."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1155
+#: includes/admin/class-settings-page.php:1151
 msgid "One"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1158
+#: includes/admin/class-settings-page.php:1154
 msgid "The word for one, as in \"Add Listing\"."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1162
+#: includes/admin/class-settings-page.php:1158
 msgid "Many"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1165
+#: includes/admin/class-settings-page.php:1161
 msgid "Defaults: Listing / Listings. Clear both to go back. On a translated site, only text still in English changes."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1169
+#: includes/admin/class-settings-page.php:1165
 msgid "Where it changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1176
+#: includes/admin/class-settings-page.php:1172
 msgid "Shown with your saved words. Save to see a change here."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1206
+#: includes/admin/class-settings-page.php:1202
 msgid "Submission Rules"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1207
+#: includes/admin/class-settings-page.php:1203
 msgid "Who can submit listings, how they are moderated, and the limits and protections that apply to each submission."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1212
-#: includes/admin/class-settings-page.php:1215
+#: includes/admin/class-settings-page.php:1208
+#: includes/admin/class-settings-page.php:1211
 msgid "Who can add listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1219
+#: includes/admin/class-settings-page.php:1215
 msgid "Any logged-in member"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1220
+#: includes/admin/class-settings-page.php:1216
 msgid "whatever their role, including roles added by other plugins."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1224
+#: includes/admin/class-settings-page.php:1220
 msgid "Only these roles"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1233
+#: includes/admin/class-settings-page.php:1229
 msgid "always"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1237
+#: includes/admin/class-settings-page.php:1233
 msgid "The ticked roles apply when \"Only these roles\" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1249
+#: includes/admin/class-settings-page.php:1245
 msgid "Require admin approval"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1250
+#: includes/admin/class-settings-page.php:1246
 msgid "new submissions stay in Pending until reviewed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1254
-#: includes/admin/class-settings-page.php:1410
+#: includes/admin/class-settings-page.php:1250
+#: includes/admin/class-settings-page.php:1406
 #: includes/admin/class-type-editor.php:694
 msgid "Auto-approve"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1255
+#: includes/admin/class-settings-page.php:1251
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1262
-#: includes/admin/class-settings-page.php:1265
+#: includes/admin/class-settings-page.php:1258
+#: includes/admin/class-settings-page.php:1261
 msgid "Submission form style"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1269
+#: includes/admin/class-settings-page.php:1265
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1270
+#: includes/admin/class-settings-page.php:1266
 msgid "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1274
+#: includes/admin/class-settings-page.php:1270
 msgid "Single page form"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1275
+#: includes/admin/class-settings-page.php:1271
 msgid "every field on one page. Fastest for short forms and returning submitters."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1279
+#: includes/admin/class-settings-page.php:1275
 msgid "A Listing Submission block whose author explicitly chose a layout in the editor keeps that choice."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1291
+#: includes/admin/class-settings-page.php:1287
 msgid "This applies to the standalone Add Listing page. Adding or editing from inside the member dashboard always uses the single page form, because someone already in their dashboard is not arriving cold."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1298
+#: includes/admin/class-settings-page.php:1294
 msgid "Max file size"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1305
+#: includes/admin/class-settings-page.php:1301
 msgid "Set by your server (upload_max_filesize and post_max_size). WordPress scales large photos down after upload. Ask your host to raise it if members need bigger files."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1309
+#: includes/admin/class-settings-page.php:1305
 msgid "Max gallery images"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1312
+#: includes/admin/class-settings-page.php:1308
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1316
+#: includes/admin/class-settings-page.php:1312
 msgid "CAPTCHA provider"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1319
+#: includes/admin/class-settings-page.php:1315
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:257
 #: src/shared/components/TypographyControl.js:37
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1320
+#: includes/admin/class-settings-page.php:1316
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1321
+#: includes/admin/class-settings-page.php:1317
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1322
+#: includes/admin/class-settings-page.php:1318
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1324
+#: includes/admin/class-settings-page.php:1320
 msgid "Protects submission and review forms from spam. Requires a site key and secret from the selected provider."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1329
+#: includes/admin/class-settings-page.php:1325
 msgid "CAPTCHA site key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1332
+#: includes/admin/class-settings-page.php:1328
 msgid "Public site key from your CAPTCHA provider dashboard."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1336
+#: includes/admin/class-settings-page.php:1332
 msgid "CAPTCHA secret key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1339
+#: includes/admin/class-settings-page.php:1335
 msgid "Private secret key used for server-side verification. Never share publicly."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1345
+#: includes/admin/class-settings-page.php:1341
 msgid "CAPTCHA is off: a provider is selected, but it needs both the site key and the secret key. Forms are not protected until both are saved."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1355
+#: includes/admin/class-settings-page.php:1351
 #: includes/core/class-field-registry.php:184
 #: includes/core/class-listing-type-defaults.php:161
 #: includes/core/class-listing-type-defaults.php:394
@@ -5715,119 +5707,119 @@ msgstr ""
 msgid "Social Links"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1356
+#: includes/admin/class-settings-page.php:1352
 msgid "Which platforms the Social Links field offers. Unticking one hides it on the submission form, the listing sidebar, the dashboard profile tab and the structured data. Links members already saved are kept, just not displayed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1361
+#: includes/admin/class-settings-page.php:1357
 msgid "Platforms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1364
+#: includes/admin/class-settings-page.php:1360
 msgid "Platforms offered on the Social Links field"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1383
+#: includes/admin/class-settings-page.php:1379
 msgid "The profiles members can link from their listing. Leave them all ticked to offer every one."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1405
+#: includes/admin/class-settings-page.php:1401
 msgid "Control how new reviews are approved, who can submit them, and their minimum length."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1415
+#: includes/admin/class-settings-page.php:1411
 msgid "Publish new reviews immediately (skip moderation queue)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1417
+#: includes/admin/class-settings-page.php:1413
 msgid "When disabled, reviews stay in Pending until an admin approves them."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1429
+#: includes/admin/class-settings-page.php:1425
 msgid "Minimum length"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1432
+#: includes/admin/class-settings-page.php:1428
 msgid "characters"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1433
+#: includes/admin/class-settings-page.php:1429
 msgid "Minimum characters required for the review body. Set to 0 to allow ratings with no written feedback."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1442
+#: includes/admin/class-settings-page.php:1438
 msgid "Owner Replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1443
+#: includes/admin/class-settings-page.php:1439
 msgid "Whether listing owners can publicly respond to reviews left on their listings."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1448
+#: includes/admin/class-settings-page.php:1444
 msgid "Enable replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1453
+#: includes/admin/class-settings-page.php:1449
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1455
+#: includes/admin/class-settings-page.php:1451
 msgid "Replies appear beneath each review. Owners are notified by email when a review is left on their listing."
 msgstr ""
 
 #. translators: %s: email name.
-#: includes/admin/class-settings-page.php:1502
+#: includes/admin/class-settings-page.php:1498
 #, php-format
 msgid "Send \"%s\""
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1509
+#: includes/admin/class-settings-page.php:1505
 msgid "Customized"
 msgstr ""
 
 #. translators: %s: who receives the email.
-#: includes/admin/class-settings-page.php:1516
+#: includes/admin/class-settings-page.php:1512
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1522
+#: includes/admin/class-settings-page.php:1518
 msgid "Edit template"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1537
+#: includes/admin/class-settings-page.php:1533
 msgid "Send a test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1538
+#: includes/admin/class-settings-page.php:1534
 msgid "Send any email above, with sample details, to check that your site delivers mail."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1554
+#: includes/admin/class-settings-page.php:1550
 msgid "Pick the email you want to see, exactly as it is sent with your current settings and template."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1558
+#: includes/admin/class-settings-page.php:1554
 msgid "Send to"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1561
+#: includes/admin/class-settings-page.php:1557
 msgid "The test copy goes only to this address, filled with sample listing details. Nobody else receives it."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1567
+#: includes/admin/class-settings-page.php:1563
 msgid "Send test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1581
+#: includes/admin/class-settings-page.php:1577
 msgid "Subject:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1582
+#: includes/admin/class-settings-page.php:1578
 msgid "Email preview"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1583
+#: includes/admin/class-settings-page.php:1579
 msgid "Sample details, your saved template. Nothing is sent."
 msgstr ""
 
@@ -8183,11 +8175,6 @@ msgstr ""
 #: templates/blocks/listing-detail/tabs.php:102
 #: templates/blocks/user-dashboard/nav.php:135
 msgid "Overview"
-msgstr ""
-
-#: includes/class-template-helpers.php:484
-#: templates/blocks/user-dashboard/nav.php:141
-msgid "My Listings"
 msgstr ""
 
 #: includes/class-template-helpers.php:487
@@ -12904,13 +12891,6 @@ msgstr ""
 #: includes/workflow/class-suite-notifications.php:118
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
-msgstr ""
-
-#. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:991
-#: includes/workflow/class-suite-notifications.php:62
-#, php-format
-msgid "Your listing \"%s\" was approved"
 msgstr ""
 
 #. translators: %s: listing title
