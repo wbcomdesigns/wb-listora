@@ -365,6 +365,36 @@
       "ja": "保存された検索",
       "pl_PL": "Zapisane wyszukiwania",
       "tr_TR": "Kaydedilen Aramalar"
+    },
+    "for review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "to review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "awaiting review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "waiting for review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "back to review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "admin needs to review": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "review queue": {
+      "meaning": "moderation: a moderator or admin checking content before it is approved. Use the language's moderation word (as in 'pending review'), not the member-rating word for 'review'"
+    },
+    "web service": {
+      "meaning": "a technical service (an outside system or API), not a service a listing offers"
+    },
+    "another service": {
+      "meaning": "a technical service (an outside system or API), not a service a listing offers"
+    },
+    "receiving service": {
+      "meaning": "a technical service (an outside system or API), not a service a listing offers"
     }
   }
 }
