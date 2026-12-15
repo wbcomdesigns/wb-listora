@@ -18,7 +18,7 @@ class CreditsSettingsFreeOnlyTest extends WP_UnitTestCase {
 		parent::tear_down();
 	}
 
-	public function test_free_only_shows_the_pro_note_not_the_cost_fields() {
+	public function test_free_only_shows_the_pro_note_and_keeps_the_limits() {
 		$this->assertFalse( wb_listora_is_pro_active() );
 		ob_start();
 		Credits_Settings_Tab::render();
@@ -27,6 +27,7 @@ class CreditsSettingsFreeOnlyTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Credits work with Listora Pro', $html );
 		$this->assertStringNotContainsString( 'listora_default_listing_credit_cost', $html );
 		$this->assertStringNotContainsString( 'webhooks/payment', $html );
+		$this->assertStringContainsString( 'data-listora-subtab="limits"', $html ); // Listing limits per role are Free.
 	}
 
 	public function test_saving_without_the_hidden_field_keeps_the_stored_cost() {

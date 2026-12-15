@@ -35,7 +35,7 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Pages that are hidden while their Pro feature is off are left out of the core, Yoast and Rank Math sitemaps.
 - Fix      - An empty directory invites visitors to add a listing only while submissions are open.
 - Fix      - A saved CAPTCHA setting that names no provider no longer blocks every form.
-- Fix      - Without Pro, the Credits tab and the renewal cost field are replaced by a note, since credits charge nothing there.
+- Fix      - Without Pro, the credit costs and renewal cost settings give way to a note, since credits charge nothing there; listing limits per role stay.
 - Security - A request can no longer choose a weaker CAPTCHA check, or skip it with a made-up login header.
 
 ## [2.1.3] - 2026-12-03

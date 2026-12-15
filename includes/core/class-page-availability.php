@@ -133,9 +133,9 @@ class Page_Availability {
 	/**
 	 * Core sitemap: leave out hidden pages.
 	 *
-	 * @param array  $args      WP_Query args.
-	 * @param string $post_type Post type of this sitemap.
-	 * @return array
+	 * @param array<string, mixed> $args      WP_Query args.
+	 * @param string               $post_type Post type of this sitemap.
+	 * @return array<string, mixed>
 	 */
 	public static function filter_core_sitemap( $args, $post_type ) {
 		if ( 'page' === $post_type ) {
@@ -160,10 +160,10 @@ class Page_Availability {
 	/**
 	 * Rank Math: an empty entry drops the URL.
 	 *
-	 * @param array|string $url  Sitemap entry.
-	 * @param string       $type Entry type.
-	 * @param object       $post Post.
-	 * @return array|string
+	 * @param array<string, mixed>|string $url  Sitemap entry.
+	 * @param string                      $type Entry type.
+	 * @param object                      $post Post.
+	 * @return array<string, mixed>|string
 	 */
 	public static function filter_rank_math_entry( $url, $type, $post ) {
 		return ( 'post' === $type && $post instanceof \WP_Post && self::is_hidden( $post ) ) ? '' : $url;

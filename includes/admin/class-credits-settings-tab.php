@@ -41,12 +41,6 @@ class Credits_Settings_Tab {
 			);
 		}
 
-		// Without Pro members can neither see nor buy credits, so nothing here would take effect.
-		if ( ! wb_listora_is_pro_active() ) {
-			echo '<p class="description">' . esc_html__( 'Credits work with Listora Pro. Once Pro is active, you set what listings and Featured upgrades cost here.', 'wb-listora' ) . '</p>';
-			return;
-		}
-
 		$featured_duration_value = (int) ( $s['featured_duration_days'] ?? $d['featured_duration_days'] );
 		$low_threshold           = (int) get_option( 'wb_listora_low_credit_threshold', 5 );
 		$webhook_url             = rest_url( WB_LISTORA_REST_NAMESPACE . '/webhooks/payment' );
@@ -66,6 +60,9 @@ class Credits_Settings_Tab {
 		?>
 		<div class="listora-settings-pane">
 
+			<?php if ( ! wb_listora_is_pro_active() ) : // Without Pro members can neither see nor buy credits, so costs would charge nothing. ?>
+			<p class="description"><?php esc_html_e( 'Credits work with Listora Pro. Once Pro is active, you set what listings and Featured upgrades cost here.', 'wb-listora' ); ?></p>
+			<?php else : ?>
 			<section class="listora-settings-block" data-listora-subtab="pricing">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Credit Costs', 'wb-listora' ); ?></h3>
@@ -115,6 +112,7 @@ class Credits_Settings_Tab {
 					</tbody>
 				</table>
 			</section>
+			<?php endif; ?>
 
 			<?php self::render_listing_limits_section( $s ); ?>
 
@@ -326,7 +324,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 			)
 		);
 		if ( ! wb_listora_is_pro_active() ) {
-			unset( $subtabs['payments'] );
+			unset( $subtabs['pricing'], $subtabs['payments'] );
 		}
 		?>
 		<div class="listora-subtabs" data-listora-subtabs role="tablist" aria-label="<?php esc_attr_e( 'Credits settings', 'wb-listora' ); ?>">
