@@ -2123,7 +2123,7 @@
         "int $post_id",
         "WP_Query $related_query"
       ],
-      "where": "blocks/listing-detail/render.php:983",
+      "where": "blocks/listing-detail/render.php:986",
       "purpose": "Twin of wb_listora_before_related_listings; runs inside the same have_posts() branch so both fire or neither does.",
       "consumed_by": []
     },
@@ -2953,7 +2953,7 @@
         "int $post_id",
         "WP_Query $related_query"
       ],
-      "where": "blocks/listing-detail/render.php:892",
+      "where": "blocks/listing-detail/render.php:895",
       "purpose": "Fires immediately before the Related Listings section. The section is rendered by the block, not a template, so a child-theme template override cannot reach it. Does not fire when there are no related results.",
       "consumed_by": []
     },
@@ -3830,7 +3830,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "blocks/listing-detail/render.php:589",
+      "where": "blocks/listing-detail/render.php:592",
       "purpose": "Detail page rendering",
       "consumed_by": [
         {
@@ -3861,7 +3861,7 @@
         "int",
         "int $post_id"
       ],
-      "where": "blocks/listing-detail/render.php:736",
+      "where": "blocks/listing-detail/render.php:739",
       "purpose": "Review submission/management",
       "consumed_by": []
     },
@@ -3873,7 +3873,7 @@
         "mixed($tabs_view_data) $tabs_view_data",
         "int $post_id"
       ],
-      "where": "blocks/listing-detail/render.php:796",
+      "where": "blocks/listing-detail/render.php:799",
       "purpose": "Detail page rendering",
       "consumed_by": []
     },
@@ -4901,7 +4901,7 @@
         "int $post_id",
         "mixed($type ? $type->get_slug() : '') $type ? $type->get_slug() : ''"
       ],
-      "where": "blocks/listing-detail/render.php:514",
+      "where": "blocks/listing-detail/render.php:519",
       "purpose": "Hook for extension",
       "consumed_by": [
         {

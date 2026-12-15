@@ -478,6 +478,10 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			<span class="listora-badge listora-badge--type"><?php echo esc_html( $type_name ); ?></span>
 			<?php endif; ?>
 
+			<?php if ( $is_featured ) : // The card's badge, so a paid feature shows on its own page too. ?>
+			<span class="listora-badge listora-badge--featured"><?php esc_html_e( 'Featured', 'wb-listora' ); ?></span>
+			<?php endif; ?>
+
 			<?php if ( $is_verified ) : ?>
 			<span class="listora-badge listora-badge--open"><?php esc_html_e( 'Verified', 'wb-listora' ); ?></span>
 			<?php endif; ?>
