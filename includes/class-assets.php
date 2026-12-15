@@ -289,6 +289,7 @@ class Assets {
 				'gridShowing'                => wb_listora_js_plural( _n_noop( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ) ),
 				'duplicateNoDetails'         => __( 'This title looks like a listing that already exists. Change the title and try again.', 'wb-listora' ),
 				'duplicateConfirm'           => __( 'Please confirm this is not a duplicate.', 'wb-listora' ),
+				'duplicateExplain'           => __( 'Please explain how your business is different (at least 20 characters).', 'wb-listora' ),
 				'duplicateIntro'             => __( 'These existing listings look similar to what you entered. Please review them before submitting.', 'wb-listora' ),
 				'creditNoun'                 => wb_listora_js_plural( _n_noop( 'credit', 'credits', 'wb-listora' ) ),
 				/* translators: %s: number of similar listings not shown */

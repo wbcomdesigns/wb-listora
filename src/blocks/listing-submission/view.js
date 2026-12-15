@@ -4165,7 +4165,7 @@ function submitAnywayImpl( form ) {
 	const explanation = explanationField ? explanationField.value.trim() : '';
 	if ( ! explanation || explanation.length < 20 ) {
 		valid = false;
-		messages.push( 'Please explain how your business is different (at least 20 characters).' );
+		messages.push( t( 'duplicateExplain', 'Please explain how your business is different (at least 20 characters).' ) );
 		if ( explanationField ) {
 			explanationField.closest( '.listora-submission__field' )?.classList.add( 'listora-submission__field--error' );
 		}
