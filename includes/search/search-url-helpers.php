@@ -164,7 +164,7 @@ function wb_listora_search_summary( array $args ): string {
 	}
 	if ( ! empty( $args['min_rating'] ) ) {
 		/* translators: %d: minimum star rating. */
-		$parts[] = sprintf( __( '%d+ stars', 'wb-listora' ), (int) $args['min_rating'] );
+		$parts[] = sprintf( _n( '%d+ star', '%d+ stars', (int) $args['min_rating'], 'wb-listora' ), (int) $args['min_rating'] );
 	}
 	$flags = array(
 		'open_now'      => __( 'Open now', 'wb-listora' ),

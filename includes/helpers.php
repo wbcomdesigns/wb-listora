@@ -1250,7 +1250,7 @@ if ( ! function_exists( 'wb_listora_listing_reviews_enabled' ) ) {
  *
  * @since 2.1.4
  *
- * @return int[] Plural form index, keyed by count.
+ * @return non-empty-array<int, int> Plural form index, keyed by count.
  */
 function wb_listora_plural_table(): array {
 	static $table = array();
@@ -1300,8 +1300,9 @@ function wb_listora_enqueue_plural_script(): string {
 /**
  * The count to hand _n() for an amount that can be fractional, such as credits.
  *
- * _n() takes an integer; 1.5 credits must read "credits", not "credit", so a
- * fraction rounds up. Negative balances count by their size.
+ * _n() takes an integer. A fraction (0.5 or 1.5 credits) takes the last plural
+ * form, as wbListoraPlural.pick() does in scripts, so it is given the smallest
+ * count that selects that form. Negative balances count by their size.
  *
  * @since 2.1.4
  *
@@ -1309,7 +1310,12 @@ function wb_listora_enqueue_plural_script(): string {
  * @return int
  */
 function wb_listora_plural_n( $amount ): int {
-	return (int) ceil( abs( (float) $amount ) );
+	$n = abs( (float) $amount );
+	if ( floor( $n ) === $n ) {
+		return (int) $n;
+	}
+	$table = wb_listora_plural_table();
+	return (int) array_search( max( $table ), $table, true );
 }
 
 /**

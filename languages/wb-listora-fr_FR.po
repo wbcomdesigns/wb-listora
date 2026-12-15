@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T08:54:16+00:00\n"
+"POT-Creation-Date: 2026-12-15T09:27:34+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -15337,8 +15337,10 @@ msgstr "Par %s"
 #. translators: %d: minimum star rating.
 #: includes/search/search-url-helpers.php:167
 #, php-format
-msgid "%d+ stars"
-msgstr "%d étoiles et plus"
+msgid "%d+ star"
+msgid_plural "%d+ stars"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/search/search-url-helpers.php:180
 msgid "Near a location"
@@ -19458,6 +19460,10 @@ msgstr "compte"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "mes annonces"
+
+#, php-format
+#~ msgid "%d+ stars"
+#~ msgstr "%d étoiles et plus"
 
 #~ msgid "result"
 #~ msgstr "résultat"

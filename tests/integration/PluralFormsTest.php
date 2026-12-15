@@ -23,9 +23,11 @@ class PluralFormsTest extends WP_UnitTestCase {
 		$this->assertSame( array( 1, 0, 1 ), array_slice( $table, 0, 3 ), 'English: only 1 takes the singular.' );
 	}
 
-	public function test_fractional_and_negative_amounts_count_by_size_rounded_up() {
+	public function test_fractions_take_the_last_form_and_negatives_count_by_size() {
 		$this->assertSame( 1, wb_listora_plural_n( 1 ) );
-		$this->assertSame( 2, wb_listora_plural_n( 1.5 ) );
 		$this->assertSame( 1, wb_listora_plural_n( -1 ) );
+		foreach ( array( 0.5, 1.5 ) as $amount ) {
+			$this->assertSame( '%s credits', _n( '%s credit', '%s credits', wb_listora_plural_n( $amount ), 'wb-listora' ), "$amount credits" );
+		}
 	}
 }
