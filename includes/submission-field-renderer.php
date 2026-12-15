@@ -369,8 +369,9 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				 * renders no raster layer rather than substituting OSM's public
 				 * tiles, whose usage policy does not permit product-scale use.
 				 */
+				// Only Leaflet reads the tile URL (also the fallback when an SDK provider declines).
 				$map_tiles = function_exists( 'wb_listora_get_map_tiles' )
-					? wb_listora_get_map_tiles()
+					? wb_listora_get_map_tiles( 'osm' )
 					: array(
 						'url'         => '',
 						'attribution' => '',
