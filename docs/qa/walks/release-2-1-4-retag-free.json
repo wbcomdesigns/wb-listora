@@ -1,0 +1,246 @@
+{
+ "walk": "release-2-1-4-retag-free",
+ "ran_at": "2026-12-15T20:14:16Z",
+ "commits": {
+  "free": "8b3d1218",
+  "pro": "957b084"
+ },
+ "mode": "free",
+ "executed_rows": {
+  "core": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "C.anon.directory-home",
+   "C.anon.listing-detail",
+   "C.anon.search-facets",
+   "C.member.submit-listing",
+   "C.member.dashboard",
+   "C.member.review-create",
+   "C.member.favorites",
+   "C.admin.settings-each-tab",
+   "C.rest.contract"
+  ],
+  "release_d": [
+   "D.filter-panel-shows-url-choice",
+   "D.location-field-shows-name",
+   "D.featured-badge-one-look",
+   "D.dark-muted-surface",
+   "D.dashboard-header-actions",
+   "D.one-login-prompt",
+   "D.single-listing-390",
+   "D.captcha-draft-reuse",
+   "D.field-key-collides-with-arg",
+   "D.map-wheel-cooperative",
+   "D.category-picker-parent-child",
+   "D.card-category-badge",
+   "D.grid-card-layout-options",
+   "D.list-screen-header-placement",
+   "D.hidden-credits-charge-nothing",
+   "D.one-pager",
+   "D.parent-category-allows-children",
+   "D.plural-forms",
+   "D.js-literals-translatable",
+   "D.hidden-page-out-of-sitemap",
+   "D.credits-settings-need-pro",
+   "D.empty-state-invite-only-when-open",
+   "D.type-switch-shows-type-filters",
+   "D.review-form-clears-on-pending",
+   "D.stored-captcha-provider-invalid",
+   "D.blank-number-stays-blank",
+   "D.awaiting-credits-follows-switch",
+   "D.settings-put-refuses-bad-choice",
+   "D.off-feature-post-types-known"
+  ],
+  "older_d": [
+   "D.i18n-catalogue-gate",
+   "D.setting-default-single-source",
+   "D.release-tag-on-main",
+   "D.required-fields-server",
+   "D.location-zero-pair",
+   "D.delete-others-listing",
+   "D.is-favorited-batched",
+   "D.search-hours-additive",
+   "D.app-config-app-enabled-fail-closed",
+   "D.app-config-pro-flag-leak",
+   "D.abilities",
+   "D.abilities-moderation",
+   "D.any-member-can-submit",
+   "D.map-provider-registry",
+   "D.product-schema",
+   "D.listing-hero-height",
+   "D.phone-save-reachable",
+   "D.listing-actions",
+   "D.core-printed-tags",
+   "D.settings-notices-on-their-tab",
+   "D.submission-off-hides-invitations",
+   "D.card-no-photo",
+   "D.search-enter-key-filters",
+   "D.claim-cta-visible-to-anonymous",
+   "D.review-pending-confirms-success",
+   "D.rest-strings-arrive-decoded",
+   "D.category-cards",
+   "D.empty-state-next-step"
+  ],
+  "a": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "A7"
+  ],
+  "b": [
+   "B2"
+  ],
+  "free_specific": [
+   "no Pro ghost UI on all 7 dashboard tabs (element text scan, 0 hits)",
+   "Awaiting Credits option gone",
+   "wizard has no plan step, lands pending",
+   "blank Year Established saves '' (13771 meta exists, value '')",
+   "settings tabs render (11 tabs at 1440 and 390, 0 notices)",
+   "single-key save (reviews.min_length 20->21 only), restored",
+   "REST sweep 82 routes anonymous, no 500",
+   "dark mode",
+   "no new debug.log bytes"
+  ],
+  "f": [
+   "F.chromium"
+  ]
+ },
+ "partial_notes": [
+  {
+   "id": "D.review-form-clears-on-pending",
+   "reason": "Listing-page form walked (201, message, fields empty and disabled, button 'Awaiting approval', reload clean). The reviews-block half could not run: the block needs a single-listing context and no standalone page renders one",
+   "needs": "theme template with the block"
+  },
+  {
+   "id": "D.captcha-draft-reuse",
+   "reason": "Turnstile test keys: wizard auto-saved the draft, then Submit with one token returned 200 (update of the draft, id reused). The wizard has no manual Save Draft button on Preview, so 'save twice' was one autosave; review-form half not run",
+   "needs": "optional follow-up"
+  },
+  {
+   "id": "D.stored-captcha-provider-invalid",
+   "reason": "Submit (201), review (201) and claim (201) all went through with captcha_provider=zzbogus plus keys set; no widget or script. PHPUnit twin not run",
+   "needs": "composer ci"
+  },
+  {
+   "id": "D.one-pager",
+   "reason": "Directory pager only (one row, Previous/Next labelled). Dashboard pager needs 30+ listings",
+   "needs": "seed 30 listings"
+  },
+  {
+   "id": "D.type-switch-shows-type-filters",
+   "reason": "Hotel -> Restaurant switch cleared a ticked Spa, a type with zero listings still shows its 'Kind' filter, no duplicate ids. The throwaway type's filter rendered as a non-radio control (no radio inputs found) so its field-key arg was proven through REST and the type tab, not the panel control",
+   "needs": "optional follow-up"
+  },
+  {
+   "id": "D.map-wheel-cooperative",
+   "reason": "Directory map only; listing sidebar, Add Listing picker and wp-admin field map not walked",
+   "needs": "optional follow-up"
+  },
+  {
+   "id": "D.plural-forms",
+   "reason": "Directory counts (1 listing, 2 listings, 99 listings, 0 results) only",
+   "needs": "optional follow-up"
+  },
+  {
+   "id": "D.js-literals-translatable",
+   "reason": "Grep sweep: 0 English literals assigned via textContent/innerText in Free JS outside vendor; i18n quality script clean. No browser check of every announce string",
+   "needs": "optional follow-up"
+  },
+  {
+   "id": "D.release-tag-on-main",
+   "reason": "v2.1.4 tag now exists and branch 2.1.4 is 3 commits past it; the guard exits 1 by design and exits 0 only with ALLOW_RELEASED_BRANCH=1 (deliberate re-cut). Both outcomes observed",
+   "needs": "owner: confirm the re-cut intent"
+  },
+  {
+   "id": "D.i18n-catalogue-gate / D.setting-default-single-source",
+   "reason": "Passing half only (exit 0). No negative case run because no code edits are allowed",
+   "needs": "developer"
+  },
+  {
+   "id": "D.off-feature-post-types-known",
+   "reason": "Pro runbook row; Free-side half only: with Pro OFF entirely, a sweep of every Listora admin screen, the listing editor and a deliberately wrong edit.php?post_type=listora_plan produced zero new debug.log bytes (3,718,241 before and after). The wrong post type URL answers core's 500 'Invalid post type', which is core behaviour. The Pro half (Monetization off with a plan editor open) is a combo row",
+   "needs": "combo walk"
+  },
+  {
+   "id": "D.credits-settings-need-pro",
+   "reason": "There is no 'Listings' tab: the renewal cost row would sit on General (Renewal window and Renewal duration shown, no cost row). Credits tab shows the Pro note and Limits only; the Limits 'Beyond-limit behavior' radio still offers 'Allow with credit cost'. A UI save on Credits and on General kept default_listing_credit_cost 4, featured_credit_cost 5, default_renewal_credit_cost 3",
+   "needs": "owner call on the credit-cost radio"
+  },
+  {
+   "id": "A3/A4/A8/B1/B3/B4",
+   "reason": "fresh-site and upgrade rows, no previous-release zip; B4 not re-counted this round",
+   "needs": "throwaway site"
+  },
+  {
+   "id": "Live external Upgrade-to-Pro URLs",
+   "reason": "wbcomdesigns.com answers curl with 403 (bot block) from this machine",
+   "needs": "manual click-through"
+  },
+  {
+   "id": "F.firefox-desktop / F.safari-ios / F.rtl / F.a11y",
+   "reason": "only Chromium; no RTL locale; no axe pass",
+   "needs": "other browsers"
+  },
+  {
+   "id": "PHPUnit named in D rows",
+   "reason": "not run (no composer)",
+   "needs": "composer ci"
+  }
+ ],
+ "not_applicable_release_d": [
+  {
+   "id": "D.plan-featured-reach",
+   "reason": "Needs Pro plans (wb-listora-pro deactivated)"
+  },
+  {
+   "id": "D.seo-pages-routing",
+   "reason": "Pro SEO pages feature (Pro off)"
+  },
+  {
+   "id": "D.seo-pages-own-head",
+   "reason": "Pro SEO pages feature (Pro off)"
+  },
+  {
+   "id": "D.seo-page-og-type",
+   "reason": "Pro SEO pages feature (Pro off)"
+  },
+  {
+   "id": "D.needs-free-components",
+   "reason": "Pro Needs screens (Pro off); /needs/ 404s by design with Pro off"
+  },
+  {
+   "id": "D.credit-banner-follows-charge",
+   "reason": "Credit banner is a Pro/monetization surface; Free-alone half covered by D.hidden-credits-charge-nothing (no banner, no charge)"
+  },
+  {
+   "id": "D.card-actions-narrow",
+   "reason": "Quick view and Compare buttons are Pro; with Pro off cards show no action row"
+  },
+  {
+   "id": "D.leaflet-tiles-any-provider",
+   "reason": "Needs the Google provider (Pro); Free half: only OSM is a valid map_provider choice, Google radio disabled 'requires the Pro add-on'"
+  },
+  {
+   "id": "D.menu-offer-block-theme",
+   "reason": "Needs a block theme (Twenty Twenty-Five); theme must stay Reign"
+  }
+ ],
+ "observations": [
+  "Credits tab on Free-only lists Limits with a 'Beyond-limit behavior' radio 'Allow with credit cost - user pays the credit cost'; selecting it charges nothing with Pro off (listing_beyond_limit_behavior) - owner call",
+  "A UI save on the General tab turns stored label_singular and label_plural from null into empty strings (the only key changes seen); harmless but the option is not byte-stable across a save",
+  "PUT /listora/v1/settings accepts only a flat body. A {settings:{...}} wrapper answers 200 {updated:true} and changes nothing, which reads as success; the flat body with a junk captcha_provider or map_provider answers 400 listora_invalid_setting and saves nothing, and a valid flat PUT answers 200",
+  "Hidden Pro pages (needs, buy-credits, compare-listings) now 404 with Pro off and are absent from wp-sitemap-posts-page-1.xml; a page given owner-written content (temporary edit of page 8467, restored byte-exact) was listed and served 200; with Pro on all three pages return 200 and are listed again",
+  "Anonymous DELETE /leads/{id} answers 404 for every id (by design, the code comment says ids cannot be probed)",
+  "Empty-state invitation: submission OFF reads 'Try adjusting your filters.' with no add-listing words; ON reads '... or be the first to add a listing.' plus the Add a listing button",
+  "Dashboard rail is 200px at 850 and 260px at 1200 (runbook says about 200px), no overflow at 700, 850, 1200",
+  "Listing detail gallery height is 430px at 1280 on the checked classified listing and 203px at 390",
+  "The wizard has no explicit Save Draft button on the Preview step; the 'Draft saved' indicator is automatic",
+  "Edit screens for a non-registered post type (edit.php?post_type=listora_plan) with Pro off answer core's 500 Invalid post type; the plugin writes nothing to debug.log",
+  "Anonymous Claim click goes to wp-login.php?redirect_to=<listing> rather than a modal; returns to the listing after login",
+  "A test of my own wrote 'credits'/'charged' into a listing description, which makes a naive page-text search for 'credit' false-positive on the Preview and Edit screens; real credit wording check was done on element text and found none"
+ ],
+ "screenshots_dir": "/Users/vapvarun/Local Sites/listora/app/qa-artifacts/2.1.4/smoke-free/"
+}

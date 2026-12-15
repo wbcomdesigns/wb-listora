@@ -522,6 +522,15 @@
 	display: none;
 }
 
+/* A listing type's own filters: their wrapper lays out as panel cells; only the selected type shows. */
+.listora-search__type-filters {
+	display: contents;
+}
+
+.listora-search__type-filters[hidden] {
+	display: none;
+}
+
 .listora-search__filters-panel {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

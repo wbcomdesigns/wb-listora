@@ -96,4 +96,19 @@ class GridEmptyStateTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'No listings found', $html );
 		$this->assertStringContainsString( 'Clear All Filters', $html );
 	}
+
+	/**
+	 * With submissions off, the empty state does not invite anyone to add a listing.
+	 */
+	public function test_submissions_off_drops_the_add_listing_invitation(): void {
+		add_filter( 'wb_listora_feature_submission_enabled', '__return_false' );
+		$html = $this->render( array() );
+		remove_filter( 'wb_listora_feature_submission_enabled', '__return_false' );
+
+		$this->assertStringContainsString( 'Try adjusting your filters.', $html );
+		$this->assertStringNotContainsString( 'be the first to add a listing', $html );
+		$this->assertStringNotContainsString( 'Add a listing', $html );
+
+		$this->assertStringContainsString( 'be the first to add a listing', $this->render( array() ) );
+	}
 }

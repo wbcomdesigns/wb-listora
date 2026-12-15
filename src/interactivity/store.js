@@ -293,6 +293,25 @@ function initDetailMap( mapEl ) {
  *
  * @param {string} slug Selected listing type slug, empty for all types.
  */
+/**
+ * Show the chosen type's own filters and clear every type's inputs: selectType() empties
+ * state.filters, so a field must not stay ticked or filled for a filter that no longer applies.
+ *
+ * @param {string} slug Listing type slug ('' for all types).
+ */
+function showTypeFilters( slug ) {
+	document.querySelectorAll( '[data-listora-type-filters]' ).forEach( ( group ) => {
+		group.hidden = group.dataset.listoraTypeFilters !== slug;
+		group.querySelectorAll( 'input, select' ).forEach( ( input ) => {
+			if ( 'checkbox' === input.type ) {
+				input.checked = false;
+			} else {
+				input.value = '';
+			}
+		} );
+	} );
+}
+
 function applyFeatureAllowlist( slug ) {
 	const group = document.querySelector( '[data-listora-feature-allowlist]' );
 
@@ -1251,6 +1270,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			// at first paint and never again — changing type left a visitor
 			// filtering by amenities the chosen type does not have.
 			applyFeatureAllowlist( slug );
+			showTypeFilters( slug );
 
 			// Load filter config for this type if not cached.
 			if ( slug && ! state.typeFilters[ slug ] ) {
@@ -3015,8 +3035,11 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				 */
 				if ( 'approved' === response.status ) {
 					setTimeout( () => { window.location.reload(); }, 2000 );
-				} else if ( submitBtn ) {
-					submitBtn.textContent = t( 'jsReviewPending', 'Awaiting approval' );
+				} else {
+					// Saved: clear what was typed and lock the form, so it does not read as unsent.
+					form.reset();
+					form.querySelectorAll( 'input, textarea, select' ).forEach( ( field ) => { field.disabled = true; } );
+					if ( submitBtn ) submitBtn.textContent = t( 'jsReviewPending', 'Awaiting approval' );
 				}
 			} catch ( error ) {
 				resetCaptcha( form );

@@ -28,8 +28,15 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Every Listora dropdown shows its arrow.
 - Fix      - Dark mode gives muted surfaces their own shade above the card.
 - Fix      - A blank optional number field stays blank instead of saving as 0.
-- Fix      - The settings API refuses a value a setting does not offer, naming the setting, instead of reporting success.
+- Fix      - The settings API refuses a value a setting does not offer, or a key that is not a setting, naming it, instead of reporting success.
 - Fix      - My Listings offers the Awaiting Credits filter only where members can buy credits.
+- Fix      - Switching listing type in the search bar, or opening a link to one type, shows that type's own filters.
+- Fix      - A review awaiting approval clears and locks the form, so it no longer looks unsent.
+- Fix      - Pages that are hidden while their Pro feature is off are left out of the core, Yoast and Rank Math sitemaps.
+- Fix      - An empty directory invites visitors to add a listing only while submissions are open.
+- Fix      - A saved CAPTCHA setting that names no provider no longer blocks every form.
+- Fix      - Without Pro, the credit costs, renewal cost and pay-past-the-limit settings give way to a note, since credits charge nothing there; listing limits per role stay.
+- Fix      - A dashboard link to a section the member cannot open is titled Overview, like the page it shows.
 - Security - A request can no longer choose a weaker CAPTCHA check, or skip it with a made-up login header.
 
 ## [2.1.3] - 2026-12-03

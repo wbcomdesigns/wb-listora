@@ -17,12 +17,22 @@ defined( 'ABSPATH' ) || exit;
 class Captcha {
 
 	/**
+	 * The values captcha_provider may hold; the settings screen, REST and import check against this list.
+	 *
+	 * @since 2.1.4
+	 */
+	const PROVIDERS = array( 'none', 'recaptcha_v2', 'recaptcha_v3', 'cloudflare_turnstile' );
+
+	/**
 	 * Get the active CAPTCHA provider.
 	 *
 	 * @return string 'none', 'recaptcha_v2', 'recaptcha_v3', or 'cloudflare_turnstile'.
 	 */
 	public static function get_provider() {
-		return wb_listora_get_setting( 'captcha_provider', 'none' );
+		$provider = (string) wb_listora_get_setting( 'captcha_provider', 'none' );
+		// A stored value that is not a provider (a hand-edited option) is no CAPTCHA, as the settings
+		// sanitizer would have saved it: the form must not hide the widget and then demand its token.
+		return in_array( $provider, self::PROVIDERS, true ) ? $provider : 'none';
 	}
 
 	/**
@@ -184,11 +194,8 @@ class Captcha {
 		if ( 'recaptcha_v3' === $provider || 'recaptcha_v2' === $provider ) {
 			return self::verify_recaptcha( $token, $secret_key, 'recaptcha_v3' === $provider );
 		}
-		if ( 'cloudflare_turnstile' === $provider ) {
-			return self::verify_turnstile( $token, $secret_key );
-		}
-
-		return new \WP_Error( 'listora_captcha_failed', __( 'CAPTCHA verification failed. Please try again.', 'wb-listora' ), array( 'status' => 400 ) );
+		// get_provider() returns only real providers, so what is left is Turnstile.
+		return self::verify_turnstile( $token, $secret_key );
 	}
 
 	/**
