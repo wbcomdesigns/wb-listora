@@ -140,7 +140,7 @@ body.dark-mode {
 	color-scheme: dark;
 	--listora-bg-base:        #121212;
 	--listora-bg-elevated:    #1e1e1e;
-	--listora-bg-muted:       #1e1e1e;
+	--listora-bg-muted:       #2a2a2a; /* a step above elevated, so chips and tab rows keep their shape on a card */
 	--listora-bg-surface:     #252525;
 	--listora-fg-default:     #e5e5e5;
 	--listora-fg-strong:      #f5f5f5;
@@ -204,7 +204,7 @@ body.dark-mode {
 		color-scheme: dark;
 		--listora-bg-base:        #121212;
 		--listora-bg-elevated:    #1e1e1e;
-		--listora-bg-muted:       #1e1e1e;
+		--listora-bg-muted:       #2a2a2a;
 		--listora-bg-surface:     #252525;
 		--listora-fg-default:     #e5e5e5;
 		--listora-fg-strong:      #f5f5f5;
