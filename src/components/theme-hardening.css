@@ -219,69 +219,24 @@
 	background: color-mix(in srgb, var(--listora-primary) 18%, transparent);
 }
 
-/* ============================================================
- * Pagination: WP-core paginate_links() output (`.page-numbers`, used by Pro's needs grid and
- * coupon log) takes the same look as `.listora-pagination__page` (src/components/pagination.css).
- * ============================================================ */
-[class*="wp-block-listora"] a.page-numbers,
-[class*="wp-block-listora"] span.page-numbers {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 40px;
-	height: 40px;
-	padding: 0 0.6rem;
-	background: transparent;
-	color: var(--listora-fg-default, #1a1a1a);
-	border: 1px solid var(--listora-border-subtle, rgba(0, 0, 0, 0.12));
-	border-radius: var(--listora-radius-md, 8px);
-	font-weight: var(--listora-weight-medium, 500);
-	text-decoration: none;
-	box-shadow: none;
-	text-shadow: none;
-}
-[class*="wp-block-listora"] a.page-numbers:hover {
-	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
-	border-color: var(--listora-primary);
-	color: var(--listora-primary-text);
-}
-[class*="wp-block-listora"] span.page-numbers.current {
-	background: var(--listora-primary-fill, var(--listora-primary));
-	color: var(--listora-primary-fg, #fff);
-	border-color: var(--listora-primary);
-}
-
 /* ------------------------------------------------------------------
  * Theme-defence for pagination COLOR. Aggressive themes that recolor
  * `.entry-content a:not()x3` (BuddyX 5.x = 0,4,1) out-specify the pager rules and repaint the
  * current page in the theme link colour: blue text on the primary fill, invisible. Re-assert at
  * 0,5,1 (block ancestor + element + doubled class/state). Specificity only, no !important.
  * ------------------------------------------------------------------ */
-[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current),
-[class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):not(.dots) {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current) {
 	color: var(--listora-fg-default, #1a1a1a);
 	text-decoration: none;
 }
-[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current):hover,
-[class*="wp-block-listora"] a.page-numbers.page-numbers:not(.current):hover {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page:not(.is-current):hover {
 	color: var(--listora-primary-text);
 }
-[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page.is-current.is-current,
-[class*="wp-block-listora"] a.page-numbers.page-numbers.current.current {
+[class*="wp-block-listora"] a.listora-pagination__page.listora-pagination__page.is-current.is-current {
 	background: var(--listora-primary-fill, var(--listora-primary));
 	color: var(--listora-primary-fg, #fff);
 	border-color: var(--listora-primary);
 	text-decoration: none;
-}
-
-/* Ellipsis / dots: plain muted text, no button chrome. */
-[class*="wp-block-listora"] span.page-numbers.dots {
-	display: inline-flex;
-	align-items: center;
-	min-width: auto;
-	background: transparent;
-	border: none;
-	color: var(--listora-fg-muted, #6b7280);
 }
 
 /*
