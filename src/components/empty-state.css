@@ -30,11 +30,30 @@
  * intentional" rather than "broken / empty". Subtle entrance rise
  * fades the surface in over 220ms — respects prefers-reduced-motion. */
 .listora-card--empty {
+	/* Its own card chrome: .listora-card's lives in the listing-card block stylesheet, which
+	   pages without a listing card (Pro's Post a Need, Buy Credits) never load. */
+	display: flex;
+	flex-direction: column;
+	background: var(--listora-bg-elevated);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-xl, 16px);
 	/* One height for every empty surface, flat: it is a message, not an object. */
 	min-height: 320px;
 	box-shadow: none;
 	align-items: center;
 	justify-content: center;
+}
+
+/* The login prompt is a whole page's content: one width on every page, centred in the theme
+   column. Its wrapper drops its own reading width (Post a Need's sits on the left edge). */
+:is(.listora-block, .listora-page):has(> .listora-login-prompt) {
+	max-width: none;
+}
+
+.listora-login-prompt {
+	width: 100%;
+	max-width: 560px;
+	margin-inline: auto;
 }
 
 .listora-empty {
