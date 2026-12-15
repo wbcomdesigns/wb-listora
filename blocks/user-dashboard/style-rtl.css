@@ -1004,7 +1004,16 @@
 	.listora-dashboard__header-actions > :first-child {
 		flex-basis: 100%;
 	}
+}
 
+/* A phone shows the header actions only where adding is the task; other tabs start with their content. */
+@media (max-width: 480px) {
+	.listora-dashboard__header-actions.is-off-task {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
 	/* A label too long to sit beside its icon moves under it and keeps whole words. */
 	.listora-dashboard__stat {
 		flex-wrap: wrap;

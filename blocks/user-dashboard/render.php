@@ -569,6 +569,10 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			 * so the only honest test is to run it and look.
 			 */
 			ob_start();
+			// Adding a listing is the task on these tabs only: elsewhere Add Listing is secondary (one
+			// filled button per view, e.g. Credits has Buy Credits) and a phone hides the actions.
+			$listora_task_tabs = array( 'overview', 'listings' );
+			$listora_on_task   = in_array( $default_tab, $listora_task_tabs, true );
 			?>
 				<?php
 				/*
@@ -578,7 +582,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				 */
 				if ( wb_listora_can_offer_submission() ) :
 					?>
-				<a href="<?php echo esc_url( wb_listora_get_dashboard_add_url() ); ?>" class="listora-btn listora-btn--primary">
+				<a href="<?php echo esc_url( wb_listora_get_dashboard_add_url() ); ?>" class="listora-btn <?php echo $listora_on_task ? 'listora-btn--primary' : 'listora-btn--secondary'; ?> listora-dashboard__add-listing">
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
 					<?php esc_html_e( 'Add Listing', 'wb-listora' ); ?>
 				</a>
@@ -605,7 +609,9 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 
 			if ( '' !== $listora_header_actions ) {
 				printf(
-					'<div class="listora-dashboard__header-actions">%s</div>',
+					'<div class="listora-dashboard__header-actions%1$s" data-listora-task-tabs="%2$s">%3$s</div>',
+					$listora_on_task ? '' : ' is-off-task',
+					esc_attr( implode( ' ', $listora_task_tabs ) ),
 					$listora_header_actions // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Buffered markup already escaped at each of its own output points.
 				);
 			}

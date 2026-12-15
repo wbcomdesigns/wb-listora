@@ -50,6 +50,19 @@ function activateDashTab( dashboard, tabId, syncUrl ) {
 		panel.hidden = false;
 	}
 
+	// Header actions follow the tab: Add Listing is filled only where adding is the task
+	// (the server lists those tabs), and a phone hides the actions elsewhere.
+	const actions = dashboard.querySelector( '.listora-dashboard__header-actions' );
+	if ( actions ) {
+		const onTask = ( actions.dataset.listoraTaskTabs || '' ).split( ' ' ).includes( tabId );
+		actions.classList.toggle( 'is-off-task', ! onTask );
+		const add = actions.querySelector( '.listora-dashboard__add-listing' );
+		if ( add ) {
+			add.classList.toggle( 'listora-btn--primary', onTask );
+			add.classList.toggle( 'listora-btn--secondary', ! onTask );
+		}
+	}
+
 	// The address bar carries `?tab=`, the same shape the links use, so
 	// what a member copies is what the server renders on load. Applying the
 	// tab the URL already names must not rewrite it (it would drop `?action=edit&id=N`).
