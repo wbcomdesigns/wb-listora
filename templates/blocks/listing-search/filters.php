@@ -203,9 +203,18 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 	</div>
 
 	<?php
-	// Render type-specific filters from PHP (server-rendered initial state).
-	if ( ! empty( $type_filters ) ) :
-		foreach ( $type_filters as $filter ) :
+	// One group per listing type, server-rendered; only the selected type's group shows, and
+	// selectType() switches groups. Ids carry the type slug: two types can share a field key.
+	$listora_type_groups = isset( $type_filters_all ) ? (array) $type_filters_all : array( (string) $active_type_slug => (array) $type_filters );
+	$listora_group_type  = isset( $selected_type ) ? (string) $selected_type : (string) $active_type_slug;
+	$listora_base_prefix = $id_prefix;
+	foreach ( $listora_type_groups as $listora_group_slug => $listora_group_filters ) :
+		$listora_group_slug = (string) $listora_group_slug;
+		$id_prefix          = $listora_base_prefix . sanitize_html_class( $listora_group_slug ) . '-';
+		?>
+		<div class="listora-search__type-filters" data-listora-type-filters="<?php echo esc_attr( $listora_group_slug ); ?>"<?php echo $listora_group_slug === $listora_group_type ? '' : ' hidden'; ?>>
+		<?php
+		foreach ( $listora_group_filters as $filter ) :
 			$filter_key     = $filter['key'];
 			$filter_label   = $filter['label'];
 			$filter_type    = $filter['type'];
@@ -304,7 +313,11 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			</div>
 			<?php
 		endforeach;
-	endif;
+		?>
+		</div>
+		<?php
+	endforeach;
+	$id_prefix = $listora_base_prefix;
 	?>
 
 	<?php // ─── Date Filters (shown when type is "event") ─── ?>

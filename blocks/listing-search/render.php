@@ -52,39 +52,8 @@ if ( is_array( $listora_populated ) ) {
 	$types = array_intersect_key( $types, array_flip( $listora_populated ) );
 }
 
-// Get filter config for the pre-selected type (or first type).
+// Filter config for the type the block is fixed to; the type a link names is resolved below.
 $active_type_slug = $listing_type;
-$type_filters     = array();
-
-if ( $active_type_slug ) {
-	$type_obj = $registry->get( $active_type_slug );
-	if ( $type_obj ) {
-		// What the URL already filters by, so a shared or reloaded link shows its choices in the panel.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
-		$url_field_values = wb_listora_field_filters( $active_type_slug, wp_unslash( $_GET ) );
-		foreach ( $type_obj->get_filterable_fields() as $field ) {
-			$ftype = $field->get_type();
-			// Skip complex types that don't render as simple filters.
-			if ( in_array( $ftype, array( 'map_location', 'gallery', 'wysiwyg', 'social_links', 'file', 'video' ), true ) ) {
-				continue;
-			}
-			$type_filters[] = array(
-				// The param, not the raw key: the panel, URL and REST search all use this name.
-				'key'     => wb_listora_field_filter_param( $field->get_key() ),
-				'label'   => $field->get_label(),
-				'type'    => $ftype,
-				'options' => $field->get( 'options' ) ?: array(),
-				// String, list of strings, or {min, max} for a range, as wb_listora_field_filters() reads it.
-				'value'   => $url_field_values[ $field->get_key() ] ?? '',
-			);
-		}
-	}
-}
-
-// Prepare initial Interactivity context.
-$context = array(
-	'typeFilters' => array( $active_type_slug => $type_filters ),
-);
 
 // ─── Seed Interactivity state from URL params ───
 //
@@ -98,6 +67,46 @@ $context = array(
 $search_url_args       = wb_listora_search_args_from_url();
 $search_url_keyword    = $search_url_args['keyword'];
 $search_url_type       = $search_url_args['type'];
+
+// Every type's filters are rendered, and the panel shows the selected type's, so switching type in the
+// bar shows that type's own fields without a reload. Only the selected type carries the URL's values.
+$listora_selected_type = $search_url_type ?: $active_type_slug;
+$type_filters_by_type  = array();
+$listora_filter_types  = $types;
+// A type named by the URL or the block has no tab when it has no listings yet; its filters still show.
+if ( $listora_selected_type && ! isset( $listora_filter_types[ $listora_selected_type ] ) && $registry->get( $listora_selected_type ) ) {
+	$listora_filter_types[ $listora_selected_type ] = $registry->get( $listora_selected_type );
+}
+foreach ( $listora_filter_types as $listora_type_slug => $listora_type_obj ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
+	$url_field_values = $listora_type_slug === $listora_selected_type ? wb_listora_field_filters( $listora_type_slug, wp_unslash( $_GET ) ) : array();
+	$listora_filters  = array();
+	foreach ( $listora_type_obj->get_filterable_fields() as $field ) {
+		$ftype = $field->get_type();
+		// Skip complex types that don't render as simple filters.
+		if ( in_array( $ftype, array( 'map_location', 'gallery', 'wysiwyg', 'social_links', 'file', 'video' ), true ) ) {
+			continue;
+		}
+		$listora_filters[] = array(
+			// The param, not the raw key: the panel, URL and REST search all use this name.
+			'key'     => wb_listora_field_filter_param( $field->get_key() ),
+			'label'   => $field->get_label(),
+			'type'    => $ftype,
+			'options' => $field->get( 'options' ) ?: array(),
+			// String, list of strings, or {min, max} for a range, as wb_listora_field_filters() reads it.
+			'value'   => $url_field_values[ $field->get_key() ] ?? '',
+		);
+	}
+	if ( $listora_filters ) {
+		$type_filters_by_type[ (string) $listora_type_slug ] = $listora_filters;
+	}
+}
+$type_filters = $type_filters_by_type[ $listora_selected_type ] ?? array();
+
+// Prepare initial Interactivity context.
+$context = array(
+	'typeFilters' => $type_filters_by_type,
+);
 $search_url_category   = $search_url_args['category'];
 $search_url_location   = $search_url_args['location'];
 // Archive and shared links carry a location's slug; the field shows its name. The search resolves a
@@ -208,6 +217,8 @@ $view_data = array(
 	'types'            => $types,
 	'active_type_slug' => $active_type_slug,
 	'type_filters'     => $type_filters,
+	'type_filters_all' => $type_filters_by_type,
+	'selected_type'    => $listora_selected_type,
 	'wrapper_attrs'    => $wrapper_attrs,
 	// SSR pre-fill so inputs/selects show the active filter on initial paint
 	// (data-wp-bind--value only updates AFTER hydration, which leaves the

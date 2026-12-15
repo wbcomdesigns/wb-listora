@@ -78,4 +78,15 @@ class CaptchaRequestCannotChooseTest extends WP_UnitTestCase {
 		);
 		$this->assertTrue( Captcha::verify( 'tok', 'whatever' ) );
 	}
+
+	public function test_a_stored_value_that_is_no_provider_means_no_captcha() {
+		$this->use_provider( 'zzbogus' );
+		$this->assertSame( 'none', Captcha::get_provider() );
+		$this->assertFalse( Captcha::is_enabled() );
+		$this->assertTrue( Captcha::verify( '', '' ) ); // The form shows no widget, so it must not demand a token.
+
+		$this->use_provider( 'cloudflare_turnstile' );
+		$this->assertSame( 'cloudflare_turnstile', Captcha::get_provider() );
+		$this->assertWPError( Captcha::verify( '', '' ) );
+	}
 }

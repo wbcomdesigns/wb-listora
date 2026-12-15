@@ -9,7 +9,6 @@
 import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
 import { t } from '../../utils/i18n.js';
-import { captchaFields, resetCaptcha } from '../../utils/captcha.js';
 import {
 	abortableApiFetch,
 	isAbortError,
@@ -52,97 +51,12 @@ store( 'listora/directory', {
 		/**
 		 * Submit review via REST API.
 		 */
-		async submitReviewForm( event ) {
-			event.preventDefault();
-
-			const ctx = getContext();
-			const el = getElement();
-			const form = el.ref.closest( '.listora-reviews__form' ) || el.ref;
-			const block = el.ref.closest( '.listora-reviews' );
-
-			const rating = form.querySelector( 'input[name="overall_rating"]:checked' )?.value;
-			const title = form.querySelector( 'input[name="title"]' )?.value;
-			const contentField = form.querySelector( 'textarea[name="content"]' );
-			const content = contentField?.value;
-
-			// Content is only mandatory when the textarea is server-rendered
-			// `required` (reviews.min_length > 0). When min_length is 0 the
-			// admin allows rating-only reviews, so an empty body must pass —
-			// the REST endpoint validates the length authoritatively.
-			const contentRequired = contentField?.required ?? true;
-			if ( ! rating || ! title || ( contentRequired && ! content ) ) return;
-
-			// Collect criteria ratings — radio inputs named criteria_ratings[key].
-			const criteriaRatings = {};
-			form.querySelectorAll( 'input[name^="criteria_ratings["]:checked' ).forEach( ( input ) => {
-				const match = input.name.match( /^criteria_ratings\[([^\]]+)\]$/ );
-				if ( match ) {
-					criteriaRatings[ match[ 1 ] ] = parseInt( input.value, 10 );
-				}
-			} );
-
-			const submitBtn = form.querySelector( 'button[type="submit"]' );
-			const msgDiv = form.querySelector( '.listora-reviews__form-message' );
-
-			if ( submitBtn ) {
-				submitBtn.disabled = true;
-				submitBtn.textContent = t( 'jsSubmitting', 'Submitting...' );
-			}
-
-			const requestData = {
-				listing_id: ctx.listingId,
-				overall_rating: parseInt( rating, 10 ),
-				title,
-				content,
-			};
-
-			if ( Object.keys( criteriaRatings ).length > 0 ) {
-				requestData.criteria_ratings = criteriaRatings;
-			}
-
-			try {
-				Object.assign( requestData, await captchaFields( form, 'listora_review' ) );
-				const response = await abortableApiFetch( {
-					path: `/listora/v1/listings/${ ctx.listingId }/reviews`,
-					method: 'POST',
-					data: requestData,
-				} );
-
-				// Show success.
-				if ( msgDiv ) {
-					msgDiv.hidden = false;
-					msgDiv.textContent = response.message || 'Review submitted!';
-					msgDiv.style.color = 'var(--listora-success)';
-				}
-
-				// Hide form after delay.
-				setTimeout( () => {
-					const wrapper = block?.querySelector( '#listora-review-form' );
-					if ( wrapper ) wrapper.hidden = true;
-					// Reload page to show new review.
-					window.location.reload();
-				}, 2000 );
-
-			} catch ( error ) {
-				resetCaptcha( form );
-				const errMsg = isAbortError( error )
-					? NETWORK_SLOW_MESSAGE
-					: ( error.message || 'Failed to submit review.' );
-				if ( msgDiv ) {
-					msgDiv.hidden = false;
-					msgDiv.textContent = errMsg;
-					msgDiv.style.color = 'var(--listora-danger)';
-				}
-				if ( submitBtn ) {
-					submitBtn.disabled = false;
-					submitBtn.textContent = t( 'jsSubmitReview', 'Submit Review' );
-				}
-			}
+		// One review submit for the reviews block and the listing page (store.js submitDetailReviewForm);
+		// this name stays for templates that still call it.
+		submitReviewForm( event ) {
+			return store( 'listora/directory' ).actions.submitDetailReviewForm( event );
 		},
 
-		/**
-		 * Vote a review as helpful.
-		 */
 		async voteReviewHelpful() {
 			const ctx = getContext();
 			const el = getElement();

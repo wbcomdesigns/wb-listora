@@ -116,7 +116,9 @@ defined( 'ABSPATH' ) || exit;
 				: __( 'No listings found', 'wb-listora' ),
 			'description' => '' !== $grid_pinned_type
 				? __( 'This section only shows listings of one type, and there are none yet.', 'wb-listora' )
-				: __( 'Try adjusting your filters, or be the first to add a listing.', 'wb-listora' ),
+				: ( $grid_submit_url
+					? __( 'Try adjusting your filters, or be the first to add a listing.', 'wb-listora' )
+					: __( 'Try adjusting your filters.', 'wb-listora' ) ),
 			'class'       => 'listora-grid__empty' . ( $total > 0 ? ' is-hidden' : '' ),
 			'attrs'       => 'data-wp-class--is-hidden="!state.showEmptyState" role="status"',
 			'actions'     => static function () use ( $grid_submit_url, $grid_pinned_type ) {

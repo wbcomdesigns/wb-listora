@@ -198,7 +198,7 @@ class Settings_Page {
 			'moderation'                    => array( 'manual', 'auto_approve' ),
 			'unverified_listings_action'    => array( 'trash', 'delete' ),
 			'currency_position'             => array( 'before', 'after' ),
-			'captcha_provider'              => array( 'none', 'recaptcha_v2', 'recaptcha_v3', 'cloudflare_turnstile' ),
+			'captcha_provider'              => \WBListora\Captcha::PROVIDERS,
 			'listing_limits_period'         => array( 'lifetime', 'calendar_month', 'rolling_30d' ),
 			'listing_beyond_limit_behavior' => array( 'block', 'credits' ),
 			'map_provider'                  => array_map( 'strval', array_keys( \WBListora\Core\Map_Provider_Registry::all() ) ),
@@ -384,8 +384,7 @@ class Settings_Page {
 		}
 
 		// Validate captcha_provider against allowed values.
-		$allowed_captcha = array( 'none', 'recaptcha_v2', 'recaptcha_v3', 'cloudflare_turnstile' );
-		if ( ! in_array( $sanitized['captcha_provider'] ?? 'none', $allowed_captcha, true ) ) {
+		if ( ! in_array( $sanitized['captcha_provider'] ?? 'none', self::allowed_choices()['captcha_provider'], true ) ) {
 			$sanitized['captcha_provider'] = 'none';
 		}
 
@@ -1101,6 +1100,8 @@ class Settings_Page {
 								<p class="description"><?php esc_html_e( 'Default extension applied when a listing is renewed. Tick the box to reuse the standard listing expiration period. Pricing plans (Pro) override this per plan.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
+						<?php // Credits charge nothing without Pro; the stored cost is kept (the sanitizer starts from the saved option). ?>
+						<?php if ( wb_listora_is_pro_active() ) : ?>
 						<tr>
 							<th scope="row"><label for="default_renewal_credit_cost"><?php esc_html_e( 'Renewal cost', 'wb-listora' ); ?></label></th>
 							<td>
@@ -1109,6 +1110,7 @@ class Settings_Page {
 								<p class="description"><?php esc_html_e( 'Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) override this per plan.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
+						<?php endif; ?>
 					</tbody>
 				</table>
 			</section>

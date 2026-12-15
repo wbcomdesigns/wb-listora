@@ -57,7 +57,7 @@ When new listings match your saved search criteria, you receive an email with a 
 - The alert email links to individual listing pages - make sure your listing detail pages load quickly and look good on mobile.
 - Saved searches respect all active filters: type, category, location radius, price range, rating. The more specific the search, the fewer (but more relevant) alerts a user receives.
 - REST endpoint: `GET /listora/v1/saved-searches` returns the current user's saved searches. `POST /listora/v1/saved-searches` creates a new one. `DELETE /listora/v1/saved-searches/{id}` removes one. See `docs/REST-API.md` in the Pro plugin root.
-- Saved search data is stored in user meta (`_listora_saved_searches`). It is not tied to the `listora_saved_searches` database table (which is reserved for a future relational index).
+- Saved search data is stored in user meta (`_listora_saved_searches`).
 
 ## Common issues
 

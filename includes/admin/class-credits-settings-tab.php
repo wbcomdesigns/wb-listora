@@ -41,6 +41,12 @@ class Credits_Settings_Tab {
 			);
 		}
 
+		// Without Pro members can neither see nor buy credits, so nothing here would take effect.
+		if ( ! wb_listora_is_pro_active() ) {
+			echo '<p class="description">' . esc_html__( 'Credits work with Listora Pro. Once Pro is active, you set what listings and Featured upgrades cost here.', 'wb-listora' ) . '</p>';
+			return;
+		}
+
 		$featured_duration_value = (int) ( $s['featured_duration_days'] ?? $d['featured_duration_days'] );
 		$low_threshold           = (int) get_option( 'wb_listora_low_credit_threshold', 5 );
 		$webhook_url             = rest_url( WB_LISTORA_REST_NAMESPACE . '/webhooks/payment' );
@@ -274,7 +280,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Pricing plans', 'wb-listora' ); ?></th>
 							<td>
-								<?php if ( post_type_exists( 'listora_plan' ) ) : ?>
+								<?php if ( get_post_type_object( 'listora_plan' )->show_ui ?? false ) : // Pro keeps the type registered but hidden while plans are off. ?>
 									<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=listora_plan' ) ); ?>" class="button">
 										<?php esc_html_e( 'Manage Pricing Plans', 'wb-listora' ); ?>
 									</a>

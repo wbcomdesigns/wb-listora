@@ -68,6 +68,12 @@ Category badges on cards, one login prompt, clearer maps and pagers, and a CAPTC
 * Fix      - A blank optional number field stays blank instead of saving as 0.
 * Fix      - The settings API refuses a value a setting does not offer, naming the setting, instead of reporting success.
 * Fix      - My Listings offers the Awaiting Credits filter only where members can buy credits.
+* Fix      - Switching listing type in the search bar, or opening a link to one type, shows that type's own filters.
+* Fix      - A review awaiting approval clears and locks the form, so it no longer looks unsent.
+* Fix      - Pages that are hidden while their Pro feature is off are left out of the core, Yoast and Rank Math sitemaps.
+* Fix      - An empty directory invites visitors to add a listing only while submissions are open.
+* Fix      - A saved CAPTCHA setting that names no provider no longer blocks every form.
+* Fix      - Without Pro, the Credits tab and the renewal cost field are replaced by a note, since credits charge nothing there.
 * Security - A request can no longer choose a weaker CAPTCHA check, or skip it with a made-up login header.
 
 = 2.1.3 - December 2026 =

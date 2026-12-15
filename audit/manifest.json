@@ -3222,7 +3222,7 @@
         "mixed($bypass) $bypass",
         "mixed($provider) $provider"
       ],
-      "where": "includes/class-captcha.php:163",
+      "where": "includes/class-captcha.php:173",
       "purpose": "CAPTCHA handling",
       "consumed_by": []
     },
@@ -3465,7 +3465,7 @@
       "args_signature": [
         "array<string,string> $subtabs"
       ],
-      "where": "includes/admin/class-credits-settings-tab.php:314",
+      "where": "includes/admin/class-credits-settings-tab.php:321",
       "purpose": "Sub-tabs of Settings > Credits (Pro adds Receipts and Needs)",
       "consumed_by": [
         {
@@ -4374,7 +4374,7 @@
       "args_signature": [
         "bool $enabled"
       ],
-      "where": "includes/core/class-page-availability.php:71",
+      "where": "includes/core/class-page-availability.php:91",
       "purpose": "Disable serving 404 for a registered page whose feature is unavailable.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -6246,7 +6246,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:258",
+      "where": "blocks/listing-search/render.php:269",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6287,7 +6287,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:238",
+      "where": "blocks/listing-search/render.php:249",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6701,7 +6701,7 @@
       "args_signature": [
         "int $form_id"
       ],
-      "where": "includes/class-captcha.php:122",
+      "where": "includes/class-captcha.php:132",
       "purpose": "CAPTCHA handling",
       "consumed_by": []
     },
@@ -6982,7 +6982,7 @@
         "string $default",
         "array $context"
       ],
-      "where": "includes/admin/class-credits-settings-tab.php:57",
+      "where": "includes/admin/class-credits-settings-tab.php:63",
       "purpose": "Filter for the webhook signing secret so Free does not read Pro's wb_listora_pro_webhook_secret option directly (INV-12.4).",
       "consumed_by": [
         {

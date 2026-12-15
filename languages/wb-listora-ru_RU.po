@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T17:31:18+00:00\n"
+"POT-Creation-Date: 2026-12-15T18:28:31+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -176,7 +176,7 @@ msgstr "Ожидание кредитов"
 
 #: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:461
 #: includes/admin/class-listing-columns.php:630 includes/helpers.php:668
-#: templates/blocks/user-dashboard/tab-listings.php:139
+#: templates/blocks/user-dashboard/tab-listings.php:146
 msgid "Expired"
 msgstr "Истёк срок"
 
@@ -225,7 +225,7 @@ msgstr "Навигация"
 #: includes/import-export/class-hivepress-migrator.php:274
 #: includes/search/search-url-helpers.php:171
 #: templates/blocks/listing-card/card-image.php:77
-#: templates/blocks/user-dashboard/tab-listings.php:258
+#: templates/blocks/user-dashboard/tab-listings.php:265
 #: src/blocks/listing-featured/index.js:53
 #: src/blocks/listing-search/index.js:54
 msgid "Featured"
@@ -296,8 +296,8 @@ msgid "Report"
 msgstr "Пожаловаться"
 
 #: blocks/listing-detail/render.php:644
-#: includes/admin/class-settings-page.php:567
-#: templates/blocks/user-dashboard/tab-listings.php:504
+#: includes/admin/class-settings-page.php:566
+#: templates/blocks/user-dashboard/tab-listings.php:511
 msgid "More"
 msgstr "Ещё"
 
@@ -325,7 +325,7 @@ msgstr "Рекомендуемое (постоянно)"
 
 #: blocks/listing-detail/render.php:704
 #: includes/admin/class-listing-columns.php:378
-#: templates/blocks/user-dashboard/tab-listings.php:262
+#: templates/blocks/user-dashboard/tab-listings.php:269
 #. translators: %s: date the listing stays featured until.
 #, php-format
 msgid "Featured until %s"
@@ -339,10 +339,10 @@ msgstr "Похожие объявления"
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1580 includes/class-assets.php:325
+#: includes/admin/class-settings-page.php:1582 includes/class-assets.php:325
 #: templates/blocks/reviews/report-modal.php:21
-#: templates/blocks/user-dashboard/tab-listings.php:572
-#: templates/blocks/user-dashboard/tab-listings.php:775
+#: templates/blocks/user-dashboard/tab-listings.php:579
+#: templates/blocks/user-dashboard/tab-listings.php:782
 msgid "Close"
 msgstr "Закрыть"
 
@@ -391,8 +391,8 @@ msgstr "Отправить заявку"
 #: templates/blocks/listing-reviews/review-form.php:124
 #: templates/blocks/reviews/reply-form.php:55
 #: templates/blocks/reviews/report-modal.php:43
-#: templates/blocks/user-dashboard/tab-listings.php:671
-#: templates/blocks/user-dashboard/tab-listings.php:801
+#: templates/blocks/user-dashboard/tab-listings.php:678
+#: templates/blocks/user-dashboard/tab-listings.php:808
 #: assets/js/admin/type-editor.js:873
 msgid "Cancel"
 msgstr "Отмена"
@@ -530,12 +530,12 @@ msgid "Open Map settings"
 msgstr "Открыть настройки карты"
 
 #: blocks/listing-search/render.php:34
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1137
 #: src/blocks/listing-search/index.js:145
 msgid "Search listings..."
 msgstr "Поиск объявлений..."
 
-#: blocks/listing-search/render.php:191
+#: blocks/listing-search/render.php:200
 msgid "Search listings"
 msgstr "Поиск объявлений"
 
@@ -646,7 +646,7 @@ msgid "Media"
 msgstr "Медиа"
 
 #: blocks/listing-submission/render.php:320
-#: includes/admin/class-settings-page.php:1524
+#: includes/admin/class-settings-page.php:1526
 msgid "Preview"
 msgstr "Предпросмотр"
 
@@ -691,7 +691,7 @@ msgstr "Здравствуйте, %s!"
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1132
+#: includes/admin/class-settings-page.php:1134
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -814,7 +814,7 @@ msgstr "Активные объявления: %d. Открыть «Мои об�
 #: blocks/user-dashboard/render.php:828
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
-#: templates/blocks/user-dashboard/tab-listings.php:137
+#: templates/blocks/user-dashboard/tab-listings.php:144
 msgid "Active"
 msgstr "Активные"
 
@@ -843,7 +843,7 @@ msgstr "Отзывы: %d. Открыть вкладку «Отзывы»."
 #: includes/admin/class-email-templates-page.php:355
 #: includes/admin/class-email-templates-page.php:362
 #: includes/admin/class-email-templates-page.php:376
-#: includes/admin/class-settings-page.php:493
+#: includes/admin/class-settings-page.php:492
 #: includes/admin/class-type-editor.php:700
 #: includes/class-template-helpers.php:485
 #: includes/import-export/class-geodirectory-migrator.php:337
@@ -913,9 +913,9 @@ msgid "Limit"
 msgstr "Лимит"
 
 #: blocks/user-dashboard/render.php:978
-#: includes/admin/class-credits-settings-tab.php:413
-#: includes/admin/class-credits-settings-tab.php:455
-#: includes/admin/class-credits-settings-tab.php:502
+#: includes/admin/class-credits-settings-tab.php:419
+#: includes/admin/class-credits-settings-tab.php:461
+#: includes/admin/class-credits-settings-tab.php:508
 msgid "Unlimited"
 msgstr "Без ограничений"
 
@@ -992,9 +992,9 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1134
-#: includes/admin/class-settings-page.php:1160
-#: includes/admin/class-settings-page.php:1164
+#: includes/admin/class-settings-page.php:1136
+#: includes/admin/class-settings-page.php:1162
+#: includes/admin/class-settings-page.php:1166
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -1013,16 +1013,16 @@ msgid "Taxonomies"
 msgstr "Таксономии"
 
 #: includes/admin/class-admin-hubs.php:72
-#: includes/admin/class-settings-page.php:1243
-#: includes/admin/class-settings-page.php:1246
-#: includes/admin/class-settings-page.php:1405
+#: includes/admin/class-settings-page.php:1245
+#: includes/admin/class-settings-page.php:1248
+#: includes/admin/class-settings-page.php:1407
 #: includes/admin/class-type-editor.php:690
 msgid "Moderation"
 msgstr "Модерация"
 
 #: includes/admin/class-admin-hubs.php:73
 #: includes/admin/class-pro-promotion.php:598
-#: includes/admin/class-settings-page.php:505
+#: includes/admin/class-settings-page.php:504
 msgid "Monetization"
 msgstr "Монетизация"
 
@@ -1037,7 +1037,7 @@ msgstr "Инструменты"
 
 #: includes/admin/class-admin-hubs.php:76 includes/admin/class-admin.php:471
 #: includes/admin/class-admin.php:472
-#: includes/admin/class-settings-page.php:717
+#: includes/admin/class-settings-page.php:716
 #: includes/admin/views/integrations.php:84 src/editor/server-side-block.js:20
 msgid "Settings"
 msgstr "Настройки"
@@ -1063,7 +1063,7 @@ msgstr "Массовые действия"
 #: includes/admin/class-admin-table.php:214
 #: includes/admin/class-admin-table.php:400
 #: templates/blocks/user-dashboard/tab-leads.php:31
-#: templates/blocks/user-dashboard/tab-listings.php:142
+#: templates/blocks/user-dashboard/tab-listings.php:149
 msgid "Apply"
 msgstr "Применить"
 
@@ -1072,7 +1072,7 @@ msgid "Filter by status"
 msgstr "Фильтр по статусу"
 
 #: includes/admin/class-admin-table.php:400
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1137
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
 #: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
@@ -1086,7 +1086,7 @@ msgstr "Поиск"
 #: includes/admin/class-taxonomy-fields.php:571
 #: includes/admin/class-taxonomy-fields.php:601
 #: templates/blocks/user-dashboard/tab-leads.php:33
-#: templates/blocks/user-dashboard/tab-listings.php:144
+#: templates/blocks/user-dashboard/tab-listings.php:151
 msgid "Clear"
 msgstr "Очистить"
 
@@ -1161,7 +1161,7 @@ msgstr "Listora"
 #: includes/import-export/class-directorist-migrator.php:279
 #: includes/import-export/class-geodirectory-migrator.php:343
 #: includes/import-export/class-hivepress-migrator.php:322
-#: templates/blocks/user-dashboard/tab-listings.php:652
+#: templates/blocks/user-dashboard/tab-listings.php:659
 msgid "Categories"
 msgstr "Категории"
 
@@ -1175,7 +1175,7 @@ msgstr "Местоположения"
 #: includes/admin/class-admin.php:422 includes/admin/class-admin.php:423
 #: includes/admin/class-features-settings-tab.php:221
 #: includes/admin/class-list-screen-header.php:44
-#: includes/admin/class-settings-page.php:483
+#: includes/admin/class-settings-page.php:482
 #: includes/core/class-taxonomies.php:240
 #: templates/blocks/listing-search/filters.php:162
 msgid "Features"
@@ -1213,7 +1213,7 @@ msgid "Leads"
 msgstr "Обращения"
 
 #: includes/admin/class-admin.php:505 includes/admin/class-admin.php:506
-#: includes/admin/class-settings-page.php:528
+#: includes/admin/class-settings-page.php:527
 #: includes/admin/views/integrations.php:34
 msgid "Integrations"
 msgstr "Интеграции"
@@ -1535,7 +1535,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1741 includes/admin/class-admin.php:2154
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-leads-page.php:153
-#: templates/blocks/listing-search/filters.php:228
+#: templates/blocks/listing-search/filters.php:237
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:184
 #: src/shared/components/SpacingControl.js:51
@@ -1611,8 +1611,8 @@ msgstr "Отзыв"
 #: includes/admin/class-admin.php:1800 includes/admin/class-admin.php:2176
 #: includes/admin/class-leads-page.php:175
 #: includes/admin/class-leads-page.php:306
-#: includes/admin/class-settings-page.php:1153
-#: includes/admin/class-settings-page.php:1164
+#: includes/admin/class-settings-page.php:1155
+#: includes/admin/class-settings-page.php:1166
 #: includes/core/class-leads.php:467
 #: includes/privacy/class-privacy-exporter.php:229
 #: includes/privacy/class-privacy-exporter.php:326
@@ -1654,7 +1654,7 @@ msgstr "Статус"
 #: includes/admin/class-admin.php:1811
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:316
+#: templates/blocks/listing-search/filters.php:329
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -1678,8 +1678,8 @@ msgstr "Отклонить"
 #: includes/admin/class-admin.php:2193 includes/admin/class-admin.php:2338
 #: includes/admin/class-leads-page.php:260
 #: includes/admin/class-services-metabox.php:151 includes/class-assets.php:457
-#: templates/blocks/user-dashboard/tab-listings.php:528
-#: templates/blocks/user-dashboard/tab-listings.php:743
+#: templates/blocks/user-dashboard/tab-listings.php:535
+#: templates/blocks/user-dashboard/tab-listings.php:750
 msgid "Delete"
 msgstr "Удалить"
 
@@ -2393,11 +2393,19 @@ msgstr "Адаптеры для WooCommerce, PMPro, MemberPress"
 msgid "Transaction log + refund tooling"
 msgstr "Журнал транзакций и инструменты для возвратов"
 
-#: includes/admin/class-credits-settings-tab.php:65
+#: includes/admin/class-credits-settings-tab.php:46
+msgid ""
+"Credits work with Listora Pro. Once Pro is active, you set what listings "
+"and Featured upgrades cost here."
+msgstr ""
+"Кредиты работают с Listora Pro. После активации Pro здесь вы задаёте "
+"стоимость объявлений и повышений «Рекомендуемое»."
+
+#: includes/admin/class-credits-settings-tab.php:71
 msgid "Credit Costs"
 msgstr "Стоимость в кредитах"
 
-#: includes/admin/class-credits-settings-tab.php:66
+#: includes/admin/class-credits-settings-tab.php:72
 msgid ""
 "Credits charged for submitting listings and upgrading them to Featured. Set "
 "any cost to 0 to make that action free."
@@ -2406,18 +2414,18 @@ msgstr ""
 "«Рекомендуемое». Установите любую стоимость в 0, чтобы сделать это действие "
 "бесплатным."
 
-#: includes/admin/class-credits-settings-tab.php:71
+#: includes/admin/class-credits-settings-tab.php:77
 msgid "Listing submission cost"
 msgstr "Стоимость подачи объявления"
 
-#: includes/admin/class-credits-settings-tab.php:82
-#: includes/admin/class-credits-settings-tab.php:98
-#: includes/admin/class-credits-settings-tab.php:135
-#: includes/admin/class-settings-page.php:1108
+#: includes/admin/class-credits-settings-tab.php:88
+#: includes/admin/class-credits-settings-tab.php:104
+#: includes/admin/class-credits-settings-tab.php:141
+#: includes/admin/class-settings-page.php:1109
 msgid "credits"
 msgstr "Кредиты"
 
-#: includes/admin/class-credits-settings-tab.php:83
+#: includes/admin/class-credits-settings-tab.php:89
 msgid ""
 "Charged when submitting a standard listing without a paid plan. Set to 0 "
 "for free submissions."
@@ -2425,11 +2433,11 @@ msgstr ""
 "Списывается при подаче стандартного объявления без платного тарифа. "
 "Установите 0, чтобы подача была бесплатной."
 
-#: includes/admin/class-credits-settings-tab.php:87
+#: includes/admin/class-credits-settings-tab.php:93
 msgid "Featured upgrade cost"
 msgstr "Стоимость повышения до «Рекомендуемого»"
 
-#: includes/admin/class-credits-settings-tab.php:99
+#: includes/admin/class-credits-settings-tab.php:105
 msgid ""
 "Charged when a user upgrades an existing listing to Featured. Set to 0 to "
 "make upgrades free."
@@ -2437,21 +2445,21 @@ msgstr ""
 "Списывается, когда пользователь повышает существующее объявление до "
 "«Рекомендуемого». Установите 0, чтобы повышение было бесплатным."
 
-#: includes/admin/class-credits-settings-tab.php:103
+#: includes/admin/class-credits-settings-tab.php:109
 msgid "Featured duration"
 msgstr "Срок «Рекомендуемого»"
 
-#: includes/admin/class-credits-settings-tab.php:105
+#: includes/admin/class-credits-settings-tab.php:111
 msgid "Permanent"
 msgstr "Бессрочно"
 
-#: includes/admin/class-credits-settings-tab.php:105
-#: includes/admin/class-settings-page.php:1085
-#: includes/admin/class-settings-page.php:1100
+#: includes/admin/class-credits-settings-tab.php:111
+#: includes/admin/class-settings-page.php:1084
+#: includes/admin/class-settings-page.php:1099
 msgid "days"
 msgstr "дней"
 
-#: includes/admin/class-credits-settings-tab.php:106
+#: includes/admin/class-credits-settings-tab.php:112
 msgid ""
 "How long a listing stays featured after upgrade. Tick Permanent to never "
 "expire."
@@ -2459,11 +2467,11 @@ msgstr ""
 "Как долго объявление остаётся в «Рекомендуемом» после повышения. Отметьте "
 "«Бессрочно», чтобы срок не истекал."
 
-#: includes/admin/class-credits-settings-tab.php:118
+#: includes/admin/class-credits-settings-tab.php:124
 msgid "Payment Webhook"
 msgstr "Вебхук платежей"
 
-#: includes/admin/class-credits-settings-tab.php:119
+#: includes/admin/class-credits-settings-tab.php:125
 msgid ""
 "Endpoint your payment provider POSTs to when a customer completes a "
 "purchase. Listora verifies the HMAC signature, credits the matching user, "
@@ -2474,11 +2482,11 @@ msgstr ""
 "кредиты соответствующему пользователю и записывает строку в журнал "
 "транзакций."
 
-#: includes/admin/class-credits-settings-tab.php:124
+#: includes/admin/class-credits-settings-tab.php:130
 msgid "Low Balance Alert"
 msgstr "Оповещение о низком балансе"
 
-#: includes/admin/class-credits-settings-tab.php:136
+#: includes/admin/class-credits-settings-tab.php:142
 msgid ""
 "Email the user when their credit balance drops below this amount. Set to 0 "
 "to disable."
@@ -2486,16 +2494,16 @@ msgstr ""
 "Отправлять пользователю email, когда баланс кредитов опускается ниже этого "
 "значения. Установите 0, чтобы отключить."
 
-#: includes/admin/class-credits-settings-tab.php:140
+#: includes/admin/class-credits-settings-tab.php:146
 msgid "Webhook URL"
 msgstr "URL вебхука"
 
-#: includes/admin/class-credits-settings-tab.php:146
-#: includes/admin/class-credits-settings-tab.php:161
+#: includes/admin/class-credits-settings-tab.php:152
+#: includes/admin/class-credits-settings-tab.php:167
 msgid "Copy"
 msgstr "Копировать"
 
-#: includes/admin/class-credits-settings-tab.php:149
+#: includes/admin/class-credits-settings-tab.php:155
 msgid ""
 "Paste this URL into your payment provider as the webhook destination. See "
 "the integration guide below for per-provider setup steps."
@@ -2504,19 +2512,19 @@ msgstr ""
 "вебхука. Инструкции по настройке для каждого провайдера см. в руководстве "
 "по интеграции ниже."
 
-#: includes/admin/class-credits-settings-tab.php:154
+#: includes/admin/class-credits-settings-tab.php:160
 msgid "Webhook Secret"
 msgstr "Секретный ключ вебхука"
 
-#: includes/admin/class-credits-settings-tab.php:158
+#: includes/admin/class-credits-settings-tab.php:164
 msgid "Show"
 msgstr "Показать"
 
-#: includes/admin/class-credits-settings-tab.php:158
+#: includes/admin/class-credits-settings-tab.php:164
 msgid "Hide"
 msgstr "Скрыть"
 
-#: includes/admin/class-credits-settings-tab.php:164
+#: includes/admin/class-credits-settings-tab.php:170
 msgid ""
 "Shared secret used to verify incoming webhook requests. Keep this value "
 "private."
@@ -2524,15 +2532,15 @@ msgstr ""
 "Общий секретный ключ для проверки входящих запросов вебхука. Не передавайте "
 "его третьим лицам."
 
-#: includes/admin/class-credits-settings-tab.php:172
+#: includes/admin/class-credits-settings-tab.php:178
 msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
 msgstr "Как настроить (Stripe, PayPal, WooCommerce, свой вариант)"
 
-#: includes/admin/class-credits-settings-tab.php:175
+#: includes/admin/class-credits-settings-tab.php:181
 msgid "Request contract"
 msgstr "Формат запроса"
 
-#: includes/admin/class-credits-settings-tab.php:176
+#: includes/admin/class-credits-settings-tab.php:182
 msgid ""
 "Your provider (or a small relay you control) sends a signed POST to the "
 "Webhook URL above. Listora rejects anything missing the headers below."
@@ -2541,15 +2549,15 @@ msgstr ""
 "отправляет подписанный POST-запрос на URL вебхука выше. Listora отклоняет "
 "запросы без заголовков, перечисленных ниже."
 
-#: includes/admin/class-credits-settings-tab.php:180
+#: includes/admin/class-credits-settings-tab.php:186
 msgid "Header"
 msgstr "Заголовок"
 
-#: includes/admin/class-credits-settings-tab.php:181
+#: includes/admin/class-credits-settings-tab.php:187
 msgid "Value"
 msgstr "Значение"
 
-#: includes/admin/class-credits-settings-tab.php:186
+#: includes/admin/class-credits-settings-tab.php:192
 msgid ""
 "Unix seconds at time of request. Anything more than 5 minutes off the "
 "server clock is rejected (replay defence)."
@@ -2557,46 +2565,46 @@ msgstr ""
 "Время запроса в секундах Unix. Запросы, отличающиеся от часов сервера более "
 "чем на 5 минут, отклоняются (защита от повторной отправки)."
 
-#: includes/admin/class-credits-settings-tab.php:191
+#: includes/admin/class-credits-settings-tab.php:197
 msgid "JSON body fields"
 msgstr "Поля тела JSON"
 
-#: includes/admin/class-credits-settings-tab.php:195
+#: includes/admin/class-credits-settings-tab.php:201
 msgid "Field"
 msgstr "Поле"
 
-#: includes/admin/class-credits-settings-tab.php:196
+#: includes/admin/class-credits-settings-tab.php:202
 #: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "Обязательно"
 
-#: includes/admin/class-credits-settings-tab.php:197
+#: includes/admin/class-credits-settings-tab.php:203
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
-#: templates/blocks/user-dashboard/tab-listings.php:619
+#: templates/blocks/user-dashboard/tab-listings.php:626
 msgid "Description"
 msgstr "Описание"
 
-#: includes/admin/class-credits-settings-tab.php:201
+#: includes/admin/class-credits-settings-tab.php:207
 msgid "yes"
 msgstr "да"
 
-#: includes/admin/class-credits-settings-tab.php:201
+#: includes/admin/class-credits-settings-tab.php:207
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
 "Пользователь WordPress, которому начисляются кредиты (сопоставляется по "
 "email)."
 
-#: includes/admin/class-credits-settings-tab.php:202
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "or"
 msgstr "или"
 
-#: includes/admin/class-credits-settings-tab.php:202
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "one of"
 msgstr "одно из"
 
-#: includes/admin/class-credits-settings-tab.php:202
+#: includes/admin/class-credits-settings-tab.php:208
 msgid ""
 "`credits` = exact number to add. `amount` = currency value (multiplied by "
 "your Credit Rate setting). At least one must be > 0."
@@ -2605,26 +2613,26 @@ msgstr ""
 "валюте (умножается на курс кредитов из настроек). Хотя бы одно из значений "
 "должно быть больше 0."
 
-#: includes/admin/class-credits-settings-tab.php:203
-#: includes/admin/class-credits-settings-tab.php:204
+#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:210
 msgid "recommended"
 msgstr "рекомендуется"
 
-#: includes/admin/class-credits-settings-tab.php:203
+#: includes/admin/class-credits-settings-tab.php:209
 msgid "Provider transaction reference, stored on the ledger row for reconciliation."
 msgstr "Номер транзакции у провайдера, сохраняется в строке журнала для сверки."
 
-#: includes/admin/class-credits-settings-tab.php:204
+#: includes/admin/class-credits-settings-tab.php:210
 msgid "or your own slug."
 msgstr "или ваш собственный идентификатор."
 
-#: includes/admin/class-credits-settings-tab.php:205
-#: includes/admin/class-credits-settings-tab.php:206
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:211
+#: includes/admin/class-credits-settings-tab.php:212
+#: includes/admin/class-credits-settings-tab.php:213
 msgid "optional"
 msgstr "необязательно"
 
-#: includes/admin/class-credits-settings-tab.php:205
+#: includes/admin/class-credits-settings-tab.php:211
 msgid ""
 "If set, also assigns the matching Pricing Plan + applies its "
 "featured/duration perks."
@@ -2632,11 +2640,11 @@ msgstr ""
 "Если указано, также назначает соответствующий тариф и применяет его "
 "преимущества (рекомендуемое размещение и срок действия)."
 
-#: includes/admin/class-credits-settings-tab.php:206
+#: includes/admin/class-credits-settings-tab.php:212
 msgid "Defaults to `payment.completed`. Used in audit-log entries."
 msgstr "По умолчанию `payment.completed`. Используется в записях журнала аудита."
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:213
 msgid ""
 "Unix seconds inside the payload (separate from the header). Lets you sign "
 "payloads without sending the header - handy for providers that strip custom "
@@ -2646,15 +2654,15 @@ msgstr ""
 "Позволяет подписывать данные без отправки заголовка - удобно для "
 "провайдеров, которые удаляют пользовательские заголовки."
 
-#: includes/admin/class-credits-settings-tab.php:211 includes/helpers.php:880
+#: includes/admin/class-credits-settings-tab.php:217 includes/helpers.php:880
 msgid "Stripe"
 msgstr "Stripe"
 
-#: includes/admin/class-credits-settings-tab.php:213
+#: includes/admin/class-credits-settings-tab.php:219
 msgid "Stripe Dashboard → Developers → Webhooks → Add endpoint."
 msgstr "Панель управления Stripe → Developers → Webhooks → Add endpoint."
 
-#: includes/admin/class-credits-settings-tab.php:214
+#: includes/admin/class-credits-settings-tab.php:220
 msgid ""
 "Paste the Webhook URL above; subscribe to event "
 "`checkout.session.completed` (or `payment_intent.succeeded` if you use raw "
@@ -2664,7 +2672,7 @@ msgstr ""
 "`checkout.session.completed` (или `payment_intent.succeeded`, если вы "
 "используете PaymentIntent напрямую)."
 
-#: includes/admin/class-credits-settings-tab.php:215
+#: includes/admin/class-credits-settings-tab.php:221
 msgid ""
 "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT "
 "read that header - you need a tiny relay (Cloudflare Worker, custom "
@@ -2679,15 +2687,15 @@ msgstr ""
 "секретом Listora и отправляет их сюда POST-запросом. Пример на 20 строк "
 "доступен в `docs/integrations/stripe-relay.md`."
 
-#: includes/admin/class-credits-settings-tab.php:216
+#: includes/admin/class-credits-settings-tab.php:222
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr "В ретрансляторе сопоставьте поля Stripe с полями Listora:"
 
-#: includes/admin/class-credits-settings-tab.php:219 includes/helpers.php:881
+#: includes/admin/class-credits-settings-tab.php:225 includes/helpers.php:881
 msgid "PayPal"
 msgstr "PayPal"
 
-#: includes/admin/class-credits-settings-tab.php:221
+#: includes/admin/class-credits-settings-tab.php:227
 msgid ""
 "PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → "
 "Add webhook."
@@ -2695,7 +2703,7 @@ msgstr ""
 "PayPal Developer Dashboard → My Apps & Credentials → ваше приложение → "
 "Webhooks → Add webhook."
 
-#: includes/admin/class-credits-settings-tab.php:222
+#: includes/admin/class-credits-settings-tab.php:228
 msgid ""
 "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications "
 "that need translating to the Listora payload shape)."
@@ -2704,7 +2712,7 @@ msgstr ""
 "уведомления в стиле IPN, которые необходимо преобразовать в формат данных "
 "Listora)."
 
-#: includes/admin/class-credits-settings-tab.php:223
+#: includes/admin/class-credits-settings-tab.php:229
 msgid ""
 "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with "
 "`txn_type=web_accept` / `payment_status=Completed`."
@@ -2712,15 +2720,15 @@ msgstr ""
 "Подпишитесь на `PAYMENT.CAPTURE.COMPLETED` (REST API) или используйте IPN с "
 "`txn_type=web_accept` / `payment_status=Completed`."
 
-#: includes/admin/class-credits-settings-tab.php:224
+#: includes/admin/class-credits-settings-tab.php:230
 msgid "Relay maps:"
 msgstr "Сопоставление в ретрансляторе:"
 
-#: includes/admin/class-credits-settings-tab.php:227
+#: includes/admin/class-credits-settings-tab.php:233
 msgid "WooCommerce (same site)"
 msgstr "WooCommerce (тот же сайт)"
 
-#: includes/admin/class-credits-settings-tab.php:229
+#: includes/admin/class-credits-settings-tab.php:235
 msgid ""
 "Easiest path: skip the webhook entirely. Install the matching credit "
 "adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads "
@@ -2731,7 +2739,7 @@ msgstr ""
 "Сопоставление кредитов; SDK напрямую считывает завершение заказа "
 "WooCommerce и начисляет кредиты в процессе выполнения."
 
-#: includes/admin/class-credits-settings-tab.php:230
+#: includes/admin/class-credits-settings-tab.php:236
 msgid ""
 "Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → "
 "Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora "
@@ -2745,11 +2753,11 @@ msgstr ""
 "`woocommerce_webhook_payload`, который формирует данные в формате Listora с "
 "`billing_email`, `total`, `id` заказа и `\"woocommerce\"`."
 
-#: includes/admin/class-credits-settings-tab.php:233
+#: includes/admin/class-credits-settings-tab.php:239
 msgid "Test it works (curl)"
 msgstr "Проверьте работоспособность (curl)"
 
-#: includes/admin/class-credits-settings-tab.php:234
+#: includes/admin/class-credits-settings-tab.php:240
 msgid ""
 "Run this from a terminal to confirm the endpoint accepts a signed request. "
 "Replace `<SECRET>` with the Webhook Secret above."
@@ -2757,7 +2765,7 @@ msgstr ""
 "Выполните это в терминале, чтобы убедиться, что конечная точка принимает "
 "подписанный запрос. Замените `<SECRET>` на указанный выше секрет веб-хука."
 
-#: includes/admin/class-credits-settings-tab.php:243
+#: includes/admin/class-credits-settings-tab.php:249
 msgid ""
 "Expected response: HTTP 200 with "
 "`{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body "
@@ -2768,43 +2776,43 @@ msgstr ""
 "Ошибки возвращают тело JSON с `code` и `message` - причины отклонения "
 "смотрите в журнале аудита (Listora → Журнал аудита)."
 
-#: includes/admin/class-credits-settings-tab.php:253
+#: includes/admin/class-credits-settings-tab.php:259
 msgid "Plans and transactions"
 msgstr "Тарифы и транзакции"
 
-#: includes/admin/class-credits-settings-tab.php:254
+#: includes/admin/class-credits-settings-tab.php:260
 msgid ""
 "Where credits are bundled into plans, and where every credit movement is "
 "recorded."
 msgstr "Здесь кредиты объединяются в тарифы и фиксируется каждое движение кредитов."
 
-#: includes/admin/class-credits-settings-tab.php:259
+#: includes/admin/class-credits-settings-tab.php:265
 msgid "Transactions"
 msgstr "Транзакции"
 
-#: includes/admin/class-credits-settings-tab.php:263
-#: includes/admin/class-credits-settings-tab.php:268
+#: includes/admin/class-credits-settings-tab.php:269
+#: includes/admin/class-credits-settings-tab.php:274
 msgid "View Transaction Log"
 msgstr "Просмотреть журнал транзакций"
 
-#: includes/admin/class-credits-settings-tab.php:265
+#: includes/admin/class-credits-settings-tab.php:271
 msgid "Per-user credit ledger with filters and CSV export."
 msgstr "Журнал кредитов по пользователям с фильтрами и экспортом в CSV."
 
-#: includes/admin/class-credits-settings-tab.php:270
+#: includes/admin/class-credits-settings-tab.php:276
 msgid "The transaction log appears here once monetization is turned on."
 msgstr "Журнал транзакций появится здесь после включения монетизации."
 
-#: includes/admin/class-credits-settings-tab.php:275
+#: includes/admin/class-credits-settings-tab.php:281
 msgid "Pricing plans"
 msgstr "Тарифные планы"
 
-#: includes/admin/class-credits-settings-tab.php:279
-#: includes/admin/class-credits-settings-tab.php:284
+#: includes/admin/class-credits-settings-tab.php:285
+#: includes/admin/class-credits-settings-tab.php:290
 msgid "Manage Pricing Plans"
 msgstr "Управление тарифными планами"
 
-#: includes/admin/class-credits-settings-tab.php:281
+#: includes/admin/class-credits-settings-tab.php:287
 msgid ""
 "Bundle credits + listing limits into named plans assigned at submission "
 "time."
@@ -2812,31 +2820,31 @@ msgstr ""
 "Объединяйте кредиты и лимиты объявлений в именованные планы, назначаемые "
 "при подаче объявления."
 
-#: includes/admin/class-credits-settings-tab.php:286
+#: includes/admin/class-credits-settings-tab.php:292
 msgid "The plans manager appears here once monetization is turned on."
 msgstr "Управление тарифными планами появится здесь после включения монетизации."
 
-#: includes/admin/class-credits-settings-tab.php:317
+#: includes/admin/class-credits-settings-tab.php:323
 msgid "Pricing"
 msgstr "Цены"
 
-#: includes/admin/class-credits-settings-tab.php:318
+#: includes/admin/class-credits-settings-tab.php:324
 msgid "Limits"
 msgstr "Лимиты"
 
-#: includes/admin/class-credits-settings-tab.php:319
+#: includes/admin/class-credits-settings-tab.php:325
 msgid "Payments"
 msgstr "Платежи"
 
-#: includes/admin/class-credits-settings-tab.php:326
+#: includes/admin/class-credits-settings-tab.php:332
 msgid "Credits settings"
 msgstr "Настройки кредитов"
 
-#: includes/admin/class-credits-settings-tab.php:374
+#: includes/admin/class-credits-settings-tab.php:380
 msgid "Listing Limits per Role"
 msgstr "Лимиты объявлений по ролям"
 
-#: includes/admin/class-credits-settings-tab.php:375
+#: includes/admin/class-credits-settings-tab.php:381
 msgid ""
 "Configure how many listings each role can submit per period. Beyond the "
 "limit, block the submission or allow overflow in exchange for credits."
@@ -2845,64 +2853,64 @@ msgstr ""
 "превышении лимита можно заблокировать подачу или разрешить превышение в "
 "обмен на кредиты."
 
-#: includes/admin/class-credits-settings-tab.php:381
+#: includes/admin/class-credits-settings-tab.php:387
 msgid "Limit period"
 msgstr "Период лимита"
 
-#: includes/admin/class-credits-settings-tab.php:384
+#: includes/admin/class-credits-settings-tab.php:390
 msgid "Limit Period"
 msgstr "Период лимита"
 
-#: includes/admin/class-credits-settings-tab.php:388
+#: includes/admin/class-credits-settings-tab.php:394
 msgid "Lifetime"
 msgstr "За всё время"
 
-#: includes/admin/class-credits-settings-tab.php:389
+#: includes/admin/class-credits-settings-tab.php:395
 msgid "count every listing a user has ever submitted."
 msgstr "учитывает каждое объявление, когда-либо поданное пользователем."
 
-#: includes/admin/class-credits-settings-tab.php:393
+#: includes/admin/class-credits-settings-tab.php:399
 msgid "Calendar month"
 msgstr "Календарный месяц"
 
-#: includes/admin/class-credits-settings-tab.php:394
+#: includes/admin/class-credits-settings-tab.php:400
 msgid "resets on the 1st of each month."
 msgstr "сбрасывается 1-го числа каждого месяца."
 
-#: includes/admin/class-credits-settings-tab.php:398
+#: includes/admin/class-credits-settings-tab.php:404
 msgid "Rolling 30 days"
 msgstr "Скользящие 30 дней"
 
-#: includes/admin/class-credits-settings-tab.php:399
+#: includes/admin/class-credits-settings-tab.php:405
 msgid "counts submissions in the last 30 days from today."
 msgstr "учитывает объявления, поданные за последние 30 дней с текущего момента."
 
-#: includes/admin/class-credits-settings-tab.php:407
+#: includes/admin/class-credits-settings-tab.php:413
 msgid "Per-role limits"
 msgstr "Лимиты по ролям"
 
-#: includes/admin/class-credits-settings-tab.php:412
+#: includes/admin/class-credits-settings-tab.php:418
 msgid "Role"
 msgstr "Роль"
 
-#: includes/admin/class-credits-settings-tab.php:414
+#: includes/admin/class-credits-settings-tab.php:420
 msgid "Listings per period"
 msgstr "Объявлений за период"
 
-#: includes/admin/class-credits-settings-tab.php:420
+#: includes/admin/class-credits-settings-tab.php:426
 msgid "No roles registered."
 msgstr "Роли не зарегистрированы."
 
-#: includes/admin/class-credits-settings-tab.php:440
+#: includes/admin/class-credits-settings-tab.php:446
 msgid "Always unlimited"
 msgstr "Всегда без ограничений"
 
-#: includes/admin/class-credits-settings-tab.php:470
-#: includes/admin/class-credits-settings-tab.php:515
+#: includes/admin/class-credits-settings-tab.php:476
+#: includes/admin/class-credits-settings-tab.php:521
 msgid "per period"
 msgstr "за период"
 
-#: includes/admin/class-credits-settings-tab.php:479
+#: includes/admin/class-credits-settings-tab.php:485
 msgid ""
 "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the "
 "number applies per period."
@@ -2910,11 +2918,11 @@ msgstr ""
 "Установите флажок «Без ограничений», чтобы снять лимит для определённой "
 "роли. В противном случае число применяется за период."
 
-#: includes/admin/class-credits-settings-tab.php:481
+#: includes/admin/class-credits-settings-tab.php:487
 msgid "When a member holds more than one role, the most generous limit wins."
 msgstr "Если у участника несколько ролей, действует наиболее щедрый лимит."
 
-#: includes/admin/class-credits-settings-tab.php:482
+#: includes/admin/class-credits-settings-tab.php:488
 msgid ""
 "A member who is both Subscriber (2) and Contributor (10) gets 10, and any "
 "role marked Unlimited makes them unlimited. For the same reason, setting a "
@@ -2926,11 +2934,11 @@ msgstr ""
 "полностью. По той же причине значение 0 для роли не остановит участника, у "
 "которого есть другая роль из этого списка. У администраторов лимита нет."
 
-#: includes/admin/class-credits-settings-tab.php:489
+#: includes/admin/class-credits-settings-tab.php:495
 msgid "Default limit"
 msgstr "Лимит по умолчанию"
 
-#: includes/admin/class-credits-settings-tab.php:516
+#: includes/admin/class-credits-settings-tab.php:522
 msgid ""
 "Applied to a member whose roles are all absent from the table above - for "
 "example roles added by another plugin. A member with one listed role and "
@@ -2942,45 +2950,45 @@ msgstr ""
 "роль из таблицы и одна вне её, используется число для роли из таблицы, а не "
 "это значение по умолчанию. Отметьте «Без ограничений», чтобы снять лимит."
 
-#: includes/admin/class-credits-settings-tab.php:521
+#: includes/admin/class-credits-settings-tab.php:527
 msgid "Beyond-limit behavior"
 msgstr "Поведение при превышении лимита"
 
-#: includes/admin/class-credits-settings-tab.php:524
+#: includes/admin/class-credits-settings-tab.php:530
 msgid "Beyond Limit Behavior"
 msgstr "Поведение при превышении лимита"
 
-#: includes/admin/class-credits-settings-tab.php:535
+#: includes/admin/class-credits-settings-tab.php:541
 msgid "Block submission"
 msgstr "Блокировать подачу"
 
-#: includes/admin/class-credits-settings-tab.php:536
+#: includes/admin/class-credits-settings-tab.php:542
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr "показывать сообщение «Вы достигли своего лимита» и останавливать подачу."
 
-#: includes/admin/class-credits-settings-tab.php:547
+#: includes/admin/class-credits-settings-tab.php:553
 msgid "Allow with credit cost"
 msgstr "Разрешить за кредиты"
 
-#: includes/admin/class-credits-settings-tab.php:548
+#: includes/admin/class-credits-settings-tab.php:554
 msgid "user pays the credit cost below for each additional listing."
 msgstr ""
 "пользователь платит указанную ниже стоимость в кредитах за каждое "
 "дополнительное объявление."
 
-#: includes/admin/class-credits-settings-tab.php:557
+#: includes/admin/class-credits-settings-tab.php:563
 msgid "Overflow cost"
 msgstr "Стоимость превышения"
 
-#: includes/admin/class-credits-settings-tab.php:560
+#: includes/admin/class-credits-settings-tab.php:566
 msgid "Off"
 msgstr "Выкл."
 
-#: includes/admin/class-credits-settings-tab.php:560
+#: includes/admin/class-credits-settings-tab.php:566
 msgid "credits per extra listing"
 msgstr "кредитов за дополнительное объявление"
 
-#: includes/admin/class-credits-settings-tab.php:561
+#: includes/admin/class-credits-settings-tab.php:567
 msgid ""
 "Charged when a user submits beyond their role limit. Tick Off to disable "
 "the overflow path (the limit becomes a hard stop)."
@@ -3194,7 +3202,7 @@ msgstr "Эл. почта получателя"
 
 #: includes/admin/class-email-log-page.php:184
 #: includes/admin/class-leads-page.php:304
-#: includes/admin/class-settings-page.php:1544
+#: includes/admin/class-settings-page.php:1546
 #: includes/class-template-helpers.php:603
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
@@ -3551,7 +3559,7 @@ msgid "SEO & Meta"
 msgstr "SEO и метаданные"
 
 #: includes/admin/class-features-settings-tab.php:133
-#: includes/admin/class-settings-page.php:787
+#: includes/admin/class-settings-page.php:786
 msgid "Settings saved."
 msgstr "Настройки сохранены."
 
@@ -3559,7 +3567,7 @@ msgstr "Настройки сохранены."
 #: includes/admin/class-pro-promotion.php:374
 #: includes/admin/class-pro-promotion.php:875
 #: includes/admin/class-pro-promotion.php:914
-#: includes/admin/class-settings-page.php:760
+#: includes/admin/class-settings-page.php:759
 #: includes/class-template-helpers.php:1156
 #: includes/class-template-helpers.php:1193
 msgid "Pro"
@@ -3574,12 +3582,12 @@ msgid "Disabled"
 msgstr "Отключено"
 
 #: includes/admin/class-features-settings-tab.php:222
-#: includes/admin/class-settings-page.php:862 includes/class-assets.php:807
+#: includes/admin/class-settings-page.php:861 includes/class-assets.php:807
 msgid "Reset this tab"
 msgstr "Сбросить эту вкладку"
 
 #: includes/admin/class-features-settings-tab.php:226
-#: includes/admin/class-settings-page.php:866
+#: includes/admin/class-settings-page.php:865
 #: templates/blocks/user-dashboard/tab-profile.php:321
 msgid "Save Changes"
 msgstr "Сохранить изменения"
@@ -3797,7 +3805,7 @@ msgstr ""
 "чтобы зарегистрировать его заново."
 
 #: includes/admin/class-health-check.php:447
-#: includes/admin/class-settings-page.php:475
+#: includes/admin/class-settings-page.php:474
 #: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
@@ -4139,7 +4147,7 @@ msgstr "Ответить"
 #: includes/admin/class-leads-page.php:255
 #: includes/admin/class-setup-wizard.php:787 includes/class-assets.php:413
 #: templates/blocks/user-dashboard/overview-recent.php:83
-#: templates/blocks/user-dashboard/tab-listings.php:498
+#: templates/blocks/user-dashboard/tab-listings.php:505
 msgid "View"
 msgstr "Просмотр"
 
@@ -5856,12 +5864,12 @@ msgstr "Выбрать"
 #: includes/core/class-listing-type-defaults.php:1786
 #: includes/schema/class-schema-generator.php:345
 #: templates/blocks/listing-detail/tabs.php:114
-#: templates/blocks/user-dashboard/tab-listings.php:482
+#: templates/blocks/user-dashboard/tab-listings.php:489
 msgid "Services"
 msgstr "Услуги"
 
 #: includes/admin/class-services-metabox.php:123
-#: templates/blocks/user-dashboard/tab-listings.php:281
+#: templates/blocks/user-dashboard/tab-listings.php:288
 #. translators: %d: number of services on this listing.
 #, php-format
 msgid "%d service"
@@ -5887,7 +5895,7 @@ msgstr "Услуг пока нет. Добавьте первую ниже, чт
 #: includes/admin/class-services-metabox.php:144
 #: includes/admin/class-services-metabox.php:204
 #: includes/admin/class-services-metabox.php:282
-#: templates/blocks/user-dashboard/tab-listings.php:603
+#: templates/blocks/user-dashboard/tab-listings.php:610
 msgid "Photo"
 msgstr "Фото"
 
@@ -5909,7 +5917,7 @@ msgstr "Название"
 #: includes/core/class-listing-type-defaults.php:1458
 #: includes/core/class-listing-type-defaults.php:1678
 #: includes/import-export/class-directorist-migrator.php:249
-#: templates/blocks/user-dashboard/tab-listings.php:623
+#: templates/blocks/user-dashboard/tab-listings.php:630
 msgid "Price"
 msgstr "Цена"
 
@@ -5998,7 +6006,7 @@ msgid "Remove"
 msgstr "Удалить"
 
 #: includes/admin/class-services-metabox.php:420
-#: templates/blocks/user-dashboard/tab-listings.php:629
+#: templates/blocks/user-dashboard/tab-listings.php:636
 msgid "Fixed"
 msgstr "Фиксированная"
 
@@ -6007,14 +6015,14 @@ msgid "Starting from"
 msgstr "От"
 
 #: includes/admin/class-services-metabox.php:422
-#: templates/blocks/user-dashboard/tab-listings.php:631
+#: templates/blocks/user-dashboard/tab-listings.php:638
 msgid "Hourly"
 msgstr "Почасовая"
 
 #: includes/admin/class-services-metabox.php:423 includes/class-assets.php:435
 #: includes/class-template-helpers.php:1669
 #: includes/class-template-helpers.php:3038
-#: templates/blocks/user-dashboard/tab-listings.php:632
+#: templates/blocks/user-dashboard/tab-listings.php:639
 msgid "Free"
 msgstr "Бесплатно"
 
@@ -6047,15 +6055,15 @@ msgstr ""
 "URL тайлов карты не сохранён: замените YOUR_KEY на ключ от вашего "
 "провайдера тайлов."
 
-#: includes/admin/class-settings-page.php:478
+#: includes/admin/class-settings-page.php:477
 msgid "General"
 msgstr "Общие"
 
-#: includes/admin/class-settings-page.php:480
+#: includes/admin/class-settings-page.php:479
 msgid "Listings per page, pages, currency and how long listings stay live."
 msgstr "Объявлений на странице, страницы, валюта и срок публикации объявлений."
 
-#: includes/admin/class-settings-page.php:485
+#: includes/admin/class-settings-page.php:484
 msgid ""
 "Turn whole features on or off. A feature that is off disappears from the "
 "site."
@@ -6063,89 +6071,89 @@ msgstr ""
 "Включайте и отключайте функции целиком. Отключённая функция исчезает с "
 "сайта."
 
-#: includes/admin/class-settings-page.php:488
+#: includes/admin/class-settings-page.php:487
 msgid "Submissions"
 msgstr "Подача объявлений"
 
-#: includes/admin/class-settings-page.php:490
+#: includes/admin/class-settings-page.php:489
 msgid "How members add listings, and what needs your approval."
 msgstr "Как участники добавляют объявления и что требует вашего одобрения."
 
-#: includes/admin/class-settings-page.php:495
+#: includes/admin/class-settings-page.php:494
 msgid "Who can review, what needs approval, and owner replies."
 msgstr ""
 "Кто может оставлять отзывы, что требует одобрения и как работают ответы "
 "владельцев."
 
-#: includes/admin/class-settings-page.php:498
+#: includes/admin/class-settings-page.php:497
 msgid "Maps"
 msgstr "Карты"
 
-#: includes/admin/class-settings-page.php:500
+#: includes/admin/class-settings-page.php:499
 msgid "The map provider and where maps start."
 msgstr "Провайдер карт и начальная точка карт."
 
-#: includes/admin/class-settings-page.php:508
+#: includes/admin/class-settings-page.php:507
 #: includes/class-template-helpers.php:488
 #: templates/blocks/user-dashboard/nav.php:188
 msgid "Credits"
 msgstr "Кредиты"
 
-#: includes/admin/class-settings-page.php:510
+#: includes/admin/class-settings-page.php:509
 msgid "What listings cost, limits per member, and how members pay."
 msgstr "Стоимость объявлений, лимиты на участника и способы оплаты."
 
-#: includes/admin/class-settings-page.php:515
+#: includes/admin/class-settings-page.php:514
 msgid "Communication"
 msgstr "Коммуникации"
 
-#: includes/admin/class-settings-page.php:518
+#: includes/admin/class-settings-page.php:517
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: includes/admin/class-settings-page.php:520
+#: includes/admin/class-settings-page.php:519
 msgid "Which emails go out, to whom, and what they say."
 msgstr "Какие письма отправляются, кому и что в них написано."
 
-#: includes/admin/class-settings-page.php:525
-#: includes/admin/class-settings-page.php:543
+#: includes/admin/class-settings-page.php:524
+#: includes/admin/class-settings-page.php:542
 #: includes/core/class-listing-type-defaults.php:1437
 msgid "Advanced"
 msgstr "Дополнительно"
 
-#: includes/admin/class-settings-page.php:530
+#: includes/admin/class-settings-page.php:529
 msgid "Plugins Listora works with, and the ones connected now."
 msgstr "Плагины, с которыми работает Listora, и подключённые сейчас."
 
-#: includes/admin/class-settings-page.php:533
+#: includes/admin/class-settings-page.php:532
 msgid "Import / Export"
 msgstr "Импорт / экспорт"
 
-#: includes/admin/class-settings-page.php:535
+#: includes/admin/class-settings-page.php:534
 msgid "Bring listings in, take them out, and move settings between sites."
 msgstr ""
 "Импортируйте объявления, экспортируйте их и переносите настройки между "
 "сайтами."
 
-#: includes/admin/class-settings-page.php:538
+#: includes/admin/class-settings-page.php:537
 msgid "Migration"
 msgstr "Миграция"
 
-#: includes/admin/class-settings-page.php:540
+#: includes/admin/class-settings-page.php:539
 msgid "Import listings from other directory plugins."
 msgstr "Импортируйте объявления из других плагинов каталогов."
 
-#: includes/admin/class-settings-page.php:545
+#: includes/admin/class-settings-page.php:544
 msgid "Setup wizard, mobile app, cache, maintenance and data."
 msgstr "Мастер настройки, мобильное приложение, кэш, обслуживание и данные."
 
-#: includes/admin/class-settings-page.php:683
+#: includes/admin/class-settings-page.php:682
 #. translators: %s: product name
 #, php-format
 msgid "%s Settings"
 msgstr "Настройки %s"
 
-#: includes/admin/class-settings-page.php:683
+#: includes/admin/class-settings-page.php:682
 #. translators: %s: product name
 msgid ""
 "You do not have permission to access this page. Ask a site administrator to "
@@ -6154,21 +6162,21 @@ msgstr ""
 "У вас нет прав доступа к этой странице. Попросите администратора сайта "
 "предоставить вам право «manage_listora_settings»."
 
-#: includes/admin/class-settings-page.php:719
+#: includes/admin/class-settings-page.php:718
 msgid "How your directory works, grouped by task."
 msgstr "Как работает ваш каталог, сгруппировано по задачам."
 
-#: includes/admin/class-settings-page.php:725
+#: includes/admin/class-settings-page.php:724
 msgid "Settings sections"
 msgstr "Разделы настроек"
 
-#: includes/admin/class-settings-page.php:807
+#: includes/admin/class-settings-page.php:806
 msgid "This tab was reset to its defaults. Other tabs kept their settings."
 msgstr ""
 "Эта вкладка сброшена к значениям по умолчанию. Остальные вкладки сохранили "
 "свои настройки."
 
-#: includes/admin/class-settings-page.php:818
+#: includes/admin/class-settings-page.php:817
 msgid ""
 "Search index rebuild scheduled. It runs in the background and may take a "
 "few minutes on large directories."
@@ -6176,15 +6184,15 @@ msgstr ""
 "Перестроение поискового индекса запланировано. Оно выполняется в фоновом "
 "режиме и на больших каталогах может занять несколько минут."
 
-#: includes/admin/class-settings-page.php:844
+#: includes/admin/class-settings-page.php:843
 msgid "Documentation"
 msgstr "Документация"
 
-#: includes/admin/class-settings-page.php:955
+#: includes/admin/class-settings-page.php:954
 msgid "Basics"
 msgstr "Основные настройки"
 
-#: includes/admin/class-settings-page.php:956
+#: includes/admin/class-settings-page.php:955
 msgid ""
 "Core directory configuration - how listings are paginated, accessed by URL, "
 "priced, and measured."
@@ -6193,21 +6201,21 @@ msgstr ""
 "ним обращаются по URL, как назначается цена и в каких единицах измеряется "
 "расстояние."
 
-#: includes/admin/class-settings-page.php:961
+#: includes/admin/class-settings-page.php:960
 msgid "Listings per page"
 msgstr "Объявлений на странице"
 
-#: includes/admin/class-settings-page.php:964
+#: includes/admin/class-settings-page.php:963
 msgid "Number of listings shown per page in archive, search, and grid views."
 msgstr ""
 "Количество объявлений, отображаемых на одной странице в архиве, результатах "
 "поиска и в виде сетки."
 
-#: includes/admin/class-settings-page.php:977
+#: includes/admin/class-settings-page.php:976
 msgid "Listing URL slug"
 msgstr "URL-ярлык объявления"
 
-#: includes/admin/class-settings-page.php:980
+#: includes/admin/class-settings-page.php:979
 msgid ""
 "Single listing URL segment (e.g. /listing/{slug}/). Changing this "
 "re-flushes rewrite rules."
@@ -6215,19 +6223,19 @@ msgstr ""
 "Сегмент URL отдельного объявления (например, /listing/{slug}/). Изменение "
 "этого параметра приведёт к обновлению правил перезаписи URL."
 
-#: includes/admin/class-settings-page.php:984
+#: includes/admin/class-settings-page.php:983
 #: includes/admin/class-setup-wizard.php:569
 #: includes/class-template-helpers.php:611
 #: includes/import-export/class-geodirectory-migrator.php:301
 msgid "Country"
 msgstr "Страна"
 
-#: includes/admin/class-settings-page.php:986
+#: includes/admin/class-settings-page.php:985
 #: includes/admin/class-setup-wizard.php:571
 msgid "e.g., United States"
 msgstr "например, США"
 
-#: includes/admin/class-settings-page.php:987
+#: includes/admin/class-settings-page.php:986
 msgid ""
 "Shared with the mobile app to say where your directory is based; it does "
 "not change the website. Leave blank for a worldwide directory. Where maps "
@@ -6237,19 +6245,19 @@ msgstr ""
 "на сам сайт не влияет. Оставьте пустым для мирового каталога. Начальная "
 "точка карт задаётся в разделе «Карты»."
 
-#: includes/admin/class-settings-page.php:991
+#: includes/admin/class-settings-page.php:990
 #: includes/admin/class-setup-wizard.php:575
 #: includes/import-export/class-geodirectory-migrator.php:289
 #: includes/submission-field-renderer.php:402
 msgid "City"
 msgstr "Город"
 
-#: includes/admin/class-settings-page.php:993
+#: includes/admin/class-settings-page.php:992
 #: includes/admin/class-setup-wizard.php:577
 msgid "e.g., New York"
 msgstr "например, Нью-Йорк"
 
-#: includes/admin/class-settings-page.php:994
+#: includes/admin/class-settings-page.php:993
 msgid ""
 "Optional. Shared with the mobile app, like Country; it does not change the "
 "website."
@@ -6257,23 +6265,23 @@ msgstr ""
 "Необязательно. Передаётся мобильному приложению, как и «Страна»; на сам "
 "сайт не влияет."
 
-#: includes/admin/class-settings-page.php:998
+#: includes/admin/class-settings-page.php:997
 msgid "Currency"
 msgstr "Валюта"
 
-#: includes/admin/class-settings-page.php:1007
+#: includes/admin/class-settings-page.php:1006
 msgid "Currency symbol position"
 msgstr "Положение символа валюты"
 
-#: includes/admin/class-settings-page.php:1009
+#: includes/admin/class-settings-page.php:1008
 msgid "Symbol before the amount"
 msgstr "Символ перед суммой"
 
-#: includes/admin/class-settings-page.php:1010
+#: includes/admin/class-settings-page.php:1009
 msgid "Symbol after the amount"
 msgstr "Символ после суммы"
 
-#: includes/admin/class-settings-page.php:1012
+#: includes/admin/class-settings-page.php:1011
 msgid ""
 "Symbol shown alongside prices and pricing ranges on listing cards and "
 "detail pages. After puts it behind the figure, as 15,000₩."
@@ -6282,28 +6290,28 @@ msgstr ""
 "и страницах объявлений. Вариант «после» ставит его за суммой, например "
 "15,000₩."
 
-#: includes/admin/class-settings-page.php:1016
-#: includes/admin/class-settings-page.php:1019
+#: includes/admin/class-settings-page.php:1015
+#: includes/admin/class-settings-page.php:1018
 msgid "Distance unit"
 msgstr "Единица измерения расстояния"
 
-#: includes/admin/class-settings-page.php:1021
+#: includes/admin/class-settings-page.php:1020
 msgid "Kilometers (km)"
 msgstr "Километры (км)"
 
-#: includes/admin/class-settings-page.php:1022
+#: includes/admin/class-settings-page.php:1021
 msgid "Miles (mi)"
 msgstr "Мили (mi)"
 
-#: includes/admin/class-settings-page.php:1025
+#: includes/admin/class-settings-page.php:1024
 msgid "Used for the distance shown on listing cards and search results."
 msgstr "Используется для расстояния на карточках объявлений и в результатах поиска."
 
-#: includes/admin/class-settings-page.php:1029
+#: includes/admin/class-settings-page.php:1028
 msgid "Near me radius"
 msgstr "Радиус «Рядом со мной»"
 
-#: includes/admin/class-settings-page.php:1032
+#: includes/admin/class-settings-page.php:1031
 msgid ""
 "How far \"Near me\" searches at first, in the distance unit above. Visitors "
 "can change it next to the search bar."
@@ -6311,11 +6319,11 @@ msgstr ""
 "Радиус поиска «Рядом со мной» по умолчанию, в единицах расстояния выше. "
 "Посетители могут изменить его рядом со строкой поиска."
 
-#: includes/admin/class-settings-page.php:1045
+#: includes/admin/class-settings-page.php:1044
 msgid "Listing Lifecycle"
 msgstr "Срок жизни объявлений"
 
-#: includes/admin/class-settings-page.php:1046
+#: includes/admin/class-settings-page.php:1045
 msgid ""
 "How long listings stay active and whether business owners can claim "
 "existing entries."
@@ -6323,16 +6331,16 @@ msgstr ""
 "Как долго объявления остаются активными и могут ли владельцы бизнеса "
 "подавать заявку на владение существующими записями."
 
-#: includes/admin/class-settings-page.php:1051
-#: includes/admin/class-settings-page.php:1054
+#: includes/admin/class-settings-page.php:1050
+#: includes/admin/class-settings-page.php:1053
 msgid "Listing expiration"
 msgstr "Срок действия объявления"
 
-#: includes/admin/class-settings-page.php:1058
+#: includes/admin/class-settings-page.php:1057
 msgid "Enable automatic listing expiration"
 msgstr "Включить автоматическое истечение срока объявлений"
 
-#: includes/admin/class-settings-page.php:1061
+#: includes/admin/class-settings-page.php:1060
 msgid ""
 "Off by default: most directories keep listings until they are removed. When "
 "on, listings unpublish after their plan, type or default period, with "
@@ -6345,7 +6353,7 @@ msgstr ""
 "отправляются письма-напоминания. События и сроки вакансий в любом случае "
 "завершаются в свою дату."
 
-#: includes/admin/class-settings-page.php:1076
+#: includes/admin/class-settings-page.php:1075
 #. translators: %s: feature name, e.g. "Pricing Plans"
 #, php-format
 msgid ""
@@ -6355,15 +6363,15 @@ msgstr ""
 "Срок действия включён, пока активна функция %s, поэтому платные объявления "
 "действуют в течение срока своего тарифа и могут быть продлены."
 
-#: includes/admin/class-settings-page.php:1083
+#: includes/admin/class-settings-page.php:1082
 msgid "Default expiration"
 msgstr "Срок действия по умолчанию"
 
-#: includes/admin/class-settings-page.php:1085
+#: includes/admin/class-settings-page.php:1084
 msgid "Never expires"
 msgstr "Бессрочно"
 
-#: includes/admin/class-settings-page.php:1086
+#: includes/admin/class-settings-page.php:1085
 msgid ""
 "Days before a new listing expires, or tick Never expires for lifetime "
 "listings (the directory default). Plans (Pro) override this per plan."
@@ -6372,15 +6380,15 @@ msgstr ""
 "«Бессрочно» для объявлений без ограничения срока (значение по умолчанию для "
 "каталога). Тарифы (Pro) переопределяют это значение для каждого тарифа."
 
-#: includes/admin/class-settings-page.php:1090
+#: includes/admin/class-settings-page.php:1089
 msgid "Renewal window"
 msgstr "Период продления"
 
-#: includes/admin/class-settings-page.php:1093
+#: includes/admin/class-settings-page.php:1092
 msgid "days before expiry"
 msgstr "дней до истечения срока"
 
-#: includes/admin/class-settings-page.php:1094
+#: includes/admin/class-settings-page.php:1093
 msgid ""
 "How many days before expiry users can start renewing. Already-expired "
 "listings can always renew."
@@ -6388,15 +6396,15 @@ msgstr ""
 "За сколько дней до истечения срока пользователи могут начать продление. Уже "
 "истёкшие объявления всегда можно продлить."
 
-#: includes/admin/class-settings-page.php:1098
+#: includes/admin/class-settings-page.php:1097
 msgid "Renewal duration"
 msgstr "Длительность продления"
 
-#: includes/admin/class-settings-page.php:1100
+#: includes/admin/class-settings-page.php:1099
 msgid "Same as listing expiration"
 msgstr "Как срок действия объявления"
 
-#: includes/admin/class-settings-page.php:1101
+#: includes/admin/class-settings-page.php:1100
 msgid ""
 "Default extension applied when a listing is renewed. Tick the box to reuse "
 "the standard listing expiration period. Pricing plans (Pro) override this "
@@ -6406,11 +6414,11 @@ msgstr ""
 "чтобы использовать стандартный срок действия объявления. Тарифные планы "
 "(Pro) переопределяют его для каждого плана."
 
-#: includes/admin/class-settings-page.php:1105
+#: includes/admin/class-settings-page.php:1106
 msgid "Renewal cost"
 msgstr "Стоимость продления"
 
-#: includes/admin/class-settings-page.php:1109
+#: includes/admin/class-settings-page.php:1110
 msgid ""
 "Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) "
 "override this per plan."
@@ -6419,30 +6427,30 @@ msgstr ""
 "продления. Тарифные планы (Pro) переопределяют это значение для каждого "
 "плана."
 
-#: includes/admin/class-settings-page.php:1132
+#: includes/admin/class-settings-page.php:1134
 msgid "Button"
 msgstr "Кнопка"
 
-#: includes/admin/class-settings-page.php:1133
+#: includes/admin/class-settings-page.php:1135
 msgid "Member dashboard"
 msgstr "Панель участника"
 
-#: includes/admin/class-settings-page.php:1133
+#: includes/admin/class-settings-page.php:1135
 #: includes/class-template-helpers.php:484
 #: templates/blocks/user-dashboard/nav.php:141
 msgid "My Listings"
 msgstr "Мои объявления"
 
-#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1136
 msgid "Admin menu"
 msgstr "Меню администратора"
 
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1139
 #. translators: %s: listing title
 msgid "Emails"
 msgstr "Письма"
 
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1139
 #: includes/rest/class-dashboard-controller.php:991
 #: includes/workflow/class-suite-notifications.php:62
 #. translators: %s: listing title
@@ -6450,11 +6458,11 @@ msgstr "Письма"
 msgid "Your listing \"%s\" was approved"
 msgstr "Ваше объявление \"%s\" одобрено"
 
-#: includes/admin/class-settings-page.php:1145
+#: includes/admin/class-settings-page.php:1147
 msgid "What you call listings"
 msgstr "Как вы называете объявления"
 
-#: includes/admin/class-settings-page.php:1146
+#: includes/admin/class-settings-page.php:1148
 msgid ""
 "Use the word your visitors use: Businesses, Jobs, Properties, Places. Only "
 "the words change: page addresses and saved links stay the same."
@@ -6463,19 +6471,19 @@ msgstr ""
 "объекты, места. Меняются только слова: адреса страниц и сохранённые ссылки "
 "остаются прежними."
 
-#: includes/admin/class-settings-page.php:1151
+#: includes/admin/class-settings-page.php:1153
 msgid "One"
 msgstr "Один"
 
-#: includes/admin/class-settings-page.php:1154
+#: includes/admin/class-settings-page.php:1156
 msgid "The word for one, as in \"Add Listing\"."
 msgstr "Слово для одного элемента, как в «Добавить объявление»."
 
-#: includes/admin/class-settings-page.php:1158
+#: includes/admin/class-settings-page.php:1160
 msgid "Many"
 msgstr "Множественное число"
 
-#: includes/admin/class-settings-page.php:1164
+#: includes/admin/class-settings-page.php:1166
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
 #, php-format
 msgid ""
@@ -6485,19 +6493,19 @@ msgstr ""
 "Значения по умолчанию: %1$s / %2$s. Очистите оба поля, чтобы вернуться. На "
 "переведённом сайте меняется только текст, который всё ещё на английском."
 
-#: includes/admin/class-settings-page.php:1170
+#: includes/admin/class-settings-page.php:1172
 msgid "Where it changes"
 msgstr "Где это меняется"
 
-#: includes/admin/class-settings-page.php:1177
+#: includes/admin/class-settings-page.php:1179
 msgid "Shown with your saved words. Save to see a change here."
 msgstr "Показано с сохранёнными словами. Сохраните, чтобы увидеть изменение здесь."
 
-#: includes/admin/class-settings-page.php:1207
+#: includes/admin/class-settings-page.php:1209
 msgid "Submission Rules"
 msgstr "Правила подачи объявлений"
 
-#: includes/admin/class-settings-page.php:1208
+#: includes/admin/class-settings-page.php:1210
 msgid ""
 "Who can submit listings, how they are moderated, and the limits and "
 "protections that apply to each submission."
@@ -6505,28 +6513,28 @@ msgstr ""
 "Кто может подавать объявления, как они модерируются, а также ограничения и "
 "меры защиты, применяемые к каждой заявке."
 
-#: includes/admin/class-settings-page.php:1213
-#: includes/admin/class-settings-page.php:1216
+#: includes/admin/class-settings-page.php:1215
+#: includes/admin/class-settings-page.php:1218
 msgid "Who can add listings"
 msgstr "Кто может добавлять объявления"
 
-#: includes/admin/class-settings-page.php:1220
+#: includes/admin/class-settings-page.php:1222
 msgid "Any logged-in member"
 msgstr "Любой вошедший участник"
 
-#: includes/admin/class-settings-page.php:1221
+#: includes/admin/class-settings-page.php:1223
 msgid "whatever their role, including roles added by other plugins."
 msgstr "независимо от роли, в том числе ролей, добавленных другими плагинами."
 
-#: includes/admin/class-settings-page.php:1225
+#: includes/admin/class-settings-page.php:1227
 msgid "Only these roles"
 msgstr "Только эти роли"
 
-#: includes/admin/class-settings-page.php:1234
+#: includes/admin/class-settings-page.php:1236
 msgid "always"
 msgstr "всегда"
 
-#: includes/admin/class-settings-page.php:1238
+#: includes/admin/class-settings-page.php:1240
 msgid ""
 "The ticked roles apply when \"Only these roles\" is selected. They can add "
 "listings and upload photos; a role from another plugin that you leave out "
@@ -6539,53 +6547,53 @@ msgstr ""
 "Количество объявлений, которое может добавить каждая роль, задаётся в "
 "разделе «Кредиты» > «Лимиты»."
 
-#: includes/admin/class-settings-page.php:1250
+#: includes/admin/class-settings-page.php:1252
 msgid "Require admin approval"
 msgstr "Требовать одобрения администратора"
 
-#: includes/admin/class-settings-page.php:1251
+#: includes/admin/class-settings-page.php:1253
 msgid "new submissions stay in Pending until reviewed."
 msgstr "новые заявки остаются в статусе «На рассмотрении» до проверки."
 
-#: includes/admin/class-settings-page.php:1255
-#: includes/admin/class-settings-page.php:1411
+#: includes/admin/class-settings-page.php:1257
+#: includes/admin/class-settings-page.php:1413
 #: includes/admin/class-type-editor.php:694
 msgid "Auto-approve"
 msgstr "Автоматическое одобрение"
 
-#: includes/admin/class-settings-page.php:1256
+#: includes/admin/class-settings-page.php:1258
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
 "объявления публикуются сразу. Используйте вместе с CAPTCHA, чтобы снизить "
 "количество спама."
 
-#: includes/admin/class-settings-page.php:1263
-#: includes/admin/class-settings-page.php:1266
+#: includes/admin/class-settings-page.php:1265
+#: includes/admin/class-settings-page.php:1268
 msgid "Submission form style"
 msgstr "Стиль формы подачи"
 
-#: includes/admin/class-settings-page.php:1270
+#: includes/admin/class-settings-page.php:1272
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr "Пошаговый мастер"
 
-#: includes/admin/class-settings-page.php:1271
+#: includes/admin/class-settings-page.php:1273
 msgid "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
 "пошаговое заполнение с индикатором прогресса. Лучше всего подходит, когда в "
 "типах объявлений много полей."
 
-#: includes/admin/class-settings-page.php:1275
+#: includes/admin/class-settings-page.php:1277
 msgid "Single page form"
 msgstr "Форма на одной странице"
 
-#: includes/admin/class-settings-page.php:1276
+#: includes/admin/class-settings-page.php:1278
 msgid "every field on one page. Fastest for short forms and returning submitters."
 msgstr ""
 "все поля на одной странице. Самый быстрый вариант для коротких форм и для "
 "постоянных авторов."
 
-#: includes/admin/class-settings-page.php:1280
+#: includes/admin/class-settings-page.php:1282
 msgid ""
 "A Listing Submission block whose author explicitly chose a layout in the "
 "editor keeps that choice."
@@ -6593,7 +6601,7 @@ msgstr ""
 "Блок подачи объявления, для которого автор явно выбрал макет в редакторе, "
 "сохраняет этот выбор."
 
-#: includes/admin/class-settings-page.php:1292
+#: includes/admin/class-settings-page.php:1294
 msgid ""
 "This applies to the standalone Add Listing page. Adding or editing from "
 "inside the member dashboard always uses the single page form, because "
@@ -6604,11 +6612,11 @@ msgstr ""
 "странице, так как участник, который уже находится в панели управления, "
 "знаком с сайтом."
 
-#: includes/admin/class-settings-page.php:1299
+#: includes/admin/class-settings-page.php:1301
 msgid "Max file size"
 msgstr "Максимальный размер файла"
 
-#: includes/admin/class-settings-page.php:1306
+#: includes/admin/class-settings-page.php:1308
 msgid ""
 "Set by your server (upload_max_filesize and post_max_size). WordPress "
 "scales large photos down after upload. Ask your host to raise it if members "
@@ -6618,40 +6626,40 @@ msgstr ""
 "уменьшает большие фото после загрузки. Если участникам нужны файлы большего "
 "размера, попросите хостинг-провайдера увеличить лимит."
 
-#: includes/admin/class-settings-page.php:1310
+#: includes/admin/class-settings-page.php:1312
 msgid "Max gallery images"
 msgstr "Максимум изображений в галерее"
 
-#: includes/admin/class-settings-page.php:1313
+#: includes/admin/class-settings-page.php:1315
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 "Максимальное количество изображений галереи, которое пользователь может "
 "прикрепить к одному объявлению."
 
-#: includes/admin/class-settings-page.php:1317
+#: includes/admin/class-settings-page.php:1319
 msgid "CAPTCHA provider"
 msgstr "Провайдер CAPTCHA"
 
-#: includes/admin/class-settings-page.php:1320
+#: includes/admin/class-settings-page.php:1322
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:257
 #: src/shared/components/TypographyControl.js:37
 msgid "None"
 msgstr "Нет"
 
-#: includes/admin/class-settings-page.php:1321
+#: includes/admin/class-settings-page.php:1323
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr "Google reCAPTCHA v2 (флажок)"
 
-#: includes/admin/class-settings-page.php:1322
+#: includes/admin/class-settings-page.php:1324
 msgid "Google reCAPTCHA v3"
 msgstr "Google reCAPTCHA v3"
 
-#: includes/admin/class-settings-page.php:1323
+#: includes/admin/class-settings-page.php:1325
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/admin/class-settings-page.php:1325
+#: includes/admin/class-settings-page.php:1327
 msgid ""
 "Protects submission and review forms from spam. Requires a site key and "
 "secret from the selected provider."
@@ -6659,25 +6667,25 @@ msgstr ""
 "Защищает формы подачи объявлений и отзывов от спама. Требует ключ сайта и "
 "секретный ключ от выбранного провайдера."
 
-#: includes/admin/class-settings-page.php:1330
+#: includes/admin/class-settings-page.php:1332
 msgid "CAPTCHA site key"
 msgstr "Ключ сайта CAPTCHA"
 
-#: includes/admin/class-settings-page.php:1333
+#: includes/admin/class-settings-page.php:1335
 msgid "Public site key from your CAPTCHA provider dashboard."
 msgstr "Публичный ключ сайта из панели управления вашего провайдера CAPTCHA."
 
-#: includes/admin/class-settings-page.php:1337
+#: includes/admin/class-settings-page.php:1339
 msgid "CAPTCHA secret key"
 msgstr "Секретный ключ CAPTCHA"
 
-#: includes/admin/class-settings-page.php:1340
+#: includes/admin/class-settings-page.php:1342
 msgid "Private secret key used for server-side verification. Never share publicly."
 msgstr ""
 "Закрытый секретный ключ для проверки на стороне сервера. Никогда не "
 "публикуйте его."
 
-#: includes/admin/class-settings-page.php:1346
+#: includes/admin/class-settings-page.php:1348
 msgid ""
 "CAPTCHA is off: a provider is selected, but it needs both the site key and "
 "the secret key. Forms are not protected until both are saved."
@@ -6685,7 +6693,7 @@ msgstr ""
 "CAPTCHA отключена: провайдер выбран, но для работы нужны оба ключа: ключ "
 "сайта и секретный ключ. Формы не защищены, пока оба не сохранены."
 
-#: includes/admin/class-settings-page.php:1356
+#: includes/admin/class-settings-page.php:1358
 #: includes/core/class-field-registry.php:184
 #: includes/core/class-listing-type-defaults.php:161
 #: includes/core/class-listing-type-defaults.php:394
@@ -6695,7 +6703,7 @@ msgstr ""
 msgid "Social Links"
 msgstr "Ссылки на соцсети"
 
-#: includes/admin/class-settings-page.php:1357
+#: includes/admin/class-settings-page.php:1359
 msgid ""
 "Which platforms the Social Links field offers. Unticking one hides it on "
 "the submission form, the listing sidebar, the dashboard profile tab and the "
@@ -6706,15 +6714,15 @@ msgstr ""
 "профиля панели управления и в структурированных данных. Ссылки, которые "
 "участники уже сохранили, не удаляются, но не отображаются."
 
-#: includes/admin/class-settings-page.php:1362
+#: includes/admin/class-settings-page.php:1364
 msgid "Platforms"
 msgstr "Платформы"
 
-#: includes/admin/class-settings-page.php:1365
+#: includes/admin/class-settings-page.php:1367
 msgid "Platforms offered on the Social Links field"
 msgstr "Платформы, предлагаемые в поле «Ссылки на соцсети»"
 
-#: includes/admin/class-settings-page.php:1384
+#: includes/admin/class-settings-page.php:1386
 msgid ""
 "The profiles members can link from their listing. Leave them all ticked to "
 "offer every one."
@@ -6722,7 +6730,7 @@ msgstr ""
 "Профили, на которые участники могут ссылаться из своего объявления. "
 "Оставьте все отмеченными, чтобы предлагать каждую платформу."
 
-#: includes/admin/class-settings-page.php:1406
+#: includes/admin/class-settings-page.php:1408
 msgid ""
 "Control how new reviews are approved, who can submit them, and their "
 "minimum length."
@@ -6730,25 +6738,25 @@ msgstr ""
 "Настройте, как утверждаются новые отзывы, кто может их оставлять и какой у "
 "них минимальный размер."
 
-#: includes/admin/class-settings-page.php:1416
+#: includes/admin/class-settings-page.php:1418
 msgid "Publish new reviews immediately (skip moderation queue)"
 msgstr "Публиковать новые отзывы сразу (без очереди модерации)"
 
-#: includes/admin/class-settings-page.php:1418
+#: includes/admin/class-settings-page.php:1420
 msgid "When disabled, reviews stay in Pending until an admin approves them."
 msgstr ""
 "Если отключено, отзывы остаются в статусе «Ожидает» до одобрения "
 "администратором."
 
-#: includes/admin/class-settings-page.php:1430
+#: includes/admin/class-settings-page.php:1432
 msgid "Minimum length"
 msgstr "Минимальная длина"
 
-#: includes/admin/class-settings-page.php:1433
+#: includes/admin/class-settings-page.php:1435
 msgid "characters"
 msgstr "символов"
 
-#: includes/admin/class-settings-page.php:1434
+#: includes/admin/class-settings-page.php:1436
 msgid ""
 "Minimum characters required for the review body. Set to 0 to allow ratings "
 "with no written feedback."
@@ -6756,11 +6764,11 @@ msgstr ""
 "Минимальное количество символов в тексте отзыва. Укажите 0, чтобы разрешить "
 "оценки без письменного отзыва."
 
-#: includes/admin/class-settings-page.php:1443
+#: includes/admin/class-settings-page.php:1445
 msgid "Owner Replies"
 msgstr "Ответы владельцев"
 
-#: includes/admin/class-settings-page.php:1444
+#: includes/admin/class-settings-page.php:1446
 msgid ""
 "Whether listing owners can publicly respond to reviews left on their "
 "listings."
@@ -6768,15 +6776,15 @@ msgstr ""
 "Могут ли владельцы объявлений публично отвечать на отзывы к своим "
 "объявлениям."
 
-#: includes/admin/class-settings-page.php:1449
+#: includes/admin/class-settings-page.php:1451
 msgid "Enable replies"
 msgstr "Включить ответы"
 
-#: includes/admin/class-settings-page.php:1454
+#: includes/admin/class-settings-page.php:1456
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr "Разрешить владельцам объявлений публично отвечать на отзывы"
 
-#: includes/admin/class-settings-page.php:1456
+#: includes/admin/class-settings-page.php:1458
 msgid ""
 "Replies appear beneath each review. Owners are notified by email when a "
 "review is left on their listing."
@@ -6784,31 +6792,31 @@ msgstr ""
 "Ответы отображаются под каждым отзывом. Владельцы получают уведомление по "
 "email, когда к их объявлению оставляют отзыв."
 
-#: includes/admin/class-settings-page.php:1503
+#: includes/admin/class-settings-page.php:1505
 #. translators: %s: email name.
 #, php-format
 msgid "Send \"%s\""
 msgstr "Отправить «%s»"
 
-#: includes/admin/class-settings-page.php:1510
+#: includes/admin/class-settings-page.php:1512
 msgid "Customized"
 msgstr "Изменено"
 
-#: includes/admin/class-settings-page.php:1517
+#: includes/admin/class-settings-page.php:1519
 #. translators: %s: who receives the email.
 #, php-format
 msgid "To: %s"
 msgstr "Кому: %s"
 
-#: includes/admin/class-settings-page.php:1523
+#: includes/admin/class-settings-page.php:1525
 msgid "Edit template"
 msgstr "Изменить шаблон"
 
-#: includes/admin/class-settings-page.php:1538
+#: includes/admin/class-settings-page.php:1540
 msgid "Send a test email"
 msgstr "Отправить тестовое письмо"
 
-#: includes/admin/class-settings-page.php:1539
+#: includes/admin/class-settings-page.php:1541
 msgid ""
 "Send any email above, with sample details, to check that your site delivers "
 "mail."
@@ -6816,7 +6824,7 @@ msgstr ""
 "Отправьте любое письмо из списка выше с примерными данными, чтобы "
 "проверить, доставляет ли сайт почту."
 
-#: includes/admin/class-settings-page.php:1555
+#: includes/admin/class-settings-page.php:1557
 msgid ""
 "Pick the email you want to see, exactly as it is sent with your current "
 "settings and template."
@@ -6824,11 +6832,11 @@ msgstr ""
 "Выберите письмо, которое хотите посмотреть, в том виде, в каком оно "
 "отправляется с текущими настройками и шаблоном."
 
-#: includes/admin/class-settings-page.php:1559
+#: includes/admin/class-settings-page.php:1561
 msgid "Send to"
 msgstr "Отправить на"
 
-#: includes/admin/class-settings-page.php:1562
+#: includes/admin/class-settings-page.php:1564
 msgid ""
 "The test copy goes only to this address, filled with sample listing "
 "details. Nobody else receives it."
@@ -6836,19 +6844,19 @@ msgstr ""
 "Тестовая копия отправляется только на этот адрес и заполняется примерными "
 "данными объявления. Больше никто её не получит."
 
-#: includes/admin/class-settings-page.php:1568
+#: includes/admin/class-settings-page.php:1570
 msgid "Send test email"
 msgstr "Отправить тестовое письмо"
 
-#: includes/admin/class-settings-page.php:1582
+#: includes/admin/class-settings-page.php:1584
 msgid "Subject:"
 msgstr "Тема:"
 
-#: includes/admin/class-settings-page.php:1583
+#: includes/admin/class-settings-page.php:1585
 msgid "Email preview"
 msgstr "Предпросмотр письма"
 
-#: includes/admin/class-settings-page.php:1584
+#: includes/admin/class-settings-page.php:1586
 msgid "Sample details, your saved template. Nothing is sent."
 msgstr "Примерные данные, ваш сохранённый шаблон. Ничего не отправляется."
 
@@ -7048,8 +7056,8 @@ msgstr ""
 #: includes/admin/class-setup-wizard.php:784
 #: includes/admin/class-type-editor.php:396 includes/class-assets.php:273
 #: templates/blocks/user-dashboard/overview-recent.php:78
-#: templates/blocks/user-dashboard/tab-listings.php:487
-#: templates/blocks/user-dashboard/tab-listings.php:738
+#: templates/blocks/user-dashboard/tab-listings.php:494
+#: templates/blocks/user-dashboard/tab-listings.php:745
 msgid "Edit"
 msgstr "Редактировать"
 
@@ -8171,12 +8179,12 @@ msgid "Photos & Media"
 msgstr "Фото и медиа"
 
 #: includes/class-assets.php:279
-#: templates/blocks/user-dashboard/tab-listings.php:787
+#: templates/blocks/user-dashboard/tab-listings.php:794
 msgid "Plan"
 msgstr "Тариф"
 
 #: includes/class-assets.php:280
-#: templates/blocks/user-dashboard/tab-listings.php:789
+#: templates/blocks/user-dashboard/tab-listings.php:796
 msgid "Cost"
 msgstr "Стоимость"
 
@@ -8327,7 +8335,7 @@ msgid "Please log in to continue."
 msgstr "Пожалуйста, войдите, чтобы продолжить."
 
 #: includes/class-assets.php:317
-#: templates/blocks/listing-search/filters.php:277
+#: templates/blocks/listing-search/filters.php:286
 msgid "Open Now"
 msgstr "Открыто сейчас"
 
@@ -8629,7 +8637,7 @@ msgstr[1] "Для продления нужно %1$s кредита (у вас %
 msgstr[2] "Для продления нужно %1$s кредитов (у вас %2$s)."
 
 #: includes/class-assets.php:433
-#: templates/blocks/user-dashboard/tab-listings.php:443
+#: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Buy credits"
 msgstr "Купить кредиты"
 
@@ -8697,7 +8705,7 @@ msgid "Deactivate listing?"
 msgstr "Деактивировать объявление?"
 
 #: includes/class-assets.php:454
-#: templates/blocks/user-dashboard/tab-listings.php:522
+#: templates/blocks/user-dashboard/tab-listings.php:529
 msgid "Deactivate"
 msgstr "Деактивировать"
 
@@ -8742,7 +8750,7 @@ msgid "Reactivate listing?"
 msgstr "Активировать объявление снова?"
 
 #: includes/class-assets.php:466
-#: templates/blocks/user-dashboard/tab-listings.php:516
+#: templates/blocks/user-dashboard/tab-listings.php:523
 msgid "Reactivate"
 msgstr "Активировать снова"
 
@@ -9137,18 +9145,17 @@ msgstr "Демонстрационные данные удалены."
 msgid "Failed to delete demo data."
 msgstr "Не удалось удалить демонстрационные данные."
 
-#: includes/class-captcha.php:171
+#: includes/class-captcha.php:181
 msgid "CAPTCHA verification is required. Please try again."
 msgstr "Требуется проверка CAPTCHA. Попробуйте снова."
 
-#: includes/class-captcha.php:191 includes/class-captcha.php:241
-#: includes/class-captcha.php:281
-msgid "CAPTCHA verification failed. Please try again."
-msgstr "Проверка CAPTCHA не пройдена. Попробуйте снова."
-
-#: includes/class-captcha.php:231 includes/class-captcha.php:271
+#: includes/class-captcha.php:238 includes/class-captcha.php:278
 msgid "Unable to verify CAPTCHA. Please try again."
 msgstr "Не удалось проверить CAPTCHA. Попробуйте снова."
+
+#: includes/class-captcha.php:248 includes/class-captcha.php:288
+msgid "CAPTCHA verification failed. Please try again."
+msgstr "Проверка CAPTCHA не пройдена. Попробуйте снова."
 
 #: includes/class-contact-form.php:164
 msgid "Contacting listing owners is turned off on this site."
@@ -12282,7 +12289,7 @@ msgid "All Levels"
 msgstr "Все уровни"
 
 #: includes/core/class-listing-type-defaults.php:1448
-#: templates/blocks/user-dashboard/tab-listings.php:791
+#: templates/blocks/user-dashboard/tab-listings.php:798
 msgid "Duration"
 msgstr "Продолжительность"
 
@@ -15249,7 +15256,7 @@ msgid "Near a location"
 msgstr "Рядом с местоположением"
 
 #: includes/search/search-url-helpers.php:183
-#: templates/blocks/listing-search/filters.php:330
+#: templates/blocks/listing-search/filters.php:343
 msgid "Today"
 msgstr "Сегодня"
 
@@ -15525,7 +15532,7 @@ msgid "Please wait a moment before requesting another email."
 msgstr "Пожалуйста, подождите немного, прежде чем запрашивать письмо снова."
 
 #: includes/workflow/class-email-verification.php:487
-#: templates/blocks/user-dashboard/tab-listings.php:333
+#: templates/blocks/user-dashboard/tab-listings.php:340
 msgid "Resend verification email"
 msgstr "Отправить письмо повторно"
 
@@ -15667,7 +15674,7 @@ msgid "%1$s via %2$s"
 msgstr "%1$s — %2$s"
 
 #: includes/workflow/class-notifications.php:1891
-#: templates/blocks/user-dashboard/tab-listings.php:307
+#: templates/blocks/user-dashboard/tab-listings.php:314
 #. translators: %s: number of views.
 #, php-format
 msgid "%s view"
@@ -16225,16 +16232,20 @@ msgstr "Пока нет объявлений: %s"
 msgid "This section only shows listings of one type, and there are none yet."
 msgstr "В этом разделе показываются объявления только одного типа, и их пока нет."
 
-#: templates/blocks/listing-grid/grid.php:119
+#: templates/blocks/listing-grid/grid.php:120
 msgid "Try adjusting your filters, or be the first to add a listing."
 msgstr "Попробуйте изменить фильтры или станьте первым, кто добавит объявление."
 
-#: templates/blocks/listing-grid/grid.php:124
+#: templates/blocks/listing-grid/grid.php:121
+msgid "Try adjusting your filters."
+msgstr "Попробуйте изменить фильтры."
+
+#: templates/blocks/listing-grid/grid.php:126
 msgid "Add a listing"
 msgstr "Добавить объявление"
 
-#: templates/blocks/listing-grid/grid.php:128
-#: templates/blocks/listing-search/filters.php:384
+#: templates/blocks/listing-grid/grid.php:130
+#: templates/blocks/listing-search/filters.php:397
 msgid "Clear All Filters"
 msgstr "Сбросить все фильтры"
 
@@ -16395,43 +16406,43 @@ msgstr "%s и выше"
 msgid "Show all features (%s)"
 msgstr "Показать все возможности (%s)"
 
-#: templates/blocks/listing-search/filters.php:285
+#: templates/blocks/listing-search/filters.php:294
 msgid "Min"
 msgstr "Мин."
 
-#: templates/blocks/listing-search/filters.php:287
+#: templates/blocks/listing-search/filters.php:296
 #. translators: %s: filter label
 #, php-format
 msgid "Minimum %s"
 msgstr "Минимум: %s"
 
-#: templates/blocks/listing-search/filters.php:295
+#: templates/blocks/listing-search/filters.php:304
 msgid "Max"
 msgstr "Макс."
 
-#: templates/blocks/listing-search/filters.php:297
+#: templates/blocks/listing-search/filters.php:306
 #. translators: %s: filter label
 #, php-format
 msgid "Maximum %s"
 msgstr "Максимум: %s"
 
-#: templates/blocks/listing-search/filters.php:342
+#: templates/blocks/listing-search/filters.php:355
 msgid "This Weekend"
 msgstr "В эти выходные"
 
-#: templates/blocks/listing-search/filters.php:354
+#: templates/blocks/listing-search/filters.php:367
 msgid "Happening Now"
 msgstr "Проходит сейчас"
 
-#: templates/blocks/listing-search/filters.php:361
+#: templates/blocks/listing-search/filters.php:374
 msgid "From date"
 msgstr "С даты"
 
-#: templates/blocks/listing-search/filters.php:369
+#: templates/blocks/listing-search/filters.php:382
 msgid "To date"
 msgstr "До даты"
 
-#: templates/blocks/listing-search/filters.php:391
+#: templates/blocks/listing-search/filters.php:404
 msgid "Apply Filters"
 msgstr "Применить фильтры"
 
@@ -16706,7 +16717,7 @@ msgstr[1] "★ %1$s (%2$s отзыва)"
 msgstr[2] "★ %1$s (%2$s отзывов)"
 
 #: templates/blocks/user-dashboard/overview-recent.php:69
-#: templates/blocks/user-dashboard/tab-listings.php:227
+#: templates/blocks/user-dashboard/tab-listings.php:234
 #. translators: %s: expiration date
 #, php-format
 msgid "Expires %s"
@@ -17094,27 +17105,27 @@ msgstr "Поиск по моим объявлениям"
 msgid "All statuses"
 msgstr "Все статусы"
 
-#: templates/blocks/user-dashboard/tab-listings.php:134
+#: templates/blocks/user-dashboard/tab-listings.php:141
 msgid "Expiry"
 msgstr "Срок действия"
 
-#: templates/blocks/user-dashboard/tab-listings.php:136
+#: templates/blocks/user-dashboard/tab-listings.php:143
 msgid "Any expiry"
 msgstr "Любой срок действия"
 
-#: templates/blocks/user-dashboard/tab-listings.php:138
+#: templates/blocks/user-dashboard/tab-listings.php:145
 msgid "Expiring soon"
 msgstr "Скоро истекает"
 
-#: templates/blocks/user-dashboard/tab-listings.php:239
+#: templates/blocks/user-dashboard/tab-listings.php:246
 msgid "Expires today"
 msgstr "Истекает сегодня"
 
-#: templates/blocks/user-dashboard/tab-listings.php:241
+#: templates/blocks/user-dashboard/tab-listings.php:248
 msgid "Expires tomorrow"
 msgstr "Истекает завтра"
 
-#: templates/blocks/user-dashboard/tab-listings.php:245
+#: templates/blocks/user-dashboard/tab-listings.php:252
 #. translators: %d: days remaining
 #, php-format
 msgid "Expires in %d day"
@@ -17123,15 +17134,15 @@ msgstr[0] "Истекает через %d день"
 msgstr[1] "Истекает через %d дня"
 msgstr[2] "Истекает через %d дней"
 
-#: templates/blocks/user-dashboard/tab-listings.php:328
+#: templates/blocks/user-dashboard/tab-listings.php:335
 msgid "Click the link in your email to publish this listing."
 msgstr "Перейдите по ссылке из письма, чтобы опубликовать это объявление."
 
-#: templates/blocks/user-dashboard/tab-listings.php:388
+#: templates/blocks/user-dashboard/tab-listings.php:395
 msgid "Paused - credits needed to activate"
 msgstr "Приостановлено — нужны кредиты для активации"
 
-#: templates/blocks/user-dashboard/tab-listings.php:396
+#: templates/blocks/user-dashboard/tab-listings.php:403
 #. translators: 1: plan name, 2: plan cost in credits
 #, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
@@ -17140,15 +17151,15 @@ msgstr[0] "Тариф: %1$s — активация стоит %2$s кредит.
 msgstr[1] "Тариф: %1$s — активация стоит %2$s кредита."
 msgstr[2] "Тариф: %1$s — активация стоит %2$s кредитов."
 
-#: templates/blocks/user-dashboard/tab-listings.php:405
+#: templates/blocks/user-dashboard/tab-listings.php:412
 msgid "Your balance:"
 msgstr "Ваш баланс:"
 
-#: templates/blocks/user-dashboard/tab-listings.php:410
+#: templates/blocks/user-dashboard/tab-listings.php:417
 msgid "Short by:"
 msgstr "Не хватает:"
 
-#: templates/blocks/user-dashboard/tab-listings.php:417
+#: templates/blocks/user-dashboard/tab-listings.php:424
 msgid ""
 "The plan this listing was created with is no longer available, so it cannot "
 "activate on its own. Please contact the site owner - buying credits will "
@@ -17158,7 +17169,7 @@ msgstr ""
 "оно не может активироваться самостоятельно. Свяжитесь с владельцем сайта — "
 "покупка кредитов эту проблему не решит."
 
-#: templates/blocks/user-dashboard/tab-listings.php:421
+#: templates/blocks/user-dashboard/tab-listings.php:428
 msgid ""
 "You already have enough credits for this plan. Activate it now - no further "
 "payment is needed."
@@ -17166,11 +17177,11 @@ msgstr ""
 "У вас уже достаточно кредитов для этого тарифа. Активируйте объявление "
 "сейчас — дополнительная оплата не нужна."
 
-#: templates/blocks/user-dashboard/tab-listings.php:428
+#: templates/blocks/user-dashboard/tab-listings.php:435
 msgid "Activate now"
 msgstr "Активировать сейчас"
 
-#: templates/blocks/user-dashboard/tab-listings.php:432
+#: templates/blocks/user-dashboard/tab-listings.php:439
 msgid ""
 "Top up credits and this listing activates automatically - no further action "
 "needed. There is no separate payment for plans; credits are the only "
@@ -17180,7 +17191,7 @@ msgstr ""
 "действий не требуется. За тарифы отдельно платить не нужно: кредиты — "
 "единственная валюта."
 
-#: templates/blocks/user-dashboard/tab-listings.php:442
+#: templates/blocks/user-dashboard/tab-listings.php:449
 #. translators: %s: credits needed
 #, php-format
 msgid "Buy %s credit to resume"
@@ -17189,23 +17200,23 @@ msgstr[0] "Купите %s кредит, чтобы возобновить"
 msgstr[1] "Купите %s кредита, чтобы возобновить"
 msgstr[2] "Купите %s кредитов, чтобы возобновить"
 
-#: templates/blocks/user-dashboard/tab-listings.php:450
+#: templates/blocks/user-dashboard/tab-listings.php:457
 msgid "Why was this paused?"
 msgstr "Почему объявление приостановлено?"
 
-#: templates/blocks/user-dashboard/tab-listings.php:466
+#: templates/blocks/user-dashboard/tab-listings.php:473
 msgid "Renew Now"
 msgstr "Продлить сейчас"
 
-#: templates/blocks/user-dashboard/tab-listings.php:509
+#: templates/blocks/user-dashboard/tab-listings.php:516
 msgid "Renew"
 msgstr "Продлить"
 
-#: templates/blocks/user-dashboard/tab-listings.php:546
+#: templates/blocks/user-dashboard/tab-listings.php:553
 msgid "Nothing matches this filter"
 msgstr "По этому фильтру ничего не найдено"
 
-#: templates/blocks/user-dashboard/tab-listings.php:547
+#: templates/blocks/user-dashboard/tab-listings.php:554
 msgid ""
 "None of your listings are in this state right now. Choose another filter to "
 "see the rest."
@@ -17213,103 +17224,103 @@ msgstr ""
 "Сейчас ни одно из ваших объявлений не находится в этом состоянии. Выберите "
 "другой фильтр, чтобы увидеть остальные."
 
-#: templates/blocks/user-dashboard/tab-listings.php:580
+#: templates/blocks/user-dashboard/tab-listings.php:587
 #. translators: %s: listing title
 #, php-format
 msgid "Services for \"%s\""
 msgstr "Услуги для «%s»"
 
-#: templates/blocks/user-dashboard/tab-listings.php:589
+#: templates/blocks/user-dashboard/tab-listings.php:596
 msgid "Add Service"
 msgstr "Добавить услугу"
 
-#: templates/blocks/user-dashboard/tab-listings.php:606
+#: templates/blocks/user-dashboard/tab-listings.php:613
 msgid "Choose photo"
 msgstr "Выбрать фото"
 
-#: templates/blocks/user-dashboard/tab-listings.php:611
+#: templates/blocks/user-dashboard/tab-listings.php:618
 msgid "Remove photo"
 msgstr "Удалить фото"
 
-#: templates/blocks/user-dashboard/tab-listings.php:615
+#: templates/blocks/user-dashboard/tab-listings.php:622
 msgid "Service Name"
 msgstr "Название услуги"
 
-#: templates/blocks/user-dashboard/tab-listings.php:616
+#: templates/blocks/user-dashboard/tab-listings.php:623
 msgid "e.g., Teeth Cleaning"
 msgstr "например, чистка зубов"
 
-#: templates/blocks/user-dashboard/tab-listings.php:620
+#: templates/blocks/user-dashboard/tab-listings.php:627
 msgid "Describe this service..."
 msgstr "Опишите услугу..."
 
-#: templates/blocks/user-dashboard/tab-listings.php:627
+#: templates/blocks/user-dashboard/tab-listings.php:634
 msgid "Price Type"
 msgstr "Тип цены"
 
-#: templates/blocks/user-dashboard/tab-listings.php:630
+#: templates/blocks/user-dashboard/tab-listings.php:637
 msgid "Starting From"
 msgstr "От"
 
-#: templates/blocks/user-dashboard/tab-listings.php:633
+#: templates/blocks/user-dashboard/tab-listings.php:640
 msgid "Contact for Price"
 msgstr "Цена по запросу"
 
-#: templates/blocks/user-dashboard/tab-listings.php:637
+#: templates/blocks/user-dashboard/tab-listings.php:644
 msgid "Duration (minutes)"
 msgstr "Продолжительность (минуты)"
 
-#: templates/blocks/user-dashboard/tab-listings.php:654
+#: templates/blocks/user-dashboard/tab-listings.php:661
 msgid "No service categories yet."
 msgstr "Категорий услуг пока нет."
 
-#: templates/blocks/user-dashboard/tab-listings.php:668
+#: templates/blocks/user-dashboard/tab-listings.php:675
 msgid "Save Service"
 msgstr "Сохранить услугу"
 
-#: templates/blocks/user-dashboard/tab-listings.php:724
+#: templates/blocks/user-dashboard/tab-listings.php:731
 #. translators: 1: hours, 2: minutes
 #, php-format
 msgid "%1$dh %2$dm"
 msgstr "%1$dч %2$dм"
 
-#: templates/blocks/user-dashboard/tab-listings.php:727
+#: templates/blocks/user-dashboard/tab-listings.php:734
 #. translators: %d: hours
 #, php-format
 msgid "%dh"
 msgstr "%dч"
 
-#: templates/blocks/user-dashboard/tab-listings.php:730
+#: templates/blocks/user-dashboard/tab-listings.php:737
 #. translators: %d: minutes
 #, php-format
 msgid "%dm"
 msgstr "%dм"
 
-#: templates/blocks/user-dashboard/tab-listings.php:755
+#: templates/blocks/user-dashboard/tab-listings.php:762
 msgid "No services yet"
 msgstr "Услуг пока нет"
 
-#: templates/blocks/user-dashboard/tab-listings.php:756
+#: templates/blocks/user-dashboard/tab-listings.php:763
 msgid "Click \"Add Service\" to add the first one."
 msgstr "Нажмите «Добавить услугу», чтобы добавить первую."
 
-#: templates/blocks/user-dashboard/tab-listings.php:782
+#: templates/blocks/user-dashboard/tab-listings.php:789
 msgid "Renew listing"
 msgstr "Продлить объявление"
 
-#: templates/blocks/user-dashboard/tab-listings.php:794
+#: templates/blocks/user-dashboard/tab-listings.php:801
 msgid "Your balance"
 msgstr "Ваш баланс"
 
-#: templates/blocks/user-dashboard/tab-listings.php:804
+#: templates/blocks/user-dashboard/tab-listings.php:811
 msgid "Buy more credits"
 msgstr "Купить больше кредитов"
 
-#: templates/blocks/user-dashboard/tab-listings.php:807
+#: templates/blocks/user-dashboard/tab-listings.php:814
 msgid "Confirm renewal"
 msgstr "Подтвердить продление"
 
-#: templates/blocks/user-dashboard/tab-listings.php:826
+#: templates/blocks/user-dashboard/tab-listings.php:833
 msgid "Listings pagination"
 msgstr "Постраничная навигация объявлений"
 

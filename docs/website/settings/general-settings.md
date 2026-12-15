@@ -39,7 +39,7 @@ Only the words in Listora and Listora Pro change. Page addresses, saved links an
 | **Default expiration** | Days before a new listing expires, when neither its listing type nor its plan (Pro) sets a period. New listings follow this value. Leave it at 0 for listings that never expire. |
 | **Renewal window** | How many days before expiry a member can start a renewal. Listings that have already expired can always be renewed. |
 | **Renewal duration** | How many days a renewal adds. Set it to 0 to use the default expiration period. With both at 0 the listing never expires. A pricing plan (Pro) can set its own. |
-| **Renewal cost** | Credits a renewal costs. Set it to 0 for free renewals. A pricing plan (Pro) can set its own. |
+| **Renewal cost** | Credits a renewal costs. Set it to 0 for free renewals. A pricing plan (Pro) can set its own. Shown only with Listora Pro active, since credits charge nothing without it. |
 
 The length of a listing is taken from its plan (Pro) first, then its listing type (set in the [Listing Type editor](../features/type-editor.md)), then **Default expiration**.
 
