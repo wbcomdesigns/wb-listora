@@ -16,6 +16,8 @@ class MarkVerifiedChargesCostTest extends WP_UnitTestCase {
 
 	public function set_up() {
 		parent::set_up();
+		// Members are charged only while they can see and buy credits (Pro supplies that on a real site).
+		add_filter( 'wb_listora_show_credits', '__return_true' );
 		if ( ! wb_listora_credits_ready() ) {
 			$this->markTestSkipped( 'The credits library is not ready.' );
 		}
@@ -28,6 +30,7 @@ class MarkVerifiedChargesCostTest extends WP_UnitTestCase {
 	}
 
 	public function tear_down() {
+		remove_filter( 'wb_listora_show_credits', '__return_true' );
 		global $wpdb;
 		$wpdb->delete( \Wbcom\Credits\Ledger::table_name( 'listora' ), array( 'user_id' => $this->author ) );
 		\Wbcom\Credits\Credits::invalidate_cache( WB_LISTORA_CREDITS_SLUG, $this->author );

@@ -1453,7 +1453,7 @@
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "wb-listora.php:1380",
+          "where": "wb-listora.php:1387",
           "kind": "action_listener"
         }
       ]
@@ -1611,7 +1611,7 @@
       "args_signature": [
         "WP_Post|int $post->ID"
       ],
-      "where": "wb-listora.php:1526",
+      "where": "wb-listora.php:1533",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2111,7 +2111,7 @@
       "args_signature": [
         "WP_Post|int $post->ID"
       ],
-      "where": "wb-listora.php:1530",
+      "where": "wb-listora.php:1537",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2160,7 +2160,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:2212",
+      "where": "includes/rest/class-listings-controller.php:2216",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2979,7 +2979,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2118",
+      "where": "includes/rest/class-listings-controller.php:2122",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -4736,7 +4736,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2225",
+      "where": "includes/rest/class-listings-controller.php:2229",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -5653,7 +5653,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1958",
+      "where": "includes/rest/class-listings-controller.php:1962",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -6812,7 +6812,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/query-helpers.php:309",
+      "where": "includes/query-helpers.php:313",
       "purpose": "Hook for extension",
       "consumed_by": []
     },

@@ -1953,6 +1953,10 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// Allow Pro features and 3rd-parties to override the renewal cost.
 		$cost = (int) apply_filters( 'wb_listora_renewal_cost', $cost, $post_id, $plan_id );
+		// Renewing is free while members cannot see or buy credits, like submitting.
+		if ( ! wb_listora_should_show_member_credits() ) {
+			$cost = 0;
+		}
 
 		// Allow override of duration (e.g., promotions).
 		$duration_days = (int) apply_filters( 'wb_listora_renewal_duration_days', $duration_days, $post_id, $plan_id );

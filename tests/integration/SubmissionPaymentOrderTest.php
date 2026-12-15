@@ -21,6 +21,8 @@ class SubmissionPaymentOrderTest extends WP_UnitTestCase {
 
 	public function set_up() {
 		parent::set_up();
+		// Members are charged only while they can see and buy credits (Pro supplies that on a real site).
+		add_filter( 'wb_listora_show_credits', '__return_true' );
 		if ( ! wb_listora_credits_ready() ) {
 			$this->markTestSkipped( 'The credits library is not ready.' );
 		}
@@ -70,6 +72,7 @@ class SubmissionPaymentOrderTest extends WP_UnitTestCase {
 	}
 
 	public function tear_down() {
+		remove_filter( 'wb_listora_show_credits', '__return_true' );
 		$this->reset_ledger( array( $this->member ) );
 		wb_listora_get_setting( null, null, true );
 		parent::tear_down();

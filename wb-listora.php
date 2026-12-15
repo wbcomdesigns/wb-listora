@@ -1129,6 +1129,11 @@ add_filter(
  * @return int
  */
 function wb_listora_member_listing_cost( $user_id, $extra = 0 ) {
+	// Members are never charged credits they cannot see or buy (Pro off, monetization off, no store).
+	if ( ! wb_listora_should_show_member_credits() ) {
+		return 0;
+	}
+
 	$user_id = (int) $user_id;
 	if ( $user_id > 0 && 'credits' === \WBListora\Core\Listing_Limits::get_beyond_limit_behavior() ) {
 		$cap   = \WBListora\Core\Listing_Limits::get_user_limit( $user_id );

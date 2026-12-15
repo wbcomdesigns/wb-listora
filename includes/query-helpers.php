@@ -243,6 +243,10 @@ function wb_listora_member_can_feature( int $listing_id, int $user_id = 0 ): boo
 	if ( wb_listora_user_can_moderate_listings( $user_id ) ) {
 		return true;
 	}
+	// A paid upgrade is not offered while members cannot see or buy credits; free would hand it to everyone.
+	if ( ! wb_listora_should_show_member_credits() ) {
+		return false;
+	}
 
 	/**
 	 * Filters whether a member may buy a Featured upgrade for this listing.
