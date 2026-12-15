@@ -1546,7 +1546,7 @@ class Admin {
 				echo '<li class="listora-activity-item">';
 				echo '<div class="listora-activity-item__icon"><i data-lucide="' . esc_attr( (string) $item['icon'] ) . '"></i></div>';
 				echo '<div class="listora-activity-item__text">' . wp_kses_post( (string) $item['html'] ) . '</div>';
-				/* translators: %s: time difference, e.g. "5 mins". */
+				/* translators: %s: human-readable time difference, e.g. "3 days". */
 				echo '<span class="listora-activity-item__time">' . esc_html( sprintf( __( '%s ago', 'wb-listora' ), human_time_diff( (int) $item['time'] ) ) ) . '</span>';
 				echo '</li>';
 			}

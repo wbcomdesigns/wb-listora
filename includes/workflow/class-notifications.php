@@ -1047,7 +1047,7 @@ class Notifications {
 			'listing_title'   => $single ? get_the_title( (int) $ids[0] ) : '',
 			'listing_count'   => count( $ids ),
 			'period_label'    => sprintf(
-				/* translators: 1: first day, 2: last day. */
+				/* translators: 1: start of the range (a number or a day), 2: end of the range. */
 				__( '%1$s to %2$s', 'wb-listora' ),
 				/* translators: date format for the first day of the week, e.g. Nov 24. */
 				wb_listora_wall_date( $weeks['this_from'] . ' 12:00', __( 'M j', 'wb-listora' ) ),
@@ -2050,7 +2050,7 @@ class Notifications {
 		// so the email always carries meaningful content.
 		$name = $v['author_name'] ?? $v['reviewer_name'] ?? $v['claimant_name'] ?? $v['user_name'] ?? '';
 
-		/* translators: %s: user name */
+		/* translators: %s: display name of the person the email is sent to. */
 		$greeting = sprintf( __( 'Hi %s,', 'wb-listora' ), esc_html( $name ) );
 		$message  = $this->get_subject( $event, $v );
 

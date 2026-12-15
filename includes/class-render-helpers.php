@@ -277,7 +277,7 @@ if ( ! function_exists( 'wb_listora_render_tabs' ) ) {
  */
 function wb_listora_render_stars( $rating, int $size = 14, string $class = '' ): void {
 	$filled = (int) round( max( 0, min( 5, (float) $rating ) ) );
-	/* translators: %s: rating out of 5 */
+	/* translators: %s: average rating, out of 5. */
 	$label = sprintf( __( 'Rated %s out of 5', 'wb-listora' ), number_format_i18n( (float) $rating, 0.0 === fmod( (float) $rating, 1.0 ) ? 0 : 1 ) );
 
 	echo '<span class="' . esc_attr( trim( 'listora-rating ' . $class ) ) . '" role="img" aria-label="' . esc_attr( $label ) . '">';

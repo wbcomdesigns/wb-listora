@@ -23,7 +23,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 	<td style="padding:2rem;">
 		<p style="margin:0 0 1rem;font-size:1rem;color:<?php echo esc_attr( $colors['text'] ); ?>;">
 			<?php
-			/* translators: %s: visitor name */
+			/* translators: %s: display name of the person the email is sent to. */
 			printf( esc_html__( 'Hi %s,', 'wb-listora' ), esc_html( $sender_name ) );
 			?>
 		</p>

@@ -140,7 +140,7 @@ foreach ( $marker_rows as $row ) {
 	// visual_required_no_enforcement detector for the map-popup surface.
 	$marker_title = trim( (string) $row['title'] );
 	if ( '' === $marker_title ) {
-		/* translators: %d: listing ID, used as an alt-text and title fallback for an untitled listing */
+		/* translators: %d: listing ID, shown when a listing has no title. */
 		$marker_title = sprintf( __( 'Listing #%d', 'wb-listora' ), $listing_id );
 	}
 

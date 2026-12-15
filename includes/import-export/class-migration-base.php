@@ -259,7 +259,7 @@ abstract class Migration_Base {
 						$type_slugs         = wp_get_object_terms( (int) $result['post_id'], 'listora_listing_type', array( 'fields' => 'slugs' ) );
 						$missing            = wb_listora_import_hold_incomplete( (int) $result['post_id'], is_array( $type_slugs ) ? (string) ( $type_slugs[0] ?? '' ) : '' );
 						if ( $missing ) {
-							/* translators: %d: source listing id */
+							/* translators: %d: listing ID, shown when a listing has no title. */
 							$result['message'] = wb_listora_import_incomplete_message( sprintf( __( 'Listing #%d', 'wb-listora' ), (int) $source_id ), $missing );
 						}
 					}

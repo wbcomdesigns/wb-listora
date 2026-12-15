@@ -1579,7 +1579,7 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 		$pair  = $type ? $type->get_field( $end ) : null;
 		$upper = $pair ? wb_listora_format_card_value( $pair, $meta[ $end ] ?? '', $full ) : '';
 		if ( '' !== $upper && $upper !== $value ) {
-			/* translators: 1: lower bound, 2: upper bound. */
+			/* translators: 1: start of the range (a number or a day), 2: end of the range. */
 			$aria  = sprintf( __( '%1$s to %2$s', 'wb-listora' ), $value, $upper );
 			$value = $value . ' – ' . $upper;
 		}

@@ -258,7 +258,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							esc_html_e( 'Featured', 'wb-listora' );
 						} else {
 							printf(
-								/* translators: %s: date listing stays featured until */
+								/* translators: %s: date the listing stays featured until. */
 								esc_html__( 'Featured until %s', 'wb-listora' ),
 								esc_html( wb_listora_date_label( (int) $listora_featured_until, '' ) )
 							);
@@ -277,7 +277,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					<span class="listora-dashboard__services-count">
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'wrench', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php
-						/* translators: %d: number of services on this listing */
+						/* translators: %d: number of services on this listing. */
 						printf( esc_html( _n( '%d service', '%d services', $dash_svc_count, 'wb-listora' ) ), (int) $dash_svc_count );
 						?>
 					</span>
@@ -303,7 +303,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 						<?php echo \WBListora\Core\Lucide_Icons::render( 'eye', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 						<?php
 						printf(
-							/* translators: %s: number of views on this listing */
+							/* translators: %s: number of views. */
 							esc_html( _n( '%s view', '%s views', $listora_view_count, 'wb-listora' ) ),
 							esc_html( number_format_i18n( $listora_view_count ) )
 						);

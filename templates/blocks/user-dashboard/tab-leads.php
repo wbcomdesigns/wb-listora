@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
 					<?php if ( '' === $lead['replied_at'] ) : ?>
 					<span class="listora-badge listora-badge--warning" data-listora-lead-status><?php esc_html_e( 'Awaiting your reply', 'wb-listora' ); ?></span>
 					<?php else : ?>
-					<span class="listora-badge listora-badge--success" data-listora-lead-status><?php /* translators: %s: date. */ echo esc_html( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( (string) $lead['replied_at'] ) ) ); ?></span>
+					<span class="listora-badge listora-badge--success" data-listora-lead-status><?php /* translators: %s: date the reply was sent. */ echo esc_html( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( (string) $lead['replied_at'] ) ) ); ?></span>
 					<?php endif; ?>
 				</div>
 				<div class="listora-dashboard__lead-meta">
@@ -81,7 +81,7 @@ defined( 'ABSPATH' ) || exit;
 
 				<details class="listora-dashboard__lead-reply" <?php echo '' === $lead['replied_at'] && 0 === $listora_lead_index ? 'open' : ''; ?>>
 					<summary class="listora-btn listora-btn--primary listora-btn--sm" data-again-text="<?php esc_attr_e( 'Reply again', 'wb-listora' ); ?>"><?php echo esc_html( '' === $lead['reply'] ? __( 'Reply', 'wb-listora' ) : __( 'Reply again', 'wb-listora' ) ); ?></summary>
-					<form class="listora-dashboard__lead-reply-form" data-rest-url="<?php echo esc_url( rest_url( WB_LISTORA_REST_NAMESPACE . '/leads/' . $lead['id'] . '/reply' ) ); ?>" data-rest-nonce="<?php echo esc_attr( $listora_rest_nonce ); ?>" data-sent-text="<?php /* translators: %s: date. */ echo esc_attr( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( time() ) ) ); ?>">
+					<form class="listora-dashboard__lead-reply-form" data-rest-url="<?php echo esc_url( rest_url( WB_LISTORA_REST_NAMESPACE . '/leads/' . $lead['id'] . '/reply' ) ); ?>" data-rest-nonce="<?php echo esc_attr( $listora_rest_nonce ); ?>" data-sent-text="<?php /* translators: %s: date the reply was sent. */ echo esc_attr( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( time() ) ) ); ?>">
 						<label class="listora-dashboard__lead-sent-label" for="listora-lead-reply-<?php echo esc_attr( (string) $lead['id'] ); ?>"><?php esc_html_e( 'Your reply', 'wb-listora' ); ?></label>
 						<?php /* translators: %s: visitor name. */ ?>
 						<textarea id="listora-lead-reply-<?php echo esc_attr( (string) $lead['id'] ); ?>" name="reply" class="listora-input" rows="5" required maxlength="<?php echo esc_attr( (string) \WBListora\Core\Leads::MAX_REPLY ); ?>" placeholder="<?php echo esc_attr( sprintf( __( 'Write your reply. %s gets it by email.', 'wb-listora' ), $lead['name'] ) ); ?>"></textarea>

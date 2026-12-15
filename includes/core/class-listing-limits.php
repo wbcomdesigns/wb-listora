@@ -222,7 +222,7 @@ class Listing_Limits {
 		if ( $overflow_cost <= 0 ) {
 
 			$message = sprintf(
-				/* translators: 1: limit count, 2: period label. */
+				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
 				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
 				$limit,
 				$period_lbl

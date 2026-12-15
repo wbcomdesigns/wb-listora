@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T09:53:33+00:00\n"
+"POT-Creation-Date: 2026-12-15T10:36:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -339,9 +339,7 @@ msgstr[1] ""
 msgid "Featured (permanent)"
 msgstr ""
 
-#. translators: %s: date the listing stays featured until
-#. translators: %s: human-friendly expiration date.
-#. translators: %s: date listing stays featured until
+#. translators: %s: date the listing stays featured until.
 #: blocks/listing-detail/render.php:704
 #: includes/admin/class-listing-columns.php:378
 #: templates/blocks/user-dashboard/tab-listings.php:262
@@ -516,10 +514,7 @@ msgstr ""
 msgid "Nearest"
 msgstr ""
 
-#. translators: %d: listing ID, used as an alt-text and title fallback for an untitled listing
-#. translators: %d: source listing id
-#. translators: %d: listing ID.
-#. translators: %d: listing ID, used as an alt-text fallback for an untitled listing
+#. translators: %d: listing ID, shown when a listing has no title.
 #: blocks/listing-map/render.php:144
 #: includes/import-export/class-migration-base.php:263
 #: includes/privacy/class-privacy-exporter.php:494
@@ -1490,7 +1485,6 @@ msgstr ""
 msgid "Recent activity"
 msgstr ""
 
-#. translators: %s: time difference, e.g. "5 mins".
 #. translators: %s: human-readable time difference, e.g. "3 days".
 #: includes/admin/class-admin.php:1550
 #: includes/admin/class-user-moderation.php:137
@@ -1552,7 +1546,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of reviews.
-#. translators: %s: number of reviews
 #: includes/admin/class-admin.php:1764
 #: templates/blocks/listing-reviews/reviews.php:46
 #, php-format
@@ -3677,7 +3670,6 @@ msgid "Awaiting reply"
 msgstr ""
 
 #. translators: %s: date the reply was sent.
-#. translators: %s: date.
 #: includes/admin/class-leads-page.php:289
 #: templates/blocks/user-dashboard/tab-leads.php:65
 #: templates/blocks/user-dashboard/tab-leads.php:84
@@ -3974,7 +3966,7 @@ msgid "Filter by duplicate confirmation"
 msgstr ""
 
 #: includes/admin/class-listing-columns.php:556
-#: includes/core/class-post-types.php:137
+#: includes/core/class-post-types.php:139
 msgid "All Listings"
 msgstr ""
 
@@ -5033,8 +5025,7 @@ msgstr ""
 msgid "Services"
 msgstr ""
 
-#. Translators: %d is the count of services attached to this listing.
-#. translators: %d: number of services on this listing
+#. translators: %d: number of services on this listing.
 #: includes/admin/class-services-metabox.php:123
 #: templates/blocks/user-dashboard/tab-listings.php:281
 #, php-format
@@ -6317,7 +6308,6 @@ msgstr ""
 msgid "Add New Type"
 msgstr ""
 
-#. translators: %d: listings moved.
 #. translators: %d: number of listings moved to another type.
 #: includes/admin/class-type-editor.php:285
 #: includes/rest/class-listing-types-controller.php:558
@@ -6327,7 +6317,7 @@ msgid_plural "Type deleted. %d listings were moved to the type you chose."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: listings moved.
+#. translators: %d: number of listings moved to another type.
 #: includes/admin/class-type-editor.php:285
 #: includes/rest/class-listing-types-controller.php:559
 msgid "Type deleted."
@@ -7843,7 +7833,7 @@ msgid "Failed to save reply."
 msgstr ""
 
 #: includes/class-assets.php:880
-#: includes/core/class-post-types.php:154
+#: includes/core/class-post-types.php:156
 msgid "View Listings"
 msgstr ""
 
@@ -8157,8 +8147,7 @@ msgstr ""
 msgid "Create Account"
 msgstr ""
 
-#. translators: %s: rating out of 5
-#. translators: %s: average rating number
+#. translators: %s: average rating, out of 5.
 #: includes/class-render-helpers.php:281
 #: templates/blocks/listing-card/card-image.php:103
 #, php-format
@@ -8360,8 +8349,7 @@ msgstr ""
 msgid "Unlock with WB Listora Pro"
 msgstr ""
 
-#. translators: 1: lower bound, 2: upper bound.
-#. translators: 1: first day, 2: last day.
+#. translators: 1: start of the range (a number or a day), 2: end of the range.
 #: includes/class-template-helpers.php:1583
 #: includes/workflow/class-notifications.php:1051
 #, php-format
@@ -10053,7 +10041,6 @@ msgid "total"
 msgstr ""
 
 #. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
-#. translators: 1: limit count, 2: period label.
 #: includes/core/class-listing-limits.php:201
 #: includes/core/class-listing-limits.php:226
 #, php-format
@@ -11329,153 +11316,153 @@ msgstr ""
 msgid "%s draft updated."
 msgstr ""
 
-#. translators: 1: count, 2: plural noun, 3: singular noun.
-#: includes/core/class-post-types.php:106
+#. translators: 1: count, 2: the listing noun, singular for one and plural otherwise.
+#: includes/core/class-post-types.php:108
 #, php-format
-msgid "%1$s %3$s updated."
+msgid "%1$s %2$s updated."
 msgid_plural "%1$s %2$s updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: count, 2: plural noun, 3: singular noun.
-#: includes/core/class-post-types.php:108
+#. translators: 1: count, 2: the listing noun, singular for one and plural otherwise.
+#: includes/core/class-post-types.php:110
 #, php-format
-msgid "%1$s %3$s not updated, somebody is editing it."
+msgid "%1$s %2$s not updated, somebody is editing it."
 msgid_plural "%1$s %2$s not updated, somebody is editing them."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: count, 2: plural noun, 3: singular noun.
-#: includes/core/class-post-types.php:110
+#. translators: 1: count, 2: the listing noun, singular for one and plural otherwise.
+#: includes/core/class-post-types.php:112
 #, php-format
-msgid "%1$s %3$s permanently deleted."
+msgid "%1$s %2$s permanently deleted."
 msgid_plural "%1$s %2$s permanently deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: count, 2: plural noun, 3: singular noun.
-#: includes/core/class-post-types.php:112
+#. translators: 1: count, 2: the listing noun, singular for one and plural otherwise.
+#: includes/core/class-post-types.php:114
 #, php-format
-msgid "%1$s %3$s moved to the Trash."
+msgid "%1$s %2$s moved to the Trash."
 msgid_plural "%1$s %2$s moved to the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: count, 2: plural noun, 3: singular noun.
-#: includes/core/class-post-types.php:114
+#. translators: 1: count, 2: the listing noun, singular for one and plural otherwise.
+#: includes/core/class-post-types.php:116
 #, php-format
-msgid "%1$s %3$s restored from the Trash."
+msgid "%1$s %2$s restored from the Trash."
 msgid_plural "%1$s %2$s restored from the Trash."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/class-post-types.php:128
+#: includes/core/class-post-types.php:130
 msgctxt "Post type general name"
 msgid "Listings"
 msgstr ""
 
-#: includes/core/class-post-types.php:129
+#: includes/core/class-post-types.php:131
 msgctxt "Post type singular name"
 msgid "Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:130
+#: includes/core/class-post-types.php:132
 msgctxt "Admin menu"
 msgid "Listora"
 msgstr ""
 
-#: includes/core/class-post-types.php:131
+#: includes/core/class-post-types.php:133
 msgctxt "Add new on admin bar"
 msgid "Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:132
+#: includes/core/class-post-types.php:134
 msgid "Add New"
 msgstr ""
 
-#: includes/core/class-post-types.php:133
+#: includes/core/class-post-types.php:135
 #: templates/blocks/user-dashboard/tab-listings.php:60
 msgid "Add New Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:134
+#: includes/core/class-post-types.php:136
 msgid "New Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:135
+#: includes/core/class-post-types.php:137
 #: templates/blocks/user-dashboard/tab-claims.php:118
 #: templates/blocks/user-dashboard/tab-listings.php:61
 #: templates/emails/listing-rejected.php:63
 msgid "Edit Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:136
+#: includes/core/class-post-types.php:138
 #: templates/blocks/listing-submission/submission.php:120
 #: templates/blocks/user-dashboard/tab-claims.php:122
 msgid "View Listing"
 msgstr ""
 
-#: includes/core/class-post-types.php:138
+#: includes/core/class-post-types.php:140
 msgid "Search Listings"
 msgstr ""
 
-#: includes/core/class-post-types.php:139
+#: includes/core/class-post-types.php:141
 msgid "Parent Listing:"
 msgstr ""
 
-#: includes/core/class-post-types.php:140
+#: includes/core/class-post-types.php:142
 msgid "No listings found."
 msgstr ""
 
-#: includes/core/class-post-types.php:141
+#: includes/core/class-post-types.php:143
 msgid "No listings found in Trash."
 msgstr ""
 
-#: includes/core/class-post-types.php:142
+#: includes/core/class-post-types.php:144
 msgid "Listing Image"
 msgstr ""
 
-#: includes/core/class-post-types.php:143
+#: includes/core/class-post-types.php:145
 msgid "Set listing image"
 msgstr ""
 
-#: includes/core/class-post-types.php:144
+#: includes/core/class-post-types.php:146
 msgid "Remove listing image"
 msgstr ""
 
-#: includes/core/class-post-types.php:145
+#: includes/core/class-post-types.php:147
 msgid "Use as listing image"
 msgstr ""
 
-#: includes/core/class-post-types.php:146
+#: includes/core/class-post-types.php:148
 msgid "Listing Archives"
 msgstr ""
 
-#: includes/core/class-post-types.php:147
+#: includes/core/class-post-types.php:149
 msgid "Listing Attributes"
 msgstr ""
 
-#: includes/core/class-post-types.php:148
+#: includes/core/class-post-types.php:150
 msgid "Filter listings list"
 msgstr ""
 
-#: includes/core/class-post-types.php:149
+#: includes/core/class-post-types.php:151
 msgid "Listings list navigation"
 msgstr ""
 
-#: includes/core/class-post-types.php:150
+#: includes/core/class-post-types.php:152
 msgid "Listings list"
 msgstr ""
 
-#: includes/core/class-post-types.php:151
+#: includes/core/class-post-types.php:153
 msgid "Listing published."
 msgstr ""
 
-#: includes/core/class-post-types.php:152
+#: includes/core/class-post-types.php:154
 msgid "Listing updated."
 msgstr ""
 
-#: includes/core/class-post-types.php:153
+#: includes/core/class-post-types.php:155
 msgid "Listing scheduled."
 msgstr ""
 
@@ -14014,7 +14001,6 @@ msgid "%1$s via %2$s"
 msgstr ""
 
 #. translators: %s: number of views.
-#. translators: %s: number of views on this listing
 #: includes/workflow/class-notifications.php:1891
 #: templates/blocks/user-dashboard/tab-listings.php:307
 #, php-format
@@ -14170,13 +14156,7 @@ msgstr ""
 msgid "Notification from %s"
 msgstr ""
 
-#. translators: %s: user name
-#. translators: %s: claimant display name
-#. translators: %s: user display name
-#. translators: %s: visitor name
-#. translators: %s: author display name
-#. translators: %s: reviewer display name
-#. translators: %s: listing owner display name
+#. translators: %s: display name of the person the email is sent to.
 #: includes/workflow/class-notifications.php:2054
 #: templates/emails/claim-approved.php:31
 #: templates/emails/claim-rejected.php:30
@@ -15326,7 +15306,7 @@ msgstr ""
 msgid "Reply from the site team"
 msgstr ""
 
-#. translators: %s: date.
+#. translators: %s: date the reply was sent.
 #: templates/blocks/user-dashboard/tab-leads.php:78
 #: templates/blocks/user-dashboard/tab-leads.php:85
 msgid "Your reply"

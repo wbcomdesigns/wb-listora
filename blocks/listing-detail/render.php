@@ -700,7 +700,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 						esc_html_e( 'Featured (permanent)', 'wb-listora' );
 					} else {
 						printf(
-							/* translators: %s: date the listing stays featured until */
+							/* translators: %s: date the listing stays featured until. */
 							esc_html__( 'Featured until %s', 'wb-listora' ),
 							esc_html( wb_listora_date_label( (int) $featured_until, '' ) )
 						);
