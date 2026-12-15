@@ -27,6 +27,7 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - The category picker keeps its spacing after a required-field error.
 - Fix      - Every Listora dropdown shows its arrow.
 - Fix      - Dark mode gives muted surfaces their own shade above the card.
+- Security - A request can no longer choose a weaker CAPTCHA check, or skip it with a made-up login header.
 
 ## [2.1.3] - 2026-12-03
 
