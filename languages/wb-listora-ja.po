@@ -905,21 +905,20 @@ msgstr "残り"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:993
-#, fuzzy, php-format
+#, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural ""
 "You have reached your limit. Submit another listing for %d credits."
-msgstr[0] "上限に達しました。%d クレジットで別のリスティングを投稿できます。"
+msgstr[0] ""
 
 #. translators: 1: period label, 2: credits cost.
 #: blocks/user-dashboard/render.php:999
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural ""
 "You have reached your limit %1$s. Submit another listing for %2$d credits."
 msgstr[0] ""
-"%1$s の上限に達しました。%2$d クレジットで別のリスティングを投稿できます。"
 
 #: blocks/user-dashboard/render.php:1008
 #: includes/class-template-helpers.php:702
@@ -930,10 +929,10 @@ msgstr "クレジットを購入"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:1015
-#, fuzzy, php-format
+#, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
-msgstr[0] "%d クレジットで投稿する"
+msgstr[0] ""
 
 #: blocks/user-dashboard/render.php:1026
 msgid ""
@@ -1296,10 +1295,10 @@ msgstr "はじめに"
 
 #. translators: 1: completed count, 2: total count
 #: includes/admin/class-admin.php:1141
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d step completed"
 msgid_plural "%1$d of %2$d steps completed"
-msgstr[0] "%2$d ステップ中 %1$d 完了"
+msgstr[0] ""
 
 #. translators: %s: number of listings.
 #: includes/admin/class-admin.php:1218
@@ -3608,7 +3607,7 @@ msgstr ""
 
 #. translators: 1: indexed rows, 2: published listings
 #: includes/admin/class-health-check.php:386
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Only %1$s of %2$s published listing is indexed, so search results are "
 "incomplete."
@@ -3616,8 +3615,6 @@ msgid_plural ""
 "Only %1$s of %2$s published listings are indexed, so search results are "
 "incomplete."
 msgstr[0] ""
-"公開済みの掲載%2$s件のうち%1$s件のみがインデックスされているため、検索結果が"
-"不完全です。"
 
 #. translators: %s: number of indexed listings
 #: includes/admin/class-health-check.php:400
@@ -7970,10 +7967,10 @@ msgstr[0] "%s件の結果"
 
 #. translators: 1: first result number, 2: last result number, 3: total results
 #: includes/class-assets.php:289 includes/class-render-helpers.php:588
-#, fuzzy, php-format
+#, php-format
 msgid "Showing %1$s&ndash;%2$s of %3$s listing"
 msgid_plural "Showing %1$s&ndash;%2$s of %3$s listings"
-msgstr[0] "%3$s件中%1$s&ndash;%2$s件を表示"
+msgstr[0] ""
 
 #: includes/class-assets.php:290
 #: templates/blocks/user-dashboard/tab-credits.php:226
@@ -7983,10 +7980,10 @@ msgstr[0] "クレジット"
 
 #. translators: %s: number of similar listings not shown
 #: includes/class-assets.php:292
-#, fuzzy, php-format
+#, php-format
 msgid "+ %s more similar listing not shown."
 msgid_plural "+ %s more similar listings not shown."
-msgstr[0] "所有している掲載のみ投稿できます。"
+msgstr[0] ""
 
 #: includes/class-assets.php:293
 msgid "Search failed. Please try again."
@@ -8358,10 +8355,10 @@ msgstr ""
 
 #. translators: 1: credits required, 2: credits the member currently holds.
 #: includes/class-assets.php:428
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit to renew (you have %2$s)."
 msgid_plural "You need %1$s credits to renew (you have %2$s)."
-msgstr[0] "更新するには%1$sクレジットが必要です（現在の保有数：%2$s）。"
+msgstr[0] ""
 
 #: includes/class-assets.php:429
 #: templates/blocks/user-dashboard/tab-listings.php:443
@@ -8383,10 +8380,10 @@ msgstr[0] "%s クレジット"
 
 #. translators: %s: number of days
 #: includes/class-assets.php:435
-#, fuzzy, php-format
+#, php-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr[0] "%s日"
+msgstr[0] ""
 
 #: includes/class-assets.php:436
 msgid "No expiry"
@@ -8400,10 +8397,10 @@ msgstr "%sまで更新済み"
 
 #. translators: %d: seconds the member must wait before requesting another email.
 #: includes/class-assets.php:440
-#, fuzzy, php-format
+#, php-format
 msgid "Please wait %d second before requesting another email."
 msgid_plural "Please wait %d seconds before requesting another email."
-msgstr[0] "次のメールをリクエストするまで%d秒お待ちください。"
+msgstr[0] ""
 
 #: includes/class-assets.php:446
 msgid ""
@@ -8495,17 +8492,17 @@ msgstr "写真 %2$d 件中 %1$d 件をアップロード中…"
 
 #. translators: %d: maximum number of gallery images
 #: includes/class-assets.php:478
-#, fuzzy, php-format
+#, php-format
 msgid "You can upload a maximum of %d gallery image."
 msgid_plural "You can upload a maximum of %d gallery images."
-msgstr[0] "ギャラリー画像は最大%d枚までアップロードできます。"
+msgstr[0] ""
 
 #. translators: 1: images that can still be added, 2: images selected
 #: includes/class-assets.php:480
-#, fuzzy, php-format
+#, php-format
 msgid "You can add %1$d more image. You selected %2$d."
 msgid_plural "You can add %1$d more images. You selected %2$d."
-msgstr[0] "あと%1$d枚の画像を追加できます。%2$d枚選択されました。"
+msgstr[0] ""
 
 #: includes/class-assets.php:482
 #: templates/blocks/listing-submission/step-media.php:55
@@ -9180,10 +9177,10 @@ msgstr "%sページ"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
 #: includes/class-render-helpers.php:493
-#, fuzzy, php-format
+#, php-format
 msgid "Page %1$s of %2$s (%3$s item)"
 msgid_plural "Page %1$s of %2$s (%3$s items)"
-msgstr[0] "%2$sページ中 %1$sページ（%3$s件）"
+msgstr[0] ""
 
 #. translators: 1: current page number, 2: total page count
 #: includes/class-render-helpers.php:501
@@ -9335,10 +9332,10 @@ msgstr "申し込む"
 
 #. translators: %d: number of credits
 #: includes/class-template-helpers.php:764
-#, fuzzy, php-format
+#, php-format
 msgid "%d credit"
 msgid_plural "%d credits"
-msgstr[0] "%d クレジット"
+msgstr[0] ""
 
 #: includes/class-template-helpers.php:862
 msgid "Spam or advertising"
@@ -9749,10 +9746,10 @@ msgstr "これにはクレジットシステムが必要ですが、有効にな
 
 #. translators: 1: credits required, 2: credits available
 #: includes/core/class-charge.php:141
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit for this (you have %2$s)."
 msgid_plural "You need %1$s credits for this (you have %2$s)."
-msgstr[0] "これには%1$sクレジットが必要です（残高: %2$s）。"
+msgstr[0] ""
 
 #: includes/core/class-charge.php:160
 msgid "Could not reserve credits. Please try again."
@@ -10883,7 +10880,7 @@ msgstr[0] ""
 
 #. translators: 1: plan name, 2: characters allowed, 3: characters sent.
 #: includes/core/class-entitlements.php:265
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s plan includes a description of up to %2$s character; yours has "
 "%3$s. Shorten it or choose a bigger plan."
@@ -10891,8 +10888,6 @@ msgid_plural ""
 "The %1$s plan includes a description of up to %2$s characters; yours has "
 "%3$s. Shorten it or choose a bigger plan."
 msgstr[0] ""
-"%1$sプランの説明文は%2$s文字までですが、現在%3$s文字あります。短くするか、上"
-"位のプランを選んでください。"
 
 #: includes/core/class-field-registry.php:63
 msgid "Text"
@@ -11052,10 +11047,10 @@ msgstr "先に返信を入力してください。"
 
 #. translators: %s: maximum number of characters.
 #: includes/core/class-leads.php:284
-#, fuzzy, php-format
+#, php-format
 msgid "Keep the reply under %s character."
 msgid_plural "Keep the reply under %s characters."
-msgstr[0] "返信は%s文字未満にしてください。"
+msgstr[0] ""
 
 #: includes/core/class-leads.php:287
 msgid "This lead has no valid email address to reply to."
@@ -11142,13 +11137,11 @@ msgstr[0] ""
 
 #. translators: 1: required credits, 2: current balance.
 #: includes/core/class-listing-limits.php:267
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$d credit to submit an additional listing (you have %2$d)."
 msgid_plural ""
 "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr[0] ""
-"リスティングを追加で登録するには%1$dクレジットが必要です（現在の保有数："
-"%2$d）。"
 
 #: includes/core/class-listing-type-defaults.php:58
 #: includes/workflow/class-notifications.php:1408
@@ -13161,10 +13154,10 @@ msgstr "その移行元に登録されている移行ツールがありません
 
 #. translators: %d: number of failed attempts at the same import chunk.
 #: includes/import-export/class-background-import.php:329
-#, fuzzy, php-format
+#, php-format
 msgid "Import failed after %d attempt at the same chunk."
 msgid_plural "Import failed after %d attempts at the same chunk."
-msgstr[0] "同じチャンクで%d回試行しましたが、インポートに失敗しました。"
+msgstr[0] ""
 
 #. translators: %s: demo pack slug
 #: includes/import-export/class-background-import.php:441
@@ -14520,10 +14513,10 @@ msgstr ""
 
 #. translators: %d: number of days
 #: includes/rest/class-listings-controller.php:1992
-#, fuzzy, php-format
+#, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
-msgstr[0] "有効期限から%d日以内であれば更新できます。"
+msgstr[0] ""
 
 #: includes/rest/class-listings-controller.php:2093
 msgid "Listing not ready to renew yet."
@@ -14838,7 +14831,7 @@ msgstr ""
 
 #. translators: 1: credits required, 2: current balance
 #: includes/rest/class-submission-controller.php:1167
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Submitting a listing costs %1$s credit and you have %2$s. Buy credits, then "
 "submit again."
@@ -14846,8 +14839,6 @@ msgid_plural ""
 "Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then "
 "submit again."
 msgstr[0] ""
-"掲載の送信には%1$sクレジットが必要ですが、残高は%2$sです。クレジットを購入し"
-"てから、もう一度送信してください。"
 
 #: includes/rest/class-submission-controller.php:1189
 msgid ""
@@ -15266,10 +15257,10 @@ msgstr "確認メールを再送信"
 
 #. translators: 1: number of deleted rows, 2: retention days
 #: includes/workflow/class-expiration-cron.php:425
-#, fuzzy, php-format
+#, php-format
 msgid "Pruned %1$d analytics record older than %2$d days."
 msgid_plural "Pruned %1$d analytics records older than %2$d days."
-msgstr[0] "%2$d日より古い分析レコードを%1$d件削除しました。"
+msgstr[0] ""
 
 #: includes/workflow/class-notifications.php:56
 msgid "7 days"
@@ -15486,10 +15477,10 @@ msgstr "新しい掲載情報の審査が必要です: %s"
 
 #. translators: 1: listing title, 2: number of reports on it
 #: includes/workflow/class-notifications.php:1957
-#, fuzzy, php-format
+#, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
-msgstr[0] "%1$s は %2$d 回通報されています"
+msgstr[0] ""
 
 #. translators: %s: listing title
 #: includes/workflow/class-notifications.php:1962
@@ -15696,10 +15687,10 @@ msgstr "%s、本日"
 
 #. translators: %d: number of additional events
 #: templates/blocks/listing-calendar/calendar.php:106
-#, fuzzy, php-format
+#, php-format
 msgid "%d more event"
 msgid_plural "%d more events"
-msgstr[0] "他%d件のイベント"
+msgstr[0] ""
 
 #. translators: %s: month and year
 #: templates/blocks/listing-calendar/calendar.php:127
@@ -15747,10 +15738,10 @@ msgstr "あなたの掲載"
 
 #. translators: %s: number of categories
 #: templates/blocks/listing-categories/categories.php:129
-#, fuzzy, php-format
+#, php-format
 msgid "View all %s category"
 msgid_plural "View all %s categories"
-msgstr[0] "%s件のカテゴリーをすべて表示"
+msgstr[0] ""
 
 #: templates/blocks/listing-categories/categories.php:134
 msgid "Show fewer"
@@ -16004,10 +15995,10 @@ msgstr "地図をスキップして掲載情報の結果へ移動"
 
 #. translators: %d: number of markers
 #: templates/blocks/listing-map/map.php:54
-#, fuzzy, php-format
+#, php-format
 msgid "Map showing %d listing location"
 msgid_plural "Map showing %d listing locations"
-msgstr[0] "%d件の掲載情報の場所を示す地図"
+msgstr[0] ""
 
 #: templates/blocks/listing-map/map.php:77
 #: templates/blocks/listing-search/search-bar.php:117
@@ -16308,10 +16299,10 @@ msgstr "置き換え"
 
 #. translators: %d: max gallery images
 #: templates/blocks/listing-submission/step-media.php:95
-#, fuzzy, php-format
+#, php-format
 msgid "Gallery (up to %d photo)"
 msgid_plural "Gallery (up to %d photos)"
-msgstr[0] "ギャラリー(最大%d枚の写真)"
+msgstr[0] ""
 
 #: templates/blocks/listing-submission/step-media.php:111
 msgid "Gallery image"
@@ -16618,12 +16609,10 @@ msgstr "クレジット残高"
 
 #. translators: %s: credits owed
 #: templates/blocks/user-dashboard/tab-credits.php:236
-#, fuzzy, php-format
+#, php-format
 msgid "You owe %s credit. Paid actions are paused until you top up."
 msgid_plural "You owe %s credits. Paid actions are paused until you top up."
 msgstr[0] ""
-"%s クレジットの未払いがあります。チャージするまで有料の操作は一時停止されま"
-"す。"
 
 #. translators: %d: low credit threshold value.
 #: templates/blocks/user-dashboard/tab-credits.php:247
@@ -16862,10 +16851,10 @@ msgstr "一時停止中 - 有効化にはクレジットが必要です"
 
 #. translators: 1: plan name, 2: plan cost in credits
 #: templates/blocks/user-dashboard/tab-listings.php:396
-#, fuzzy, php-format
+#, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
 msgid_plural "Plan: %1$s - costs %2$s credits to activate."
-msgstr[0] "プラン：%1$s - 有効化には%2$sクレジットが必要です。"
+msgstr[0] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:405
 msgid "Your balance:"
@@ -16909,10 +16898,10 @@ msgstr ""
 
 #. translators: %s: credits needed
 #: templates/blocks/user-dashboard/tab-listings.php:442
-#, fuzzy, php-format
+#, php-format
 msgid "Buy %s credit to resume"
 msgid_plural "Buy %s credits to resume"
-msgstr[0] "%sクレジットを購入して再開する"
+msgstr[0] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Why was this paused?"
@@ -17378,10 +17367,10 @@ msgstr "リスティングは明日期限切れになります"
 
 #. translators: %d: number of days until expiration
 #: templates/emails/listing-expiring-soon.php:32
-#, fuzzy, php-format
+#, php-format
 msgid "Your listing expires in %d day"
 msgid_plural "Your listing expires in %d days"
-msgstr[0] "リスティングはあと%d日で期限切れになります"
+msgstr[0] ""
 
 #. translators: %s: listing title
 #: templates/emails/listing-expiring-soon.php:56

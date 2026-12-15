@@ -914,26 +914,22 @@ msgstr "Resterend"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:993
-#, fuzzy, php-format
+#, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural ""
 "You have reached your limit. Submit another listing for %d credits."
 msgstr[0] ""
-"Je hebt je limiet bereikt. Dien nog een vermelding in voor %d credits."
 msgstr[1] ""
-"Je hebt je limiet bereikt. Dien nog een vermelding in voor %d credits."
 
 #. translators: 1: period label, 2: credits cost.
 #: blocks/user-dashboard/render.php:999
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural ""
 "You have reached your limit %1$s. Submit another listing for %2$d credits."
 msgstr[0] ""
-"Je hebt je limiet %1$s bereikt. Dien nog een vermelding in voor %2$d credits."
 msgstr[1] ""
-"Je hebt je limiet %1$s bereikt. Dien nog een vermelding in voor %2$d credits."
 
 #: blocks/user-dashboard/render.php:1008
 #: includes/class-template-helpers.php:702
@@ -944,11 +940,11 @@ msgstr "Credits kopen"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:1015
-#, fuzzy, php-format
+#, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
-msgstr[0] "Indienen voor %d credits"
-msgstr[1] "Indienen voor %d credits"
+msgstr[0] ""
+msgstr[1] ""
 
 #: blocks/user-dashboard/render.php:1026
 msgid ""
@@ -1312,11 +1308,11 @@ msgstr "Aan de slag"
 
 #. translators: 1: completed count, 2: total count
 #: includes/admin/class-admin.php:1141
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d step completed"
 msgid_plural "%1$d of %2$d steps completed"
-msgstr[0] "%1$d van %2$d stappen voltooid"
-msgstr[1] "%1$d van %2$d stappen voltooid"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: number of listings.
 #: includes/admin/class-admin.php:1218
@@ -3718,7 +3714,7 @@ msgstr ""
 
 #. translators: 1: indexed rows, 2: published listings
 #: includes/admin/class-health-check.php:386
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Only %1$s of %2$s published listing is indexed, so search results are "
 "incomplete."
@@ -3726,11 +3722,7 @@ msgid_plural ""
 "Only %1$s of %2$s published listings are indexed, so search results are "
 "incomplete."
 msgstr[0] ""
-"Slechts %1$s van de %2$s gepubliceerde vermeldingen is geïndexeerd, dus de "
-"zoekresultaten zijn onvolledig."
 msgstr[1] ""
-"Slechts %1$s van de %2$s gepubliceerde vermeldingen is geïndexeerd, dus de "
-"zoekresultaten zijn onvolledig."
 
 #. translators: %s: number of indexed listings
 #: includes/admin/class-health-check.php:400
@@ -8166,11 +8158,11 @@ msgstr[1] "%s resultaten"
 
 #. translators: 1: first result number, 2: last result number, 3: total results
 #: includes/class-assets.php:289 includes/class-render-helpers.php:588
-#, fuzzy, php-format
+#, php-format
 msgid "Showing %1$s&ndash;%2$s of %3$s listing"
 msgid_plural "Showing %1$s&ndash;%2$s of %3$s listings"
-msgstr[0] "Toont %1$s&ndash;%2$s van %3$s vermeldingen"
-msgstr[1] "Toont %1$s&ndash;%2$s van %3$s vermeldingen"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-assets.php:290
 #: templates/blocks/user-dashboard/tab-credits.php:226
@@ -8181,11 +8173,11 @@ msgstr[1] "credits"
 
 #. translators: %s: number of similar listings not shown
 #: includes/class-assets.php:292
-#, fuzzy, php-format
+#, php-format
 msgid "+ %s more similar listing not shown."
 msgid_plural "+ %s more similar listings not shown."
-msgstr[0] "Je kunt alleen een vermelding indienen die van jou is."
-msgstr[1] "Je kunt alleen een vermelding indienen die van jou is."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-assets.php:293
 msgid "Search failed. Please try again."
@@ -8556,11 +8548,11 @@ msgstr ""
 
 #. translators: 1: credits required, 2: credits the member currently holds.
 #: includes/class-assets.php:428
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit to renew (you have %2$s)."
 msgid_plural "You need %1$s credits to renew (you have %2$s)."
-msgstr[0] "Je hebt %1$s Credits nodig om te verlengen (je hebt %2$s)."
-msgstr[1] "Je hebt %1$s Credits nodig om te verlengen (je hebt %2$s)."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-assets.php:429
 #: templates/blocks/user-dashboard/tab-listings.php:443
@@ -8583,11 +8575,11 @@ msgstr[1] "%s credits"
 
 #. translators: %s: number of days
 #: includes/class-assets.php:435
-#, fuzzy, php-format
+#, php-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr[0] "%s dagen"
-msgstr[1] "%s dagen"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-assets.php:436
 msgid "No expiry"
@@ -8601,13 +8593,11 @@ msgstr "Verlengd tot %s"
 
 #. translators: %d: seconds the member must wait before requesting another email.
 #: includes/class-assets.php:440
-#, fuzzy, php-format
+#, php-format
 msgid "Please wait %d second before requesting another email."
 msgid_plural "Please wait %d seconds before requesting another email."
 msgstr[0] ""
-"Wacht alstublieft %d seconden voordat je opnieuw een e-mail aanvraagt."
 msgstr[1] ""
-"Wacht alstublieft %d seconden voordat je opnieuw een e-mail aanvraagt."
 
 #: includes/class-assets.php:446
 msgid ""
@@ -8699,21 +8689,19 @@ msgstr "Foto %1$d van %2$d uploaden…"
 
 #. translators: %d: maximum number of gallery images
 #: includes/class-assets.php:478
-#, fuzzy, php-format
+#, php-format
 msgid "You can upload a maximum of %d gallery image."
 msgid_plural "You can upload a maximum of %d gallery images."
-msgstr[0] "Je kunt maximaal %d galerieafbeeldingen uploaden."
-msgstr[1] "Je kunt maximaal %d galerieafbeeldingen uploaden."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: images that can still be added, 2: images selected
 #: includes/class-assets.php:480
-#, fuzzy, php-format
+#, php-format
 msgid "You can add %1$d more image. You selected %2$d."
 msgid_plural "You can add %1$d more images. You selected %2$d."
 msgstr[0] ""
-"Je kunt nog %1$d afbeelding(en) toevoegen. Je hebt %2$d geselecteerd."
 msgstr[1] ""
-"Je kunt nog %1$d afbeelding(en) toevoegen. Je hebt %2$d geselecteerd."
 
 #: includes/class-assets.php:482
 #: templates/blocks/listing-submission/step-media.php:55
@@ -9390,11 +9378,11 @@ msgstr "Pagina %s"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
 #: includes/class-render-helpers.php:493
-#, fuzzy, php-format
+#, php-format
 msgid "Page %1$s of %2$s (%3$s item)"
 msgid_plural "Page %1$s of %2$s (%3$s items)"
-msgstr[0] "Pagina %1$s van %2$s (%3$s items)"
-msgstr[1] "Pagina %1$s van %2$s (%3$s items)"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: current page number, 2: total page count
 #: includes/class-render-helpers.php:501
@@ -9546,11 +9534,11 @@ msgstr "Abonneren"
 
 #. translators: %d: number of credits
 #: includes/class-template-helpers.php:764
-#, fuzzy, php-format
+#, php-format
 msgid "%d credit"
 msgid_plural "%d credits"
-msgstr[0] "%d credits"
-msgstr[1] "%d credits"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/class-template-helpers.php:862
 msgid "Spam or advertising"
@@ -9973,11 +9961,11 @@ msgstr "Hiervoor is het creditsysteem nodig, dat niet actief is."
 
 #. translators: 1: credits required, 2: credits available
 #: includes/core/class-charge.php:141
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit for this (you have %2$s)."
 msgid_plural "You need %1$s credits for this (you have %2$s)."
-msgstr[0] "Je hebt hiervoor %1$s credits nodig (je hebt er %2$s)."
-msgstr[1] "Je hebt hiervoor %1$s credits nodig (je hebt er %2$s)."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/core/class-charge.php:160
 msgid "Could not reserve credits. Please try again."
@@ -11115,7 +11103,7 @@ msgstr[1] ""
 
 #. translators: 1: plan name, 2: characters allowed, 3: characters sent.
 #: includes/core/class-entitlements.php:265
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s plan includes a description of up to %2$s character; yours has "
 "%3$s. Shorten it or choose a bigger plan."
@@ -11123,11 +11111,7 @@ msgid_plural ""
 "The %1$s plan includes a description of up to %2$s characters; yours has "
 "%3$s. Shorten it or choose a bigger plan."
 msgstr[0] ""
-"Het plan %1$s bevat een beschrijving van maximaal %2$s tekens; die van jou "
-"heeft er %3$s. Kort die in of kies een groter plan."
 msgstr[1] ""
-"Het plan %1$s bevat een beschrijving van maximaal %2$s tekens; die van jou "
-"heeft er %3$s. Kort die in of kies een groter plan."
 
 #: includes/core/class-field-registry.php:63
 msgid "Text"
@@ -11287,11 +11271,11 @@ msgstr "Schrijf eerst een antwoord."
 
 #. translators: %s: maximum number of characters.
 #: includes/core/class-leads.php:284
-#, fuzzy, php-format
+#, php-format
 msgid "Keep the reply under %s character."
 msgid_plural "Keep the reply under %s characters."
-msgstr[0] "Houd het antwoord onder de %s tekens."
-msgstr[1] "Houd het antwoord onder de %s tekens."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/core/class-leads.php:287
 msgid "This lead has no valid email address to reply to."
@@ -11379,16 +11363,12 @@ msgstr[1] ""
 
 #. translators: 1: required credits, 2: current balance.
 #: includes/core/class-listing-limits.php:267
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$d credit to submit an additional listing (you have %2$d)."
 msgid_plural ""
 "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr[0] ""
-"Je hebt %1$d credits nodig om een extra aanbieding in te dienen (je hebt "
-"%2$d)."
 msgstr[1] ""
-"Je hebt %1$d credits nodig om een extra aanbieding in te dienen (je hebt "
-"%2$d)."
 
 #: includes/core/class-listing-type-defaults.php:58
 #: includes/workflow/class-notifications.php:1408
@@ -13413,11 +13393,11 @@ msgstr "Voor die bron is geen migrator geregistreerd."
 
 #. translators: %d: number of failed attempts at the same import chunk.
 #: includes/import-export/class-background-import.php:329
-#, fuzzy, php-format
+#, php-format
 msgid "Import failed after %d attempt at the same chunk."
 msgid_plural "Import failed after %d attempts at the same chunk."
-msgstr[0] "Importeren mislukt na %d pogingen op dezelfde chunk."
-msgstr[1] "Importeren mislukt na %d pogingen op dezelfde chunk."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: demo pack slug
 #: includes/import-export/class-background-import.php:441
@@ -14787,11 +14767,11 @@ msgstr ""
 
 #. translators: %d: number of days
 #: includes/rest/class-listings-controller.php:1992
-#, fuzzy, php-format
+#, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
-msgstr[0] "Je kunt verlengen binnen %d dagen na verlopen."
-msgstr[1] "Je kunt verlengen binnen %d dagen na verlopen."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/rest/class-listings-controller.php:2093
 msgid "Listing not ready to renew yet."
@@ -15115,7 +15095,7 @@ msgstr ""
 
 #. translators: 1: credits required, 2: current balance
 #: includes/rest/class-submission-controller.php:1167
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Submitting a listing costs %1$s credit and you have %2$s. Buy credits, then "
 "submit again."
@@ -15123,11 +15103,7 @@ msgid_plural ""
 "Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then "
 "submit again."
 msgstr[0] ""
-"Het indienen van een vermelding kost %1$s credits en je hebt er %2$s. Koop "
-"credits en dien daarna opnieuw in."
 msgstr[1] ""
-"Het indienen van een vermelding kost %1$s credits en je hebt er %2$s. Koop "
-"credits en dien daarna opnieuw in."
 
 #: includes/rest/class-submission-controller.php:1189
 msgid ""
@@ -15548,11 +15524,11 @@ msgstr "Verificatie-e-mail opnieuw verzenden"
 
 #. translators: 1: number of deleted rows, 2: retention days
 #: includes/workflow/class-expiration-cron.php:425
-#, fuzzy, php-format
+#, php-format
 msgid "Pruned %1$d analytics record older than %2$d days."
 msgid_plural "Pruned %1$d analytics records older than %2$d days."
-msgstr[0] "Verwijderd %1$d analyticrecords ouder dan %2$d dagen."
-msgstr[1] "Verwijderd %1$d analyticrecords ouder dan %2$d dagen."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/workflow/class-notifications.php:56
 msgid "7 days"
@@ -15774,11 +15750,11 @@ msgstr "Nieuwe vermelding moet worden beoordeeld: %s"
 
 #. translators: 1: listing title, 2: number of reports on it
 #: includes/workflow/class-notifications.php:1957
-#, fuzzy, php-format
+#, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
-msgstr[0] "Vermelding %2$d keer gemeld: %1$s"
-msgstr[1] "Vermelding %2$d keer gemeld: %1$s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: listing title
 #: includes/workflow/class-notifications.php:1962
@@ -15994,11 +15970,11 @@ msgstr "%s, vandaag"
 
 #. translators: %d: number of additional events
 #: templates/blocks/listing-calendar/calendar.php:106
-#, fuzzy, php-format
+#, php-format
 msgid "%d more event"
 msgid_plural "%d more events"
-msgstr[0] "%d meer evenementen"
-msgstr[1] "%d meer evenementen"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: month and year
 #: templates/blocks/listing-calendar/calendar.php:127
@@ -16046,11 +16022,11 @@ msgstr "Je vermelding"
 
 #. translators: %s: number of categories
 #: templates/blocks/listing-categories/categories.php:129
-#, fuzzy, php-format
+#, php-format
 msgid "View all %s category"
 msgid_plural "View all %s categories"
-msgstr[0] "Alle %s categorieën bekijken"
-msgstr[1] "Alle %s categorieën bekijken"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/blocks/listing-categories/categories.php:134
 msgid "Show fewer"
@@ -16311,11 +16287,11 @@ msgstr "Kaart overslaan, ga naar listingresultaten"
 
 #. translators: %d: number of markers
 #: templates/blocks/listing-map/map.php:54
-#, fuzzy, php-format
+#, php-format
 msgid "Map showing %d listing location"
 msgid_plural "Map showing %d listing locations"
-msgstr[0] "Kaart met %d listinglocaties"
-msgstr[1] "Kaart met %d listinglocaties"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/blocks/listing-map/map.php:77
 #: templates/blocks/listing-search/search-bar.php:117
@@ -16619,11 +16595,11 @@ msgstr "Vervangen"
 
 #. translators: %d: max gallery images
 #: templates/blocks/listing-submission/step-media.php:95
-#, fuzzy, php-format
+#, php-format
 msgid "Gallery (up to %d photo)"
 msgid_plural "Gallery (up to %d photos)"
-msgstr[0] "Galerij (tot %d foto's)"
-msgstr[1] "Galerij (tot %d foto's)"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/blocks/listing-submission/step-media.php:111
 msgid "Gallery image"
@@ -16940,15 +16916,11 @@ msgstr "Creditbedrag"
 
 #. translators: %s: credits owed
 #: templates/blocks/user-dashboard/tab-credits.php:236
-#, fuzzy, php-format
+#, php-format
 msgid "You owe %s credit. Paid actions are paused until you top up."
 msgid_plural "You owe %s credits. Paid actions are paused until you top up."
 msgstr[0] ""
-"Je bent %s credits verschuldigd. Betaalde acties zijn gepauzeerd totdat je "
-"aanvult."
 msgstr[1] ""
-"Je bent %s credits verschuldigd. Betaalde acties zijn gepauzeerd totdat je "
-"aanvult."
 
 #. translators: %d: low credit threshold value.
 #: templates/blocks/user-dashboard/tab-credits.php:247
@@ -17187,11 +17159,11 @@ msgstr "Gepauzeerd - credits nodig om te activeren"
 
 #. translators: 1: plan name, 2: plan cost in credits
 #: templates/blocks/user-dashboard/tab-listings.php:396
-#, fuzzy, php-format
+#, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
 msgid_plural "Plan: %1$s - costs %2$s credits to activate."
-msgstr[0] "Plan: %1$s - kost %2$s credits om te activeren."
-msgstr[1] "Plan: %1$s - kost %2$s credits om te activeren."
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:405
 msgid "Your balance:"
@@ -17235,11 +17207,11 @@ msgstr ""
 
 #. translators: %s: credits needed
 #: templates/blocks/user-dashboard/tab-listings.php:442
-#, fuzzy, php-format
+#, php-format
 msgid "Buy %s credit to resume"
 msgid_plural "Buy %s credits to resume"
-msgstr[0] "Koop %s credits om door te gaan"
-msgstr[1] "Koop %s credits om door te gaan"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Why was this paused?"
@@ -17714,11 +17686,11 @@ msgstr "Je vermelding verloopt morgen"
 
 #. translators: %d: number of days until expiration
 #: templates/emails/listing-expiring-soon.php:32
-#, fuzzy, php-format
+#, php-format
 msgid "Your listing expires in %d day"
 msgid_plural "Your listing expires in %d days"
-msgstr[0] "Je vermelding verloopt over %d dagen"
-msgstr[1] "Je vermelding verloopt over %d dagen"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: listing title
 #: templates/emails/listing-expiring-soon.php:56

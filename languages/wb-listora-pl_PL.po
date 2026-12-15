@@ -926,27 +926,24 @@ msgstr "Pozostało"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:993
-#, fuzzy, php-format
+#, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural ""
 "You have reached your limit. Submit another listing for %d credits."
-msgstr[0] "Osiągnąłeś limit. Prześlij kolejne ogłoszenie za %d kredytów."
-msgstr[1] "Osiągnąłeś limit. Prześlij kolejne ogłoszenie za %d kredytów."
-msgstr[2] "Osiągnąłeś limit. Prześlij kolejne ogłoszenie za %d kredytów."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: 1: period label, 2: credits cost.
 #: blocks/user-dashboard/render.php:999
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural ""
 "You have reached your limit %1$s. Submit another listing for %2$d credits."
 msgstr[0] ""
-"Osiągnąłeś limit %1$s. Prześlij kolejne ogłoszenie za %2$d kredytów."
 msgstr[1] ""
-"Osiągnąłeś limit %1$s. Prześlij kolejne ogłoszenie za %2$d kredytów."
 msgstr[2] ""
-"Osiągnąłeś limit %1$s. Prześlij kolejne ogłoszenie za %2$d kredytów."
 
 #: blocks/user-dashboard/render.php:1008
 #: includes/class-template-helpers.php:702
@@ -957,12 +954,12 @@ msgstr "Kup kredyty"
 
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:1015
-#, fuzzy, php-format
+#, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
-msgstr[0] "Prześlij za %d kredytów"
-msgstr[1] "Prześlij za %d kredytów"
-msgstr[2] "Prześlij za %d kredytów"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: blocks/user-dashboard/render.php:1026
 msgid ""
@@ -1326,12 +1323,12 @@ msgstr "Wprowadzenie"
 
 #. translators: 1: completed count, 2: total count
 #: includes/admin/class-admin.php:1141
-#, fuzzy, php-format
+#, php-format
 msgid "%1$d of %2$d step completed"
 msgid_plural "%1$d of %2$d steps completed"
-msgstr[0] "Ukończono %1$d z %2$d kroków"
-msgstr[1] "Ukończono %1$d z %2$d kroków"
-msgstr[2] "Ukończono %1$d z %2$d kroków"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: %s: number of listings.
 #: includes/admin/class-admin.php:1218
@@ -3768,7 +3765,7 @@ msgstr ""
 
 #. translators: 1: indexed rows, 2: published listings
 #: includes/admin/class-health-check.php:386
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Only %1$s of %2$s published listing is indexed, so search results are "
 "incomplete."
@@ -3776,14 +3773,8 @@ msgid_plural ""
 "Only %1$s of %2$s published listings are indexed, so search results are "
 "incomplete."
 msgstr[0] ""
-"Tylko %1$s z %2$s opublikowanych ogłoszeń jest zaindeksowanych, więc wyniki "
-"wyszukiwania są niepełne."
 msgstr[1] ""
-"Tylko %1$s z %2$s opublikowanych ogłoszeń jest zaindeksowanych, więc wyniki "
-"wyszukiwania są niepełne."
 msgstr[2] ""
-"Tylko %1$s z %2$s opublikowanych ogłoszeń jest zaindeksowanych, więc wyniki "
-"wyszukiwania są niepełne."
 
 #. translators: %s: number of indexed listings
 #: includes/admin/class-health-check.php:400
@@ -8224,12 +8215,12 @@ msgstr[2] "%s wyników"
 
 #. translators: 1: first result number, 2: last result number, 3: total results
 #: includes/class-assets.php:289 includes/class-render-helpers.php:588
-#, fuzzy, php-format
+#, php-format
 msgid "Showing %1$s&ndash;%2$s of %3$s listing"
 msgid_plural "Showing %1$s&ndash;%2$s of %3$s listings"
-msgstr[0] "Wyświetlanie %1$s&ndash;%2$s z %3$s ogłoszeń"
-msgstr[1] "Wyświetlanie %1$s&ndash;%2$s z %3$s ogłoszeń"
-msgstr[2] "Wyświetlanie %1$s&ndash;%2$s z %3$s ogłoszeń"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:290
 #: templates/blocks/user-dashboard/tab-credits.php:226
@@ -8241,12 +8232,12 @@ msgstr[2] "kredytów"
 
 #. translators: %s: number of similar listings not shown
 #: includes/class-assets.php:292
-#, fuzzy, php-format
+#, php-format
 msgid "+ %s more similar listing not shown."
 msgid_plural "+ %s more similar listings not shown."
-msgstr[0] "Możesz przesłać tylko ogłoszenie, którego jesteś właścicielem."
-msgstr[1] "Możesz przesłać tylko ogłoszenie, którego jesteś właścicielem."
-msgstr[2] "Możesz przesłać tylko ogłoszenie, którego jesteś właścicielem."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:293
 msgid "Search failed. Please try again."
@@ -8614,12 +8605,12 @@ msgstr ""
 
 #. translators: 1: credits required, 2: credits the member currently holds.
 #: includes/class-assets.php:428
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit to renew (you have %2$s)."
 msgid_plural "You need %1$s credits to renew (you have %2$s)."
-msgstr[0] "Potrzebujesz %1$s kredytów, aby odnowić (masz %2$s)."
-msgstr[1] "Potrzebujesz %1$s kredytów, aby odnowić (masz %2$s)."
-msgstr[2] "Potrzebujesz %1$s kredytów, aby odnowić (masz %2$s)."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:429
 #: templates/blocks/user-dashboard/tab-listings.php:443
@@ -8643,12 +8634,12 @@ msgstr[2] "%s kredytów"
 
 #. translators: %s: number of days
 #: includes/class-assets.php:435
-#, fuzzy, php-format
+#, php-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr[0] "%s dni"
-msgstr[1] "%s dni"
-msgstr[2] "%s dni"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:436
 msgid "No expiry"
@@ -8662,12 +8653,12 @@ msgstr "Odnowiono do %s"
 
 #. translators: %d: seconds the member must wait before requesting another email.
 #: includes/class-assets.php:440
-#, fuzzy, php-format
+#, php-format
 msgid "Please wait %d second before requesting another email."
 msgid_plural "Please wait %d seconds before requesting another email."
-msgstr[0] "Czekaj %d sekund, zanim poprosisz o kolejny e-mail."
-msgstr[1] "Czekaj %d sekund, zanim poprosisz o kolejny e-mail."
-msgstr[2] "Czekaj %d sekund, zanim poprosisz o kolejny e-mail."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:446
 msgid ""
@@ -8759,21 +8750,21 @@ msgstr "Przesyłanie zdjęcia %1$d z %2$d…"
 
 #. translators: %d: maximum number of gallery images
 #: includes/class-assets.php:478
-#, fuzzy, php-format
+#, php-format
 msgid "You can upload a maximum of %d gallery image."
 msgid_plural "You can upload a maximum of %d gallery images."
-msgstr[0] "Możesz przesłać maksymalnie %d zdjęć galerii."
-msgstr[1] "Możesz przesłać maksymalnie %d zdjęć galerii."
-msgstr[2] "Możesz przesłać maksymalnie %d zdjęć galerii."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: 1: images that can still be added, 2: images selected
 #: includes/class-assets.php:480
-#, fuzzy, php-format
+#, php-format
 msgid "You can add %1$d more image. You selected %2$d."
 msgid_plural "You can add %1$d more images. You selected %2$d."
-msgstr[0] "Możesz dodać %1$d kolejne zdjęcie(a). Wybrałeś %2$d."
-msgstr[1] "Możesz dodać %1$d kolejne zdjęcie(a). Wybrałeś %2$d."
-msgstr[2] "Możesz dodać %1$d kolejne zdjęcie(a). Wybrałeś %2$d."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-assets.php:482
 #: templates/blocks/listing-submission/step-media.php:55
@@ -9449,12 +9440,12 @@ msgstr "Strona %s"
 
 #. translators: 1: current page number, 2: total page count, 3: total item count
 #: includes/class-render-helpers.php:493
-#, fuzzy, php-format
+#, php-format
 msgid "Page %1$s of %2$s (%3$s item)"
 msgid_plural "Page %1$s of %2$s (%3$s items)"
-msgstr[0] "Strona %1$s z %2$s (elementów: %3$s)"
-msgstr[1] "Strona %1$s z %2$s (elementów: %3$s)"
-msgstr[2] "Strona %1$s z %2$s (elementów: %3$s)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: 1: current page number, 2: total page count
 #: includes/class-render-helpers.php:501
@@ -9605,12 +9596,12 @@ msgstr "Subskrybuj"
 
 #. translators: %d: number of credits
 #: includes/class-template-helpers.php:764
-#, fuzzy, php-format
+#, php-format
 msgid "%d credit"
 msgid_plural "%d credits"
-msgstr[0] "%d kredytów"
-msgstr[1] "%d kredytów"
-msgstr[2] "%d kredytów"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/class-template-helpers.php:862
 msgid "Spam or advertising"
@@ -10027,12 +10018,12 @@ msgstr "Wymaga to systemu kredytów, który nie jest aktywny."
 
 #. translators: 1: credits required, 2: credits available
 #: includes/core/class-charge.php:141
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$s credit for this (you have %2$s)."
 msgid_plural "You need %1$s credits for this (you have %2$s)."
-msgstr[0] "Potrzebna liczba kredytów: %1$s (dostępne: %2$s)."
-msgstr[1] "Potrzebna liczba kredytów: %1$s (dostępne: %2$s)."
-msgstr[2] "Potrzebna liczba kredytów: %1$s (dostępne: %2$s)."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/core/class-charge.php:160
 msgid "Could not reserve credits. Please try again."
@@ -11173,7 +11164,7 @@ msgstr[2] ""
 
 #. translators: 1: plan name, 2: characters allowed, 3: characters sent.
 #: includes/core/class-entitlements.php:265
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "The %1$s plan includes a description of up to %2$s character; yours has "
 "%3$s. Shorten it or choose a bigger plan."
@@ -11181,14 +11172,8 @@ msgid_plural ""
 "The %1$s plan includes a description of up to %2$s characters; yours has "
 "%3$s. Shorten it or choose a bigger plan."
 msgstr[0] ""
-"Plan %1$s obejmuje opis o długości do %2$s znaków; Twój ma ich %3$s. Skróć "
-"go lub wybierz większy plan."
 msgstr[1] ""
-"Plan %1$s obejmuje opis o długości do %2$s znaków; Twój ma ich %3$s. Skróć "
-"go lub wybierz większy plan."
 msgstr[2] ""
-"Plan %1$s obejmuje opis o długości do %2$s znaków; Twój ma ich %3$s. Skróć "
-"go lub wybierz większy plan."
 
 #: includes/core/class-field-registry.php:63
 msgid "Text"
@@ -11349,12 +11334,12 @@ msgstr "Najpierw napisz odpowiedź."
 
 #. translators: %s: maximum number of characters.
 #: includes/core/class-leads.php:284
-#, fuzzy, php-format
+#, php-format
 msgid "Keep the reply under %s character."
 msgid_plural "Keep the reply under %s characters."
-msgstr[0] "Limit znaków odpowiedzi: %s."
-msgstr[1] "Limit znaków odpowiedzi: %s."
-msgstr[2] "Limit znaków odpowiedzi: %s."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/core/class-leads.php:287
 msgid "This lead has no valid email address to reply to."
@@ -11444,16 +11429,13 @@ msgstr[2] ""
 
 #. translators: 1: required credits, 2: current balance.
 #: includes/core/class-listing-limits.php:267
-#, fuzzy, php-format
+#, php-format
 msgid "You need %1$d credit to submit an additional listing (you have %2$d)."
 msgid_plural ""
 "You need %1$d credits to submit an additional listing (you have %2$d)."
 msgstr[0] ""
-"Potrzebujesz %1$d kredytów, aby przesłać dodatkowe ogłoszenie (masz %2$d)."
 msgstr[1] ""
-"Potrzebujesz %1$d kredytów, aby przesłać dodatkowe ogłoszenie (masz %2$d)."
 msgstr[2] ""
-"Potrzebujesz %1$d kredytów, aby przesłać dodatkowe ogłoszenie (masz %2$d)."
 
 #: includes/core/class-listing-type-defaults.php:58
 #: includes/workflow/class-notifications.php:1408
@@ -13486,12 +13468,12 @@ msgstr "Dla tego źródła nie zarejestrowano migratora."
 
 #. translators: %d: number of failed attempts at the same import chunk.
 #: includes/import-export/class-background-import.php:329
-#, fuzzy, php-format
+#, php-format
 msgid "Import failed after %d attempt at the same chunk."
 msgid_plural "Import failed after %d attempts at the same chunk."
-msgstr[0] "Import nie powiódł się po %d próbach w tym samym fragmencie."
-msgstr[1] "Import nie powiódł się po %d próbach w tym samym fragmencie."
-msgstr[2] "Import nie powiódł się po %d próbach w tym samym fragmencie."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: %s: demo pack slug
 #: includes/import-export/class-background-import.php:441
@@ -14868,12 +14850,12 @@ msgstr ""
 
 #. translators: %d: number of days
 #: includes/rest/class-listings-controller.php:1992
-#, fuzzy, php-format
+#, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
-msgstr[0] "Możesz odnowić w ciągu %d dni od wygaśnięcia."
-msgstr[1] "Możesz odnowić w ciągu %d dni od wygaśnięcia."
-msgstr[2] "Możesz odnowić w ciągu %d dni od wygaśnięcia."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/rest/class-listings-controller.php:2093
 msgid "Listing not ready to renew yet."
@@ -15197,7 +15179,7 @@ msgstr ""
 
 #. translators: 1: credits required, 2: current balance
 #: includes/rest/class-submission-controller.php:1167
-#, fuzzy, php-format
+#, php-format
 msgid ""
 "Submitting a listing costs %1$s credit and you have %2$s. Buy credits, then "
 "submit again."
@@ -15205,14 +15187,8 @@ msgid_plural ""
 "Submitting a listing costs %1$s credits and you have %2$s. Buy credits, then "
 "submit again."
 msgstr[0] ""
-"Przesłanie ogłoszenia kosztuje %1$s kredytów, a masz %2$s. Kup kredyty, a "
-"następnie prześlij ponownie."
 msgstr[1] ""
-"Przesłanie ogłoszenia kosztuje %1$s kredytów, a masz %2$s. Kup kredyty, a "
-"następnie prześlij ponownie."
 msgstr[2] ""
-"Przesłanie ogłoszenia kosztuje %1$s kredytów, a masz %2$s. Kup kredyty, a "
-"następnie prześlij ponownie."
 
 #: includes/rest/class-submission-controller.php:1189
 msgid ""
@@ -15634,12 +15610,12 @@ msgstr "Wyślij ponownie wiadomość e-mail weryfikacyjną"
 
 #. translators: 1: number of deleted rows, 2: retention days
 #: includes/workflow/class-expiration-cron.php:425
-#, fuzzy, php-format
+#, php-format
 msgid "Pruned %1$d analytics record older than %2$d days."
 msgid_plural "Pruned %1$d analytics records older than %2$d days."
-msgstr[0] "Usunięto %1$d rekordów analityki starszych niż %2$d dni."
-msgstr[1] "Usunięto %1$d rekordów analityki starszych niż %2$d dni."
-msgstr[2] "Usunięto %1$d rekordów analityki starszych niż %2$d dni."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/workflow/class-notifications.php:56
 msgid "7 days"
@@ -15862,12 +15838,12 @@ msgstr "Nowe ogłoszenie wymaga przeglądu: %s"
 
 #. translators: 1: listing title, 2: number of reports on it
 #: includes/workflow/class-notifications.php:1957
-#, fuzzy, php-format
+#, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
-msgstr[0] "Ogłoszenie zgłoszone %2$d razy: %1$s"
-msgstr[1] "Ogłoszenie zgłoszone %2$d razy: %1$s"
-msgstr[2] "Ogłoszenie zgłoszone %2$d razy: %1$s"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: %s: listing title
 #: includes/workflow/class-notifications.php:1962
@@ -16086,12 +16062,12 @@ msgstr "%s, dzisiaj"
 
 #. translators: %d: number of additional events
 #: templates/blocks/listing-calendar/calendar.php:106
-#, fuzzy, php-format
+#, php-format
 msgid "%d more event"
 msgid_plural "%d more events"
-msgstr[0] "%d więcej zdarzeń"
-msgstr[1] "%d więcej zdarzeń"
-msgstr[2] "%d więcej zdarzeń"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: %s: month and year
 #: templates/blocks/listing-calendar/calendar.php:127
@@ -16139,12 +16115,12 @@ msgstr "Twoje ogłoszenie"
 
 #. translators: %s: number of categories
 #: templates/blocks/listing-categories/categories.php:129
-#, fuzzy, php-format
+#, php-format
 msgid "View all %s category"
 msgid_plural "View all %s categories"
-msgstr[0] "Zobacz wszystkie kategorie (%s)"
-msgstr[1] "Zobacz wszystkie kategorie (%s)"
-msgstr[2] "Zobacz wszystkie kategorie (%s)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: templates/blocks/listing-categories/categories.php:134
 msgid "Show fewer"
@@ -16405,12 +16381,12 @@ msgstr "Pomiń mapę, przejdź do wyników ogłoszeń"
 
 #. translators: %d: number of markers
 #: templates/blocks/listing-map/map.php:54
-#, fuzzy, php-format
+#, php-format
 msgid "Map showing %d listing location"
 msgid_plural "Map showing %d listing locations"
-msgstr[0] "Mapa pokazująca %d lokalizacji ogłoszeń"
-msgstr[1] "Mapa pokazująca %d lokalizacji ogłoszeń"
-msgstr[2] "Mapa pokazująca %d lokalizacji ogłoszeń"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: templates/blocks/listing-map/map.php:77
 #: templates/blocks/listing-search/search-bar.php:117
@@ -16714,12 +16690,12 @@ msgstr "Zamień"
 
 #. translators: %d: max gallery images
 #: templates/blocks/listing-submission/step-media.php:95
-#, fuzzy, php-format
+#, php-format
 msgid "Gallery (up to %d photo)"
 msgid_plural "Gallery (up to %d photos)"
-msgstr[0] "Galeria (do %d zdjęć)"
-msgstr[1] "Galeria (do %d zdjęć)"
-msgstr[2] "Galeria (do %d zdjęć)"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: templates/blocks/listing-submission/step-media.php:111
 msgid "Gallery image"
@@ -17036,18 +17012,12 @@ msgstr "Saldo kredytów"
 
 #. translators: %s: credits owed
 #: templates/blocks/user-dashboard/tab-credits.php:236
-#, fuzzy, php-format
+#, php-format
 msgid "You owe %s credit. Paid actions are paused until you top up."
 msgid_plural "You owe %s credits. Paid actions are paused until you top up."
 msgstr[0] ""
-"Zadłużenie: %s kredytów. Płatne akcje są wstrzymane do czasu doładowania "
-"konta."
 msgstr[1] ""
-"Zadłużenie: %s kredytów. Płatne akcje są wstrzymane do czasu doładowania "
-"konta."
 msgstr[2] ""
-"Zadłużenie: %s kredytów. Płatne akcje są wstrzymane do czasu doładowania "
-"konta."
 
 #. translators: %d: low credit threshold value.
 #: templates/blocks/user-dashboard/tab-credits.php:247
@@ -17288,12 +17258,12 @@ msgstr "Wstrzymane - wymagane kredyty do aktywacji"
 
 #. translators: 1: plan name, 2: plan cost in credits
 #: templates/blocks/user-dashboard/tab-listings.php:396
-#, fuzzy, php-format
+#, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
 msgid_plural "Plan: %1$s - costs %2$s credits to activate."
-msgstr[0] "Plan: %1$s - kosztuje %2$s kredytów do aktywacji."
-msgstr[1] "Plan: %1$s - kosztuje %2$s kredytów do aktywacji."
-msgstr[2] "Plan: %1$s - kosztuje %2$s kredytów do aktywacji."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:405
 msgid "Your balance:"
@@ -17337,12 +17307,12 @@ msgstr ""
 
 #. translators: %s: credits needed
 #: templates/blocks/user-dashboard/tab-listings.php:442
-#, fuzzy, php-format
+#, php-format
 msgid "Buy %s credit to resume"
 msgid_plural "Buy %s credits to resume"
-msgstr[0] "Kup %s kredytów, aby wznowić"
-msgstr[1] "Kup %s kredytów, aby wznowić"
-msgstr[2] "Kup %s kredytów, aby wznowić"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Why was this paused?"
@@ -17816,12 +17786,12 @@ msgstr "Twoje ogłoszenie wygasa jutro"
 
 #. translators: %d: number of days until expiration
 #: templates/emails/listing-expiring-soon.php:32
-#, fuzzy, php-format
+#, php-format
 msgid "Your listing expires in %d day"
 msgid_plural "Your listing expires in %d days"
-msgstr[0] "Twoje ogłoszenie wygasa za %d dni"
-msgstr[1] "Twoje ogłoszenie wygasa za %d dni"
-msgstr[2] "Twoje ogłoszenie wygasa za %d dni"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #. translators: %s: listing title
 #: templates/emails/listing-expiring-soon.php:56
