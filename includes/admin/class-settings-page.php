@@ -1158,7 +1158,12 @@ class Settings_Page {
 						<th scope="row"><label for="label_plural"><?php esc_html_e( 'Many', 'wb-listora' ); ?></label></th>
 						<td>
 							<input type="text" id="label_plural" name="<?php echo esc_attr( $opt ); ?>[label_plural]" value="<?php echo esc_attr( $many ); ?>" placeholder="<?php esc_attr_e( 'Listings', 'wb-listora' ); ?>" class="regular-text" />
-							<p class="description"><?php esc_html_e( 'Defaults: Listing / Listings. Clear both to go back. On a translated site, only text still in English changes.', 'wb-listora' ); ?></p>
+							<p class="description">
+								<?php
+								/* translators: 1: the default word for one listing, 2: the default word for many listings. */
+								echo esc_html( sprintf( __( 'Defaults: %1$s / %2$s. Clear both to go back. On a translated site, only text still in English changes.', 'wb-listora' ), __( 'Listing', 'wb-listora' ), __( 'Listings', 'wb-listora' ) ) );
+								?>
+							</p>
 						</td>
 					</tr>
 					<tr>
