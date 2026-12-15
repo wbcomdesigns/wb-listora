@@ -715,6 +715,11 @@ function wb_listora_near_me_radius_options() {
 	return $options;
 }
 
+/**
+ * Default value of every stored setting, keyed by setting.
+ *
+ * @return array<string, mixed>
+ */
 function wb_listora_get_default_settings() {
 	return array(
 		'per_page'                       => 20,

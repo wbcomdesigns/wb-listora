@@ -184,6 +184,20 @@ class Settings_Page {
 	}
 
 	/**
+	 * Every key a settings save reads: the stored settings plus the form-only companions sanitize() consumes.
+	 *
+	 * @since 2.1.4
+	 *
+	 * @return string[]
+	 */
+	public static function known_keys() {
+		return array_merge(
+			array_keys( wb_listora_get_default_settings() ),
+			array( 'legal_terms_page_id', 'listing_limits_default_unlimited', 'listing_limits_unlimited', 'social_platforms', 'submission_roles', 'submission_who' )
+		);
+	}
+
+	/**
 	 * The values each fixed-choice setting may hold, keyed by setting.
 	 *
 	 * The one list the sanitizer checks, so the settings screen, the REST route and the settings

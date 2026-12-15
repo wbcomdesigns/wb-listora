@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T18:28:31+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:18:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -314,7 +314,7 @@ msgid "Report"
 msgstr ""
 
 #: blocks/listing-detail/render.php:644
-#: includes/admin/class-settings-page.php:566
+#: includes/admin/class-settings-page.php:580
 #: templates/blocks/user-dashboard/tab-listings.php:511
 msgid "More"
 msgstr ""
@@ -356,7 +356,7 @@ msgstr ""
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1582
+#: includes/admin/class-settings-page.php:1596
 #: includes/class-assets.php:325
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:579
@@ -538,7 +538,7 @@ msgid "Open Map settings"
 msgstr ""
 
 #: blocks/listing-search/render.php:34
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1151
 #: src/blocks/listing-search/index.js:145
 msgid "Search listings..."
 msgstr ""
@@ -641,7 +641,7 @@ msgid "Media"
 msgstr ""
 
 #: blocks/listing-submission/render.php:320
-#: includes/admin/class-settings-page.php:1526
+#: includes/admin/class-settings-page.php:1540
 msgid "Preview"
 msgstr ""
 
@@ -689,7 +689,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1148
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -834,7 +834,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:355
 #: includes/admin/class-email-templates-page.php:362
 #: includes/admin/class-email-templates-page.php:376
-#: includes/admin/class-settings-page.php:492
+#: includes/admin/class-settings-page.php:506
 #: includes/admin/class-type-editor.php:700
 #: includes/class-template-helpers.php:485
 #: includes/import-export/class-geodirectory-migrator.php:337
@@ -906,9 +906,9 @@ msgid "Limit"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:978
-#: includes/admin/class-credits-settings-tab.php:419
-#: includes/admin/class-credits-settings-tab.php:461
-#: includes/admin/class-credits-settings-tab.php:508
+#: includes/admin/class-credits-settings-tab.php:417
+#: includes/admin/class-credits-settings-tab.php:459
+#: includes/admin/class-credits-settings-tab.php:506
 msgid "Unlimited"
 msgstr ""
 
@@ -974,9 +974,9 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1136
-#: includes/admin/class-settings-page.php:1162
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1150
+#: includes/admin/class-settings-page.php:1176
+#: includes/admin/class-settings-page.php:1180
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -996,16 +996,16 @@ msgid "Taxonomies"
 msgstr ""
 
 #: includes/admin/class-admin-hubs.php:72
-#: includes/admin/class-settings-page.php:1245
-#: includes/admin/class-settings-page.php:1248
-#: includes/admin/class-settings-page.php:1407
+#: includes/admin/class-settings-page.php:1259
+#: includes/admin/class-settings-page.php:1262
+#: includes/admin/class-settings-page.php:1421
 #: includes/admin/class-type-editor.php:690
 msgid "Moderation"
 msgstr ""
 
 #: includes/admin/class-admin-hubs.php:73
 #: includes/admin/class-pro-promotion.php:598
-#: includes/admin/class-settings-page.php:504
+#: includes/admin/class-settings-page.php:518
 msgid "Monetization"
 msgstr ""
 
@@ -1021,7 +1021,7 @@ msgstr ""
 #: includes/admin/class-admin-hubs.php:76
 #: includes/admin/class-admin.php:471
 #: includes/admin/class-admin.php:472
-#: includes/admin/class-settings-page.php:716
+#: includes/admin/class-settings-page.php:730
 #: includes/admin/views/integrations.php:84
 #: src/editor/server-side-block.js:20
 msgid "Settings"
@@ -1057,7 +1057,7 @@ msgid "Filter by status"
 msgstr ""
 
 #: includes/admin/class-admin-table.php:400
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1151
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
 #: assets/js/admin/type-editor.js:399
@@ -1167,7 +1167,7 @@ msgstr ""
 #: includes/admin/class-admin.php:423
 #: includes/admin/class-features-settings-tab.php:221
 #: includes/admin/class-list-screen-header.php:44
-#: includes/admin/class-settings-page.php:482
+#: includes/admin/class-settings-page.php:496
 #: includes/core/class-taxonomies.php:240
 #: templates/blocks/listing-search/filters.php:162
 msgid "Features"
@@ -1210,7 +1210,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:505
 #: includes/admin/class-admin.php:506
-#: includes/admin/class-settings-page.php:527
+#: includes/admin/class-settings-page.php:541
 #: includes/admin/views/integrations.php:34
 msgid "Integrations"
 msgstr ""
@@ -1605,8 +1605,8 @@ msgstr ""
 #: includes/admin/class-admin.php:2176
 #: includes/admin/class-leads-page.php:175
 #: includes/admin/class-leads-page.php:306
-#: includes/admin/class-settings-page.php:1155
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1169
+#: includes/admin/class-settings-page.php:1180
 #: includes/core/class-leads.php:467
 #: includes/privacy/class-privacy-exporter.php:229
 #: includes/privacy/class-privacy-exporter.php:326
@@ -2246,143 +2246,143 @@ msgstr ""
 msgid "Transaction log + refund tooling"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:46
+#: includes/admin/class-credits-settings-tab.php:64
 msgid "Credits work with Listora Pro. Once Pro is active, you set what listings and Featured upgrades cost here."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:71
+#: includes/admin/class-credits-settings-tab.php:68
 msgid "Credit Costs"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:72
+#: includes/admin/class-credits-settings-tab.php:69
 msgid "Credits charged for submitting listings and upgrading them to Featured. Set any cost to 0 to make that action free."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:77
+#: includes/admin/class-credits-settings-tab.php:74
 msgid "Listing submission cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:88
-#: includes/admin/class-credits-settings-tab.php:104
-#: includes/admin/class-credits-settings-tab.php:141
-#: includes/admin/class-settings-page.php:1109
+#: includes/admin/class-credits-settings-tab.php:85
+#: includes/admin/class-credits-settings-tab.php:101
+#: includes/admin/class-credits-settings-tab.php:139
+#: includes/admin/class-settings-page.php:1123
 msgid "credits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:89
+#: includes/admin/class-credits-settings-tab.php:86
 msgid "Charged when submitting a standard listing without a paid plan. Set to 0 for free submissions."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:93
+#: includes/admin/class-credits-settings-tab.php:90
 msgid "Featured upgrade cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:105
+#: includes/admin/class-credits-settings-tab.php:102
 msgid "Charged when a user upgrades an existing listing to Featured. Set to 0 to make upgrades free."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:109
+#: includes/admin/class-credits-settings-tab.php:106
 msgid "Featured duration"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:111
+#: includes/admin/class-credits-settings-tab.php:108
 msgid "Permanent"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:111
-#: includes/admin/class-settings-page.php:1084
-#: includes/admin/class-settings-page.php:1099
+#: includes/admin/class-credits-settings-tab.php:108
+#: includes/admin/class-settings-page.php:1098
+#: includes/admin/class-settings-page.php:1113
 msgid "days"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:112
+#: includes/admin/class-credits-settings-tab.php:109
 msgid "How long a listing stays featured after upgrade. Tick Permanent to never expire."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:124
+#: includes/admin/class-credits-settings-tab.php:122
 msgid "Payment Webhook"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:125
+#: includes/admin/class-credits-settings-tab.php:123
 msgid "Endpoint your payment provider POSTs to when a customer completes a purchase. Listora verifies the HMAC signature, credits the matching user, and writes a transaction ledger row."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:130
+#: includes/admin/class-credits-settings-tab.php:128
 msgid "Low Balance Alert"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:142
+#: includes/admin/class-credits-settings-tab.php:140
 msgid "Email the user when their credit balance drops below this amount. Set to 0 to disable."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:146
+#: includes/admin/class-credits-settings-tab.php:144
 msgid "Webhook URL"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:152
-#: includes/admin/class-credits-settings-tab.php:167
+#: includes/admin/class-credits-settings-tab.php:150
+#: includes/admin/class-credits-settings-tab.php:165
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:155
+#: includes/admin/class-credits-settings-tab.php:153
 msgid "Paste this URL into your payment provider as the webhook destination. See the integration guide below for per-provider setup steps."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:160
+#: includes/admin/class-credits-settings-tab.php:158
 msgid "Webhook Secret"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:164
+#: includes/admin/class-credits-settings-tab.php:162
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:164
+#: includes/admin/class-credits-settings-tab.php:162
 msgid "Hide"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:170
+#: includes/admin/class-credits-settings-tab.php:168
 msgid "Shared secret used to verify incoming webhook requests. Keep this value private."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:178
+#: includes/admin/class-credits-settings-tab.php:176
 msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:181
+#: includes/admin/class-credits-settings-tab.php:179
 msgid "Request contract"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:182
+#: includes/admin/class-credits-settings-tab.php:180
 msgid "Your provider (or a small relay you control) sends a signed POST to the Webhook URL above. Listora rejects anything missing the headers below."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:186
+#: includes/admin/class-credits-settings-tab.php:184
 msgid "Header"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:187
+#: includes/admin/class-credits-settings-tab.php:185
 msgid "Value"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:192
+#: includes/admin/class-credits-settings-tab.php:190
 msgid "Unix seconds at time of request. Anything more than 5 minutes off the server clock is rejected (replay defence)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:197
+#: includes/admin/class-credits-settings-tab.php:195
 msgid "JSON body fields"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:201
+#: includes/admin/class-credits-settings-tab.php:199
 msgid "Field"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:202
+#: includes/admin/class-credits-settings-tab.php:200
 #: assets/js/admin/type-editor.js:396
 #: assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:203
+#: includes/admin/class-credits-settings-tab.php:201
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
@@ -2390,303 +2390,303 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:205
 msgid "yes"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:205
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "or"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "one of"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "`credits` = exact number to add. `amount` = currency value (multiplied by your Credit Rate setting). At least one must be > 0."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:209
-#: includes/admin/class-credits-settings-tab.php:210
+#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "recommended"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:207
 msgid "Provider transaction reference, stored on the ledger row for reconciliation."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:210
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "or your own slug."
 msgstr ""
 
+#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:210
 #: includes/admin/class-credits-settings-tab.php:211
-#: includes/admin/class-credits-settings-tab.php:212
-#: includes/admin/class-credits-settings-tab.php:213
 msgid "optional"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:211
+#: includes/admin/class-credits-settings-tab.php:209
 msgid "If set, also assigns the matching Pricing Plan + applies its featured/duration perks."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:212
+#: includes/admin/class-credits-settings-tab.php:210
 msgid "Defaults to `payment.completed`. Used in audit-log entries."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:213
+#: includes/admin/class-credits-settings-tab.php:211
 msgid "Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header - handy for providers that strip custom headers."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:217
+#: includes/admin/class-credits-settings-tab.php:215
 #: includes/helpers.php:880
 msgid "Stripe"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:219
+#: includes/admin/class-credits-settings-tab.php:217
 msgid "Stripe Dashboard → Developers → Webhooks → Add endpoint."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:220
+#: includes/admin/class-credits-settings-tab.php:218
 msgid "Paste the Webhook URL above; subscribe to event `checkout.session.completed` (or `payment_intent.succeeded` if you use raw PaymentIntents)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:221
+#: includes/admin/class-credits-settings-tab.php:219
 msgid "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or Pipedream) that re-signs Stripe's payload as `<timestamp>.<body>` with the Listora secret and POSTs here. A 20-line example lives in `docs/integrations/stripe-relay.md`."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:222
+#: includes/admin/class-credits-settings-tab.php:220
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:225
+#: includes/admin/class-credits-settings-tab.php:223
 #: includes/helpers.php:881
 msgid "PayPal"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:227
+#: includes/admin/class-credits-settings-tab.php:225
 msgid "PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → Add webhook."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:228
+#: includes/admin/class-credits-settings-tab.php:226
 msgid "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that need translating to the Listora payload shape)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:229
+#: includes/admin/class-credits-settings-tab.php:227
 msgid "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with `txn_type=web_accept` / `payment_status=Completed`."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:230
+#: includes/admin/class-credits-settings-tab.php:228
 msgid "Relay maps:"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:233
+#: includes/admin/class-credits-settings-tab.php:231
 msgid "WooCommerce (same site)"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:235
+#: includes/admin/class-credits-settings-tab.php:233
 msgid "Easiest path: skip the webhook entirely. Install the matching credit adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads WooCommerce order completion directly and tops up credits in-process."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:236
+#: includes/admin/class-credits-settings-tab.php:234
 msgid "Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora Webhook URL above. Add a small `woocommerce_webhook_payload` filter that emits the Listora payload shape with the order's `billing_email`, `total`, `id`, and `\"woocommerce\"`."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:239
+#: includes/admin/class-credits-settings-tab.php:237
 msgid "Test it works (curl)"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:240
+#: includes/admin/class-credits-settings-tab.php:238
 msgid "Run this from a terminal to confirm the endpoint accepts a signed request. Replace `<SECRET>` with the Webhook Secret above."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:249
+#: includes/admin/class-credits-settings-tab.php:247
 msgid "Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora → Audit Log) for rejection reasons."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:259
+#: includes/admin/class-credits-settings-tab.php:257
 msgid "Plans and transactions"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:260
+#: includes/admin/class-credits-settings-tab.php:258
 msgid "Where credits are bundled into plans, and where every credit movement is recorded."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:265
+#: includes/admin/class-credits-settings-tab.php:263
 msgid "Transactions"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:269
-#: includes/admin/class-credits-settings-tab.php:274
+#: includes/admin/class-credits-settings-tab.php:267
+#: includes/admin/class-credits-settings-tab.php:272
 msgid "View Transaction Log"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:271
+#: includes/admin/class-credits-settings-tab.php:269
 msgid "Per-user credit ledger with filters and CSV export."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:276
+#: includes/admin/class-credits-settings-tab.php:274
 msgid "The transaction log appears here once monetization is turned on."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:281
+#: includes/admin/class-credits-settings-tab.php:279
 msgid "Pricing plans"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:285
-#: includes/admin/class-credits-settings-tab.php:290
+#: includes/admin/class-credits-settings-tab.php:283
+#: includes/admin/class-credits-settings-tab.php:288
 msgid "Manage Pricing Plans"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:287
+#: includes/admin/class-credits-settings-tab.php:285
 msgid "Bundle credits + listing limits into named plans assigned at submission time."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:292
+#: includes/admin/class-credits-settings-tab.php:290
 msgid "The plans manager appears here once monetization is turned on."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:323
+#: includes/admin/class-credits-settings-tab.php:321
 msgid "Pricing"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:324
+#: includes/admin/class-credits-settings-tab.php:322
 msgid "Limits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:325
+#: includes/admin/class-credits-settings-tab.php:323
 msgid "Payments"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:332
+#: includes/admin/class-credits-settings-tab.php:330
 msgid "Credits settings"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:380
+#: includes/admin/class-credits-settings-tab.php:378
 msgid "Listing Limits per Role"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:381
+#: includes/admin/class-credits-settings-tab.php:379
 msgid "Configure how many listings each role can submit per period. Beyond the limit, block the submission or allow overflow in exchange for credits."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:387
+#: includes/admin/class-credits-settings-tab.php:385
 msgid "Limit period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:390
+#: includes/admin/class-credits-settings-tab.php:388
 msgid "Limit Period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:394
+#: includes/admin/class-credits-settings-tab.php:392
 msgid "Lifetime"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:395
+#: includes/admin/class-credits-settings-tab.php:393
 msgid "count every listing a user has ever submitted."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:399
+#: includes/admin/class-credits-settings-tab.php:397
 msgid "Calendar month"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:400
+#: includes/admin/class-credits-settings-tab.php:398
 msgid "resets on the 1st of each month."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:404
+#: includes/admin/class-credits-settings-tab.php:402
 msgid "Rolling 30 days"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:405
+#: includes/admin/class-credits-settings-tab.php:403
 msgid "counts submissions in the last 30 days from today."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:413
+#: includes/admin/class-credits-settings-tab.php:411
 msgid "Per-role limits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:418
+#: includes/admin/class-credits-settings-tab.php:416
 msgid "Role"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:420
+#: includes/admin/class-credits-settings-tab.php:418
 msgid "Listings per period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:426
+#: includes/admin/class-credits-settings-tab.php:424
 msgid "No roles registered."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:446
+#: includes/admin/class-credits-settings-tab.php:444
 msgid "Always unlimited"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:476
-#: includes/admin/class-credits-settings-tab.php:521
+#: includes/admin/class-credits-settings-tab.php:474
+#: includes/admin/class-credits-settings-tab.php:519
 msgid "per period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:485
+#: includes/admin/class-credits-settings-tab.php:483
 msgid "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the number applies per period."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:487
+#: includes/admin/class-credits-settings-tab.php:485
 msgid "When a member holds more than one role, the most generous limit wins."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:488
+#: includes/admin/class-credits-settings-tab.php:486
 msgid "A member who is both Subscriber (2) and Contributor (10) gets 10, and any role marked Unlimited makes them unlimited. For the same reason, setting a role to 0 does not stop a member who also holds another role listed here. Administrators are always unlimited."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:495
+#: includes/admin/class-credits-settings-tab.php:493
 msgid "Default limit"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:522
+#: includes/admin/class-credits-settings-tab.php:520
 msgid "Applied to a member whose roles are all absent from the table above - for example roles added by another plugin. A member with one listed role and one unlisted role uses the listed role's number, not this default. Check Unlimited to remove the cap."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:527
+#: includes/admin/class-credits-settings-tab.php:531
 msgid "Beyond-limit behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:530
+#: includes/admin/class-credits-settings-tab.php:534
 msgid "Beyond Limit Behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:541
+#: includes/admin/class-credits-settings-tab.php:545
 msgid "Block submission"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:542
+#: includes/admin/class-credits-settings-tab.php:546
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:553
+#: includes/admin/class-credits-settings-tab.php:557
 msgid "Allow with credit cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:554
+#: includes/admin/class-credits-settings-tab.php:558
 msgid "user pays the credit cost below for each additional listing."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:563
+#: includes/admin/class-credits-settings-tab.php:567
 msgid "Overflow cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:570
 msgid "Off"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:570
 msgid "credits per extra listing"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:567
+#: includes/admin/class-credits-settings-tab.php:571
 msgid "Charged when a user submits beyond their role limit. Tick Off to disable the overflow path (the limit becomes a hard stop)."
 msgstr ""
 
@@ -2865,7 +2865,7 @@ msgstr ""
 
 #: includes/admin/class-email-log-page.php:184
 #: includes/admin/class-leads-page.php:304
-#: includes/admin/class-settings-page.php:1546
+#: includes/admin/class-settings-page.php:1560
 #: includes/class-template-helpers.php:603
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
@@ -3190,7 +3190,7 @@ msgid "SEO & Meta"
 msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:133
-#: includes/admin/class-settings-page.php:786
+#: includes/admin/class-settings-page.php:800
 msgid "Settings saved."
 msgstr ""
 
@@ -3198,7 +3198,7 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:374
 #: includes/admin/class-pro-promotion.php:875
 #: includes/admin/class-pro-promotion.php:914
-#: includes/admin/class-settings-page.php:759
+#: includes/admin/class-settings-page.php:773
 #: includes/class-template-helpers.php:1156
 #: includes/class-template-helpers.php:1193
 msgid "Pro"
@@ -3213,13 +3213,13 @@ msgid "Disabled"
 msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:222
-#: includes/admin/class-settings-page.php:861
+#: includes/admin/class-settings-page.php:875
 #: includes/class-assets.php:807
 msgid "Reset this tab"
 msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:226
-#: includes/admin/class-settings-page.php:865
+#: includes/admin/class-settings-page.php:879
 #: templates/blocks/user-dashboard/tab-profile.php:321
 msgid "Save Changes"
 msgstr ""
@@ -3373,7 +3373,7 @@ msgid "Cron hook %1$s is not scheduled. Deactivate and reactivate %2$s to re-reg
 msgstr ""
 
 #: includes/admin/class-health-check.php:447
-#: includes/admin/class-settings-page.php:474
+#: includes/admin/class-settings-page.php:488
 #: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
@@ -5207,507 +5207,507 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:297
+#: includes/admin/class-settings-page.php:311
 msgid "Map tile URL not saved: replace YOUR_KEY with the key from your tile provider."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:477
+#: includes/admin/class-settings-page.php:491
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:479
+#: includes/admin/class-settings-page.php:493
 msgid "Listings per page, pages, currency and how long listings stay live."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:484
+#: includes/admin/class-settings-page.php:498
 msgid "Turn whole features on or off. A feature that is off disappears from the site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:487
+#: includes/admin/class-settings-page.php:501
 msgid "Submissions"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:489
+#: includes/admin/class-settings-page.php:503
 msgid "How members add listings, and what needs your approval."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:494
+#: includes/admin/class-settings-page.php:508
 msgid "Who can review, what needs approval, and owner replies."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:497
+#: includes/admin/class-settings-page.php:511
 msgid "Maps"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:499
+#: includes/admin/class-settings-page.php:513
 msgid "The map provider and where maps start."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:507
+#: includes/admin/class-settings-page.php:521
 #: includes/class-template-helpers.php:488
 #: templates/blocks/user-dashboard/nav.php:188
 msgid "Credits"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:509
+#: includes/admin/class-settings-page.php:523
 msgid "What listings cost, limits per member, and how members pay."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:514
+#: includes/admin/class-settings-page.php:528
 msgid "Communication"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:517
+#: includes/admin/class-settings-page.php:531
 msgid "Notifications"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:519
+#: includes/admin/class-settings-page.php:533
 msgid "Which emails go out, to whom, and what they say."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:524
-#: includes/admin/class-settings-page.php:542
+#: includes/admin/class-settings-page.php:538
+#: includes/admin/class-settings-page.php:556
 #: includes/core/class-listing-type-defaults.php:1437
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:529
+#: includes/admin/class-settings-page.php:543
 msgid "Plugins Listora works with, and the ones connected now."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:532
+#: includes/admin/class-settings-page.php:546
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:534
+#: includes/admin/class-settings-page.php:548
 msgid "Bring listings in, take them out, and move settings between sites."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:537
+#: includes/admin/class-settings-page.php:551
 msgid "Migration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:539
+#: includes/admin/class-settings-page.php:553
 msgid "Import listings from other directory plugins."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:544
+#: includes/admin/class-settings-page.php:558
 msgid "Setup wizard, mobile app, cache, maintenance and data."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/admin/class-settings-page.php:682
+#: includes/admin/class-settings-page.php:696
 #, php-format
 msgid "%s Settings"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/admin/class-settings-page.php:682
+#: includes/admin/class-settings-page.php:696
 msgid "You do not have permission to access this page. Ask a site administrator to grant you the \"manage_listora_settings\" capability."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:718
+#: includes/admin/class-settings-page.php:732
 msgid "How your directory works, grouped by task."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:724
+#: includes/admin/class-settings-page.php:738
 msgid "Settings sections"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:806
+#: includes/admin/class-settings-page.php:820
 msgid "This tab was reset to its defaults. Other tabs kept their settings."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:817
+#: includes/admin/class-settings-page.php:831
 msgid "Search index rebuild scheduled. It runs in the background and may take a few minutes on large directories."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:843
+#: includes/admin/class-settings-page.php:857
 msgid "Documentation"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:954
+#: includes/admin/class-settings-page.php:968
 msgid "Basics"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:955
+#: includes/admin/class-settings-page.php:969
 msgid "Core directory configuration - how listings are paginated, accessed by URL, priced, and measured."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:960
+#: includes/admin/class-settings-page.php:974
 msgid "Listings per page"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:963
+#: includes/admin/class-settings-page.php:977
 msgid "Number of listings shown per page in archive, search, and grid views."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:976
+#: includes/admin/class-settings-page.php:990
 msgid "Listing URL slug"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:979
+#: includes/admin/class-settings-page.php:993
 msgid "Single listing URL segment (e.g. /listing/{slug}/). Changing this re-flushes rewrite rules."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:983
+#: includes/admin/class-settings-page.php:997
 #: includes/admin/class-setup-wizard.php:569
 #: includes/class-template-helpers.php:611
 #: includes/import-export/class-geodirectory-migrator.php:301
 msgid "Country"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:985
+#: includes/admin/class-settings-page.php:999
 #: includes/admin/class-setup-wizard.php:571
 msgid "e.g., United States"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:986
+#: includes/admin/class-settings-page.php:1000
 msgid "Shared with the mobile app to say where your directory is based; it does not change the website. Leave blank for a worldwide directory. Where maps start is set under Maps."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:990
+#: includes/admin/class-settings-page.php:1004
 #: includes/admin/class-setup-wizard.php:575
 #: includes/import-export/class-geodirectory-migrator.php:289
 #: includes/submission-field-renderer.php:402
 msgid "City"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:992
+#: includes/admin/class-settings-page.php:1006
 #: includes/admin/class-setup-wizard.php:577
 msgid "e.g., New York"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:993
+#: includes/admin/class-settings-page.php:1007
 msgid "Optional. Shared with the mobile app, like Country; it does not change the website."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:997
+#: includes/admin/class-settings-page.php:1011
 msgid "Currency"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1006
+#: includes/admin/class-settings-page.php:1020
 msgid "Currency symbol position"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1008
+#: includes/admin/class-settings-page.php:1022
 msgid "Symbol before the amount"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1009
+#: includes/admin/class-settings-page.php:1023
 msgid "Symbol after the amount"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1011
+#: includes/admin/class-settings-page.php:1025
 msgid "Symbol shown alongside prices and pricing ranges on listing cards and detail pages. After puts it behind the figure, as 15,000₩."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1015
-#: includes/admin/class-settings-page.php:1018
+#: includes/admin/class-settings-page.php:1029
+#: includes/admin/class-settings-page.php:1032
 msgid "Distance unit"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1020
+#: includes/admin/class-settings-page.php:1034
 msgid "Kilometers (km)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1021
+#: includes/admin/class-settings-page.php:1035
 msgid "Miles (mi)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1024
+#: includes/admin/class-settings-page.php:1038
 msgid "Used for the distance shown on listing cards and search results."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1028
+#: includes/admin/class-settings-page.php:1042
 msgid "Near me radius"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1031
+#: includes/admin/class-settings-page.php:1045
 msgid "How far \"Near me\" searches at first, in the distance unit above. Visitors can change it next to the search bar."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1044
+#: includes/admin/class-settings-page.php:1058
 msgid "Listing Lifecycle"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1045
+#: includes/admin/class-settings-page.php:1059
 msgid "How long listings stay active and whether business owners can claim existing entries."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1050
-#: includes/admin/class-settings-page.php:1053
+#: includes/admin/class-settings-page.php:1064
+#: includes/admin/class-settings-page.php:1067
 msgid "Listing expiration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1057
+#: includes/admin/class-settings-page.php:1071
 msgid "Enable automatic listing expiration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1060
+#: includes/admin/class-settings-page.php:1074
 msgid "Off by default: most directories keep listings until they are removed. When on, listings unpublish after their plan, type or default period, with reminder emails 7 days and 1 day before. Events and job deadlines end on their own date either way."
 msgstr ""
 
 #. translators: %s: feature name, e.g. "Pricing Plans"
-#: includes/admin/class-settings-page.php:1075
+#: includes/admin/class-settings-page.php:1089
 #, php-format
 msgid "Expiration is on while %s is active, so paid listings run for their plan's duration and can be renewed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1082
+#: includes/admin/class-settings-page.php:1096
 msgid "Default expiration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1084
+#: includes/admin/class-settings-page.php:1098
 msgid "Never expires"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1085
+#: includes/admin/class-settings-page.php:1099
 msgid "Days before a new listing expires, or tick Never expires for lifetime listings (the directory default). Plans (Pro) override this per plan."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1089
+#: includes/admin/class-settings-page.php:1103
 msgid "Renewal window"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1092
+#: includes/admin/class-settings-page.php:1106
 msgid "days before expiry"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1093
+#: includes/admin/class-settings-page.php:1107
 msgid "How many days before expiry users can start renewing. Already-expired listings can always renew."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1097
+#: includes/admin/class-settings-page.php:1111
 msgid "Renewal duration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1099
+#: includes/admin/class-settings-page.php:1113
 msgid "Same as listing expiration"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1100
+#: includes/admin/class-settings-page.php:1114
 msgid "Default extension applied when a listing is renewed. Tick the box to reuse the standard listing expiration period. Pricing plans (Pro) override this per plan."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1106
+#: includes/admin/class-settings-page.php:1120
 msgid "Renewal cost"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1110
+#: includes/admin/class-settings-page.php:1124
 msgid "Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) override this per plan."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1148
 msgid "Button"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1149
 msgid "Member dashboard"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1149
 #: includes/class-template-helpers.php:484
 #: templates/blocks/user-dashboard/nav.php:141
 msgid "My Listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1136
+#: includes/admin/class-settings-page.php:1150
 msgid "Admin menu"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1153
 msgid "Emails"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1153
 #: includes/rest/class-dashboard-controller.php:991
 #: includes/workflow/class-suite-notifications.php:62
 #, php-format
 msgid "Your listing \"%s\" was approved"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1147
+#: includes/admin/class-settings-page.php:1161
 msgid "What you call listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1148
+#: includes/admin/class-settings-page.php:1162
 msgid "Use the word your visitors use: Businesses, Jobs, Properties, Places. Only the words change: page addresses and saved links stay the same."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1153
+#: includes/admin/class-settings-page.php:1167
 msgid "One"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1156
+#: includes/admin/class-settings-page.php:1170
 msgid "The word for one, as in \"Add Listing\"."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1160
+#: includes/admin/class-settings-page.php:1174
 msgid "Many"
 msgstr ""
 
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1180
 #, php-format
 msgid "Defaults: %1$s / %2$s. Clear both to go back. On a translated site, only text still in English changes."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1172
+#: includes/admin/class-settings-page.php:1186
 msgid "Where it changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1179
+#: includes/admin/class-settings-page.php:1193
 msgid "Shown with your saved words. Save to see a change here."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1209
+#: includes/admin/class-settings-page.php:1223
 msgid "Submission Rules"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1210
+#: includes/admin/class-settings-page.php:1224
 msgid "Who can submit listings, how they are moderated, and the limits and protections that apply to each submission."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1215
-#: includes/admin/class-settings-page.php:1218
+#: includes/admin/class-settings-page.php:1229
+#: includes/admin/class-settings-page.php:1232
 msgid "Who can add listings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1222
+#: includes/admin/class-settings-page.php:1236
 msgid "Any logged-in member"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1223
+#: includes/admin/class-settings-page.php:1237
 msgid "whatever their role, including roles added by other plugins."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1227
+#: includes/admin/class-settings-page.php:1241
 msgid "Only these roles"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1236
+#: includes/admin/class-settings-page.php:1250
 msgid "always"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1240
+#: includes/admin/class-settings-page.php:1254
 msgid "The ticked roles apply when \"Only these roles\" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1252
+#: includes/admin/class-settings-page.php:1266
 msgid "Require admin approval"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1253
+#: includes/admin/class-settings-page.php:1267
 msgid "new submissions stay in Pending until reviewed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1257
-#: includes/admin/class-settings-page.php:1413
+#: includes/admin/class-settings-page.php:1271
+#: includes/admin/class-settings-page.php:1427
 #: includes/admin/class-type-editor.php:694
 msgid "Auto-approve"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1258
+#: includes/admin/class-settings-page.php:1272
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1265
-#: includes/admin/class-settings-page.php:1268
+#: includes/admin/class-settings-page.php:1279
+#: includes/admin/class-settings-page.php:1282
 msgid "Submission form style"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1272
+#: includes/admin/class-settings-page.php:1286
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1273
+#: includes/admin/class-settings-page.php:1287
 msgid "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1277
+#: includes/admin/class-settings-page.php:1291
 msgid "Single page form"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1278
+#: includes/admin/class-settings-page.php:1292
 msgid "every field on one page. Fastest for short forms and returning submitters."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1282
+#: includes/admin/class-settings-page.php:1296
 msgid "A Listing Submission block whose author explicitly chose a layout in the editor keeps that choice."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1294
+#: includes/admin/class-settings-page.php:1308
 msgid "This applies to the standalone Add Listing page. Adding or editing from inside the member dashboard always uses the single page form, because someone already in their dashboard is not arriving cold."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1301
+#: includes/admin/class-settings-page.php:1315
 msgid "Max file size"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1308
+#: includes/admin/class-settings-page.php:1322
 msgid "Set by your server (upload_max_filesize and post_max_size). WordPress scales large photos down after upload. Ask your host to raise it if members need bigger files."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1312
+#: includes/admin/class-settings-page.php:1326
 msgid "Max gallery images"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1315
+#: includes/admin/class-settings-page.php:1329
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1319
+#: includes/admin/class-settings-page.php:1333
 msgid "CAPTCHA provider"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1322
+#: includes/admin/class-settings-page.php:1336
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:257
 #: src/shared/components/TypographyControl.js:37
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1323
+#: includes/admin/class-settings-page.php:1337
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1324
+#: includes/admin/class-settings-page.php:1338
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1325
+#: includes/admin/class-settings-page.php:1339
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1327
+#: includes/admin/class-settings-page.php:1341
 msgid "Protects submission and review forms from spam. Requires a site key and secret from the selected provider."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1332
+#: includes/admin/class-settings-page.php:1346
 msgid "CAPTCHA site key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1335
+#: includes/admin/class-settings-page.php:1349
 msgid "Public site key from your CAPTCHA provider dashboard."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1339
+#: includes/admin/class-settings-page.php:1353
 msgid "CAPTCHA secret key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1342
+#: includes/admin/class-settings-page.php:1356
 msgid "Private secret key used for server-side verification. Never share publicly."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1348
+#: includes/admin/class-settings-page.php:1362
 msgid "CAPTCHA is off: a provider is selected, but it needs both the site key and the secret key. Forms are not protected until both are saved."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1358
+#: includes/admin/class-settings-page.php:1372
 #: includes/core/class-field-registry.php:184
 #: includes/core/class-listing-type-defaults.php:161
 #: includes/core/class-listing-type-defaults.php:394
@@ -5717,119 +5717,119 @@ msgstr ""
 msgid "Social Links"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1359
+#: includes/admin/class-settings-page.php:1373
 msgid "Which platforms the Social Links field offers. Unticking one hides it on the submission form, the listing sidebar, the dashboard profile tab and the structured data. Links members already saved are kept, just not displayed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1364
+#: includes/admin/class-settings-page.php:1378
 msgid "Platforms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1367
+#: includes/admin/class-settings-page.php:1381
 msgid "Platforms offered on the Social Links field"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1386
+#: includes/admin/class-settings-page.php:1400
 msgid "The profiles members can link from their listing. Leave them all ticked to offer every one."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1408
+#: includes/admin/class-settings-page.php:1422
 msgid "Control how new reviews are approved, who can submit them, and their minimum length."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1418
+#: includes/admin/class-settings-page.php:1432
 msgid "Publish new reviews immediately (skip moderation queue)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1420
+#: includes/admin/class-settings-page.php:1434
 msgid "When disabled, reviews stay in Pending until an admin approves them."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1432
+#: includes/admin/class-settings-page.php:1446
 msgid "Minimum length"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1435
+#: includes/admin/class-settings-page.php:1449
 msgid "characters"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1436
+#: includes/admin/class-settings-page.php:1450
 msgid "Minimum characters required for the review body. Set to 0 to allow ratings with no written feedback."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1445
+#: includes/admin/class-settings-page.php:1459
 msgid "Owner Replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1446
+#: includes/admin/class-settings-page.php:1460
 msgid "Whether listing owners can publicly respond to reviews left on their listings."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1451
+#: includes/admin/class-settings-page.php:1465
 msgid "Enable replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1456
+#: includes/admin/class-settings-page.php:1470
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1458
+#: includes/admin/class-settings-page.php:1472
 msgid "Replies appear beneath each review. Owners are notified by email when a review is left on their listing."
 msgstr ""
 
 #. translators: %s: email name.
-#: includes/admin/class-settings-page.php:1505
+#: includes/admin/class-settings-page.php:1519
 #, php-format
 msgid "Send \"%s\""
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1512
+#: includes/admin/class-settings-page.php:1526
 msgid "Customized"
 msgstr ""
 
 #. translators: %s: who receives the email.
-#: includes/admin/class-settings-page.php:1519
+#: includes/admin/class-settings-page.php:1533
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1525
+#: includes/admin/class-settings-page.php:1539
 msgid "Edit template"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1540
+#: includes/admin/class-settings-page.php:1554
 msgid "Send a test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1541
+#: includes/admin/class-settings-page.php:1555
 msgid "Send any email above, with sample details, to check that your site delivers mail."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1557
+#: includes/admin/class-settings-page.php:1571
 msgid "Pick the email you want to see, exactly as it is sent with your current settings and template."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1561
+#: includes/admin/class-settings-page.php:1575
 msgid "Send to"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1564
+#: includes/admin/class-settings-page.php:1578
 msgid "The test copy goes only to this address, filled with sample listing details. Nobody else receives it."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1570
+#: includes/admin/class-settings-page.php:1584
 msgid "Send test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1584
+#: includes/admin/class-settings-page.php:1598
 msgid "Subject:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1585
+#: includes/admin/class-settings-page.php:1599
 msgid "Email preview"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1586
+#: includes/admin/class-settings-page.php:1600
 msgid "Sample details, your saved template. Nothing is sent."
 msgstr ""
 
@@ -8097,11 +8097,11 @@ msgstr ""
 msgid "Listing member media"
 msgstr ""
 
-#: includes/class-plugin.php:1230
+#: includes/class-plugin.php:1229
 msgid "This listing has expired and may no longer be accurate. Please contact the listing owner for current information."
 msgstr ""
 
-#: includes/class-plugin.php:1309
+#: includes/class-plugin.php:1308
 msgid "Listora Full Width"
 msgstr ""
 
@@ -13393,13 +13393,19 @@ msgstr ""
 msgid "Retention must be one of: %s (0 keeps everything)."
 msgstr ""
 
+#. translators: %s: comma-separated names sent in the request
+#: includes/rest/class-settings-controller.php:474
+#, php-format
+msgid "Nothing was saved. These are not settings: %s."
+msgstr ""
+
 #. translators: %s: comma-separated setting names
-#: includes/rest/class-settings-controller.php:477
+#: includes/rest/class-settings-controller.php:490
 #, php-format
 msgid "Nothing was saved. These settings have a value that is not one of their choices: %s."
 msgstr ""
 
-#: includes/rest/class-settings-controller.php:877
+#: includes/rest/class-settings-controller.php:890
 msgid "Invalid import data. Expected a JSON object with a \"settings\" key."
 msgstr ""
 

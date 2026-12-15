@@ -28,6 +28,8 @@ class CreditsSettingsFreeOnlyTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'listora_default_listing_credit_cost', $html );
 		$this->assertStringNotContainsString( 'webhooks/payment', $html );
 		$this->assertStringContainsString( 'data-listora-subtab="limits"', $html ); // Listing limits per role are Free.
+		$this->assertStringNotContainsString( 'Allow with credit cost', $html ); // Without Pro the cap holds.
+		$this->assertStringContainsString( 'name="wb_listora_overflow_credit_cost"', $html ); // Kept, so a save does not clear it.
 	}
 
 	public function test_saving_without_the_hidden_field_keeps_the_stored_cost() {

@@ -1150,10 +1150,9 @@ final class Plugin {
 
 		$labels = wb_listora_get_dashboard_tab_labels();
 
-		// An unknown or switched-off tab keeps the page's own title; the
-		// dashboard shows Overview for it.
+		// An unknown or switched-off tab shows Overview ("Showing Overview instead"), so it is titled Overview.
 		if ( ! isset( $labels[ $tab ] ) || ! wb_listora_dashboard_tab_available( $tab ) ) {
-			return $parts;
+			$tab = 'overview';
 		}
 
 		$parts['title'] = $labels[ $tab ];

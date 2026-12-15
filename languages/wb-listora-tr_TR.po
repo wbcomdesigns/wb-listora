@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-15T18:28:31+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:18:45+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -292,7 +292,7 @@ msgid "Report"
 msgstr "Bildir"
 
 #: blocks/listing-detail/render.php:644
-#: includes/admin/class-settings-page.php:566
+#: includes/admin/class-settings-page.php:580
 #: templates/blocks/user-dashboard/tab-listings.php:511
 msgid "More"
 msgstr "Daha Fazla"
@@ -333,7 +333,7 @@ msgstr "İlgili İlanlar"
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1582 includes/class-assets.php:325
+#: includes/admin/class-settings-page.php:1596 includes/class-assets.php:325
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:579
 #: templates/blocks/user-dashboard/tab-listings.php:782
@@ -524,7 +524,7 @@ msgid "Open Map settings"
 msgstr "Harita ayarlarını açın"
 
 #: blocks/listing-search/render.php:34
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1151
 #: src/blocks/listing-search/index.js:145
 msgid "Search listings..."
 msgstr "İlanlarda ara..."
@@ -638,7 +638,7 @@ msgid "Media"
 msgstr "Medya"
 
 #: blocks/listing-submission/render.php:320
-#: includes/admin/class-settings-page.php:1526
+#: includes/admin/class-settings-page.php:1540
 msgid "Preview"
 msgstr "Önizleme"
 
@@ -685,7 +685,7 @@ msgstr "Merhaba, %s!"
 #: includes/admin/class-admin.php:1426
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1148
 #: includes/admin/class-setup-wizard.php:715
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
@@ -827,7 +827,7 @@ msgstr "Yorumlar: %d. Yorumlar sekmesini açın."
 #: includes/admin/class-email-templates-page.php:355
 #: includes/admin/class-email-templates-page.php:362
 #: includes/admin/class-email-templates-page.php:376
-#: includes/admin/class-settings-page.php:492
+#: includes/admin/class-settings-page.php:506
 #: includes/admin/class-type-editor.php:700
 #: includes/class-template-helpers.php:485
 #: includes/import-export/class-geodirectory-migrator.php:337
@@ -897,9 +897,9 @@ msgid "Limit"
 msgstr "Sınır"
 
 #: blocks/user-dashboard/render.php:978
-#: includes/admin/class-credits-settings-tab.php:419
-#: includes/admin/class-credits-settings-tab.php:461
-#: includes/admin/class-credits-settings-tab.php:508
+#: includes/admin/class-credits-settings-tab.php:417
+#: includes/admin/class-credits-settings-tab.php:459
+#: includes/admin/class-credits-settings-tab.php:506
 msgid "Unlimited"
 msgstr "Sınırsız"
 
@@ -973,9 +973,9 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:339
 #: includes/admin/class-email-templates-page.php:369
 #: includes/admin/class-list-screen-header.php:40
-#: includes/admin/class-settings-page.php:1136
-#: includes/admin/class-settings-page.php:1162
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1150
+#: includes/admin/class-settings-page.php:1176
+#: includes/admin/class-settings-page.php:1180
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
 #: src/blocks/user-dashboard/index.js:33
@@ -994,16 +994,16 @@ msgid "Taxonomies"
 msgstr "Taksonomiler"
 
 #: includes/admin/class-admin-hubs.php:72
-#: includes/admin/class-settings-page.php:1245
-#: includes/admin/class-settings-page.php:1248
-#: includes/admin/class-settings-page.php:1407
+#: includes/admin/class-settings-page.php:1259
+#: includes/admin/class-settings-page.php:1262
+#: includes/admin/class-settings-page.php:1421
 #: includes/admin/class-type-editor.php:690
 msgid "Moderation"
 msgstr "Moderasyon"
 
 #: includes/admin/class-admin-hubs.php:73
 #: includes/admin/class-pro-promotion.php:598
-#: includes/admin/class-settings-page.php:504
+#: includes/admin/class-settings-page.php:518
 msgid "Monetization"
 msgstr "Para Kazanımı"
 
@@ -1018,7 +1018,7 @@ msgstr "Araçlar"
 
 #: includes/admin/class-admin-hubs.php:76 includes/admin/class-admin.php:471
 #: includes/admin/class-admin.php:472
-#: includes/admin/class-settings-page.php:716
+#: includes/admin/class-settings-page.php:730
 #: includes/admin/views/integrations.php:84 src/editor/server-side-block.js:20
 msgid "Settings"
 msgstr "Ayarlar"
@@ -1053,7 +1053,7 @@ msgid "Filter by status"
 msgstr "Duruma göre filtrele"
 
 #: includes/admin/class-admin-table.php:400
-#: includes/admin/class-settings-page.php:1137
+#: includes/admin/class-settings-page.php:1151
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
 #: assets/js/admin/type-editor.js:399 src/blocks/listing-search/index.js:162
@@ -1156,7 +1156,7 @@ msgstr "Konumlar"
 #: includes/admin/class-admin.php:422 includes/admin/class-admin.php:423
 #: includes/admin/class-features-settings-tab.php:221
 #: includes/admin/class-list-screen-header.php:44
-#: includes/admin/class-settings-page.php:482
+#: includes/admin/class-settings-page.php:496
 #: includes/core/class-taxonomies.php:240
 #: templates/blocks/listing-search/filters.php:162
 msgid "Features"
@@ -1194,7 +1194,7 @@ msgid "Leads"
 msgstr "Potansiyel müşteriler"
 
 #: includes/admin/class-admin.php:505 includes/admin/class-admin.php:506
-#: includes/admin/class-settings-page.php:527
+#: includes/admin/class-settings-page.php:541
 #: includes/admin/views/integrations.php:34
 msgid "Integrations"
 msgstr "Entegrasyonlar"
@@ -1582,8 +1582,8 @@ msgstr "Yorum"
 #: includes/admin/class-admin.php:1800 includes/admin/class-admin.php:2176
 #: includes/admin/class-leads-page.php:175
 #: includes/admin/class-leads-page.php:306
-#: includes/admin/class-settings-page.php:1155
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1169
+#: includes/admin/class-settings-page.php:1180
 #: includes/core/class-leads.php:467
 #: includes/privacy/class-privacy-exporter.php:229
 #: includes/privacy/class-privacy-exporter.php:326
@@ -2345,7 +2345,7 @@ msgstr "WooCommerce, PMPro, MemberPress adaptörleri"
 msgid "Transaction log + refund tooling"
 msgstr "İşlem günlüğü + geri ödeme araçları"
 
-#: includes/admin/class-credits-settings-tab.php:46
+#: includes/admin/class-credits-settings-tab.php:64
 msgid ""
 "Credits work with Listora Pro. Once Pro is active, you set what listings "
 "and Featured upgrades cost here."
@@ -2353,11 +2353,11 @@ msgstr ""
 "Krediler, Listora Pro ile çalışır. Pro etkinleştirildikten sonra, İlan ve "
 "Öne Çıkarılmış yükseltmelerinin maliyetini buradan belirlersiniz."
 
-#: includes/admin/class-credits-settings-tab.php:71
+#: includes/admin/class-credits-settings-tab.php:68
 msgid "Credit Costs"
 msgstr "Kredi Maliyetleri"
 
-#: includes/admin/class-credits-settings-tab.php:72
+#: includes/admin/class-credits-settings-tab.php:69
 msgid ""
 "Credits charged for submitting listings and upgrading them to Featured. Set "
 "any cost to 0 to make that action free."
@@ -2365,18 +2365,18 @@ msgstr ""
 "İlan göndermek ve bunları Öne Çıkarılmış olarak yükseltmek için alınan "
 "krediler. Herhangi bir maliyeti ücretsiz yapmak için 0 olarak ayarlayın."
 
-#: includes/admin/class-credits-settings-tab.php:77
+#: includes/admin/class-credits-settings-tab.php:74
 msgid "Listing submission cost"
 msgstr "İlan Gönderim Maliyeti"
 
-#: includes/admin/class-credits-settings-tab.php:88
-#: includes/admin/class-credits-settings-tab.php:104
-#: includes/admin/class-credits-settings-tab.php:141
-#: includes/admin/class-settings-page.php:1109
+#: includes/admin/class-credits-settings-tab.php:85
+#: includes/admin/class-credits-settings-tab.php:101
+#: includes/admin/class-credits-settings-tab.php:139
+#: includes/admin/class-settings-page.php:1123
 msgid "credits"
 msgstr "Krediler"
 
-#: includes/admin/class-credits-settings-tab.php:89
+#: includes/admin/class-credits-settings-tab.php:86
 msgid ""
 "Charged when submitting a standard listing without a paid plan. Set to 0 "
 "for free submissions."
@@ -2384,11 +2384,11 @@ msgstr ""
 "Ücretli plan olmadan standart bir ilan gönderildiğinde tahsil edilir. "
 "Ücretsiz gönderimler için 0 olarak ayarlayın."
 
-#: includes/admin/class-credits-settings-tab.php:93
+#: includes/admin/class-credits-settings-tab.php:90
 msgid "Featured upgrade cost"
 msgstr "Öne Çıkarılmış Yükseltme Maliyeti"
 
-#: includes/admin/class-credits-settings-tab.php:105
+#: includes/admin/class-credits-settings-tab.php:102
 msgid ""
 "Charged when a user upgrades an existing listing to Featured. Set to 0 to "
 "make upgrades free."
@@ -2396,21 +2396,21 @@ msgstr ""
 "Bir kullanıcı mevcut bir ilanı Öne Çıkarılmış olarak yükselttiğinde tahsil "
 "edilir. Yükseltmeleri ücretsiz yapmak için 0 olarak ayarlayın."
 
-#: includes/admin/class-credits-settings-tab.php:109
+#: includes/admin/class-credits-settings-tab.php:106
 msgid "Featured duration"
 msgstr "Öne Çıkarılmış Süre"
 
-#: includes/admin/class-credits-settings-tab.php:111
+#: includes/admin/class-credits-settings-tab.php:108
 msgid "Permanent"
 msgstr "Kalıcı"
 
-#: includes/admin/class-credits-settings-tab.php:111
-#: includes/admin/class-settings-page.php:1084
-#: includes/admin/class-settings-page.php:1099
+#: includes/admin/class-credits-settings-tab.php:108
+#: includes/admin/class-settings-page.php:1098
+#: includes/admin/class-settings-page.php:1113
 msgid "days"
 msgstr "gün"
 
-#: includes/admin/class-credits-settings-tab.php:112
+#: includes/admin/class-credits-settings-tab.php:109
 msgid ""
 "How long a listing stays featured after upgrade. Tick Permanent to never "
 "expire."
@@ -2418,11 +2418,11 @@ msgstr ""
 "Yükseltmeden sonra bir ilanın ne kadar süreyle öne çıkarılmış kalacağı. Hiç "
 "sona ermemesi için Kalıcı seçeneğini işaretleyin."
 
-#: includes/admin/class-credits-settings-tab.php:124
+#: includes/admin/class-credits-settings-tab.php:122
 msgid "Payment Webhook"
 msgstr "Ödeme Web Kancası"
 
-#: includes/admin/class-credits-settings-tab.php:125
+#: includes/admin/class-credits-settings-tab.php:123
 msgid ""
 "Endpoint your payment provider POSTs to when a customer completes a "
 "purchase. Listora verifies the HMAC signature, credits the matching user, "
@@ -2432,11 +2432,11 @@ msgstr ""
 "gönderdiği uç nokta. Listora, HMAC imzasını doğrular, eşleşen kullanıcıya "
 "kredi ekler ve bir işlem defteri satırı yazar."
 
-#: includes/admin/class-credits-settings-tab.php:130
+#: includes/admin/class-credits-settings-tab.php:128
 msgid "Low Balance Alert"
 msgstr "Düşük Bakiye Uyarısı"
 
-#: includes/admin/class-credits-settings-tab.php:142
+#: includes/admin/class-credits-settings-tab.php:140
 msgid ""
 "Email the user when their credit balance drops below this amount. Set to 0 "
 "to disable."
@@ -2444,16 +2444,16 @@ msgstr ""
 "Kredi bakiyesi bu tutarın altına düştüğünde kullanıcıya e-posta gönderin. "
 "Devre dışı bırakmak için 0 olarak ayarlayın."
 
-#: includes/admin/class-credits-settings-tab.php:146
+#: includes/admin/class-credits-settings-tab.php:144
 msgid "Webhook URL"
 msgstr "Web Kancası URL'si"
 
-#: includes/admin/class-credits-settings-tab.php:152
-#: includes/admin/class-credits-settings-tab.php:167
+#: includes/admin/class-credits-settings-tab.php:150
+#: includes/admin/class-credits-settings-tab.php:165
 msgid "Copy"
 msgstr "Kopyala"
 
-#: includes/admin/class-credits-settings-tab.php:155
+#: includes/admin/class-credits-settings-tab.php:153
 msgid ""
 "Paste this URL into your payment provider as the webhook destination. See "
 "the integration guide below for per-provider setup steps."
@@ -2462,19 +2462,19 @@ msgstr ""
 "Sağlayıcıya özel kurulum adımları için aşağıdaki entegrasyon kılavuzuna "
 "bakın."
 
-#: includes/admin/class-credits-settings-tab.php:160
+#: includes/admin/class-credits-settings-tab.php:158
 msgid "Webhook Secret"
 msgstr "Web Kancası Gizli Anahtarı"
 
-#: includes/admin/class-credits-settings-tab.php:164
+#: includes/admin/class-credits-settings-tab.php:162
 msgid "Show"
 msgstr "Göster"
 
-#: includes/admin/class-credits-settings-tab.php:164
+#: includes/admin/class-credits-settings-tab.php:162
 msgid "Hide"
 msgstr "Gizle"
 
-#: includes/admin/class-credits-settings-tab.php:170
+#: includes/admin/class-credits-settings-tab.php:168
 msgid ""
 "Shared secret used to verify incoming webhook requests. Keep this value "
 "private."
@@ -2482,15 +2482,15 @@ msgstr ""
 "Gelen web kancası isteklerini doğrulamak için kullanılan paylaşılan gizli "
 "anahtar. Bu değeri gizli tutun."
 
-#: includes/admin/class-credits-settings-tab.php:178
+#: includes/admin/class-credits-settings-tab.php:176
 msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
 msgstr "Bu nasıl bağlanır (Stripe, PayPal, WooCommerce, özel)"
 
-#: includes/admin/class-credits-settings-tab.php:181
+#: includes/admin/class-credits-settings-tab.php:179
 msgid "Request contract"
 msgstr "İstek Sözleşmesi"
 
-#: includes/admin/class-credits-settings-tab.php:182
+#: includes/admin/class-credits-settings-tab.php:180
 msgid ""
 "Your provider (or a small relay you control) sends a signed POST to the "
 "Webhook URL above. Listora rejects anything missing the headers below."
@@ -2499,15 +2499,15 @@ msgstr ""
 "Kancası URL'sine imzalı bir POST isteği gönderir. Listora, aşağıdaki "
 "başlıklardan herhangi birini içermeyen istekleri reddeder."
 
-#: includes/admin/class-credits-settings-tab.php:186
+#: includes/admin/class-credits-settings-tab.php:184
 msgid "Header"
 msgstr "Başlık"
 
-#: includes/admin/class-credits-settings-tab.php:187
+#: includes/admin/class-credits-settings-tab.php:185
 msgid "Value"
 msgstr "Değer"
 
-#: includes/admin/class-credits-settings-tab.php:192
+#: includes/admin/class-credits-settings-tab.php:190
 msgid ""
 "Unix seconds at time of request. Anything more than 5 minutes off the "
 "server clock is rejected (replay defence)."
@@ -2515,20 +2515,20 @@ msgstr ""
 "İstek anındaki Unix saniyesi. Sunucu saatinden 5 dakikadan fazla sapan "
 "istekler reddedilir (tekrar oynatma koruması)."
 
-#: includes/admin/class-credits-settings-tab.php:197
+#: includes/admin/class-credits-settings-tab.php:195
 msgid "JSON body fields"
 msgstr "JSON gövde alanları"
 
-#: includes/admin/class-credits-settings-tab.php:201
+#: includes/admin/class-credits-settings-tab.php:199
 msgid "Field"
 msgstr "Alan"
 
-#: includes/admin/class-credits-settings-tab.php:202
+#: includes/admin/class-credits-settings-tab.php:200
 #: assets/js/admin/type-editor.js:396 assets/js/admin/type-editor.js:492
 msgid "Required"
 msgstr "Zorunlu"
 
-#: includes/admin/class-credits-settings-tab.php:203
+#: includes/admin/class-credits-settings-tab.php:201
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
@@ -2536,23 +2536,23 @@ msgstr "Zorunlu"
 msgid "Description"
 msgstr "Açıklama"
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:205
 msgid "yes"
 msgstr "evet"
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:205
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr "Kredilerin ekleneceği WordPress kullanıcısı (e-posta ile eşleştirilir)."
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "or"
 msgstr "veya"
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "one of"
 msgstr "şunlardan biri"
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid ""
 "`credits` = exact number to add. `amount` = currency value (multiplied by "
 "your Credit Rate setting). At least one must be > 0."
@@ -2560,26 +2560,26 @@ msgstr ""
 "`credits` = eklenecek tam sayı. `amount` = para birimi tutarı (Kredi Oranı "
 "ayarınızla çarpılır). En az biri 0'dan büyük olmalıdır."
 
-#: includes/admin/class-credits-settings-tab.php:209
-#: includes/admin/class-credits-settings-tab.php:210
+#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "recommended"
 msgstr "önerilen"
 
-#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:207
 msgid "Provider transaction reference, stored on the ledger row for reconciliation."
 msgstr "Mutabakat için işlem defteri satırında saklanan sağlayıcı işlem referansı."
 
-#: includes/admin/class-credits-settings-tab.php:210
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "or your own slug."
 msgstr "veya kendi slug değeriniz."
 
+#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:210
 #: includes/admin/class-credits-settings-tab.php:211
-#: includes/admin/class-credits-settings-tab.php:212
-#: includes/admin/class-credits-settings-tab.php:213
 msgid "optional"
 msgstr "isteğe bağlı"
 
-#: includes/admin/class-credits-settings-tab.php:211
+#: includes/admin/class-credits-settings-tab.php:209
 msgid ""
 "If set, also assigns the matching Pricing Plan + applies its "
 "featured/duration perks."
@@ -2587,13 +2587,13 @@ msgstr ""
 "Ayarlanırsa, eşleşen Plan fiyatlandırmasını da atar ve öne çıkarılmış/süre "
 "avantajlarını uygular."
 
-#: includes/admin/class-credits-settings-tab.php:212
+#: includes/admin/class-credits-settings-tab.php:210
 msgid "Defaults to `payment.completed`. Used in audit-log entries."
 msgstr ""
 "Varsayılan olarak `payment.completed`. Denetim günlüğü girişlerinde "
 "kullanılır."
 
-#: includes/admin/class-credits-settings-tab.php:213
+#: includes/admin/class-credits-settings-tab.php:211
 msgid ""
 "Unix seconds inside the payload (separate from the header). Lets you sign "
 "payloads without sending the header - handy for providers that strip custom "
@@ -2603,15 +2603,15 @@ msgstr ""
 "imzalamanıza olanak tanır - özel başlıkları kaldıran sağlayıcılar için "
 "kullanışlıdır."
 
-#: includes/admin/class-credits-settings-tab.php:217 includes/helpers.php:880
+#: includes/admin/class-credits-settings-tab.php:215 includes/helpers.php:880
 msgid "Stripe"
 msgstr "Stripe"
 
-#: includes/admin/class-credits-settings-tab.php:219
+#: includes/admin/class-credits-settings-tab.php:217
 msgid "Stripe Dashboard → Developers → Webhooks → Add endpoint."
 msgstr "Stripe Panosu → Geliştiriciler → Web Kancaları → Uç Nokta Ekle."
 
-#: includes/admin/class-credits-settings-tab.php:220
+#: includes/admin/class-credits-settings-tab.php:218
 msgid ""
 "Paste the Webhook URL above; subscribe to event "
 "`checkout.session.completed` (or `payment_intent.succeeded` if you use raw "
@@ -2621,7 +2621,7 @@ msgstr ""
 "olayına abone olun (ham PaymentIntents kullanıyorsanız "
 "`payment_intent.succeeded` olayına abone olun)."
 
-#: includes/admin/class-credits-settings-tab.php:221
+#: includes/admin/class-credits-settings-tab.php:219
 msgid ""
 "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT "
 "read that header - you need a tiny relay (Cloudflare Worker, custom "
@@ -2635,15 +2635,15 @@ msgstr ""
 "Worker, özel mu-eklenti veya Pipedream) ihtiyacınız var. 20 satırlık bir "
 "örnek `docs/integrations/stripe-relay.md` dosyasında yer alır."
 
-#: includes/admin/class-credits-settings-tab.php:222
+#: includes/admin/class-credits-settings-tab.php:220
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr "Aktarıcıda Stripe alanlarını → Listora alanlarına eşleştirin:"
 
-#: includes/admin/class-credits-settings-tab.php:225 includes/helpers.php:881
+#: includes/admin/class-credits-settings-tab.php:223 includes/helpers.php:881
 msgid "PayPal"
 msgstr "PayPal"
 
-#: includes/admin/class-credits-settings-tab.php:227
+#: includes/admin/class-credits-settings-tab.php:225
 msgid ""
 "PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → "
 "Add webhook."
@@ -2651,7 +2651,7 @@ msgstr ""
 "PayPal Geliştirici Panosu → Uygulamalarım ve Kimlik Bilgileri → uygulamanız "
 "→ Web Kancaları → Web Kancası Ekle."
 
-#: includes/admin/class-credits-settings-tab.php:228
+#: includes/admin/class-credits-settings-tab.php:226
 msgid ""
 "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications "
 "that need translating to the Listora payload shape)."
@@ -2659,7 +2659,7 @@ msgstr ""
 "Web Kancası URL'si = aktarıcı uç noktanız (PayPal, Listora yük biçimine "
 "çevrilmesi gereken IPN tarzı bildirimler gönderir)."
 
-#: includes/admin/class-credits-settings-tab.php:229
+#: includes/admin/class-credits-settings-tab.php:227
 msgid ""
 "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with "
 "`txn_type=web_accept` / `payment_status=Completed`."
@@ -2667,15 +2667,15 @@ msgstr ""
 "`PAYMENT.CAPTURE.COMPLETED` (REST API) olayına abone olun veya "
 "`txn_type=web_accept` / `payment_status=Completed` ile IPN kullanın."
 
-#: includes/admin/class-credits-settings-tab.php:230
+#: includes/admin/class-credits-settings-tab.php:228
 msgid "Relay maps:"
 msgstr "Aktarıcı eşlemeleri:"
 
-#: includes/admin/class-credits-settings-tab.php:233
+#: includes/admin/class-credits-settings-tab.php:231
 msgid "WooCommerce (same site)"
 msgstr "WooCommerce (aynı site)"
 
-#: includes/admin/class-credits-settings-tab.php:235
+#: includes/admin/class-credits-settings-tab.php:233
 msgid ""
 "Easiest path: skip the webhook entirely. Install the matching credit "
 "adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads "
@@ -2686,7 +2686,7 @@ msgstr ""
 "WooCommerce sipariş tamamlamasını doğrudan okur ve kredileri işlem içinde "
 "yükler."
 
-#: includes/admin/class-credits-settings-tab.php:236
+#: includes/admin/class-credits-settings-tab.php:234
 msgid ""
 "Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → "
 "Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora "
@@ -2700,11 +2700,11 @@ msgstr ""
 "`total`, `id` ve `\"woocommerce\"` değerleriyle Listora yük biçimini üreten "
 "küçük bir `woocommerce_webhook_payload` filtresi ekleyin."
 
-#: includes/admin/class-credits-settings-tab.php:239
+#: includes/admin/class-credits-settings-tab.php:237
 msgid "Test it works (curl)"
 msgstr "Çalıştığını Test Edin (curl)"
 
-#: includes/admin/class-credits-settings-tab.php:240
+#: includes/admin/class-credits-settings-tab.php:238
 msgid ""
 "Run this from a terminal to confirm the endpoint accepts a signed request. "
 "Replace `<SECRET>` with the Webhook Secret above."
@@ -2713,7 +2713,7 @@ msgstr ""
 "terminalden çalıştırın. `<SECRET>` yerine yukarıdaki Web Kancası Gizli "
 "Anahtarını yazın."
 
-#: includes/admin/class-credits-settings-tab.php:249
+#: includes/admin/class-credits-settings-tab.php:247
 msgid ""
 "Expected response: HTTP 200 with "
 "`{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body "
@@ -2725,11 +2725,11 @@ msgstr ""
 "reddedilme nedenleri için Denetim Günlüğünü (Listora → Denetim Günlüğü) "
 "kontrol edin."
 
-#: includes/admin/class-credits-settings-tab.php:259
+#: includes/admin/class-credits-settings-tab.php:257
 msgid "Plans and transactions"
 msgstr "Planlar ve İşlemler"
 
-#: includes/admin/class-credits-settings-tab.php:260
+#: includes/admin/class-credits-settings-tab.php:258
 msgid ""
 "Where credits are bundled into plans, and where every credit movement is "
 "recorded."
@@ -2737,35 +2737,35 @@ msgstr ""
 "Kredilerin planlara dahil edildiği ve her kredi hareketinin kaydedildiği "
 "yer."
 
-#: includes/admin/class-credits-settings-tab.php:265
+#: includes/admin/class-credits-settings-tab.php:263
 msgid "Transactions"
 msgstr "İşlemler"
 
-#: includes/admin/class-credits-settings-tab.php:269
-#: includes/admin/class-credits-settings-tab.php:274
+#: includes/admin/class-credits-settings-tab.php:267
+#: includes/admin/class-credits-settings-tab.php:272
 msgid "View Transaction Log"
 msgstr "İşlem Günlüğünü Görüntüle"
 
-#: includes/admin/class-credits-settings-tab.php:271
+#: includes/admin/class-credits-settings-tab.php:269
 msgid "Per-user credit ledger with filters and CSV export."
 msgstr ""
 "Filtreler ve CSV dışa aktarma özelliğine sahip, kullanıcı bazlı kredi "
 "defteri."
 
-#: includes/admin/class-credits-settings-tab.php:276
+#: includes/admin/class-credits-settings-tab.php:274
 msgid "The transaction log appears here once monetization is turned on."
 msgstr "Para kazanma özelliği açıldığında işlem günlüğü burada görünür."
 
-#: includes/admin/class-credits-settings-tab.php:281
+#: includes/admin/class-credits-settings-tab.php:279
 msgid "Pricing plans"
 msgstr "Fiyatlandırma Planları"
 
-#: includes/admin/class-credits-settings-tab.php:285
-#: includes/admin/class-credits-settings-tab.php:290
+#: includes/admin/class-credits-settings-tab.php:283
+#: includes/admin/class-credits-settings-tab.php:288
 msgid "Manage Pricing Plans"
 msgstr "Fiyatlandırma Planlarını Yönet"
 
-#: includes/admin/class-credits-settings-tab.php:287
+#: includes/admin/class-credits-settings-tab.php:285
 msgid ""
 "Bundle credits + listing limits into named plans assigned at submission "
 "time."
@@ -2773,31 +2773,31 @@ msgstr ""
 "Kredileri ve ilan sınırlarını, gönderim sırasında atanan adlandırılmış "
 "planlarda birleştirin."
 
-#: includes/admin/class-credits-settings-tab.php:292
+#: includes/admin/class-credits-settings-tab.php:290
 msgid "The plans manager appears here once monetization is turned on."
 msgstr "Para kazanma özelliği açıldığında plan yöneticisi burada görünür."
 
-#: includes/admin/class-credits-settings-tab.php:323
+#: includes/admin/class-credits-settings-tab.php:321
 msgid "Pricing"
 msgstr "Fiyatlandırma"
 
-#: includes/admin/class-credits-settings-tab.php:324
+#: includes/admin/class-credits-settings-tab.php:322
 msgid "Limits"
 msgstr "Sınırlar"
 
-#: includes/admin/class-credits-settings-tab.php:325
+#: includes/admin/class-credits-settings-tab.php:323
 msgid "Payments"
 msgstr "Ödemeler"
 
-#: includes/admin/class-credits-settings-tab.php:332
+#: includes/admin/class-credits-settings-tab.php:330
 msgid "Credits settings"
 msgstr "Kredi ayarları"
 
-#: includes/admin/class-credits-settings-tab.php:380
+#: includes/admin/class-credits-settings-tab.php:378
 msgid "Listing Limits per Role"
 msgstr "Rol Başına İlan Sınırları"
 
-#: includes/admin/class-credits-settings-tab.php:381
+#: includes/admin/class-credits-settings-tab.php:379
 msgid ""
 "Configure how many listings each role can submit per period. Beyond the "
 "limit, block the submission or allow overflow in exchange for credits."
@@ -2806,64 +2806,64 @@ msgstr ""
 "Sınırın ötesinde gönderimi engelleyin veya kredi karşılığında aşmaya izin "
 "verin."
 
-#: includes/admin/class-credits-settings-tab.php:387
+#: includes/admin/class-credits-settings-tab.php:385
 msgid "Limit period"
 msgstr "Sınır Dönemi"
 
-#: includes/admin/class-credits-settings-tab.php:390
+#: includes/admin/class-credits-settings-tab.php:388
 msgid "Limit Period"
 msgstr "Sınır Dönemi"
 
-#: includes/admin/class-credits-settings-tab.php:394
+#: includes/admin/class-credits-settings-tab.php:392
 msgid "Lifetime"
 msgstr "Tüm Zamanlar"
 
-#: includes/admin/class-credits-settings-tab.php:395
+#: includes/admin/class-credits-settings-tab.php:393
 msgid "count every listing a user has ever submitted."
 msgstr "kullanıcının şimdiye kadar gönderdiği her ilanı say."
 
-#: includes/admin/class-credits-settings-tab.php:399
+#: includes/admin/class-credits-settings-tab.php:397
 msgid "Calendar month"
 msgstr "Takvim Ayı"
 
-#: includes/admin/class-credits-settings-tab.php:400
+#: includes/admin/class-credits-settings-tab.php:398
 msgid "resets on the 1st of each month."
 msgstr "her ayın 1'inde sıfırlanır."
 
-#: includes/admin/class-credits-settings-tab.php:404
+#: includes/admin/class-credits-settings-tab.php:402
 msgid "Rolling 30 days"
 msgstr "Son 30 Gün"
 
-#: includes/admin/class-credits-settings-tab.php:405
+#: includes/admin/class-credits-settings-tab.php:403
 msgid "counts submissions in the last 30 days from today."
 msgstr "bugünden geriye doğru son 30 gündeki gönderimleri sayar."
 
-#: includes/admin/class-credits-settings-tab.php:413
+#: includes/admin/class-credits-settings-tab.php:411
 msgid "Per-role limits"
 msgstr "Rol Bazında Sınırlar"
 
-#: includes/admin/class-credits-settings-tab.php:418
+#: includes/admin/class-credits-settings-tab.php:416
 msgid "Role"
 msgstr "Rol"
 
-#: includes/admin/class-credits-settings-tab.php:420
+#: includes/admin/class-credits-settings-tab.php:418
 msgid "Listings per period"
 msgstr "Dönem Başına İlan"
 
-#: includes/admin/class-credits-settings-tab.php:426
+#: includes/admin/class-credits-settings-tab.php:424
 msgid "No roles registered."
 msgstr "Kayıtlı rol yok."
 
-#: includes/admin/class-credits-settings-tab.php:446
+#: includes/admin/class-credits-settings-tab.php:444
 msgid "Always unlimited"
 msgstr "Her zaman sınırsız"
 
-#: includes/admin/class-credits-settings-tab.php:476
-#: includes/admin/class-credits-settings-tab.php:521
+#: includes/admin/class-credits-settings-tab.php:474
+#: includes/admin/class-credits-settings-tab.php:519
 msgid "per period"
 msgstr "dönem başına"
 
-#: includes/admin/class-credits-settings-tab.php:485
+#: includes/admin/class-credits-settings-tab.php:483
 msgid ""
 "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the "
 "number applies per period."
@@ -2871,11 +2871,11 @@ msgstr ""
 "Belirli bir rol için sınırı kaldırmak üzere \"Sınırsız\" seçeneğini "
 "işaretleyin. Aksi halde girilen sayı dönem başına uygulanır."
 
-#: includes/admin/class-credits-settings-tab.php:487
+#: includes/admin/class-credits-settings-tab.php:485
 msgid "When a member holds more than one role, the most generous limit wins."
 msgstr "Bir üyenin birden fazla rolü olduğunda, en yüksek sınır geçerli olur."
 
-#: includes/admin/class-credits-settings-tab.php:488
+#: includes/admin/class-credits-settings-tab.php:486
 msgid ""
 "A member who is both Subscriber (2) and Contributor (10) gets 10, and any "
 "role marked Unlimited makes them unlimited. For the same reason, setting a "
@@ -2887,11 +2887,11 @@ msgstr ""
 "Aynı nedenle, bir rolü 0 olarak ayarlamak, burada listelenen başka bir role "
 "de sahip olan üyeyi durdurmaz. Yöneticiler her zaman sınırsızdır."
 
-#: includes/admin/class-credits-settings-tab.php:495
+#: includes/admin/class-credits-settings-tab.php:493
 msgid "Default limit"
 msgstr "Varsayılan Sınır"
 
-#: includes/admin/class-credits-settings-tab.php:522
+#: includes/admin/class-credits-settings-tab.php:520
 msgid ""
 "Applied to a member whose roles are all absent from the table above - for "
 "example roles added by another plugin. A member with one listed role and "
@@ -2903,43 +2903,43 @@ msgstr ""
 "listelenmemiş role sahip üye, bu varsayılanı değil, listelenmiş rolün "
 "sayısını kullanır. Sınırı kaldırmak için Sınırsız seçeneğini işaretleyin."
 
-#: includes/admin/class-credits-settings-tab.php:527
+#: includes/admin/class-credits-settings-tab.php:531
 msgid "Beyond-limit behavior"
 msgstr "Sınır Aşımı Davranışı"
 
-#: includes/admin/class-credits-settings-tab.php:530
+#: includes/admin/class-credits-settings-tab.php:534
 msgid "Beyond Limit Behavior"
 msgstr "Sınır Aşımı Davranışı"
 
-#: includes/admin/class-credits-settings-tab.php:541
+#: includes/admin/class-credits-settings-tab.php:545
 msgid "Block submission"
 msgstr "Gönderimi Engelle"
 
-#: includes/admin/class-credits-settings-tab.php:542
+#: includes/admin/class-credits-settings-tab.php:546
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr "\"Sınırınıza ulaştınız\" mesajını gösterin ve gönderimi durdurun."
 
-#: includes/admin/class-credits-settings-tab.php:553
+#: includes/admin/class-credits-settings-tab.php:557
 msgid "Allow with credit cost"
 msgstr "Kredi Maliyetiyle İzin Ver"
 
-#: includes/admin/class-credits-settings-tab.php:554
+#: includes/admin/class-credits-settings-tab.php:558
 msgid "user pays the credit cost below for each additional listing."
 msgstr "kullanıcı, her ek ilan için aşağıdaki kredi maliyetini öder."
 
-#: includes/admin/class-credits-settings-tab.php:563
+#: includes/admin/class-credits-settings-tab.php:567
 msgid "Overflow cost"
 msgstr "Aşım Maliyeti"
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:570
 msgid "Off"
 msgstr "Kapalı"
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:570
 msgid "credits per extra listing"
 msgstr "ekstra ilan başına kredi"
 
-#: includes/admin/class-credits-settings-tab.php:567
+#: includes/admin/class-credits-settings-tab.php:571
 msgid ""
 "Charged when a user submits beyond their role limit. Tick Off to disable "
 "the overflow path (the limit becomes a hard stop)."
@@ -3143,7 +3143,7 @@ msgstr "Alıcı e-postası"
 
 #: includes/admin/class-email-log-page.php:184
 #: includes/admin/class-leads-page.php:304
-#: includes/admin/class-settings-page.php:1546
+#: includes/admin/class-settings-page.php:1560
 #: includes/class-template-helpers.php:603
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
@@ -3490,7 +3490,7 @@ msgid "SEO & Meta"
 msgstr "SEO ve Meta"
 
 #: includes/admin/class-features-settings-tab.php:133
-#: includes/admin/class-settings-page.php:786
+#: includes/admin/class-settings-page.php:800
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
@@ -3498,7 +3498,7 @@ msgstr "Ayarlar kaydedildi."
 #: includes/admin/class-pro-promotion.php:374
 #: includes/admin/class-pro-promotion.php:875
 #: includes/admin/class-pro-promotion.php:914
-#: includes/admin/class-settings-page.php:759
+#: includes/admin/class-settings-page.php:773
 #: includes/class-template-helpers.php:1156
 #: includes/class-template-helpers.php:1193
 msgid "Pro"
@@ -3513,12 +3513,12 @@ msgid "Disabled"
 msgstr "Devre Dışı"
 
 #: includes/admin/class-features-settings-tab.php:222
-#: includes/admin/class-settings-page.php:861 includes/class-assets.php:807
+#: includes/admin/class-settings-page.php:875 includes/class-assets.php:807
 msgid "Reset this tab"
 msgstr "Bu sekmeyi sıfırla"
 
 #: includes/admin/class-features-settings-tab.php:226
-#: includes/admin/class-settings-page.php:865
+#: includes/admin/class-settings-page.php:879
 #: templates/blocks/user-dashboard/tab-profile.php:321
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
@@ -3718,7 +3718,7 @@ msgstr ""
 "dışı bırakıp yeniden etkinleştirin."
 
 #: includes/admin/class-health-check.php:447
-#: includes/admin/class-settings-page.php:474
+#: includes/admin/class-settings-page.php:488
 #: includes/page-registry-helpers.php:331
 #: includes/schema/class-schema-generator.php:740
 msgid "Directory"
@@ -5933,7 +5933,7 @@ msgstr "Pasif"
 msgid "Unsaved changes"
 msgstr "Kaydedilmemiş değişiklikler"
 
-#: includes/admin/class-settings-page.php:297
+#: includes/admin/class-settings-page.php:311
 msgid ""
 "Map tile URL not saved: replace YOUR_KEY with the key from your tile "
 "provider."
@@ -5941,101 +5941,101 @@ msgstr ""
 "Harita karo URL'si kaydedilmedi: YOUR_KEY kısmını karo sağlayıcınızdan "
 "aldığınız anahtarla değiştirin."
 
-#: includes/admin/class-settings-page.php:477
+#: includes/admin/class-settings-page.php:491
 msgid "General"
 msgstr "Genel"
 
-#: includes/admin/class-settings-page.php:479
+#: includes/admin/class-settings-page.php:493
 msgid "Listings per page, pages, currency and how long listings stay live."
 msgstr ""
 "Sayfa başına ilan sayısı, sayfalar, para birimi ve ilanların ne kadar süre "
 "yayında kalacağı."
 
-#: includes/admin/class-settings-page.php:484
+#: includes/admin/class-settings-page.php:498
 msgid ""
 "Turn whole features on or off. A feature that is off disappears from the "
 "site."
 msgstr "Özellikleri tek tek açıp kapatın. Kapalı bir özellik siteden kaldırılır."
 
-#: includes/admin/class-settings-page.php:487
+#: includes/admin/class-settings-page.php:501
 msgid "Submissions"
 msgstr "Gönderimler"
 
-#: includes/admin/class-settings-page.php:489
+#: includes/admin/class-settings-page.php:503
 msgid "How members add listings, and what needs your approval."
 msgstr "Üyelerin ilan ekleme yöntemi ve onayınızı gerektiren içerikler."
 
-#: includes/admin/class-settings-page.php:494
+#: includes/admin/class-settings-page.php:508
 msgid "Who can review, what needs approval, and owner replies."
 msgstr "Kimin yorum yapabileceği, nelerin onay gerektirdiği ve sahip yanıtları."
 
-#: includes/admin/class-settings-page.php:497
+#: includes/admin/class-settings-page.php:511
 msgid "Maps"
 msgstr "Haritalar"
 
-#: includes/admin/class-settings-page.php:499
+#: includes/admin/class-settings-page.php:513
 msgid "The map provider and where maps start."
 msgstr "Harita sağlayıcısı ve haritaların başlayacağı konum."
 
-#: includes/admin/class-settings-page.php:507
+#: includes/admin/class-settings-page.php:521
 #: includes/class-template-helpers.php:488
 #: templates/blocks/user-dashboard/nav.php:188
 msgid "Credits"
 msgstr "Krediler"
 
-#: includes/admin/class-settings-page.php:509
+#: includes/admin/class-settings-page.php:523
 msgid "What listings cost, limits per member, and how members pay."
 msgstr "İlanların maliyeti, üye başına sınırlar ve üyelerin nasıl ödeme yapacağı."
 
-#: includes/admin/class-settings-page.php:514
+#: includes/admin/class-settings-page.php:528
 msgid "Communication"
 msgstr "İletişim"
 
-#: includes/admin/class-settings-page.php:517
+#: includes/admin/class-settings-page.php:531
 msgid "Notifications"
 msgstr "Bildirimler"
 
-#: includes/admin/class-settings-page.php:519
+#: includes/admin/class-settings-page.php:533
 msgid "Which emails go out, to whom, and what they say."
 msgstr "Hangi e-postaların kime gönderileceği ve ne içereceği."
 
-#: includes/admin/class-settings-page.php:524
-#: includes/admin/class-settings-page.php:542
+#: includes/admin/class-settings-page.php:538
+#: includes/admin/class-settings-page.php:556
 #: includes/core/class-listing-type-defaults.php:1437
 msgid "Advanced"
 msgstr "Gelişmiş"
 
-#: includes/admin/class-settings-page.php:529
+#: includes/admin/class-settings-page.php:543
 msgid "Plugins Listora works with, and the ones connected now."
 msgstr "Listora'nın çalıştığı eklentiler ve şu anda bağlı olanlar."
 
-#: includes/admin/class-settings-page.php:532
+#: includes/admin/class-settings-page.php:546
 msgid "Import / Export"
 msgstr "İçe Aktar / Dışa Aktar"
 
-#: includes/admin/class-settings-page.php:534
+#: includes/admin/class-settings-page.php:548
 msgid "Bring listings in, take them out, and move settings between sites."
 msgstr "İlanları içe aktarın, dışa aktarın ve ayarları siteler arasında taşıyın."
 
-#: includes/admin/class-settings-page.php:537
+#: includes/admin/class-settings-page.php:551
 msgid "Migration"
 msgstr "Geçiş"
 
-#: includes/admin/class-settings-page.php:539
+#: includes/admin/class-settings-page.php:553
 msgid "Import listings from other directory plugins."
 msgstr "İlanları diğer dizin eklentilerinden içe aktarın."
 
-#: includes/admin/class-settings-page.php:544
+#: includes/admin/class-settings-page.php:558
 msgid "Setup wizard, mobile app, cache, maintenance and data."
 msgstr "Kurulum sihirbazı, mobil uygulama, önbellek, bakım ve veriler."
 
-#: includes/admin/class-settings-page.php:682
+#: includes/admin/class-settings-page.php:696
 #. translators: %s: product name
 #, php-format
 msgid "%s Settings"
 msgstr "%s Ayarları"
 
-#: includes/admin/class-settings-page.php:682
+#: includes/admin/class-settings-page.php:696
 #. translators: %s: product name
 msgid ""
 "You do not have permission to access this page. Ask a site administrator to "
@@ -6044,19 +6044,19 @@ msgstr ""
 "Bu sayfaya erişim izniniz yok. Bir site yöneticisinden size "
 "\"manage_listora_settings\" yetkisini vermesini isteyin."
 
-#: includes/admin/class-settings-page.php:718
+#: includes/admin/class-settings-page.php:732
 msgid "How your directory works, grouped by task."
 msgstr "Dizininizin nasıl çalıştığı, göreve göre gruplandırılmış."
 
-#: includes/admin/class-settings-page.php:724
+#: includes/admin/class-settings-page.php:738
 msgid "Settings sections"
 msgstr "Ayar bölümleri"
 
-#: includes/admin/class-settings-page.php:806
+#: includes/admin/class-settings-page.php:820
 msgid "This tab was reset to its defaults. Other tabs kept their settings."
 msgstr "Bu sekme varsayılanlarına sıfırlandı. Diğer sekmeler ayarlarını korudu."
 
-#: includes/admin/class-settings-page.php:817
+#: includes/admin/class-settings-page.php:831
 msgid ""
 "Search index rebuild scheduled. It runs in the background and may take a "
 "few minutes on large directories."
@@ -6064,15 +6064,15 @@ msgstr ""
 "Arama dizini yeniden oluşturma zamanlandı. Arka planda çalışır ve büyük "
 "dizinlerde birkaç dakika sürebilir."
 
-#: includes/admin/class-settings-page.php:843
+#: includes/admin/class-settings-page.php:857
 msgid "Documentation"
 msgstr "Belgeler"
 
-#: includes/admin/class-settings-page.php:954
+#: includes/admin/class-settings-page.php:968
 msgid "Basics"
 msgstr "Temel Ayarlar"
 
-#: includes/admin/class-settings-page.php:955
+#: includes/admin/class-settings-page.php:969
 msgid ""
 "Core directory configuration - how listings are paginated, accessed by URL, "
 "priced, and measured."
@@ -6080,19 +6080,19 @@ msgstr ""
 "Temel dizin yapılandırması - ilanların nasıl sayfalandığı, URL ile "
 "erişildiği, fiyatlandırıldığı ve ölçüldüğü."
 
-#: includes/admin/class-settings-page.php:960
+#: includes/admin/class-settings-page.php:974
 msgid "Listings per page"
 msgstr "Sayfa Başına İlan Sayısı"
 
-#: includes/admin/class-settings-page.php:963
+#: includes/admin/class-settings-page.php:977
 msgid "Number of listings shown per page in archive, search, and grid views."
 msgstr "Arşiv, arama ve ızgara görünümlerinde sayfa başına gösterilen ilan sayısı."
 
-#: includes/admin/class-settings-page.php:976
+#: includes/admin/class-settings-page.php:990
 msgid "Listing URL slug"
 msgstr "İlan URL Slug'ı"
 
-#: includes/admin/class-settings-page.php:979
+#: includes/admin/class-settings-page.php:993
 msgid ""
 "Single listing URL segment (e.g. /listing/{slug}/). Changing this "
 "re-flushes rewrite rules."
@@ -6100,19 +6100,19 @@ msgstr ""
 "Tekil ilan URL bölümü (ör. /listing/{slug}/). Bunu değiştirmek yeniden "
 "yazma kurallarını temizler."
 
-#: includes/admin/class-settings-page.php:983
+#: includes/admin/class-settings-page.php:997
 #: includes/admin/class-setup-wizard.php:569
 #: includes/class-template-helpers.php:611
 #: includes/import-export/class-geodirectory-migrator.php:301
 msgid "Country"
 msgstr "Ülke"
 
-#: includes/admin/class-settings-page.php:985
+#: includes/admin/class-settings-page.php:999
 #: includes/admin/class-setup-wizard.php:571
 msgid "e.g., United States"
 msgstr "ör. Birleşik Devletler"
 
-#: includes/admin/class-settings-page.php:986
+#: includes/admin/class-settings-page.php:1000
 msgid ""
 "Shared with the mobile app to say where your directory is based; it does "
 "not change the website. Leave blank for a worldwide directory. Where maps "
@@ -6122,19 +6122,19 @@ msgstr ""
 "paylaşılır; web sitesini değiştirmez. Dünya genelinde bir dizin için boş "
 "bırakın. Haritaların başlayacağı konum Haritalar altında ayarlanır."
 
-#: includes/admin/class-settings-page.php:990
+#: includes/admin/class-settings-page.php:1004
 #: includes/admin/class-setup-wizard.php:575
 #: includes/import-export/class-geodirectory-migrator.php:289
 #: includes/submission-field-renderer.php:402
 msgid "City"
 msgstr "Şehir"
 
-#: includes/admin/class-settings-page.php:992
+#: includes/admin/class-settings-page.php:1006
 #: includes/admin/class-setup-wizard.php:577
 msgid "e.g., New York"
 msgstr "ör. New York"
 
-#: includes/admin/class-settings-page.php:993
+#: includes/admin/class-settings-page.php:1007
 msgid ""
 "Optional. Shared with the mobile app, like Country; it does not change the "
 "website."
@@ -6142,23 +6142,23 @@ msgstr ""
 "İsteğe bağlı. Ülke gibi mobil uygulamayla paylaşılır; web sitesini "
 "değiştirmez."
 
-#: includes/admin/class-settings-page.php:997
+#: includes/admin/class-settings-page.php:1011
 msgid "Currency"
 msgstr "Para Birimi"
 
-#: includes/admin/class-settings-page.php:1006
+#: includes/admin/class-settings-page.php:1020
 msgid "Currency symbol position"
 msgstr "Para birimi simgesinin konumu"
 
-#: includes/admin/class-settings-page.php:1008
+#: includes/admin/class-settings-page.php:1022
 msgid "Symbol before the amount"
 msgstr "Simge tutardan önce"
 
-#: includes/admin/class-settings-page.php:1009
+#: includes/admin/class-settings-page.php:1023
 msgid "Symbol after the amount"
 msgstr "Simge tutardan sonra"
 
-#: includes/admin/class-settings-page.php:1011
+#: includes/admin/class-settings-page.php:1025
 msgid ""
 "Symbol shown alongside prices and pricing ranges on listing cards and "
 "detail pages. After puts it behind the figure, as 15,000₩."
@@ -6167,28 +6167,28 @@ msgstr ""
 "yanında gösterilen simge. Sonra seçeneği simgeyi rakamın arkasına koyar, "
 "ör. 15.000₩."
 
-#: includes/admin/class-settings-page.php:1015
-#: includes/admin/class-settings-page.php:1018
+#: includes/admin/class-settings-page.php:1029
+#: includes/admin/class-settings-page.php:1032
 msgid "Distance unit"
 msgstr "Mesafe Birimi"
 
-#: includes/admin/class-settings-page.php:1020
+#: includes/admin/class-settings-page.php:1034
 msgid "Kilometers (km)"
 msgstr "Kilometre (km)"
 
-#: includes/admin/class-settings-page.php:1021
+#: includes/admin/class-settings-page.php:1035
 msgid "Miles (mi)"
 msgstr "Mil (mi)"
 
-#: includes/admin/class-settings-page.php:1024
+#: includes/admin/class-settings-page.php:1038
 msgid "Used for the distance shown on listing cards and search results."
 msgstr "Dizin kartlarında ve arama sonuçlarında gösterilen mesafe için kullanılır."
 
-#: includes/admin/class-settings-page.php:1028
+#: includes/admin/class-settings-page.php:1042
 msgid "Near me radius"
 msgstr "Yakınımdaki yarıçap"
 
-#: includes/admin/class-settings-page.php:1031
+#: includes/admin/class-settings-page.php:1045
 msgid ""
 "How far \"Near me\" searches at first, in the distance unit above. Visitors "
 "can change it next to the search bar."
@@ -6197,11 +6197,11 @@ msgstr ""
 "yukarıdaki mesafe birimiyle belirlenir. Ziyaretçiler bunu arama çubuğunun "
 "yanından değiştirebilir."
 
-#: includes/admin/class-settings-page.php:1044
+#: includes/admin/class-settings-page.php:1058
 msgid "Listing Lifecycle"
 msgstr "İlan Yaşam Döngüsü"
 
-#: includes/admin/class-settings-page.php:1045
+#: includes/admin/class-settings-page.php:1059
 msgid ""
 "How long listings stay active and whether business owners can claim "
 "existing entries."
@@ -6209,16 +6209,16 @@ msgstr ""
 "İlanların ne kadar süre aktif kalacağı ve işletme sahiplerinin mevcut "
 "kayıtlara başvurup başvuramayacağı."
 
-#: includes/admin/class-settings-page.php:1050
-#: includes/admin/class-settings-page.php:1053
+#: includes/admin/class-settings-page.php:1064
+#: includes/admin/class-settings-page.php:1067
 msgid "Listing expiration"
 msgstr "İlan Süresi Sonu"
 
-#: includes/admin/class-settings-page.php:1057
+#: includes/admin/class-settings-page.php:1071
 msgid "Enable automatic listing expiration"
 msgstr "Otomatik ilan süresi sonunu etkinleştir"
 
-#: includes/admin/class-settings-page.php:1060
+#: includes/admin/class-settings-page.php:1074
 msgid ""
 "Off by default: most directories keep listings until they are removed. When "
 "on, listings unpublish after their plan, type or default period, with "
@@ -6231,7 +6231,7 @@ msgstr ""
 "Etkinlikler ve iş ilanı son tarihleri her durumda kendi tarihlerinde sona "
 "erer."
 
-#: includes/admin/class-settings-page.php:1075
+#: includes/admin/class-settings-page.php:1089
 #. translators: %s: feature name, e.g. "Pricing Plans"
 #, php-format
 msgid ""
@@ -6241,15 +6241,15 @@ msgstr ""
 "%s etkin olduğu sürece süresi sonu açıktır; bu sayede ücretli ilanlar "
 "planlarının süresi boyunca yayında kalır ve yenilenebilir."
 
-#: includes/admin/class-settings-page.php:1082
+#: includes/admin/class-settings-page.php:1096
 msgid "Default expiration"
 msgstr "Varsayılan Süresi Sonu"
 
-#: includes/admin/class-settings-page.php:1084
+#: includes/admin/class-settings-page.php:1098
 msgid "Never expires"
 msgstr "Süresi hiç dolmaz"
 
-#: includes/admin/class-settings-page.php:1085
+#: includes/admin/class-settings-page.php:1099
 msgid ""
 "Days before a new listing expires, or tick Never expires for lifetime "
 "listings (the directory default). Plans (Pro) override this per plan."
@@ -6258,15 +6258,15 @@ msgstr ""
 "için Süresi hiç dolmaz seçeneğini işaretleyin (dizin varsayılanı). Planlar "
 "(Pro) bunu plan bazında geçersiz kılar."
 
-#: includes/admin/class-settings-page.php:1089
+#: includes/admin/class-settings-page.php:1103
 msgid "Renewal window"
 msgstr "Yenileme Penceresi"
 
-#: includes/admin/class-settings-page.php:1092
+#: includes/admin/class-settings-page.php:1106
 msgid "days before expiry"
 msgstr "süresi sonundan önceki gün"
 
-#: includes/admin/class-settings-page.php:1093
+#: includes/admin/class-settings-page.php:1107
 msgid ""
 "How many days before expiry users can start renewing. Already-expired "
 "listings can always renew."
@@ -6274,15 +6274,15 @@ msgstr ""
 "Süresi dolmadan kaç gün önce kullanıcıların yenilemeye başlayabileceğini "
 "belirler. Süresi dolmuş ilanlar her zaman yenilenebilir."
 
-#: includes/admin/class-settings-page.php:1097
+#: includes/admin/class-settings-page.php:1111
 msgid "Renewal duration"
 msgstr "Yenileme Süresi"
 
-#: includes/admin/class-settings-page.php:1099
+#: includes/admin/class-settings-page.php:1113
 msgid "Same as listing expiration"
 msgstr "İlan süresi sonuyla aynı"
 
-#: includes/admin/class-settings-page.php:1100
+#: includes/admin/class-settings-page.php:1114
 msgid ""
 "Default extension applied when a listing is renewed. Tick the box to reuse "
 "the standard listing expiration period. Pricing plans (Pro) override this "
@@ -6292,11 +6292,11 @@ msgstr ""
 "sonu dönemini yeniden kullanmak için kutuyu işaretleyin. Fiyatlandırma "
 "Planları (Pro) bunu plan bazında geçersiz kılar."
 
-#: includes/admin/class-settings-page.php:1106
+#: includes/admin/class-settings-page.php:1120
 msgid "Renewal cost"
 msgstr "Yenileme Maliyeti"
 
-#: includes/admin/class-settings-page.php:1110
+#: includes/admin/class-settings-page.php:1124
 msgid ""
 "Default credit cost for renewals. Set to 0 for free renewals. Plans (Pro) "
 "override this per plan."
@@ -6304,30 +6304,30 @@ msgstr ""
 "Yenilemeler için varsayılan kredi maliyeti. Ücretsiz yenilemeler için 0 "
 "olarak ayarlayın. Planlar (Pro) bunu plan bazında geçersiz kılar."
 
-#: includes/admin/class-settings-page.php:1134
+#: includes/admin/class-settings-page.php:1148
 msgid "Button"
 msgstr "Düğme"
 
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1149
 msgid "Member dashboard"
 msgstr "Üye panosu"
 
-#: includes/admin/class-settings-page.php:1135
+#: includes/admin/class-settings-page.php:1149
 #: includes/class-template-helpers.php:484
 #: templates/blocks/user-dashboard/nav.php:141
 msgid "My Listings"
 msgstr "İlanlarım"
 
-#: includes/admin/class-settings-page.php:1136
+#: includes/admin/class-settings-page.php:1150
 msgid "Admin menu"
 msgstr "Yönetici menüsü"
 
-#: includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1153
 #. translators: %s: listing title
 msgid "Emails"
 msgstr "E-postalar"
 
-#: includes/admin/class-settings-page.php:1139
+#: includes/admin/class-settings-page.php:1153
 #: includes/rest/class-dashboard-controller.php:991
 #: includes/workflow/class-suite-notifications.php:62
 #. translators: %s: listing title
@@ -6335,11 +6335,11 @@ msgstr "E-postalar"
 msgid "Your listing \"%s\" was approved"
 msgstr "\"%s\" ilanınız onaylandı"
 
-#: includes/admin/class-settings-page.php:1147
+#: includes/admin/class-settings-page.php:1161
 msgid "What you call listings"
 msgstr "İlanlara verdiğiniz ad"
 
-#: includes/admin/class-settings-page.php:1148
+#: includes/admin/class-settings-page.php:1162
 msgid ""
 "Use the word your visitors use: Businesses, Jobs, Properties, Places. Only "
 "the words change: page addresses and saved links stay the same."
@@ -6348,19 +6348,19 @@ msgstr ""
 "Mülkler, Yerler. Yalnızca sözcükler değişir; sayfa adresleri ve kayıtlı "
 "bağlantılar aynı kalır."
 
-#: includes/admin/class-settings-page.php:1153
+#: includes/admin/class-settings-page.php:1167
 msgid "One"
 msgstr "Tekil"
 
-#: includes/admin/class-settings-page.php:1156
+#: includes/admin/class-settings-page.php:1170
 msgid "The word for one, as in \"Add Listing\"."
 msgstr "\"İlan Ekle\" ifadesindeki gibi, tek bir öğe için kullanılan sözcük."
 
-#: includes/admin/class-settings-page.php:1160
+#: includes/admin/class-settings-page.php:1174
 msgid "Many"
 msgstr "Çoğul"
 
-#: includes/admin/class-settings-page.php:1166
+#: includes/admin/class-settings-page.php:1180
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
 #, php-format
 msgid ""
@@ -6370,19 +6370,19 @@ msgstr ""
 "Varsayılanlar: %1$s / %2$s. Geri dönmek için ikisini de temizleyin. "
 "Çevrilmiş bir sitede yalnızca hâlâ İngilizce olan metinler değişir."
 
-#: includes/admin/class-settings-page.php:1172
+#: includes/admin/class-settings-page.php:1186
 msgid "Where it changes"
 msgstr "Nerede değişir"
 
-#: includes/admin/class-settings-page.php:1179
+#: includes/admin/class-settings-page.php:1193
 msgid "Shown with your saved words. Save to see a change here."
 msgstr "Kayıtlı sözcüklerinizle gösterilir. Değişikliği burada görmek için kaydedin."
 
-#: includes/admin/class-settings-page.php:1209
+#: includes/admin/class-settings-page.php:1223
 msgid "Submission Rules"
 msgstr "Gönderim Kuralları"
 
-#: includes/admin/class-settings-page.php:1210
+#: includes/admin/class-settings-page.php:1224
 msgid ""
 "Who can submit listings, how they are moderated, and the limits and "
 "protections that apply to each submission."
@@ -6390,28 +6390,28 @@ msgstr ""
 "İlanları kimlerin gönderebileceği, nasıl denetlendikleri ve her gönderime "
 "uygulanan sınır ve korumalar."
 
-#: includes/admin/class-settings-page.php:1215
-#: includes/admin/class-settings-page.php:1218
+#: includes/admin/class-settings-page.php:1229
+#: includes/admin/class-settings-page.php:1232
 msgid "Who can add listings"
 msgstr "Kimler ilan ekleyebilir"
 
-#: includes/admin/class-settings-page.php:1222
+#: includes/admin/class-settings-page.php:1236
 msgid "Any logged-in member"
 msgstr "Giriş yapmış her üye"
 
-#: includes/admin/class-settings-page.php:1223
+#: includes/admin/class-settings-page.php:1237
 msgid "whatever their role, including roles added by other plugins."
 msgstr "rolü ne olursa olsun, diğer eklentilerin eklediği roller dahil."
 
-#: includes/admin/class-settings-page.php:1227
+#: includes/admin/class-settings-page.php:1241
 msgid "Only these roles"
 msgstr "Yalnızca bu roller"
 
-#: includes/admin/class-settings-page.php:1236
+#: includes/admin/class-settings-page.php:1250
 msgid "always"
 msgstr "her zaman"
 
-#: includes/admin/class-settings-page.php:1240
+#: includes/admin/class-settings-page.php:1254
 msgid ""
 "The ticked roles apply when \"Only these roles\" is selected. They can add "
 "listings and upload photos; a role from another plugin that you leave out "
@@ -6423,53 +6423,53 @@ msgstr ""
 "eklentiye ait rol ne ilan ekleyebilir ne de ihtiyaç gönderebilir. Her rolün "
 "kaç ilan ekleyebileceği Krediler > Sınırlar bölümünden ayarlanır."
 
-#: includes/admin/class-settings-page.php:1252
+#: includes/admin/class-settings-page.php:1266
 msgid "Require admin approval"
 msgstr "Yönetici onayı gerekli"
 
-#: includes/admin/class-settings-page.php:1253
+#: includes/admin/class-settings-page.php:1267
 msgid "new submissions stay in Pending until reviewed."
 msgstr "yeni gönderimleri incelenene kadar Beklemede tutar."
 
-#: includes/admin/class-settings-page.php:1257
-#: includes/admin/class-settings-page.php:1413
+#: includes/admin/class-settings-page.php:1271
+#: includes/admin/class-settings-page.php:1427
 #: includes/admin/class-type-editor.php:694
 msgid "Auto-approve"
 msgstr "Otomatik onayla"
 
-#: includes/admin/class-settings-page.php:1258
+#: includes/admin/class-settings-page.php:1272
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
 "ilanlar hemen yayınlanır. Spam'ı azaltmak için CAPTCHA ile birlikte "
 "kullanın."
 
-#: includes/admin/class-settings-page.php:1265
-#: includes/admin/class-settings-page.php:1268
+#: includes/admin/class-settings-page.php:1279
+#: includes/admin/class-settings-page.php:1282
 msgid "Submission form style"
 msgstr "Gönderim formu stili"
 
-#: includes/admin/class-settings-page.php:1272
+#: includes/admin/class-settings-page.php:1286
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr "Adım adım sihirbaz"
 
-#: includes/admin/class-settings-page.php:1273
+#: includes/admin/class-settings-page.php:1287
 msgid "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
 "ilerleme çubuğu ile yönlendirmeli adımlar. İlan türlerinin çok sayıda alanı "
 "olduğunda en iyisidir."
 
-#: includes/admin/class-settings-page.php:1277
+#: includes/admin/class-settings-page.php:1291
 msgid "Single page form"
 msgstr "Tek sayfa formu"
 
-#: includes/admin/class-settings-page.php:1278
+#: includes/admin/class-settings-page.php:1292
 msgid "every field on one page. Fastest for short forms and returning submitters."
 msgstr ""
 "tüm alanlar tek sayfada. Kısa formlar ve geri dönen gönderenler için en "
 "hızlısıdır."
 
-#: includes/admin/class-settings-page.php:1282
+#: includes/admin/class-settings-page.php:1296
 msgid ""
 "A Listing Submission block whose author explicitly chose a layout in the "
 "editor keeps that choice."
@@ -6477,7 +6477,7 @@ msgstr ""
 "Yazarın editörde açıkça bir düzen seçtiği İlan Gönderimi bloğu bu seçimi "
 "korur."
 
-#: includes/admin/class-settings-page.php:1294
+#: includes/admin/class-settings-page.php:1308
 msgid ""
 "This applies to the standalone Add Listing page. Adding or editing from "
 "inside the member dashboard always uses the single page form, because "
@@ -6487,11 +6487,11 @@ msgstr ""
 "veya düzenleme her zaman tek sayfa formunu kullanır, çünkü panosunda olan "
 "biri sıfırdan gelmiş olmaz."
 
-#: includes/admin/class-settings-page.php:1301
+#: includes/admin/class-settings-page.php:1315
 msgid "Max file size"
 msgstr "En fazla dosya boyutu"
 
-#: includes/admin/class-settings-page.php:1308
+#: includes/admin/class-settings-page.php:1322
 msgid ""
 "Set by your server (upload_max_filesize and post_max_size). WordPress "
 "scales large photos down after upload. Ask your host to raise it if members "
@@ -6502,40 +6502,40 @@ msgstr ""
 "büyük dosyalara ihtiyacı varsa barındırma sağlayıcınızdan artırmasını "
 "isteyin."
 
-#: includes/admin/class-settings-page.php:1312
+#: includes/admin/class-settings-page.php:1326
 msgid "Max gallery images"
 msgstr "En fazla galeri görseli"
 
-#: includes/admin/class-settings-page.php:1315
+#: includes/admin/class-settings-page.php:1329
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 "Bir kullanıcının tek bir ilana ekleyebileceği en fazla galeri görseli "
 "sayısı."
 
-#: includes/admin/class-settings-page.php:1319
+#: includes/admin/class-settings-page.php:1333
 msgid "CAPTCHA provider"
 msgstr "CAPTCHA sağlayıcısı"
 
-#: includes/admin/class-settings-page.php:1322
+#: includes/admin/class-settings-page.php:1336
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:257
 #: src/shared/components/TypographyControl.js:37
 msgid "None"
 msgstr "Hiçbiri"
 
-#: includes/admin/class-settings-page.php:1323
+#: includes/admin/class-settings-page.php:1337
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr "Google reCAPTCHA v2 (onay kutusu)"
 
-#: includes/admin/class-settings-page.php:1324
+#: includes/admin/class-settings-page.php:1338
 msgid "Google reCAPTCHA v3"
 msgstr "Google reCAPTCHA v3"
 
-#: includes/admin/class-settings-page.php:1325
+#: includes/admin/class-settings-page.php:1339
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
 
-#: includes/admin/class-settings-page.php:1327
+#: includes/admin/class-settings-page.php:1341
 msgid ""
 "Protects submission and review forms from spam. Requires a site key and "
 "secret from the selected provider."
@@ -6543,25 +6543,25 @@ msgstr ""
 "Gönderim ve inceleme formlarını spam'den korur. Seçilen sağlayıcıdan bir "
 "site anahtarı ve gizli anahtar gerektirir."
 
-#: includes/admin/class-settings-page.php:1332
+#: includes/admin/class-settings-page.php:1346
 msgid "CAPTCHA site key"
 msgstr "CAPTCHA site anahtarı"
 
-#: includes/admin/class-settings-page.php:1335
+#: includes/admin/class-settings-page.php:1349
 msgid "Public site key from your CAPTCHA provider dashboard."
 msgstr "CAPTCHA sağlayıcı panelinizden alınan genel site anahtarı."
 
-#: includes/admin/class-settings-page.php:1339
+#: includes/admin/class-settings-page.php:1353
 msgid "CAPTCHA secret key"
 msgstr "CAPTCHA gizli anahtarı"
 
-#: includes/admin/class-settings-page.php:1342
+#: includes/admin/class-settings-page.php:1356
 msgid "Private secret key used for server-side verification. Never share publicly."
 msgstr ""
 "Sunucu tarafı doğrulama için kullanılan özel gizli anahtar. Asla herkese "
 "açık olarak paylaşmayın."
 
-#: includes/admin/class-settings-page.php:1348
+#: includes/admin/class-settings-page.php:1362
 msgid ""
 "CAPTCHA is off: a provider is selected, but it needs both the site key and "
 "the secret key. Forms are not protected until both are saved."
@@ -6569,7 +6569,7 @@ msgstr ""
 "CAPTCHA kapalı: bir sağlayıcı seçilmiş, ancak hem site anahtarı hem de "
 "gizli anahtar gerekiyor. İkisi de kaydedilene kadar formlar korunmaz."
 
-#: includes/admin/class-settings-page.php:1358
+#: includes/admin/class-settings-page.php:1372
 #: includes/core/class-field-registry.php:184
 #: includes/core/class-listing-type-defaults.php:161
 #: includes/core/class-listing-type-defaults.php:394
@@ -6579,7 +6579,7 @@ msgstr ""
 msgid "Social Links"
 msgstr "Sosyal bağlantılar"
 
-#: includes/admin/class-settings-page.php:1359
+#: includes/admin/class-settings-page.php:1373
 msgid ""
 "Which platforms the Social Links field offers. Unticking one hides it on "
 "the submission form, the listing sidebar, the dashboard profile tab and the "
@@ -6590,15 +6590,15 @@ msgstr ""
 "sekmesinde ve yapılandırılmış verilerde gizler. Üyelerin önceden kaydettiği "
 "bağlantılar korunur, yalnızca görüntülenmez."
 
-#: includes/admin/class-settings-page.php:1364
+#: includes/admin/class-settings-page.php:1378
 msgid "Platforms"
 msgstr "Platformlar"
 
-#: includes/admin/class-settings-page.php:1367
+#: includes/admin/class-settings-page.php:1381
 msgid "Platforms offered on the Social Links field"
 msgstr "Sosyal Bağlantılar alanında sunulan platformlar"
 
-#: includes/admin/class-settings-page.php:1386
+#: includes/admin/class-settings-page.php:1400
 msgid ""
 "The profiles members can link from their listing. Leave them all ticked to "
 "offer every one."
@@ -6606,7 +6606,7 @@ msgstr ""
 "Üyelerin ilanlarından bağlayabileceği profiller. Hepsini sunmak için tümünü "
 "işaretli bırakın."
 
-#: includes/admin/class-settings-page.php:1408
+#: includes/admin/class-settings-page.php:1422
 msgid ""
 "Control how new reviews are approved, who can submit them, and their "
 "minimum length."
@@ -6614,25 +6614,25 @@ msgstr ""
 "Yeni yorumların nasıl onaylandığını, bunları kimlerin gönderebileceğini ve "
 "minimum uzunluklarını kontrol edin."
 
-#: includes/admin/class-settings-page.php:1418
+#: includes/admin/class-settings-page.php:1432
 msgid "Publish new reviews immediately (skip moderation queue)"
 msgstr "Yeni yorumları hemen yayınla (moderasyon kuyruğunu atla)"
 
-#: includes/admin/class-settings-page.php:1420
+#: includes/admin/class-settings-page.php:1434
 msgid "When disabled, reviews stay in Pending until an admin approves them."
 msgstr ""
 "Devre dışı bırakıldığında, yorumlar bir yönetici onaylayana kadar Beklemede "
 "kalır."
 
-#: includes/admin/class-settings-page.php:1432
+#: includes/admin/class-settings-page.php:1446
 msgid "Minimum length"
 msgstr "Minimum uzunluk"
 
-#: includes/admin/class-settings-page.php:1435
+#: includes/admin/class-settings-page.php:1449
 msgid "characters"
 msgstr "karakter"
 
-#: includes/admin/class-settings-page.php:1436
+#: includes/admin/class-settings-page.php:1450
 msgid ""
 "Minimum characters required for the review body. Set to 0 to allow ratings "
 "with no written feedback."
@@ -6640,11 +6640,11 @@ msgstr ""
 "Yorum metni için gereken minimum karakter sayısı. Yazılı geri bildirim "
 "olmadan derecelendirmelere izin vermek için 0 olarak ayarlayın."
 
-#: includes/admin/class-settings-page.php:1445
+#: includes/admin/class-settings-page.php:1459
 msgid "Owner Replies"
 msgstr "Sahip Yanıtları"
 
-#: includes/admin/class-settings-page.php:1446
+#: includes/admin/class-settings-page.php:1460
 msgid ""
 "Whether listing owners can publicly respond to reviews left on their "
 "listings."
@@ -6652,15 +6652,15 @@ msgstr ""
 "İlan sahiplerinin, ilanlarına bırakılan yorumlara herkese açık olarak yanıt "
 "verip veremeyeceği."
 
-#: includes/admin/class-settings-page.php:1451
+#: includes/admin/class-settings-page.php:1465
 msgid "Enable replies"
 msgstr "Yanıtları etkinleştir"
 
-#: includes/admin/class-settings-page.php:1456
+#: includes/admin/class-settings-page.php:1470
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr "İlan sahiplerinin yorumlara herkese açık olarak yanıt vermesine izin ver"
 
-#: includes/admin/class-settings-page.php:1458
+#: includes/admin/class-settings-page.php:1472
 msgid ""
 "Replies appear beneath each review. Owners are notified by email when a "
 "review is left on their listing."
@@ -6668,31 +6668,31 @@ msgstr ""
 "Yanıtlar her yorumun altında görünür. İlanlarına yorum bırakıldığında "
 "sahipler e-posta ile bilgilendirilir."
 
-#: includes/admin/class-settings-page.php:1505
+#: includes/admin/class-settings-page.php:1519
 #. translators: %s: email name.
 #, php-format
 msgid "Send \"%s\""
 msgstr "\"%s\" gönder"
 
-#: includes/admin/class-settings-page.php:1512
+#: includes/admin/class-settings-page.php:1526
 msgid "Customized"
 msgstr "Özelleştirilmiş"
 
-#: includes/admin/class-settings-page.php:1519
+#: includes/admin/class-settings-page.php:1533
 #. translators: %s: who receives the email.
 #, php-format
 msgid "To: %s"
 msgstr "Alıcı: %s"
 
-#: includes/admin/class-settings-page.php:1525
+#: includes/admin/class-settings-page.php:1539
 msgid "Edit template"
 msgstr "Şablonu düzenle"
 
-#: includes/admin/class-settings-page.php:1540
+#: includes/admin/class-settings-page.php:1554
 msgid "Send a test email"
 msgstr "Test e-postası gönder"
 
-#: includes/admin/class-settings-page.php:1541
+#: includes/admin/class-settings-page.php:1555
 msgid ""
 "Send any email above, with sample details, to check that your site delivers "
 "mail."
@@ -6700,7 +6700,7 @@ msgstr ""
 "Sitenizin e-posta gönderip gönderemediğini kontrol etmek için yukarıdaki "
 "e-postalardan herhangi birini örnek ayrıntılarla gönderin."
 
-#: includes/admin/class-settings-page.php:1557
+#: includes/admin/class-settings-page.php:1571
 msgid ""
 "Pick the email you want to see, exactly as it is sent with your current "
 "settings and template."
@@ -6708,11 +6708,11 @@ msgstr ""
 "Görmek istediğiniz e-postayı, mevcut ayarlarınız ve şablonunuzla "
 "gönderildiği şekliyle tam olarak seçin."
 
-#: includes/admin/class-settings-page.php:1561
+#: includes/admin/class-settings-page.php:1575
 msgid "Send to"
 msgstr "Gönderilecek adres"
 
-#: includes/admin/class-settings-page.php:1564
+#: includes/admin/class-settings-page.php:1578
 msgid ""
 "The test copy goes only to this address, filled with sample listing "
 "details. Nobody else receives it."
@@ -6720,19 +6720,19 @@ msgstr ""
 "Test kopyası yalnızca bu adrese, örnek ilan bilgileriyle doldurulmuş olarak "
 "gönderilir. Başka kimse almaz."
 
-#: includes/admin/class-settings-page.php:1570
+#: includes/admin/class-settings-page.php:1584
 msgid "Send test email"
 msgstr "Test e-postasını gönder"
 
-#: includes/admin/class-settings-page.php:1584
+#: includes/admin/class-settings-page.php:1598
 msgid "Subject:"
 msgstr "Konu:"
 
-#: includes/admin/class-settings-page.php:1585
+#: includes/admin/class-settings-page.php:1599
 msgid "Email preview"
 msgstr "E-posta önizlemesi"
 
-#: includes/admin/class-settings-page.php:1586
+#: includes/admin/class-settings-page.php:1600
 msgid "Sample details, your saved template. Nothing is sent."
 msgstr "Örnek ayrıntılar, kayıtlı şablonunuz. Hiçbir şey gönderilmez."
 
@@ -9231,7 +9231,7 @@ msgstr "Arama motorlarının bulabilmesi için ilanları XML site haritasına ek
 msgid "Listing member media"
 msgstr "İlan üye medyası"
 
-#: includes/class-plugin.php:1230
+#: includes/class-plugin.php:1229
 msgid ""
 "This listing has expired and may no longer be accurate. Please contact the "
 "listing owner for current information."
@@ -9239,7 +9239,7 @@ msgstr ""
 "Bu ilanın süresi dolmuş ve artık güncel olmayabilir. Güncel bilgi için "
 "lütfen ilan sahibiyle iletişime geçin."
 
-#: includes/class-plugin.php:1309
+#: includes/class-plugin.php:1308
 msgid "Listora Full Width"
 msgstr "Listora Tam Genişlik"
 
@@ -9907,7 +9907,7 @@ msgid ""
 "scan or utility bill can only be opened by someone with permission to "
 "review claims."
 msgstr ""
-"Başvuru kanıt belgelerinin bulunduğu klasör doğrudan erişime izin vermez; "
+"Başvuru kanıt belgelerinin bulunduğu klasör doğrudan isteklere izin vermez; "
 "bu nedenle kimlik taraması veya fatura yalnızca başvuruları inceleme "
 "yetkisine sahip kişiler tarafından açılabilir."
 
@@ -14272,7 +14272,7 @@ msgstr "Dışa aktarılacak gönderi durumu."
 #: includes/rest/class-import-export-controller.php:67
 #, fuzzy
 msgid "Category term ID to filter by."
-msgstr "Filtrelemek için Kategori terim kimliği."
+msgstr "Filtrelemek için kategori terim kimliği."
 
 #: includes/rest/class-import-export-controller.php:73
 msgid "Start date for date range filter (YYYY-MM-DD)."
@@ -14415,7 +14415,7 @@ msgstr "İşlem yapılacak İlan kimlikleri (en fazla 100)."
 #: includes/rest/class-listings-controller.php:517
 #, fuzzy
 msgid "Moderation action to apply uniformly to each ID."
-msgstr "Her kimliğe tek tip olarak uygulanacak moderasyon işlemi."
+msgstr "Her kimliğe uygulanacak moderasyon işlemi."
 
 #: includes/rest/class-listings-controller.php:522
 msgid "For action=feature: duration in days (0 = admin default)."
@@ -14777,7 +14777,13 @@ msgstr "Bu olay için bir e-posta yok."
 msgid "Retention must be one of: %s (0 keeps everything)."
 msgstr "Saklama süresi şunlardan biri olmalıdır: %s (0 her şeyi saklar)."
 
-#: includes/rest/class-settings-controller.php:477
+#: includes/rest/class-settings-controller.php:474
+#. translators: %s: comma-separated names sent in the request
+#, php-format
+msgid "Nothing was saved. These are not settings: %s."
+msgstr "Hiçbir şey kaydedilmedi. Bunlar ayar değildir: %s."
+
+#: includes/rest/class-settings-controller.php:490
 #. translators: %s: comma-separated setting names
 #, php-format
 msgid ""
@@ -14787,7 +14793,7 @@ msgstr ""
 "Hiçbir şey kaydedilmedi. Şu ayarların değerleri geçerli seçenekler arasında "
 "değil: %s."
 
-#: includes/rest/class-settings-controller.php:877
+#: includes/rest/class-settings-controller.php:890
 msgid "Invalid import data. Expected a JSON object with a \"settings\" key."
 msgstr ""
 "Geçersiz içe aktarma verisi. \"settings\" anahtarına sahip bir JSON nesnesi "

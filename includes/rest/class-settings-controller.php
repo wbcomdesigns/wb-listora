@@ -463,6 +463,19 @@ class Settings_Controller extends WP_REST_Controller {
 		// email sanitizers, and it starts from the stored option so unsubmitted keys
 		// are preserved (PATCH semantics). One sanitizer for both write paths
 		// (AUDIT-M — headless/SPA corruption).
+		// A key that is no setting (a typo, a removed setting, a {"settings":{...}} wrapper) would save nothing yet answer 200.
+		// Body keys only: get_params() also carries request plumbing such as _locale and rest_route.
+		$body    = $request->get_json_params() ?: $request->get_body_params();
+		$unknown = array_values( array_diff( array_keys( (array) $body ), \WBListora\Admin\Settings_Page::known_keys() ) );
+		if ( $unknown ) {
+			return new WP_Error(
+				'listora_unknown_setting',
+				/* translators: %s: comma-separated names sent in the request */
+				sprintf( __( 'Nothing was saved. These are not settings: %s.', 'wb-listora' ), implode( ', ', $unknown ) ),
+				array( 'status' => 400 )
+			);
+		}
+
 		// A REST caller is told when a choice is refused; the sanitizer alone would keep the old value silently.
 		$invalid = array();
 		foreach ( \WBListora\Admin\Settings_Page::allowed_choices() as $key => $choices ) {

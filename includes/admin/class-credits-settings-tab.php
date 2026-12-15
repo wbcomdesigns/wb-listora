@@ -521,6 +521,12 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 						</td>
 					</tr>
 
+					<?php if ( ! wb_listora_is_pro_active() ) : // Paying past the cap needs credits members can buy; without Pro the cap holds, so nothing to choose. ?>
+					<tr hidden><td>
+						<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[listing_beyond_limit_behavior]" value="<?php echo esc_attr( $behavior ); ?>" />
+						<input type="hidden" name="wb_listora_overflow_credit_cost" value="<?php echo esc_attr( (string) $overflow_cost ); ?>" />
+					</td></tr>
+					<?php else : ?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Beyond-limit behavior', 'wb-listora' ); ?></th>
 						<td>
@@ -565,6 +571,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 							<p class="description"><?php esc_html_e( 'Charged when a user submits beyond their role limit. Tick Off to disable the overflow path (the limit becomes a hard stop).', 'wb-listora' ); ?></p>
 						</td>
 					</tr>
+					<?php endif; ?>
 				</tbody>
 			</table>
 		</section>
