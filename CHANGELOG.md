@@ -29,6 +29,7 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Dark mode gives muted surfaces their own shade above the card.
 - Fix      - A blank optional number field stays blank instead of saving as 0.
 - Fix      - The settings API refuses a value a setting does not offer, naming the setting, instead of reporting success.
+- Fix      - My Listings offers the Awaiting Credits filter only where members can buy credits.
 - Security - A request can no longer choose a weaker CAPTCHA check, or skip it with a made-up login header.
 
 ## [2.1.3] - 2026-12-03

@@ -126,7 +126,14 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 		<label for="listora-listings-status" class="listora-sr-only"><?php esc_html_e( 'Status', 'wb-listora' ); ?></label>
 		<select id="listora-listings-status" name="listings_status" class="listora-input listora-dashboard__filter-select" data-listora-listing-filter>
 			<option value=""><?php esc_html_e( 'All statuses', 'wb-listora' ); ?></option>
-			<?php foreach ( wb_listora_member_listing_statuses() as $listora_status_key ) : ?>
+			<?php
+			$listora_hide_payment = ! wb_listora_should_show_member_credits() && 'listora_payment' !== $listings_status;
+			foreach ( wb_listora_member_listing_statuses() as $listora_status_key ) :
+				// Awaiting Credits is a filter choice only where members can buy credits; the status itself stays counted and queried.
+				if ( $listora_hide_payment && 'listora_payment' === $listora_status_key ) {
+					continue;
+				}
+				?>
 			<option value="<?php echo esc_attr( $listora_status_key ); ?>" <?php selected( $listings_status, $listora_status_key ); ?>><?php echo esc_html( $status_map[ $listora_status_key ]['label'] ?? $listora_status_key ); ?></option>
 			<?php endforeach; ?>
 		</select>

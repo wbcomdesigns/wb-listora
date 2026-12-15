@@ -191,6 +191,25 @@ class DashboardListingTypeTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Awaiting Credits is offered as a status filter only where members can buy credits.
+	 */
+	public function test_awaiting_credits_filter_follows_the_credit_switch(): void {
+		$option = 'value="listora_payment"';
+
+		add_filter( 'wb_listora_show_credits', '__return_false' );
+		$this->assertStringNotContainsString( $option, $this->render_dashboard( '' ) );
+
+		$_GET['listings_status'] = 'listora_payment'; // A link already filtering by it keeps its choice.
+		$this->assertStringContainsString( $option, $this->render_dashboard( '' ) );
+		unset( $_GET['listings_status'] );
+		remove_filter( 'wb_listora_show_credits', '__return_false' );
+
+		add_filter( 'wb_listora_show_credits', '__return_true' );
+		$this->assertStringContainsString( $option, $this->render_dashboard( '' ) );
+		remove_filter( 'wb_listora_show_credits', '__return_true' );
+	}
+
+	/**
 	 * Cursor mode has to apply the type inside its own SELECT. Filtering the
 	 * page afterwards returns a short page, and `has_more` is computed from
 	 * that count - so the client would stop paging while listings remained.
