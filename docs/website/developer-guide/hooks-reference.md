@@ -777,7 +777,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_badges_per_page` | filter | int $per_page | `includes/features/class-badges.php:1850` | - |
 | `wb_listora_pro_feature_page_map` | filter | array $map | `includes/functions.php:581` | - |
 | `wb_listora_pro_free_setting` | filter | $value, $key, $default | `includes/class-settings-helper.php:54` | - |
-| `wb_listora_pro_seo_page_use_theme_template` | filter | bool $use_theme, array $context | `includes/features/class-seo-pages.php:524` | - |
+| `wb_listora_pro_seo_page_use_theme_template` | filter | bool $use_theme, array $context | `includes/features/class-seo-pages.php:523` | - |
 | `wb_listora_pro_show_gateway_settings` | filter | mixed $views, mixed $descriptions | `includes/admin/class-credit-mappings.php:701` | - |
 
 ### Templates & Display (18)
@@ -833,7 +833,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_public_rest_rate_limit` | filter | int $limit, string $bucket | `includes/class-public-rate-limiter.php:81` | - |
 | `wb_listora_pro_public_rest_rate_limit_bypass` | filter | bool $bypass, string $bucket | `includes/class-public-rate-limiter.php:77` | - |
 | `wb_listora_pro_purchase_refund_settled` | action | int $user_id, float $amount, array $summary, array $context | `includes/features/class-pricing-plans.php:1869` | - |
-| `wb_listora_pro_seo_theme_provides_title` | filter | $decided, $seo_title, $header_html | `includes/features/class-seo-pages.php:706` | - |
+| `wb_listora_pro_seo_theme_provides_title` | filter | $decided, $seo_title, $header_html | `includes/features/class-seo-pages.php:705` | - |
 | `wb_listora_pro_service_book` | action | (int) $service_id, (int) $listing_id | `includes/features/class-services-pro.php:250` | - |
 | `wb_listora_pro_service_booking_url` | filter | '', $service_id, $listing_id | `includes/features/class-services-pro.php:275` | - |
 | `wb_listora_pro_trust_proxy_headers` | filter | bool $trust | `includes/class-pro-plugin.php:55` | - |

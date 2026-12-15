@@ -55,7 +55,7 @@
       "tr_TR": "Başvur"
     },
     "review": {
-      "meaning": "a member rating (1-5 stars) with text about a listing",
+      "meaning": "a member's star rating and text about a listing. Not the moderation sense ('pending review', 'review your settings'), which keeps its own word",
       "de_DE": "Bewertung",
       "es_ES": "Reseña",
       "fr_FR": "Avis",
@@ -132,19 +132,6 @@
       "pl_PL": "Lokalizacja",
       "tr_TR": "Konum"
     },
-    "features": {
-      "meaning": "amenities or attributes of a listing, such as WiFi or Parking (not software features)",
-      "de_DE": "Merkmale",
-      "es_ES": "Características",
-      "fr_FR": "Fonctionnalités",
-      "it_IT": "Caratteristiche",
-      "pt_BR": "Características",
-      "nl_NL": "Functies",
-      "ru_RU": "Особенности",
-      "ja": "特徴",
-      "pl_PL": "Cechy",
-      "tr_TR": "Özellikler"
-    },
     "business hours": {
       "meaning": "the opening hours of a listing",
       "de_DE": "Öffnungszeiten",
@@ -183,19 +170,6 @@
       "ja": "リード",
       "pl_PL": "Potencjalni klienci",
       "tr_TR": "Potansiyel müşteriler"
-    },
-    "need": {
-      "meaning": "a request a member posts asking businesses to send quotes (reverse listing)",
-      "de_DE": "Anfrage",
-      "es_ES": "Necesidad",
-      "fr_FR": "Demande",
-      "it_IT": "Esigenza",
-      "pt_BR": "Necessidade",
-      "nl_NL": "Behoefte",
-      "ru_RU": "Потребность",
-      "ja": "ニーズ",
-      "pl_PL": "Potrzeba",
-      "tr_TR": "İhtiyaç"
     },
     "quote": {
       "meaning": "a business's price offer in reply to a need",
@@ -315,7 +289,7 @@
       "tr_TR": "Süresi Doldu"
     },
     "pending review": {
-      "meaning": "waiting for a moderator to approve",
+      "meaning": "waiting for a moderator to approve (moderation, not a member review)",
       "de_DE": "Ausstehende Prüfung",
       "es_ES": "Pendiente de revisión",
       "fr_FR": "En attente d'examen",
@@ -352,19 +326,6 @@
       "ja": "下書き",
       "pl_PL": "Szkic",
       "tr_TR": "Taslak"
-    },
-    "owner": {
-      "meaning": "the member who owns a listing",
-      "de_DE": "Besitzer",
-      "es_ES": "Propietario",
-      "fr_FR": "Propriétaire",
-      "it_IT": "Proprietario",
-      "pt_BR": "Proprietário",
-      "nl_NL": "Eigenaar",
-      "ru_RU": "Владелец",
-      "ja": "オーナー",
-      "pl_PL": "Właściciel",
-      "tr_TR": "Sahibi"
     },
     "compare": {
       "meaning": "put listings side by side",
