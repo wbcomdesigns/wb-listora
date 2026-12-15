@@ -314,3 +314,12 @@
 .listora-has-dashboard .page-title {
 	display: none;
 }
+
+/*
+ * A guest-gated page (Add Listing, Dashboard, Post a Need, Buy Credits) shows only the
+ * login prompt, whose title is the page's h1; the theme's page title would be a second one.
+ */
+body:has(.listora-login-prompt) .entry-title,
+body:has(.listora-login-prompt) .page-title {
+	display: none;
+}

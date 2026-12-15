@@ -54,6 +54,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 	 *     actions?: callable,           // Echoes escaped buttons instead of cta/secondary_cta
 	 *     class?: string, attrs?: string, // Extra classes; extra escaped attributes (role, data-wp-*)
 	 *     wrapper_attributes?: string,  // Escaped block wrapper attributes; replaces class
+	 *     heading?: string,             // 'h1', 'h2' or 'h3' (default) - h1 when the card is the page's only content
 	 * } $args Empty-state configuration.
 	 * @return void
 	 */
@@ -65,6 +66,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 		$secondary_cta = isset( $args['secondary_cta'] ) && is_array( $args['secondary_cta'] ) ? $args['secondary_cta'] : null;
 		$extra_class   = (string) ( $args['class'] ?? '' );
 		$actions       = $args['actions'] ?? null;
+		$heading       = in_array( $args['heading'] ?? '', array( 'h1', 'h2', 'h3' ), true ) ? $args['heading'] : 'h3';
 
 		$wrapper = isset( $args['wrapper_attributes'] )
 			? (string) $args['wrapper_attributes']
@@ -82,7 +84,7 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 					</div>
 				<?php endif; ?>
 
-				<h3 class="listora-empty__title"><?php echo esc_html( $title ); ?></h3>
+				<<?php echo tag_escape( $heading ); ?> class="listora-empty__title"><?php echo esc_html( $title ); ?></<?php echo tag_escape( $heading ); ?>>
 
 				<?php if ( '' !== $description ) : ?>
 					<p class="listora-empty__desc"><?php echo esc_html( $description ); ?></p>
@@ -116,6 +118,56 @@ if ( ! function_exists( 'wb_listora_render_empty_state' ) ) {
 		</div>
 		<?php
 	}
+}
+
+/**
+ * Render the one "log in to continue" card every guest-gated block shows.
+ *
+ * Built on the empty-state card: a user icon, the title as the page's h1 (the card is the
+ * page's only content), one sentence, Log In, and Create Account while registration is open.
+ *
+ * @since 2.1.4
+ *
+ * @param array{
+ *     title:               string, // What the visitor came to do, e.g. "Add Your Listing"
+ *     description:         string, // One sentence
+ *     return_url?:         string, // Where login returns to (default: this page)
+ * } $args Prompt configuration.
+ * @return void
+ */
+function wb_listora_render_login_prompt( array $args ): void {
+	$return_url   = (string) ( $args['return_url'] ?? get_permalink() );
+	$register_url = get_option( 'users_can_register' ) ? wp_registration_url() : '';
+
+	/**
+	 * Filters the Create Account link on the guest login prompt. Return '' to hide it, or a
+	 * URL to show one when core registration is off (an invite or membership signup page).
+	 *
+	 * @since 1.0.5 Add Listing only; every login prompt since 2.1.4.
+	 *
+	 * @param string $register_url Registration URL, '' while registration is closed.
+	 * @param string $return_url   Page the visitor returns to after logging in.
+	 */
+	$register_url = (string) apply_filters( 'wb_listora_submission_register_url', $register_url, $return_url );
+
+	$prompt = array(
+		'icon'        => 'user',
+		'heading'     => 'h1',
+		'title'       => (string) ( $args['title'] ?? '' ),
+		'description' => (string) ( $args['description'] ?? '' ),
+		'class'       => 'listora-login-prompt',
+		'cta'         => array(
+			'label' => __( 'Log In', 'wb-listora' ),
+			'url'   => wp_login_url( $return_url ),
+		),
+	);
+	if ( '' !== $register_url ) {
+		$prompt['secondary_cta'] = array(
+			'label' => __( 'Create Account', 'wb-listora' ),
+			'url'   => $register_url,
+		);
+	}
+	wb_listora_render_empty_state( $prompt );
 }
 
 if ( ! function_exists( 'wb_listora_render_tabs' ) ) {

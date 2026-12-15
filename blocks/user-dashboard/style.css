@@ -16,29 +16,6 @@
 	display: block;
 }
 
-.listora-dashboard__login-prompt {
-	text-align: center;
-	padding: var(--listora-space-12);
-	background: var(--listora-bg-elevated);
-	border: var(--listora-card-border);
-	border-radius: var(--listora-radius-xl);
-	animation: listora-fadeInScale 0.4s ease;
-}
-
-.listora-dashboard__login-prompt svg {
-	color: var(--listora-fg-faint);
-	margin-block-end: var(--listora-space-4);
-}
-
-.listora-dashboard__login-prompt h2 {
-	margin: 0 0 0.5rem;
-}
-
-.listora-dashboard__login-prompt p {
-	color: var(--listora-fg-muted);
-	margin: 0 0 var(--listora-space-4);
-}
-
 /* ─── Sidebar ─── */
 
 .listora-dashboard__sidebar {

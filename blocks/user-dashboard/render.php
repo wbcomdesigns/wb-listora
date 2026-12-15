@@ -34,16 +34,15 @@ if ( ! is_user_logged_in() ) {
 	$listora_return = add_query_arg( rawurlencode_deep( map_deep( wp_unslash( $_GET ), 'sanitize_text_field' ) ), (string) get_permalink() ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view parameters carried back to this page.
 	?>
 	<div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
-		<div class="listora-dashboard__login-prompt">
-			<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-				<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-			</svg>
-			<h2><?php esc_html_e( 'My Dashboard', 'wb-listora' ); ?></h2>
-			<p><?php esc_html_e( 'Please log in to view your dashboard.', 'wb-listora' ); ?></p>
-			<a href="<?php echo esc_url( wp_login_url( $listora_return ) ); ?>" class="listora-btn listora-btn--primary">
-				<?php esc_html_e( 'Log In', 'wb-listora' ); ?>
-			</a>
-		</div>
+		<?php
+		wb_listora_render_login_prompt(
+			array(
+				'title'       => __( 'My Dashboard', 'wb-listora' ),
+				'description' => __( 'Log in to see your listings, reviews and saved places.', 'wb-listora' ),
+				'return_url'  => $listora_return,
+			)
+		);
+		?>
 	</div>
 	<?php
 	return;
