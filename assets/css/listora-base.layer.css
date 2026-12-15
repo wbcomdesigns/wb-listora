@@ -516,7 +516,11 @@ textarea.listora-input {
 	outline-offset: 2px;
 }
 
-.listora-select {
+/* Every single-value select in Listora's UI carries the chevron, whatever class its template
+   gave it: themes such as Reign set appearance:none on all selects, which left any select
+   without this class reading as a text box. The RTL copy of this file flips the position. */
+.listora-select,
+:is(.listora-block, .listora-page) select:not([multiple], [size]) {
 	appearance: none;
 	background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
