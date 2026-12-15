@@ -675,6 +675,7 @@ class Assets {
 				}
 				$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 				return sprintf(
+					// gate-ok: a linked stylesheet can only join a cascade layer through @import; this wraps an enqueued file, it adds no CSS.
 					'<style id="listora-components-css" media="%1$s">@import url("%2$s") layer(listora-primitives);</style>' . "\n",
 					esc_attr( $media ? $media : 'all' ),
 					$url

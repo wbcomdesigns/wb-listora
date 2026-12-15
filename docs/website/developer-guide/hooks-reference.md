@@ -456,14 +456,14 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_field_sanitize_callbacks` | filter | mixed($callbacks) $callbacks | `includes/core/class-field.php:448` | - |
 | `wb_listora_field_types` | filter | mixed($types) $types | `includes/core/class-field-registry.php:208` | - |
 | `wb_listora_follow_theme_style` | filter | _(none)_ | `includes/class-assets.php:118` | - |
-| `wb_listora_fullwidth_blocks` | filter | mixed, WP_Post\|int $post | `includes/core/class-theme-defenses.php:267` | - |
+| `wb_listora_fullwidth_blocks` | filter | mixed, WP_Post\|int $post | `includes/core/class-theme-defenses.php:268` | - |
 | `wb_listora_import_json_max_bytes` | filter | _(none)_ | `includes/import-export/class-background-import.php:1383` | - |
 | `wb_listora_import_location_as_place` | filter | bool $as_place, string $text, int $post_id | `includes/import-export/class-term-helper.php:279` | - |
 | `wb_listora_is_account_deactivated` | filter | _(none)_ | `includes/privacy/privacy-helpers.php:312` | - |
 | `wb_listora_is_bot_request` | filter | bool $is_bot=false, string $ua | `includes/class-bot-detection.php:91` | - |
 | `wb_listora_is_verified` | filter | bool $verified, int $post_id | `includes/class-features.php:283` | `wb-listora-pro` |
 | `wb_listora_late_print_script_modules` | filter | _(none)_ | `includes/class-plugin.php:920` | - |
-| `wb_listora_layered_style_bases` | filter | string[] $bases | `includes/core/class-theme-defenses.php:230` | `wb-listora-pro` |
+| `wb_listora_layered_style_bases` | filter | string[] $bases | `includes/core/class-theme-defenses.php:231` | `wb-listora-pro` |
 | `wb_listora_lead_recorded` | action | int $listing_id | `includes/features/class-analytics-lite.php:132` | - |
 | `wb_listora_lead_replied` | action | _(none)_ | `includes/core/class-leads.php:344` | - |
 | `wb_listora_login_url` | filter | string $url | `includes/query-helpers.php:287` | - |

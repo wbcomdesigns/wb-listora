@@ -168,6 +168,7 @@ class Theme_Defenses {
 		$url = str_replace( array( '\\', '"', '<' ), array( '\\\\', '\\"', '' ), html_entity_decode( (string) $href, ENT_QUOTES ) ); // decode-ok: a registered stylesheet URL, not member data; quotes and < are stripped before it is printed.
 
 		return sprintf(
+			// gate-ok: a linked stylesheet can only join a cascade layer through @import; this wraps an enqueued file, it adds no CSS.
 			'<link rel="preload" href="%1$s" as="style" />' . "\n" . '<style id="%2$s-css" media="%3$s">@import url("%4$s") layer(listora);</style>' . "\n",
 			esc_url( $url ),
 			esc_attr( $handle ),

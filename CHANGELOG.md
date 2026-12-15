@@ -2,6 +2,32 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.1.4] - 2026-12-15
+
+- New      - Grid and card blocks can show a category badge on each card (Card badge option).
+- New      - Add Listing lets members pick a parent category, then a child of it.
+- Improve  - A ticked parent category allows its sub-categories everywhere.
+- Improve  - Every guest-gated page shows one login prompt in the same card and width.
+- Improve  - The directory and every list share one pager style.
+- Improve  - Leaflet maps scroll the page; Ctrl or Cmd plus the wheel zooms them.
+- Improve  - Leaflet maps always draw their tiles, whichever map provider is active.
+- Improve  - The filter panel shows the filters a shared link already applies.
+- Improve  - Search shows a location's name, and the credit banner says what saving costs.
+- Improve  - The single listing page on phones has one tab row and one chip style.
+- Improve  - Dashboard header actions follow the open tab, with no second Add button on an empty My Listings.
+- Improve  - On block themes, the menu offer opens Site Editor Navigation.
+- Improve  - Admin list screens have Screen Options above the title and the Add button beside the table.
+- Improve  - Counted text uses each language's plural forms, and all ten bundled languages were reviewed against one glossary.
+- Improve  - The listing-words settings preview shows the text members really see on translated sites.
+- Fix      - Saving a draft no longer uses up the CAPTCHA, and a refused request gets a fresh one.
+- Fix      - A draft cannot be published through the update API without passing the CAPTCHA.
+- Fix      - Members are never charged credits, or held to the credit listing cap, while credits are hidden from them.
+- Fix      - A featured listing shows its Featured badge on its own page.
+- Fix      - A filterable field named like a search setting no longer empties the type tab.
+- Fix      - The category picker keeps its spacing after a required-field error.
+- Fix      - Every Listora dropdown shows its arrow.
+- Fix      - Dark mode gives muted surfaces their own shade above the card.
+
 ## [2.1.3] - 2026-12-03
 
 - New      - Pricing plans can limit photos, description length and which fields a listing shows.
