@@ -746,8 +746,8 @@ msgstr[1] "%d listados caducan pronto"
 #, php-format, fuzzy
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
-msgstr[0] "%d listado ha caducado y se puede renovar"
-msgstr[1] "%d listados han caducado y se pueden renovar"
+msgstr[0] ""
+msgstr[1] ""
 
 #: blocks/user-dashboard/render.php:751
 #. translators: %d: number of claims
@@ -7905,7 +7905,7 @@ msgstr ""
 
 #: includes/auth/class-email-change.php:152
 msgid "Link expired"
-msgstr "Enlace caducado"
+msgstr "El enlace ha caducado"
 
 #: includes/auth/class-email-change.php:160
 msgid "That confirmation link is not valid."
@@ -13248,7 +13248,7 @@ msgstr "Créditos gastados"
 
 #: includes/helpers.php:934
 msgid "Unused credits expired"
-msgstr "Créditos no utilizados caducados"
+msgstr "Los créditos no utilizados han expirado"
 
 #: includes/helpers.php:936
 msgid "Refunded by an administrator"
@@ -14359,7 +14359,7 @@ msgstr "Tu anuncio \"%s\" fue rechazado"
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" has expired"
-msgstr "Tu anuncio \"%s\" ha caducado"
+msgstr "Tu anuncio \"%s\" ha expirado"
 
 #: includes/rest/class-dashboard-controller.php:1066
 msgid "Notifications marked as read."
@@ -15371,7 +15371,7 @@ msgstr "No necesitas hacer nada más: tu correo electrónico ya se confirmó ant
 
 #: includes/workflow/class-email-verification.php:371
 msgid "This verification link has expired"
-msgstr "Este enlace de verificación ha caducado"
+msgstr "Este enlace de verificación ha expirado"
 
 #: includes/workflow/class-email-verification.php:371
 msgid "Use the button below to send yourself a fresh verification email."
