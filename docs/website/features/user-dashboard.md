@@ -70,8 +70,8 @@ Clicking a card opens the matching tab. Below the cards, **Your listings** shows
 
 #### My Listings tab
 
-- Every submission is listed with a status badge: **Published**, **Pending Review**, **Draft**, **Expired**, **Rejected** or **Deactivated**.
-- **Search my listings** finds a listing by name. **All statuses** narrows the list to one status. **Any expiry** narrows it to **Active**, **Expiring soon** or **Expired**. Click **Apply** to filter and **Clear** to start over.
+- Every submission is listed with a status badge: **Published**, **Pending Review**, **Draft**, **Expired**, **Rejected**, **Deactivated** or **Awaiting Credits**.
+- **Search my listings** finds a listing by name. **All statuses** narrows the list to one status. **Awaiting Credits** is offered there only where members can buy credits. **Any expiry** narrows it to **Active**, **Expiring soon** or **Expired**, and shows only when listing renewal is on. Click **Apply** to filter and **Clear** to start over.
 - The list shows 20 listings per page, with numbered pages below it. Filters and search apply across every page, not just the one on screen.
 - Click **Edit** to update any field, image or description. The edit form opens inline within the dashboard.
 - Click **Add New** to start a new listing without leaving the dashboard.
