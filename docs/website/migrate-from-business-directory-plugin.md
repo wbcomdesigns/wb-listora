@@ -82,7 +82,7 @@ After migration:
 
 - Check **Listora > Listings** for your migrated entries.
 - Open individual listings to confirm custom field values, categories, and images.
-- Rebuild the search index at **Listora > Tools > Reindex** or via CLI: `wp listora reindex --all`.
+- Rebuild the search index at **Listora > Settings > Advanced > Rebuild Search Index** or via CLI: `wp listora reindex --all`.
 - Test the frontend directory page to verify listings appear in search results and on the map.
 
 ### Step 6: Replace BDP Shortcodes

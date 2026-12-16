@@ -92,7 +92,7 @@ Run a full reindex to ensure all migrated listings appear in search results:
 wp listora reindex --all
 ```
 
-Or trigger a reindex from the admin at **Listora > Tools > Reindex**.
+Or trigger a reindex from the admin at **Listora > Settings > Advanced > Rebuild Search Index**.
 
 ## What Gets Migrated
 

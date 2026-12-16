@@ -82,7 +82,7 @@ After migration:
 
 - Browse **Listora > Listings** to verify your data.
 - Check individual listings for correct categories, locations, and field values.
-- Rebuild the search index: **Listora > Tools > Reindex** or `wp listora reindex --all`.
+- Rebuild the search index: **Listora > Settings > Advanced > Rebuild Search Index** or `wp listora reindex --all`.
 
 ### Step 6: Update Your Pages
 
