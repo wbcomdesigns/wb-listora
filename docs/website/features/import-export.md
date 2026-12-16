@@ -51,7 +51,7 @@ Five WordPress directory plugins are supported with database-direct readers - no
 |---|---|---|
 | **GeoDirectory** | `Geodirectory_Migrator` | `gd_place_detail` + custom post types + taxonomies |
 | **Directorist** | `Directorist_Migrator` | `at_biz_dir` posts + Directorist meta keys |
-| **Business Directory Plugin (BDP)** | `Bdp_Migrator` | BDP custom tables + WP posts |
+| **Business Directory Plugin (BDP)** | `BDP_Migrator` | BDP custom tables + WP posts |
 | **ListingPro** | `Listingpro_Migrator` | `listing` post type + ListingPro meta |
 | **HivePress** | `Hivepress_Migrator` | `hp_listing` CPT + vendor ownership resolution (since 1.2.0) |
 
@@ -75,8 +75,8 @@ All five extend a common base (`Migration_Base`) so the conversion logic (terms,
 ### Migrate from a competitor
 
 1. Install the source plugin in the same WordPress (don't delete it yet).
-2. **Listora → Settings → Tools → Migrate** → pick the source plugin.
-3. The migrator runs in batches; progress shows N of M source rows. Existing Listora listings (matched by title + lat/lng) are not duplicated if you re-run.
+2. **Listora → Settings → Migration** → pick the source plugin. With Listora Pro active, the same tool is at **Listora → Settings → Import / Export**, in the **Competitor Migration** section.
+3. The migrator runs in batches; progress shows N of M source rows. A source listing that was already migrated is skipped, so a re-run does not duplicate it.
 4. After migration completes, verify a sample of listings on the front-end.
 5. Deactivate the source plugin once you're confident migration is complete.
 
@@ -108,7 +108,7 @@ WP-CLI is recommended for >10K rows since it bypasses the admin UI's PHP `max_ex
 | CSV export | `Csv_Exporter` | Full or filtered |
 | GeoDirectory migrator | `Geodirectory_Migrator` | DB-direct |
 | Directorist migrator | `Directorist_Migrator` | DB-direct |
-| BDP migrator | `Bdp_Migrator` | DB-direct |
+| BDP migrator | `BDP_Migrator` | DB-direct |
 | ListingPro migrator | `Listingpro_Migrator` | DB-direct |
 | HivePress migrator | `Hivepress_Migrator` | DB-direct (since 1.2.0) |
 

@@ -1063,7 +1063,7 @@ Set toggles via `Settings → Pro Features` admin page OR `wp option patch updat
 **What to verify:** admin → Tools → Field Mapper - when importing CSV, the column-mapping UI auto-detects column meaning (Name, Address, Phone, Hours) and lets admin override. Mapping persists per-import.
 
 ### E.migration (toggle: migration, always-on infra)
-**What to verify:** admin → Tools → Migrate from competitor - at least one adapter (e.g. GeoDirectory) imports a sample listing batch with all geo + meta + categories preserved. `_listora_migrated_from` postmeta set via `Migrated_From_Tracker`.
+**What to verify:** Listora → Settings → Migration (Free alone) or Settings → Import / Export → Competitor Migration (Pro active) - all five sources show, and at least one adapter (e.g. GeoDirectory) imports a sample listing batch with all geo + meta + categories preserved. `_listora_migrated_from` postmeta set via `Migrated_From_Tracker`.
 
 ### E.services-pro (toggle: services_pro, always-on infra)
 **What to verify:** with services_pro on, listing detail Services tab cards expose a "Book" CTA. Booking flow either deep-links to a Pro booking template or surfaces an inline form (per configuration). `wb_listora_after_service_detail` action fires inside the services foreach.

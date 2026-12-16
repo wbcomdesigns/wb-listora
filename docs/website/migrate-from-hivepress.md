@@ -39,7 +39,7 @@ Install and activate WB Listora. The two plugins do not conflict - they use diff
 
 ### Step 2: Open the migration tool
 
-Go to **Listora → Tools → Migrate**. If HivePress data is detected in your database (specifically `hp_listing` posts), you see a **HivePress** source card with a count of listings found.
+Go to **Listora > Settings > Migration**. With Listora Pro active, the same tool is at **Listora > Settings > Import / Export**, in the **Competitor Migration** section. If HivePress data is detected in your database (specifically `hp_listing` posts), you see a **HivePress** source card with a count of listings found.
 
 ### Step 3: Preview the migration
 

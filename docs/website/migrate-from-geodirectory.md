@@ -52,7 +52,7 @@ Install WB Listora from the WordPress plugin repository. After activation, the s
 
 ### Step 2: Open the Migration Tool
 
-Navigate to **Listora > Tools > Migration** in your WordPress admin. The plugin automatically scans for data from supported directory plugins. If GeoDirectory data is detected, you will see a "GeoDirectory" source card showing the number of listings available for migration.
+Navigate to **Listora > Settings > Migration** in your WordPress admin. With Listora Pro active, the same tool is at **Listora > Settings > Import / Export**, in the **Competitor Migration** section. The plugin automatically scans for data from supported directory plugins. If GeoDirectory data is detected, you will see a "GeoDirectory" source card showing the number of listings available for migration.
 
 ### Step 3: Review the Pre-Migration Summary
 
@@ -92,7 +92,7 @@ Run a full reindex to ensure all migrated listings appear in search results:
 wp listora reindex --all
 ```
 
-Or trigger a reindex from the admin at **Listora > Tools > Reindex**.
+Or trigger a reindex from the admin at **Listora > Settings > Advanced > Rebuild Search Index**.
 
 ## What Gets Migrated
 

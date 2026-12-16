@@ -54,7 +54,7 @@ Download WB Listora from the [Listora downloads page](https://wbcomdesigns.com/d
 
 ### Step 2: Open the Migration Tool
 
-Navigate to **Listora > Tools > Migration**. The plugin scans for BDP data by checking for the `wpbdp_listing` post type and the `wpbdp_form_fields` database table. If either is found, you will see a "Business Directory Plugin" source card with the available listing count.
+Navigate to **Listora > Settings > Migration**. With Listora Pro active, the same tool is at **Listora > Settings > Import / Export**, in the **Competitor Migration** section. The plugin scans for BDP data by checking for the `wpbdp_listing` post type and the `wpbdp_form_fields` database table. If either is found, you will see a "Business Directory Plugin" source card with the available listing count.
 
 ### Step 3: Review What Will Be Migrated
 
@@ -82,7 +82,7 @@ After migration:
 
 - Check **Listora > Listings** for your migrated entries.
 - Open individual listings to confirm custom field values, categories, and images.
-- Rebuild the search index at **Listora > Tools > Reindex** or via CLI: `wp listora reindex --all`.
+- Rebuild the search index at **Listora > Settings > Advanced > Rebuild Search Index** or via CLI: `wp listora reindex --all`.
 - Test the frontend directory page to verify listings appear in search results and on the map.
 
 ### Step 6: Replace BDP Shortcodes

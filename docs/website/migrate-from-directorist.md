@@ -52,7 +52,7 @@ Download WB Listora from the WordPress plugin repository and activate it. Walk t
 
 ### Step 2: Access the Migration Panel
 
-Go to **Listora > Tools > Migration** in wp-admin. The migrator automatically scans for Directorist data by checking for the `at_biz_dir` post type. If data is found, you will see a "Directorist" card with the total listing count.
+Go to **Listora > Settings > Migration** in wp-admin. With Listora Pro active, the same tool is at **Listora > Settings > Import / Export**, in the **Competitor Migration** section. The migrator automatically scans for Directorist data by checking for the `at_biz_dir` post type. If data is found, you will see a "Directorist" card with the total listing count.
 
 ### Step 3: Preview the Migration
 
@@ -82,7 +82,7 @@ After migration:
 
 - Browse **Listora > Listings** to verify your data.
 - Check individual listings for correct categories, locations, and field values.
-- Rebuild the search index: **Listora > Tools > Reindex** or `wp listora reindex --all`.
+- Rebuild the search index: **Listora > Settings > Advanced > Rebuild Search Index** or `wp listora reindex --all`.
 
 ### Step 6: Update Your Pages
 
