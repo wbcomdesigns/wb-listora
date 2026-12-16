@@ -7,7 +7,7 @@ WB Listora includes 22 built-in field types organized into 6 categories.
 ### Basic
 - **Text** - Single-line text input
 - **Textarea** - Multi-line text input
-- **Number** - Numeric input with optional min/max
+- **Number** - Numeric input with optional min/max. An optional Number left blank stays blank; it is not saved as 0. An entered 0 is kept.
 - **Email** - Email address with validation
 - **Phone** - Phone number input
 - **URL** - Website URL with validation

@@ -13,7 +13,7 @@ When enabled, WB Listora Pro:
 
 - **Registers rewrite rules** that turn a URL pattern such as `/{type}-in-{location}/` into real WordPress routes that resolve server-side. Only your listing-type slugs match, so an ordinary post such as `/things-to-do-in-leeds/` is left alone.
 - **Renders a filtered listing grid inside your active theme** - each page loads through the theme's header, footer, and layout, so generated pages match the rest of your site.
-- **Prints the page title, meta description and canonical link** for each type and location combination. When Yoast SEO or Rank Math is active, they print the head tags instead and receive Listora's title and description through their own filters, so nothing is printed twice.
+- **Prints the page title, meta description and canonical link** for each type and location combination. When Yoast SEO or Rank Math is active, they print the head tags and receive Listora's title and description through their own filters. Listora then adds only what the SEO plugin left out (description, canonical link, Open Graph and schema), so nothing is printed twice. Open Graph marks each page as `website`, not `article`.
 - **Marks thin pages `noindex, follow`** - a page with fewer listings than the minimum you set stays out of search results, whether WordPress, Yoast SEO or Rank Math prints the robots tag.
 - **Outputs JSON-LD structured data** (`ItemList` + `BreadcrumbList`) so Google understands the page as a directory listing, not a generic article.
 - **Registers a sitemap provider** through `wp_register_sitemap_provider()` so search engines discover every page that meets the minimum.

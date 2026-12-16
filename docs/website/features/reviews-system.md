@@ -43,7 +43,7 @@ See [Admin Menu and Lists](admin-menu-and-lists.md) for how the list works.
 4. If the listing type has multi-criteria ratings enabled (<Badge>Pro</Badge>), rate each criterion separately.
 5. Click **Submit**. Depending on moderation settings, your review appears immediately or after admin approval.
 
-If your review is waiting for approval, the listing tells you: **You have already submitted a review for this listing. It is waiting for moderation and will appear once approved.** The review form stays closed until the site team decides, so you do not write it twice.
+If your review is waiting for approval, the listing tells you: **You have already submitted a review for this listing. It is waiting for moderation and will appear once approved.** The form is cleared and locked right after you submit, and stays closed until the site team decides, so you do not write it twice.
 
 **Editing a review:** If the site allows it, you can edit your review by clicking **Edit** next to your existing review.
 

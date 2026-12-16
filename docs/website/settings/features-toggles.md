@@ -18,6 +18,7 @@ Every toggle is read via `wb_listora_get_features()` and gates the feature class
 - Its REST routes don't register (404 if hit directly).
 - Its blocks unregister from the editor inserter.
 - Its admin menu items disappear.
+- A page Listora created for the feature, with nothing else added to it, returns a 404 to visitors and is left out of the WordPress, Yoast SEO and Rank Math sitemaps. Anyone who can edit the page still sees it. The `wb_listora_hide_unavailable_pages` filter turns this off.
 - Existing data is **preserved** - toggle back on and everything reappears with state intact.
 
 Toggling does NOT delete listings, reviews, or settings. It's a render-time gate, not a destruction. If you need to wipe data, use **Advanced → Uninstall** + plugin deactivation.

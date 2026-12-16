@@ -36,7 +36,17 @@ Choose a provider in **Listora > Settings > Submissions > CAPTCHA provider**:
 
 Paste the site key and secret key from the provider. CAPTCHA turns on only when a provider is chosen and both keys are filled in. It then protects the Add listing form and the review forms. There is no per-form switch.
 
-A request with no CAPTCHA token is refused with `listora_captcha_missing`.
+Saving a draft of a listing does not use up the CAPTCHA: it is checked when the listing is submitted. After a refused submission or review, the CAPTCHA resets so the visitor can try again with a fresh check.
+
+If the saved provider is not one of the providers above (for example, an option edited by hand), Listora treats CAPTCHA as off instead of blocking every form.
+
+A refused request returns one of these errors:
+
+| Code | When |
+|------|------|
+| `listora_captcha_missing` | CAPTCHA is on and the request has no token. |
+| `listora_captcha_failed` | The provider rejected the token, or a reCAPTCHA v3 score was below 0.5. |
+| `listora_captcha_error` | Listora could not reach the provider to check the token. |
 
 WP-CLI, WP-Cron and requests that use an application password skip CAPTCHA. Developers can change that with the `wb_listora_captcha_bypass` filter.
 

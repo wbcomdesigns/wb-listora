@@ -144,7 +144,7 @@ When a member's balance falls to the threshold, they are emailed once. The setti
 
 The alert is **once per crossing, not once ever**. The member is marked as notified when the mail goes out, and that mark is cleared as soon as their balance climbs back above the threshold. So a member who runs low, tops up, and later runs low again is warned both times - but a member sitting below the threshold for a month is not emailed every day. The email always states the balance in credits.
 
-Requires Pro: the notifier that sends the mail ships in Pro, so **Low Balance Alert** and the **Payments** sub-tab are shown in **Settings > Credits** only while Pro is active. Without Pro the tab offers **Pricing** and **Limits**.
+Requires Pro: the notifier that sends the mail ships in Pro, so **Low Balance Alert** and the **Payments** sub-tab are shown in **Settings > Credits** only while Pro is active. Without Pro the tab shows only the **Limits** sub-tab (**Listing Limits per Role**) and a note on what Pro adds. Members cannot see or buy credits without Pro, so the **Pricing** sub-tab with the credit costs appears only once Pro is active. The same goes for **Renewal cost** in the listing lifecycle settings.
 
 ## Transactions
 
