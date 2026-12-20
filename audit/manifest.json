@@ -688,7 +688,7 @@
         ],
         "handler": "Auth_Controller::issue_app_password",
         "permission": "__return_true",
-        "purpose": "Trade a member's WordPress password for a core Application Password. Anonymous by necessity (the caller has no credential yet); guarded by the wb_listora_app_password_login owner switch, a TLS gate, dual ip:/user: failure lockouts checked BEFORE any credential is read, and uniform 401s so it cannot enumerate accounts. Answers 409 rather than bypassing an interactive second factor."
+        "purpose": "Trade a member's WordPress password for a core Application Password. Anonymous by necessity (the caller has no credential yet); guarded by the wb_listora_app_password_login owner switch, a TLS gate, dual ip:/user: failure lockouts checked BEFORE any credential is read, and uniform 401s so it cannot enumerate accounts. The password field takes the account password only (application_password_is_api_request off around wp_authenticate, as wp-login.php does), so an app password cannot be exchanged for a new one (2.2.0). Answers 409 rather than bypassing an interactive second factor."
       },
       {
         "route": "/listora/v1/listings/{id}/report",
