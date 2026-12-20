@@ -511,6 +511,8 @@ final class Plugin {
 		// \WBListora\Privacy\Privacy_Eraser (f7c) — we only hand core their callbacks here.
 		add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'register_privacy_exporters' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( $this, 'register_privacy_erasers' ) );
+		// Every account deletion clears what the erasers clear, not only the member's own (Account_Manager::delete()).
+		add_action( 'delete_user', array( \WBListora\Privacy\Account_Manager::class, 'erase_on_user_delete' ), 5 );
 
 		// A deactivated member's profile must stop being linkable. Free fires
 		// `wb_listora_member_profile_url` at every site that renders a member

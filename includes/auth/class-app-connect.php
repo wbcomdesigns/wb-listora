@@ -9,8 +9,13 @@
  *   `App_Authorize_Access`) runs the real login, second factor included.
  * - Schemes: Listora's from `App_Authorize_Access::app_scheme()`; sibling
  *   apps via the `wb_listora_app_connect_schemes` filter.
- * - Reconnect replaces: on `wp_create_application_password`, older rows
- *   with the same `app_id` are pruned; rows without one are never touched.
+ * - Reconnect replaces, on our doors only: on `wp_create_application_password`,
+ *   older rows with the same `app_id` are pruned only after a mint one of our
+ *   doors marked (`note_own_connect()`): the credentials exchange, or core's
+ *   authorize screen opened with a `success_url` on one of `schemes()`. Core
+ *   treats `app_id` as the application's id and a third-party app may send
+ *   one fixed id from every device, so every other mint is left alone. Rows
+ *   without an `app_id` are never touched.
  *
  * @package WBListora\Auth
  */
@@ -35,6 +40,7 @@ class App_Connect {
 	 */
 	public static function init() {
 		add_filter( 'buddynext_app_connect_schemes', array( __CLASS__, 'join_buddynext_allowlist' ) );
+		add_action( 'wp_authorize_application_password_request_errors', array( __CLASS__, 'note_core_connect' ), 10, 3 );
 		add_action( 'wp_create_application_password', array( __CLASS__, 'forget_older_installs' ), 10, 2 );
 	}
 
@@ -144,10 +150,60 @@ class App_Connect {
 	}
 
 	/**
-	 * After a mint, drop OLDER credential rows carrying the same app_id.
+	 * Mark that one of our doors is about to mint a credential for this install.
+	 *
+	 * Only our apps send a per-install `app_id`, so only a marked mint replaces older rows. Lives 15 minutes, long
+	 * enough for a member to finish the authorize screen.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int    $user_id Member.
+	 * @param string $app_id  The install's app_id; ignored unless it is a UUID.
+	 * @return void
+	 */
+	public static function note_own_connect( int $user_id, string $app_id ): void {
+		if ( $user_id > 0 && wp_is_uuid( $app_id ) ) {
+			set_transient( self::connect_key( $user_id, $app_id ), 1, 15 * MINUTE_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * Core's authorize screen: mark the mint when it will hand the credential to one of our app schemes.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param \WP_Error $error   Errors core found in the request.
+	 * @param array     $request The authorize request (app_name, app_id, success_url, reject_url).
+	 * @param \WP_User  $user    The member authorizing the app.
+	 * @return void
+	 */
+	public static function note_core_connect( $error, $request, $user ): void {
+		if ( ! $user instanceof \WP_User || ( $error instanceof \WP_Error && $error->has_errors() ) || ! is_array( $request ) ) {
+			return;
+		}
+		$scheme = (string) wp_parse_url( (string) ( $request['success_url'] ?? '' ), PHP_URL_SCHEME );
+		if ( '' !== $scheme && in_array( strtolower( $scheme ), array_map( 'strtolower', self::schemes() ), true ) ) {
+			self::note_own_connect( (int) $user->ID, (string) ( $request['app_id'] ?? '' ) );
+		}
+	}
+
+	/**
+	 * Transient key marking an expected mint from one of our doors.
+	 *
+	 * @param int    $user_id Member.
+	 * @param string $app_id  The install's app_id.
+	 * @return string
+	 */
+	private static function connect_key( int $user_id, string $app_id ): string {
+		return 'wb_listora_app_connect_' . md5( $user_id . '|' . strtolower( $app_id ) );
+	}
+
+	/**
+	 * After a mint one of our doors marked, drop OLDER credential rows carrying the same app_id.
 	 *
 	 * Keyed on `app_id` so this only ever forgets the same install
-	 * reconnecting, never another device.
+	 * reconnecting, never another device. An unmarked mint (another app's)
+	 * is left alone, and the mark is consumed.
 	 *
 	 * @param int                  $user_id  Member the credential was minted for.
 	 * @param array<string, mixed> $new_item The row core just created (uuid, app_id, ...).
@@ -160,6 +216,12 @@ class App_Connect {
 		if ( '' === $app_id || '' === $new_uuid ) {
 			return;
 		}
+
+		$key = self::connect_key( (int) $user_id, $app_id );
+		if ( ! get_transient( $key ) ) {
+			return;
+		}
+		delete_transient( $key );
 
 		foreach ( \WP_Application_Passwords::get_user_application_passwords( (int) $user_id ) as $existing ) {
 			$existing_app_id = isset( $existing['app_id'] ) ? (string) $existing['app_id'] : '';

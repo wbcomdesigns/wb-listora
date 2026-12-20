@@ -132,9 +132,9 @@ class App_Credentials {
 			);
 		}
 
-		// No pre-prune needed: App_Connect::forget_older_installs() runs on
-		// core's wp_create_application_password action and replaces older rows
-		// for this app_id, whichever door minted the new one.
+		// This door is ours, so the mint replaces the install's older rows:
+		// App_Connect::forget_older_installs() acts only on a marked mint.
+		App_Connect::note_own_connect( (int) $user->ID, (string) $app_id );
 		$created = \WP_Application_Passwords::create_new_application_password(
 			$user->ID,
 			array(
