@@ -344,11 +344,12 @@ class Reviews_Controller extends WP_REST_Controller {
 		// checked, no match" would trigger a per-row get_userdata() call for
 		// every former-member review, reintroducing the N+1 this batch fetch
 		// exists to avoid.
+		$photos  = \WBListora\Core\Reviews_Model::photos( $rows );
 		$reviews = array_map(
-			function ( $row ) use ( $users_map, $request ) {
+			function ( $row ) use ( $users_map, $request, $photos ) {
 				$row_user_id = (int) $row['user_id'];
 				$user        = array_key_exists( $row_user_id, $users_map ) ? $users_map[ $row_user_id ] : false;
-				return self::format_review_row( $row, $request, $user );
+				return array( 'photos' => $photos[ (int) $row['id'] ] ?? array() ) + self::format_review_row( $row, $request, $user );
 			},
 			$rows
 		);

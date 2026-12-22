@@ -224,6 +224,43 @@ class Reviews_Model {
 	}
 
 	/**
+	 * Photos of a page of reviews that the current viewer may see.
+	 *
+	 * Photos follow their review: one that is not approved, or whose author the
+	 * viewer blocked (or was blocked by), shows them to its author and moderators only.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<int, array<string, mixed>> $rows Review rows (id, user_id, status, photos).
+	 * @return array<int, array<int, array{id: int, small: string, large: string, alt: string}>> By review ID.
+	 */
+	public static function photos( array $rows ): array {
+		$viewer = get_current_user_id();
+		if ( ! current_user_can( 'moderate_listora_reviews' ) ) {
+			$hidden = wb_listora_hidden_review_authors();
+			$rows   = array_filter(
+				$rows,
+				static function ( $row ) use ( $viewer, $hidden ) {
+					$author = (int) $row['user_id'];
+					return ( $viewer && $author === $viewer ) || ( 'approved' === $row['status'] && ! in_array( $author, $hidden, true ) );
+				}
+			);
+		}
+
+		/**
+		 * Filter the photos of a page of reviews. Pro answers it.
+		 *
+		 * Runs once per page, with only the reviews whose photos this viewer may see.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param array<int, array> $photos Review ID => list of { id, small, large, alt }.
+		 * @param array<int, array> $rows   Review rows.
+		 */
+		return $rows ? (array) apply_filters( 'wb_listora_review_photos', array(), array_values( $rows ) ) : array();
+	}
+
+	/**
 	 * One page of the queue and the total matching it.
 	 *
 	 * @param array<mixed> $args {

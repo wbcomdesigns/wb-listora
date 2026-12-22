@@ -213,7 +213,14 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 Notification rows: `id` (stable, `{type}-{object id}`), `type`, `message`, `listing_id`, `date` (UTC),
 `read`, and `review_id` on `review_received` and `review_reply`. `unread_count` covers every unread
 event, not only the rows on the page. `PUT /dashboard/profile` takes `notification_prefs` as event =>
-boolean and changes only the events sent.
+boolean and changes only the events sent. `GET /dashboard/profile` lists the switches worth showing in
+`notification_events` (`key`, and `name` in the site's language); kinds the site owner turned off are left out.
+
+Review rows in `/listings/{id}/reviews` and `/dashboard/reviews` carry `photos` (since 2.2.0): a list of
+`id`, `small`, `large` and `alt`. Photos follow their review: while it waits, was refused, or its author is
+blocked, only the author and moderators get them. Pro fills the list through `wb_listora_review_photos`.
+`limits.review_photos` (`max`, `max_bytes`, `mime`) in `/settings/app-config` is
+sent only to a signed-in member who may add photos.
 
 ### Listing types
 

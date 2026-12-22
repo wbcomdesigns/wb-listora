@@ -632,7 +632,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$cached     = wp_cache_get( $cache_key, Cache::GROUP_DASHBOARD );
 
 		if ( false !== $cached ) {
-			return new WP_REST_Response( $cached, 200 );
+			return new WP_REST_Response( self::with_photos( $cached ), 200 );
 		}
 
 		$written        = Dashboard_Data::list_reviews_written( $user_id, $per_page, $offset, $cursor );
@@ -658,7 +658,26 @@ class Dashboard_Controller extends WP_REST_Controller {
 
 		wp_cache_set( $cache_key, $data, Cache::GROUP_DASHBOARD );
 
-		return new WP_REST_Response( $data, 200 );
+		return new WP_REST_Response( self::with_photos( $data ), 200 );
+	}
+
+	/**
+	 * Swap each row's stored photo IDs for the photos this member may see.
+	 *
+	 * After the cache on purpose: blocking someone or switching review photos off counts at once.
+	 *
+	 * @param array<string, mixed> $data Reviews answer with raw rows.
+	 * @return array<string, mixed>
+	 */
+	private static function with_photos( array $data ): array {
+		$photos = \WBListora\Core\Reviews_Model::photos( array_merge( $data['written'], $data['received'] ) );
+		foreach ( array( 'written', 'received' ) as $list ) {
+			foreach ( $data[ $list ] as &$row ) {
+				$row['photos'] = $photos[ (int) $row['id'] ] ?? array();
+			}
+			unset( $row );
+		}
+		return $data;
 	}
 
 	/**
@@ -678,10 +697,18 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$favorite_count = Dashboard_Data::count_favorites( $user_id );
 
 		// Notification preferences.
-		$notification_prefs = array();
-		foreach ( array_keys( self::member_notification_events() ) as $event ) {
+		$notification_prefs  = array();
+		$notification_events = array();
+		foreach ( self::member_notification_events() as $event => $name ) {
 			$meta_value                   = get_user_meta( $user_id, '_listora_notify_' . $event, true );
 			$notification_prefs[ $event ] = '' === $meta_value ? true : (bool) $meta_value;
+			// The switches worth showing: a kind the site owner turned off is never sent.
+			if ( wb_listora_notification_enabled( $event ) ) {
+				$notification_events[] = array(
+					'key'  => (string) $event,
+					'name' => (string) $name,
+				);
+			}
 		}
 
 		$social_links = get_user_meta( $user_id, '_listora_social_links', true );
@@ -701,6 +728,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 			'avatar_url'               => get_avatar_url( $user_id, array( 'size' => 96 ) ),
 			'bio'                      => $user->description,
 			'notification_preferences' => $notification_prefs,
+			'notification_events'      => $notification_events,
 			'listing_count'            => $listing_count,
 			'review_count'             => $review_count,
 			'favorite_count'           => $favorite_count,

@@ -71,6 +71,8 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
 * Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, `object_type` and `url`, and writes its sentence as plain text in the member's language.
 * Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.
+* Dev      - `/listings/{id}/reviews` and `/dashboard/reviews` send `photos`: a small and a large address and a description for each. In `/dashboard/reviews` it was the stored text of IDs before. New filter `wb_listora_review_photos`.
+* Dev      - `GET /dashboard/profile` sends `notification_events`: the key and name of each email a member can switch off.
 * Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory. `wb_listora_hold_page_url` names the page where a refused member can fix it.
 
 = 2.1.4 - December 2026 =

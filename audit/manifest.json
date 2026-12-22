@@ -5962,6 +5962,24 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_review_photos",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "array $photos",
+        "array $rows"
+      ],
+      "where": "includes/core/class-reviews-model.php",
+      "purpose": "Photos of a page of reviews in the REST API",
+      "consumed_by": [
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/features/class-photo-reviews.php",
+          "kind": "filter_listener"
+        }
+      ]
+    },
+    {
       "name": "wb_listora_rest_prepare_review",
       "type": "filter",
       "args_count": 3,
