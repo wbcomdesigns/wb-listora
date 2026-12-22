@@ -2030,8 +2030,17 @@ if ( ! function_exists( 'wb_listora_format_card_value' ) ) {
 				if ( ! is_numeric( $value ) ) {
 					return '';
 				}
+				$number = (float) $value;
 				// One site currency for every amount, prices and salaries alike.
-				return $field->get( 'currency' ) ? wb_listora_format_currency( (float) $value ) : number_format_i18n( (float) $value );
+				if ( $field->get( 'currency' ) ) {
+					return wb_listora_format_currency( $number );
+				}
+				// A year ("Year Built", not "price per year") takes no thousands separator.
+				if ( preg_match( '/(^|(?<!per)[_-])year([_-]|$)/', (string) $field->get_key() ) && $number >= 1000 && $number < 3000 && floor( $number ) === $number ) {
+					return (string) (int) $number;
+				}
+				// 2.5 bathrooms are not 3.
+				return number_format_i18n( $number, min( 2, strlen( substr( (string) strrchr( (string) $number, '.' ), 1 ) ) ) );
 
 			case 'date':
 				return wb_listora_wall_date( (string) $value );
