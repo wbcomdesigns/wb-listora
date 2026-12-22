@@ -709,7 +709,8 @@ class Search_Engine implements Search_Engine_Interface {
 				break;
 
 			case 'price_asc':
-				return 's.price_value ASC' . $tiebreak;
+				// The index holds 0 for no price: those go last, as they do from high to low.
+				return '( s.price_value > 0 ) DESC, s.price_value ASC' . $tiebreak;
 
 			case 'price_desc':
 				return 's.price_value DESC' . $tiebreak;

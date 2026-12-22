@@ -878,51 +878,11 @@ class Search_Controller extends WP_REST_Controller {
 			);
 		}
 
-		// Search category names.
-		$cat_results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT t.term_id, t.name, t.slug FROM {$wpdb->terms} t
-			INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
-			WHERE tt.taxonomy = 'listora_listing_cat' AND t.name LIKE %s
-			ORDER BY t.name LIMIT %d",
-				$wpdb->esc_like( $query ) . '%',
-				3
-			),
-			ARRAY_A
+		$suggestions = array_merge(
+			$suggestions,
+			$this->suggest_terms( $query, 'listora_listing_cat', 'category', __( 'Category', 'wb-listora' ), 't.name' ),
+			$this->suggest_terms( $query, 'listora_listing_location', 'location', __( 'Location', 'wb-listora' ), 'tt.count DESC, t.name' )
 		);
-
-		foreach ( $cat_results as $cat ) {
-			$suggestions[] = array(
-				'type' => 'category',
-				'id'   => (int) $cat['term_id'],
-				'text' => wb_listora_decode_text( $cat['name'] ),
-				'meta' => __( 'Category', 'wb-listora' ),
-				'url'  => get_term_link( (int) $cat['term_id'], 'listora_listing_cat' ),
-			);
-		}
-
-		// Search location names.
-		$loc_results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT t.term_id, t.name, t.slug FROM {$wpdb->terms} t
-			INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
-			WHERE tt.taxonomy = 'listora_listing_location' AND tt.count > 0 AND t.name LIKE %s
-			ORDER BY tt.count DESC, t.name LIMIT %d",
-				$wpdb->esc_like( $query ) . '%',
-				3
-			),
-			ARRAY_A
-		);
-
-		foreach ( $loc_results as $loc ) {
-			$suggestions[] = array(
-				'type' => 'location',
-				'id'   => (int) $loc['term_id'],
-				'text' => wb_listora_decode_text( $loc['name'] ),
-				'meta' => __( 'Location', 'wb-listora' ),
-				'url'  => get_term_link( (int) $loc['term_id'], 'listora_listing_location' ),
-			);
-		}
 
 		// Limit total suggestions.
 		$suggestions = array_slice( $suggestions, 0, $limit );
@@ -932,5 +892,59 @@ class Search_Controller extends WP_REST_Controller {
 		set_transient( $cache_key, $data, 15 * MINUTE_IN_SECONDS );
 
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * Up to three terms whose name starts with the typed text and that lead to at least one listing.
+	 *
+	 * @param string $query    Typed text.
+	 * @param string $taxonomy Taxonomy.
+	 * @param string $type     Suggestion type.
+	 * @param string $label    What the suggestion is, for the visitor.
+	 * @param string $order_by Fixed SQL, never request data.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function suggest_terms( $query, $taxonomy, $type, $label, $order_by ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- get_terms() cannot search by the start of a name; the answer is cached by suggest().
+		$terms = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT t.term_id, t.name, tt.count FROM {$wpdb->terms} t
+				INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
+				WHERE tt.taxonomy = %s AND t.name LIKE %s
+				ORDER BY {$order_by}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed SQL from suggest().
+				$taxonomy,
+				$wpdb->esc_like( $query ) . '%'
+			)
+		);
+
+		$suggestions = array();
+		foreach ( (array) $terms as $term ) {
+			if ( ! $term->count ) {
+				// A parent is worth offering when a term below it holds listings.
+				$children = get_term_children( (int) $term->term_id, $taxonomy );
+				if ( is_wp_error( $children ) || ! $children ) {
+					continue;
+				}
+				_prime_term_caches( $children, false );
+				if ( ! array_sum( wp_list_pluck( array_filter( array_map( 'get_term', $children ) ), 'count' ) ) ) {
+					continue;
+				}
+			}
+
+			$suggestions[] = array(
+				'type' => $type,
+				'id'   => (int) $term->term_id,
+				'text' => wb_listora_decode_text( $term->name ),
+				'meta' => $label,
+				'url'  => get_term_link( (int) $term->term_id, $taxonomy ),
+			);
+			if ( 3 === count( $suggestions ) ) {
+				break;
+			}
+		}
+
+		return $suggestions;
 	}
 }
