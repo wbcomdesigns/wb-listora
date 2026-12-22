@@ -264,6 +264,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_listing' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 					'args'                => array(
 						'id'              => array(
 							'type'     => 'integer',

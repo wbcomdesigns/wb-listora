@@ -28,6 +28,7 @@ class Suite_Notifications {
 	public function __construct() {
 		add_action( 'wb_listora_listing_status_changed', array( $this, 'on_listing_status_changed' ), 20, 3 );
 		add_action( 'wb_listora_review_submitted', array( $this, 'on_review_submitted' ), 20, 3 );
+		add_action( 'wb_listora_review_reply', array( $this, 'on_review_reply' ), 20, 1 );
 		add_action( 'wb_listora_after_submit_claim', array( $this, 'on_claim_submitted' ), 20, 2 );
 		add_action( 'wb_listora_after_update_claim', array( $this, 'on_claim_updated' ), 20, 2 );
 	}
@@ -100,6 +101,34 @@ class Suite_Notifications {
 		$message = sprintf( __( 'New review on "%s"', 'wb-listora' ), get_the_title( (int) $listing_id ) );
 
 		$this->fire( $owner, 'review_received', $message, $this->listing_link( $listing_id ), (int) $reviewer, (int) $review_id );
+	}
+
+	/**
+	 * Owner replied to a review — notify the reviewer.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int $review_id Review ID.
+	 */
+	public function on_review_reply( $review_id ): void {
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
+		$review = $wpdb->get_row( $wpdb->prepare( "SELECT user_id, listing_id, owner_reply FROM {$prefix}reviews WHERE id = %d", $review_id ) );
+		if ( ! $review || '' === (string) $review->owner_reply ) {
+			return;
+		}
+
+		$reviewer = (int) $review->user_id;
+		$owner    = (int) get_post_field( 'post_author', (int) $review->listing_id );
+		if ( $owner === $reviewer ) {
+			return;
+		}
+
+		/* translators: %s: listing title */
+		$message = sprintf( __( 'The owner replied to your review of "%s"', 'wb-listora' ), get_the_title( (int) $review->listing_id ) );
+
+		$this->fire( $reviewer, 'review_reply', $message, $this->listing_link( $review->listing_id ) . '#review-' . (int) $review_id, $owner, (int) $review_id );
 	}
 
 	/**

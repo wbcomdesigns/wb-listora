@@ -101,6 +101,7 @@ class Settings_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_app_config' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 				),
 			)
 		);
@@ -711,6 +712,12 @@ class Settings_Controller extends WP_REST_Controller {
 				'string' => wp_timezone_string(),
 				'offset' => (float) get_option( 'gmt_offset' ),
 			),
+			// The shape every Wbcom app reads; `timezone` stays for older clients.
+			'time'              => array(
+				'site_timezone' => (string) get_option( 'timezone_string', '' ),
+				'gmt_offset'    => (float) get_option( 'gmt_offset', 0 ),
+				'server_utc'    => gmdate( 'Y-m-d\TH:i:s\Z' ),
+			),
 		);
 
 		/**
@@ -727,6 +734,14 @@ class Settings_Controller extends WP_REST_Controller {
 		 * @param WP_REST_Request $request The config request.
 		 */
 		$data = (array) apply_filters( 'wb_listora_app_config', $data, $request );
+
+		// After the filter, so it follows what Pro and the site decided.
+		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) ) {
+			$data['disabled'] = array(
+				'code'    => defined( 'WB_LISTORA_PRO_VERSION' ) ? 'licence_inactive' : 'pro_inactive',
+				'message' => __( 'The app is not available for this site yet. You can use the website.', 'wb-listora' ),
+			);
+		}
 
 		return new WP_REST_Response( $data, 200 );
 	}

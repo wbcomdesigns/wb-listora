@@ -1773,22 +1773,20 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				description: fd.get( 'description' ) || '',
 			};
 
-			// Notification preferences live under notification_prefs[event_key].
-			// Social links live under social_links[platform_slug]. Walk the
-			// FormData once and route each into the right sub-object.
+			// Notification preferences live under notification_prefs[event_key],
+			// social links under social_links[platform_slug].
 			const prefs = {};
 			const socials = {};
 			for ( const [ key, value ] of fd.entries() ) {
-				const prefMatch = key.match( /^notification_prefs\[([^\]]+)\]$/ );
-				if ( prefMatch ) {
-					prefs[ prefMatch[ 1 ] ] = value;
-					continue;
-				}
 				const socialMatch = key.match( /^social_links\[([^\]]+)\]$/ );
 				if ( socialMatch ) {
 					socials[ socialMatch[ 1 ] ] = value;
 				}
 			}
+			// FormData leaves out an unticked box, and the server keeps a choice that is not sent.
+			form.querySelectorAll( 'input[name^="notification_prefs["]' ).forEach( ( box ) => {
+				prefs[ box.name.slice( 'notification_prefs['.length, -1 ) ] = box.checked;
+			} );
 			payload.notification_prefs = prefs;
 			payload.social_links = socials;
 

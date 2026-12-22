@@ -210,6 +210,11 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 | GET | `/dashboard/notifications` | User notifications | logged-in |
 | PUT | `/dashboard/notifications/read` | Mark notifications as read | logged-in |
 
+Notification rows: `id` (stable, `{type}-{object id}`), `type`, `message`, `listing_id`, `date` (UTC),
+`read`, and `review_id` on `review_received` and `review_reply`. `unread_count` covers every unread
+event, not only the rows on the page. `PUT /dashboard/profile` takes `notification_prefs` as event =>
+boolean and changes only the events sent.
+
 ### Listing types
 
 | Method | Path | Purpose | Auth |
@@ -230,6 +235,12 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 | POST | `/settings/maps` | Verify Google Maps API key | admin |
 
 ### `contract_version` — what it promises, and what it does not
+
+`/settings/app-config`, `/listing-types`, `/search`, `/listings/{id}/detail` and `/favorites` send an
+`ETag`. Send it back as `If-None-Match` and an unchanged answer is a 304 with no body.
+
+App config carries `time` (`site_timezone`, `gmt_offset`, `server_utc`) and, when `app_enabled` is
+false, `disabled` (`code`: `pro_inactive` or `licence_inactive`, and a `message` to show).
 
 `GET /settings/app-config` returns a `contract_version` integer. It is the only
 endpoint that carries one.

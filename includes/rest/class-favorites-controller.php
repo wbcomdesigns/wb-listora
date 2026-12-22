@@ -36,6 +36,7 @@ class Favorites_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_favorites' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
+					'listora_etag'        => true,
 					'args'                => array(
 						'page'     => array(
 							'type'    => 'integer',

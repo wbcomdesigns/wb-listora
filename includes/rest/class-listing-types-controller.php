@@ -37,6 +37,7 @@ class Listing_Types_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_items' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 				),
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,

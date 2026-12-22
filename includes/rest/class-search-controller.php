@@ -42,6 +42,7 @@ class Search_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'search' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 					'args'                => $this->get_search_args(),
 				),
 			)

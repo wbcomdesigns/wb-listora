@@ -418,6 +418,7 @@ final class Plugin {
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
 		add_filter( 'rest_request_before_callbacks', array( \WBListora\Rate_Limiter::class, 'limit_public_reads' ), 10, 3 );
 		add_filter( 'rest_post_dispatch', array( \WBListora\Rate_Limiter::class, 'retry_after_header' ) );
+		add_filter( 'rest_request_after_callbacks', array( \WBListora\REST\Conditional_Get::class, 'after_callbacks' ), 100, 3 );
 
 		// Development builds (version ending -dev): every Listora asset URL carries
 		// its file's modification time, so a tester never runs yesterday's cached JS.
