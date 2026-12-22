@@ -966,11 +966,10 @@ class Admin {
 		 * "Map settings configured" must mean the map DRAWS: coordinates alone with
 		 * no tile source would tick the item next to a map that renders nothing.
 		 */
-		$map_default_lat_raw = wb_listora_get_setting( 'map_default_lat' );
-		$map_has_center      = ! empty( $map_default_lat_raw ) && 0 !== (float) $map_default_lat_raw;
-		$map_tiles           = function_exists( 'wb_listora_get_map_tiles' ) ? wb_listora_get_map_tiles() : array( 'url' => '' );
-		$map_has_tiles       = '' !== trim( (string) ( $map_tiles['url'] ?? '' ) );
-		$map_lat             = $map_has_center && $map_has_tiles;
+		$map_has_center = null !== Map_Settings_Tab::chosen_center();
+		$map_tiles      = function_exists( 'wb_listora_get_map_tiles' ) ? wb_listora_get_map_tiles() : array( 'url' => '' );
+		$map_has_tiles  = '' !== trim( (string) ( $map_tiles['url'] ?? '' ) );
+		$map_lat        = $map_has_center && $map_has_tiles;
 		/*
 		 * Notification emails are governed by the `notifications` array, one key
 		 * per event, and Notifications::should_send() treats an unset key as

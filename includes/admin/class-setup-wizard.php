@@ -259,13 +259,20 @@ class Setup_Wizard {
 				break;
 
 			case 'location':
-				$data['country'] = sanitize_text_field( wp_unslash( $_POST['country'] ?? '' ) );
-				$data['city']    = sanitize_text_field( wp_unslash( $_POST['city'] ?? '' ) );
-				// Clamped to valid coordinate ranges: a stale or edited form value
-				// (e.g. 999) would break every map centered on it.
-				$data['latitude']  = max( -90, min( 90, floatval( $_POST['latitude'] ?? 0 ) ) );
-				$data['longitude'] = max( -180, min( 180, floatval( $_POST['longitude'] ?? 0 ) ) );
+				$place             = isset( $_POST['place'] ) ? array_map( 'sanitize_text_field', wp_unslash( (array) $_POST['place'] ) ) : array();
+				$data['country']   = $place['country'] ?? '';
+				$data['city']      = $place['city'] ?? '';
+				$data['latitude']  = sanitize_text_field( wp_unslash( $_POST['latitude'] ?? '' ) );
+				$data['longitude'] = sanitize_text_field( wp_unslash( $_POST['longitude'] ?? '' ) );
 				$data['is_global'] = ! empty( $_POST['is_global'] );
+
+				// A named place with no usable position would leave the map on New York: ask again.
+				if ( ! $data['is_global'] && '' !== $data['country'] . $data['city'] . $data['latitude'] . $data['longitude']
+					&& ! self::is_position( $data['latitude'], $data['longitude'] ) ) {
+					update_option( 'wb_listora_setup_data', $data, false );
+					wp_safe_redirect( admin_url( 'admin.php?page=listora-setup&step=location&position=missing' ) );
+					exit;
+				}
 				break;
 
 			case 'maps':
@@ -318,6 +325,17 @@ class Setup_Wizard {
 
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_option( 'wb_listora_setup_data', $data, false );
+	}
+
+	/**
+	 * Whether two values are a latitude and longitude a map can open on.
+	 *
+	 * @param mixed $lat Latitude.
+	 * @param mixed $lng Longitude.
+	 * @return bool
+	 */
+	private static function is_position( $lat, $lng ): bool {
+		return is_numeric( $lat ) && is_numeric( $lng ) && abs( (float) $lat ) <= 90 && abs( (float) $lng ) <= 180;
 	}
 
 	/**
@@ -561,30 +579,55 @@ class Setup_Wizard {
 	 * @param array $data Saved wizard data.
 	 */
 	private function render_step_location( $data ) {
+		// The same picker as Settings > Maps: a found place fills the fields below.
+		Listing_Fields_Metabox::enqueue_map_picker_assets();
+		$tiles  = wb_listora_get_map_tiles( 'osm' );
+		$tile   = Map_Settings_Tab::default_tile(); // The source is chosen one step later.
+		$center = Map_Settings_Tab::chosen_center();
 		?>
 		<h2><?php esc_html_e( 'Where is your directory based?', 'wb-listora' ); ?></h2>
-		<p><?php esc_html_e( 'This sets the default map center and location context.', 'wb-listora' ); ?></p>
+		<p><?php esc_html_e( 'Maps open here. Find your city, or drag the pin.', 'wb-listora' ); ?></p>
 
-		<div class="listora-wizard__field">
-			<label for="wizard-country"><?php esc_html_e( 'Country', 'wb-listora' ); ?></label>
-			<input type="text" id="wizard-country" name="country" value="<?php echo esc_attr( $data['country'] ?? (string) wb_listora_get_setting( 'default_country', '' ) ); ?>"
-				placeholder="<?php esc_attr_e( 'e.g., United States', 'wb-listora' ); ?>" />
-		</div>
+		<?php if ( isset( $_GET['position'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- shows a message only. ?>
+		<div class="notice listora-notice notice-error inline" role="alert"><p><?php esc_html_e( 'Pick the place on the map, or tick "global directory" below.', 'wb-listora' ); ?></p></div>
+		<?php endif; ?>
 
-		<div class="listora-wizard__field">
-			<label for="wizard-city"><?php esc_html_e( 'City', 'wb-listora' ); ?></label>
-			<input type="text" id="wizard-city" name="city" value="<?php echo esc_attr( $data['city'] ?? (string) wb_listora_get_setting( 'default_city', '' ) ); ?>"
-				placeholder="<?php esc_attr_e( 'e.g., New York', 'wb-listora' ); ?>" />
+		<div class="listora-submission__map-field" data-lat-input="wizard-lat" data-lng-input="wizard-lng">
+			<div class="listora-wizard__field">
+				<label for="wizard-place"><?php esc_html_e( 'Find a place', 'wb-listora' ); ?></label>
+				<input type="text" id="wizard-place" name="place[address]" placeholder="<?php esc_attr_e( 'City, address or landmark', 'wb-listora' ); ?>" autocomplete="off" />
+			</div>
+			<div
+				class="listora-submission__map-picker listora-wizard__map"
+				data-provider="osm"
+				data-default-lat="20"
+				data-default-lng="0"
+				data-default-zoom="1"
+				data-tile-url="<?php echo esc_attr( (string) ( $tiles['url'] ?: $tile['url'] ) ); ?>"
+				data-tile-attribution="<?php echo esc_attr( wp_strip_all_tags( (string) ( $tiles['url'] ? $tiles['attribution'] : $tile['attr'] ) ) ); ?>"
+				role="application"
+				aria-label="<?php esc_attr_e( 'Map: drag the pin or click to set where maps start', 'wb-listora' ); ?>"
+			></div>
+
+			<div class="listora-wizard__field">
+				<label for="wizard-country"><?php esc_html_e( 'Country', 'wb-listora' ); ?></label>
+				<input type="text" id="wizard-country" name="place[country]" value="<?php echo esc_attr( $data['country'] ?? (string) wb_listora_get_setting( 'default_country', '' ) ); ?>" />
+			</div>
+
+			<div class="listora-wizard__field">
+				<label for="wizard-city"><?php esc_html_e( 'City', 'wb-listora' ); ?></label>
+				<input type="text" id="wizard-city" name="place[city]" value="<?php echo esc_attr( $data['city'] ?? (string) wb_listora_get_setting( 'default_city', '' ) ); ?>" />
+			</div>
 		</div>
 
 		<div class="listora-wizard__field listora-wizard__field--coords">
 			<div>
 				<label for="wizard-lat"><?php esc_html_e( 'Latitude', 'wb-listora' ); ?></label>
-				<input type="text" id="wizard-lat" name="latitude" value="<?php echo esc_attr( $data['latitude'] ?? wb_listora_get_setting( 'map_default_lat' ) ); ?>" />
+				<input type="text" id="wizard-lat" name="latitude" value="<?php echo esc_attr( $data['latitude'] ?? $center['lat'] ?? '' ); ?>" />
 			</div>
 			<div>
 				<label for="wizard-lng"><?php esc_html_e( 'Longitude', 'wb-listora' ); ?></label>
-				<input type="text" id="wizard-lng" name="longitude" value="<?php echo esc_attr( $data['longitude'] ?? wb_listora_get_setting( 'map_default_lng' ) ); ?>" />
+				<input type="text" id="wizard-lng" name="longitude" value="<?php echo esc_attr( $data['longitude'] ?? $center['lng'] ?? '' ); ?>" />
 			</div>
 		</div>
 
@@ -1264,7 +1307,7 @@ class Setup_Wizard {
 			$settings['default_city']    = (string) ( $data['city'] ?? '' );
 		}
 
-		if ( ! empty( $data['latitude'] ) && ! ( $data['is_global'] ?? false ) ) {
+		if ( empty( $data['is_global'] ) && self::is_position( $data['latitude'] ?? '', $data['longitude'] ?? '' ) ) {
 			$settings['map_default_lat'] = (float) $data['latitude'];
 			$settings['map_default_lng'] = (float) $data['longitude'];
 		}
