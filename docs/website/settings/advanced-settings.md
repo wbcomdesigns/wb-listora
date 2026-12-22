@@ -36,6 +36,7 @@ Cache invalidation is automatic on any write: a new listing publish bumps the ca
   - **Privacy policy URL** is read from **Settings > Privacy** in WordPress and cannot be changed here. The page tells you when none is set or the page is not published.
   - **Community guidelines URL**: an optional link the app shows.
   - **Abuse contact email**: where people report objectionable content. The app stores require one.
+  - While the app is on and the terms, guidelines or abuse contact are empty, a warning here and a step in the dashboard's Getting Started list name what is missing. The admin's email address is never used instead, because the app shows the address to everyone.
 
 Acceptance of the terms is checked on the server, so a submission that arrives without it is rejected whether it came from the form, the API or the app.
 

@@ -83,6 +83,7 @@ class Advanced_Settings_Tab {
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Mobile app: legal links', 'wb-listora' ); ?></h3>
 					<p class="listora-settings-block__desc"><?php esc_html_e( 'Only needed if you publish the Listora mobile app. The app shows these links, and the app stores ask for them. Your privacy policy comes from Settings > Privacy.', 'wb-listora' ); ?></p>
 				</div>
+				<?php self::render_missing_app_links(); ?>
 				<table class="form-table" role="presentation">
 					<tbody>
 						<tr>
@@ -126,7 +127,7 @@ class Advanced_Settings_Tab {
 								</p>
 							</td>
 						</tr>
-						<tr>
+						<tr id="app-terms">
 							<th scope="row"><label for="legal_terms_page_id"><?php esc_html_e( 'Terms of service', 'wb-listora' ); ?></label></th>
 							<td>
 								<?php
@@ -176,14 +177,14 @@ class Advanced_Settings_Tab {
 								<p class="description"><?php esc_html_e( 'Only needed if your terms live outside this site. The selected page wins when both are set.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
-						<tr>
+						<tr id="app-guidelines">
 							<th scope="row"><label for="legal_community_guidelines_url"><?php esc_html_e( 'Community guidelines URL', 'wb-listora' ); ?></label></th>
 							<td>
 								<input type="url" id="legal_community_guidelines_url" name="<?php echo esc_attr( $opt ); ?>[legal_community_guidelines_url]" value="<?php echo esc_attr( $s['legal_community_guidelines_url'] ?? $d['legal_community_guidelines_url'] ); ?>" class="regular-text code" placeholder="https://example.com/guidelines" />
 								<p class="description"><?php esc_html_e( 'Optional. Rules for reviews and user submissions - strengthens the user-generated-content story at app review.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
-						<tr>
+						<tr id="app-abuse-contact">
 							<th scope="row"><label for="legal_abuse_contact_email"><?php esc_html_e( 'Abuse contact email', 'wb-listora' ); ?></label></th>
 							<td>
 								<input type="email" id="legal_abuse_contact_email" name="<?php echo esc_attr( $opt ); ?>[legal_abuse_contact_email]" value="<?php echo esc_attr( $s['legal_abuse_contact_email'] ?? $d['legal_abuse_contact_email'] ); ?>" class="regular-text" placeholder="abuse@example.com" />
@@ -311,5 +312,46 @@ class Advanced_Settings_Tab {
 
 		</div>
 		<?php
+	}
+
+	/**
+	 * What the app has no link for, as the app itself is told. Null while the app is off.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @return array<string, string>|null Settings row id => label.
+	 */
+	public static function missing_app_links(): ?array {
+		$config = (array) rest_do_request( '/listora/v1/settings/app-config' )->get_data();
+		if ( empty( $config['app_enabled'] ) ) {
+			return null;
+		}
+		$fields = array(
+			'terms_url'                => array( 'app-terms', __( 'Terms of service', 'wb-listora' ) ),
+			'community_guidelines_url' => array( 'app-guidelines', __( 'Community guidelines URL', 'wb-listora' ) ),
+			'abuse_contact_email'      => array( 'app-abuse-contact', __( 'Abuse contact email', 'wb-listora' ) ),
+		);
+		return array_column( array_diff_key( $fields, array_filter( (array) ( $config['legal'] ?? array() ) ) ), 1, 0 );
+	}
+
+	/**
+	 * Warn that the app is on with empty links, with a jump to each field.
+	 */
+	private static function render_missing_app_links(): void {
+		$missing = self::missing_app_links();
+		if ( ! $missing ) {
+			return;
+		}
+		$links = array();
+		foreach ( $missing as $id => $label ) {
+			$links[] = '<a href="#' . esc_attr( $id ) . '">' . esc_html( $label ) . '</a>';
+		}
+		echo '<div class="notice listora-notice notice-warning inline"><p>';
+		/* translators: %s: list of links to the empty settings. */
+		echo wp_kses_post( sprintf( __( 'The app is on for this site, but these are empty: %s.', 'wb-listora' ), wp_sprintf_l( '%l', $links ) ) );
+		if ( isset( $missing['app-abuse-contact'] ) ) {
+			echo ' ' . esc_html__( 'Without an abuse contact, members have no address to report content to. We never show the admin\'s email instead.', 'wb-listora' );
+		}
+		echo '</p></div>';
 	}
 }

@@ -1054,6 +1054,16 @@ class Admin {
 			);
 		}
 
+		$missing = current_user_can( 'manage_listora_settings' ) ? Advanced_Settings_Tab::missing_app_links() : null;
+		if ( null !== $missing ) {
+			$items[] = array(
+				'label' => __( 'App: terms, community guidelines and abuse contact', 'wb-listora' ),
+				'done'  => ! $missing,
+				'icon'  => 'smartphone',
+				'url'   => admin_url( 'admin.php?page=listora-settings&tab=advanced#' . key( $missing ) ),
+			);
+		}
+
 		/**
 		 * Filter the setup checklist on the Listora dashboard.
 		 *
