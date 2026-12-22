@@ -1074,12 +1074,9 @@ $wrapper_attrs = get_block_wrapper_attributes(
 					<div class="listora-submission__field">
 						<label for="listora-report-reason" class="listora-submission__label"><?php esc_html_e( 'Reason', 'wb-listora' ); ?> *</label>
 						<select id="listora-report-reason" name="reason" class="listora-input" required>
-							<option value="inaccurate"><?php esc_html_e( 'Inaccurate information', 'wb-listora' ); ?></option>
-							<option value="spam"><?php esc_html_e( 'Spam or misleading', 'wb-listora' ); ?></option>
-							<option value="closed"><?php esc_html_e( 'Permanently closed', 'wb-listora' ); ?></option>
-							<option value="duplicate"><?php esc_html_e( 'Duplicate listing', 'wb-listora' ); ?></option>
-							<option value="offensive"><?php esc_html_e( 'Offensive or inappropriate', 'wb-listora' ); ?></option>
-							<option value="other"><?php esc_html_e( 'Something else', 'wb-listora' ); ?></option>
+							<?php foreach ( \WBListora\Admin\Report_Metabox::reasons() as $listora_reason_key => $listora_reason_label ) : ?>
+								<option value="<?php echo esc_attr( $listora_reason_key ); ?>"><?php echo esc_html( $listora_reason_label ); ?></option>
+							<?php endforeach; ?>
 						</select>
 					</div>
 					<div class="listora-submission__field">

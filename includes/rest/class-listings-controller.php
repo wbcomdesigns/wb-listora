@@ -381,7 +381,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'reason'  => array(
 							'type'              => 'string',
 							'required'          => true,
-							'enum'              => array( 'inaccurate', 'spam', 'closed', 'duplicate', 'offensive', 'other' ),
+							'enum'              => array_keys( \WBListora\Admin\Report_Metabox::reasons() ),
 							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'sanitize_key',
 						),

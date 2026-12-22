@@ -598,6 +598,11 @@ class Settings_Controller extends WP_REST_Controller {
 			// Credits" - a word instead of an instruction for someone whose listing
 			// is parked for credits).
 			'listing_statuses'  => $listing_statuses,
+			// The lists the two report routes check, so a client never offers a reason that is refused.
+			'report_reasons'    => array(
+				'listing' => self::options( \WBListora\Admin\Report_Metabox::reasons() ),
+				'review'  => self::options( wb_listora_get_review_report_reasons() ),
+			),
 			'default_country'   => (string) wb_listora_get_setting( 'default_country', '' ),
 			'default_city'      => (string) wb_listora_get_setting( 'default_city', '' ),
 			'moderation'        => (string) wb_listora_get_setting( 'moderation', 'manual' ),
@@ -744,6 +749,25 @@ class Settings_Controller extends WP_REST_Controller {
 		}
 
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * A key => label map as a list, so JSON keeps its order.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<string,string> $map Key => label.
+	 * @return array<int,array{value:string,label:string}>
+	 */
+	private static function options( array $map ): array {
+		$options = array();
+		foreach ( $map as $value => $label ) {
+			$options[] = array(
+				'value' => (string) $value,
+				'label' => (string) $label,
+			);
+		}
+		return $options;
 	}
 
 	/**

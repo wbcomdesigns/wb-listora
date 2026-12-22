@@ -167,7 +167,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
 | `GET, PUT, DELETE` | `/listora/v1/settings` | Admin | `Settings_Controller::get_all_settings / update_settings / reset_settings` | Plugin settings CRUD. PUT saves nothing and answers 400 when a key is not a setting (`listora_unknown_setting`) or a value is not one of a setting's choices (`listora_invalid_setting`). |
-| `GET` | `/listora/v1/settings/app-config` | Public | `Settings_Controller::get_app_config` | Public bootstrap config (app/frontend) |
+| `GET` | `/listora/v1/settings/app-config` | Public | `Settings_Controller::get_app_config` | Public bootstrap config (app/frontend). `report_reasons.listing` and `report_reasons.review` list the reasons the two report routes accept (since 2.2.0) |
 | `GET` | `/listora/v1/settings/export` | Admin | `Settings_Controller::export_settings` | Export settings JSON |
 | `POST` | `/listora/v1/settings/import` | Admin | `Settings_Controller::import_settings` | Import settings JSON |
 | `GET` | `/listora/v1/settings/maps` | Public | `Settings_Controller::get_map_settings` | Public map config |

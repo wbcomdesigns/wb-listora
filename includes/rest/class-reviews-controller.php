@@ -1007,13 +1007,7 @@ class Reviews_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Resolve the canonical report-reason vocabulary (D11 single source of truth).
-	 *
-	 * Delegates to `\WBListora\Admin\Report_Metabox::reasons()` so the
-	 * review-report `reason` enum, the listing-report enum, and the admin meta
-	 * box labels all draw from one map and can never drift apart. Referencing the
-	 * class autoloads its file on demand even on the frontend, where the admin
-	 * class is not otherwise pulled in.
+	 * The reasons a review can be reported for. Listings have their own list.
 	 *
 	 * @return array<string,string> Reason key => label.
 	 */

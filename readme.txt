@@ -49,6 +49,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - With BuddyNext 1.3.5, listing, review and claim updates show in the member's BuddyNext bell, with a switch for each kind.
 * New      - Settings > Submissions > Require a subcategory: members must choose a subcategory when the main category has one. Off by default.
 * New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
+* New      - `/settings/app-config` sends the reasons a listing or review can be reported for, as `report_reasons`.
 * Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
 * Improve  - The setup wizard has a map: find your city and the country, city and map position fill themselves.
 * Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
