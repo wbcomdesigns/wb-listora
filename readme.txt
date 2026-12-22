@@ -55,6 +55,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
 * Improve  - In Leads, the listing has its own line and the phone number is easy to tap.
 * Improve  - On a private community, a member who still has to confirm their email goes from a listing to that page, not to a message about the site owner.
+* Improve  - The app map gets at most 500 marks per answer, grouped by zoom level, so it stays fast on a big directory. Every listing is still counted.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - Setup no longer leaves the map on New York when only a city or country was entered, and the checklist no longer counts New York as set up.
 * Fix      - Answering the browser's location question late no longer moves a place already picked on the map.
@@ -68,6 +69,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - Notifications are marked read at the right time on sites away from UTC.
 * Fix      - Changing one email choice through the API no longer switches the others off.
 * Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
+* Fix      - A map view across the 180 degree line (Fiji, for example) shows the listings on both sides.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
 * Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.

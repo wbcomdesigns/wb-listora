@@ -523,7 +523,7 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST` | `/listora/v1/saved-searches` | `wb_listora_require_logged_in` |
 | `POST, PUT, PATCH, DELETE` | `/listora/v1/saved-searches/{id}` | `wb_listora_require_logged_in` |
 | `GET` | `/listora/v1/search` | Public |
-| `GET` | `/listora/v1/search/map-clusters` | Public |
+| `GET` | `/listora/v1/search/map-clusters` | Public. At most 500 marks; `total` counts every listing (since 2.2.0) |
 | `GET` | `/listora/v1/search/suggest` | Public |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/services/{id}` | Public |
 | `GET` | `/listora/v1/services/compare` | closure |
