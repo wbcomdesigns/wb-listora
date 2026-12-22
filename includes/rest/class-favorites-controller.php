@@ -116,6 +116,8 @@ class Favorites_Controller extends WP_REST_Controller {
 		$cached    = wp_cache_get( $cache_key, 'listora' );
 
 		if ( false !== $cached ) {
+			$cached['favorites'] = wb_listora_add_listing_status( $cached['favorites'] );
+
 			$response = new WP_REST_Response( $cached, 200 );
 			$response->header( 'X-WP-Total', $cached['total'] );
 			return $response;
@@ -194,6 +196,8 @@ class Favorites_Controller extends WP_REST_Controller {
 		);
 
 		wp_cache_set( $cache_key, $data, 'listora', HOUR_IN_SECONDS );
+
+		$data['favorites'] = wb_listora_add_listing_status( $data['favorites'] );
 
 		$response = new WP_REST_Response( $data, 200 );
 

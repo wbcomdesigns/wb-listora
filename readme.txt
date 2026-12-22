@@ -52,6 +52,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - `/settings/app-config` sends the reasons a listing or review can be reported for, as `report_reasons`.
 * New      - `/listings/{id}/reviews` sends `viewer_review`, the member's own review and its status, so an app can say it is waiting for approval.
 * New      - Each review in the API sends `author_exists`, so an app offers Block only for an account that is still there.
+* New      - Saved and related listings in the API carry opening hours, the verified mark, badges and the saved state, as search results do.
 * Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
 * Improve  - The setup wizard has a map: find your city and the country, city and map position fill themselves.
 * Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
@@ -59,6 +60,8 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Improve  - On a private community, a member who still has to confirm their email goes from a listing to that page, not to a message about the site owner.
 * Improve  - The app map gets at most 500 marks per answer, grouped by zoom level, so it stays fast on a big directory. Every listing is still counted.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+* Fix      - Sorting by price, low to high, puts listings without a price last.
+* Fix      - Search suggestions no longer offer a category without listings, and offer a place whose listings are filed under the places inside it.
 * Fix      - Setup no longer leaves the map on New York when only a city or country was entered, and the checklist no longer counts New York as set up.
 * Fix      - Answering the browser's location question late no longer moves a place already picked on the map.
 * Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.

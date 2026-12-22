@@ -5878,7 +5878,7 @@
         "WP_Post|int $post"
       ],
       "where": "includes/rest/class-search-controller.php:727",
-      "purpose": "REST API functionality",
+      "purpose": "Adds to one listing row of /search and, since 2.2.0, of /favorites and /listings/{id}/related (wb_listora_add_listing_status() in includes/class-template-helpers.php)",
       "consumed_by": [
         {
           "plugin": "wb-listora-pro",

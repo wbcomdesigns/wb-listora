@@ -1808,7 +1808,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 				}
 			}
 
-			return new WP_REST_Response( $listings, 200 );
+			return new WP_REST_Response( wb_listora_add_listing_status( $listings ), 200 );
 		}
 
 		$listings = array();

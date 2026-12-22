@@ -2173,6 +2173,50 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_add_listing_status' ) ) {
+
+	/**
+	 * Add what `/search` says about a listing's state to rows of another REST list.
+	 *
+	 * Hours, time zone, verified, saved by this viewer, and what Pro adds (badges). Kept out of
+	 * {@see wb_listora_get_listing_cards()}, which also feeds map pins and automations, and never
+	 * cached with the rows: hours and saved state change on their own.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<int, array<string, mixed>> $rows Rows with `id` or `listing_id`.
+	 * @return array<int, array<string, mixed>>
+	 */
+	function wb_listora_add_listing_status( array $rows ) {
+		$ids = array_map( static fn( $row ) => (int) ( $row['id'] ?? $row['listing_id'] ?? 0 ), $rows );
+		if ( ! $ids ) {
+			return $rows;
+		}
+
+		_prime_post_caches( $ids, true, true );
+		\WBListora\Core\Favorites_Cache::prime( $ids );
+		\WBListora\Core\Business_Hours::prime( $ids );
+
+		foreach ( $ids as $key => $id ) {
+			$row = array_merge(
+				$rows[ $key ],
+				array(
+					'id'           => $id,
+					'is_verified'  => wb_listora_is_verified( $id ),
+					'is_favorited' => \WBListora\Core\Favorites_Cache::is_favorited( $id ),
+					'hours'        => \WBListora\Core\Business_Hours::get( $id ),
+					'timezone'     => \WBListora\Core\Business_Hours::get_effective_timezone( $id ),
+				)
+			);
+
+			/** This filter is documented in includes/rest/class-search-controller.php */
+			$rows[ $key ] = apply_filters( 'wb_listora_rest_listing_response', $row, get_post( $id ) );
+		}
+
+		return $rows;
+	}
+}
+
 if ( ! function_exists( 'wb_listora_get_map_tiles' ) ) {
 
 	/**

@@ -111,8 +111,8 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search. Each listing carries `card_fields`, the website card's rows as text ready to show: `key`, `label`, `value`, `aria_label` (spoken text for a range, else empty). `/listings`, `/listings/{id}/related` and `/favorites` carry the same key. Related and favourites also carry `price`, the listing's price as its card shows it, empty when there is none or it is hidden |
-| `GET` | `/listora/v1/search/suggest` | Public | `Search_Controller::suggest` | Autocomplete suggestions |
+| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search. Each listing carries `card_fields`, the website card's rows as text ready to show: `key`, `label`, `value`, `aria_label` (spoken text for a range, else empty). `/listings`, `/listings/{id}/related` and `/favorites` carry the same key. Related and favourites also carry `price`, the listing's price as its card shows it, empty when there is none or it is hidden. They also carry `hours`, `timezone`, `is_verified`, `is_favorited` and, with Pro, `badges`, the same as in `/search`. `price_asc` puts listings without a price last |
+| `GET` | `/listora/v1/search/suggest` | Public | `Search_Controller::suggest` | Autocomplete suggestions. A category or location is offered only when it, or one below it, holds a published listing |
 
 ## Submission (3)
 
