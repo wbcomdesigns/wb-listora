@@ -207,7 +207,7 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 | GET | `/dashboard/claims` | User's claims | logged-in |
 | GET | `/dashboard/profile` | User profile payload | logged-in |
 | PUT | `/dashboard/profile` | Update profile | logged-in |
-| GET | `/dashboard/notifications` | User notifications | logged-in |
+| GET | `/dashboard/notifications` | User notifications, newest first. `page`, `per_page` (1-50); answers `notifications`, `unread_count`, `total`, `pages`, `has_more` (paging since 2.2.0) | logged-in |
 | PUT | `/dashboard/notifications/read` | Mark notifications as read | logged-in |
 
 Notification rows: `id` (stable, `{type}-{object id}`), `type`, `message`, `listing_id`, `date` (UTC),

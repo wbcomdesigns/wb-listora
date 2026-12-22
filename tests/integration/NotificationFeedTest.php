@@ -87,6 +87,47 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		$this->assertSame( 4, $this->feed( $this->owner, 50 )['unread_count'] );
 	}
 
+	public function test_the_pages_hold_every_event_once() {
+		// Same date, and one review with the number of a listing: only the type tells them apart.
+		$date = '2026-01-05 10:00:00';
+		for ( $i = 0; $i < 4; $i++ ) {
+			$id = $this->listing( array( 'post_date_gmt' => $date ) );
+			$this->review( $id, $this->guest, array( 'id' => $id, 'created_at' => $date ) );
+		}
+		$this->listing( array( 'post_author' => $this->guest ) );
+
+		$ids = array();
+		foreach ( array( 1 => true, 2 => true, 3 => false ) as $page => $more ) {
+			$feed = $this->call( $this->owner, 'GET', '/dashboard/notifications', array( 'per_page' => 3, 'page' => $page ) )->get_data();
+			$this->assertSame( array( 8, 8, 3, $more ), array( $feed['unread_count'], $feed['total'], $feed['pages'], $feed['has_more'] ), "Page $page" );
+			$ids = array_merge( $ids, array_column( $feed['notifications'], 'id' ) );
+		}
+		$this->assertCount( 8, $ids );
+		$this->assertCount( 8, array_unique( $ids ) );
+
+		$past = $this->call( $this->owner, 'GET', '/dashboard/notifications', array( 'per_page' => 3, 'page' => 9 ) )->get_data();
+		$this->assertSame( array( array(), 8, false ), array( $past['notifications'], $past['total'], $past['has_more'] ) );
+		$this->assertSame( 400, $this->call( $this->owner, 'GET', '/dashboard/notifications', array( 'page' => 0 ) )->get_status() );
+
+		$none = $this->feed( $this->admin );
+		$this->assertSame( array( 0, 0, 0, false ), array( $none['unread_count'], $none['total'], $none['pages'], $none['has_more'] ) );
+	}
+
+	public function test_a_later_page_costs_no_more_queries() {
+		global $wpdb;
+		for ( $i = 0; $i < 6; $i++ ) {
+			$this->listing();
+		}
+		$this->feed( $this->owner );
+		$cost = function ( int $page ) use ( $wpdb ): int {
+			wp_cache_flush_group( 'posts' );
+			$before = $wpdb->num_queries;
+			$this->call( $this->owner, 'GET', '/dashboard/notifications', array( 'per_page' => 2, 'page' => $page ) );
+			return $wpdb->num_queries - $before;
+		};
+		$this->assertSame( $cost( 1 ), $cost( 3 ) );
+	}
+
 	public function test_rows_have_an_id_and_reviews_a_review_id() {
 		$review = $this->review( $this->listing(), $this->guest );
 		$rows   = $this->feed( $this->owner )['notifications'];

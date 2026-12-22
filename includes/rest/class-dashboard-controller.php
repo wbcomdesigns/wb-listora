@@ -274,6 +274,13 @@ class Dashboard_Controller extends WP_REST_Controller {
 					'callback'            => array( $this, 'get_notifications' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
 					'args'                => array(
+						'page'     => array(
+							'type'              => 'integer',
+							'default'           => 1,
+							'minimum'           => 1,
+							'validate_callback' => 'rest_validate_request_arg',
+							'sanitize_callback' => 'absint',
+						),
 						'per_page' => array(
 							'type'              => 'integer',
 							'default'           => 20,
@@ -951,6 +958,8 @@ class Dashboard_Controller extends WP_REST_Controller {
 	/**
 	 * Get notification feed for current user: reviews, owner replies, claims and listing decisions.
 	 *
+	 * @since 2.2.0 Takes `page`, and answers with `total`, `pages` and `has_more`.
+	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
@@ -961,9 +970,12 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$read_at = (string) get_user_meta( $user_id, '_listora_notifications_read_at', true );
 		$read_at = '' !== $read_at ? $read_at : '1970-01-01 00:00:00';
 
+		$per_page = (int) $request->get_param( 'per_page' );
+		$offset   = ( (int) $request->get_param( 'page' ) - 1 ) * $per_page;
+
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin tables, no WP API; $events is prepared above
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM ( {$events} ) e ORDER BY event_at DESC, object_id DESC LIMIT %d", $request->get_param( 'per_page' ) ), ARRAY_A );
-		$unread = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM ( {$events} ) e WHERE event_at > %s", $read_at ) );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM ( {$events} ) e ORDER BY event_at DESC, object_id DESC, type LIMIT %d OFFSET %d", $per_page, $offset ), ARRAY_A );
+		$counts = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM( event_at > %s ) AS unread FROM ( {$events} ) e", $read_at ), ARRAY_A );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, false );
@@ -986,10 +998,15 @@ class Dashboard_Controller extends WP_REST_Controller {
 			$notifications[] = $item;
 		}
 
+		$total = (int) ( $counts['total'] ?? 0 );
+
 		return new WP_REST_Response(
 			array(
 				'notifications' => $notifications,
-				'unread_count'  => $unread,
+				'unread_count'  => (int) ( $counts['unread'] ?? 0 ),
+				'total'         => $total,
+				'pages'         => (int) ceil( $total / $per_page ),
+				'has_more'      => ( $offset + count( $rows ) ) < $total,
 			),
 			200
 		);

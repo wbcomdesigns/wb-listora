@@ -289,7 +289,7 @@
         ],
         "handler": "Dashboard_Controller::get_notifications",
         "permission": "logged_in_permissions",
-        "purpose": "In-app notifications"
+        "purpose": "In-app notifications: page + per_page (max 50); notifications, unread_count, total, pages, has_more"
       },
       {
         "route": "/listora/v1/dashboard/notifications/read",
