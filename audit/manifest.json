@@ -5254,9 +5254,15 @@
         "string $type",
         "array $data"
       ],
-      "where": "includes/workflow/class-suite-notifications.php:233",
-      "purpose": "Fires whenever Listora produces a user-facing notification (recipient + ready-to-display message + deep link) so external aggregators (BuddyNext) can mirror it without re-deriving Listora's display logic. Fired by Workflow\\Suite_Notifications on listing status change, review submitted, owner reply (review_reply), and claim submitted/updated. Card 9994191304.",
-      "consumed_by": []
+      "where": "includes/workflow/class-suite-notifications.php:242",
+      "purpose": "Fires whenever Listora produces a user-facing notification (recipient + ready-to-display message + deep link) so external aggregators (BuddyNext) can mirror it without re-deriving Listora's display logic. Fired by Workflow\\Suite_Notifications on listing status change, review submitted, owner reply (review_reply), and claim submitted/updated. Data carries listing_id (2.2.0) and the message is in the recipient's language. Card 9994191304.",
+      "consumed_by": [
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/notifications/class-push.php",
+          "note": "Notifications\\Push sends it to the member's phones."
+        }
+      ]
     },
     {
       "name": "wb_listora_notification_events",

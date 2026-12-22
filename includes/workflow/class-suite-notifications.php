@@ -60,19 +60,19 @@ class Suite_Notifications {
 					return;
 				}
 				/* translators: %s: listing title */
-				$message = sprintf( __( 'Your listing "%s" was approved', 'wb-listora' ), $title );
+				$message = static fn() => sprintf( __( 'Your listing "%s" was approved', 'wb-listora' ), $title );
 				$type    = 'listing_approved';
 				break;
 
 			case 'listora_rejected':
 				/* translators: %s: listing title */
-				$message = sprintf( __( 'Your listing "%s" was rejected', 'wb-listora' ), $title );
+				$message = static fn() => sprintf( __( 'Your listing "%s" was rejected', 'wb-listora' ), $title );
 				$type    = 'listing_rejected';
 				break;
 
 			case 'listora_expired':
 				/* translators: %s: listing title */
-				$message = sprintf( __( 'Your listing "%s" has expired', 'wb-listora' ), $title );
+				$message = static fn() => sprintf( __( 'Your listing "%s" has expired', 'wb-listora' ), $title );
 				$type    = 'listing_expired';
 				break;
 
@@ -80,7 +80,7 @@ class Suite_Notifications {
 				return;
 		}
 
-		$this->fire( $recipient, $type, $message, $this->listing_link( $post_id ), 0, (int) $post_id );
+		$this->fire( $recipient, $type, $message, (int) $post_id, 0, (int) $post_id );
 	}
 
 	/**
@@ -98,9 +98,9 @@ class Suite_Notifications {
 		}
 
 		/* translators: %s: listing title */
-		$message = sprintf( __( 'New review on "%s"', 'wb-listora' ), get_the_title( (int) $listing_id ) );
+		$message = static fn() => sprintf( __( 'New review on "%s"', 'wb-listora' ), get_the_title( (int) $listing_id ) );
 
-		$this->fire( $owner, 'review_received', $message, $this->listing_link( $listing_id ), (int) $reviewer, (int) $review_id );
+		$this->fire( $owner, 'review_received', $message, (int) $listing_id, (int) $reviewer, (int) $review_id );
 	}
 
 	/**
@@ -126,9 +126,9 @@ class Suite_Notifications {
 		}
 
 		/* translators: %s: listing title */
-		$message = sprintf( __( 'The owner replied to your review of "%s"', 'wb-listora' ), get_the_title( (int) $review->listing_id ) );
+		$message = static fn() => sprintf( __( 'The owner replied to your review of "%s"', 'wb-listora' ), get_the_title( (int) $review->listing_id ) );
 
-		$this->fire( $reviewer, 'review_reply', $message, $this->listing_link( $review->listing_id ) . '#review-' . (int) $review_id, $owner, (int) $review_id );
+		$this->fire( $reviewer, 'review_reply', $message, (int) $review->listing_id, $owner, (int) $review_id, '#review-' . (int) $review_id );
 	}
 
 	/**
@@ -144,9 +144,9 @@ class Suite_Notifications {
 		}
 
 		/* translators: %s: listing title */
-		$message = sprintf( __( 'Your claim for "%s" is pending review', 'wb-listora' ), get_the_title( (int) $listing_id ) );
+		$message = static fn() => sprintf( __( 'Your claim for "%s" is pending review', 'wb-listora' ), get_the_title( (int) $listing_id ) );
 
-		$this->fire( (int) $claim['user_id'], 'claim_submitted', $message, $this->listing_link( $listing_id ), 0, (int) $claim_id );
+		$this->fire( (int) $claim['user_id'], 'claim_submitted', $message, (int) $listing_id, 0, (int) $claim_id );
 	}
 
 	/**
@@ -167,13 +167,13 @@ class Suite_Notifications {
 		switch ( $new_status ) {
 			case 'approved':
 				/* translators: %s: listing title */
-				$message = sprintf( __( 'Your claim for "%s" was approved', 'wb-listora' ), $title );
+				$message = static fn() => sprintf( __( 'Your claim for "%s" was approved', 'wb-listora' ), $title );
 				$type    = 'claim_approved';
 				break;
 
 			case 'rejected':
 				/* translators: %s: listing title */
-				$message = sprintf( __( 'Your claim for "%s" was rejected', 'wb-listora' ), $title );
+				$message = static fn() => sprintf( __( 'Your claim for "%s" was rejected', 'wb-listora' ), $title );
 				$type    = 'claim_rejected';
 				break;
 
@@ -181,7 +181,7 @@ class Suite_Notifications {
 				return;
 		}
 
-		$this->fire( (int) $claim['user_id'], $type, $message, $this->listing_link( $listing_id ), 0, (int) $claim_id );
+		$this->fire( (int) $claim['user_id'], $type, $message, (int) $listing_id, 0, (int) $claim_id );
 	}
 
 	/**
@@ -199,17 +199,25 @@ class Suite_Notifications {
 	/**
 	 * Fire the canonical notification action.
 	 *
-	 * @param int    $recipient_id WP user ID of the notified member.
-	 * @param string $type         Notification type (listing_approved, review_received, claim_approved, …).
-	 * @param string $message      Ready-to-display sentence.
-	 * @param string $link         Absolute URL to the relevant Listora page.
-	 * @param int    $actor_id     User who triggered the event (0 when system/admin).
-	 * @param int    $object_id    Listing / review / claim ID the notification is about.
+	 * @param int               $recipient_id WP user ID of the notified member.
+	 * @param string            $type         Notification type (listing_approved, review_received, claim_approved, …).
+	 * @param callable(): string $message     Builds the sentence, so it is written in the recipient's language.
+	 * @param int               $listing_id   Listing the notification is about.
+	 * @param int               $actor_id     User who triggered the event (0 when system/admin).
+	 * @param int               $object_id    Listing / review / claim ID the notification is about.
+	 * @param string            $anchor       Optional place on the listing page, with its #.
 	 */
-	private function fire( $recipient_id, $type, $message, $link, $actor_id, $object_id ): void {
+	private function fire( $recipient_id, $type, callable $message, $listing_id, $actor_id, $object_id, $anchor = '' ): void {
 		$recipient_id = (int) $recipient_id;
 		if ( $recipient_id <= 0 ) {
 			return;
+		}
+
+		$link     = $this->listing_link( $listing_id ) . $anchor;
+		$switched = switch_to_user_locale( $recipient_id );
+		$sentence = $message();
+		if ( $switched ) {
+			restore_previous_locale();
 		}
 
 		/**
@@ -223,10 +231,11 @@ class Suite_Notifications {
 		 * @param int    $recipient_id WP user ID of the notified member.
 		 * @param string $type         Notification type slug.
 		 * @param array  $data         {
-		 *     @type string $message   Ready-to-display sentence.
-		 *     @type string $link      Absolute URL to the relevant Listora page.
-		 *     @type int    $actor_id  User who triggered the event (0 when system/admin).
-		 *     @type int    $object_id Listing / review / claim ID.
+		 *     @type string $message    Ready-to-display sentence, in the member's language.
+		 *     @type string $link       Absolute URL to the relevant Listora page.
+		 *     @type int    $actor_id   User who triggered the event (0 when system/admin).
+		 *     @type int    $object_id  Listing / review / claim ID.
+		 *     @type int    $listing_id Listing the notification is about. Since 2.2.0.
 		 * }
 		 */
 		do_action(
@@ -234,10 +243,11 @@ class Suite_Notifications {
 			$recipient_id,
 			$type,
 			array(
-				'message'   => $message,
-				'link'      => $link,
-				'actor_id'  => (int) $actor_id,
-				'object_id' => (int) $object_id,
+				'message'    => $sentence,
+				'link'       => $link,
+				'actor_id'   => (int) $actor_id,
+				'object_id'  => (int) $object_id,
+				'listing_id' => (int) $listing_id,
 			)
 		);
 	}

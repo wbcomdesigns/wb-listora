@@ -284,7 +284,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_email_palette` | filter | array | `includes/workflow/class-notifications.php:1829` | - |
 | `wb_listora_email_subject` | filter | mixed($subject) $subject, mixed($event) $event, mixed($vars) $vars | `includes/workflow/class-notifications.php:1625` | - |
 | `wb_listora_email_subject_{$event}` | filter | mixed $subject, mixed $event, mixed $vars, mixed $body | `includes/workflow/class-notifications.php:1636` | - |
-| `wb_listora_notification_created` | action | int $recipient_id, string $type, array $data | `includes/workflow/class-suite-notifications.php:203` | - |
+| `wb_listora_notification_created` | action | int $recipient_id, string $type, array $data | `includes/workflow/class-suite-notifications.php:242` | `wb-listora-pro` |
 | `wb_listora_notification_events` | filter | array $map | `includes/admin/class-email-templates-page.php:436` | `wb-listora-pro` |
 | `wb_listora_notification_log_enabled` | filter | bool | `includes/rest/class-settings-controller.php:326` | - |
 | `wb_listora_notification_preview` | filter | array\|null $preview, string $event_key | `includes/workflow/class-notifications.php:1456` | `wb-listora-pro` |

@@ -1192,12 +1192,14 @@ class Notifications {
 	 * Test-mode sends (context['is_test'] === true) bypass admin/user gates
 	 * so the "Send Test" button on Settings → Notifications always works.
 	 *
+	 * Public since 2.2.0: Pro's push notifications ask the same question as the emails.
+	 *
 	 * @param string              $event_key Event key (e.g. 'review_received').
 	 * @param int                 $user_id   Recipient user ID, or 0 for admin-only events.
 	 * @param array<string,mixed> $context   Optional context for the skipped hook.
 	 * @return bool True if the notification should be sent.
 	 */
-	private function should_send( $event_key, $user_id = 0, array $context = array() ) {
+	public static function should_send( $event_key, $user_id = 0, array $context = array() ) {
 		// Test-mode sends bypass gates entirely so admins can verify wiring.
 		if ( ! empty( $context['is_test'] ) ) {
 			return true;

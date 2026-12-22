@@ -56,7 +56,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - Changing one email choice through the API no longer switches the others off.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
-* Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`.
+* Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, and writes its sentence in the member's language.
 * Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.
 * Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory.
 

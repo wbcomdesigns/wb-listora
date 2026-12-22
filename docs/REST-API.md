@@ -320,6 +320,17 @@ which plugin release you are talking to, read `plugin_version` from
 | POST | `/coupons/validate` | Validate against a plan | logged-in |
 | POST | `/coupons/generate-code` | Suggest a random code | admin |
 
+### Push notifications (Pro, since 2.2.0)
+
+| Method | Path | Purpose | Auth |
+|---|---|---|---|
+| POST | `/me/push-tokens` | Add the member's own phone. Body `token`: an Expo push token | logged-in |
+| DELETE | `/me/push-tokens?token={token}` | Remove it, on sign-out | logged-in |
+
+`features.native_push` in the app config is true when these routes exist. A member has at most 5
+phones; a sixth removes the oldest. A phone belongs to the last member who added it. A push carries
+`type`, `id` (the listing) and `site`, and follows the member's email choice for that event.
+
 ### Badges
 
 | Method | Path | Purpose | Auth |
@@ -338,7 +349,7 @@ which plugin release you are talking to, read `plugin_version` from
 
 | Method | Path | Purpose | Auth |
 |---|---|---|---|
-| POST | `/listings/{id}/contact` | Deprecated in 2.0.0 (removed in 2.2.0): alias of `/listings/{id}/contact-form` | public (nonce) |
+| POST | `/listings/{id}/contact` | Deprecated in 2.0.0 (removed after the new Listora app is out): alias of `/listings/{id}/contact-form` | public (nonce) |
 
 ---
 
