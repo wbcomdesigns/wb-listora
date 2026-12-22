@@ -319,40 +319,6 @@ class Search_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Resolve the `author` filter, honouring the site's own policy.
-	 *
-	 * Only ever returns published listings (the candidate query hardcodes
-	 * `status = 'publish'`), and the member-to-listing map is already
-	 * crawlable, but a site owner may still judge the enumeration risk
-	 * differently, hence the filter escape hatch.
-	 *
-	 * @since 1.5.0
-	 *
-	 * @param int $author_id Requested author id.
-	 * @return int The id to filter on, or 0 to ignore the filter.
-	 */
-	private static function resolve_author_filter( $author_id ) {
-		$author_id = max( 0, (int) $author_id );
-
-		if ( ! $author_id ) {
-			return 0;
-		}
-
-		/**
-		 * Whether the public `author` search filter is honoured.
-		 *
-		 * Return false to have the parameter ignored, restoring pre-1.5.0
-		 * behaviour for sites that read it as member enumeration.
-		 *
-		 * @since 1.5.0
-		 *
-		 * @param bool $enabled   Whether to honour the filter.
-		 * @param int  $author_id The requested author.
-		 */
-		return apply_filters( 'wb_listora_search_author_filter_enabled', true, $author_id ) ? $author_id : 0;
-	}
-
-	/**
 	 * Build engine args from a request, with bounds validated.
 	 *
 	 * Shared by /search and /search/map-clusters so the two cannot diverge on
@@ -386,7 +352,7 @@ class Search_Controller extends WP_REST_Controller {
 			'min_rating'    => $request->get_param( 'min_rating' ),
 			'featured_only' => (bool) $request->get_param( 'featured_only' ),
 			'verified_only' => (bool) $request->get_param( 'verified_only' ),
-			'author'        => self::resolve_author_filter( (int) $request->get_param( 'author' ) ),
+			'author'        => wb_listora_resolve_author_filter( $request->get_param( 'author' ) ),
 			'open_now'      => $request->get_param( 'open_now' ),
 			'date_filter'   => $request->get_param( 'date_filter' ),
 			'date_from'     => $request->get_param( 'date_from' ),

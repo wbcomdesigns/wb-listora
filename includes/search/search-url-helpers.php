@@ -124,6 +124,70 @@ function wb_listora_search_has_filter( array $args ): bool {
 
 
 /**
+ * The author a search may be narrowed to: the page address and REST share this rule.
+ *
+ * @since 2.2.0
+ *
+ * @param mixed $author Author ID, as received.
+ * @return int 0 when it is not a number or the site switched the filter off.
+ */
+function wb_listora_resolve_author_filter( $author ): int {
+	$author_id = is_numeric( $author ) ? max( 0, (int) $author ) : 0;
+	if ( ! $author_id ) {
+		return 0;
+	}
+
+	/**
+	 * Whether the public `author` search filter is honoured.
+	 *
+	 * Return false to have it ignored, on the directory page and in REST, for
+	 * sites that read it as member enumeration.
+	 *
+	 * @since 1.5.0
+	 *
+	 * @param bool $enabled   Whether to honour the filter.
+	 * @param int  $author_id The requested author.
+	 */
+	return apply_filters( 'wb_listora_search_author_filter_enabled', true, $author_id ) ? $author_id : 0;
+}
+
+/**
+ * "By <name>" for the author filter.
+ *
+ * An unknown ID and a member without a public name read the same, so the
+ * label never tells which accounts exist.
+ *
+ * @since 2.2.0
+ *
+ * @param int $author_id Author ID.
+ * @return string
+ */
+function wb_listora_author_filter_label( int $author_id ): string {
+	$name = wb_listora_feature_enabled( 'owner_name' ) ? wb_listora_user_public_name( get_userdata( $author_id ) ) : '';
+
+	return '' === $name
+		? __( 'By one member', 'wb-listora' )
+		/* translators: %s: listing author's public name. */
+		: sprintf( __( 'By %s', 'wb-listora' ), $name );
+}
+
+/**
+ * The directory, narrowed to one member's listings.
+ *
+ * @since 2.2.0
+ *
+ * @param int $user_id Member ID.
+ * @return string '' when there is no directory page, no such member, or the site switched the author filter off.
+ */
+function wb_listora_get_author_listings_url( int $user_id ): string {
+	if ( '' === wb_listora_get_page_url( 'directory' ) || ! get_userdata( $user_id ) || ! wb_listora_resolve_author_filter( $user_id ) ) {
+		return '';
+	}
+
+	return add_query_arg( wb_listora_url_args( array( 'author' => $user_id ) ), wb_listora_get_directory_url() );
+}
+
+/**
  * A search as a person would describe it: "pizza · Restaurant · Brooklyn".
  *
  * Keyword and filters only, with IDs and slugs turned into names; paging,
@@ -158,9 +222,8 @@ function wb_listora_search_summary( array $args ): string {
 		$names( $args['features'] ?? '', 'listora_listing_feature' ),
 		$names( $args['tags'] ?? '', 'listora_listing_tag' )
 	);
-	if ( ! empty( $args['author'] ) && get_userdata( (int) $args['author'] ) ) {
-		/* translators: %s: listing author's display name. */
-		$parts[] = sprintf( __( 'By %s', 'wb-listora' ), get_the_author_meta( 'display_name', (int) $args['author'] ) );
+	if ( ! empty( $args['author'] ) ) {
+		$parts[] = wb_listora_author_filter_label( (int) $args['author'] );
 	}
 	if ( ! empty( $args['min_rating'] ) ) {
 		/* translators: %d: minimum star rating. */
@@ -376,6 +439,8 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 			'date_to'       => $text( 'date_to' ),
 			// "See all" on the Featured block links here with listora_featured=1.
 			'featured_only' => '1' === $text( 'featured' ),
+			// Prefixed name only: a bare `author` is WordPress's own archive query.
+			'author'        => wb_listora_resolve_author_filter( sanitize_text_field( wp_unslash( $_GET['listora_author'] ?? '' ) ) ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering.
 		);
 
 		$bounds = wb_listora_search_bounds_from_url();

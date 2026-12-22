@@ -1262,7 +1262,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			state.selectedType = slug;
-			state.filters = {};
+			// The old type's fields go; one member's listings stay one member's.
+			state.filters = state.filters.author ? { author: state.filters.author } : {};
 			state.currentPage = 1;
 
 			// Narrow the Features checkboxes to what this type allows. They are

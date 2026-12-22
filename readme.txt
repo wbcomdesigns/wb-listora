@@ -46,6 +46,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route.
 * New      - A reviewer sees in Notifications when the owner replies to their review.
 * New      - `/dashboard/notifications` has pages: send `page`, read `total`, `pages` and `has_more`.
+* New      - The directory can show one member's listings: `/listings/?listora_author=12`, with a "By <name>" chip that removes it.
 * New      - With BuddyNext 1.3.5, listing, review and claim updates show in the member's BuddyNext bell, with a switch for each kind, and each one names its listing so a tap can open it.
 * New      - Settings > Submissions > Require a subcategory: members must choose a subcategory when the main category has one. Off by default.
 * New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
@@ -62,6 +63,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - The Listora app's sign-in page names your site by its title, not by its address.
+* Fix      - A saved search for one member's listings no longer names a member whose name the site hides.
 * Fix      - Sorting by price, low to high, puts listings without a price last.
 * Fix      - Search suggestions no longer offer a category without listings, and offer a place whose listings are filed under the places inside it.
 * Fix      - Setup no longer leaves the map on New York when only a city or country was entered, and the checklist no longer counts New York as set up.
@@ -84,6 +86,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, `object_type` and `url`, and writes its sentence as plain text in the member's language.
 * Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.
 * Dev      - `/listings/{id}/reviews` and `/dashboard/reviews` send `photos`: a small and a large address and a description for each. In `/dashboard/reviews` it was the stored text of IDs before. New filter `wb_listora_review_photos`.
+* Dev      - `wb_listora_get_author_listings_url( $user_id )` returns the directory address for one member's listings, or an empty string. `wb_listora_search_author_filter_enabled` now switches the filter off on the page as well as in REST.
 * Dev      - New action `wb_listora_prime_listings` with the listing IDs of a page, fired before search, saved, related and grid listings are built, to load data for all of them at once.
 * Dev      - `GET /dashboard/profile` sends `notification_events`: the key and name of each email a member can switch off.
 * Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory. `wb_listora_hold_page_url` names the page where a refused member can fix it.

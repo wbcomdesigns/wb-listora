@@ -4352,7 +4352,7 @@
         "mixed($listing['id']) $listing['id']",
         "mixed($grid_block_attributes) $grid_block_attributes"
       ],
-      "where": "templates/blocks/listing-grid/grid.php:65",
+      "where": "templates/blocks/listing-grid/grid.php:75",
       "purpose": "Grid view card post-rendering",
       "consumed_by": []
     },
@@ -5900,7 +5900,7 @@
         "mixed($listing) $listing",
         "WP_Post|int $post"
       ],
-      "where": "includes/rest/class-search-controller.php:737",
+      "where": "includes/rest/class-search-controller.php:703",
       "purpose": "Adds to one listing row of /search and, since 2.2.0, of /favorites and /listings/{id}/related (wb_listora_add_listing_status() in includes/class-template-helpers.php)",
       "consumed_by": [
         {
@@ -6042,7 +6042,7 @@
         "mixed($response_data) $response_data",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-search-controller.php:519",
+      "where": "includes/rest/class-search-controller.php:485",
       "purpose": "Search results processing",
       "consumed_by": [
         {
@@ -6330,7 +6330,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:269",
+      "where": "blocks/listing-search/render.php:272",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6342,7 +6342,7 @@
         "array $args",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-search-controller.php:451",
+      "where": "includes/rest/class-search-controller.php:418",
       "purpose": "Search query modification",
       "consumed_by": [
         {
@@ -6356,7 +6356,7 @@
       "name": "wb_listora_search_author_filter_enabled",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/rest/class-search-controller.php:351",
+      "where": "includes/search/search-url-helpers.php:151",
       "purpose": "Return false to ignore the public `author` search filter, restoring the pre-1.5.0 no-op for sites that read it as member enumeration (LST-F-21).",
       "consumed_by": []
     },
@@ -6371,7 +6371,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:249",
+      "where": "blocks/listing-search/render.php:252",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6453,7 +6453,7 @@
         "array $args",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-search-controller.php:511",
+      "where": "includes/rest/class-search-controller.php:477",
       "purpose": "Search results processing",
       "consumed_by": []
     },
