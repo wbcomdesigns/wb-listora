@@ -364,26 +364,9 @@ class Listing_Data {
 			),
 			ARRAY_A
 		);
-
-		// One lookup for the page, so a reload still shows the member's own votes.
-		$voted   = array();
-		$user_id = get_current_user_id();
-		if ( $rows && $user_id ) {
-			$ids   = array_map( 'intval', array_column( $rows, 'id' ) );
-			$voted = array_flip(
-				array_map(
-					'intval',
-					$wpdb->get_col(
-						$wpdb->prepare(
-							"SELECT review_id FROM {$prefix}review_votes WHERE user_id = %d AND review_id IN ( " . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )',
-							array_merge( array( $user_id ), $ids )
-						)
-					)
-				)
-			);
-		}
 		// phpcs:enable
 
+		$voted = self::voted_review_ids( array_column( $rows, 'id' ) );
 		foreach ( $rows as &$row ) {
 			unset( $row['ip_address'] );
 			$row['user_voted'] = isset( $voted[ (int) $row['id'] ] );
@@ -391,6 +374,34 @@ class Listing_Data {
 		unset( $row );
 
 		return $rows;
+	}
+
+	/**
+	 * Which of these reviews the current user marked helpful, in one query for the page.
+	 *
+	 * @param array<int|string> $review_ids Review IDs.
+	 * @return array<int, int> Keyed by review ID; empty for a guest.
+	 */
+	public static function voted_review_ids( array $review_ids ): array {
+		$user_id = get_current_user_id();
+		if ( ! $review_ids || ! $user_id ) {
+			return array();
+		}
+
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$ids    = array_map( 'intval', $review_ids );
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, placeholders only.
+		$voted = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT review_id FROM {$prefix}review_votes WHERE user_id = %d AND review_id IN ( " . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )',
+				array_merge( array( $user_id ), $ids )
+			)
+		);
+		// phpcs:enable
+
+		return array_flip( array_map( 'intval', $voted ) );
 	}
 
 	/**

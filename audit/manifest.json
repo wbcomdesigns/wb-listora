@@ -197,7 +197,7 @@
         ],
         "handler": "Reviews_Controller::get_listing_reviews / create_review",
         "permission": "read_reviews_permissions / create_review_permissions",
-        "purpose": "List reviews, with viewer_review (the signed-in member's own review here: id, status; else null) and author_exists on each review / submit new review"
+        "purpose": "List reviews, with viewer_review (the signed-in member's own review here: id, status; else null), author_exists and user_voted (the signed-in member marked it helpful) on each review / submit new review"
       },
       {
         "route": "/listora/v1/reviews/{id}",
@@ -1764,7 +1764,7 @@
         "int $listing_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:639",
+      "where": "includes/rest/class-reviews-controller.php:644",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -1925,7 +1925,7 @@
         "int $review ? (int) $review->listing_id : null",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:877",
+      "where": "includes/rest/class-reviews-controller.php:880",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2368,7 +2368,7 @@
         "int $review_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:800",
+      "where": "includes/rest/class-reviews-controller.php:803",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2710,7 +2710,7 @@
         "int $listing_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:524",
+      "where": "includes/rest/class-reviews-controller.php:529",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -2836,7 +2836,7 @@
         "int $review_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:838",
+      "where": "includes/rest/class-reviews-controller.php:841",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3087,7 +3087,7 @@
         "int $review_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:679",
+      "where": "includes/rest/class-reviews-controller.php:684",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -5190,7 +5190,7 @@
         "mixed $row",
         "mixed $user"
       ],
-      "where": "includes/rest/class-reviews-controller.php:403",
+      "where": "includes/rest/class-reviews-controller.php:408",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -6024,7 +6024,7 @@
         "WP_REST_Request $request",
         "array $row"
       ],
-      "where": "includes/rest/class-reviews-controller.php:439",
+      "where": "includes/rest/class-reviews-controller.php:444",
       "purpose": "Review submission/management",
       "consumed_by": [
         {
@@ -6157,7 +6157,7 @@
         "int $review_id",
         "mixed($new_count) $new_count"
       ],
-      "where": "includes/rest/class-reviews-controller.php:966",
+      "where": "includes/rest/class-reviews-controller.php:969",
       "purpose": "Review helpful vote milestone",
       "consumed_by": [
         {
@@ -6204,7 +6204,7 @@
       "args_signature": [
         "int $review_id"
       ],
-      "where": "includes/rest/class-reviews-controller.php:1003",
+      "where": "includes/rest/class-reviews-controller.php:1006",
       "purpose": "Review reply submission",
       "consumed_by": [
         {
@@ -6233,7 +6233,7 @@
         "string $status",
         "int $listing_id"
       ],
-      "where": "includes/rest/class-reviews-controller.php:787",
+      "where": "includes/rest/class-reviews-controller.php:790",
       "purpose": "Fires when a review's moderation status changes (pending/approved/rejected). Lets notifications, badges, and Pro extensions react to lifecycle.",
       "consumed_by": []
     },
@@ -6249,7 +6249,7 @@
         "mixed($review_photos) $review_photos",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:630",
+      "where": "includes/rest/class-reviews-controller.php:635",
       "purpose": "Submission event lifecycle",
       "consumed_by": [
         {
@@ -7169,7 +7169,7 @@
         "int $review_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:747",
+      "where": "includes/rest/class-reviews-controller.php:752",
       "purpose": "Whether a non-moderator editing the content or rating of an approved review sends it back to pending; defaults to true unless the Reviews setting auto-approves.",
       "consumed_by": []
     },

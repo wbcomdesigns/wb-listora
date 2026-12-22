@@ -333,10 +333,15 @@ class Reviews_Controller extends WP_REST_Controller {
 		// every former-member review, reintroducing the N+1 this batch fetch
 		// exists to avoid.
 		$photos  = \WBListora\Core\Reviews_Model::photos( $rows );
+		$voted   = \WBListora\Core\Listing_Data::voted_review_ids( array_column( $rows, 'id' ) );
 		$reviews = array_map(
-			function ( $row ) use ( $request, $photos ) {
+			function ( $row ) use ( $request, $photos, $voted ) {
 				$user = wp_cache_get( (int) $row['user_id'], 'users' ) ? get_userdata( (int) $row['user_id'] ) : false;
-				return array( 'photos' => $photos[ (int) $row['id'] ] ?? array() ) + self::format_review_row( $row, $request, $user );
+				return array(
+					'photos'     => $photos[ (int) $row['id'] ] ?? array(),
+					// The viewer marked it helpful. List only: a webhook has no viewer.
+					'user_voted' => isset( $voted[ (int) $row['id'] ] ),
+				) + self::format_review_row( $row, $request, $user );
 			},
 			$rows
 		);
