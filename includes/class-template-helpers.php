@@ -2654,6 +2654,48 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_block_button_context' ) ) {
+
+	/**
+	 * What the Block button on a review needs, and the dialog it opens.
+	 *
+	 * Loads the dialog here so it is on the page exactly when the button is.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int    $user_id Member to block.
+	 * @param string $name    Their display name.
+	 * @return array{blockUserId:int,blockTitle:string,blockMessage:string}
+	 */
+	function wb_listora_block_button_context( int $user_id, string $name ): array {
+		wp_enqueue_style( 'listora-confirm' );
+		wp_enqueue_script( 'listora-confirm' );
+
+		/**
+		 * Filters what a member reads before they block someone. Plain text.
+		 *
+		 * For a plugin that makes a block reach further than Listora.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param string $message The text.
+		 * @param int    $user_id Member about to be blocked.
+		 */
+		$message = apply_filters(
+			'wb_listora_block_member_message',
+			__( 'You will not see each other\'s reviews, and you cannot contact each other. You can unblock them on your dashboard, under Profile, in Blocked Members.', 'wb-listora' ),
+			$user_id
+		);
+
+		return array(
+			'blockUserId'  => $user_id,
+			/* translators: %s: member's display name. */
+			'blockTitle'   => sprintf( __( 'Block %s?', 'wb-listora' ), $name ),
+			'blockMessage' => (string) $message,
+		);
+	}
+}
+
 if ( ! function_exists( 'wb_listora_directions_url' ) ) {
 	/**
 	 * Driving-directions URL for a coordinate pair.

@@ -3172,6 +3172,18 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_block_member_message",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "$message",
+        "$user_id"
+      ],
+      "where": "includes/class-template-helpers.php:2685",
+      "purpose": "Plain text a member reads before they block someone (2.2.0). For a plugin that makes a block reach further than Listora.",
+      "consumed_by": []
+    },
+    {
       "name": "wb_listora_blocked_members",
       "type": "filter",
       "args_count": 2,
@@ -3179,7 +3191,7 @@
         "$ids",
         "$user_id"
       ],
-      "where": "includes/core/class-member-blocks.php:71",
+      "where": "includes/core/class-member-blocks.php:72",
       "purpose": "The set of member IDs a given user has blocked.",
       "consumed_by": []
     },

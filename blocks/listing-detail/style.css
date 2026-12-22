@@ -1619,7 +1619,8 @@
  * shape as Helpful; danger tint only on hover, because a Report control that
  * is red at rest reads as an alarm on a review that has nothing wrong with it.
  */
-.listora-detail__review-report-btn {
+.listora-detail__review-report-btn,
+.listora-detail__review-block-btn {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4em;

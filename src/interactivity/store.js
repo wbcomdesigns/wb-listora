@@ -2110,6 +2110,19 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			const btn = event && event.target ? event.target.closest( 'button' ) : null;
+
+			// Never block without asking: no dialog, no block.
+			const confirmed = !! window.listoraConfirm && await window.listoraConfirm( {
+				title: ctx.blockTitle,
+				message: ctx.blockMessage,
+				confirmLabel: listoraI18n.block,
+				cancelLabel: listoraI18n.cancel,
+				tone: 'danger',
+			} );
+			if ( ! confirmed ) {
+				return;
+			}
+
 			if ( btn ) {
 				btn.disabled = true;
 			}

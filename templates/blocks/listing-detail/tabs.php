@@ -626,18 +626,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 							type="button"
 							class="listora-detail__review-block-btn"
 							data-wp-on--click="actions.blockReviewAuthor"
-							data-wp-context='
-							<?php
-							echo esc_attr(
-								wp_json_encode(
-									array(
-										'blockUserId'   => $rev_user_id,
-										'blockUserName' => $rev_name,
-									)
-								)
-							);
-							?>
-							'
+							<?php echo wp_interactivity_data_wp_context( wb_listora_block_button_context( (int) $rev_user_id, (string) $rev_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 							aria-label="
 							<?php
 							/* translators: %s: reviewer display name. */

@@ -369,6 +369,7 @@ class Assets {
 				// Blocking is symmetric and hides content in both directions, so
 				// the confirmation says what actually happened rather than a
 				// bare "Done".
+				'block'                      => __( 'Block', 'wb-listora' ),
 				'memberBlocked'              => __( 'Member blocked. You will no longer see their reviews or messages.', 'wb-listora' ),
 				'memberBlockFailed'          => __( 'Could not block this member. Please try again.', 'wb-listora' ),
 				'memberUnblocked'            => __( 'Member unblocked. Their reviews will be visible again.', 'wb-listora' ),

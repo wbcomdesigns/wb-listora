@@ -68,6 +68,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - A review waiting for approval is announced to the listing owner when it is approved, not before, and a paid listing going live is announced like its email.
 * Fix      - Notifications are marked read at the right time on sites away from UTC.
 * Fix      - Changing one email choice through the API no longer switches the others off.
+* Fix      - Block on a review asks first and says where to unblock; it used to block on the first tap.
 * Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
 * Fix      - A map view across the 180 degree line (Fiji, for example) shows the listings on both sides.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
