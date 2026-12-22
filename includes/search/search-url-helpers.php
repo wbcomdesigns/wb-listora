@@ -154,8 +154,9 @@ function wb_listora_resolve_author_filter( $author ): int {
 /**
  * "By <name>" for the author filter.
  *
- * An unknown ID and a member without a public name read the same, so the
- * label never tells which accounts exist.
+ * An unknown ID, a member without a published listing and one without a
+ * public name read the same, so walking the IDs names nobody who is not
+ * already public in the directory.
  *
  * @since 2.2.0
  *
@@ -163,7 +164,9 @@ function wb_listora_resolve_author_filter( $author ): int {
  * @return string
  */
 function wb_listora_author_filter_label( int $author_id ): string {
-	$name = wb_listora_feature_enabled( 'owner_name' ) ? wb_listora_user_public_name( get_userdata( $author_id ) ) : '';
+	$name = wb_listora_feature_enabled( 'owner_name' ) && count_user_posts( $author_id, 'listora_listing', true ) > 0
+		? wb_listora_user_public_name( get_userdata( $author_id ) )
+		: '';
 
 	return '' === $name
 		? __( 'By one member', 'wb-listora' )

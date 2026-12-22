@@ -53,10 +53,20 @@ class AuthorListingsFilterTest extends WP_UnitTestCase {
 	}
 
 	public function test_the_label_never_names_a_hidden_or_unknown_member() {
+		$listing = array(
+			'post_type'   => 'listora_listing',
+			'post_status' => 'draft',
+			'post_author' => $this->member,
+		);
+		$id = self::factory()->post->create( $listing );
+		$this->assertSame( 'By one member', wb_listora_author_filter_label( $this->member ), 'no published listing: not named' );
+
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
 		$this->assertSame( 'By Asha Rao', wb_listora_author_filter_label( $this->member ) );
 		$this->assertSame( 'By Asha Rao', wb_listora_search_summary( array( 'author' => $this->member ) ) );
 
 		$no_name = self::factory()->user->create( array( 'user_login' => 'only_login', 'display_name' => 'only_login' ) );
+		self::factory()->post->create( array( 'post_status' => 'publish', 'post_author' => $no_name ) + $listing );
 		$this->assertSame( 'By one member', wb_listora_author_filter_label( $no_name ) );
 		$this->assertSame( 'By one member', wb_listora_author_filter_label( 99999999 ) );
 
