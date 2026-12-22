@@ -336,6 +336,7 @@ final class Plugin {
 
 		// Turns a page whose feature is gone into a 404 rather than a blank 200.
 		Core\Page_Availability::init();
+		Core\Content_Wall::init();
 
 		// Drop a page mapping when its page is permanently deleted, so the option
 		// stops naming an ID that resolves to nothing.

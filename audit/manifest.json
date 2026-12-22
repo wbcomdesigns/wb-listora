@@ -7456,6 +7456,90 @@
       "where": "includes/helpers.php",
       "purpose": "Login page a guest is sent to",
       "consumed_by": []
+    },
+    {
+      "name": "wb_listora_require_login_for_content",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $required"
+      ],
+      "where": "includes/class-template-helpers.php:1120",
+      "purpose": "Whether listings need a login (private community, Pro Private / Coming Soon). Asked by wb_listora_content_walled().",
+      "consumed_by": [
+        "BuddyNext Core\\PrivateCommunity",
+        "WB Listora Pro Coming_Soon"
+      ]
+    },
+    {
+      "name": "wb_listora_content_can_access",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "bool $allowed",
+        "int $user_id"
+      ],
+      "where": "includes/class-template-helpers.php:1132",
+      "purpose": "Whether this viewer gets through the login wall.",
+      "consumed_by": [
+        "BuddyNext Core\\PrivateCommunity",
+        "WB Listora Pro Coming_Soon"
+      ]
+    },
+    {
+      "name": "wb_listora_content_wall_message",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "string $message"
+      ],
+      "where": "includes/core/class-content-wall.php:72",
+      "purpose": "What a visitor reads when the directory is not shown to them.",
+      "consumed_by": [
+        "WB Listora Pro Coming_Soon"
+      ]
+    },
+    {
+      "name": "wb_listora_content_wall_open_routes",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "string[] $open",
+        "string $route"
+      ],
+      "where": "includes/core/class-content-wall.php:294",
+      "purpose": "REST route prefixes that stay open behind the login wall.",
+      "consumed_by": [
+        "WB Listora Pro Coming_Soon"
+      ]
+    },
+    {
+      "name": "wb_listora_content_wall_hide_from_search",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $hide"
+      ],
+      "where": "includes/core/class-content-wall.php:193",
+      "purpose": "Whether site search hides listings from a visitor behind the wall.",
+      "consumed_by": [
+        "WB Listora Pro Coming_Soon"
+      ]
+    },
+    {
+      "name": "wb_listora_is_directory_page",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $is_directory"
+      ],
+      "where": "includes/core/class-content-wall.php:140",
+      "purpose": "Whether this front-end request shows the directory, so the login wall covers it.",
+      "consumed_by": [
+        "WB Listora Pro Coming_Soon",
+        "WB Listora Pro SEO_Pages",
+        "WB Listora Pro BuddyPress_Integration"
+      ]
     }
   ],
   "frontend_assets": {
@@ -8701,7 +8785,7 @@
     ]
   },
   "generated_at": "2026-09-30",
-  "hooks_fired_count": 417,
+  "hooks_fired_count": 423,
   "static_utilities": [
     {
       "class": "(global) includes/class-render-helpers.php",

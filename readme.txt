@@ -43,11 +43,13 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.
 * New      - The API sends listing fields as text ready to show, and an ordered list of what a visitor can do.
 * New      - Favorites, related listings and automations carry the listing's price as its card shows it.
+* New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.
 * Fix      - A Position Filled switch reads "Position Filled" on cards and "Yes" on the listing page, not "1".
 * Fix      - A classified listing gets a Call button from its seller's phone number.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+* Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory.
 
 = 2.1.4 - December 2026 =
 

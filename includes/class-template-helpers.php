@@ -1090,6 +1090,49 @@ if ( ! function_exists( 'wb_listora_require_logged_in' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_content_walled' ) ) {
+
+	/**
+	 * Whether the directory is hidden from this visitor.
+	 *
+	 * Public by default. BuddyNext's Private Community switch and Pro's Private
+	 * and Coming Soon modes answer the two filters. Not stored anywhere: the
+	 * answer is the visitor's, and the switch counts at once.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int|null $user_id Viewer; null for the current user, 0 for a guest.
+	 * @return bool
+	 */
+	function wb_listora_content_walled( ?int $user_id = null ): bool {
+		$user_id = $user_id ?? get_current_user_id();
+
+		/**
+		 * Filter whether listings need a login.
+		 *
+		 * Return false at a late priority to keep a public directory on a
+		 * private community.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param bool $required Default false: public.
+		 */
+		if ( ! apply_filters( 'wb_listora_require_login_for_content', false ) || user_can( $user_id, 'manage_listora_settings' ) ) {
+			return false;
+		}
+
+		/**
+		 * Filter whether a viewer gets through the login wall.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param bool $allowed Default: signed in.
+		 * @param int  $user_id Viewer, 0 for a guest.
+		 */
+		return ! apply_filters( 'wb_listora_content_can_access', $user_id > 0, $user_id );
+	}
+}
+
 if ( ! function_exists( 'wb_listora_get_member_write_block' ) ) {
 
 	/**
