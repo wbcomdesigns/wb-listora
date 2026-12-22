@@ -105,7 +105,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409 |
+| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409. Each review sends `author_exists`: `false` when the author's account was deleted or erased, so there is nobody to block |
 
 ## Search (2)
 

@@ -197,7 +197,7 @@
         ],
         "handler": "Reviews_Controller::get_listing_reviews / create_review",
         "permission": "read_reviews_permissions / create_review_permissions",
-        "purpose": "List reviews, with viewer_review (the signed-in member's own review here: id, status; else null) / submit new review"
+        "purpose": "List reviews, with viewer_review (the signed-in member's own review here: id, status; else null) and author_exists on each review / submit new review"
       },
       {
         "route": "/listora/v1/reviews/{id}",

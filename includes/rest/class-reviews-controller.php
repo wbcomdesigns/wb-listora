@@ -323,20 +323,8 @@ class Reviews_Controller extends WP_REST_Controller {
 		// The same public figures the listing page, cards and schema show.
 		$summary = \WBListora\Core\Listing_Data::get_review_distribution( $listing_id );
 
-		// Batch-load all review authors in a single query (avoids N+1 get_user_by calls).
-		$user_ids  = array_unique( array_filter( array_column( $rows, 'user_id' ) ) );
-		$users_map = array();
-		if ( ! empty( $user_ids ) ) {
-			$users = get_users(
-				array(
-					'include' => array_map( 'intval', $user_ids ),
-					'fields'  => array( 'ID', 'display_name', 'user_email' ),
-				)
-			);
-			foreach ( $users as $u ) {
-				$users_map[ (int) $u->ID ] = $u;
-			}
-		}
+		// One read for every author on the page: name, picture and profile link then find them in the cache.
+		cache_users( array_filter( array_map( 'intval', array_column( $rows, 'user_id' ) ) ) );
 
 		// Format reviews. `false` (not `null`) is passed for a row whose author
 		// isn't in the batch map — `null` means "not provided, go resolve it
@@ -346,9 +334,8 @@ class Reviews_Controller extends WP_REST_Controller {
 		// exists to avoid.
 		$photos  = \WBListora\Core\Reviews_Model::photos( $rows );
 		$reviews = array_map(
-			function ( $row ) use ( $users_map, $request, $photos ) {
-				$row_user_id = (int) $row['user_id'];
-				$user        = array_key_exists( $row_user_id, $users_map ) ? $users_map[ $row_user_id ] : false;
+			function ( $row ) use ( $request, $photos ) {
+				$user = wp_cache_get( (int) $row['user_id'], 'users' ) ? get_userdata( (int) $row['user_id'] ) : false;
 				return array( 'photos' => $photos[ (int) $row['id'] ] ?? array() ) + self::format_review_row( $row, $request, $user );
 			},
 			$rows
@@ -418,6 +405,8 @@ class Reviews_Controller extends WP_REST_Controller {
 			'id'               => (int) $row['id'],
 			'listing_id'       => (int) $row['listing_id'],
 			'user_id'          => $row_user_id,
+			// False for a deleted or erased account: it cannot be blocked. An empty picture does not say so.
+			'author_exists'    => (bool) $user,
 			'user_name'        => wb_listora_review_author_name( $row_user_id ),
 			'user_avatar'      => $user ? get_avatar_url( $row_user_id, array( 'size' => 48 ) ) : '',
 			'user_profile_url' => $user_profile_url,

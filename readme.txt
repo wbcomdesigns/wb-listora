@@ -51,6 +51,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
 * New      - `/settings/app-config` sends the reasons a listing or review can be reported for, as `report_reasons`.
 * New      - `/listings/{id}/reviews` sends `viewer_review`, the member's own review and its status, so an app can say it is waiting for approval.
+* New      - Each review in the API sends `author_exists`, so an app offers Block only for an account that is still there.
 * Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
 * Improve  - The setup wizard has a map: find your city and the country, city and map position fill themselves.
 * Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
