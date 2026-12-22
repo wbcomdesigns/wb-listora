@@ -259,6 +259,37 @@ class ReadyToShowFieldsTest extends WP_UnitTestCase {
 		$this->assertGreaterThan( 20, $count );
 	}
 
+	public function test_price_is_the_cards_own_text_or_empty() {
+		$price = fn( array $meta ) => wb_listora_get_listing_cards( array( $this->indexed( $meta ) ) );
+		$text  = static fn( array $cards ) => reset( $cards )['price'];
+		$this->assertSame( wb_listora_format_currency( 895.0 ), $text( $price( array( 'price' => 895 ) ) ) );
+		$this->assertSame( 'Free', $text( $price( array( 'price' => 0 ) ) ) );
+		$this->assertSame( '', $text( $price( array( 'format' => 'hybrid' ) ) ) );
+
+		$salary = $this->indexed( array( 'salary_min' => 140000, 'salary_max' => 185000 ) );
+		$web    = array_column( wb_listora_prepare_card_data( $salary )['card_fields'], 'display_value', 'key' );
+		$this->assertStringContainsString( ' – ', $web['salary_min'] );
+		$this->assertSame( $web['salary_min'], wb_listora_get_listing_cards( array( $salary ) )[ $salary ]['price'] );
+
+		add_filter( 'wb_listora_visible_meta', static fn( $values ) => array_diff_key( $values, array( 'salary_min' => 1, 'salary_max' => 1 ) ) );
+		$this->assertSame( '', wb_listora_get_listing_cards( array( $salary ) )[ $salary ]['price'], 'Hidden by a plan.' );
+	}
+
+	public function test_the_owners_switch_hides_the_price() {
+		$shown = static fn( bool $on ) => array( array( 'key' => 'price', 'label' => 'Price', 'type' => 'price', 'show_in_card' => true, 'show_in_detail' => $on ) );
+		$this->save_type( $shown( true ) );
+		$id = $this->indexed( array( 'price' => 895 ) );
+		$this->assertNotSame( '', wb_listora_get_listing_cards( array( $id ) )[ $id ]['price'] );
+		$this->save_type( $shown( false ) );
+		$this->assertSame( '', wb_listora_get_listing_cards( array( $id ) )[ $id ]['price'] );
+	}
+
+	private function indexed( array $meta ): int {
+		$id = $this->listing( $meta );
+		( new WBListora\Search\Search_Indexer() )->index_listing( $id );
+		return $id;
+	}
+
 	public function test_fifty_cards_cost_no_query_per_card() {
 		$ids = array();
 		for ( $i = 0; $i < 50; $i++ ) {
@@ -276,6 +307,6 @@ class ReadyToShowFieldsTest extends WP_UnitTestCase {
 			return get_num_queries() - $before;
 		};
 		$cost( $ids ); // Warm anything kept for the whole request.
-		$this->assertSame( $cost( array_slice( $ids, 0, 5 ) ), $cost( $ids ) );
+		$this->assertSame( $cost( array_slice( $ids, 0, 1 ) ), $cost( $ids ) );
 	}
 }

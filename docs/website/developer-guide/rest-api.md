@@ -111,7 +111,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search. Each listing carries `card_fields`, the website card's rows as text ready to show: `key`, `label`, `value`, `aria_label` (spoken text for a range, else empty). `/listings`, `/listings/{id}/related` and `/favorites` carry the same key |
+| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search. Each listing carries `card_fields`, the website card's rows as text ready to show: `key`, `label`, `value`, `aria_label` (spoken text for a range, else empty). `/listings`, `/listings/{id}/related` and `/favorites` carry the same key. Related and favourites also carry `price`, the listing's price as its card shows it, empty when there is none or it is hidden |
 | `GET` | `/listora/v1/search/suggest` | Public | `Search_Controller::suggest` | Autocomplete suggestions |
 
 ## Submission (3)

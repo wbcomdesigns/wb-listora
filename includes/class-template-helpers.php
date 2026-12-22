@@ -1592,6 +1592,31 @@ function wb_listora_card_fields( $type, array $meta ): array {
 }
 
 /**
+ * A listing's price as its own card shows it: "$895", "$140K – $185K", "$$$ - Upscale" or "Free".
+ *
+ * Found by kind of field, not by name: a price field, a number marked as
+ * currency, or any field whose `schema_prop` is `priceRange` (what a custom
+ * select needs to count as the price). The first one with a value wins.
+ *
+ * @since 2.2.0
+ *
+ * @param \WBListora\Core\Listing_Type $type The listing's type.
+ * @param array<string, mixed>          $meta The values this viewer may see.
+ * @return string Empty when there is no price, or it is hidden.
+ */
+function wb_listora_card_price( $type, array $meta ): string {
+	foreach ( $type->get_all_fields() as $field ) {
+		if ( 'price' === $field->get_type() || $field->get( 'currency' ) || 'priceRange' === $field->get( 'schema_prop' ) ) {
+			$shown = wb_listora_field_display( $field, $meta, $type );
+			if ( $shown && '' !== $shown['value'] ) {
+				return $shown['value'];
+			}
+		}
+	}
+	return '';
+}
+
+/**
  * One row of the listing page's field tabs, or null when there is nothing to show.
  *
  * The one rule behind the website tabs and `fields` in `/listings/{id}/detail`.
@@ -2002,6 +2027,8 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 	 * {@see wb_listora_prepare_card_data()}, which costs ~7 queries per card;
 	 * this uses one `search_index` read plus two cache primes.
 	 *
+	 * Any status is returned: pass only listings the viewer may see.
+	 *
 	 * @since 1.5.0
 	 *
 	 * @param int[] $listing_ids Listing post IDs.
@@ -2086,6 +2113,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				'is_featured'       => (bool) $index['is_featured'],
 				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::visible_address( $listing_id ) ),
 				'card_fields'       => wb_listora_api_card_fields( $listing_id ),
+				'price'             => $type_object ? wb_listora_card_price( $type_object, wb_listora_api_display_values( $listing_id ) ) : '',
 			);
 		}
 

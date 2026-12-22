@@ -168,6 +168,7 @@ class HiddenAddressTest extends WP_UnitTestCase {
 		$this->assertSame( 'Zanzport, QZ', wb_listora_get_listing_cards( array( $this->id ) )[ $this->id ]['location'] );
 		$this->save_type( false );
 		$this->assertSame( '', wb_listora_get_listing_cards( array( $this->id ) )[ $this->id ]['location'] );
+		$this->assertSame( 'Zanzport, QZ', \WBListora\Automation\Payload::listing( $this->id )['location'], "The owner's own automations keep the place." );
 	}
 
 	public function test_a_plan_limit_hides_the_place_of_its_listing() {
