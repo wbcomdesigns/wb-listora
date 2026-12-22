@@ -67,6 +67,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - Notifications are marked read at the right time on sites away from UTC.
 * Fix      - Changing one email choice through the API no longer switches the others off.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+* Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
 * Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, `object_type` and `url`, and writes its sentence as plain text in the member's language.
 * Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.

@@ -8819,6 +8819,14 @@
   "hooks_fired_count": 423,
   "static_utilities": [
     {
+      "class": "WBListora\\Core\\Photo_Cleaner",
+      "method": "clean( string $path )",
+      "returns": "true|WP_Error",
+      "where": "includes/core/class-photo-cleaner.php",
+      "purpose": "Takes the location and other hidden data out of a member's photo, in place, before WordPress stores it. Used by POST /media and Pro's POST /reviews/{id}/photos. Call it on every new member upload.",
+      "since": "2.2.0"
+    },
+    {
       "class": "(global) includes/class-render-helpers.php",
       "entry": "wb_listora_render_login_prompt( $args )",
       "purpose": "2.1.4: the one login prompt for every guest-gated page (dashboard, Add Listing, Pro Post a Need, Buy Credits). Same card, heading and width everywhere.",
