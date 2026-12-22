@@ -98,6 +98,7 @@ class Listing_Data_Eraser {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- listing-scoped custom table, prefix is constant-built.
 		foreach ( (array) $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$prefix}reviews WHERE listing_id = %d", $post_id ) ) as $review_id ) {
 			delete_option( Reviews_Model::REPORTS_OPTION_PREFIX . (int) $review_id );
+			\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', (int) $review_id );
 		}
 
 		// Review photos before their rows: photos uploaded before 2.0.0 have no
@@ -109,8 +110,9 @@ class Listing_Data_Eraser {
 
 		// Claim proof documents have no post_parent either.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- listing-scoped custom table, prefix is constant-built.
-		foreach ( (array) $wpdb->get_col( $wpdb->prepare( "SELECT proof_files FROM {$prefix}claims WHERE listing_id = %d AND proof_files IS NOT NULL", $post_id ) ) as $proof_files ) {
-			Claim_Proofs::delete_files( $proof_files );
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT id, proof_files FROM {$prefix}claims WHERE listing_id = %d", $post_id ) ) as $claim ) {
+			Claim_Proofs::delete_files( (string) $claim->proof_files );
+			\WBListora\Workflow\Suite_Notifications::announce_removed( 'claim', (int) $claim->id );
 		}
 
 		foreach ( self::DATA_TABLES as $table ) {

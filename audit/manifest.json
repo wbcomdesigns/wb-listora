@@ -5246,6 +5246,18 @@
       ]
     },
     {
+      "name": "wb_listora_community_notification_removed",
+      "type": "action",
+      "args_count": 2,
+      "args_signature": [
+        "string $object_type",
+        "int $object_id"
+      ],
+      "where": "includes/workflow/class-suite-notifications.php:328",
+      "purpose": "A listing, review or claim was permanently deleted, so a community inbox (BuddyNext) drops its rows. Fired by Suite_Notifications::announce_removed(), also for the reviews and claims that go with a deleted listing.",
+      "consumed_by": []
+    },
+    {
       "name": "wb_listora_notification_created",
       "type": "action",
       "args_count": 3,
@@ -5254,8 +5266,8 @@
         "string $type",
         "array $data"
       ],
-      "where": "includes/workflow/class-suite-notifications.php:242",
-      "purpose": "Fires whenever Listora produces a user-facing notification (recipient + ready-to-display message + deep link) so external aggregators (BuddyNext) can mirror it without re-deriving Listora's display logic. Fired by Workflow\\Suite_Notifications on listing status change, review submitted, owner reply (review_reply), and claim submitted/updated. Data carries listing_id (2.2.0) and the message is in the recipient's language. Card 9994191304.",
+      "where": "includes/workflow/class-suite-notifications.php:393",
+      "purpose": "Fires whenever Listora produces a user-facing notification (recipient + ready-to-display message + deep link) so external aggregators (BuddyNext) can mirror it without re-deriving Listora's display logic. Fired by Workflow\\Suite_Notifications on listing status change, review submitted, owner reply (review_reply), and claim submitted/updated. Data is the shared notification payload (recipient_id, type, message, url, actor_id, object_type, object_id; plus link and listing_id, 2.2.0), the message plain text in the recipient's language. The same class answers BuddyNext's wb_listora_community_notification_types and wb_listora_community_notification_visible filters. Card 9994191304.",
       "consumed_by": [
         {
           "plugin": "wb-listora-pro",
