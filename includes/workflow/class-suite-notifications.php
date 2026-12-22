@@ -387,6 +387,8 @@ class Suite_Notifications {
 		 *     @type int    $actor_id   User who triggered the event (0 when system/admin).
 		 *     @type int    $object_id  Listing / review / claim ID.
 		 *     @type int    $listing_id Listing the notification is about. Since 2.2.0.
+		 *     @type array  $context    The same listing as type, id and label (its plain title), so a
+		 *                              review or claim row can open it. Since 2.2.0.
 		 * }
 		 */
 		do_action(
@@ -403,6 +405,11 @@ class Suite_Notifications {
 				'object_type'  => strtok( $type, '_' ), // Every type starts with its object.
 				'object_id'    => (int) $object_id,
 				'listing_id'   => (int) $listing_id,
+				'context'      => array(
+					'type'  => 'listing',
+					'id'    => (int) $listing_id,
+					'label' => html_entity_decode( wp_strip_all_tags( get_post( (int) $listing_id )->post_title ?? '' ), ENT_QUOTES, 'UTF-8' ),
+				),
 			)
 		);
 	}

@@ -79,6 +79,7 @@ class CommunityNotificationTest extends WP_UnitTestCase {
 				'object_type'  => 'listing',
 				'object_id'    => $listing,
 				'listing_id'   => $listing,
+				'context'      => array( 'type' => 'listing', 'id' => $listing, 'label' => "Joe's Bar & Grill" ),
 			),
 			$this->events[0]
 		);
@@ -107,6 +108,7 @@ class CommunityNotificationTest extends WP_UnitTestCase {
 		$ids = array( 'listing' => $listing, 'review' => $review, 'claim' => $claim );
 		foreach ( $this->events as $event ) {
 			$this->assertSame( $ids[ $event['object_type'] ], $event['object_id'], $event['type'] );
+			$this->assertSame( array( 'type' => 'listing', 'id' => $listing, 'label' => 'Blue Cafe' ), $event['context'], $event['type'] );
 		}
 	}
 
