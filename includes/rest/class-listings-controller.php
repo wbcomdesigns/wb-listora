@@ -1137,6 +1137,14 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			$data['schema'] = null;
 		}
 
+		// A member's sign-in is proof enough; a guest needs the token the page prints.
+		if ( ! $card_mode && ! is_user_logged_in() ) {
+			$contact_token = \WBListora\Contact_Form::guest_token( $post_id );
+			if ( '' !== $contact_token ) {
+				$data['contact_token'] = $contact_token;
+			}
+		}
+
 		/**
 		 * Filters the single listing detail REST response data.
 		 *

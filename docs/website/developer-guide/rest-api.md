@@ -381,7 +381,7 @@ When **wb-listora-pro** is active, every route below registers under the same `l
 |---|---|---|---|
 | GET | `/analytics/overview` | `cap:manage_listora_settings` | Site-wide views / clicks / submissions over time |
 | GET | `/analytics/listing/{id}` | listing owner or admin | Per-listing analytics |
-| POST | `/analytics/track` | public | Beacon endpoint - record a view / phone-click / website-click |
+| POST | `/analytics/track` | public | Record a `view` (apps only; the website counts its own page loads), `phone_click`, `website_click`, `email_click`, `direction_click`, `favorite` or `share`. A guest sends the listing's `track_token` as `analytics_nonce` |
 
 ### Saved Searches
 

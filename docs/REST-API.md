@@ -122,7 +122,7 @@ Available filters:
 |---|---|---|---|
 | GET | `/listings` | List listings (paginated, filterable) | public |
 | GET | `/listings/{id}` | Single listing | public |
-| GET | `/listings/{id}/detail` | Enriched listing (for app detail view) | public |
+| GET | `/listings/{id}/detail` | Enriched listing (for app detail view). A guest also gets `contact_token` when the contact form is on (send it as `_wpnonce` in a JSON body to `/contact-form`) and, with Pro analytics, `track_token` (send it as `analytics_nonce` to `/analytics/track`). Both live 12 to 24 hours; on a 403 load the listing again | public |
 | GET | `/listings/{id}/related` | Related listings | public |
 | DELETE | `/listings/{id}` | Soft-delete owned listing | owner |
 | POST | `/listings/{id}/feature` | Upgrade listing to Featured. 403 `listora_feature_unavailable` when Featured upgrade cost is 0 and the caller is not listing staff | owner |

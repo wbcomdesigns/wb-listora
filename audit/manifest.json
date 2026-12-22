@@ -115,7 +115,7 @@
         ],
         "handler": "Listings_Controller::get_listing",
         "permission": "__return_true",
-        "purpose": "Single listing detail (card or full)"
+        "purpose": "Single listing detail (card or full). Full detail gives a guest contact_token (Contact_Form::guest_token) when the contact form is on; Pro adds track_token."
       },
       {
         "route": "/listora/v1/listings/{id}",
