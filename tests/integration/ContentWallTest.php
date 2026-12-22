@@ -197,6 +197,86 @@ class ContentWallTest extends WP_UnitTestCase {
 		$this->assertSame( 'status 403', $this->page( get_permalink( $this->listing ) ), 'Never the login form again.' );
 	}
 
+	/** Where WordPress's own redirects send this visitor, or 'none'. */
+	private function core_redirect( string $url ): string {
+		$this->go_to( $url );
+		$old = '';
+		$see = static function ( $to ) use ( &$old ) {
+			$old = $to;
+			return false;
+		};
+		add_filter( 'old_slug_redirect_url', $see, 99 );
+		wp_old_slug_redirect();
+		remove_filter( 'old_slug_redirect_url', $see, 99 );
+		return $old ? $old : (string) ( redirect_canonical( $url, false ) ?: 'none' );
+	}
+
+	public function test_a_guest_cannot_look_up_a_listings_name() {
+		$this->set_permalink_structure( '/%postname%/' );
+		( new \WBListora\Core\Post_Types() )->register();
+		flush_rewrite_rules( false );
+		$photo   = self::factory()->attachment->create( array( 'post_parent' => $this->listing, 'post_title' => 'Photo' ) );
+		$page    = self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'About our town' ) );
+		$address = get_permalink( $this->listing );
+		$numbers = array( "/?p={$this->listing}", "/?page_id={$this->listing}", "/?attachment_id={$this->listing}", "/?p=$photo", "/?attachment_id=$photo" );
+		$names   = array( '/harbour-ca', '/?name=harbour-ca', '/?name=harbour-cafe', '/?pagename=harbour-cafe' );
+		$this->assertSame( $address, $this->core_redirect( home_url( "/?p={$this->listing}" ) ) );
+		$this->assertSame( $address, $this->core_redirect( home_url( '/harbour-ca' ) ) );
+
+		$this->close();
+		foreach ( $numbers as $url ) {
+			$to = $this->page( home_url( $url ) );
+			$this->assertStringStartsWith( 'to ' . wp_login_url(), $to, $url );
+			$this->assertStringNotContainsString( 'harbour', $to, $url );
+		}
+		$this->assertSame( 'status 401', $this->page( home_url( "/?p={$this->listing}&feed=rss2" ) ) );
+		foreach ( $names as $url ) {
+			$this->assertSame( 'open', $this->page( home_url( $url ) ), $url );
+			$this->assertSame( 'none', $this->core_redirect( home_url( $url ) ), $url );
+		}
+		$this->assertSame( get_permalink( $page ), $this->core_redirect( home_url( '/about-our-to' ) ), 'Other pages still redirect.' );
+
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( $address, $this->core_redirect( home_url( '/harbour-ca' ) ), 'A member still gets there.' );
+	}
+
+	public function test_a_listings_photo_does_not_name_it() {
+		$photo = self::factory()->attachment->create( array( 'post_parent' => $this->listing, 'post_title' => 'Photo' ) );
+		$other = self::factory()->attachment->create( array( 'post_title' => 'Logo' ) );
+		$list  = static function () {
+			$response = rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/wp/v2/media' ) );
+			return array( wp_list_pluck( $response->get_data(), 'id' ), (int) $response->get_headers()['X-WP-Total'] );
+		};
+		$this->assertContains( $photo, $list()[0] );
+		$this->assertSame( 200, $this->status( "/wp/v2/media/$photo" ) );
+		$this->assertSame( $photo, apply_filters( 'oembed_request_post_id', $photo, '' ) );
+
+		$this->close();
+		$this->assertSame( array( array( $other ), 1 ), $list() );
+		$this->assertSame( 401, $this->status( "/wp/v2/media/$photo" ) );
+		$this->assertSame( 200, $this->status( "/wp/v2/media/$other" ) );
+		$this->assertSame( -1, apply_filters( 'oembed_request_post_id', $photo, '' ) );
+
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertContains( $photo, $list()[0] );
+		$this->assertSame( 200, $this->status( "/wp/v2/media/$photo" ) );
+	}
+
+	public function test_a_renamed_listing_sends_a_guest_to_sign_in_before_its_new_name() {
+		$this->set_permalink_structure( '/%postname%/' );
+		( new \WBListora\Core\Post_Types() )->register();
+		flush_rewrite_rules( false );
+		$old = get_permalink( $this->listing );
+		wp_update_post( array( 'ID' => $this->listing, 'post_name' => 'secret-new-name' ) );
+		$this->assertSame( get_permalink( $this->listing ), $this->core_redirect( $old ) );
+
+		$this->close();
+		$to = $this->page( $old );
+		$this->assertStringStartsWith( 'to ' . wp_login_url(), $to );
+		$this->assertStringNotContainsString( 'secret-new-name', $to );
+		$this->assertSame( 'none', $this->core_redirect( home_url( '/?name=harbour-cafe' ) ) );
+	}
+
 	public function test_an_emailed_confirmation_link_still_works() {
 		$this->close();
 		$_GET['listora-verify'] = 'token';

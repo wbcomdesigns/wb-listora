@@ -36,6 +36,7 @@ final class Content_Wall {
 	public static function init(): void {
 		// After Pro's own screens (1), before its landing pages (5) and redirect_canonical() (10).
 		add_action( 'template_redirect', array( self::class, 'guard_page' ), 2 );
+		add_filter( 'redirect_canonical', array( self::class, 'guard_canonical' ) );
 		// Late: this names the types to search. A wall that runs after it and only expects "everything" (Career Board's) would
 		// find its own type named and close the whole search page.
 		add_action( 'pre_get_posts', array( self::class, 'guard_search' ), 20 );
@@ -46,6 +47,8 @@ final class Content_Wall {
 		add_filter( 'rest_post_dispatch', array( self::class, 'rest_cache_rule' ), 10, 3 );
 		add_filter( 'rest_post_search_query', array( self::class, 'guard_query' ) );
 		add_filter( 'rest_term_search_query', array( self::class, 'guard_term_query' ) );
+		add_filter( 'rest_attachment_query', array( self::class, 'guard_media' ) );
+		add_filter( 'posts_where', array( self::class, 'without_walled_media' ), 10, 2 );
 		add_filter( 'oembed_request_post_id', array( self::class, 'guard_oembed' ) );
 		add_filter( 'wp_sitemaps_post_types', array( self::class, 'guard_sitemap' ) );
 		add_filter( 'wp_sitemaps_taxonomies', array( self::class, 'guard_sitemap' ) );
@@ -118,7 +121,9 @@ final class Content_Wall {
 	 */
 	public static function is_directory_page(): bool {
 		// The query var also catches ?post_type[]=listora_listing, which WordPress renders as the blog home.
+		// WordPress answers ?p=<number> of a listing with "not found", then redirects to its address, which holds its name.
 		$is_directory = is_singular( self::POST_TYPES )
+			|| self::is_walled_post( (int) max( get_query_var( 'p' ), get_query_var( 'page_id' ), get_query_var( 'attachment_id' ) ) )
 			|| array_intersect( array_merge( self::POST_TYPES, array( 'any' ) ), (array) get_query_var( 'post_type' ) )
 			|| is_tax( self::taxonomies() );
 
@@ -138,6 +143,30 @@ final class Content_Wall {
 		 * @param bool $is_directory Whether the login wall covers this page.
 		 */
 		return (bool) apply_filters( 'wb_listora_is_directory_page', (bool) $is_directory );
+	}
+
+	/**
+	 * Whether this is a listing or need, or a file attached to one: its address starts with the listing's.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	private static function is_walled_post( int $post_id ): bool {
+		if ( 'attachment' === get_post_type( $post_id ) ) {
+			$post_id = (int) wp_get_post_parent_id( $post_id );
+		}
+		return $post_id > 0 && in_array( get_post_type( $post_id ), self::POST_TYPES, true );
+	}
+
+	/**
+	 * Do not complete part of a listing's name into its address. The visitor gets the plain
+	 * "not found": a login page would confirm that the name exists.
+	 *
+	 * @param string|false $url Where WordPress is about to redirect.
+	 * @return string|false
+	 */
+	public static function guard_canonical( $url ) {
+		return $url && wb_listora_content_walled() && self::is_walled_post( url_to_postid( $url ) ) ? false : $url;
 	}
 
 	/**
@@ -342,7 +371,9 @@ final class Content_Wall {
 	 * @return mixed
 	 */
 	public static function guard_rest( $result, $request, $route ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassBeforeLastUsed, Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- filter signature.
-		if ( null !== $result || ! self::covers( (string) $route ) || ! wb_listora_content_walled() ) {
+		$covered = self::covers( (string) $route )
+			|| ( 0 === strpos( (string) $route, '/wp/v2/media/' ) && self::is_walled_post( (int) $request['id'] ) );
+		if ( null !== $result || ! $covered || ! wb_listora_content_walled() ) {
 			return $result;
 		}
 		return new \WP_Error( 'listora_login_required', self::message(), array( 'status' => rest_authorization_required_code() ) );
@@ -371,7 +402,36 @@ final class Content_Wall {
 	 * @return int
 	 */
 	public static function guard_oembed( $post_id ) {
-		return in_array( get_post_type( (int) $post_id ), self::POST_TYPES, true ) && wb_listora_content_walled() ? -1 : $post_id;
+		return self::is_walled_post( (int) $post_id ) && wb_listora_content_walled() ? -1 : $post_id;
+	}
+
+	/**
+	 * The media list leaves out a listing's photos: each one's link holds the listing's name.
+	 *
+	 * @param array<string, mixed> $args Media query arguments.
+	 * @return array<string, mixed>
+	 */
+	public static function guard_media( $args ) {
+		if ( wb_listora_content_walled() ) {
+			$args['listora_walled_media'] = true;
+		}
+		return $args;
+	}
+
+	/**
+	 * The SQL half of guard_media(): in the query, so the page count stays right.
+	 *
+	 * @param string    $where WHERE clause.
+	 * @param \WP_Query $query Query.
+	 * @return string
+	 */
+	public static function without_walled_media( $where, $query ) {
+		if ( ! $query->get( 'listora_walled_media' ) ) {
+			return $where;
+		}
+		global $wpdb;
+		$types = "'" . implode( "','", array_map( 'esc_sql', self::POST_TYPES ) ) . "'";
+		return $where . " AND NOT EXISTS ( SELECT 1 FROM {$wpdb->posts} listora_parent WHERE listora_parent.ID = {$wpdb->posts}.post_parent AND listora_parent.post_type IN ( {$types} ) )";
 	}
 
 	/**

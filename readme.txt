@@ -51,6 +51,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - A year field shows 2019, not 2,019, and a number field keeps its decimals: 2.5 bathrooms no longer reads 3.
 * Fix      - On phones, MediaVerse's chat button no longer covers Save on the listing page.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+* Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
 * Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory.
 
 = 2.1.4 - December 2026 =
