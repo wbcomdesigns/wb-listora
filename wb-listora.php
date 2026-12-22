@@ -785,6 +785,8 @@ function wb_listora_get_default_settings() {
 		// whose author explicitly set wizard/single-form keeps that choice.
 		'submission_form_style'          => 'wizard',
 		'max_gallery_images'             => 20,
+		// A member must file under a subcategory where the main category has one; see wb_listora_subcategory_error().
+		'require_subcategory'            => false,
 		'submission_page'                => 0,
 		'dashboard_page'                 => 0,
 		// Directory (listings archive) page. Declared here so Settings can store

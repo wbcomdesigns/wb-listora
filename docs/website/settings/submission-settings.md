@@ -42,6 +42,17 @@ add_filter( 'wb_listora_submission_layout_mode', function ( $mode ) {
 - **Max file size**: the largest image or attachment, in MB. The default is 5. Your server's `upload_max_filesize` is the real ceiling.
 - **Max gallery images**: how many gallery images one listing may carry, from 1 to 100. The default is 20.
 
+## Require a subcategory
+
+Off by default. Turn it on when members file listings under a main category such as "Food and Drink" instead of a subcategory such as "Italian".
+
+- The submission form asks for a subcategory whenever the chosen category has one the listing type allows. A category without subcategories is accepted as it is.
+- Existing listings do not change. Their owner is asked for a subcategory the next time they edit the listing in the form.
+- A draft can be saved without one. It is needed before the listing is submitted.
+- Imports and wp-admin can still use a main category.
+
+The API follows the same rule for members and answers `400 listora_subcategory_required`, naming the category.
+
 ## CAPTCHA
 
 Choose **None**, **Google reCAPTCHA v2 (checkbox)**, **Google reCAPTCHA v3** or **Cloudflare Turnstile**, then paste the **CAPTCHA site key** and **CAPTCHA secret key** from the provider. It protects the submission form and both review forms.

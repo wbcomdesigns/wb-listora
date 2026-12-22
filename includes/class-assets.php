@@ -480,6 +480,9 @@ class Assets {
 				// Submission gallery cap, enforced client-side too so picking more than
 				// N images from the media library cannot bypass it.
 				'maxGalleryImages'           => max( 1, (int) wb_listora_get_setting( 'max_gallery_images', 20 ) ),
+				// Same rule the server applies: wb_listora_subcategory_error().
+				'requireSubcategory'         => (bool) wb_listora_get_setting( 'require_subcategory', false ),
+				'jsSelectSubcategory'        => __( 'Select a subcategory', 'wb-listora' ),
 				/* translators: %d: maximum number of gallery images */
 				'galleryLimitReached'        => wb_listora_js_plural( _n_noop( 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', 'wb-listora' ) ),
 				/* translators: 1: images that can still be added, 2: images selected */

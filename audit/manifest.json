@@ -962,7 +962,7 @@
       "group": "wb_listora_settings_group",
       "type": "array",
       "default": {},
-      "controls": "Master settings array — General, Submissions, Maps, Reviews, Credits, Features, Import/Export tabs; 1.2.0: + submission_form_style sub-key (wizard|single_form) — drives listing-submission block layout via wb_listora_submission_layout_mode; 1.5.0: + default_listing_type sub-key (listing type slug pre-selected on the submission form; single site option so the \"only one default\" invariant holds by construction) — resolved via wb_listora_get_default_listing_type(), filterable via wb_listora_default_listing_type"
+      "controls": "Master settings array — General, Submissions, Maps, Reviews, Credits, Features, Import/Export tabs; 2.2.0: + require_subcategory sub-key (off by default; wb_listora_subcategory_error() enforces it on every listing write route); 1.2.0: + submission_form_style sub-key (wizard|single_form) — drives listing-submission block layout via wb_listora_submission_layout_mode; 1.5.0: + default_listing_type sub-key (listing type slug pre-selected on the submission form; single site option so the \"only one default\" invariant holds by construction) — resolved via wb_listora_get_default_listing_type(), filterable via wb_listora_default_listing_type"
     },
     {
       "key": "wb_listora_overflow_credit_cost",

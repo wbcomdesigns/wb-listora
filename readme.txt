@@ -46,6 +46,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route.
 * New      - A reviewer sees in Notifications when the owner replies to their review.
 * New      - With BuddyNext 1.3.5, listing, review and claim updates show in the member's BuddyNext bell, with a switch for each kind.
+* New      - Settings > Submissions > Require a subcategory: members must choose a subcategory when the main category has one. Off by default.
 * New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
 * Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
 * Improve  - The setup wizard has a map: find your city and the country, city and map position fill themselves.
