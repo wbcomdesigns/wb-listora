@@ -366,19 +366,21 @@ class Reviews_Controller extends WP_REST_Controller {
 
 		$response = new WP_REST_Response(
 			array(
-				'reviews'     => $reviews,
-				'summary'     => array(
+				'reviews'       => $reviews,
+				'summary'       => array(
 					'average'      => $summary['avg'],
 					'total'        => $summary['total'],
 					'distribution' => $summary['dist'],
 				),
-				'total'       => $total,
-				'pages'       => (int) ceil( $total / $per_page ),
-				'has_more'    => $has_more,
+				'total'         => $total,
+				'pages'         => (int) ceil( $total / $per_page ),
+				'has_more'      => $has_more,
 				// Cursor surfaced on every response so clients can switch
 				// modes without a separate first-page call.
-				'cursor'      => $cursor_active ? $cursor : null,
-				'next_cursor' => $next_cursor,
+				'cursor'        => $cursor_active ? $cursor : null,
+				'next_cursor'   => $next_cursor,
+				// The viewer's own review in any status: with one, the site refuses another.
+				'viewer_review' => \WBListora\Core\Listing_Data::get_user_review( $listing_id, get_current_user_id() ),
 			),
 			200
 		);

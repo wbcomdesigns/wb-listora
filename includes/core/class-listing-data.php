@@ -409,6 +409,34 @@ class Listing_Data {
 	}
 
 	/**
+	 * This member's own review of the listing, whatever its status. One per member and listing.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int $listing_id Listing ID.
+	 * @param int $user_id    User ID.
+	 * @return array{id: int, status: string}|null Null when there is none, and for a guest.
+	 */
+	public static function get_user_review( $listing_id, $user_id ): ?array {
+		if ( ! $user_id ) {
+			return null;
+		}
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$row    = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
+			$wpdb->prepare(
+				"SELECT id, status FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$listing_id,
+				$user_id
+			)
+		);
+		return $row ? array(
+			'id'     => (int) $row->id,
+			'status' => (string) $row->status,
+		) : null;
+	}
+
+	/**
 	 * Whether this user has a review on the listing awaiting moderation.
 	 *
 	 * A pending review is invisible in the list, so the form shows a notice
@@ -421,18 +449,7 @@ class Listing_Data {
 	 * @return bool
 	 */
 	public static function has_pending_review( $listing_id, $user_id ) {
-		if ( ! $user_id ) {
-			return false;
-		}
-		global $wpdb;
-		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
-			$wpdb->prepare(
-				"SELECT id FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d AND status = 'pending' LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-				$listing_id,
-				$user_id
-			)
-		);
+		return 'pending' === ( self::get_user_review( $listing_id, $user_id )['status'] ?? '' );
 	}
 
 	/**
@@ -443,19 +460,6 @@ class Listing_Data {
 	 * @return bool
 	 */
 	public static function has_user_reviewed( $listing_id, $user_id ) {
-		if ( ! $user_id ) {
-			return false;
-		}
-
-		global $wpdb;
-		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-
-		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
-			$wpdb->prepare(
-				"SELECT id FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-				$listing_id,
-				$user_id
-			)
-		);
+		return null !== self::get_user_review( $listing_id, $user_id );
 	}
 }
