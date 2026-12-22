@@ -1742,7 +1742,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 			return array();
 		}
 
-		_prime_post_caches( $listing_ids, false, true );
+		_prime_post_caches( $listing_ids, true, true ); // Terms too: the type decides which fields show.
 
 		$prefix       = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 		$placeholders = implode( ',', array_fill( 0, count( $listing_ids ), '%d' ) );
@@ -1810,7 +1810,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				'listing_type'      => $type,
 				'listing_type_name' => $type_object ? $type_object->get_name() : '',
 				'is_featured'       => (bool) $index['is_featured'],
-				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) ),
+				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::visible_address( $listing_id ) ),
 			);
 		}
 

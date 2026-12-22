@@ -163,6 +163,13 @@ class HiddenAddressTest extends WP_UnitTestCase {
 		$this->assert_place_open();
 	}
 
+	/** Related listings, favourites and single map pins all send this card. */
+	public function test_a_hidden_address_leaves_the_api_card() {
+		$this->assertSame( 'Zanzport, QZ', wb_listora_get_listing_cards( array( $this->id ) )[ $this->id ]['location'] );
+		$this->save_type( false );
+		$this->assertSame( '', wb_listora_get_listing_cards( array( $this->id ) )[ $this->id ]['location'] );
+	}
+
 	public function test_a_plan_limit_hides_the_place_of_its_listing() {
 		$plan   = 987654;
 		$limits = static fn( $e, $id ) => $plan === (int) $id ? array( 'fields' => array( 'phone' ) ) : $e;
