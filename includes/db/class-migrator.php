@@ -102,6 +102,7 @@ class Migrator {
 			'1.9.1.22' => array( __CLASS__, 'migrate_1_9_1_22' ),
 			'1.9.1.23' => array( __CLASS__, 'migrate_1_9_1_8' ), // Leads: reply, replied_at, replied_by columns (dbDelta adds them).
 			'1.9.1.24' => array( __CLASS__, 'migrate_1_9_1_24' ),
+			'1.9.1.25' => array( __CLASS__, 'migrate_1_9_1_25' ),
 		);
 	}
 
@@ -723,6 +724,36 @@ class Migrator {
 			WHERE si.listing_type = '' LIMIT 1"
 		);
 		if ( $untyped ) {
+			\WBListora\Search\Search_Indexer::schedule_full_reindex();
+		}
+	}
+
+	/**
+	 * Migration 1.9.1.25 - hidden addresses leave search and the map.
+	 *
+	 * Before 2.2.0 the index kept the address and position of listings whose
+	 * type or plan hides the address. Rebuild it in the background, only on
+	 * sites that hide one.
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_25(): void {
+		global $wpdb;
+		$hidden = false;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade; taxonomy not registered yet.
+		$terms = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", 'listora_listing_type' ) );
+		foreach ( $terms as $term_id ) {
+			$groups = get_term_meta( (int) $term_id, '_listora_field_groups', true );
+			$hidden = $hidden || ( is_array( $groups ) && ! \WBListora\Search\Search_Indexer::address_shown( $groups ) );
+		}
+		if ( ! $hidden ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade.
+			$plans = $wpdb->get_col( "SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_listora_plan_id'" );
+			foreach ( $plans as $plan_id ) {
+				$hidden = $hidden || \WBListora\Core\Entitlements::locked( \WBListora\Core\Entitlements::for_plan( (int) $plan_id ), array( 'address' ) );
+			}
+		}
+		if ( $hidden ) {
 			\WBListora\Search\Search_Indexer::schedule_full_reindex();
 		}
 	}

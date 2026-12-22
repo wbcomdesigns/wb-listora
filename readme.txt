@@ -38,6 +38,12 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
+= 2.2.0 - Unreleased =
+
+* Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+* Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.
+* Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+
 = 2.1.4 - December 2026 =
 
 Category badges on cards, one login prompt, clearer maps and pagers, and a CAPTCHA fix for drafts.

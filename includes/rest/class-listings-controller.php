@@ -945,16 +945,26 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			ARRAY_A
 		);
 
+		// A hidden address closes here at once, before the background rebuild
+		// takes the listing off the map. Editors still get what is stored.
+		$address = \WBListora\Core\Meta_Handler::visible_address( (int) $post_id, 'rest' );
+		if ( ! $address && array_filter( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'address', array() ) ) ) {
+			$geo_row = array_fill_keys( array( 'address', 'city', 'state', 'country', 'postal_code' ), '' );
+		} elseif ( ! $geo_row && wb_listora_has_place( $address['lat'] ?? null, $address['lng'] ?? null ) ) {
+			$geo_row = $address + array_fill_keys( array( 'address', 'city', 'state', 'country', 'postal_code' ), '' );
+		}
+		$has_place = $geo_row && isset( $geo_row['lat'], $geo_row['lng'] );
+
 		$data['geo'] = $geo_row
 			? array(
-				'lat'         => (float) $geo_row['lat'],
-				'lng'         => (float) $geo_row['lng'],
+				'lat'         => $has_place ? (float) $geo_row['lat'] : null,
+				'lng'         => $has_place ? (float) $geo_row['lng'] : null,
 				'address'     => $geo_row['address'],
 				'city'        => $geo_row['city'],
 				'state'       => $geo_row['state'],
 				'country'     => $geo_row['country'],
 				'postal_code' => $geo_row['postal_code'],
-				'plus_code'   => \WBListora\Core\Plus_Code::encode( (float) $geo_row['lat'], (float) $geo_row['lng'] ),
+				'plus_code'   => $has_place ? \WBListora\Core\Plus_Code::encode( (float) $geo_row['lat'], (float) $geo_row['lng'] ) : null,
 				/*
 				 * The listing's OWN timezone. Without it a client computing
 				 * "Open now" has to guess, and guesses the site's timezone —

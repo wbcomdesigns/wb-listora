@@ -75,6 +75,7 @@
 
 	// ── State ──
 	var fieldGroups = JSON.parse( builder.dataset.fieldGroups || '[]' );
+	var savedAddressShown = addressShown();
 	var fieldTypes  = JSON.parse( builder.dataset.fieldTypes || '{}' );
 	var typeSlug    = builder.dataset.typeSlug || '';
 	var isNew       = ! typeSlug;
@@ -994,7 +995,12 @@
 
 				if ( result.slug ) {
 					isDirty = false;
-					listoraToast( __( 'Type saved successfully.', 'wb-listora' ), 'success' );
+					// Hiding or showing the address changes the map through a background rebuild.
+					var mapChanges = ! isNew && savedAddressShown !== addressShown();
+					savedAddressShown = addressShown();
+					listoraToast( mapChanges
+						? __( 'Type saved. Search and the map update in the background, which can take several minutes.', 'wb-listora' )
+						: __( 'Type saved successfully.', 'wb-listora' ), 'success' );
 					if ( isNew ) {
 						// Carry the success through the redirect. The toast above
 						// is drawn and then immediately destroyed by the
@@ -1017,6 +1023,14 @@
 				listoraToast( isAbortError( err )
 					? __( 'Network is slow - please try again.', 'wb-listora' )
 					: __( 'Network error. Please try again.', 'wb-listora' ), 'error' );
+			} );
+		} );
+	}
+
+	function addressShown() {
+		return fieldGroups.some( function ( group ) {
+			return ( group.fields || [] ).some( function ( field ) {
+				return 'address' === field.key && false !== field.show_in_detail;
 			} );
 		} );
 	}

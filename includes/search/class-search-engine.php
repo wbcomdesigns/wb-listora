@@ -581,7 +581,7 @@ class Search_Engine implements Search_Engine_Interface {
 
 		// Rows without coordinates cannot be placed, and would otherwise all
 		// collapse into a single phantom cluster at (0,0).
-		$where_sql = $built['where_sql'] . ' AND s.lat IS NOT NULL AND s.lng IS NOT NULL';
+		$where_sql = $built['where_sql'] . ' AND ' . Geo_Query::has_place_sql();
 
 		// Placeholder order follows SQL text order. The two ROUND() precisions
 		// sit in the SELECT, so they bind BEFORE the WHERE params. The builder's
