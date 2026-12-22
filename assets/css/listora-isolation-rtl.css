@@ -60,4 +60,9 @@
 	body:has(.listora-detail__mobile-bar) #scrollUp {
 		bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 	}
+
+	/* MediaVerse's floating chat button took Save's taps the same way; this is its own setting for a page's bottom bar. */
+	body:has(.listora-detail__mobile-bar) {
+		--mvs-chat-offset-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+	}
 }
