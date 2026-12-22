@@ -57,11 +57,12 @@ class Member_Blocks {
 			return array();
 		}
 
-		$raw = get_user_meta( $user_id, self::META_BLOCKED, true );
-		$ids = is_array( $raw ) ? array_map( 'intval', $raw ) : array();
+		$ids = self::stored( $user_id );
 
 		/**
 		 * Filters the list of members a given member has blocked.
+		 *
+		 * For reading only: what a listener adds is hidden, never saved as the member's own block.
 		 *
 		 * @since 1.5.0
 		 *
@@ -69,6 +70,18 @@ class Member_Blocks {
 		 * @param int   $user_id The blocker.
 		 */
 		return array_values( array_unique( array_filter( (array) apply_filters( 'wb_listora_blocked_members', $ids, $user_id ) ) ) );
+	}
+
+	/**
+	 * The list as saved, without the filter. Every write starts from this one.
+	 *
+	 * @param int $user_id Blocker.
+	 * @return int[]
+	 */
+	private static function stored( int $user_id ): array {
+		$raw = get_user_meta( $user_id, self::META_BLOCKED, true );
+
+		return is_array( $raw ) ? array_map( 'intval', $raw ) : array();
 	}
 
 	/**
@@ -194,7 +207,7 @@ class Member_Blocks {
 			return new \WP_Error( 'listora_block_no_user', __( 'That member no longer exists.', 'wb-listora' ), array( 'status' => 404 ) );
 		}
 
-		$ids = self::blocked_by( $user_id );
+		$ids = self::stored( $user_id );
 
 		if ( ! in_array( $target, $ids, true ) ) {
 			$ids[] = $target;
@@ -228,7 +241,7 @@ class Member_Blocks {
 			return new \WP_Error( 'listora_invalid_block', __( 'Invalid member.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 
-		$ids  = self::blocked_by( $user_id );
+		$ids  = self::stored( $user_id );
 		$next = array_values( array_diff( $ids, array( $target ) ) );
 
 		if ( $next ) {
@@ -291,7 +304,7 @@ class Member_Blocks {
 		);
 
 		foreach ( array_map( 'intval', $holders ) as $holder ) {
-			if ( in_array( $user_id, self::blocked_by( $holder ), true ) ) {
+			if ( in_array( $user_id, self::stored( $holder ), true ) ) {
 				self::unblock( $holder, $user_id );
 			}
 		}

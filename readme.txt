@@ -67,6 +67,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - A review waiting for approval is announced to the listing owner when it is approved, not before, and a paid listing going live is announced like its email.
 * Fix      - Notifications are marked read at the right time on sites away from UTC.
 * Fix      - Changing one email choice through the API no longer switches the others off.
+* Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
 * Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.

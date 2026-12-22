@@ -46,7 +46,7 @@ wb_listora_can_contact( $a, $b );         // false when either has blocked the o
 wb_listora_is_blocked_pair( $a, $b );     // true when a block exists in either direction
 ```
 
-Filter the resolved list with `wb_listora_blocked_members` (receives the ID array and the user ID). Two actions fire on change: `wb_listora_member_blocked` and `wb_listora_member_unblocked`, both receiving the acting user and the target. Both are also published as [automation triggers](automation-triggers.md).
+Filter the resolved list with `wb_listora_blocked_members` (receives the ID array and the user ID). What you add is hidden from the member but never saved as their own block (since 2.2.0). Two actions fire on change: `wb_listora_member_blocked` and `wb_listora_member_unblocked`, both receiving the acting user and the target. Both are also published as [automation triggers](automation-triggers.md).
 
 ## Good to know
 
