@@ -124,7 +124,7 @@ $listora_review_required   = $listora_review_min_length > 0;
 			<button type="button" class="listora-btn listora-btn--text" data-wp-on--click="<?php echo esc_attr( $cancel_action ); ?>"><?php esc_html_e( 'Cancel', 'wb-listora' ); ?></button>
 		</div>
 
-		<div class="listora-reviews__form-message" hidden></div>
+		<div class="listora-reviews__form-message" role="status" hidden></div>
 	</form>
 </div>
 <?php endif; ?>
