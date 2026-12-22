@@ -214,7 +214,7 @@ Then came Gutenberg, the Interactivity API and full-site editing. Shortcodes bec
 
 WB Listora has eleven native Gutenberg blocks in Free and five more in Pro. Every block has Inspector Controls with five panels: Content, Display, Layout, Style and Advanced. Per-instance CSS scoping. Twenty standard attributes. Responsive padding and margin per breakpoint. Device visibility. apiVersion 3.
 
-There is exactly one shortcode in the entire plugin: `[listora_compare]`, used internally by the auto-generated Compare page so the URL stays stable across theme switches. That is it.
+There is exactly one shortcode in the entire plugin: `[listora_compare]`, kept so Compare pages built before the block existed still work. That is it.
 
 For block themes, this means every Listora UI is editable in the Site Editor. For classic themes, blocks still render as HTML. For headless frontends, blocks render server-side and the REST API returns the same data.
 
