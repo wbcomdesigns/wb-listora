@@ -433,8 +433,10 @@ class Reviews_Controller extends WP_REST_Controller {
 		 * @param int                  $review_id   Review ID.
 		 * @param WP_REST_Request|null $request     REST request, or null when
 		 *                                          fired outside a REST request.
+		 * @param array                $row         The stored review, so a listener need not read it
+		 *                                          again. Missing after a create or an update.
 		 */
-		return apply_filters( 'wb_listora_rest_prepare_review', $review_data, (int) $row['id'], $request );
+		return apply_filters( 'wb_listora_rest_prepare_review', $review_data, (int) $row['id'], $request, $row );
 	}
 
 	/**

@@ -59,6 +59,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Improve  - In Leads, the listing has its own line and the phone number is easy to tap.
 * Improve  - On a private community, a member who still has to confirm their email goes from a listing to that page, not to a message about the site owner.
 * Improve  - The app map gets at most 500 marks per answer, grouped by zoom level, so it stays fast on a big directory. Every listing is still counted.
+* Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - Sorting by price, low to high, puts listings without a price last.
 * Fix      - Search suggestions no longer offer a category without listings, and offer a place whose listings are filed under the places inside it.

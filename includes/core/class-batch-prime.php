@@ -69,4 +69,18 @@ class Batch_Prime {
 	public static function placeholders( int $count ): string {
 		return $count > 0 ? implode( ',', array_fill( 0, $count, '%d' ) ) : '';
 	}
+
+	/**
+	 * Load the main pictures of a page of listings, so reading one does not query.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int[] $listing_ids Listing post IDs.
+	 * @return void
+	 */
+	public static function thumbnails( array $listing_ids ): void {
+		$ids = self::ids( $listing_ids );
+		_prime_post_caches( $ids, true, true ); // The picture's ID is in the listing's meta.
+		_prime_post_caches( self::ids( array_map( 'get_post_thumbnail_id', $ids ) ), false, true );
+	}
 }

@@ -26,6 +26,13 @@ use WP_REST_Server;
 class Listings_Controller extends WP_REST_Posts_Controller {
 
 	/**
+	 * Ratings of the list being built, by listing ID. {@see self::prime_batch_caches()}
+	 *
+	 * @var array<int, array{avg_rating: float, review_count: int}>
+	 */
+	private $ratings = array();
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -216,6 +223,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			if ( ! empty( $listing_ids ) ) {
 				update_post_caches( $posts, 'listora_listing', true, true );
 				update_object_term_cache( $listing_ids, 'listora_listing' );
+				update_post_author_caches( $posts ); // The page mode gets this from WordPress.
 
 				$this->prime_batch_caches( $listing_ids );
 			}
@@ -764,6 +772,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// one COUNT(*) per row (20 queries/page at per_page=20). No-op for guests.
 		\WBListora\Core\Favorites_Cache::prime( $listing_ids );
 
+		$this->ratings = \WBListora\Core\Listing_Data::get_rating_summaries( $listing_ids );
+		\WBListora\Core\Batch_Prime::thumbnails( $listing_ids );
+
 		/** This action is documented in includes/class-template-helpers.php */
 		do_action( 'wb_listora_prime_listings', $listing_ids );
 	}
@@ -795,7 +806,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 		if ( wb_listora_listing_reviews_enabled( $post->ID ) ) {
-			$rating         = \WBListora\Core\Listing_Data::get_rating_summary( $post->ID );
+			$rating = $this->ratings[ $post->ID ] ?? \WBListora\Core\Listing_Data::get_rating_summary( $post->ID );
+			unset( $this->ratings[ $post->ID ] ); // Good for this list only: a later read must be live.
 			$data['rating'] = array(
 				'average' => $rating['avg_rating'],
 				'count'   => $rating['review_count'],
@@ -1834,9 +1846,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return array
 	 */
 	private function get_terms_for_response( $post_id, $taxonomy ) {
-		$terms = wp_get_object_terms( $post_id, $taxonomy );
+		$terms = get_the_terms( $post_id, $taxonomy ); // From the cache a list has filled for its whole page.
 
-		if ( is_wp_error( $terms ) ) {
+		if ( ! $terms || is_wp_error( $terms ) ) {
 			return array();
 		}
 

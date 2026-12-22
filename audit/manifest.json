@@ -6017,13 +6017,14 @@
     {
       "name": "wb_listora_rest_prepare_review",
       "type": "filter",
-      "args_count": 3,
+      "args_count": 4,
       "args_signature": [
         "mixed($review_data) $review_data",
         "int",
-        "WP_REST_Request $request"
+        "WP_REST_Request $request",
+        "array $row"
       ],
-      "where": "includes/rest/class-reviews-controller.php:445",
+      "where": "includes/rest/class-reviews-controller.php:439",
       "purpose": "Review submission/management",
       "consumed_by": [
         {

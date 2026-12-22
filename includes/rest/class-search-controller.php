@@ -617,6 +617,10 @@ class Search_Controller extends WP_REST_Controller {
 			}
 		}
 
+		// The page's pictures and authors at once, not per card. A made-up excerpt reads the author.
+		\WBListora\Core\Batch_Prime::thumbnails( $ids );
+		update_post_author_caches( $posts );
+
 		// Prime taxonomy term cache for all posts.
 		update_object_term_cache( $ids, 'listora_listing' );
 
