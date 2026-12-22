@@ -173,7 +173,7 @@ class App_Connect {
 	 * @since 2.2.0
 	 *
 	 * @param \WP_Error $error   Errors core found in the request.
-	 * @param array     $request The authorize request (app_name, app_id, success_url, reject_url).
+	 * @param array<string,mixed> $request The authorize request (app_name, app_id, success_url, reject_url).
 	 * @param \WP_User  $user    The member authorizing the app.
 	 * @return void
 	 */
