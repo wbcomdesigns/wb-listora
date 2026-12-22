@@ -690,10 +690,23 @@ class Reviews_Controller extends WP_REST_Controller {
 			return $check;
 		}
 
-		$content_changed = $request->has_param( 'overall_rating' ) || $request->has_param( 'title' ) || $request->has_param( 'content' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$stored = (array) $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT overall_rating, title, content, status FROM {$prefix}reviews WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$review_id
+			),
+			ARRAY_A
+		);
+
+		// Apps send every field on save, so only a value that differs from the stored one is an edit.
+		$changed = array();
+		foreach ( array( 'overall_rating', 'title', 'content' ) as $field ) {
+			$changed[ $field ] = $request->has_param( $field ) && (string) $request->get_param( $field ) !== (string) ( $stored[ $field ] ?? '' );
+		}
 
 		// An edit is new text: the same spam check as a new review.
-		if ( $request->has_param( 'title' ) || $request->has_param( 'content' ) ) {
+		if ( $changed['title'] || $changed['content'] ) {
 			$spam = \WBListora\Anti_Spam::check_member_text( 'review', (string) $request->get_param( 'title' ), (string) $request->get_param( 'content' ) );
 			if ( is_wp_error( $spam ) ) {
 				return $spam;
@@ -702,13 +715,13 @@ class Reviews_Controller extends WP_REST_Controller {
 
 		$data = array( 'updated_at' => current_time( 'mysql', true ) );
 
-		if ( $request->has_param( 'overall_rating' ) ) {
+		if ( $changed['overall_rating'] ) {
 			$data['overall_rating'] = (int) $request->get_param( 'overall_rating' );
 		}
-		if ( $request->has_param( 'title' ) ) {
+		if ( $changed['title'] ) {
 			$data['title'] = $request->get_param( 'title' );
 		}
-		if ( $request->has_param( 'content' ) ) {
+		if ( $changed['content'] ) {
 			$data['content'] = (string) $request->get_param( 'content' );
 			$valid           = $this->validate_review_content( $data['content'] );
 			if ( is_wp_error( $valid ) ) {
@@ -732,7 +745,7 @@ class Reviews_Controller extends WP_REST_Controller {
 			}
 			$data['status'] = sanitize_key( $request->get_param( 'status' ) );
 			$status_changed = true;
-		} elseif ( $content_changed && ! current_user_can( 'moderate_listora_reviews' ) ) {
+		} elseif ( in_array( true, $changed, true ) && ! current_user_can( 'moderate_listora_reviews' ) ) {
 			/*
 			 * A non-moderator's content/rating edit sends an approved review
 			 * back to pending, unless the site's Reviews settings auto-approve
@@ -742,18 +755,9 @@ class Reviews_Controller extends WP_REST_Controller {
 			$auto_approve          = is_array( $review_settings ) && ! empty( $review_settings['auto_approve'] );
 			$requires_remoderation = (bool) apply_filters( 'wb_listora_review_edit_requires_moderation', ! $auto_approve, $review_id, $request );
 
-			if ( $requires_remoderation ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-				$current_status = $wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT status FROM {$prefix}reviews WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-						$review_id
-					)
-				);
-				if ( 'approved' === $current_status ) {
-					$data['status'] = 'pending';
-					$status_changed = true;
-				}
+			if ( $requires_remoderation && 'approved' === ( $stored['status'] ?? '' ) ) {
+				$data['status'] = 'pending';
+				$status_changed = true;
 			}
 		}
 
