@@ -39,7 +39,7 @@ add_filter( 'wb_listora_submission_layout_mode', function ( $mode ) {
 
 ## Uploads
 
-- **Max file size**: the largest image or attachment, in MB. The default is 5. Your server's `upload_max_filesize` is the real ceiling.
+- **Max file size** is shown for information only. Your server sets it with `upload_max_filesize` and `post_max_size`. Ask your host to raise it if members need bigger files.
 - **Max gallery images**: how many gallery images one listing may carry, from 1 to 100. The default is 20.
 
 ## CAPTCHA
