@@ -70,7 +70,7 @@ So: Free's resolver emits exactly the free keys and never a Pro key, even though
 - **Expect**:
   - `MISSING: none` (32 keys) and `enable_guest_submission present: False` (removed in 1.6.0 with guest submission; must stay absent). `EXTRA` should be `none`: a new key means the contract grew and this list and the app must be updated together.
   - `contract_version` is the integer `1` (`Settings_Controller::APP_CONTRACT_VERSION`, `:37`); `min_app_version` is `'0.0.0'` unless the site raised the floor.
-  - `branding` keys exactly `accent_color`, `logo_url`, `login_bg_url`; `legal` keys exactly `abuse_contact_email`, `community_guidelines_url`, `privacy_policy_url`, `terms_url`.
+  - `branding` keys exactly `accent_color`, `app_name` (the site title, `Tom & Jerry` and never `Tom &amp; Jerry`), `login_bg_url`, `logo_url`; `legal` keys exactly `abuse_contact_email`, `community_guidelines_url`, `privacy_policy_url`, `terms_url`.
   - `listing_statuses` is an ordered list of `{slug, label}` (`draft`, `pending`, `publish`, ... from `Status_Manager::get_statuses()`); `currency_symbol` / `currency_position` / `decimals` agree with `wb_listora_get_currency_format()` (read both, assert equal); `near_me_radius` equals the Settings > General start value (`wb_listora_get_setting`).
   - `auth` carries `social_providers`, `twofactor`, `register`, `app_passwords_available`, `connect_url`, `connect_schemes`; `password_login` is a boolean.
   - `contact_path` is `/listings/{id}/contact-form` (the single contact route since 2.0.0; Pro's old `/contact` is deprecated).

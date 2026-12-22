@@ -61,6 +61,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Improve  - The app map gets at most 500 marks per answer, grouped by zoom level, so it stays fast on a big directory. Every listing is still counted.
 * Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+* Fix      - The Listora app's sign-in page names your site by its title, not by its address.
 * Fix      - Sorting by price, low to high, puts listings without a price last.
 * Fix      - Search suggestions no longer offer a category without listings, and offer a place whose listings are filed under the places inside it.
 * Fix      - Setup no longer leaves the map on New York when only a city or country was entered, and the checklist no longer counts New York as set up.
