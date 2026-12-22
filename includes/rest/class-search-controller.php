@@ -654,6 +654,8 @@ class Search_Controller extends WP_REST_Controller {
 				'listing_type_name' => $type ? $type->get_name() : '',
 				'featured_image'    => $this->get_image_data( get_post_thumbnail_id( $post->ID ) ),
 				'meta'              => $all_meta,
+				// The website card's rows as ready text; `meta` stays raw.
+				'card_fields'       => wb_listora_api_card_fields( (int) $post->ID ),
 				'rating'            => array(
 					'average' => (float) ( $all_meta['avg_rating'] ?? 0 ),
 					'count'   => (int) ( $all_meta['review_count'] ?? 0 ),

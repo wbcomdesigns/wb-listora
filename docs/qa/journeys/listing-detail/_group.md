@@ -70,7 +70,7 @@ Check every item on every surface where it appears; this is the MICRO_CHECKS swe
 
 **Login modal (S15)** `#listora-login-modal`: title and description set by `state.loginModalTitle|Desc` per triggering action, "Log in", "Create account" (filterable URL).
 
-**Mobile bar (S16)** `.listora-detail__mobile-bar`: only on a listing with a phone or website: "Call" (`tel:`, only with phone), "Visit" (only with website), Save.
+**Mobile bar (S16)** `.listora-detail__mobile-bar`: the first two of the type's own action (Book, Get tickets, Apply, Book appointment, Enroll), "Call" (first phone field, so a classified's seller phone counts) and "Website", then Save. No bar when there is none of them. No Apply on a filled job or after its deadline day; no Get tickets after the event ends.
 
 **Related (S17)** `section.listora-detail__related` > "Related Listings" `.listora-detail__related-grid[role=list]` of cards.
 
@@ -147,7 +147,7 @@ Browser journeys first, in page order; mixed after.
 | G-15 | Report modal: reason select defaults to the first option, Submit disables while sending and re-enables with its original label on error, the success message replaces the form body, and a second report by the same member shows "You have already reported this listing." |
 | G-16 | Claim button disappears for a claimed listing and for the owner; the sidebar "Claimed & Verified Business" badge appears only when the listing is claimed. |
 | G-17 | Related Listings shows exactly `relatedCount` cards (default 3), never the current listing, and the section is absent (heading too) when there are none. |
-| G-18 | Mobile bar at 390: "Call" and "Visit" appear only when the listing has a phone or website, each is at least 40 px tall, and the bar does not hide the footer links at the end of the page (page has bottom padding equal to the bar height). |
+| G-18 | Mobile bar at 390: at most two actions (own action, Call, Website, in that order) appear, only when the listing has them, each is at least 40 px tall, and the bar does not hide the footer links at the end of the page (page has bottom padding equal to the bar height). |
 | G-19 | The owner bar renders for the author and for every user with `edit_others_posts` (editor, admin), on published listings too, with the label "You're viewing this as the owner.": record that staff see "owner" wording on a listing they do not own. Status chip text equals the listing's real status (a published listing shows its "Published"-equivalent chip); a guest and a non-owner member never see the bar; the Feature button shows only to the owner of a non-featured listing, and a featured listing shows "Featured (permanent)" or "Featured until {site-formatted date}". |
 | G-20 | The page has exactly one `h1` (the title), tab panels use `h2` or lower in order, and every image has a non-empty alt except decorative icons marked `aria-hidden`. |
 

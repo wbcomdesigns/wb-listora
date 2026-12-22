@@ -167,6 +167,7 @@ class Favorites_Controller extends WP_REST_Controller {
 					$fav_data['listing_type_name'] = $card['listing_type_name'];
 					$fav_data['is_featured']       = $card['is_featured'];
 					$fav_data['location']          = $card['location'];
+					$fav_data['card_fields']       = $card['card_fields'];
 				}
 
 				/**

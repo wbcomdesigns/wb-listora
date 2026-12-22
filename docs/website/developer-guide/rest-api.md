@@ -51,7 +51,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | `POST` | `/listora/v1/listings/bulk` | Public | `Listings_Controller::get_bulk` | Fetch up to 50 listings by ID (offline cache) |
 | `DELETE` | `/listora/v1/listings/{id}` | `delete_listing_permissions` | `Listings_Controller::delete_listing` | Owner soft-delete |
 | `POST` | `/listora/v1/listings/{id}/deactivate` | `deactivate_listing_permissions` | `Listings_Controller::deactivate_listing` | Owner hides their listing from the directory (sets listor… |
-| `GET` | `/listora/v1/listings/{id}/detail` | Public | `Listings_Controller::get_listing` | Single listing detail (card or full). Carries `owner: { name, url }` - the public "Listed by" name. The key is ABSENT, not null, when the Show Who Listed It feature is off. List and card payloads omit it deliberately, to avoid a user lookup per row. |
+| `GET` | `/listora/v1/listings/{id}/detail` | Public | `Listings_Controller::get_listing` | Single listing detail (card or full). Carries `owner: { name, url }` - the public "Listed by" name. The key is ABSENT, not null, when the Show Who Listed It feature is off. List and card payloads omit it deliberately, to avoid a user lookup per row. `fields` lists the listing page's rows as text ready to show: `key`, `label`, `value`, `type`, `url` (links, phones, emails, files, videos; else empty) and `group` (the tab's label). `actions` lists what a visitor can do, main action first: `key`, `label`, `url`, `kind` (`external`, `phone` or `email`), and `in_person` on `tickets` and `enroll`. `meta` stays raw. |
 | `POST` | `/listora/v1/listings/{id}/feature` | `feature_listing_permissions` | `Listings_Controller::feature_listing` | Upgrade listing to Featured |
 | `GET` | `/listora/v1/listings/{id}/related` | Public | `Listings_Controller::get_related` | Related listings |
 | `POST` | `/listora/v1/listings/{id}/renew` | `renew_listing_permissions` | `Listings_Controller::renew_listing` | Renew expired listing |
@@ -111,7 +111,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search |
+| `GET` | `/listora/v1/search` | Public | `Search_Controller::search` | Filtered/geo/fulltext/facet search. Each listing carries `card_fields`, the website card's rows as text ready to show: `key`, `label`, `value`, `aria_label` (spoken text for a range, else empty). `/listings`, `/listings/{id}/related` and `/favorites` carry the same key |
 | `GET` | `/listora/v1/search/suggest` | Public | `Search_Controller::suggest` | Autocomplete suggestions |
 
 ## Submission (3)

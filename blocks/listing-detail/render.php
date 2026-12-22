@@ -1097,19 +1097,24 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	</div>
 	<?php endif; ?>
 
-	<?php // ─── Mobile Sticky Bar ─── Only for Call or Visit: a lone Save covered content and repeats the one above. ?>
-	<?php if ( $phone || $website ) : ?>
+	<?php // ─── Mobile Sticky Bar ─── The first two things to do; email stays in the Contact card. A lone Save covered content and repeats the one above. ?>
+	<?php
+	$bar_actions = array_slice(
+		array_filter(
+			wb_listora_listing_actions( (int) $post_id, $meta ),
+			static fn( $action ) => 'email' !== $action['kind']
+		),
+		0,
+		2
+	);
+	?>
+	<?php if ( $bar_actions ) : ?>
 	<div class="listora-detail__mobile-bar">
-		<?php if ( $phone ) : ?>
-		<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="listora-btn listora-btn--primary">
-			<?php esc_html_e( 'Call', 'wb-listora' ); ?>
+		<?php foreach ( $bar_actions as $index => $action ) : ?>
+		<a href="<?php echo esc_url( $action['url'] ); ?>" class="listora-btn <?php echo 0 === $index ? 'listora-btn--primary' : 'listora-btn--secondary'; ?>"<?php echo 'external' === $action['kind'] ? ' target="_blank" rel="noopener"' : ''; ?>>
+			<?php echo esc_html( $action['label'] ); ?>
 		</a>
-		<?php endif; ?>
-		<?php if ( $website ) : ?>
-		<a href="<?php echo esc_url( $website ); ?>" class="listora-btn listora-btn--secondary" target="_blank" rel="noopener">
-			<?php esc_html_e( 'Visit', 'wb-listora' ); ?>
-		</a>
-		<?php endif; ?>
+		<?php endforeach; ?>
 		<?php if ( $show_favorite ) : ?>
 		<button type="button" class="listora-btn listora-btn--secondary" data-wp-on--click="actions.toggleFavorite" data-wp-class--is-favorited="state.isFavorited" data-wp-bind--aria-pressed="state.isFavorited" data-wp-bind--aria-label="state.favoriteAriaLabel" aria-label="<?php esc_attr_e( 'Save to favorites', 'wb-listora' ); ?>">
 			<span data-wp-bind--hidden="state.isFavorited"><?php esc_html_e( 'Save', 'wb-listora' ); ?></span>

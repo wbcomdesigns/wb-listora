@@ -781,6 +781,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// Add all listora meta in a clean format.
 		$data['listora_meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post->ID, 'rest' );
+		$data['card_fields']  = wb_listora_api_card_fields( (int) $post->ID );
 
 		// Add rating from search index — only when the Reviews feature is on,
 		// so headless / mobile clients don't render ratings the admin turned off.
@@ -933,6 +934,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// is the single largest contributor to response size).
 		if ( ! $card_mode ) {
 			$data['meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post_id, 'rest' );
+			// The same as text ready to show, and what the visitor can do.
+			$data['fields']  = wb_listora_api_detail_fields( $post_id );
+			$data['actions'] = wb_listora_listing_actions( $post_id );
 		}
 
 		// --- Geo data from listora_geo table ---

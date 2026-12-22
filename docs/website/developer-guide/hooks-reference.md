@@ -517,6 +517,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_unsubscribe_url` | filter | string $url, int $user_id, string $event | `includes/rest/class-unsubscribe-controller.php:104` | - |
 | `wb_listora_upgrade_url` | filter | mixed($default) $default | `includes/class-template-helpers.php:1061` | - |
 | `wb_listora_view_recorded` | action | int $listing_id | `includes/features/class-analytics-lite.php:314` | - |
+| `wb_listora_listing_actions` | filter | array $actions, int $post_id | `includes/class-template-helpers.php:1815` | - |
 | `wb_listora_visible_meta` | filter | _(none)_ | `includes/core/class-meta-handler.php:387` | - |
 | `wb_listora_weekly_summary_due` | action | _(none)_ | `includes/workflow/class-weekly-summary.php:143` | - |
 

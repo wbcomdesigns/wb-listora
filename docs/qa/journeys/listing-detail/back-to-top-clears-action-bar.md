@@ -9,7 +9,7 @@ roles: [guest, other]
 covers: [listing-detail, theme-fit, mobile]
 prerequisites:
   - "BuddyX Pro (or BuddyX / Reign) active: the theme's back-to-top button is `#scrollUp`"
-  - "A published {listing} with a phone or website (so the bar has Call / Visit)"
+  - "A published {listing} with a phone or website (so the bar has Call / Website)"
 estimated_runtime_minutes: 5
 last_verified: 2026-10-12
 verified_against: free e4f9f093 / pro f32f87d
@@ -23,7 +23,7 @@ fails_on: "body:has(.listora-detail__mobile-bar) #scrollUp rule missing from lis
 # The theme back-to-top button does not cover the listing action bar
 
 ## Why
-Reign and BuddyX pin `#scrollUp` to the bottom corner above everything. On a phone it sat on top of the Save button in the fixed Call / Visit / Save bar (`.listora-detail__mobile-bar`) and took its taps, so members could not save a listing.
+Reign and BuddyX pin `#scrollUp` to the bottom corner above everything. On a phone it sat on top of the Save button in the fixed Call / Website / Save bar (`.listora-detail__mobile-bar`) and took its taps, so members could not save a listing.
 
 The fix lives in `assets/css/listora-isolation.css`, the one unlayered Listora stylesheet, because Listora's layered CSS loses to the theme's unlayered rule: `@media (max-width: 768px) { body:has(.listora-detail__mobile-bar) #scrollUp { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); } }`.
 
@@ -34,7 +34,7 @@ The fix lives in `assets/css/listora-isolation.css`, the one unlayered Listora s
 
 ### 1. Listing page at 390
 - **Action**: open {listing} at 390x844 as {guest}; scroll until the back-to-top button shows (`#scrollUp`; the theme injects it on scroll).
-- **Expect**: `#scrollUp` rect bottom <= `.listora-detail__mobile-bar` rect top; `document.elementFromPoint` at 10%, 50% and 90% across the bar returns its Call, Visit and Save controls (`a.listora-btn--primary` "Call", `a.listora-btn--secondary` "Visit", `button[aria-label="Save to favorites"]`), never `#scrollUp`.
+- **Expect**: `#scrollUp` rect bottom <= `.listora-detail__mobile-bar` rect top; `document.elementFromPoint` at 10%, 50% and 90% across the bar returns its Call, Website and Save controls (`a.listora-btn--primary` "Call", `a.listora-btn--secondary` "Visit", `button[aria-label="Save to favorites"]`), never `#scrollUp`.
 
 ### 2. POSITIVE CONTROL: a page without the bar
 - **Action**: home page at 390, scrolled.

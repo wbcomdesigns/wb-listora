@@ -40,8 +40,12 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 = 2.2.0 - Unreleased =
 
+* New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.
+* New      - The API sends listing fields as text ready to show, and an ordered list of what a visitor can do.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.
+* Fix      - A Position Filled switch reads "Position Filled" on cards and "Yes" on the listing page, not "1".
+* Fix      - A classified listing gets a Call button from its seller's phone number.
 * Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
 
 = 2.1.4 - December 2026 =

@@ -3267,6 +3267,18 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_listing_actions",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "array $actions",
+        "int $post_id"
+      ],
+      "where": "includes/class-template-helpers.php:1815",
+      "purpose": "What a visitor can do with a listing: website phone bar and /detail actions",
+      "consumed_by": []
+    },
+    {
       "name": "wb_listora_category_card_data",
       "type": "filter",
       "args_count": 2,
@@ -8689,7 +8701,7 @@
     ]
   },
   "generated_at": "2026-09-30",
-  "hooks_fired_count": 416,
+  "hooks_fired_count": 417,
   "static_utilities": [
     {
       "class": "(global) includes/class-render-helpers.php",
