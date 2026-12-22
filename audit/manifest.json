@@ -7518,6 +7518,19 @@
       ]
     },
     {
+      "name": "wb_listora_hold_page_url",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "string $url"
+      ],
+      "where": "includes/core/class-content-wall.php:97",
+      "purpose": "The page where a signed-in member the site refused can clear it themselves (confirm an email). Empty: they read the refusal.",
+      "consumed_by": [
+        "BuddyNext Core\\PrivateCommunity"
+      ]
+    },
+    {
       "name": "wb_listora_content_wall_open_routes",
       "type": "filter",
       "args_count": 2,

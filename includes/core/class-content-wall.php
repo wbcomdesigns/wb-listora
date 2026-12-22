@@ -61,9 +61,13 @@ final class Content_Wall {
 	 * @return string
 	 */
 	private static function message(): string {
-		$message = is_user_logged_in()
-			? __( 'Your account does not have access to this directory. Contact the site owner if you think this is a mistake.', 'wb-listora' )
-			: __( 'This directory is for members. Sign in to see it.', 'wb-listora' );
+		if ( ! is_user_logged_in() ) {
+			$message = __( 'This directory is for members. Sign in to see it.', 'wb-listora' );
+		} elseif ( '' !== self::hold_page_url() ) {
+			$message = __( 'Finish setting up your account to see this directory.', 'wb-listora' );
+		} else {
+			$message = __( 'Your account does not have access to this directory. Contact the site owner if you think this is a mistake.', 'wb-listora' );
+		}
 
 		/**
 		 * Filter what a visitor reads when the directory is not shown to them.
@@ -73,6 +77,24 @@ final class Content_Wall {
 		 * @param string $message Message.
 		 */
 		return (string) apply_filters( 'wb_listora_content_wall_message', $message );
+	}
+
+	/**
+	 * Where the signed-in member clears what keeps them out, such as an unconfirmed email. '' when nothing does.
+	 *
+	 * @return string
+	 */
+	private static function hold_page_url(): string {
+		/**
+		 * Filter the page where a member the site refused can fix it themselves.
+		 *
+		 * Asked only for a signed-in member who is refused. An address on another site is ignored.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param string $url Default '': the member is told to contact the site owner.
+		 */
+		return wp_validate_redirect( (string) apply_filters( 'wb_listora_hold_page_url', '' ), '' );
 	}
 
 	/**
@@ -86,7 +108,7 @@ final class Content_Wall {
 
 	/**
 	 * Directory pages, archives, embeds and feeds: a guest signs in and comes
-	 * back; a member the site refused is told so.
+	 * back; a member the site refused is sent to fix it when they can, else told so.
 	 *
 	 * @return void
 	 */
@@ -102,6 +124,11 @@ final class Content_Wall {
 		}
 
 		nocache_headers();
+		$hold = is_user_logged_in() && ! is_feed() && ! is_embed() ? self::hold_page_url() : '';
+		if ( '' !== $hold ) {
+			wp_safe_redirect( $hold );
+			exit;
+		}
 		if ( is_user_logged_in() || is_feed() || is_embed() ) {
 			wp_die( esc_html( self::message() ), '', array( 'response' => (int) rest_authorization_required_code() ) );
 		}

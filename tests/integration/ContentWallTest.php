@@ -37,6 +37,7 @@ class ContentWallTest extends WP_UnitTestCase {
 	public function tear_down() {
 		remove_all_filters( 'wb_listora_require_login_for_content' );
 		remove_all_filters( 'wb_listora_content_can_access' );
+		remove_all_filters( 'wb_listora_hold_page_url' );
 		wp_set_current_user( 0 );
 		parent::tear_down();
 	}
@@ -195,6 +196,37 @@ class ContentWallTest extends WP_UnitTestCase {
 		$this->assertSame( 'open', $this->page( get_permalink( $this->listing ) ) );
 		add_filter( 'wb_listora_content_can_access', '__return_false' );
 		$this->assertSame( 'status 403', $this->page( get_permalink( $this->listing ) ), 'Never the login form again.' );
+	}
+
+	public function test_a_held_member_is_sent_to_clear_the_hold() {
+		$url  = get_permalink( $this->listing );
+		$hold = home_url( '/verify/' );
+		$page = $hold;
+		add_filter(
+			'wb_listora_hold_page_url',
+			static function () use ( &$page ) {
+				return $page;
+			}
+		);
+		$message = static fn() => rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/listora/v1/search' ) )->get_data()['message'];
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( 'open', $this->page( $url ), 'A public site changes nothing.' );
+		$this->close();
+		$this->assertSame( 'open', $this->page( $url ), 'A member who gets in is not sent away.' );
+
+		add_filter( 'wb_listora_content_can_access', '__return_false' );
+		$this->assertSame( 'to ' . $hold, $this->page( $url ) );
+		$this->assertSame( 'status 403', $this->page( home_url( '/?post_type=listora_listing&feed=rss2' ) ), 'A feed reader cannot use the page.' );
+		$this->assertStringContainsString( 'Finish setting up your account', $message() );
+
+		foreach ( array( '', 'https://elsewhere.example/verify' ) as $page ) {
+			$this->assertSame( 'status 403', $this->page( $url ), $page );
+			$this->assertStringContainsString( 'Contact the site owner', $message() );
+		}
+
+		$page = $hold;
+		wp_set_current_user( 0 );
+		$this->assertStringContainsString( 'redirect_to=', $this->page( $url ), 'A guest still signs in.' );
 	}
 
 	/** Where WordPress's own redirects send this visitor, or 'none'. */

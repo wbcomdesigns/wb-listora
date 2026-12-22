@@ -464,6 +464,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_field_types` | filter | mixed($types) $types | `includes/core/class-field-registry.php:208` | - |
 | `wb_listora_follow_theme_style` | filter | _(none)_ | `includes/class-assets.php:118` | - |
 | `wb_listora_fullwidth_blocks` | filter | mixed, WP_Post\|int $post | `includes/core/class-theme-defenses.php:268` | - |
+| `wb_listora_hold_page_url` | filter | string $url | `includes/core/class-content-wall.php:97` | `BuddyNext Core\PrivateCommunity` |
 | `wb_listora_import_json_max_bytes` | filter | _(none)_ | `includes/import-export/class-background-import.php:1383` | - |
 | `wb_listora_import_location_as_place` | filter | bool $as_place, string $text, int $post_id | `includes/import-export/class-term-helper.php:279` | - |
 | `wb_listora_is_account_deactivated` | filter | _(none)_ | `includes/privacy/privacy-helpers.php:312` | - |
