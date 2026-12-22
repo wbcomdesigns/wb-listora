@@ -121,6 +121,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 	<div class="listora-dashboard__review-row" id="listora-review-<?php echo (int) $review_id; ?>" <?php echo $reply_context; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by core, attribute already escaped. ?>>
 		<div class="listora-dashboard__review-header">
 			<div class="listora-dashboard__review-meta">
+			<strong class="listora-dashboard__review-author"><?php echo esc_html( $review['user_name'] ); ?></strong>
 			<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
 			<?php
 			$listing_id  = isset( $review['listing_id'] ) ? (int) $review['listing_id'] : 0;

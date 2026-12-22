@@ -48,6 +48,8 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - With BuddyNext 1.3.5, listing, review and claim updates show in the member's BuddyNext bell, with a switch for each kind.
 * New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
 * Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
+* Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
+* Improve  - In Leads, the listing has its own line and the phone number is easy to tap.
 * Improve  - On a private community, a member who still has to confirm their email goes from a listing to that page, not to a message about the site owner.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
 * Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.

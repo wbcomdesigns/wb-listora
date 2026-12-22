@@ -203,7 +203,7 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 |---|---|---|---|
 | GET | `/dashboard/stats` | Counts + trends for the current user | logged-in |
 | GET | `/dashboard/listings` | User's listings | logged-in |
-| GET | `/dashboard/reviews` | User's reviews (written + received) | logged-in |
+| GET | `/dashboard/reviews` | User's reviews (written + received; received rows carry the reviewer's `user_name`) | logged-in |
 | GET | `/dashboard/claims` | User's claims | logged-in |
 | GET | `/dashboard/profile` | User profile payload | logged-in |
 | PUT | `/dashboard/profile` | Update profile | logged-in |
