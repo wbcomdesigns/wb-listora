@@ -709,6 +709,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		\WBListora\Core\Favorites_Cache::prime_counts( $ids );
 		\WBListora\Core\Business_Hours::prime( $ids );
 
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
+
 		$listings = array();
 		foreach ( $ids as $id ) {
 			$sub = new WP_REST_Request( 'GET' );
@@ -760,6 +763,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// The current user's favorited IDs — one query for the page instead of
 		// one COUNT(*) per row (20 queries/page at per_page=20). No-op for guests.
 		\WBListora\Core\Favorites_Cache::prime( $listing_ids );
+
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $listing_ids );
 	}
 
 	/**

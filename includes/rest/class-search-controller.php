@@ -630,6 +630,9 @@ class Search_Controller extends WP_REST_Controller {
 		// query (see the `hours` / `timezone` fields assembled below).
 		\WBListora\Core\Business_Hours::prime( $ids );
 
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
+
 		$listings = array();
 		$registry = \WBListora\Core\Listing_Type_Registry::instance();
 

@@ -1270,6 +1270,9 @@ if ( ! function_exists( 'wb_listora_prime_card_index_rows' ) ) {
 		foreach ( $map as $listing_id => $row ) {
 			wb_listora_card_index_row( (int) $listing_id, $row );
 		}
+
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
 	}
 }
 
@@ -2196,6 +2199,18 @@ if ( ! function_exists( 'wb_listora_add_listing_status' ) ) {
 		_prime_post_caches( $ids, true, true );
 		\WBListora\Core\Favorites_Cache::prime( $ids );
 		\WBListora\Core\Business_Hours::prime( $ids );
+
+		/**
+		 * Fires when a list is about to show these listings.
+		 *
+		 * Hook here to load for the whole page at once what a per-listing filter such as
+		 * `wb_listora_rest_listing_response` or `wb_listora_card_view_data` would otherwise read one by one.
+		 *
+		 * @since 2.2.0
+		 *
+		 * @param int[] $ids Listing post IDs on the page.
+		 */
+		do_action( 'wb_listora_prime_listings', $ids );
 
 		foreach ( $ids as $key => $id ) {
 			$row = array_merge(

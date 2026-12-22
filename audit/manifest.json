@@ -5870,6 +5870,29 @@
       ]
     },
     {
+      "name": "wb_listora_prime_listings",
+      "type": "action",
+      "args_count": 1,
+      "args_signature": [
+        "int[] $ids"
+      ],
+      "where": "includes/class-template-helpers.php:2213",
+      "purpose": "Fires when a list is about to show these listings (/search, /favorites, /listings, bulk, related, listing grid), so a listener loads for the whole page at once.",
+      "since": "2.2.0",
+      "consumed_by": [
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/features/class-badges.php:186",
+          "kind": "action_listener"
+        },
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/features/class-multi-criteria-reviews.php:43",
+          "kind": "action_listener"
+        }
+      ]
+    },
+    {
       "name": "wb_listora_rest_listing_response",
       "type": "filter",
       "args_count": 2,
