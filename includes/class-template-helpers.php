@@ -3383,7 +3383,7 @@ if ( ! function_exists( 'wb_listora_clean_line' ) ) {
 	 * "&lt;" first. Codes already there stay, so text the app encoded is not
 	 * encoded twice. Print it with esc_html(), also inside a textarea.
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param mixed $text Raw text; arrays and objects give ''.
 	 * @return string
@@ -3395,7 +3395,7 @@ if ( ! function_exists( 'wb_listora_clean_line' ) ) {
 	/**
 	 * Several lines of member text; see wb_listora_clean_line().
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param mixed $text Raw text; arrays and objects give ''.
 	 * @return string
@@ -3408,7 +3408,7 @@ if ( ! function_exists( 'wb_listora_clean_line' ) ) {
 	 * A listing description, cleaned for storage. Formatting WordPress allows in
 	 * a post stays; any other "<" is text and is kept as "&lt;".
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param mixed $html Raw description; arrays and objects give ''.
 	 * @return string
