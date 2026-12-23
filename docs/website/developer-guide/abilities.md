@@ -69,6 +69,8 @@ AI tools are offered every ability except those that:
 
 Other abilities can still cause the site's normal notification emails, for example when a listing is submitted or a review is approved.
 
+The business name, address and tax number printed on receipts are also settings, so `get-settings` shows them.
+
 An administrator can still run those over REST. To offer one, or hide another:
 
 ```php

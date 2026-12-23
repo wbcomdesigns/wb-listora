@@ -25,7 +25,9 @@ class SecurityReview213Test extends WP_UnitTestCase {
 	public function test_reads_that_return_member_emails_are_not_offered_to_mcp() {
 		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_public' );
 		$method->setAccessible( true );
-		$this->assertFalse( $method->invoke( null, 'get-coupon-usage', false ) );
+		foreach ( array( 'get-coupon-usage', 'get-billing-details', 'update-billing-details', 'list-need-responses', 'list-my-needs' ) as $name ) {
+			$this->assertFalse( $method->invoke( null, $name, false ), $name );
+		}
 		$this->assertFalse( $method->invoke( null, 'list-moderators', false ) );
 		$this->assertFalse( $method->invoke( null, 'list-leads', false ) );
 		$this->assertFalse( $method->invoke( null, 'get-lead', false ) );

@@ -220,7 +220,7 @@ class Abilities {
 	 */
 	private static function is_public( string $name, bool $open_world ): bool {
 		// A new webhook answers with its signing secret; the others answer with a receipt link that opens without a login.
-		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'list-webhooks', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses' );
+		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'list-webhooks', 'get-billing-details', 'update-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' );
 		$public  = ! $open_world && ! in_array( $name, $private, true );
 
 		/**
