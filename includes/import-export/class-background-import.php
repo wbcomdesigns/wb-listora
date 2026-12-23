@@ -220,6 +220,7 @@ class Background_Import {
 		$run_id = substr( md5( 'migration-' . $source ), 0, 20 );
 		$state  = self::get_state( $run_id );
 		if ( $state && ! in_array( $state['status'], array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			self::watch( $run_id ); // Its jobs are gone when the plugin was deactivated; a working run is left alone.
 			return $run_id;
 		}
 

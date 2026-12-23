@@ -86,4 +86,32 @@ class MigrationQueueTest extends WP_UnitTestCase {
 		$this->assertSame( 'queued', $ask( 'POST', '', array( 'source' => 'directorist' ) )['status'], 'A finished source can be moved again.' );
 		$this->assertSame( 404, $ask( 'GET', '/unknown' )['http'] );
 	}
+
+	public function test_a_second_start_continues_a_run_whose_jobs_are_gone() {
+		self::factory()->post->create_many( 120, array( 'post_type' => 'at_biz_dir', 'post_status' => 'publish', 'post_title' => 'QA Lost job' ) );
+		$run  = wb_listora_queue_migration_import( 'directorist', 120 );
+		$jobs = \WBListora\ImportExport\Background_Import::class;
+		$jobs::run_batch( $run );
+		$this->assertFalse( wb_listora_get_import_progress( $run )['done'] );
+
+		foreach ( array( $jobs::HOOK_BATCH, $jobs::HOOK_FINALIZE, $jobs::HOOK_WATCH ) as $hook ) { // What deactivating the plugin does.
+			as_unschedule_all_actions( $hook );
+			$this->assertFalse( as_has_scheduled_action( $hook ) );
+		}
+		$option = $jobs::STATE_PREFIX . $run;
+		update_option( $option, array( 'active_at' => 1 ) + get_option( $option ) );
+
+		$this->assertSame( $run, wb_listora_queue_migration_import( 'directorist', 120 ) );
+		$this->assertTrue( as_has_scheduled_action( $jobs::HOOK_BATCH, array( $run ) ) );
+		$this->assertTrue( as_has_scheduled_action( $jobs::HOOK_WATCH, array( $run ) ) );
+
+		for ( $i = 0; $i < 20 && ! wb_listora_get_import_progress( $run )['done']; $i++ ) {
+			$jobs::run_batch( $run );
+			if ( 'finalizing' === wb_listora_get_import_progress( $run )['status'] ) {
+				$jobs::run_finalize( $run );
+			}
+		}
+		$this->assertSame( 120, wb_listora_get_import_progress( $run )['imported'] );
+		$this->assertCount( 120, get_posts( array( 'post_type' => 'listora_listing', 'post_status' => 'any', 'title' => 'QA Lost job', 'fields' => 'ids', 'numberposts' => -1 ) ) );
+	}
 }
