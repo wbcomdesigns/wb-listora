@@ -87,6 +87,14 @@ class ListingFixes221Test extends WP_UnitTestCase {
 		$this->assertSame( 200, $this->rest( 'PUT', '/settings', array( 'captcha_secret_key' => $hidden, 'per_page' => 21 ) )->get_status() );
 		$saved = get_option( 'wb_listora_settings' );
 		$this->assertSame( array( 'real-secret', 21 ), array( $saved['captcha_secret_key'], (int) $saved['per_page'] ) );
+
+		$import = new WP_REST_Request( 'POST', '/listora/v1/settings/import' );
+		$import->set_header( 'content-type', 'application/json' );
+		$import->set_body( wp_json_encode( array( 'settings' => array( 'captcha_secret_key' => $hidden, 'per_page' => 22 ) ) ) );
+		$this->assertStringNotContainsString( 'real-secret', (string) wp_json_encode( rest_get_server()->dispatch( $import )->get_data() ) );
+		$saved = get_option( 'wb_listora_settings' );
+		$this->assertSame( array( 'real-secret', 22 ), array( $saved['captcha_secret_key'], (int) $saved['per_page'] ) );
+
 		$this->rest( 'PUT', '/settings', array( 'captcha_secret_key' => 'new-secret' ) );
 		$this->assertSame( 'new-secret', get_option( 'wb_listora_settings' )['captcha_secret_key'] );
 	}

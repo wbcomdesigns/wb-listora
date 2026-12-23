@@ -448,27 +448,45 @@ class Settings_Controller extends WP_REST_Controller {
 	public function get_all_settings( $request ) {
 		$settings = get_option( 'wb_listora_settings', array() );
 		$defaults = wb_listora_get_default_settings();
-		$settings = wp_parse_args( $settings, $defaults );
+
+		return new WP_REST_Response( self::hide_secrets( wp_parse_args( $settings, $defaults ) ), 200 );
+	}
+
+	/**
+	 * Settings as a reader may see them.
+	 *
+	 * @param array<string, mixed> $settings Settings.
+	 * @return array<string, mixed>
+	 */
+	private static function hide_secrets( array $settings ): array {
 		foreach ( self::SECRETS as $key ) {
 			if ( ! empty( $settings[ $key ] ) ) {
 				$settings[ $key ] = self::HIDDEN;
 			}
 		}
+		return $settings;
+	}
 
-		return new WP_REST_Response( $settings, 200 );
+	/**
+	 * Sent settings without the hidden keys: a hidden key means "no change", never the new key.
+	 *
+	 * @param array<string, mixed> $sent Settings from a request.
+	 * @return array<string, mixed>
+	 */
+	private static function drop_hidden( array $sent ): array {
+		foreach ( self::SECRETS as $key ) {
+			if ( self::HIDDEN === ( $sent[ $key ] ?? null ) ) {
+				unset( $sent[ $key ] );
+			}
+		}
+		return $sent;
 	}
 
 	/**
 	 * Update settings (admin).
 	 */
 	public function update_settings( $request ) {
-		$params = $request->get_params();
-		// Settings read here and sent back whole: a hidden key means "no change", never the new key.
-		foreach ( self::SECRETS as $key ) {
-			if ( self::HIDDEN === ( $params[ $key ] ?? null ) ) {
-				unset( $params[ $key ] );
-			}
-		}
+		$params = self::drop_hidden( $request->get_params() );
 
 		// Route through the ONE canonical sanitizer that the wp-admin options.php
 		// path uses. A private type-switch handling only bool/int/float and falling
@@ -909,6 +927,8 @@ class Settings_Controller extends WP_REST_Controller {
 	/**
 	 * Export settings as JSON (GET /settings/export).
 	 *
+	 * The file holds the real keys on purpose: owners use it to move a site.
+	 *
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return WP_REST_Response
 	 */
@@ -949,7 +969,7 @@ class Settings_Controller extends WP_REST_Controller {
 			);
 		}
 
-		$imported = $body['settings'];
+		$imported = self::drop_hidden( $body['settings'] );
 		$stored   = (array) get_option( 'wb_listora_settings', array() );
 
 		// A file may hold part of a group of switches; the rest of the group stays.
@@ -973,7 +993,7 @@ class Settings_Controller extends WP_REST_Controller {
 		return new WP_REST_Response(
 			array(
 				'imported' => true,
-				'settings' => $clean,
+				'settings' => self::hide_secrets( $clean ),
 			),
 			200
 		);
