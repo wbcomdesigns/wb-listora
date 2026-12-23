@@ -43,6 +43,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
 * Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 * Fix      - Removing demo content gives each listing type its own features and categories back.
+* Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
 * Fix      - The API gives a draft listing its real creation date.
 * Fix      - The profile ability for AI tools saves social links. Before, it removed them.
 * Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.

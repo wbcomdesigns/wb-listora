@@ -136,6 +136,25 @@ final class Plugin {
 	}
 
 	/**
+	 * Ask for new rewrite rules when a saved address differs from the one before it.
+	 *
+	 * On the next load: in this request the post type and taxonomies still have the old address.
+	 *
+	 * @param mixed $old   Settings before, or the option name when they are saved for the first time.
+	 * @param mixed $value Settings now.
+	 * @return void
+	 */
+	public function refresh_changed_addresses( $old, $value ) {
+		$addresses = array_flip( array( 'listing_slug', 'category_slug', 'tag_slug', 'location_slug', 'feature_slug' ) );
+		$defaults  = wb_listora_get_default_settings();
+		$before    = array_intersect_key( array_merge( $defaults, is_array( $old ) ? $old : array() ), $addresses );
+		$after     = array_intersect_key( array_merge( $defaults, (array) $value ), $addresses );
+		if ( array_diff_assoc( $after, $before ) ) {
+			set_transient( 'wb_listora_flush_rewrites_pending', 1, DAY_IN_SECONDS );
+		}
+	}
+
+	/**
 	 * Flush rewrite rules once after activation, on the next init.
 	 *
 	 * Activation sets the `wb_listora_flush_rewrites_pending` transient instead
@@ -319,6 +338,8 @@ final class Plugin {
 
 		// Deferred rewrite flush after activation; see maybe_flush_pending_rewrites().
 		add_action( 'init', array( $this, 'maybe_flush_pending_rewrites' ), 99 );
+		add_action( 'add_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
+		add_action( 'update_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
 
 		// Essential pages activation could not create (activation runs after
 		// `init`, before the page registry fills at priority 5). Priority 6 so
