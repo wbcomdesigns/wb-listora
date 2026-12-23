@@ -89,6 +89,9 @@ Listings lead with their own action, photos no longer carry their location, and 
 * Fix      - After sending a review that waits for approval, a member no longer reads "Be the first" beside it.
 * Fix      - The status labels in My Dashboard have enough contrast in light and dark.
 * Fix      - Category and tag names in the search API arrive as plain text, `Bar & Grill`.
+* Fix      - The last page of `/listings` no longer says there is another one, with `offset` or with `cursor`.
+* Fix      - Search filters no longer show a heading with nothing under it, such as Start Date & Time for events.
+* Fix      - Phone numbers keep their order on right-to-left sites.
 * Fix      - Installing Free and Pro with WP-CLI, one after the other, no longer leaves Pro switched off.
 * Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 * Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.

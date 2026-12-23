@@ -95,6 +95,26 @@ class ListQueriesTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'average' => 3.5, 'count' => 2 ), $row['rating'] );
 	}
 
+	/** @dataProvider pages */
+	public function test_has_more_is_false_on_the_last_page( array $params, bool $more ) {
+		$request = new WP_REST_Request( 'GET', '/listora/v1/listings' );
+		$request->set_query_params( $params );
+		$data = rest_do_request( $request )->get_data();
+		$this->assertSame( 20, $data['total'] );
+		$this->assertSame( $more, $data['has_more'] );
+	}
+
+	public static function pages(): array {
+		return array(
+			'page, last'      => array( array( 'per_page' => 5, 'page' => 4 ), false ),
+			'page, before'    => array( array( 'per_page' => 5, 'page' => 3 ), true ),
+			'offset, last'    => array( array( 'per_page' => 5, 'offset' => 15 ), false ),
+			'offset, before'  => array( array( 'per_page' => 5, 'offset' => 14 ), true ),
+			'cursor, exactly' => array( array( 'per_page' => 20, 'cursor' => 0 ), false ),
+			'cursor, before'  => array( array( 'per_page' => 19, 'cursor' => 0 ), true ),
+		);
+	}
+
 	public function test_search_sends_names_as_plain_text() {
 		wp_set_object_terms( $this->ids[0], 'Bar & Grill', 'listora_listing_cat' );
 		list( $rows ) = $this->page( '/search', array( 'per_page' => 20 ) );

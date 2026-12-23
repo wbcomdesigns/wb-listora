@@ -145,7 +145,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 			$per_page     = max( 1, (int) $request->get_param( 'per_page' ) );
 			$current_page = max( 1, (int) $request->get_param( 'page' ) );
-			$has_more     = $current_page < $pages;
+			// `offset` wins over `page` in WP_Query, so it decides here too.
+			$offset   = $request->get_param( 'offset' ) ?? ( $current_page - 1 ) * $per_page;
+			$has_more = (int) $offset + $per_page < $total;
 
 			// next_cursor lets clients switch from OFFSET to CURSOR mode
 			// without re-fetching the first page.
@@ -187,10 +189,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 				ORDER BY ID DESC
 				LIMIT %d",
 				$cursor_id,
-				$per_page
+				$per_page + 1 // One extra row tells whether another page follows.
 			)
 		);
-		$post_ids = array_map( 'intval', (array) $post_ids );
+		$has_more = count( $post_ids ) > $per_page;
+		$post_ids = array_map( 'intval', array_slice( (array) $post_ids, 0, $per_page ) );
 
 		// Total uses the same authorless filter — it's a coarse counter
 		// for "how many published listings exist". Cached per request.
@@ -236,7 +239,6 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			}
 		}
 
-		$has_more    = count( $post_ids ) >= $per_page;
 		$next_cursor = $has_more && ! empty( $post_ids ) ? (int) end( $post_ids ) : null;
 
 		$response = new WP_REST_Response(

@@ -349,7 +349,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 				<dt><?php echo esc_html( $row['label'] ); ?></dt>
 				<dd>
 					<?php if ( '' !== $row['url'] ) : ?>
-					<a href="<?php echo esc_url( $row['url'] ); ?>"<?php echo in_array( $row['type'], array( 'url', 'video' ), true ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $row['value'] ); ?></a>
+					<a href="<?php echo esc_url( $row['url'] ); ?>"<?php echo in_array( $row['type'], array( 'url', 'video' ), true ) ? ' target="_blank" rel="noopener"' : ''; ?><?php echo 'phone' === $row['type'] ? ' dir="ltr"' : ''; ?>><?php echo esc_html( $row['value'] ); ?></a>
 					<?php elseif ( 'textarea' === $row['type'] ) : ?>
 						<?php echo wp_kses_post( wpautop( esc_html( $row['value'] ) ) ); ?>
 					<?php else : ?>
