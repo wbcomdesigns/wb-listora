@@ -434,7 +434,12 @@
 		if ( box ) {
 			box.hidden = false;
 			box.classList.remove( 'is-done', 'is-failed' );
+			setProgressLabel( box, t( 'importRunning', 'Importing listings in the background…' ) );
 		}
+		// What an earlier import on this page left.
+		document.querySelectorAll( '#listora-csv-import-card .listora-import-progress__log, #listora-csv-import-card .listora-import-progress__as-link, #listora-csv-import-card .listora-import-progress__view-link' ).forEach( function ( old ) {
+			old.remove();
+		} );
 
 		var path         = '/listora/v1/import/progress/' + encodeURIComponent( runId );
 		var tries        = 0;
@@ -507,9 +512,17 @@
 		}
 	}
 
+	function setProgressLabel( box, text ) {
+		var label = box.querySelector( '.listora-import-progress__text' );
+		if ( label ) {
+			label.textContent = text;
+		}
+	}
+
 	function finishImport( box, p, importBtn, status ) {
 		var failed = p.status === 'failed';
 		if ( box ) {
+			setProgressLabel( box, failed ? t( 'importFailed', 'Import failed.' ) : t( 'importFinished', 'Import finished.' ) );
 			box.classList.add( failed ? 'is-failed' : 'is-done' );
 			if ( ! failed ) {
 				updateProgressWidget( box, { percent: 100, imported: p.imported } );

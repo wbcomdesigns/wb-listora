@@ -68,7 +68,7 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 
 	public function test_a_failed_run_leaves_no_source_file_in_uploads() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		$dir    = wp_upload_dir()['basedir'] . '/wb-listora-import/*';
+		$dir    = wp_upload_dir()['basedir'] . '/wb-listora-import/src-*';
 		$before = (array) glob( $dir );
 		$file   = wp_tempnam( 'listora-import.csv' );
 		file_put_contents( $file, "title\nQA Gone\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -190,7 +190,52 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		}
 		$progress = wb_listora_get_import_progress( $run_id );
 		$this->assertSame( 'failed', $progress['status'] );
-		$this->assertStringContainsString( '3 attempts', end( $progress['messages'] ) );
+		$this->assertStringContainsString( 'at row 1.', end( $progress['messages'] ) );
+		$this->assertStringNotContainsString( 'remove', end( $progress['messages'] ), 'Nothing is done yet.' );
+	}
+
+	public function test_the_message_names_the_exact_row_also_after_skipped_rows() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$file = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, "title,description\nQA Exact,a\n,no title\nQA Exact,a\nQA Killer,b\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, '', array( 'title', 'description' ), 4 );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+
+		// The process dies while row 4 is created: only what was saved by then is left.
+		$names = array( Background_Import::STATE_PREFIX . $run_id, Background_Import::STATE_PREFIX . $run_id . Background_Import::ROWS_SUFFIX );
+		$left  = null;
+		$die   = static function ( $data ) use ( $names, &$left ) {
+			if ( 'QA Killer' === $data['post_title'] ) {
+				$left = array_map( 'get_option', $names );
+				throw new \RuntimeException( 'killed' );
+			}
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $die );
+		for ( $i = 0; $i < 8 && ! wb_listora_get_import_progress( $run_id )['done']; $i++ ) {
+			update_option( $names[0], array( 'status' => 'running', 'working' => true ) + get_option( $names[0] ) );
+			( new ReflectionMethod( Background_Import::class, 'process_unit' ) )->invoke( null, $run_id, get_option( $names[0] ) );
+			foreach ( $names as $n => $name ) {
+				$left[ $n ] ? update_option( $name, $left[ $n ] ) : delete_option( $name );
+			}
+			$this->wait_for_watch( $run_id );
+			Background_Import::watch( $run_id );
+		}
+		remove_filter( 'wp_insert_post_data', $die );
+
+		$progress = wb_listora_get_import_progress( $run_id );
+		$this->assertSame( array( 'failed', 3, 1, 2 ), array( $progress['status'], $progress['processed'], $progress['imported'], $progress['skipped'] ) );
+		$this->assertStringContainsString( 'at row 4.', end( $progress['messages'] ) );
+		$this->assertStringContainsString( 'The first 3 rows are done', end( $progress['messages'] ) );
+		$this->assertCount( 1, get_posts( array( 'post_type' => 'listora_listing', 'post_status' => 'any', 'title' => 'QA Exact' ) ) );
+	}
+
+	public function test_the_import_folder_is_closed_to_the_web() {
+		$this->queue_with_pictures( 1, 'QA Closed' );
+		$dir = wp_upload_dir()['basedir'] . '/wb-listora-import/';
+		$this->assertStringContainsString( 'denied', (string) file_get_contents( $dir . '.htaccess' ) );
+		$this->assertFileExists( $dir . 'index.html' );
 	}
 
 	public function test_an_import_only_waiting_for_its_turn_uses_no_attempt() {

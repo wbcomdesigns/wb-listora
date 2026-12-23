@@ -408,19 +408,44 @@ class Background_Import {
 
 		if ( $retries >= self::MAX_CHUNK_RETRIES ) {
 			self::mark_failed( $run_id );
-			self::append_message(
-				$run_id,
-				sprintf(
-					/* translators: %d: number of failed attempts at the same import chunk. */
-					_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', $retries, 'wb-listora' ),
-					$retries
-				)
-			);
+			self::append_message( $run_id, self::gave_up_message( $state, $retries ) );
 		} elseif ( $finalizing ) {
 			self::enqueue_finalize( $run_id );
 		} else {
 			self::enqueue_batch( $run_id ); // PENDING-only dedupe permits a self-requeue.
 		}
+	}
+
+	/**
+	 * Why a run gave up. For a file: the row it stopped at, and how to import the rest without doubles.
+	 *
+	 * @param array<string,mixed> $state   Run state.
+	 * @param int                 $retries Tries without progress.
+	 * @return string
+	 */
+	private static function gave_up_message( array $state, int $retries ): string {
+		if ( self::STATUS_FINALIZE === $state['status'] || ! in_array( $state['kind'], array( 'csv', 'json' ), true ) ) {
+			return sprintf(
+				/* translators: %d: number of failed attempts at the same import chunk. */
+				_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', $retries, 'wb-listora' ),
+				$retries
+			);
+		}
+
+		$done    = (int) $state['cursor'];
+		$message = sprintf(
+			/* translators: %d: row number. */
+			__( 'The import stopped several times at row %d. The first listing in the file is row 1. Check this row.', 'wb-listora' ),
+			empty( $state['unfinished'] ) ? $done + 1 : $done // Its listing exists, its pictures stopped the import.
+		);
+		if ( $done > 0 ) {
+			$message .= ' ' . sprintf(
+				/* translators: %d: number of rows. */
+				_n( 'The first %d row is done: remove it from the file before you import the rest, or it is added again.', 'The first %d rows are done: remove them from the file before you import the rest, or they are added again.', $done, 'wb-listora' ),
+				$done
+			);
+		}
+		return $message;
 	}
 
 	/**
@@ -609,6 +634,9 @@ class Background_Import {
 		foreach ( $rows as $row ) {
 			if ( time() >= $until ) {
 				break;
+			}
+			if ( ! empty( $state['chunk_retries'] ) ) {
+				self::note_rows( $run_id, $done ); // A process died here: note skipped rows as well, so that the next stop is at an exact row.
 			}
 			++$done['cursor'];
 
@@ -1530,6 +1558,8 @@ class Background_Import {
 				array( 'status' => 500 )
 			);
 		}
+
+		\WBListora\Core\Claim_Proofs::protect( $dir ); // The files can hold contact details.
 
 		$ext  = ( 'json' === $kind ) ? 'jsonl' : 'csv';
 		$dest = trailingslashit( $dir ) . 'src-' . self::generate_run_id() . '.' . $ext;

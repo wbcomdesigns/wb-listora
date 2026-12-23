@@ -925,6 +925,8 @@ class Assets {
 					'importViewListings'     => __( 'View Listings', 'wb-listora' ),
 					'importViewScheduler'    => __( 'View Action Scheduler', 'wb-listora' ),
 					'importRetrying'         => __( 'Import failed - retrying…', 'wb-listora' ),
+					'importRunning'          => __( 'Importing listings in the background…', 'wb-listora' ),
+					'importFinished'         => __( 'Import finished.', 'wb-listora' ),
 					'importStillRunning'     => __( 'Import is still running in the background.', 'wb-listora' ),
 					'importProgressLost'     => __( 'Lost track of the import. Refresh to check its status.', 'wb-listora' ),
 					'demoImportRunning'      => __( 'Demo import queued. Importing in background…', 'wb-listora' ),

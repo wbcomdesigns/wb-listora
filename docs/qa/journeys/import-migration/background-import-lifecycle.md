@@ -88,7 +88,7 @@ site_profile: required
 
 ### 11. A thrown chunk self-requeues, then fails at the retry cap
 - **Action**: register a listener that throws on the row-create path (`add_action( 'wp_insert_post', $thrower )`), queue a 30-row CSV with the source intact, call `run_batch()` three times swallowing each re-throw, reading state and `get_progress()` after each. Remove every listener you registered before step 12.
-- **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message `Import failed after 3 attempts at the same chunk.`, `get_progress()['done']` true; no row created.
+- **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message starts with `The import stopped several times at row` and names the row, `get_progress()['done']` true; no row created.
 
 ### 12. Success resets the failure counter (positive control for 10-11)
 - **Action**: no throwing listener; fresh small run; set `chunk_retries = 2` in its state; one clean `run_batch()`.
