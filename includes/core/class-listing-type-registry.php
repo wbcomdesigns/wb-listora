@@ -128,8 +128,7 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 
 		// On first activation, create default types.
 		if ( get_option( 'wb_listora_needs_defaults' ) ) {
-			$this->create_defaults();
-			delete_option( 'wb_listora_needs_defaults' );
+			$this->create_defaults_once();
 		}
 
 		// One-time migration: Dashicons → Lucide icon names.
@@ -182,7 +181,10 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 			$this->types[ $term->slug ] = new Listing_Type( $term->slug, $props, $field_groups_data );
 		}
 
-		wp_cache_set( 'wb_listora_type_registry', $this->types, 'wb_listora' );
+		// While another request is still creating the defaults, this list is not complete.
+		if ( ! get_option( 'wb_listora_needs_defaults' ) ) {
+			wp_cache_set( 'wb_listora_type_registry', $this->types, 'wb_listora' );
+		}
 	}
 
 	/**
@@ -218,6 +220,35 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 			'expiration_days'    => (int) get_term_meta( $term->term_id, '_listora_expiration_days', true ),
 			'is_default'         => (bool) get_term_meta( $term->term_id, '_listora_is_default', true ),
 		);
+	}
+
+	/**
+	 * Create the defaults in one request only, however many arrive together after activation.
+	 *
+	 * A database lock, so nothing is stored and a request that dies lets go of it. The option goes last:
+	 * after a half-finished run the next request creates what is missing.
+	 */
+	private function create_defaults_once(): void {
+		global $wpdb;
+
+		$lock = 'wb_listora_' . md5( $wpdb->dbname . $wpdb->prefix );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- a lock, and an option that must be read past the cache.
+		// '0': still busy elsewhere, a later request looks again. NULL: this database has no locks, go on without.
+		if ( '0' === $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 10 )', $lock ) ) ) {
+			return;
+		}
+
+		try {
+			if ( $wpdb->get_var( "SELECT 1 FROM {$wpdb->options} WHERE option_name = 'wb_listora_needs_defaults'" ) ) {
+				$this->create_defaults();
+				delete_option( 'wb_listora_needs_defaults' );
+			} else {
+				wp_cache_delete( 'alloptions', 'options' ); // Loaded before the other request finished.
+			}
+		} finally {
+			$wpdb->query( $wpdb->prepare( 'DO RELEASE_LOCK( %s )', $lock ) );
+		}
+		// phpcs:enable
 	}
 
 	/**
