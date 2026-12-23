@@ -94,7 +94,9 @@ do_action( 'wb_listora_before_reviews', $view_data );
 
 	<?php // ─── Review List ─── ?>
 	<div class="listora-reviews__list">
-		<?php if ( empty( $reviews ) ) : ?>
+		<?php if ( empty( $reviews ) && ! empty( $user_review_pending ) ) : ?>
+			<?php // The notice above says it: their review waits, so "be the first" would be wrong. ?>
+		<?php elseif ( empty( $reviews ) ) : ?>
 			<?php
 			wb_listora_render_empty_state(
 				array(

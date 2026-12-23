@@ -671,9 +671,9 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 				</div>
 				<?php endforeach; ?>
 			</div>
-		<?php else : ?>
+		<?php elseif ( empty( $detail_review_pending ) ) : ?>
 			<?php
-			// Same empty state as the Reviews block.
+			// Same empty state as the Reviews block. A member whose own review waits reads the notice below instead.
 			wb_listora_render_empty_state(
 				array(
 					'icon'        => 'message-square',

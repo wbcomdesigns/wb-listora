@@ -1090,47 +1090,45 @@ if ( ! function_exists( 'wb_listora_require_logged_in' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_content_walled' ) ) {
+
+/**
+ * Whether the directory is hidden from this visitor.
+ *
+ * Public by default. BuddyNext's Private Community switch and Pro's Private
+ * and Coming Soon modes answer the two filters. Not stored anywhere: the
+ * answer is the visitor's, and the switch counts at once.
+ *
+ * @since 2.2.0
+ *
+ * @param int|null $user_id Viewer; null for the current user, 0 for a guest.
+ * @return bool
+ */
+function wb_listora_content_walled( ?int $user_id = null ): bool {
+	$user_id = $user_id ?? get_current_user_id();
 
 	/**
-	 * Whether the directory is hidden from this visitor.
+	 * Filter whether listings need a login.
 	 *
-	 * Public by default. BuddyNext's Private Community switch and Pro's Private
-	 * and Coming Soon modes answer the two filters. Not stored anywhere: the
-	 * answer is the visitor's, and the switch counts at once.
+	 * Return false at a late priority to keep a public directory on a
+	 * private community.
 	 *
 	 * @since 2.2.0
 	 *
-	 * @param int|null $user_id Viewer; null for the current user, 0 for a guest.
-	 * @return bool
+	 * @param bool $required Default false: public.
 	 */
-	function wb_listora_content_walled( ?int $user_id = null ): bool {
-		$user_id = $user_id ?? get_current_user_id();
-
-		/**
-		 * Filter whether listings need a login.
-		 *
-		 * Return false at a late priority to keep a public directory on a
-		 * private community.
-		 *
-		 * @since 2.2.0
-		 *
-		 * @param bool $required Default false: public.
-		 */
-		if ( ! apply_filters( 'wb_listora_require_login_for_content', false ) || user_can( $user_id, 'manage_listora_settings' ) ) {
-			return false;
-		}
-
-		/**
-		 * Filter whether a viewer gets through the login wall.
-		 *
-		 * @since 2.2.0
-		 *
-		 * @param bool $allowed Default: signed in.
-		 * @param int  $user_id Viewer, 0 for a guest.
-		 */
-		return ! apply_filters( 'wb_listora_content_can_access', $user_id > 0, $user_id );
+	if ( ! apply_filters( 'wb_listora_require_login_for_content', false ) || user_can( $user_id, 'manage_listora_settings' ) ) {
+		return false;
 	}
+
+	/**
+	 * Filter whether a viewer gets through the login wall.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param bool $allowed Default: signed in.
+	 * @param int  $user_id Viewer, 0 for a guest.
+	 */
+	return ! apply_filters( 'wb_listora_content_can_access', $user_id > 0, $user_id );
 }
 
 if ( ! function_exists( 'wb_listora_get_member_write_block' ) ) {
@@ -1814,12 +1812,10 @@ function wb_listora_api_detail_fields( int $post_id ): array {
  * What a visitor can do with a listing, most important first.
  *
  * The type's own action (Book, Get tickets, Apply, ...), then Call, Website and
- * Email. The website's buttons and `actions` in the API both read this list.
- * Found by field key: every site keeps its own copy of a type's fields, so a
- * new flag on the defaults would never reach existing sites.
+ * Email. The website's buttons and the API's `actions` both read this. Found by
+ * field key: a new flag on the defaults would never reach existing sites.
  *
- * `in_person` on tickets and enroll tells an app whether it may link to a
- * payment. Events have no field that says so, so theirs is always false.
+ * `in_person` tells an app if it may link to a payment; always false on events.
  *
  * @since 2.2.0
  *
@@ -2176,60 +2172,58 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_add_listing_status' ) ) {
+
+/**
+ * Add what `/search` says about a listing's state to rows of another REST list.
+ *
+ * Hours, time zone, verified, saved by this viewer, and what Pro adds (badges). Kept out of
+ * {@see wb_listora_get_listing_cards()}, which also feeds map pins and automations, and never
+ * cached with the rows: hours and saved state change on their own.
+ *
+ * @since 2.2.0
+ *
+ * @param array<int, array<string, mixed>> $rows Rows with `id` or `listing_id`.
+ * @return array<int, array<string, mixed>>
+ */
+function wb_listora_add_listing_status( array $rows ) {
+	$ids = array_map( static fn( $row ) => (int) ( $row['id'] ?? $row['listing_id'] ?? 0 ), $rows );
+	if ( ! $ids ) {
+		return $rows;
+	}
+
+	_prime_post_caches( $ids, true, true );
+	\WBListora\Core\Favorites_Cache::prime( $ids );
+	\WBListora\Core\Business_Hours::prime( $ids );
 
 	/**
-	 * Add what `/search` says about a listing's state to rows of another REST list.
+	 * Fires when a list is about to show these listings.
 	 *
-	 * Hours, time zone, verified, saved by this viewer, and what Pro adds (badges). Kept out of
-	 * {@see wb_listora_get_listing_cards()}, which also feeds map pins and automations, and never
-	 * cached with the rows: hours and saved state change on their own.
+	 * Hook here to load for the whole page at once what a per-listing filter such as
+	 * `wb_listora_rest_listing_response` or `wb_listora_card_view_data` would otherwise read one by one.
 	 *
 	 * @since 2.2.0
 	 *
-	 * @param array<int, array<string, mixed>> $rows Rows with `id` or `listing_id`.
-	 * @return array<int, array<string, mixed>>
+	 * @param int[] $ids Listing post IDs on the page.
 	 */
-	function wb_listora_add_listing_status( array $rows ) {
-		$ids = array_map( static fn( $row ) => (int) ( $row['id'] ?? $row['listing_id'] ?? 0 ), $rows );
-		if ( ! $ids ) {
-			return $rows;
-		}
+	do_action( 'wb_listora_prime_listings', $ids );
 
-		_prime_post_caches( $ids, true, true );
-		\WBListora\Core\Favorites_Cache::prime( $ids );
-		\WBListora\Core\Business_Hours::prime( $ids );
+	foreach ( $ids as $key => $id ) {
+		$row = array_merge(
+			$rows[ $key ],
+			array(
+				'id'           => $id,
+				'is_verified'  => wb_listora_is_verified( $id ),
+				'is_favorited' => \WBListora\Core\Favorites_Cache::is_favorited( $id ),
+				'hours'        => \WBListora\Core\Business_Hours::get( $id ),
+				'timezone'     => \WBListora\Core\Business_Hours::get_effective_timezone( $id ),
+			)
+		);
 
-		/**
-		 * Fires when a list is about to show these listings.
-		 *
-		 * Hook here to load for the whole page at once what a per-listing filter such as
-		 * `wb_listora_rest_listing_response` or `wb_listora_card_view_data` would otherwise read one by one.
-		 *
-		 * @since 2.2.0
-		 *
-		 * @param int[] $ids Listing post IDs on the page.
-		 */
-		do_action( 'wb_listora_prime_listings', $ids );
-
-		foreach ( $ids as $key => $id ) {
-			$row = array_merge(
-				$rows[ $key ],
-				array(
-					'id'           => $id,
-					'is_verified'  => wb_listora_is_verified( $id ),
-					'is_favorited' => \WBListora\Core\Favorites_Cache::is_favorited( $id ),
-					'hours'        => \WBListora\Core\Business_Hours::get( $id ),
-					'timezone'     => \WBListora\Core\Business_Hours::get_effective_timezone( $id ),
-				)
-			);
-
-			/** This filter is documented in includes/rest/class-search-controller.php */
-			$rows[ $key ] = apply_filters( 'wb_listora_rest_listing_response', $row, get_post( $id ) );
-		}
-
-		return $rows;
+		/** This filter is documented in includes/rest/class-search-controller.php */
+		$rows[ $key ] = apply_filters( 'wb_listora_rest_listing_response', $row, get_post( $id ) );
 	}
+
+	return $rows;
 }
 
 if ( ! function_exists( 'wb_listora_get_map_tiles' ) ) {
@@ -2713,46 +2707,44 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_block_button_context' ) ) {
+
+/**
+ * What the Block button on a review needs, and the dialog it opens.
+ *
+ * Loads the dialog here so it is on the page exactly when the button is.
+ *
+ * @since 2.2.0
+ *
+ * @param int    $user_id Member to block.
+ * @param string $name    Their display name.
+ * @return array{blockUserId:int,blockTitle:string,blockMessage:string}
+ */
+function wb_listora_block_button_context( int $user_id, string $name ): array {
+	wp_enqueue_style( 'listora-confirm' );
+	wp_enqueue_script( 'listora-confirm' );
 
 	/**
-	 * What the Block button on a review needs, and the dialog it opens.
+	 * Filters what a member reads before they block someone. Plain text.
 	 *
-	 * Loads the dialog here so it is on the page exactly when the button is.
+	 * For a plugin that makes a block reach further than Listora.
 	 *
 	 * @since 2.2.0
 	 *
-	 * @param int    $user_id Member to block.
-	 * @param string $name    Their display name.
-	 * @return array{blockUserId:int,blockTitle:string,blockMessage:string}
+	 * @param string $message The text.
+	 * @param int    $user_id Member about to be blocked.
 	 */
-	function wb_listora_block_button_context( int $user_id, string $name ): array {
-		wp_enqueue_style( 'listora-confirm' );
-		wp_enqueue_script( 'listora-confirm' );
+	$message = apply_filters(
+		'wb_listora_block_member_message',
+		__( 'You will not see each other\'s reviews, and you cannot contact each other. You can unblock them on your dashboard, under Profile, in Blocked Members.', 'wb-listora' ),
+		$user_id
+	);
 
-		/**
-		 * Filters what a member reads before they block someone. Plain text.
-		 *
-		 * For a plugin that makes a block reach further than Listora.
-		 *
-		 * @since 2.2.0
-		 *
-		 * @param string $message The text.
-		 * @param int    $user_id Member about to be blocked.
-		 */
-		$message = apply_filters(
-			'wb_listora_block_member_message',
-			__( 'You will not see each other\'s reviews, and you cannot contact each other. You can unblock them on your dashboard, under Profile, in Blocked Members.', 'wb-listora' ),
-			$user_id
-		);
-
-		return array(
-			'blockUserId'  => $user_id,
-			/* translators: %s: member's display name. */
-			'blockTitle'   => sprintf( __( 'Block %s?', 'wb-listora' ), $name ),
-			'blockMessage' => (string) $message,
-		);
-	}
+	return array(
+		'blockUserId'  => $user_id,
+		/* translators: %s: member's display name. */
+		'blockTitle'   => sprintf( __( 'Block %s?', 'wb-listora' ), $name ),
+		'blockMessage' => (string) $message,
+	);
 }
 
 if ( ! function_exists( 'wb_listora_directions_url' ) ) {
@@ -2863,22 +2855,20 @@ if ( ! function_exists( 'wb_listora_format_address_parts' ) ) {
 	}
 }
 
-if ( ! function_exists( 'wb_listora_prime_members' ) ) {
-	/**
-	 * Load the members of a list, and what their pictures need, in one go. Call it before the loop.
-	 *
-	 * @since 2.2.0
-	 *
-	 * @param array<int|string> $user_ids Member IDs.
-	 */
-	function wb_listora_prime_members( array $user_ids ): void {
-		$user_ids = array_filter( array_map( 'intval', $user_ids ) );
-		cache_users( $user_ids );
-		// Jetonomy filters every member picture and reads its own table for each one. Older versions have no prime().
-		$prime = array( '\Jetonomy\Avatar', 'prime' );
-		if ( is_callable( $prime ) ) {
-			call_user_func( $prime, $user_ids );
-		}
+/**
+ * Load the members of a list, and what their pictures need, in one go. Call it before the loop.
+ *
+ * @since 2.2.0
+ *
+ * @param array<int|string> $user_ids Member IDs.
+ */
+function wb_listora_prime_members( array $user_ids ): void {
+	$user_ids = array_filter( array_map( 'intval', $user_ids ) );
+	cache_users( $user_ids );
+	// Jetonomy filters every member picture and reads its own table for each one. Older versions have no prime().
+	$prime = array( '\Jetonomy\Avatar', 'prime' );
+	if ( is_callable( $prime ) ) {
+		call_user_func( $prime, $user_ids );
 	}
 }
 

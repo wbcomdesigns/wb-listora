@@ -95,6 +95,12 @@ class ListQueriesTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'average' => 3.5, 'count' => 2 ), $row['rating'] );
 	}
 
+	public function test_search_sends_names_as_plain_text() {
+		wp_set_object_terms( $this->ids[0], 'Bar & Grill', 'listora_listing_cat' );
+		list( $rows ) = $this->page( '/search', array( 'per_page' => 20 ) );
+		$this->assertStringContainsString( '"Bar & Grill"', wp_json_encode( $rows[ $this->ids[0] ] ) );
+	}
+
 	public function test_a_rating_changed_after_the_list_is_read_live() {
 		$this->page( '/listings', array( 'per_page' => 20 ) );
 		$this->index( $this->ids[0], 1.0 );

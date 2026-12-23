@@ -442,7 +442,7 @@ class Services_Controller extends WP_REST_Controller {
 			if ( $term && ! is_wp_error( $term ) ) {
 				$cat_data[] = array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => wb_listora_decode_text( $term->name ),
 					'slug' => $term->slug,
 				);
 			}

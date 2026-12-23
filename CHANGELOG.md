@@ -48,6 +48,9 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
 - Fix      - A map view across the 180 degree line (Fiji, for example) shows the listings on both sides.
 - Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+- Fix      - After sending a review that waits for approval, a member no longer reads "Be the first" beside it.
+- Fix      - The status labels in My Dashboard have enough contrast in light and dark.
+- Fix      - Category and tag names in the search API arrive as plain text, `Bar & Grill`.
 - Fix      - Installing Free and Pro with WP-CLI, one after the other, no longer leaves Pro switched off.
 - Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 - Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.

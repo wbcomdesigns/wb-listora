@@ -1,21 +1,16 @@
 <?php
 /**
- * App-connect wiring: which door the Listora mobile app uses to get its
- * credential (always a core Application Password), per the Wbcom App Auth
- * standard. The app just follows the `auth` block in its app-config.
- * - One bridge per site: with BuddyNext active, `bridge_info()` points at
- *   BN's bridge and Listora adds `listoraapp://` to BN's allowlist.
- *   Standalone there is no bridge; core's authorize screen (fixed by
+ * Which door the Listora app uses to get its credential, always a core
+ * Application Password. The app follows the `auth` block in its app-config.
+ * - With BuddyNext active, `bridge_info()` points at its bridge and Listora adds
+ *   `listoraapp://` to its allowlist. Alone, core's authorize screen (fixed by
  *   `App_Authorize_Access`) runs the real login, second factor included.
- * - Schemes: Listora's from `App_Authorize_Access::app_scheme()`; sibling
- *   apps via the `wb_listora_app_connect_schemes` filter.
+ * - Sibling apps add a scheme through `wb_listora_app_connect_schemes`.
  * - Reconnect replaces, on our doors only: on `wp_create_application_password`,
  *   older rows with the same `app_id` are pruned only after a mint one of our
  *   doors marked (`note_own_connect()`): the credentials exchange, or core's
- *   authorize screen opened with a `success_url` on one of `schemes()`. Core
- *   treats `app_id` as the application's id and a third-party app may send
- *   one fixed id from every device, so every other mint is left alone. Rows
- *   without an `app_id` are never touched.
+ *   authorize screen opened with a `success_url` on one of `schemes()`. Other
+ *   mints (a third-party app may reuse one id) and rows without one stay.
  *
  * @package WBListora\Auth
  */

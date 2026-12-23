@@ -427,12 +427,9 @@ class Reviews_Controller extends WP_REST_Controller {
 		/**
 		 * Filters a single review in the REST response list.
 		 *
-		 * `$request` is `null` when this fires from the automation trigger
-		 * payload builder ({@see \WBListora\Automation\Payload::review()})
-		 * rather than an actual REST request — there is no request to pass.
-		 * A listener calling `$request->get_param()` unconditionally will
-		 * fatal in that path; guard with `$request instanceof WP_REST_Request`
-		 * first.
+		 * `$request` is `null` when the automation payload builder fires this
+		 * ({@see \WBListora\Automation\Payload::review()}): check
+		 * `$request instanceof WP_REST_Request` before using it.
 		 *
 		 * @param array                $review_data Review data.
 		 * @param int                  $review_id   Review ID.

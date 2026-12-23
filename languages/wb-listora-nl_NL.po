@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T04:35:16+00:00\n"
+"POT-Creation-Date: 2026-12-23T05:04:30+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -93,43 +93,43 @@ msgstr "Blader door de directory"
 msgid "More categories"
 msgstr "Meer categorieën"
 
-#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:39
 #: includes/submission-field-renderer.php:473
 msgid "Sunday"
 msgstr "Zondag"
 
-#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:40
 #: includes/submission-field-renderer.php:467
 msgid "Monday"
 msgstr "Maandag"
 
-#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:41
 #: includes/submission-field-renderer.php:468
 msgid "Tuesday"
 msgstr "Dinsdag"
 
-#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:42
 #: includes/submission-field-renderer.php:469
 msgid "Wednesday"
 msgstr "Woensdag"
 
-#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:43
 #: includes/submission-field-renderer.php:470
 msgid "Thursday"
 msgstr "Donderdag"
 
-#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:44
 #: includes/submission-field-renderer.php:471
 msgid "Friday"
 msgstr "Vrijdag"
 
-#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2545
+#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2539
 #: includes/core/class-business-hours.php:45
 #: includes/submission-field-renderer.php:472
 msgid "Saturday"
@@ -1636,7 +1636,7 @@ msgstr "Geen beoordelingen in afwachting"
 
 #: includes/admin/class-admin.php:1833
 #: templates/blocks/listing-detail/tabs.php:680
-#: templates/blocks/listing-reviews/reviews.php:102
+#: templates/blocks/listing-reviews/reviews.php:104
 #: templates/blocks/user-dashboard/tab-reviews.php:200
 msgid "No reviews yet"
 msgstr "Nog geen beoordelingen"
@@ -3024,8 +3024,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1198
-#: includes/rest/class-reviews-controller.php:1279
+#: includes/rest/class-reviews-controller.php:1195
+#: includes/rest/class-reviews-controller.php:1276
 #: includes/rest/class-services-controller.php:536
 #: includes/rest/class-services-controller.php:564
 #: includes/rest/class-settings-controller.php:257
@@ -3147,7 +3147,7 @@ msgstr "E-mailadres ontvanger"
 #: includes/admin/class-leads-page.php:304
 #: includes/admin/class-settings-page.php:1571
 #: includes/class-template-helpers.php:603
-#: includes/class-template-helpers.php:1875
+#: includes/class-template-helpers.php:1871
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
 #: includes/core/class-listing-type-defaults.php:229
@@ -3530,8 +3530,8 @@ msgstr "Instellingen opgeslagen."
 #: includes/admin/class-pro-promotion.php:875
 #: includes/admin/class-pro-promotion.php:914
 #: includes/admin/class-settings-page.php:773
-#: includes/class-template-helpers.php:1199
-#: includes/class-template-helpers.php:1236
+#: includes/class-template-helpers.php:1197
+#: includes/class-template-helpers.php:1234
 msgid "Pro"
 msgstr "Pro"
 
@@ -4950,7 +4950,7 @@ msgstr "Er is geen pagina opgegeven."
 #: includes/admin/class-pro-promotion.php:884
 #: includes/admin/class-pro-promotion.php:924
 #: includes/admin/views/integrations.php:172
-#: includes/class-template-helpers.php:1184
+#: includes/class-template-helpers.php:1182
 msgid "Upgrade to Pro"
 msgstr "Upgraden naar Pro"
 
@@ -4963,7 +4963,7 @@ msgid "Learn more"
 msgstr "Meer informatie"
 
 #: includes/admin/class-pro-promotion.php:215
-#: includes/class-template-helpers.php:1238
+#: includes/class-template-helpers.php:1236
 msgid "Requires Pro"
 msgstr "Vereist Pro"
 
@@ -5990,14 +5990,14 @@ msgid "Hourly"
 msgstr "Per uur"
 
 #: includes/admin/class-services-metabox.php:423 includes/class-assets.php:436
-#: includes/class-template-helpers.php:2013
-#: includes/class-template-helpers.php:3513
+#: includes/class-template-helpers.php:2009
+#: includes/class-template-helpers.php:3503
 #: templates/blocks/user-dashboard/tab-listings.php:639
 msgid "Free"
 msgstr "Gratis"
 
 #: includes/admin/class-services-metabox.php:424
-#: includes/class-template-helpers.php:3516
+#: includes/class-template-helpers.php:3506
 msgid "Contact for price"
 msgstr "Neem contact op voor prijs"
 
@@ -8180,7 +8180,7 @@ msgstr "Kosten"
 msgid "Coupon"
 msgstr "Coupon"
 
-#: includes/class-assets.php:283 includes/class-template-helpers.php:1703
+#: includes/class-assets.php:283 includes/class-template-helpers.php:1701
 #: includes/core/class-listing-type-defaults.php:360
 #: templates/blocks/listing-detail/tabs.php:197
 msgid "Yes"
@@ -9172,7 +9172,7 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:2073
 #: includes/rest/class-listings-controller.php:2094
 #: includes/rest/class-reviews-controller.php:236
-#: includes/rest/class-reviews-controller.php:484
+#: includes/rest/class-reviews-controller.php:481
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-space-listings-controller.php:159
 #: includes/rest/class-space-listings-controller.php:405
@@ -9649,38 +9649,38 @@ msgstr "Belangenverstrengeling (eigenaar of concurrent)"
 msgid "You must be logged in to perform this action."
 msgstr "Je moet ingelogd zijn om deze actie uit te voeren."
 
-#: includes/class-template-helpers.php:1181
+#: includes/class-template-helpers.php:1179
 msgid "Unlock with WB Listora Pro"
 msgstr "Ontgrendel met WB Listora Pro"
 
-#: includes/class-template-helpers.php:1600
+#: includes/class-template-helpers.php:1598
 #: includes/workflow/class-notifications.php:1051
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s tot %2$s"
 
-#: includes/class-template-helpers.php:1852
+#: includes/class-template-helpers.php:1848
 msgid "Book"
 msgstr "Boeken"
 
-#: includes/class-template-helpers.php:1854
+#: includes/class-template-helpers.php:1850
 msgid "Get tickets"
 msgstr "Tickets kopen"
 
-#: includes/class-template-helpers.php:1859
+#: includes/class-template-helpers.php:1855
 msgid "Book appointment"
 msgstr "Afspraak maken"
 
-#: includes/class-template-helpers.php:1860
+#: includes/class-template-helpers.php:1856
 msgid "Enroll"
 msgstr "Inschrijven"
 
-#: includes/class-template-helpers.php:1871
+#: includes/class-template-helpers.php:1867
 msgid "Call"
 msgstr "Bellen"
 
-#: includes/class-template-helpers.php:1874
+#: includes/class-template-helpers.php:1870
 #: includes/core/class-listing-type-defaults.php:103
 #: includes/core/class-listing-type-defaults.php:230
 #: includes/core/class-listing-type-defaults.php:450
@@ -9695,23 +9695,23 @@ msgstr "Bellen"
 msgid "Website"
 msgstr "Website"
 
-#: includes/class-template-helpers.php:2540
+#: includes/class-template-helpers.php:2534
 msgid "Opening hours must be a list."
 msgstr "Openingstijden moeten een lijst zijn."
 
-#: includes/class-template-helpers.php:2568
+#: includes/class-template-helpers.php:2562
 #. translators: 1: day name, 2: maximum number of ranges.
 #, php-format
 msgid "%1$s has too many opening times. You can add up to %2$d per day."
 msgstr "%1$s heeft te veel openingstijden. Je kunt er tot %2$d per dag toevoegen."
 
-#: includes/class-template-helpers.php:2587
+#: includes/class-template-helpers.php:2581
 #. translators: %s: day name.
 #, php-format
 msgid "%s has an opening time that is not a valid time."
 msgstr "%s heeft een openingstijd die geen geldige tijd is."
 
-#: includes/class-template-helpers.php:2606
+#: includes/class-template-helpers.php:2600
 #. translators: %s: day name.
 #, php-format
 msgid ""
@@ -9721,7 +9721,7 @@ msgstr ""
 "%s heeft twee openingstijden die elkaar overlappen. Pas ze aan zodat ze "
 "niet in elkaar overlopen."
 
-#: includes/class-template-helpers.php:2745
+#: includes/class-template-helpers.php:2738
 msgid ""
 "You will not see each other's reviews, and you cannot contact each other. "
 "You can unblock them on your dashboard, under Profile, in Blocked Members."
@@ -9730,36 +9730,36 @@ msgstr ""
 "elkaar opnemen. Je kunt dit lid deblokkeren op je dashboard, onder Profiel, "
 "bij Geblokkeerde leden."
 
-#: includes/class-template-helpers.php:2752
+#: includes/class-template-helpers.php:2745
 #. translators: %s: member's display name.
 #, php-format
 msgid "Block %s?"
 msgstr "%s blokkeren?"
 
-#: includes/class-template-helpers.php:2911
+#: includes/class-template-helpers.php:2901
 msgid "Member"
 msgstr "Lid"
 
-#: includes/class-template-helpers.php:2913
+#: includes/class-template-helpers.php:2903
 msgid "Former member"
 msgstr "Voormalig lid"
 
-#: includes/class-template-helpers.php:2915
+#: includes/class-template-helpers.php:2905
 msgid "Anonymous"
 msgstr "Anoniem"
 
-#: includes/class-template-helpers.php:3090
-#: includes/class-template-helpers.php:3108
+#: includes/class-template-helpers.php:3080
+#: includes/class-template-helpers.php:3098
 msgid "Security check failed. Reload the page and try again."
 msgstr "Beveiligingscontrole mislukt. Laad de pagina opnieuw en probeer het opnieuw."
 
-#: includes/class-template-helpers.php:3525
+#: includes/class-template-helpers.php:3515
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "From %s"
 msgstr "Vanaf %s"
 
-#: includes/class-template-helpers.php:3529
+#: includes/class-template-helpers.php:3519
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "%s/hr"
@@ -14220,14 +14220,14 @@ msgid "%s Favorites"
 msgstr "%s Favorieten"
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1190
-#: includes/rest/class-reviews-controller.php:1271
+#: includes/rest/class-reviews-controller.php:1187
+#: includes/rest/class-reviews-controller.php:1268
 msgid "Review not found."
 msgstr "Beoordeling niet gevonden."
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1118
-#: includes/rest/class-reviews-controller.php:1137
+#: includes/rest/class-reviews-controller.php:1115
+#: includes/rest/class-reviews-controller.php:1134
 msgid "Reviews are currently disabled on this site."
 msgstr "Beoordelingen zijn momenteel uitgeschakeld op deze site."
 
@@ -14913,31 +14913,31 @@ msgstr ""
 "Sterbeoordelingen per criterium, met de criteriumslug als sleutel (waarden "
 "1-5)."
 
-#: includes/rest/class-reviews-controller.php:489
+#: includes/rest/class-reviews-controller.php:486
 msgid "You cannot review your own listing."
 msgstr "Je kunt je eigen vermelding niet beoordelen."
 
-#: includes/rest/class-reviews-controller.php:513
+#: includes/rest/class-reviews-controller.php:510
 msgid "You have already reviewed this listing."
 msgstr "Je hebt deze vermelding al beoordeeld."
 
-#: includes/rest/class-reviews-controller.php:598
+#: includes/rest/class-reviews-controller.php:595
 msgid "Failed to submit review."
 msgstr "Het indienen van de beoordeling is mislukt."
 
-#: includes/rest/class-reviews-controller.php:650
+#: includes/rest/class-reviews-controller.php:647
 msgid "Review published!"
 msgstr "Beoordeling gepubliceerd!"
 
-#: includes/rest/class-reviews-controller.php:651
+#: includes/rest/class-reviews-controller.php:648
 msgid "Review submitted and pending approval."
 msgstr "Beoordeling ingediend. Ze wacht op goedkeuring."
 
-#: includes/rest/class-reviews-controller.php:738
+#: includes/rest/class-reviews-controller.php:735
 msgid "You do not have permission to change review status."
 msgstr "Je hebt geen toestemming om de status van de beoordeling te wijzigen."
 
-#: includes/rest/class-reviews-controller.php:808
+#: includes/rest/class-reviews-controller.php:805
 msgid ""
 "Your changes were saved. This review is awaiting approval again before it "
 "shows publicly."
@@ -14945,23 +14945,23 @@ msgstr ""
 "Je wijzigingen zijn opgeslagen. Deze beoordeling wacht opnieuw op "
 "goedkeuring voordat ze openbaar wordt getoond."
 
-#: includes/rest/class-reviews-controller.php:859
+#: includes/rest/class-reviews-controller.php:856
 msgid "The review could not be deleted. Please try again."
 msgstr "De beoordeling kon niet worden verwijderd. Probeer het opnieuw."
 
-#: includes/rest/class-reviews-controller.php:914
+#: includes/rest/class-reviews-controller.php:911
 msgid "You have already voted on this review."
 msgstr "Je hebt al op deze beoordeling gestemd."
 
-#: includes/rest/class-reviews-controller.php:928
+#: includes/rest/class-reviews-controller.php:925
 msgid "You cannot vote on your own review."
 msgstr "Je kunt niet op je eigen beoordeling stemmen."
 
-#: includes/rest/class-reviews-controller.php:1047
+#: includes/rest/class-reviews-controller.php:1044
 msgid "You have already reported this review."
 msgstr "Je hebt deze beoordeling al gemeld."
 
-#: includes/rest/class-reviews-controller.php:1079
+#: includes/rest/class-reviews-controller.php:1076
 #. translators: %d: minimum number of characters required for a review.
 #, php-format
 msgid "Review must be at least %d character."
@@ -14969,7 +14969,7 @@ msgid_plural "Review must be at least %d characters."
 msgstr[0] "De beoordeling moet minstens %d teken bevatten."
 msgstr[1] "De beoordeling moet minstens %d tekens bevatten."
 
-#: includes/rest/class-reviews-controller.php:1247
+#: includes/rest/class-reviews-controller.php:1244
 msgid "Owner replies are currently disabled on this site."
 msgstr "Reacties van eigenaren zijn momenteel uitgeschakeld op deze site."
 
@@ -16304,7 +16304,7 @@ msgid "Report this review"
 msgstr "Deze beoordeling melden"
 
 #: templates/blocks/listing-detail/tabs.php:681
-#: templates/blocks/listing-reviews/reviews.php:103
+#: templates/blocks/listing-reviews/reviews.php:105
 msgid "Be the first to share your experience with this listing."
 msgstr "Deel als eerste je ervaring met deze vermelding."
 
@@ -16488,7 +16488,7 @@ msgstr "Laagst beoordeeld"
 msgid "Most Helpful"
 msgstr "Meest nuttig"
 
-#: templates/blocks/listing-reviews/reviews.php:141
+#: templates/blocks/listing-reviews/reviews.php:143
 msgid "Load More Reviews"
 msgstr "Meer beoordelingen laden"
 
@@ -19140,7 +19140,7 @@ msgctxt "plugin edition name"
 msgid "Free"
 msgstr "Gratis"
 
-#: includes/class-template-helpers.php:1857
+#: includes/class-template-helpers.php:1853
 msgctxt "job listing button"
 msgid "Apply"
 msgstr "Solliciteren"

@@ -751,7 +751,7 @@ class Search_Controller extends WP_REST_Controller {
 			function ( $term ) {
 				return array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => wb_listora_decode_text( $term->name ),
 					'slug' => $term->slug,
 				);
 			},
