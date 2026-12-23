@@ -47,12 +47,15 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 					$wrong[] = "$name: $flag";
 				}
 			}
+			if ( ! $ability->get_meta_item( 'public' ) ) {
+				$wrong[] = "$name: not offered to AI tools";
+			}
 			$input = $ability->get_input_schema();
 			if ( false !== ( $input['additionalProperties'] ?? null ) || empty( $ability->get_output_schema()['type'] ) ) {
 				$wrong[] = "$name: schemas";
 			}
-			if ( ! empty( $flags['destructive'] ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
-				$wrong[] = "$name: destructive without confirm";
+			if ( ( ! empty( $flags['destructive'] ) || ! empty( $flags['open_world'] ) ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
+				$wrong[] = "$name: destroys or sends without confirm";
 			}
 			foreach ( (array) ( $input['properties'] ?? array() ) as $key => $property ) {
 				if ( empty( $property['description'] ) ) {

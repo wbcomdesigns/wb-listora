@@ -174,13 +174,13 @@ class Abilities {
 			list( , , , $label, $readonly, $destructive, $idempotent, $open_world ) = $row;
 
 			$output = (string) ( $row[8] ?? '' );
-			$public = self::is_public( $name, $open_world );
+			$public = self::is_public( $name );
 
 			$args = array(
 				'label'               => $label,
 				'description'         => $description,
 				'category'            => self::CATEGORY,
-				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive ),
+				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive || $open_world ),
 				'execute_callback'    => static function ( $input = array() ) use ( $method, $route, $output ) {
 					return self::run( $method, $route, (array) $input, str_starts_with( $output, '[]' ) );
 				},
@@ -210,29 +210,44 @@ class Abilities {
 	/**
 	 * Whether AI tools (an MCP connector, an AI chat) are offered this ability.
 	 *
-	 * All are, also those that show messages, members' emails and logs: only administrators can
-	 * run them, and they see all of that already. Kept back: what answers with a secret or with a
-	 * link that works without a login, and what exists to reach people outside the site.
+	 * All are: they do for an administrator what the admin screens do. Only administrators can
+	 * run them, what sends or destroys needs confirm, and secrets never leave in an answer (hide_secrets()).
 	 *
-	 * @param string $name       Ability name without the namespace.
-	 * @param bool   $open_world Whether it reaches beyond the site.
+	 * @param string $name Ability name without the namespace.
 	 * @return bool
 	 */
-	private static function is_public( string $name, bool $open_world ): bool {
-		// A new webhook answers with its signing secret. The others answer with a receipt link that opens without a login.
-		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' );
-		$public  = ! $open_world && ! in_array( $name, $private, true );
-
+	private static function is_public( string $name ): bool {
 		/**
 		 * Filters whether AI tools are offered a Listora ability. Only
 		 * administrators can run one either way.
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param bool   $public Default true, except secrets, links that work without a login, and what sends something outside the site.
+		 * @param bool   $public Default true.
 		 * @param string $name   Ability name without the namespace.
 		 */
-		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );
+		return (bool) apply_filters( 'wb_listora_ability_mcp_public', true, $name );
+	}
+
+	/**
+	 * Take out of an answer what works without a login: signing secrets are masked, private receipt links emptied.
+	 *
+	 * @param mixed $data Answer of a route.
+	 * @return mixed
+	 */
+	private static function hide_secrets( $data ) {
+		if ( is_array( $data ) ) {
+			foreach ( $data as $key => $value ) {
+				if ( 'secret' === $key ) {
+					$data[ $key ] = '' === $value ? '' : str_repeat( '*', 32 );
+				} elseif ( in_array( $key, array( 'receipt_url', 'latest_receipt_url' ), true ) ) {
+					$data[ $key ] = '';
+				} else {
+					$data[ $key ] = self::hide_secrets( $value );
+				}
+			}
+		}
+		return $data;
 	}
 
 	/**
@@ -265,10 +280,10 @@ class Abilities {
 	 * @param string               $name        Ability name without the namespace.
 	 * @param string               $route       Route template.
 	 * @param array<string, mixed> $handler     REST handler.
-	 * @param bool                 $destructive Whether it must be confirmed.
+	 * @param bool                 $confirm     Whether it must be confirmed.
 	 * @return array<string, mixed>
 	 */
-	private static function input_schema( string $name, string $route, array $handler, bool $destructive ): array {
+	private static function input_schema( string $name, string $route, array $handler, bool $confirm ): array {
 		$properties = array();
 		$required   = array();
 		$keep       = array_flip( array( 'type', 'description', 'enum', 'default', 'items', 'properties', 'format', 'minimum', 'maximum', 'minLength', 'maxLength' ) );
@@ -324,11 +339,11 @@ class Abilities {
 			}
 		}
 
-		if ( $destructive ) {
+		if ( $confirm ) {
 			$properties['confirm'] = array(
 				'type'        => 'boolean',
 				'enum'        => array( true ),
-				'description' => __( 'Must be true. This removes, overwrites or spends something, so ask the site owner first.', 'wb-listora' ),
+				'description' => __( 'Must be true. This removes, overwrites, spends or sends something, so ask the site owner first.', 'wb-listora' ),
 			);
 			$required[]            = 'confirm';
 		}
@@ -538,7 +553,7 @@ class Abilities {
 		if ( $response->is_error() ) {
 			return $response->as_error();
 		}
-		$data    = rest_get_server()->response_to_data( $response, false );
+		$data    = self::hide_secrets( rest_get_server()->response_to_data( $response, false ) );
 		$headers = $response->get_headers();
 		if ( $is_list || ( isset( $headers['X-WP-Total'] ) && is_array( $data ) && wp_is_numeric_array( $data ) ) ) {
 			return array(

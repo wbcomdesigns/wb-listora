@@ -22,16 +22,13 @@ class SecurityReview213Test extends WP_UnitTestCase {
 		remove_filter( 'get_user_metadata', $suspended, 10 );
 	}
 
-	public function test_only_secrets_and_outgoing_actions_are_kept_from_mcp() {
-		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_public' );
+	public function test_ability_answers_hide_what_works_without_a_login() {
+		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'hide_secrets' );
 		$method->setAccessible( true );
-		foreach ( array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' ) as $name ) {
-			$this->assertFalse( $method->invoke( null, $name, false ), $name );
-		}
-		$this->assertFalse( $method->invoke( null, 'reply-to-lead', true ), 'It sends mail.' );
-		foreach ( array( 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhooks', 'list-webhook-deliveries', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' ) as $name ) {
-			$this->assertTrue( $method->invoke( null, $name, false ), $name );
-		}
+		$this->assertSame(
+			array( 'items' => array( array( 'id' => 3, 'url' => 'https://example.com', 'secret' => str_repeat( '*', 32 ) ) ), 'latest_receipt_url' => '', 'history' => array( array( 'receipt_url' => '' ) ) ),
+			$method->invoke( null, array( 'items' => array( array( 'id' => 3, 'url' => 'https://example.com', 'secret' => 'whsec_x' ) ), 'latest_receipt_url' => 'https://a/?token=1', 'history' => array( array( 'receipt_url' => 'https://a/?token=2' ) ) ) )
+		);
 	}
 
 	public function test_the_visitor_answers_whoever_wrote_the_reply() {

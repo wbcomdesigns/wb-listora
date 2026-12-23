@@ -41,7 +41,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 = 2.2.2 - December 2026 =
 
 * New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
-* Improve  - An administrator's AI tools can read messages, claims, billing details, webhooks and logs. Secrets and receipt links stay hidden.
+* Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
 * Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 * Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
 * Fix      - Removing demo content gives each listing type its own features and categories back.

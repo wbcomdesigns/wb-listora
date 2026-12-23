@@ -9,7 +9,7 @@ Listora registers WordPress Abilities in the `listora` category, so an assistant
 - Abilities are available at `/wp-abilities/v1/`.
 - Pro abilities appear only while their feature is on.
 - Input that an ability does not know is refused.
-- An ability marked destructive needs `confirm: true`. Ask the site owner first.
+- An ability that deletes, overwrites, spends or sends something needs `confirm: true`. Ask the site owner first.
 - An update changes only what you send. Everything else keeps its value.
 - `update-listing` leaves a draft unpublished until you send `status: "publish"`.
 - An id that does not exist answers 404.
@@ -63,16 +63,15 @@ The photos come with the plugin, so nothing is downloaded, and no email is sent.
 
 ## MCP connectors
 
-AI tools are offered every ability except those that:
+AI tools are offered every ability: what an administrator can do on the admin screens, their assistant can do when asked. That includes reading messages and logs, replying to visitors and managing webhooks. Only administrators can run them.
 
-- answer with a secret, or with a link that works without a login: a new webhook's signing secret and receipt links;
-- exist to send something outside the site: emails and webhooks.
-
-AI tools can read messages from visitors, claims, members' email addresses, billing details, webhooks (with the secret masked) and the logs. Only administrators can run abilities, and they can see all of this already.
+- An ability that deletes, overwrites, spends or sends something needs `confirm: true`. Ask the site owner first.
+- Answers never hold a webhook's signing secret or a receipt link that works without a login. Find those on the admin screens.
+- A webhook's address is shown. Some services, such as Slack and Zapier, treat that address as a key.
 
 Other abilities can still cause the site's normal notification emails, for example when a listing is submitted or a review is approved.
 
-An administrator can still run the hidden ones over REST. To offer one, or hide another:
+To hide one from AI tools:
 
 ```php
 add_filter(
