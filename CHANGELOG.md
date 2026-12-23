@@ -2,6 +2,11 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.2.1] - 2026-12-23
+
+- Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
+- Compat   - Released together with WB Listora Pro 2.2.1. Install both updates together.
+
 ## [2.2.0] - 2026-12-23
 
 - New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.

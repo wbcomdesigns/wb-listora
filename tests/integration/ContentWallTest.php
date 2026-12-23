@@ -348,11 +348,13 @@ class ContentWallTest extends WP_UnitTestCase {
 		}
 		$this->assertFalse( apply_filters( 'rank_math/sitemap/enable_caching', true ) );
 
-		$head = new WP_REST_Request( 'GET', '/yoast/v1/get_head' );
-		$head->set_param( 'url', home_url( '/?p=' . $this->listing ) );
-		$this->assertWPError( \WBListora\Core\Content_Wall::guard_rest( null, $head, '/yoast/v1/get_head' ) );
-		$head->set_param( 'url', home_url( '/?p=' . self::factory()->post->create() ) );
-		$this->assertNull( \WBListora\Core\Content_Wall::guard_rest( null, $head, '/yoast/v1/get_head' ) );
+		// Closed for every address: the plugins and url_to_postid() read `?p=1` and `&listora_listing=` differently.
+		foreach ( array( '/yoast/v1/get_head', '/rankmath/v1/getHead' ) as $route ) {
+			$head = new WP_REST_Request( 'GET', $route );
+			$head->set_param( 'url', get_permalink( self::factory()->post->create() ) );
+			$head->set_param( 'listora_listing', get_post_field( 'post_name', $this->listing ) );
+			$this->assertWPError( \WBListora\Core\Content_Wall::guard_rest( null, $head, $route ) );
+		}
 	}
 
 	public function test_blocks_search_previews_sitemaps_and_activity() {
