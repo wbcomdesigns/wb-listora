@@ -152,6 +152,11 @@ class GeoJSON_Importer {
 				$stats['messages'][] = sprintf( __( 'Feature %1$d: %2$s', 'wb-listora' ), $row_num, $result->get_error_message() );
 			} else {
 				++$stats['imported'];
+				$failed = empty( $mapped['gallery'] ) ? array() : wb_listora_import_gallery( (int) $result, $mapped['gallery'] );
+				if ( $failed ) {
+					/* translators: %d: row or feature number */
+					$stats['messages'][] = wb_listora_import_gallery_message( sprintf( __( 'Feature %d', 'wb-listora' ), $row_num ), $failed );
+				}
 				$missing = wb_listora_import_hold_incomplete( (int) $result, (string) $type_slug );
 				if ( $missing ) {
 					/* translators: %d: row or feature number */
@@ -277,8 +282,8 @@ class GeoJSON_Importer {
 		}
 
 		// Gallery.
-		if ( isset( $props['gallery'] ) && is_array( $props['gallery'] ) ) {
-			$data['gallery'] = array_map( 'esc_url_raw', $props['gallery'] );
+		if ( ! empty( $props['gallery'] ) ) {
+			$data['gallery'] = $props['gallery']; // Media IDs or addresses; wb_listora_import_gallery() checks each.
 		}
 
 		// Post status.

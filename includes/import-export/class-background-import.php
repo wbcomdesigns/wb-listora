@@ -522,6 +522,10 @@ class Background_Import {
 			$created[]     = (int) $post_id;
 			++$imported;
 
+			$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( (int) $post_id, $data['gallery'] );
+			if ( $failed ) {
+				self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
+			}
 			$missing = wb_listora_import_hold_incomplete( (int) $post_id, (string) $type_slug );
 			if ( $missing ) {
 				self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
@@ -777,6 +781,9 @@ class Background_Import {
 		}
 		if ( ! empty( $item['image_url'] ) ) {
 			$data['image_url'] = (string) $item['image_url'];
+		}
+		if ( ! empty( $item['gallery'] ) ) {
+			$data['gallery'] = $item['gallery'];
 		}
 		if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
 			foreach ( $item['meta'] as $key => $value ) {
