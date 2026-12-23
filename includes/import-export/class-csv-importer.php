@@ -201,8 +201,8 @@ class CSV_Importer {
 		$post_id = wp_insert_post(
 			array(
 				'post_type'    => 'listora_listing',
-				'post_title'   => sanitize_text_field( $data['title'] ),
-				'post_content' => wp_kses_post( (string) ( $data['description'] ?? '' ) ),
+				'post_title'   => wb_listora_clean_line( $data['title'] ),
+				'post_content' => wb_listora_clean_html( $data['description'] ?? '' ),
 				'post_status'  => 'publish',
 				'post_author'  => get_current_user_id(),
 			),

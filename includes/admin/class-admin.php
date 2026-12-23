@@ -2013,7 +2013,7 @@ class Admin {
 		} else {
 			$html .= '<div class="listora-reply-form" data-review-id="' . esc_attr( (string) $rev['id'] ) . '">';
 			$html .= '<label class="screen-reader-text" for="listora-reply-' . esc_attr( (string) $rev['id'] ) . '">' . esc_html__( 'Owner reply', 'wb-listora' ) . '</label>';
-			$html .= '<textarea id="listora-reply-' . esc_attr( (string) $rev['id'] ) . '" class="listora-reply-textarea large-text" rows="4" placeholder="' . esc_attr__( 'Write a reply the listing page will show under this review', 'wb-listora' ) . '">' . esc_textarea( (string) $rev['owner_reply'] ) . '</textarea>';
+			$html .= '<textarea id="listora-reply-' . esc_attr( (string) $rev['id'] ) . '" class="listora-reply-textarea large-text" rows="4" placeholder="' . esc_attr__( 'Write a reply the listing page will show under this review', 'wb-listora' ) . '">' . esc_html( (string) $rev['owner_reply'] ) . '</textarea>';
 			$html .= '<p><button type="button" class="listora-btn listora-btn--primary listora-btn--sm listora-reply-submit">' . esc_html( '' === trim( (string) $rev['owner_reply'] ) ? __( 'Post reply', 'wb-listora' ) : __( 'Update reply', 'wb-listora' ) ) . '</button></p>';
 			$html .= '<div class="listora-reply-status" role="status"></div></div>';
 		}
@@ -2076,7 +2076,7 @@ class Admin {
 
 		// Optional reason from the Reject dialog; it is the text of the rejection email.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the row-action nonce was checked above.
-		$reason  = isset( $_GET['claim_reason'] ) ? sanitize_textarea_field( wp_unslash( $_GET['claim_reason'] ) ) : '';
+		$reason  = isset( $_GET['claim_reason'] ) ? wb_listora_clean_text( wp_unslash( $_GET['claim_reason'] ) ) : '';
 		$done    = 0;
 		$same    = 0;
 		$claimed = 0;

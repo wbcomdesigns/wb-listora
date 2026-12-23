@@ -178,7 +178,7 @@ class CSV_Exporter {
 				// header labels, used only for the header row above).
 				foreach ( array_keys( $meta_fields ) as $key ) {
 					$value = \WBListora\Core\Meta_Handler::get_value( $post->ID, $key );
-					$row[] = is_array( $value ) ? wp_json_encode( $value ) : (string) $value;
+					$row[] = is_array( $value ) ? wp_json_encode( $value ) : wb_listora_decode_text( (string) $value );
 				}
 
 				fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $row ), ',', '"', '\\' );

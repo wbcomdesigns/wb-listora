@@ -37,6 +37,8 @@ class Request_Shape_Guard {
 	private const SINGLE_VALUE_SANITIZERS = array(
 		'sanitize_text_field',
 		'sanitize_textarea_field',
+		'wb_listora_clean_line',
+		'wb_listora_clean_text',
 		'sanitize_key',
 		'sanitize_title',
 		'sanitize_hex_color',

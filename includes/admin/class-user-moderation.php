@@ -432,7 +432,7 @@ class User_Moderation {
 							rows="3"
 							cols="50"
 							class="regular-text"
-						><?php echo esc_textarea( $reason ); ?></textarea>
+						><?php echo esc_html( $reason ); ?></textarea>
 					</p>
 					<p class="description">
 						<?php esc_html_e( 'Recorded for your own reference and shown in the Users list. It is not emailed to the member.', 'wb-listora' ); ?>
@@ -470,7 +470,7 @@ class User_Moderation {
 
 		$wants_suspended = ! empty( $_POST['listora_member_suspended'] );
 		$reason          = isset( $_POST['listora_member_suspended_reason'] )
-			? sanitize_textarea_field( wp_unslash( $_POST['listora_member_suspended_reason'] ) )
+			? wb_listora_clean_text( wp_unslash( $_POST['listora_member_suspended_reason'] ) )
 			: '';
 
 		if ( $wants_suspended ) {

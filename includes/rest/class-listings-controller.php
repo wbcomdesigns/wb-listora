@@ -398,7 +398,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'details' => array(
 							'type'              => 'string',
 							'required'          => false,
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
 				),
@@ -535,7 +535,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'reason' => array(
 							'type'              => 'string',
 							'default'           => '',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 							'description'       => __( 'For action=reject: optional reason shown to the listing owner in the rejection email.', 'wb-listora' ),
 						),
 					),
@@ -916,7 +916,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		$data = array(
 			'id'             => $post->ID,
 			'title'          => wb_listora_decode_text( $post->post_title ),
-			'excerpt'        => \WBListora\Core\Entitlements::excerpt( $post_id, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
+			'excerpt'        => wb_listora_decode_text( \WBListora\Core\Entitlements::excerpt( $post_id, wp_strip_all_tags( get_the_excerpt( $post ) ) ) ), // Tags out first, then codes to characters: a typed "<" stays. Plain text, never HTML.
 			'status'         => $post->post_status,
 			'author_id'      => (int) $post->post_author,
 			'date'           => $post->post_date,

@@ -59,7 +59,7 @@ class Claims_Controller extends WP_REST_Controller {
 						'proof_text' => array(
 							'type'              => 'string',
 							'required'          => true,
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						'role'       => array(
 							'type'              => 'string',
@@ -117,7 +117,7 @@ class Claims_Controller extends WP_REST_Controller {
 						'admin_notes' => array(
 							'type'              => 'string',
 							'default'           => '',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
 				),

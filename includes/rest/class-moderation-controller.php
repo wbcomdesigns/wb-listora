@@ -129,7 +129,7 @@ class Moderation_Controller extends WP_REST_Controller {
 						'reason' => array(
 							'type'              => 'string',
 							'default'           => '',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
 				),

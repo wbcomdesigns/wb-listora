@@ -219,7 +219,7 @@ class Services_Metabox {
 					class="large-text"
 					aria-label="<?php esc_attr_e( 'Service description', 'wb-listora' ); ?>"
 					placeholder="<?php esc_attr_e( 'Description (optional)', 'wb-listora' ); ?>"
-				><?php echo esc_textarea( (string) ( $service['description'] ?? '' ) ); ?></textarea>
+				><?php echo esc_html( (string) ( $service['description'] ?? '' ) ); ?></textarea>
 			</td>
 			<td data-label="<?php echo esc_attr__( 'Price', 'wb-listora' ); ?>">
 				<input

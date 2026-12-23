@@ -157,7 +157,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 				if ( $required ) {
 					echo ' required';
 				}
-				echo '>' . ( $has_value ? esc_textarea( (string) $existing_value ) : '' ) . '</textarea>';
+				echo '>' . ( $has_value ? esc_html( (string) $existing_value ) : '' ) . '</textarea>';
 				break;
 
 			case 'number':

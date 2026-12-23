@@ -415,8 +415,8 @@ class Field {
 		$type = $this->props['type'];
 
 		$callbacks = array(
-			'text'           => 'sanitize_text_field',
-			'textarea'       => 'sanitize_textarea_field',
+			'text'           => 'wb_listora_clean_line',
+			'textarea'       => 'wb_listora_clean_text',
 			'wysiwyg'        => 'wp_kses_post',
 			'number'         => array( $this, 'sanitize_number' ),
 			'url'            => 'esc_url_raw',

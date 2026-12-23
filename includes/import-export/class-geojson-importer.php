@@ -235,16 +235,16 @@ class GeoJSON_Importer {
 
 		// Title.
 		if ( isset( $props['title'] ) ) {
-			$data['title'] = sanitize_text_field( $props['title'] );
+			$data['title'] = wb_listora_clean_line( $props['title'] );
 		} elseif ( isset( $props['name'] ) ) {
-			$data['title'] = sanitize_text_field( $props['name'] );
+			$data['title'] = wb_listora_clean_line( $props['name'] );
 		}
 
 		// Description.
 		if ( isset( $props['description'] ) ) {
-			$data['description'] = wp_kses_post( $props['description'] );
+			$data['description'] = wb_listora_clean_html( $props['description'] );
 		} elseif ( isset( $props['content'] ) ) {
-			$data['description'] = wp_kses_post( $props['content'] );
+			$data['description'] = wb_listora_clean_html( $props['content'] );
 		}
 
 		// Categories.

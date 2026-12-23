@@ -98,4 +98,14 @@
 	<arg value="ps"/>
 	<arg name="colors"/>
 	<arg name="extensions" value="php"/>
+	<!-- Free's own cleaning functions: they wrap core's and keep a typed "<". -->
+	<rule ref="WordPress.Security.ValidatedSanitizedInput">
+		<properties>
+			<property name="customSanitizingFunctions" type="array">
+				<element value="wb_listora_clean_line"/>
+				<element value="wb_listora_clean_text"/>
+				<element value="wb_listora_clean_html"/>
+			</property>
+		</properties>
+	</rule>
 </ruleset>

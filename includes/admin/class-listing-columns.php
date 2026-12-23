@@ -769,7 +769,7 @@ class Listing_Columns {
 		// 10346233770). Stored before the status write so the notification
 		// listener on transition_post_status can read it immediately.
 		if ( 'listora_rejected' === $new_status && isset( $_GET['reason'] ) ) {
-			$reason = sanitize_textarea_field( wp_unslash( $_GET['reason'] ) );
+			$reason = wb_listora_clean_text( wp_unslash( $_GET['reason'] ) );
 			if ( '' !== $reason ) {
 				update_post_meta( $post_id, '_listora_rejection_reason', $reason );
 			}

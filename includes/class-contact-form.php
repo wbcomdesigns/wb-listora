@@ -134,7 +134,7 @@ class Contact_Form {
 						'message'  => array(
 							'type'              => 'string',
 							'required'          => true,
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						'phone'    => array(
 							'type'              => 'string',

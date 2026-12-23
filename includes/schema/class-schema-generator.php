@@ -101,14 +101,14 @@ class Schema_Generator {
 		$data = array(
 			'@context' => 'https://schema.org',
 			'@type'    => $this->schema_type,
-			'name'     => $this->post->post_title,
+			'name'     => wb_listora_decode_text( $this->post->post_title ),
 			'url'      => get_permalink( $this->post_id ),
 		);
 
 		// Google's job results require `title` and `datePosted`; `name` does not
 		// stand in for title.
 		if ( 'JobPosting' === $this->schema_type ) {
-			$data['title']      = $this->post->post_title;
+			$data['title']      = wb_listora_decode_text( $this->post->post_title );
 			$data['datePosted'] = get_post_time( 'c', true, $this->post );
 		}
 
@@ -122,7 +122,7 @@ class Schema_Generator {
 			? $this->post->post_excerpt
 			: wp_trim_words( wp_strip_all_tags( strip_shortcodes( $this->post->post_content ) ), 55, '' );
 		if ( $excerpt ) {
-			$data['description'] = \WBListora\Core\Entitlements::excerpt( (int) $this->post->ID, wp_strip_all_tags( $excerpt ) );
+			$data['description'] = wb_listora_decode_text( \WBListora\Core\Entitlements::excerpt( (int) $this->post->ID, wp_strip_all_tags( $excerpt ) ) );
 		}
 
 		// Image.
@@ -315,8 +315,8 @@ class Schema_Generator {
 					'@type'       => 'Offer',
 					'itemOffered' => array(
 						'@type'       => 'Service',
-						'name'        => $svc['title'],
-						'description' => $svc['description'],
+						'name'        => wb_listora_decode_text( $svc['title'] ),
+						'description' => wb_listora_decode_text( $svc['description'] ),
 					),
 				);
 
@@ -768,7 +768,7 @@ class Schema_Generator {
 
 		// The listing itself — leaf node, no URL.
 		$items[] = array(
-			'name' => $post->post_title,
+			'name' => wb_listora_decode_text( $post->post_title ),
 			'url'  => '',
 		);
 

@@ -85,7 +85,7 @@ class Search_Controller extends WP_REST_Controller {
 						'q'     => array(
 							'required'          => true,
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_text_field',
+							'sanitize_callback' => 'wb_listora_clean_line',
 							'description'       => __( 'Search query for autocomplete.', 'wb-listora' ),
 						),
 						'type'  => array(
@@ -114,14 +114,14 @@ class Search_Controller extends WP_REST_Controller {
 		return array(
 			'keyword'       => array(
 				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'wb_listora_clean_line',
 				'default'           => '',
 			),
 			// Alias — /search/suggest uses `q=`, so accept the same name here
 			// to avoid consumer confusion. Coalesced in search() below.
 			'q'             => array(
 				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => 'wb_listora_clean_line',
 				'default'           => '',
 			),
 			'type'          => array(
@@ -617,7 +617,7 @@ class Search_Controller extends WP_REST_Controller {
 				// Search results only include the excerpt — apply_filters('the_content')
 				// on the full body inflated every card response by 30–50%. Apps that
 				// need full body fetch /listings/{id}/detail.
-				'excerpt'           => \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( wb_listora_decode_text( get_the_excerpt( $post ) ) ) ), // Plain text: decoded markup never reaches a client as a tag.
+				'excerpt'           => wb_listora_decode_text( \WBListora\Core\Entitlements::excerpt( (int) $post->ID, wp_strip_all_tags( get_the_excerpt( $post ) ) ) ), // Tags out first, then codes to characters: a typed "<" stays. Plain text, never HTML.
 				'link'              => get_permalink( $post->ID ),
 				// Same value under the name the detail and favourites routes use; `link` stays for existing clients.
 				'url'               => get_permalink( $post->ID ),

@@ -252,7 +252,7 @@ class Search_Engine implements Search_Engine_Interface {
 	 * @return string BOOLEAN MODE expression, or '' when nothing usable remained.
 	 */
 	private static function build_boolean_keyword( $keyword ) {
-		$keyword = trim( $keyword );
+		$keyword = trim( wb_listora_decode_text( $keyword ) ); // "&lt;" is an operator to drop below, not the word "lt".
 		if ( '' === $keyword ) {
 			return '';
 		}

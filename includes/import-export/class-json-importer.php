@@ -196,16 +196,16 @@ class JSON_Importer {
 
 		// Title.
 		if ( isset( $item['title'] ) ) {
-			$data['title'] = sanitize_text_field( $item['title'] );
+			$data['title'] = wb_listora_clean_line( $item['title'] );
 		} elseif ( isset( $item['name'] ) ) {
-			$data['title'] = sanitize_text_field( $item['name'] );
+			$data['title'] = wb_listora_clean_line( $item['name'] );
 		}
 
 		// Description.
 		if ( isset( $item['description'] ) ) {
-			$data['description'] = wp_kses_post( $item['description'] );
+			$data['description'] = wb_listora_clean_html( $item['description'] );
 		} elseif ( isset( $item['content'] ) ) {
-			$data['description'] = wp_kses_post( $item['content'] );
+			$data['description'] = wb_listora_clean_html( $item['content'] );
 		}
 
 		// Categories (accept string, array, or comma-separated).
