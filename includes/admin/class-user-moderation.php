@@ -77,7 +77,7 @@ class User_Moderation {
 
 	/**
 	 * Whether this member may be suspended by the current user: never yourself,
-	 * never a fellow moderator.
+	 * never a fellow moderator, and on a network never someone of another site only.
 	 *
 	 * @since 2.1.3
 	 *
@@ -85,7 +85,9 @@ class User_Moderation {
 	 * @return bool
 	 */
 	public static function can_target( int $user_id ): bool {
-		return get_current_user_id() !== $user_id && ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
+		return get_current_user_id() !== $user_id
+			&& ( is_user_member_of_blog( $user_id ) || is_super_admin() )
+			&& ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
 	}
 
 	/**
