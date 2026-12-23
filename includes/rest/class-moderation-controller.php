@@ -217,7 +217,7 @@ class Moderation_Controller extends WP_REST_Controller {
 			)
 		);
 
-		cache_users( array_filter( array_map( 'intval', wp_list_pluck( $result['rows'], 'user_id' ) ) ) );
+		wb_listora_prime_members( wp_list_pluck( $result['rows'], 'user_id' ) );
 		wp_prime_option_caches(
 			array_map(
 				static fn ( $row ) => Reviews_Model::REPORTS_OPTION_PREFIX . (int) $row['id'],

@@ -66,6 +66,34 @@ class ReviewListQueriesTest extends WP_UnitTestCase {
 		$this->assertSame( $few, $many );
 	}
 
+	public function test_a_long_blocked_list_costs_the_same_on_my_dashboard() {
+		global $wpdb;
+		wp_set_current_user( self::factory()->user->create() );
+		$blocked = self::factory()->user->create_many( 20 );
+		$cost    = array();
+		foreach ( array( 5, 5, 20 ) as $count ) { // The first draw sets things up once.
+			$some = static fn() => array_slice( $blocked, 0, $count );
+			add_filter( 'wb_listora_blocked_members', $some );
+			wp_cache_flush();
+			$before = $wpdb->num_queries;
+			$html   = wb_listora_get_template_html( 'blocks/user-dashboard/tab-profile.php', array( 'user_id' => get_current_user_id(), 'user' => wp_get_current_user(), 'view_data' => array() ) );
+			$cost[] = $wpdb->num_queries - $before;
+			remove_filter( 'wb_listora_blocked_members', $some );
+			$this->assertSame( $count, substr_count( $html, 'listora-dashboard__blocked-name' ) );
+		}
+		$this->assertSame( $cost[1], $cost[2] );
+	}
+
+	public function test_jetonomy_loads_its_pictures_for_the_whole_list() {
+		if ( ! class_exists( '\Jetonomy\Avatar' ) ) {
+			eval( 'namespace Jetonomy; class Avatar { public static $primed = array(); public static function prime( array $ids ): void { self::$primed[] = array_values( $ids ); } }' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged -- stand-in, Jetonomy is not installed here.
+		}
+		$listing = $this->listing( 3 );
+		\Jetonomy\Avatar::$primed = array();
+		$rows = \WBListora\Core\Listing_Data::get_reviews( $listing );
+		$this->assertSame( array( array_map( 'intval', array_column( $rows, 'user_id' ) ) ), \Jetonomy\Avatar::$primed );
+	}
+
 	public function test_reviews_without_photos_or_author_are_fine() {
 		global $wpdb;
 		$listing = $this->listing( 3 );

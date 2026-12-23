@@ -2863,6 +2863,25 @@ if ( ! function_exists( 'wb_listora_format_address_parts' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_prime_members' ) ) {
+	/**
+	 * Load the members of a list, and what their pictures need, in one go. Call it before the loop.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<int|string> $user_ids Member IDs.
+	 */
+	function wb_listora_prime_members( array $user_ids ): void {
+		$user_ids = array_filter( array_map( 'intval', $user_ids ) );
+		cache_users( $user_ids );
+		// Jetonomy filters every member picture and reads its own table for each one. Older versions have no prime().
+		$prime = array( '\Jetonomy\Avatar', 'prime' );
+		if ( is_callable( $prime ) ) {
+			call_user_func( $prime, $user_ids );
+		}
+	}
+}
+
 if ( ! function_exists( 'wb_listora_review_author_name' ) ) {
 
 	/**

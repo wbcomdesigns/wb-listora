@@ -4441,7 +4441,7 @@
         "mixed $is_listora",
         "mixed $screen"
       ],
-      "where": "includes/class-template-helpers.php:3023",
+      "where": "includes/class-template-helpers.php:3042",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6110,7 +6110,7 @@
         "$user_id",
         "$user"
       ],
-      "where": "includes/class-template-helpers.php:2908",
+      "where": "includes/class-template-helpers.php:2927",
       "purpose": "Display name shown as a review's author.",
       "consumed_by": []
     },
@@ -6122,7 +6122,7 @@
         "array",
         "mixed($listing_type_slug) $listing_type_slug"
       ],
-      "where": "includes/class-template-helpers.php:3194",
+      "where": "includes/class-template-helpers.php:3213",
       "purpose": "Review rating criteria configuration",
       "consumed_by": [
         {

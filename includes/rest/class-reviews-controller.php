@@ -324,7 +324,7 @@ class Reviews_Controller extends WP_REST_Controller {
 		$summary = \WBListora\Core\Listing_Data::get_review_distribution( $listing_id );
 
 		// One read for every author on the page: name, picture and profile link then find them in the cache.
-		cache_users( array_filter( array_map( 'intval', array_column( $rows, 'user_id' ) ) ) );
+		wb_listora_prime_members( array_column( $rows, 'user_id' ) );
 
 		// Format reviews. `false` (not `null`) is passed for a row whose author
 		// isn't in the batch map — `null` means "not provided, go resolve it
