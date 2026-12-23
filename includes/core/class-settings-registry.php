@@ -28,6 +28,15 @@ final class Settings_Registry {
 	const HIDDEN = '********';
 
 	/**
+	 * Values that let other services or the public in: they need a yes, as every secret does.
+	 */
+	const OPENS = array(
+		'app_password_login'        => true,
+		'feature.outgoing_webhooks' => true,
+		'visibility'                => 'public',
+	);
+
+	/**
 	 * The settings, id => row.
 	 *
 	 * A row has section (a settings tab), group (the box on it), label, type and description. Optional:
@@ -121,9 +130,10 @@ final class Settings_Registry {
 	 *
 	 * @param array<string, mixed> $changes Setting id => new value.
 	 * @param bool                 $dry_run Only say what would change.
-	 * @return array<string, array{old:mixed,new:mixed}>|\WP_Error Only the settings that change.
+	 * @param bool                 $confirm The owner agreed to a change of a key, or one that opens the site.
+	 * @return array<string, array{old:mixed,new:mixed,needs_confirm?:bool}>|\WP_Error Only the settings that change.
 	 */
-	public static function update( array $changes, bool $dry_run = false ) {
+	public static function update( array $changes, bool $dry_run = false, bool $confirm = false ) {
 		$rows    = self::all();
 		$unknown = array_diff( array_keys( $changes ), array_keys( $rows ) );
 		if ( $unknown ) {
@@ -166,23 +176,6 @@ final class Settings_Registry {
 			return self::refuse( $errors );
 		}
 
-		if ( ! $dry_run ) {
-			if ( null !== $stored ) {
-				update_option( Settings_Page::OPTION_KEY, $stored, false );
-				wb_listora_get_setting( null, null, true );
-			}
-			foreach ( $own as $id => $value ) {
-				if ( isset( $rows[ $id ]['write'] ) ) {
-					$rows[ $id ]['write']( $value );
-				} else {
-					$option = $rows[ $id ]['option'];
-					$value  = is_bool( $value ) ? (int) $value : $value; // update_option() does not save false over a missing option.
-					update_option( $option, isset( $rows[ $id ]['key'] ) ? array_merge( (array) get_option( $option, array() ), array( $rows[ $id ]['key'] => $value ) ) : $value );
-				}
-			}
-			$new = self::values( $rows );
-		}
-
 		$result = array();
 		foreach ( $changes as $id => $value ) {
 			$secret = ! empty( $rows[ $id ]['secret'] );
@@ -194,7 +187,35 @@ final class Settings_Registry {
 					'old' => $old[ $id ],
 					'new' => $new[ $id ],
 				);
+				if ( $secret || ( isset( self::OPENS[ $id ] ) && self::OPENS[ $id ] === $new[ $id ] ) ) {
+					$result[ $id ]['needs_confirm'] = true;
+				}
 			}
+		}
+		if ( $dry_run ) {
+			return $result;
+		}
+		$sensitive = array_keys( array_filter( $result, static fn( $change ) => isset( $change['needs_confirm'] ) ) );
+		if ( $sensitive && ! $confirm ) {
+			return self::refuse( array_fill_keys( $sensitive, __( 'This changes a key or opens the site. Ask the site owner, then send confirm: true.', 'wb-listora' ) ) );
+		}
+
+		if ( null !== $stored ) {
+			update_option( Settings_Page::OPTION_KEY, $stored, false );
+			wb_listora_get_setting( null, null, true );
+		}
+		foreach ( $own as $id => $value ) {
+			if ( isset( $rows[ $id ]['write'] ) ) {
+				$rows[ $id ]['write']( $value );
+			} else {
+				$option = $rows[ $id ]['option'];
+				$value  = is_bool( $value ) ? (int) $value : $value; // update_option() does not save false over a missing option.
+				update_option( $option, isset( $rows[ $id ]['key'] ) ? array_merge( (array) get_option( $option, array() ), array( $rows[ $id ]['key'] => $value ) ) : $value );
+			}
+		}
+		$new = self::values( $rows );
+		foreach ( $result as $id => $change ) {
+			$result[ $id ]['new'] = $new[ $id ];
 		}
 		return $result;
 	}

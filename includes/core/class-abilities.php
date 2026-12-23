@@ -417,8 +417,8 @@ class Abilities {
 	 * @return \WP_REST_Request
 	 */
 	private static function request( string $method, string $route, array $input ): \WP_REST_Request {
-		if ( '/manage/demo' !== $route ) {
-			unset( $input['confirm'] ); // Only this route asks for it itself.
+		if ( ! str_starts_with( $route, '/manage/' ) ) {
+			unset( $input['confirm'] ); // Only these routes ask for it themselves.
 		}
 		$url_params = array();
 		$path       = preg_replace_callback(

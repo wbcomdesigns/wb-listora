@@ -65,7 +65,12 @@ class Manage_Controller {
 						'dry_run'  => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => __( 'Only show what would change.', 'wb-listora' ),
+							'description' => __( 'Only show what would change. needs_confirm marks what will not be saved without confirm.', 'wb-listora' ),
+						),
+						'confirm'  => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'Send true after the site owner agreed to a change that needs_confirm marks.', 'wb-listora' ),
 						),
 					),
 				),
@@ -263,7 +268,7 @@ class Manage_Controller {
 	 */
 	public function update_settings( WP_REST_Request $request ) {
 		$dry_run = (bool) $request->get_param( 'dry_run' );
-		$changed = Settings_Registry::update( (array) $request->get_param( 'settings' ), $dry_run );
+		$changed = Settings_Registry::update( (array) $request->get_param( 'settings' ), $dry_run, (bool) $request->get_param( 'confirm' ) );
 		if ( is_wp_error( $changed ) ) {
 			return $changed;
 		}

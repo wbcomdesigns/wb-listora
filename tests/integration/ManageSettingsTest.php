@@ -50,12 +50,30 @@ class ManageSettingsTest extends WP_UnitTestCase {
 	}
 
 	public function test_a_secret_is_never_shown_and_its_mask_keeps_it() {
-		$answer = $this->send( 'PUT', array( 'settings' => array( 'google_maps_key' => 'REAL-KEY' ) ) );
+		$answer = $this->send( 'PUT', array( 'settings' => array( 'google_maps_key' => 'REAL-KEY' ), 'confirm' => true ) );
 		$this->assertSame( 200, $answer->get_status() );
 		$shown = $this->send( 'GET', array( 'search' => 'google_maps_key' ) )->get_data()['settings'][0]['value'];
 		$this->assertStringNotContainsString( 'REAL-KEY', wp_json_encode( array( $answer->get_data(), $shown ) ) );
 		$this->send( 'PUT', array( 'settings' => array( 'google_maps_key' => $shown ) ) );
 		$this->assertSame( 'REAL-KEY', wb_listora_get_setting( 'google_maps_key' ) );
+	}
+
+	public function test_a_key_and_an_opening_need_a_yes() {
+		update_option( 'wb_listora_settings', array( 'google_maps_key' => 'REAL-KEY' ) );
+		update_option( 'wb_listora_app_password_login', 0 );
+		wb_listora_get_setting( null, null, true );
+		foreach ( array( array( 'google_maps_key' => 'OTHER' ), array( 'google_maps_key' => '' ), array( 'app_password_login' => true ) ) as $change ) {
+			$id  = array_key_first( $change );
+			$dry = $this->send( 'PUT', array( 'settings' => $change, 'dry_run' => true ) );
+			$this->assertTrue( $dry->get_data()['changed']->{$id}['needs_confirm'] );
+			$this->assertSame( 400, $this->send( 'PUT', array( 'settings' => $change + array( 'per_page' => 7 ) ) )->get_status() );
+			$this->assertSame( 'REAL-KEY', get_option( 'wb_listora_settings' )['google_maps_key'] );
+			$this->assertNotSame( 7, get_option( 'wb_listora_settings' )['per_page'] ?? 0 );
+		}
+		$this->assertSame( 200, $this->send( 'PUT', array( 'settings' => array( 'google_maps_key' => '' ), 'confirm' => true ) )->get_status() );
+		$this->assertSame( '', get_option( 'wb_listora_settings' )['google_maps_key'] );
+		$this->send( 'PUT', array( 'settings' => array( 'app_password_login' => true ), 'confirm' => true ) );
+		$this->assertSame( 200, $this->send( 'PUT', array( 'settings' => array( 'app_password_login' => false ) ) )->get_status(), 'Closing needs no yes.' );
 	}
 
 	public function test_only_an_administrator() {
@@ -77,7 +95,7 @@ class ManageSettingsTest extends WP_UnitTestCase {
 			}
 			$old = Settings_Registry::values( Settings_Registry::all() );
 			$new = $this->other_value( $row, $old[ $id ] );
-			$out = Settings_Registry::update( array( $id => $new ) );
+			$out = Settings_Registry::update( array( $id => $new ), false, true );
 			if ( is_wp_error( $out ) ) {
 				$wrong[] = $out->get_error_message();
 				continue;
@@ -88,7 +106,7 @@ class ManageSettingsTest extends WP_UnitTestCase {
 			if ( $moved !== array( $id ) || ( empty( $row['secret'] ) && $now[ $id ] !== $new ) ) {
 				$wrong[] = $id . ' sent ' . wp_json_encode( $new ) . ' got ' . wp_json_encode( $now[ $id ] ) . ' moved ' . implode( ',', $moved );
 			}
-			$back = Settings_Registry::update( array( $id => $old[ $id ] ) );
+			$back = Settings_Registry::update( array( $id => $old[ $id ] ), false, true );
 			if ( is_wp_error( $back ) || Settings_Registry::values( array( $id => $row ) )[ $id ] !== $old[ $id ] ) {
 				$wrong[] = $id . ' does not go back';
 			}

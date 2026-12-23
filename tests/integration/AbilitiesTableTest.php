@@ -1,0 +1,97 @@
+<?php
+/**
+ * Every ability: what it says about itself, who may run it, and the shared contract run for real.
+ *
+ * @package WBListora
+ */
+
+/**
+ * @group listora
+ */
+class AbilitiesTableTest extends WP_UnitTestCase {
+
+	public function set_up() {
+		parent::set_up();
+		if ( ! function_exists( 'wp_get_abilities' ) ) {
+			$this->markTestSkipped( 'This WordPress has no Abilities API.' );
+		}
+		do_action( 'rest_api_init' );
+	}
+
+	/** @return array<string, WP_Ability> */
+	private function abilities(): array {
+		$own = array();
+		foreach ( wp_get_abilities() as $ability ) {
+			if ( str_starts_with( $ability->get_name(), 'listora/' ) ) {
+				$own[ substr( $ability->get_name(), 8 ) ] = $ability;
+			}
+		}
+		return $own;
+	}
+
+	/** @param array<string, mixed>|null $input */
+	private function run_it( string $name, ?array $input = null ) {
+		$answer = wp_get_ability( 'listora/' . $name )->execute( $input );
+		$this->assertNotWPError( $answer, $name );
+		return json_decode( (string) wp_json_encode( $answer ), true );
+	}
+
+	public function test_every_row() {
+		$abilities = $this->abilities();
+		$this->assertSame( array(), array_diff( array( 'describe', 'get-settings', 'update-settings', 'get-setup-state', 'run-setup', 'get-demo-state', 'seed-demo', 'remove-demo' ), array_keys( $abilities ) ) );
+		$wrong = array();
+		foreach ( $abilities as $name => $ability ) {
+			$flags = $ability->get_meta_item( 'annotations' );
+			foreach ( array( 'readonly', 'destructive', 'idempotent', 'open_world' ) as $flag ) {
+				if ( ! is_bool( $flags[ $flag ] ?? null ) ) {
+					$wrong[] = "$name: $flag";
+				}
+			}
+			$input = $ability->get_input_schema();
+			if ( false !== ( $input['additionalProperties'] ?? null ) || empty( $ability->get_output_schema()['type'] ) ) {
+				$wrong[] = "$name: schemas";
+			}
+			if ( ! empty( $flags['destructive'] ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
+				$wrong[] = "$name: destructive without confirm";
+			}
+			if ( ! empty( $flags['readonly'] ) && ! empty( $flags['destructive'] ) ) {
+				$wrong[] = "$name: reads and destroys";
+			}
+		}
+		$this->assertSame( array(), $wrong );
+	}
+
+	public function test_nobody_but_an_administrator() {
+		$allowed = array();
+		foreach ( array( '', 'subscriber', 'author', 'editor' ) as $role ) {
+			wp_set_current_user( $role ? self::factory()->user->create( array( 'role' => $role ) ) : 0 );
+			foreach ( $this->abilities() as $name => $ability ) {
+				$input = array();
+				foreach ( $ability->get_input_schema()['required'] ?? array() as $key ) {
+					$type          = $ability->get_input_schema()['properties'][ $key ]['type'] ?? 'string';
+					$input[ $key ] = 'confirm' === $key ? true : ( array( 'integer' => 1, 'array' => array( 1 ), 'object' => array( 'a' => 1 ), 'boolean' => true )[ is_array( $type ) ? $type[0] : $type ] ?? 'x' );
+				}
+				if ( true === $ability->check_permissions( $input ) ) {
+					$allowed[] = $role . ': ' . $name;
+				}
+			}
+		}
+		$this->assertSame( array(), $allowed );
+	}
+
+	public function test_the_contract_runs() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertSame( WB_LISTORA_VERSION, $this->run_it( 'describe' )['version'] );
+		$this->assertNotEmpty( $this->run_it( 'get-settings', array( 'search' => 'per_page' ) )['settings'] );
+		$this->assertSame( 9, $this->run_it( 'update-settings', array( 'settings' => array( 'per_page' => 9 ) ) )['changed']['per_page']['new'] );
+		$this->assertArrayHasKey( 'google_maps_key', $this->run_it( 'update-settings', array( 'settings' => array( 'google_maps_key' => 'K' ), 'confirm' => true ) )['changed'] );
+		$this->run_it( 'run-setup', array() );
+		$this->assertTrue( $this->run_it( 'get-setup-state' )['complete'] );
+		$seeded = $this->run_it( 'seed-demo', array( 'kinds' => array( 'place' => 1 ) ) );
+		$this->assertCount( 1, $seeded['created']['place'] );
+		$this->assertTrue( $this->run_it( 'get-demo-state' )['present'] );
+		$this->assertWPError( wp_get_ability( 'listora/remove-demo' )->execute( array() ) );
+		$this->assertFalse( $this->run_it( 'remove-demo', array( 'confirm' => true ) )['present'] );
+		$this->assertNull( get_post( $seeded['created']['place'][0] ) );
+	}
+}
