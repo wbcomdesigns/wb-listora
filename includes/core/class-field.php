@@ -447,7 +447,13 @@ class Field {
 		 */
 		$callbacks = apply_filters( 'wb_listora_field_sanitize_callbacks', $callbacks );
 
-		return isset( $callbacks[ $type ] ) ? $callbacks[ $type ] : 'sanitize_text_field';
+		$callback = $callbacks[ $type ] ?? 'sanitize_text_field';
+
+		// These core functions crash on a list, which an import or an API call can send.
+		if ( in_array( $callback, array( 'esc_url_raw', 'sanitize_email', 'wp_kses_post', 'sanitize_hex_color' ), true ) ) {
+			return static fn( $value ) => $callback( is_scalar( $value ) ? (string) $value : '' );
+		}
+		return $callback;
 	}
 
 	/**

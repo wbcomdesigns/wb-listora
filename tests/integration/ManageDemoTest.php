@@ -108,6 +108,10 @@ class ManageDemoTest extends WP_UnitTestCase {
 			$this->assertNotEmpty( $writers );
 			$this->assertSame( array(), array_diff( $writers, $people ) );
 			$this->assertNotContains( (int) get_post_field( 'post_author', $id ), $writers, 'No owner reviews their own listing.' );
+			$owner = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM %i WHERE listing_id = %d AND status = 'approved'", $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'claims', $id ) );
+			if ( $owner ) {
+				$this->assertSame( (int) $owner, (int) get_post_field( 'post_author', $id ), 'An approved claim owns the listing.' );
+			}
 		}
 		$this->assertFalse( get_user_by( 'login', 'contributor1' ), 'No sample accounts.' );
 		$this->demo( 'DELETE', array( 'confirm' => true ) );

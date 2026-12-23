@@ -177,4 +177,18 @@ class JsonImporterTest extends WP_UnitTestCase {
 		$this->assertSame( -73.9654, $first_feature['geometry']['coordinates'][0] );
 		$this->assertSame( 40.7829, $first_feature['geometry']['coordinates'][1] );
 	}
+
+	/**
+	 * A value of the wrong type is left out; it does not stop the import.
+	 */
+	public function test_wrong_value_types_do_not_stop_the_import() {
+		$keys = array( 'description', 'content', 'categories', 'category', 'tags', 'location', 'features', 'image_url', 'image', 'gallery', 'status', 'address', 'lat', 'lng', 'phone', 'email', 'website', 'meta', 'city', 'hours', 'business_hours', 'price' );
+		foreach ( array( array( array( 'x' ) ), 7, true ) as $wrong ) {
+			$bad   = array_fill_keys( $keys, $wrong ) + array( 'title' => 'Bad' );
+			$json  = JSON_Importer::import( $this->write_temp_json( array( '0' => array( 'title' => 'Good' ), 'a' => $bad ) ), 'business' );
+			$point = static fn( $p ) => array( 'type' => 'Feature', 'properties' => $p, 'geometry' => array( 'type' => 'Point', 'coordinates' => array( 1, 2 ) ) );
+			$geo   = GeoJSON_Importer::import( $this->write_temp_json( array( 'type' => 'FeatureCollection', 'features' => array( '0' => $point( array( 'title' => 'Good' ) ), 'a' => $point( $bad ) ) ) ), 'business' );
+			$this->assertSame( array( 2, 2 ), array( $json['imported'], $geo['imported'] ), wp_json_encode( array( $json, $geo ) ) );
+		}
+	}
 }

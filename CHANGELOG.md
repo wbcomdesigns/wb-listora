@@ -15,6 +15,11 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Listora blocks look the same in the block editor as on the site.
 - Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
 - Fix      - A listing leaves a category's search results at once when the category is taken off it or deleted.
+- Fix      - A JSON or GeoJSON import no longer stops when a value has the wrong type, such as a list where a web address belongs. The value is left out.
+- Fix      - Importing settings with a wrong value changes nothing and says what is wrong. Before, a wrong number could become 1. Settings this version does not know are left out and named in the answer.
+- Fix      - Resetting some settings over the API answers with the settings as they are now, and with an error when none of the names is a setting.
+- Fix      - A file over the server's upload limit is called too large, with the limit. Before, a large photo was called unreadable.
+- Fix      - A listing whose demo claim is approved belongs to the member who claimed it.
 - Fix      - The API gives a draft listing its real creation date.
 - Fix      - The profile ability for AI tools saves social links. Before, it removed them.
 - Fix      - An AI tool that changes the title of a draft listing no longer publishes it.

@@ -187,7 +187,7 @@ class JSON_Importer {
 			$data = array( $data );
 		}
 
-		return $data;
+		return array_values( $data );
 	}
 
 	/**
@@ -236,9 +236,9 @@ class JSON_Importer {
 		}
 
 		// Featured image URL.
-		if ( isset( $item['image_url'] ) ) {
+		if ( is_string( $item['image_url'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $item['image_url'] );
-		} elseif ( isset( $item['image'] ) ) {
+		} elseif ( is_string( $item['image'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $item['image'] );
 		}
 

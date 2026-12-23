@@ -211,6 +211,7 @@ class GeoJSON_Importer {
 					__( 'Invalid GeoJSON: FeatureCollection missing "features" array.', 'wb-listora' )
 				);
 			}
+			$data['features'] = array_values( $data['features'] );
 			return $data;
 		}
 
@@ -275,9 +276,9 @@ class GeoJSON_Importer {
 		}
 
 		// Featured image URL.
-		if ( isset( $props['image_url'] ) ) {
+		if ( is_string( $props['image_url'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $props['image_url'] );
-		} elseif ( isset( $props['image'] ) ) {
+		} elseif ( is_string( $props['image'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $props['image'] );
 		}
 

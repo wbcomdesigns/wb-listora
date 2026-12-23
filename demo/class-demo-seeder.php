@@ -1309,12 +1309,25 @@ class Demo_Seeder {
 			// demo member pool; the one `author` account would claim every listing.
 			$claimer = self::get_random_user_id( 'subscriber' );
 			if ( $claimer && $claimer > 1 && (int) get_post_field( 'post_author', $post_id ) !== $claimer ) {
+				global $wpdb;
+				// No owner reviews their own listing, so a reviewer's claim stays pending.
+				$approved = 0 === $index % 6 && ! $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE listing_id = %d AND user_id = %d LIMIT 1', $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews', $post_id, $claimer ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- demo content, one lookup.
 				self::seed_claim(
 					$post_id,
 					$claimer,
 					sprintf( 'I am the verified owner / manager of "%s". Please confirm my claim so I can keep the listing up to date.', get_the_title( $post_id ) ),
-					0 === $index % 6 ? 'approved' : 'pending'
+					$approved ? 'approved' : 'pending'
 				);
+				if ( $approved ) {
+					// What an approved claim does: the listing is theirs.
+					wp_update_post(
+						array(
+							'ID'          => $post_id,
+							'post_author' => $claimer,
+						)
+					);
+					update_post_meta( $post_id, '_listora_is_claimed', true );
+				}
 			}
 		}
 

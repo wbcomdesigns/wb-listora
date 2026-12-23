@@ -235,6 +235,31 @@ final class Settings_Registry {
 	}
 
 	/**
+	 * What is wrong with settings in the shape they are stored in, such as an export file.
+	 *
+	 * Only what is sent is checked. An empty value means the default, and a page is only checked for being
+	 * a number: a file from another site names pages of that site.
+	 *
+	 * @param array<string, mixed> $settings Settings.
+	 * @return \WP_Error|null Null when nothing is wrong.
+	 */
+	public static function problems( array $settings ): ?\WP_Error {
+		$errors = array();
+		foreach ( self::all() as $id => $row ) {
+			$value = isset( $row['option'] ) || isset( $row['read'] ) ? null : self::dig( $settings, $id );
+			if ( null === $value || '' === $value ) {
+				continue;
+			}
+			$row['type'] = 'page' === $row['type'] ? 'integer' : $row['type'];
+			$checked     = self::check( $value, $row );
+			if ( is_wp_error( $checked ) ) {
+				$errors[ $id ] = $checked->get_error_message();
+			}
+		}
+		return $errors ? self::refuse( $errors ) : null;
+	}
+
+	/**
 	 * Whether a change lets more people, posts or services in, or deletes older entries.
 	 *
 	 * @param string               $id  Setting id.

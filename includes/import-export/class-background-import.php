@@ -926,7 +926,11 @@ class Background_Import {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function rest_queue_csv( $request ) {
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_import_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 
 		if ( empty( $files['file'] ) || empty( $files['file']['tmp_name'] ) ) {
 			return new \WP_Error(
@@ -943,15 +947,6 @@ class Background_Import {
 			return new \WP_Error(
 				'listora_import_invalid_type',
 				__( 'Invalid file type. Please upload a CSV file.', 'wb-listora' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		if ( ! empty( $file['error'] ) ) {
-			return new \WP_Error(
-				'listora_import_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
 				array( 'status' => 400 )
 			);
 		}

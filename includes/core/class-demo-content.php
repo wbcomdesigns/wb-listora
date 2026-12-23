@@ -155,7 +155,7 @@ class Demo_Content {
 			$plan[ $kind ] = min( (int) $count, $all[ $kind ]['count'] );
 		}
 		foreach ( $people as $id ) {
-			if ( ! get_userdata( $id ) ) {
+			if ( ! get_userdata( $id ) || ! is_user_member_of_blog( $id ) ) {
 				/* translators: %d: member id */
 				return self::wrong( sprintf( __( 'There is no member with the id %d.', 'wb-listora' ), $id ) );
 			}

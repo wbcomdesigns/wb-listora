@@ -309,13 +309,9 @@ class Claims_Controller extends WP_REST_Controller {
 	 */
 	private function handle_proof_file_upload( $file ) {
 		// Validate upload error.
-		if ( ! empty( $file['error'] ) && UPLOAD_ERR_OK !== (int) $file['error'] ) {
-			return new WP_Error(
-				'listora_proof_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
-				array( 'status' => 400 )
-			);
+		$failed = wb_listora_upload_error( $file, 'listora_proof_upload_error' );
+		if ( $failed ) {
+			return $failed;
 		}
 
 		// Validate file exists.
