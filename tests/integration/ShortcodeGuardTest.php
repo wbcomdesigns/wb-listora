@@ -32,7 +32,7 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 
 	private function listing( int $author, string $content = 'Text [lt_probe] end' ): WP_Post {
 		wp_set_current_user( $author );
-		return self::factory()->post->create_and_get( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $author, 'post_title' => 'T [lt_probe]', 'post_content' => $content ) );
+		return self::factory()->post->create_and_get( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $author, 'post_title' => 'T [lt_probe]', 'post_content' => $content, 'post_excerpt' => '' ) );
 	}
 
 	private function shown( WP_Post $post ): string {
@@ -61,6 +61,40 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$this->assertSame( 2, substr_count( $html, 'RAN' ), 'Only the two on the page itself run.' );
 		$this->assertStringContainsString( 'T [lt_probe]', html_entity_decode( $html ) );
 		$this->assertDoesNotMatchRegularExpression( '/<!--\/?[0-9a-f]{32}-->/', $html );
+	}
+
+	public function test_excerpt_follows_its_own_post_not_the_page() {
+		register_block_type( 'lt/probe', array( 'render_callback' => static fn() => 'BLOCKRAN' ) );
+		$listing = $this->listing( $this->member, 'Text [lt_pro[lt_probe]be] <!--<!-- wp:lt/probe /--> wp:lt/probe /--> end' );
+		$page    = self::factory()->post->create_and_get( array( 'post_type' => 'page', 'post_author' => $this->admin ) );
+		$ran     = array();
+		foreach ( array( 'no post' => null, 'admin page' => $page ) as $where => $global ) {
+			$GLOBALS['post'] = $global;
+			if ( str_contains( get_the_excerpt( $listing ), 'RAN' ) ) {
+				$ran[] = $where;
+			}
+		}
+		unset( $GLOBALS['post'] );
+		unregister_block_type( 'lt/probe' );
+		$this->assertSame( array(), $ran );
+	}
+
+	public function test_backslashes_in_an_import_open_no_block() {
+		register_block_type( 'lt/probe', array( 'render_callback' => static fn() => 'BLOCKRAN' ) );
+		wp_set_current_user( $this->admin );
+		$ran = array();
+		foreach ( array( '<!--\\ wp:lt/probe /-->', '<!-- \\wp:lt/probe /-->', '<!-- w\\p:lt/probe /-->', '<\\!-- wp:lt/probe /-->', '<!-\\- wp:lt/probe /-->' ) as $text ) {
+			foreach ( array( wb_listora_clean_outside_html( $text ), Shortcode_Guard::encode( $text ) ) as $saved ) {
+				// The importers hand the text over unslashed, and WordPress removes the backslashes.
+				$id = wp_insert_post( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_title' => 'T', 'post_content' => $saved ) );
+				if ( str_contains( Shortcode_Guard::content( get_post( $id ) ), 'RAN' ) ) {
+					$ran[] = $text;
+				}
+			}
+		}
+		unregister_block_type( 'lt/probe' );
+		$this->assertSame( array(), $ran );
+		$this->assertSame( 'a <!--more--> b', Shortcode_Guard::encode( 'a <!--more--> <!-- note -->b' ) );
 	}
 
 	public function test_pro_blocks_are_covered() {
