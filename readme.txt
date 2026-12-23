@@ -73,6 +73,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.
 * Fix      - A Position Filled switch reads "Position Filled" on cards and "Yes" on the listing page, not "1".
 * Fix      - A classified listing gets a Call button from its seller's phone number.
+* Fix      - MediaVerse's chat button no longer covers Save changes on the dashboard's Profile tab, or Submit on the one-page listing form.
 * Fix      - A year field shows 2019, not 2,019, and a number field keeps its decimals: 2.5 bathrooms no longer reads 3.
 * Fix      - On phones, MediaVerse's chat button no longer covers Save on the listing page.
 * Fix      - The unread notification count no longer changes with how many rows are asked for, and editing a published listing no longer says it was approved again.

@@ -66,3 +66,13 @@
 		--mvs-chat-offset-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 	}
 }
+
+/*
+ * Two more bars stay at the bottom of the screen, on every width: the
+ * dashboard's Save changes and the one-page listing form's Submit. The Profile
+ * form is in the page on every dashboard tab, so only its open panel counts.
+ */
+body:has(.listora-dashboard__panel:not([hidden]) .listora-dashboard__profile-actions),
+body:has(.listora-submission--single-form .listora-submission__nav) {
+	--mvs-chat-offset-bottom: 4.75rem;
+}
