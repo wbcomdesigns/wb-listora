@@ -407,8 +407,9 @@ final class Content_Wall {
 	public static function guard_rest( $result, $request, $route ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassBeforeLastUsed, Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- filter signature.
 		$covered = self::covers( (string) $route )
 			|| ( 0 === strpos( (string) $route, '/wp/v2/media/' ) && self::is_walled_post( (int) $request['id'] ) )
-			// The page head an SEO plugin gives for an address: a listing's title, description and photo.
-			|| ( in_array( $route, array( '/yoast/v1/get_head', '/rankmath/v1/getHead' ), true ) && self::is_walled_post( url_to_postid( (string) $request['url'] ) ) );
+			// The page head an SEO plugin gives for an address: a listing's title, description and photo. Closed for
+			// every address: each plugin reads the request its own way, so no check here can tell which page it shows.
+			|| in_array( $route, array( '/yoast/v1/get_head', '/rankmath/v1/getHead' ), true );
 		if ( null !== $result || ! $covered || ! wb_listora_content_walled() ) {
 			return $result;
 		}
