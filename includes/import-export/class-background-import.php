@@ -569,12 +569,16 @@ class Background_Import {
 		$mapping   = (array) ( $state['mapping'] ?? array() );
 		$until     = time() + self::CHUNK_SECONDS;
 
-		// The listing the last process was cut off at. Forgotten first: a picture that kills the process does so once.
+		// The listing the last process was cut off at. Cut off a second time: go on without its pictures.
 		if ( ! empty( $state['unfinished'] ) ) {
 			$cut_off             = $state['unfinished'];
+			$data                = empty( $cut_off['again'] ) ? $cut_off['data'] : array( 'title' => $cut_off['data']['title'] );
+			$state['unfinished'] = array( 'again' => true ) + $cut_off;
+			self::put_state( $run_id, $state );
+			self::finish_listing( $run_id, (int) $cut_off['id'], $data, $type_slug );
+			$state               = self::get_state( $run_id ) ?? $state;
 			$state['unfinished'] = null;
 			self::put_state( $run_id, $state );
-			self::finish_listing( $run_id, (int) $cut_off['id'], (array) $cut_off['data'], $type_slug );
 		}
 
 		$rows = self::read_rows( $kind, $source, $offset, $limit );

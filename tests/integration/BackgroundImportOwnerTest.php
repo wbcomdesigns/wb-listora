@@ -198,4 +198,30 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( 'queued', wb_listora_get_import_progress( $run_id )['status'] );
 	}
+
+	public function test_pictures_that_kill_twice_are_left_out_but_the_required_fields_are_checked() {
+		$serve  = $this->serve_pictures(
+			static function ( $url ) {
+				if ( str_ends_with( $url, 'a-1.png' ) ) {
+					throw new \RuntimeException( 'killed' );
+				}
+			}
+		);
+		$run_id = $this->queue_with_pictures( 2, 'QA Twice' );
+		$option = Background_Import::STATE_PREFIX . $run_id;
+		\WBListora\Core\Listing_Type_Registry::instance()->register(
+			'qa-needs-phone',
+			new \WBListora\Core\Listing_Type( 'qa-needs-phone', array( 'name' => 'Needs phone' ), array( array( 'key' => 'main', 'fields' => array( array( 'key' => 'phone', 'label' => 'Phone', 'type' => 'phone', 'required' => true ) ) ) ) )
+		);
+		update_option( $option, array( 'type_slug' => 'qa-needs-phone' ) + get_option( $option ) );
+		$this->run_and_kill( $run_id );
+		$this->run_and_kill( $run_id );
+		( new ReflectionMethod( Background_Import::class, 'process_unit' ) )->invoke( null, $run_id, get_option( $option ) );
+		remove_filter( 'pre_http_request', $serve, 10 );
+
+		$this->assertSame( 2, wb_listora_get_import_progress( $run_id )['imported'] );
+		$ids = get_posts( array( 'post_type' => 'listora_listing', 'post_status' => 'any', 's' => 'QA Twice', 'numberposts' => -1, 'fields' => 'ids' ) );
+		$this->assertCount( 2, $ids );
+		$this->assertSame( array( 'draft', 'draft' ), array_map( 'get_post_status', $ids ), 'A listing without its required fields is not published.' );
+	}
 }
