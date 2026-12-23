@@ -66,6 +66,7 @@ Listings lead with their own action, photos no longer carry their location, and 
 * Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
 * Improve  - Reviews and the blocked members list load their members and photos in one go, also with Jetonomy active, so a long list no longer needs more database queries.
 * Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+* Fix      - A directory whose listings share a date, as after an import, shows every listing once across the pages of My Dashboard, claims, favorites and reviews, and rebuilding the search index skips none.
 * Fix      - The Listora app's sign-in page names your site by its title, not by its address.
 * Fix      - A saved search for one member's listings no longer names a member whose name the site hides.
 * Fix      - Sorting by price, low to high, puts listings without a price last.

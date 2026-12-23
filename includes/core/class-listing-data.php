@@ -359,7 +359,7 @@ class Listing_Data {
 			$wpdb->prepare(
 				"SELECT * FROM {$prefix}reviews
 			WHERE listing_id = %d AND status = 'approved'{$block_sql}
-			ORDER BY {$order_by} LIMIT %d",
+			ORDER BY {$order_by}, id DESC LIMIT %d",
 				array_merge( array( $listing_id ), $block_args, array( $limit ) )
 			),
 			ARRAY_A

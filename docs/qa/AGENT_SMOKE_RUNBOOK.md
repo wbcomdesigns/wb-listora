@@ -984,6 +984,7 @@ Rule: every customer-visible fix adds a D row in the same PR. After 2 clean rele
 | D.guest-contact-token | 2.2.0 | A guest in the app could not message a listing. | Guest, `GET /listings/<id>/detail` has `contact_token`; `POST /listings/<id>/contact-form` with it answers 200 and the owner gets the email; without it, 403; a token of another listing is refused. `GuestContactTokenTest`. |
 | D.private-reviews-lists | 2.2.0 | A pending review was announced to the owner before approval. | With review approval on, a new review is not in the owner's Notifications until it is approved; the author sees it as waiting (`viewer_review`), a guest and another member do not. `ViewerReviewTest`. |
 | D.etag-per-viewer | 2.2.0 | Config, types, search, detail and favorites answer 304 to If-None-Match. | Repeat a signed-in `/listings/<id>/detail` with its ETag: 304. Save the listing and repeat: 200 with `is_favorited` true. Send member A's ETag as a guest: 200 with the guest's own answer, never 304. |
+| D.same-date-pages | 2.2.0 | Listings that share a date (an import, a bulk create) came twice or not at all across pages of My Dashboard, and a rebuild of the search index in batches could skip some: paged lists sorted by the date alone. Every paged list now sorts by ID second. | Give one member 33 listings with one date. My Dashboard > Listings, pages 1 and 2, and `GET /listora/v1/dashboard/listings?page=1` and `2`: 33 different listings, none twice. Test `SameDatePagesTest`. |
 
 ## E - Pro-only flows (combo mode)
 

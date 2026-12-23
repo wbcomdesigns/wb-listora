@@ -312,7 +312,7 @@ class Reviews_Controller extends WP_REST_Controller {
 				$wpdb->prepare(
 					"SELECT r.* FROM {$prefix}reviews r
 				WHERE r.listing_id = %d AND r.status = 'approved'{$block_sql}
-				ORDER BY {$order_by} LIMIT %d OFFSET %d",
+				ORDER BY {$order_by}, r.id DESC LIMIT %d OFFSET %d",
 					array_merge( array( $listing_id ), $block_args, array( $per_page, $offset ) )
 				),
 				ARRAY_A

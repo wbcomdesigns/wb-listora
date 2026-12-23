@@ -249,7 +249,10 @@ $listings_query = new WP_Query(
 			'author'         => $user_id,
 			'posts_per_page' => $listings_per_page,
 			'paged'          => $listings_page,
-			'orderby'        => 'date',
+			'orderby'        => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
 			'order'          => 'DESC',
 			// The total came from the COUNT above; skip SQL_CALC_FOUND_ROWS.
 			'no_found_rows'  => true,

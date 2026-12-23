@@ -431,7 +431,10 @@ class Dashboard_Controller extends WP_REST_Controller {
 				'author'         => $user_id,
 				'posts_per_page' => $per_page,
 				'paged'          => $page,
-				'orderby'        => 'date',
+				'orderby'        => array(
+					'date' => 'DESC',
+					'ID'   => 'DESC',
+				),
 				'order'          => 'DESC',
 				'post_status'    => $post_status,
 			),

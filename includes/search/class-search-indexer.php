@@ -986,6 +986,9 @@ class Search_Indexer implements Search_Indexer_Interface {
 			'post_status'    => 'any',
 			'posts_per_page' => $args['batch_size'],
 			'paged'          => 1,
+			// Not the date: imported listings share one, and a tie can skip rows between batches.
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
 			'fields'         => 'ids',
 		);
 

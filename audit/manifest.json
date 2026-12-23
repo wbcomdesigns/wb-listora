@@ -3606,7 +3606,7 @@
         "mixed $user",
         "mixed $default_tab"
       ],
-      "where": "blocks/user-dashboard/render.php:605",
+      "where": "blocks/user-dashboard/render.php:609",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -3713,7 +3713,7 @@
       "args_signature": [
         "int $user_id"
       ],
-      "where": "blocks/user-dashboard/render.php:1212",
+      "where": "blocks/user-dashboard/render.php:1216",
       "purpose": "Dashboard section rendering",
       "consumed_by": [
         {
@@ -4396,7 +4396,7 @@
         "mixed $map",
         "mixed $pack"
       ],
-      "where": "blocks/user-dashboard/render.php:415",
+      "where": "blocks/user-dashboard/render.php:419",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },

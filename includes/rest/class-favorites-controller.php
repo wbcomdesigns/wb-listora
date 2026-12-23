@@ -130,7 +130,7 @@ class Favorites_Controller extends WP_REST_Controller {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom plugin table, no WP API
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT f.listing_id, f.collection, f.created_at, p.post_title FROM {$from} WHERE f.user_id = %d ORDER BY f.created_at DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the join is the plugin table plus the posts table, no user input.
+				"SELECT f.listing_id, f.collection, f.created_at, p.post_title FROM {$from} WHERE f.user_id = %d ORDER BY f.created_at DESC, f.listing_id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the join is the plugin table plus the posts table, no user input.
 				$user_id,
 				$per_page,
 				$offset
