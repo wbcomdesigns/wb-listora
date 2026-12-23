@@ -26,10 +26,10 @@ Each row shows:
 
 | Email | To | When it is sent |
 |---|---|---|
-| **New listing submitted** | Site admin | A member submits a listing. |
+| **New listing submitted** | Site admin | A member submits a listing. The email says if it waits for your review or is already published. |
 | **Listing pending admin review** | Site admin | A listing enters the approval queue. |
 | **Listing reported** | Admins and moderators | A visitor reports a listing. Repeat reports on the same listing are held back for a few minutes, and the listing owner is never told. |
-| **Listing approved** | Listing owner | The listing goes live. |
+| **Listing approved** | Listing owner | The listing goes live, after your approval or at once. |
 | **Listing rejected** | Listing owner | The listing is rejected. |
 | **Listing expired** | Listing owner | The listing expires. |
 | **Expiration reminder** | Listing owner | Shortly before the listing expires. |
