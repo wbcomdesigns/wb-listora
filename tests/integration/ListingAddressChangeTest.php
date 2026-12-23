@@ -32,4 +32,13 @@ class ListingAddressChangeTest extends WP_UnitTestCase {
 		}
 		$this->assertFalse( $this->asks( array( 'listing_slug' => 'other' ), true ), 'A dry run saves nothing.' );
 	}
+
+	public function test_a_full_reset_asks_only_when_an_address_was_changed() {
+		foreach ( array( 'per_page' => false, 'category_slug' => true ) as $key => $expected ) {
+			update_option( 'wb_listora_settings', array( $key => 'per_page' === $key ? 9 : 'new-place' ) );
+			delete_transient( 'wb_listora_flush_rewrites_pending' );
+			delete_option( 'wb_listora_settings' );
+			$this->assertSame( $expected, false !== get_transient( 'wb_listora_flush_rewrites_pending' ), $key );
+		}
+	}
 }

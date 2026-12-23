@@ -155,6 +155,18 @@ final class Plugin {
 	}
 
 	/**
+	 * A full reset deletes the settings, so the addresses go back to their defaults.
+	 *
+	 * @param string $option Option about to be deleted.
+	 * @return void
+	 */
+	public function refresh_reset_addresses( $option ) {
+		if ( 'wb_listora_settings' === $option ) {
+			$this->refresh_changed_addresses( get_option( $option ), array() );
+		}
+	}
+
+	/**
 	 * Flush rewrite rules once after activation, on the next init.
 	 *
 	 * Activation sets the `wb_listora_flush_rewrites_pending` transient instead
@@ -340,6 +352,7 @@ final class Plugin {
 		add_action( 'init', array( $this, 'maybe_flush_pending_rewrites' ), 99 );
 		add_action( 'add_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
 		add_action( 'update_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
+		add_action( 'delete_option', array( $this, 'refresh_reset_addresses' ) );
 
 		// Essential pages activation could not create (activation runs after
 		// `init`, before the page registry fills at priority 5). Priority 6 so
