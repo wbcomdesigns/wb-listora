@@ -12,7 +12,7 @@ Use this chart to orient a prospect, not to trash the competition. Every product
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | Guided setup wizard | Yes (6-step) | Yes (+ Pro overlay) | Yes | Yes | Partial | Yes |
 | Demo content packs | Yes (9 packs) | Yes | Yes | Yes | - | Yes |
-| Auto-created pages with blocks | Yes (3 pages) | Yes (+ 2 more) | Yes | Yes | Yes | Yes |
+| Auto-created pages with blocks | Yes (3 pages) | Yes (3 pages, Pro pages in one click) | Yes | Yes | Yes | Yes |
 | Listing type editor (per-type fields) | Yes | Yes | Yes | Partial | - | Yes |
 | Multiple listing types on one install | Yes | Yes | Yes | Yes (add-on) | - | Yes |
 

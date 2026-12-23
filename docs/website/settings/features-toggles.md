@@ -12,12 +12,15 @@ Requires the `manage_listora_settings` capability.
 
 ## How it works
 
-Every toggle is read via `wb_listora_get_features()` and gates the feature class's `boot()` method. When a toggle flips OFF:
+Switching a feature off hides it from members. Three things differ between features:
 
-- The feature's `init()` hooks don't fire.
-- Its REST routes don't register (404 if hit directly).
-- Its blocks unregister from the editor inserter.
-- Its admin menu items disappear.
+- **API addresses of Free features stay.** For a signed-in member, Reviews, Claims and Favorites answer `403` with the code `listora_reviews_disabled`, `listora_claims_disabled` or `listora_favorites_disabled`.
+- **API addresses of Pro features go away** and answer `404`. This applies to Listing Comparison, Saved Searches & Alerts, Analytics, Audit Log, Custom Badges, Monetization, Outgoing Webhooks, Photo Reviews and Reverse Listings.
+- **Analytics keeps its menu item.** The page says that the feature is off and links to this screen.
+
+For every feature:
+
+- A page Listora created for the feature, with nothing else added to it, returns a 404 to visitors and is left out of the WordPress, Yoast SEO and Rank Math sitemaps. Anyone who can edit the page still sees it. The `wb_listora_hide_unavailable_pages` filter turns this off.
 - Existing data is **preserved** - toggle back on and everything reappears with state intact.
 
 Toggling does NOT delete listings, reviews, or settings. It's a render-time gate, not a destruction. If you need to wipe data, use **Advanced → Uninstall** + plugin deactivation.

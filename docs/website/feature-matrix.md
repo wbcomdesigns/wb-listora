@@ -23,7 +23,7 @@ Every WB Listora capability at a glance. Use this page to decide whether Free co
 | **Breadcrumbs** | Yes | Yes |
 | **Sitemap integration** (WP core sitemap) | Yes | Yes |
 | **Demo content packs** (9 verticals - restaurant, hotel, real-estate, job-board, general, classified, education, healthcare, place - 128+ seeded listings) | Yes via `wp listora demo seed --pack=all` | Yes Pro overlay (`wp listora-pro demo seed`) |
-| **Setup wizard auto-creates** Add Listing / My Listings / Directory pages | Yes | Yes + Compare / Buy Credits / Needs |
+| **Setup wizard auto-creates** Add Listing / My Listings / Directory pages | Yes | Yes. Compare / Buy Credits / Needs pages are offered on the Listora dashboard |
 
 ## Search & discovery
 

@@ -25,9 +25,11 @@ Renders a command-palette-style search bar. Visitors type a keyword and see auto
 
 ### Listing Grid
 
-Displays listing cards in a responsive grid. Visitors can switch between **Grid view** (1-4 columns) and **List view** (horizontal cards). A toolbar shows the result count, a view toggle, and a sort dropdown. Pagination uses numbered pages with prev/next links. Skeleton placeholders show during loading.
+Displays listing cards in a responsive grid. Visitors can switch between **Grid view** (1-6 columns) and **List view** (horizontal cards). A toolbar shows the result count, a view toggle, and a sort dropdown. Pagination uses numbered pages with prev/next links. Skeleton placeholders show during loading.
 
-**Block settings:** Default columns (1-4), items per page, default sort, pre-filter by listing type.
+When nothing matches, the grid says so. It invites visitors to **Add a listing** only while listing submission is on and they are allowed to submit. A grid limited to one listing type says that type has no listings yet.
+
+**Block settings:** Columns (1-6), items per page, default view (grid or list), pre-filter by listing type. The default sort is set on the **Listing Search** block.
 
 ### Listing Detail
 

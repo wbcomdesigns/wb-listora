@@ -75,7 +75,7 @@ A request that has ended (fulfilled, closed or expired) can no longer be edited 
 2. In the response panel, pick the listing to **Respond with**, write **Your message**, and add a **Quote amount** if you want to.
 3. Click **Submit Quote**.
 
-You need at least one published listing to respond, and you cannot respond to your own need. Each listing can respond to a need once.
+You need at least one published listing to respond, and you cannot respond to your own need. Each listing can respond to a need once. A visitor who is not signed in is offered a sign-in only while the need is open; a closed, fulfilled, expired or pending need shows its notice and nothing else.
 
 If you set a cost per response (see below), the panel tells you how many credits the quote will use from your balance. If your balance is too low it shows a **Buy credits** link next to the warning. The same link appears under the error if a send is refused for lack of credits. After a paid quote is sent, the confirmation says how many credits were charged and the balance notice disappears.
 
@@ -95,7 +95,7 @@ Go to **Listora → Settings → Credits → Needs** (the **Needs** sub-tab appe
 
 | Setting | What it does | Default |
 |---------|--------------|---------|
-| **Credits per response** | Credits charged when a business sends a quote. `0` keeps quoting free. | 0 |
+| **Credits per response** | Credits charged when a business sends a quote. `0` keeps quoting free. Quotes are also free while members cannot see or buy credits (Monetization off, or no way to buy). | 0 |
 | **Active needs per buyer** | The most pending plus open needs one member can have at once. `0` is unlimited. | 0 |
 | **Requests without a deadline expire after** | Days after which an open request with no deadline expires. `0` keeps such requests open until the buyer closes them. | 30 |
 | **Match vendors within** | Distance in km around a request's location. | 25 |

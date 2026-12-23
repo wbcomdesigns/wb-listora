@@ -1,6 +1,6 @@
 # Advanced Settings
 
-The **Advanced** tab in **Listora → Settings** is where the lower-traffic, higher-impact options live - cache TTLs for search results and facets, the index rebuild trigger, debug logging, uninstall behaviour, and the in-page Health Check report.
+The **Advanced** tab in **Listora → Settings** is where the lower-traffic, higher-impact options live - the cache time for search results, the index rebuild trigger, debug logging, uninstall behaviour, and the in-page Health Check report.
 
 ![Advanced Settings - Cache, Maintenance, Debug, Data Management, Health Check sections](../images/settings-advanced.webp)
 
@@ -19,11 +19,10 @@ How long Listora keeps cached query results before refetching from the database.
 | Setting | Default | Range | What it caches |
 |---|---|---|---|
 | **Search results TTL** | (per defaults) | 0-120 minutes | The full result set of a search query (keywords + filters). Higher = faster page loads + delayed visibility of new listings. Set 0 to disable. |
-| **Facet counts TTL** | (per defaults) | 0-120 minutes | The sidebar facet counts (per category, feature, location). Higher = faster page loads + counts drift from reality. Set 0 to disable. |
 
-**When to lower these:** sites where new listings need to appear instantly in search (job boards, classifieds with frequent new posts).
+**When to lower it:** sites where new listings need to appear instantly in search (job boards, classifieds with frequent new posts).
 
-**When to raise these:** high-traffic browse-heavy directories where most visitors land on the same popular searches.
+**When to raise it:** high-traffic browse-heavy directories where most visitors land on the same popular searches.
 
 Cache invalidation is automatic on any write: a new listing publish bumps the cache key namespace, so the next read recomputes. The TTL is the upper bound, not the only invalidation trigger.
 
