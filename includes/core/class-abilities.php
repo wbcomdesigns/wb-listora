@@ -72,6 +72,10 @@ class Abilities {
 		'list-webhook-deliveries',
 		'search-google-places',
 		'get-google-place',
+		'get-notification-log',
+		'reply-to-lead',
+		'check-duplicate-listing',
+		'list-blocked-members',
 	);
 
 	/**
@@ -147,7 +151,7 @@ class Abilities {
 			// Discovery.
 			'search-listings'         => array( 'GET', '/search', __( 'Search published listings by keyword, type, category, location and filters.', 'wb-listora' ), __( 'Search listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b' ),
 			'list-listings'           => array( 'GET', '/listings', __( 'List listings. Asking for pending or other unpublished statuses needs the matching permission.', 'wb-listora' ), __( 'List listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b cursor:x next_cursor:x' ),
-			'get-listing'             => array( 'GET', '/listings/{id}/detail', __( 'Get one listing with its details.', 'wb-listora' ), __( 'Get listing', 'wb-listora' ), true, false, true, false, 'id:i title:s excerpt:s status:s author_id:i date:s modified:s created_at:s updated_at:s featured_image:x url:x content:s listing_type:x categories:l locations:l features:l tags:l meta:x fields:x actions:x geo:x reviews_summary:x favorite_count:i is_favorited:b is_claimed:b claimed_by:x views:i services:l gallery:l business_hours:x related:l author:x is_featured:b featured_until:x is_verified:b schema:x badges:l' ),
+			'get-listing'             => array( 'GET', '/listings/{id}/detail', __( 'Get one listing with its details.', 'wb-listora' ), __( 'Get listing', 'wb-listora' ), true, false, true, false, 'id:i title:s excerpt:s status:s author_id:i date:s modified:s created_at:s updated_at:s featured_image:x url:x content:s listing_type:x categories:l locations:l features:l tags:l meta:x fields:x actions:x geo:x reviews_summary:x favorite_count:i is_favorited:b is_claimed:b claimed_by:x views:i services:l gallery:l business_hours:x related:l author:x owner:x is_featured:b featured_until:x is_verified:b schema:x badges:l' ),
 			'get-related-listings'    => array( 'GET', '/listings/{id}/related', __( 'Get listings related to one listing.', 'wb-listora' ), __( 'Get related listings', 'wb-listora' ), true, false, true, false, '[]' ),
 			'list-listing-types'      => array( 'GET', '/listing-types', __( 'List the listing types.', 'wb-listora' ), __( 'List listing types', 'wb-listora' ), true, false, true, false, '[]' ),
 			'get-listing-type-fields' => array( 'GET', '/listing-types/{slug}/fields', __( 'Get the fields of a listing type.', 'wb-listora' ), __( 'Get listing type fields', 'wb-listora' ), true, false, true, false, 'field_groups:l filters:l' ),
