@@ -4,7 +4,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.1.4",
+    "version": "2.2.0",
     "namespace": "WBListora",
     "extends": null
   },
@@ -15,22 +15,22 @@
     "render_helpers": "includes/class-render-helpers.php (render_empty_state, render_tabs)"
   },
   "counts": {
-    "rest_endpoints": 72,
+    "rest_endpoints": 82,
     "ajax_handlers": 6,
-    "admin_pages": 14,
+    "admin_pages": 15,
     "blocks": 11,
     "shortcodes": 0,
-    "tables": 13,
+    "tables": 14,
     "capabilities": 15,
-    "hooks_fired_actions": 168,
-    "hooks_fired_filters": 228,
+    "hooks_fired_actions": 178,
+    "hooks_fired_filters": 282,
     "wp_cli": 1,
     "wp_cli_subcommands": 13,
     "cron": 10,
     "post_types": 1,
     "taxonomies": 6,
     "interactivity_blocks": 7,
-    "hooks_fired_total": 396,
+    "hooks_fired_total": 460,
     "services": 11
   },
   "load_hints": {
@@ -83,15 +83,15 @@
     "false_positive_failures": 8
   },
   "generated": {
-    "at": "2026-09-30T00:00:00Z",
-    "from": "gate D reconciliation 1.9.0",
-    "branch": "1.9.0",
+    "at": "2026-12-23",
+    "from": "release gate D reconciliation 2.2.0",
+    "branch": "2.2.0",
     "schema_version": "v2.1",
     "summary_size_budget_bytes": 3072,
-    "previous_at": "2026-08-20T00:00:00Z"
+    "previous_at": "2026-09-30T00:00:00Z"
   },
-  "generated_at": "2026-09-30T00:00:00Z",
-  "_last_event": "2026-09-30 gate D: +4 filters, +1 REST route; counts recomputed.",
+  "generated_at": "2026-12-23",
+  "_last_event": "2026-12-23 2.2.0 gate D: fired hooks and REST routes reconciled with the source; counts recomputed.",
   "latest_baseline": "audit/wppqa-baseline-2026-08-12/SUMMARY.md",
   "hooks_fired_count": 396
 }

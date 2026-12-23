@@ -91,6 +91,7 @@ Under **What this plan includes** in the plan editor:
 
 - The limits apply on the submission form, when a listing is edited and through the API. Content over a limit is refused with a message that names the plan and the limit.
 - Limits hide and never delete. A listing moved to a smaller plan keeps its extra photos, text and field values, and shows them again on a plan that allows them.
+- A listing whose plan hides the address leaves the map, "near me", distance sorting and street search. It stays in all other search results. Search and the map catch up in the background, which can take several minutes on a large directory.
 - A plan card states its limits, for example **Up to 5 photos**, **Description up to 500 characters** and **Shows** with the field names.
 - A listing with no plan, or a plan with nothing set, has no limits.
 

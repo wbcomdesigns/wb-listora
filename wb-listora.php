@@ -3,7 +3,7 @@
  * Plugin Name: WB Listora
  * Plugin URI:  https://wbcomdesigns.com/downloads/listora/
  * Description: The complete WordPress directory plugin. Create any type of listing directory - business, restaurant, hotel, real estate, jobs, events, and more.
- * Version:     2.1.4
+ * Version:     2.2.0
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Author:      Wbcom Designs
@@ -19,8 +19,8 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'WB_LISTORA_VERSION', '2.1.4' );
-define( 'WB_LISTORA_DB_VERSION', '1.9.1.24' );
+define( 'WB_LISTORA_VERSION', '2.2.0' );
+define( 'WB_LISTORA_DB_VERSION', '1.9.1.25' );
 define( 'WB_LISTORA_PLUGIN_FILE', __FILE__ );
 define( 'WB_LISTORA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WB_LISTORA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -785,6 +785,8 @@ function wb_listora_get_default_settings() {
 		// whose author explicitly set wizard/single-form keeps that choice.
 		'submission_form_style'          => 'wizard',
 		'max_gallery_images'             => 20,
+		// A member must file under a subcategory where the main category has one; see wb_listora_subcategory_error().
+		'require_subcategory'            => false,
 		'submission_page'                => 0,
 		'dashboard_page'                 => 0,
 		// Directory (listings archive) page. Declared here so Settings can store

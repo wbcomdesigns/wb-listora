@@ -93,6 +93,18 @@ class Contact_Form {
 	}
 
 	/**
+	 * What a guest in the app sends back as `_wpnonce`: the token the listing page prints. '' when the form is off.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int $listing_id Listing ID.
+	 * @return string
+	 */
+	public static function guest_token( int $listing_id ): string {
+		return self::should_render() ? wp_create_nonce( self::nonce_action( $listing_id ) ) : '';
+	}
+
+	/**
 	 * Register the contact-form REST route.
 	 */
 	public static function register_routes(): void {
@@ -149,7 +161,8 @@ class Contact_Form {
 	 *
 	 * The gate is *proof of origin*, not authentication: people contacting a
 	 * business owner don't necessarily have accounts. A browser proves origin
-	 * with the per-listing nonce printed by {@see render_form()}; an
+	 * with the per-listing nonce printed by {@see render_form()}, a guest in
+	 * the app with the same one from {@see guest_token()}; an
 	 * authenticated client (mobile app on an Application Password) proves it
 	 * by being authenticated. Anonymous callers with neither are rejected, as
 	 * before. See {@see wb_listora_verify_rest_nonce()} for the decision table

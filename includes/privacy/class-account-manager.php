@@ -66,6 +66,13 @@ class Account_Manager {
 	private static $deleting_account = false;
 
 	/**
+	 * The member delete() has already erased, while it runs wp_delete_user().
+	 *
+	 * @var int
+	 */
+	private static $erased_user_id = 0;
+
+	/**
 	 * Whether a Listora account deletion is currently in progress.
 	 *
 	 * Read by {@see \WBListora\Privacy\Privacy_Eraser::erase()} so it can skip
@@ -382,14 +389,7 @@ class Account_Manager {
 		// map to us) instead of assuming it was invoked by the privacy tool.
 		// try/finally: if any eraser throws, the flag must not leak into the
 		// next request's privacy-tool run and silently retain rows there.
-		self::$deleting_account = true;
-
-		try {
-			$erasers_run = self::run_registered_erasers( $email );
-			$erased      = self::run_erasure_map( $user_id, 'on_account_deletion' );
-		} finally {
-			self::$deleting_account = false;
-		}
+		list( $erasers_run, $erased ) = self::erase_for_deletion( $user_id, $email );
 
 		$listings = self::handle_listings_on_delete( $user_id );
 
@@ -401,7 +401,13 @@ class Account_Manager {
 			require_once ABSPATH . 'wp-admin/includes/user.php';
 		}
 
-		$deleted = wp_delete_user( $user_id );
+		// Already erased above: erase_on_user_delete() must not run the erasers a second time.
+		self::$erased_user_id = $user_id;
+		try {
+			$deleted = wp_delete_user( $user_id );
+		} finally {
+			self::$erased_user_id = 0;
+		}
 
 		if ( ! $deleted ) {
 			return new \WP_Error(
@@ -432,6 +438,53 @@ class Account_Manager {
 			'listings'     => $listings,
 			'message'      => __( 'Your account and personal data have been permanently deleted.', 'wb-listora' ),
 		);
+	}
+
+	/**
+	 * Run Listora's erasers and the map's account-deletion plan for a member about to be deleted.
+	 *
+	 * The one list both deletion paths clear: the member's own deletion (delete()) and any other
+	 * (wp-admin, WP-CLI, an integration) through erase_on_user_delete().
+	 *
+	 * @param int    $user_id User about to be deleted.
+	 * @param string $email   The user's email (erasers resolve the subject by email).
+	 * @return array{0: array<int, string>, 1: array<string, int>} Eraser ids run, rows erased per map entry.
+	 */
+	private static function erase_for_deletion( int $user_id, string $email ): array {
+		// Announce the path for the duration of the eraser run, so
+		// Privacy_Eraser applies the account-deletion policy (i.e. leaves the
+		// map to us) instead of assuming it was invoked by the privacy tool.
+		// try/finally: if any eraser throws, the flag must not leak into the
+		// next request's privacy-tool run and silently retain rows there.
+		self::$deleting_account = true;
+
+		try {
+			return array( self::run_registered_erasers( $email ), self::run_erasure_map( $user_id, 'on_account_deletion' ) );
+		} finally {
+			self::$deleting_account = false;
+		}
+	}
+
+	/**
+	 * Erase a member's Listora data whenever WordPress deletes the account, whatever deleted it.
+	 *
+	 * Hooked to `delete_user`, which fires while the user row still exists, so the erasers can still
+	 * find the member by email. Without it an admin or WP-CLI deletion left favorites, claims and
+	 * reviews keyed to a user that no longer exists. Listings are left to wp_delete_user(), which
+	 * deletes or reassigns them as the admin chose.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int $user_id User about to be deleted.
+	 * @return void
+	 */
+	public static function erase_on_user_delete( $user_id ): void {
+		$user_id = (int) $user_id;
+		$user    = get_userdata( $user_id );
+		if ( self::$erased_user_id === $user_id || ! $user instanceof \WP_User ) {
+			return;
+		}
+		self::erase_for_deletion( $user_id, (string) $user->user_email );
 	}
 
 	/**

@@ -106,14 +106,7 @@ $reviewer_url = $reviewer_url ?? '';
 			?>
 		<button class="listora-reviews__block-btn" data-wp-on--click="actions.blockReviewAuthor"
 			<?php // The name is member-supplied: core escapes the attribute, a bare wp_json_encode() let an apostrophe end it. ?>
-			<?php
-			echo wp_interactivity_data_wp_context( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute.
-				array(
-					'blockUserId'   => (int) $reviewer_id,
-					'blockUserName' => (string) $reviewer_name,
-				)
-			);
-			?>
+			<?php echo wp_interactivity_data_wp_context( wb_listora_block_button_context( (int) $reviewer_id, (string) $reviewer_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 			aria-label="<?php
 			/* translators: %s: reviewer display name. */
 			echo esc_attr( sprintf( __( 'Block %s', 'wb-listora' ), $reviewer_name ) );

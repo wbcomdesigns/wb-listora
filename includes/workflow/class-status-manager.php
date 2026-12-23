@@ -39,6 +39,8 @@ class Status_Manager {
 					'public'                    => false,
 					// The owner and editors can open it (to see why and fix it); visitors get a 404.
 					'protected'                 => true,
+					// Like Pending: a listing that was never live gets its publish date on approval, not on rejection.
+					'date_floating'             => true,
 					'exclude_from_search'       => true,
 					'show_in_admin_all_list'    => true,
 					'show_in_admin_status_list' => true,

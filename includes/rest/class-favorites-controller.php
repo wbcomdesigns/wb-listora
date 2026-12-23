@@ -36,6 +36,7 @@ class Favorites_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_favorites' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
+					'listora_etag'        => true,
 					'args'                => array(
 						'page'     => array(
 							'type'    => 'integer',
@@ -115,6 +116,8 @@ class Favorites_Controller extends WP_REST_Controller {
 		$cached    = wp_cache_get( $cache_key, 'listora' );
 
 		if ( false !== $cached ) {
+			$cached['favorites'] = wb_listora_add_listing_status( $cached['favorites'] );
+
 			$response = new WP_REST_Response( $cached, 200 );
 			$response->header( 'X-WP-Total', $cached['total'] );
 			return $response;
@@ -127,7 +130,7 @@ class Favorites_Controller extends WP_REST_Controller {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- custom plugin table, no WP API
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT f.listing_id, f.collection, f.created_at, p.post_title FROM {$from} WHERE f.user_id = %d ORDER BY f.created_at DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the join is the plugin table plus the posts table, no user input.
+				"SELECT f.listing_id, f.collection, f.created_at, p.post_title FROM {$from} WHERE f.user_id = %d ORDER BY f.created_at DESC, f.listing_id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the join is the plugin table plus the posts table, no user input.
 				$user_id,
 				$per_page,
 				$offset
@@ -167,6 +170,8 @@ class Favorites_Controller extends WP_REST_Controller {
 					$fav_data['listing_type_name'] = $card['listing_type_name'];
 					$fav_data['is_featured']       = $card['is_featured'];
 					$fav_data['location']          = $card['location'];
+					$fav_data['card_fields']       = $card['card_fields'];
+					$fav_data['price']             = $card['price'];
 				}
 
 				/**
@@ -191,6 +196,8 @@ class Favorites_Controller extends WP_REST_Controller {
 		);
 
 		wp_cache_set( $cache_key, $data, 'listora', HOUR_IN_SECONDS );
+
+		$data['favorites'] = wb_listora_add_listing_status( $data['favorites'] );
 
 		$response = new WP_REST_Response( $data, 200 );
 

@@ -25,6 +25,7 @@
  * @var array  $grid_fav_counts        Favorite counts keyed by listing ID.
  * @var array  $grid_block_attributes  Original block attributes for hooks/cards.
  * @var string $base_url               Base URL for building page links.
+ * @var string $author_label           "By <name>" when the address narrows to one member, else ''.
  * @var array  $view_data              Full view data array (all variables).
  */
 
@@ -34,6 +35,14 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php // ─── Toolbar ─── ?>
 	<?php wb_listora_get_template( 'blocks/listing-grid/toolbar.php', $view_data ); ?>
+
+	<?php if ( ! empty( $author_label ) ) : ?>
+	<a class="listora-grid__filter-chip" href="<?php echo esc_url( remove_query_arg( 'listora_author', $base_url ) ); ?>">
+		<span class="listora-grid__filter-chip-text"><?php echo esc_html( $author_label ); ?></span>
+		<?php echo wb_listora_render_icon( 'x', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin SVG. ?>
+		<span class="listora-sr-only"><?php esc_html_e( 'Remove filter', 'wb-listora' ); ?></span>
+	</a>
+	<?php endif; ?>
 
 	<?php // ─── Results Grid ─── ?>
 	<div

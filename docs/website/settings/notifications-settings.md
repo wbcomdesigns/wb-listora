@@ -104,6 +104,13 @@ Members see their own list of emails under **Email Notifications** on the **Prof
 
 The nudge emails (**Draft reminder**, **Expiration reminder**, **Helpful-vote milestone**, **Reply reminder** and **Weekly summary**) also carry a one-click unsubscribe link in the footer. The link works without signing in and cannot be forged. Developers can change the list with the `wb_listora_unsubscribable_events` filter.
 
+## Updates in BuddyNext and on phones
+
+These follow the same events as the emails above. They do not replace the emails.
+
+- **BuddyNext bell (since 2.2.0).** With BuddyNext 1.3.5 or later, a member's listing, review and claim updates also show in their BuddyNext bell. Members switch each kind on or off in their BuddyNext notification settings. There is nothing to set up in Listora.
+- **Phone notifications (Pro, since 2.2.0).** A member who allows notifications in the Listora app gets the same updates on their phone. A member who switches an email off under **Email Notifications** does not get that phone notification either. Messages go through Expo's push service. Only the phone's push token is stored, for up to five phones per member, and the member's data export and erasure include it.
+
 ## Listing reports
 
 A report reaches the people who can act on it instead of sitting unread. Switch it off with **Listing reported** in the list above. Developers can tune it with these filters:

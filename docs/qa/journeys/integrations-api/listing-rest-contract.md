@@ -61,7 +61,7 @@ Headless clients and the native app parse these payloads literally: a missing `h
 
 ### 7. Related listings
 - **Action**: `GET /listings/ID/related` as {guest}, then `?limit=3`, then `?limit=50`.
-- **Expect**: 200, array of card objects with keys `id,title,link,featured_image,rating,listing_type,listing_type_name,is_featured,location`; never contains ID; `limit=3` returns 3; `limit=50` returns 400 (max 12, default 4); no `owner` key on these rows (only `/detail` carries it).
+- **Expect**: 200, array of card objects with keys `id,title,link,featured_image,rating,listing_type,listing_type_name,is_featured,location,card_fields,price`; never contains ID; `limit=3` returns 3; `limit=50` returns 400 (max 12, default 4); no `owner` key on these rows (only `/detail` carries it).
 
 ### 8. Batch fetch by IDs
 - **Action**: `POST /listings/bulk` body `{"ids":[ID,$PENDING]}` as {guest}, then as {admin} (`GET` is 404: POST only; distinct from `POST /listings/bulk-moderate`).

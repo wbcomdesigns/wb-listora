@@ -1954,6 +1954,9 @@ if ( document.readyState === 'loading' ) {
  * front of it, and it is narrowed to the chosen parent and its children, with
  * the parent itself pre-selected. A flat list is left as it is.
  *
+ * When the owner requires a subcategory, a category with children is a heading that cannot be
+ * chosen: it stays in the list because selectedCategoryIds() finds the parents there.
+ *
  * @param {HTMLSelectElement|null} select The form's `category` select.
  */
 function setUpCategoryPicker( select ) {
@@ -1963,6 +1966,9 @@ function setUpCategoryPicker( select ) {
 	}
 	const label = field.querySelector( 'label[for]' );
 	let parentSelect = field.querySelector( '.listora-submission__category-parent' );
+	const placeholder = select.options[ 0 ];
+	select.dataset.placeholder ??= placeholder.textContent;
+	placeholder.textContent = select.dataset.placeholder;
 
 	// The full list, parents before children with depth, as the server or REST sent it.
 	const all = Array.from( select.options )
@@ -1989,9 +1995,9 @@ function setUpCategoryPicker( select ) {
 		return;
 	}
 
-	const placeholder = select.options[ 0 ];
 	const required = select.required;
 	const chosen = select.value;
+	const mustNarrow = Boolean( window.listoraI18n?.requireSubcategory );
 
 	if ( ! parentSelect ) {
 		parentSelect = document.createElement( 'select' );
@@ -2011,31 +2017,36 @@ function setUpCategoryPicker( select ) {
 	// The parent select is what the member fills; the narrowed one always holds a value once it shows.
 	select.required = false;
 
-	parentSelect.replaceChildren( new Option( placeholder.textContent, '' ) );
+	parentSelect.replaceChildren( new Option( select.dataset.placeholder, '' ) );
 	groups.forEach( ( g ) => parentSelect.append( new Option( g.parent.name, g.parent.value ) ) );
 
 	function fill( group ) {
 		select.replaceChildren( placeholder );
+		select.required = false;
 		if ( ! group ) {
 			select.value = '';
 			select.hidden = true;
 			return;
 		}
-		group.items.forEach( ( cat ) => {
-			const text = 0 === cat.depth ? tf( 'jsCategoryAllOf', 'All of %s', cat.name ) : '\u00a0\u00a0'.repeat( cat.depth - 1 ) + cat.name;
+		const asks = mustNarrow && group.items.length > 1;
+		placeholder.textContent = asks ? t( 'jsSelectSubcategory', 'Select a subcategory' ) : select.dataset.placeholder;
+		group.items.forEach( ( cat, i ) => {
+			const text = 0 === cat.depth && ! asks ? tf( 'jsCategoryAllOf', 'All of %s', cat.name ) : '\u00a0\u00a0'.repeat( Math.max( 0, cat.depth - 1 ) ) + cat.name;
 			const option = new Option( text, cat.value );
 			option.dataset.depth = String( cat.depth );
 			option.dataset.name = cat.name;
+			option.disabled = asks && group.items[ i + 1 ]?.depth > cat.depth;
 			select.append( option );
 		} );
-		select.value = group.parent.value;
+		select.value = asks ? '' : group.parent.value;
+		select.required = asks && required;
 		select.hidden = 1 === group.items.length;
 	}
 
 	const current = groups.find( ( g ) => g.items.some( ( cat ) => cat.value === chosen ) );
 	parentSelect.value = current ? current.parent.value : '';
 	fill( current );
-	if ( current ) {
+	if ( current && ! Array.from( select.options ).find( ( o ) => o.value === chosen )?.disabled ) {
 		select.value = chosen;
 	}
 }

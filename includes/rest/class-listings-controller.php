@@ -26,6 +26,13 @@ use WP_REST_Server;
 class Listings_Controller extends WP_REST_Posts_Controller {
 
 	/**
+	 * Ratings of the list being built, by listing ID. {@see self::prime_batch_caches()}
+	 *
+	 * @var array<int, array{avg_rating: float, review_count: int}>
+	 */
+	private $ratings = array();
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -138,7 +145,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 			$per_page     = max( 1, (int) $request->get_param( 'per_page' ) );
 			$current_page = max( 1, (int) $request->get_param( 'page' ) );
-			$has_more     = $current_page < $pages;
+			// `offset` wins over `page` in WP_Query, so it decides here too.
+			$offset   = $request->get_param( 'offset' ) ?? ( $current_page - 1 ) * $per_page;
+			$has_more = (int) $offset + $per_page < $total;
 
 			// next_cursor lets clients switch from OFFSET to CURSOR mode
 			// without re-fetching the first page.
@@ -180,10 +189,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 				ORDER BY ID DESC
 				LIMIT %d",
 				$cursor_id,
-				$per_page
+				$per_page + 1 // One extra row tells whether another page follows.
 			)
 		);
-		$post_ids = array_map( 'intval', (array) $post_ids );
+		$has_more = count( $post_ids ) > $per_page;
+		$post_ids = array_map( 'intval', array_slice( (array) $post_ids, 0, $per_page ) );
 
 		// Total uses the same authorless filter — it's a coarse counter
 		// for "how many published listings exist". Cached per request.
@@ -216,6 +226,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			if ( ! empty( $listing_ids ) ) {
 				update_post_caches( $posts, 'listora_listing', true, true );
 				update_object_term_cache( $listing_ids, 'listora_listing' );
+				update_post_author_caches( $posts ); // The page mode gets this from WordPress.
 
 				$this->prime_batch_caches( $listing_ids );
 			}
@@ -228,7 +239,6 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			}
 		}
 
-		$has_more    = count( $post_ids ) >= $per_page;
 		$next_cursor = $has_more && ! empty( $post_ids ) ? (int) end( $post_ids ) : null;
 
 		$response = new WP_REST_Response(
@@ -264,6 +274,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_listing' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 					'args'                => array(
 						'id'              => array(
 							'type'     => 'integer',
@@ -380,7 +391,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'reason'  => array(
 							'type'              => 'string',
 							'required'          => true,
-							'enum'              => array( 'inaccurate', 'spam', 'closed', 'duplicate', 'offensive', 'other' ),
+							'enum'              => array_keys( \WBListora\Admin\Report_Metabox::reasons() ),
 							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'sanitize_key',
 						),
@@ -708,6 +719,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		\WBListora\Core\Favorites_Cache::prime_counts( $ids );
 		\WBListora\Core\Business_Hours::prime( $ids );
 
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
+
 		$listings = array();
 		foreach ( $ids as $id ) {
 			$sub = new WP_REST_Request( 'GET' );
@@ -759,6 +773,12 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// The current user's favorited IDs — one query for the page instead of
 		// one COUNT(*) per row (20 queries/page at per_page=20). No-op for guests.
 		\WBListora\Core\Favorites_Cache::prime( $listing_ids );
+
+		$this->ratings = \WBListora\Core\Listing_Data::get_rating_summaries( $listing_ids );
+		\WBListora\Core\Batch_Prime::thumbnails( $listing_ids );
+
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $listing_ids );
 	}
 
 	/**
@@ -781,13 +801,15 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// Add all listora meta in a clean format.
 		$data['listora_meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post->ID, 'rest' );
+		$data['card_fields']  = wb_listora_api_card_fields( (int) $post->ID );
 
 		// Add rating from search index — only when the Reviews feature is on,
 		// so headless / mobile clients don't render ratings the admin turned off.
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 		if ( wb_listora_listing_reviews_enabled( $post->ID ) ) {
-			$rating         = \WBListora\Core\Listing_Data::get_rating_summary( $post->ID );
+			$rating = $this->ratings[ $post->ID ] ?? \WBListora\Core\Listing_Data::get_rating_summary( $post->ID );
+			unset( $this->ratings[ $post->ID ] ); // Good for this list only: a later read must be live.
 			$data['rating'] = array(
 				'average' => $rating['avg_rating'],
 				'count'   => $rating['review_count'],
@@ -933,6 +955,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// is the single largest contributor to response size).
 		if ( ! $card_mode ) {
 			$data['meta'] = \WBListora\Core\Meta_Handler::get_visible_values( $post_id, 'rest' );
+			// The same as text ready to show, and what the visitor can do.
+			$data['fields']  = wb_listora_api_detail_fields( $post_id );
+			$data['actions'] = wb_listora_listing_actions( $post_id );
 		}
 
 		// --- Geo data from listora_geo table ---
@@ -945,16 +970,26 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			ARRAY_A
 		);
 
+		// A hidden address closes here at once, before the background rebuild
+		// takes the listing off the map. Editors still get what is stored.
+		$address = \WBListora\Core\Meta_Handler::visible_address( (int) $post_id, 'rest' );
+		if ( ! $address && array_filter( (array) \WBListora\Core\Meta_Handler::get_value( $post_id, 'address', array() ) ) ) {
+			$geo_row = array_fill_keys( array( 'address', 'city', 'state', 'country', 'postal_code' ), '' );
+		} elseif ( ! $geo_row && wb_listora_has_place( $address['lat'] ?? null, $address['lng'] ?? null ) ) {
+			$geo_row = $address + array_fill_keys( array( 'address', 'city', 'state', 'country', 'postal_code' ), '' );
+		}
+		$has_place = $geo_row && isset( $geo_row['lat'], $geo_row['lng'] );
+
 		$data['geo'] = $geo_row
 			? array(
-				'lat'         => (float) $geo_row['lat'],
-				'lng'         => (float) $geo_row['lng'],
+				'lat'         => $has_place ? (float) $geo_row['lat'] : null,
+				'lng'         => $has_place ? (float) $geo_row['lng'] : null,
 				'address'     => $geo_row['address'],
 				'city'        => $geo_row['city'],
 				'state'       => $geo_row['state'],
 				'country'     => $geo_row['country'],
 				'postal_code' => $geo_row['postal_code'],
-				'plus_code'   => \WBListora\Core\Plus_Code::encode( (float) $geo_row['lat'], (float) $geo_row['lng'] ),
+				'plus_code'   => $has_place ? \WBListora\Core\Plus_Code::encode( (float) $geo_row['lat'], (float) $geo_row['lng'] ) : null,
 				/*
 				 * The listing's OWN timezone. Without it a client computing
 				 * "Open now" has to guess, and guesses the site's timezone —
@@ -1120,6 +1155,14 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			$data['schema'] = $schema ? $schema->get_data() : null;
 		} else {
 			$data['schema'] = null;
+		}
+
+		// A member's sign-in is proof enough; a guest needs the token the page prints.
+		if ( ! $card_mode && ! is_user_logged_in() ) {
+			$contact_token = \WBListora\Contact_Form::guest_token( $post_id );
+			if ( '' !== $contact_token ) {
+				$data['contact_token'] = $contact_token;
+			}
 		}
 
 		/**
@@ -1642,7 +1685,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	private function charge_and_feature( $post_id ) {
-		// Already featured? Refuse — don't double-charge.
+		// Already featured? Refuse, don't double-charge. Another request may have done it while we waited for the lock.
+		clean_post_cache( $post_id );
 		if ( \WBListora\Core\Featured::is_featured( $post_id ) ) {
 			return new \WP_Error(
 				'listora_already_featured',
@@ -1785,7 +1829,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 				}
 			}
 
-			return new WP_REST_Response( $listings, 200 );
+			return new WP_REST_Response( wb_listora_add_listing_status( $listings ), 200 );
 		}
 
 		$listings = array();
@@ -1805,9 +1849,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return array
 	 */
 	private function get_terms_for_response( $post_id, $taxonomy ) {
-		$terms = wp_get_object_terms( $post_id, $taxonomy );
+		$terms = get_the_terms( $post_id, $taxonomy ); // From the cache a list has filled for its whole page.
 
-		if ( is_wp_error( $terms ) ) {
+		if ( ! $terms || is_wp_error( $terms ) ) {
 			return array();
 		}
 
@@ -2082,6 +2126,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	private function charge_and_renew( $post_id ) {
+		// Another request may have renewed it while we waited for the lock.
+		clean_post_cache( $post_id );
 		$post    = get_post( $post_id );
 		$user_id = get_current_user_id();
 		$quote   = $this->build_renewal_quote( $post_id );

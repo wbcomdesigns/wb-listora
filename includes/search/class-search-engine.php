@@ -34,6 +34,11 @@ class Search_Engine implements Search_Engine_Interface {
 	 */
 	const FT_STOPWORDS = array( 'about', 'are', 'com', 'for', 'from', 'how', 'that', 'the', 'this', 'was', 'what', 'when', 'where', 'who', 'will', 'with', 'und', 'www' );
 
+	/**
+	 * Most marks one map answer holds. A phone's view needs a few dozen.
+	 */
+	const MAX_MAP_MARKS = 500;
+
 	/** Search radius around a Plus Code, in the site's distance unit. */
 	const PLUS_CODE_RADIUS = 1;
 
@@ -430,9 +435,20 @@ class Search_Engine implements Search_Engine_Interface {
 			$where[]  = 's.lat BETWEEN %f AND %f';
 			$params[] = (float) $bounds['sw_lat'];
 			$params[] = (float) $bounds['ne_lat'];
-			$where[]  = 's.lng BETWEEN %f AND %f';
-			$params[] = (float) $bounds['sw_lng'];
-			$params[] = (float) $bounds['ne_lng'];
+
+			// Maps send 175 to 185, or 175 to -175, for a box over the 180 degree line.
+			$west  = (float) $bounds['sw_lng'];
+			$east  = (float) $bounds['ne_lng'];
+			$width = $east < $west ? $east - $west + 360 : $east - $west;
+			if ( $width < 360 ) {
+				if ( $west < -180 || $west > 180 ) {
+					$west -= 360 * floor( ( $west + 180 ) / 360 );
+				}
+				$east     = $west + $width;
+				$where[]  = $east > 180 ? '( s.lng >= %f OR s.lng <= %f )' : 's.lng BETWEEN %f AND %f';
+				$params[] = $west;
+				$params[] = $east > 180 ? $east - 360 : $east;
+			}
 		} elseif ( wb_listora_has_coordinate( $args['lat'] ) && wb_listora_has_coordinate( $args['lng'] ) && $args['radius'] > 0 ) {
 			// Calculate bounding box from center + radius.
 			$bbox     = Geo_Query::bounding_box(
@@ -523,47 +539,18 @@ class Search_Engine implements Search_Engine_Interface {
 	}
 
 	/**
-	 * Grid precision, in decimal places of latitude, for a map zoom level.
+	 * Aggregate listings into at most {@see self::MAX_MAP_MARKS} marks.
 	 *
-	 * One decimal place is roughly 11 km, two is 1.1 km, three is 110 m. The
-	 * steps are chosen so a cluster stays a few dozen pixels wide across the
-	 * zoom range rather than collapsing to one blob or exploding into pins.
-	 *
-	 * @since 1.5.0
-	 *
-	 * @param int $zoom Map zoom level.
-	 * @return int Decimal places for ROUND().
-	 */
-	private static function cluster_precision( $zoom ) {
-		$zoom = max( 0, min( 22, (int) $zoom ) );
-
-		if ( $zoom <= 4 ) {
-			return 0;
-		}
-		if ( $zoom <= 7 ) {
-			return 1;
-		}
-		if ( $zoom <= 10 ) {
-			return 2;
-		}
-		if ( $zoom <= 13 ) {
-			return 3;
-		}
-
-		return 4;
-	}
-
-	/**
-	 * Aggregate listings into map clusters, in one query.
-	 *
-	 * A map cannot page, so the database groups the whole result set by rounded
-	 * coordinates at constant cost. Single-listing cells come back as points
-	 * (tappable); the rest as counted clusters at their members' centroid.
+	 * A map cannot page, so the database groups the whole result set by a grid
+	 * whose cells halve with every zoom level (45 degrees at zoom 0, about 32
+	 * pixels on screen). Too many marks: a coarser grid, so none is dropped.
+	 * Single-listing cells come back as points (tappable); the rest as counted
+	 * clusters at their members' centroid.
 	 * Uses {@see self::build_candidate_query()}, so counts match `/search`.
 	 *
 	 * @since 1.5.0
 	 *
-	 * @param array<string,mixed> $args Parsed search args. `zoom` selects the grid precision.
+	 * @param array<string,mixed> $args Parsed search args. `zoom` selects the grid size.
 	 * @return array{clusters:array<int,array<string,mixed>>,points:array<int,array<string,mixed>>,total:int,precision:int}
 	 */
 	public function map_clusters( array $args ) {
@@ -571,43 +558,48 @@ class Search_Engine implements Search_Engine_Interface {
 
 		// Same normalisation search() applies. Without it the candidate builder
 		// reads keys that were never set and the filters resolve to nonsense.
-		$zoom      = $args['zoom'] ?? 10;
+		$zoom = max( 0, min( 22, (int) ( $args['zoom'] ?? 10 ) ) );
 		$args = $this->parse_args( $args );
 		if ( ! empty( $args['open_now'] ) ) {
 			$args['_open_ids'] = $this->open_now_listing_ids( $args );
 		}
-		$built     = $this->build_candidate_query( $args );
-		$precision = self::cluster_precision( $zoom );
+		$built = $this->build_candidate_query( $args );
 
 		// Rows without coordinates cannot be placed, and would otherwise all
 		// collapse into a single phantom cluster at (0,0).
-		$where_sql = $built['where_sql'] . ' AND s.lat IS NOT NULL AND s.lng IS NOT NULL';
+		$where_sql = $built['where_sql'] . ' AND ' . Geo_Query::has_place_sql();
 
-		// Placeholder order follows SQL text order. The two ROUND() precisions
-		// sit in the SELECT, so they bind BEFORE the WHERE params. The builder's
-		// own select_params belong to a SELECT this method replaces — the
-		// keyword MATCH placeholder is carried in the WHERE params.
-		$params = array_merge(
-			array( $precision, $precision ),
-			$built['params']
-		);
+		// Steps of 1, 2, 4, 8, 16: six tries at most, and 45 degree cells always fit.
+		for ( $step = 1; ; $step *= 2 ) {
+			$cells = 2 ** $zoom / 45;
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API, only the site table prefix and fixed SQL fragments are interpolated, values bound by prepare()
-		$rows = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT ROUND(s.lat, %d) AS cell_lat,
-				        ROUND(s.lng, %d) AS cell_lng,
-				        COUNT(*)          AS cnt,
-				        AVG(s.lat)        AS centre_lat,
-				        AVG(s.lng)        AS centre_lng,
-				        MIN(s.listing_id) AS sample_id
-				 FROM {$built['prefix']}search_index s
-				 WHERE {$where_sql}
-				 GROUP BY cell_lat, cell_lng", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WHERE is fixed fragments with placeholders, values bound by prepare().
-				...$params
-			),
-			ARRAY_A
-		);
+			// Placeholder order follows SQL text order: the grid sits in the SELECT,
+			// so it binds BEFORE the WHERE params. The builder's own select_params
+			// belong to a SELECT this method replaces - the keyword MATCH placeholder
+			// is carried in the WHERE params.
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API, only the site table prefix and fixed SQL fragments are interpolated, values bound by prepare()
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT FLOOR(s.lat * %f) AS cell_lat,
+					        FLOOR(s.lng * %f) AS cell_lng,
+					        COUNT(*)          AS cnt,
+					        AVG(s.lat)        AS centre_lat,
+					        AVG(s.lng)        AS centre_lng,
+					        MIN(s.listing_id) AS sample_id
+					 FROM {$built['prefix']}search_index s
+					 WHERE {$where_sql}
+					 GROUP BY cell_lat, cell_lng
+					 LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WHERE is fixed fragments with placeholders, values bound by prepare().
+					...array_merge( array( $cells, $cells ), $built['params'], array( self::MAX_MAP_MARKS + 1 ) )
+				),
+				ARRAY_A
+			);
+
+			if ( 0 === $zoom || count( (array) $rows ) <= self::MAX_MAP_MARKS ) {
+				break;
+			}
+			$zoom = max( 0, $zoom - $step );
+		}
 
 		$clusters   = array();
 		$single_ids = array();
@@ -667,7 +659,8 @@ class Search_Engine implements Search_Engine_Interface {
 			'clusters'  => $clusters,
 			'points'    => $points,
 			'total'     => $total,
-			'precision' => $precision,
+			// About how many decimal places of a degree one cell spans.
+			'precision' => max( 0, (int) ceil( log10( $cells ) ) ),
 		);
 	}
 
@@ -716,7 +709,8 @@ class Search_Engine implements Search_Engine_Interface {
 				break;
 
 			case 'price_asc':
-				return 's.price_value ASC' . $tiebreak;
+				// The index holds 0 for no price: those go last, as they do from high to low.
+				return '( s.price_value > 0 ) DESC, s.price_value ASC' . $tiebreak;
 
 			case 'price_desc':
 				return 's.price_value DESC' . $tiebreak;

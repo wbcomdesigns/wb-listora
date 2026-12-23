@@ -7,9 +7,8 @@
  * "Clear all reports" action. Renders only when a listing has reports; the
  * `Reports` list column links here via `#wb_listora_reports`.
  *
- * `Report_Metabox::reasons()` is the single source of the report-reason
- * vocabulary, shared with both report REST endpoints so validation and
- * admin labels cannot drift.
+ * `Report_Metabox::reasons()` is the single source of the reasons a LISTING
+ * can be reported for: REST validation, form and admin labels cannot drift.
  *
  * @package WBListora\Admin
  */
@@ -40,9 +39,10 @@ class Report_Metabox {
 	 * Canonical report-reason vocabulary (D11 single source of truth).
 	 *
 	 * Maps each machine reason key to its human-readable label. This is the one
-	 * authoritative list shared by every report surface: the admin Reports meta
-	 * box (labels), the listing-report REST arg enum (`POST /listings/{id}/report`),
-	 * and the review-report REST arg enum (`POST /reviews/{id}/report`). Consumers
+	 * authoritative list shared by every LISTING report surface: the admin Reports meta
+	 * box (labels), the report form, the listing-report REST arg enum
+	 * (`POST /listings/{id}/report`) and `report_reasons.listing` in app-config.
+	 * Reviews have their own list: wb_listora_get_review_report_reasons(). Consumers
 	 * derive their enum from `array_keys()` and their labels from the values, so
 	 * the vocabulary can never drift between validation and presentation.
 	 *

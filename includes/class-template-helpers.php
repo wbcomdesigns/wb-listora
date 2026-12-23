@@ -1090,6 +1090,47 @@ if ( ! function_exists( 'wb_listora_require_logged_in' ) ) {
 	}
 }
 
+
+/**
+ * Whether the directory is hidden from this visitor.
+ *
+ * Public by default. BuddyNext's Private Community switch and Pro's Private
+ * and Coming Soon modes answer the two filters. Not stored anywhere: the
+ * answer is the visitor's, and the switch counts at once.
+ *
+ * @since 2.2.0
+ *
+ * @param int|null $user_id Viewer; null for the current user, 0 for a guest.
+ * @return bool
+ */
+function wb_listora_content_walled( ?int $user_id = null ): bool {
+	$user_id = $user_id ?? get_current_user_id();
+
+	/**
+	 * Filter whether listings need a login.
+	 *
+	 * Return false at a late priority to keep a public directory on a
+	 * private community.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param bool $required Default false: public.
+	 */
+	if ( ! apply_filters( 'wb_listora_require_login_for_content', false ) || user_can( $user_id, 'manage_listora_settings' ) ) {
+		return false;
+	}
+
+	/**
+	 * Filter whether a viewer gets through the login wall.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param bool $allowed Default: signed in.
+	 * @param int  $user_id Viewer, 0 for a guest.
+	 */
+	return ! apply_filters( 'wb_listora_content_can_access', $user_id > 0, $user_id );
+}
+
 if ( ! function_exists( 'wb_listora_get_member_write_block' ) ) {
 
 	/**
@@ -1227,6 +1268,9 @@ if ( ! function_exists( 'wb_listora_prime_card_index_rows' ) ) {
 		foreach ( $map as $listing_id => $row ) {
 			wb_listora_card_index_row( (int) $listing_id, $row );
 		}
+
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
 	}
 }
 
@@ -1439,36 +1483,7 @@ if ( ! function_exists( 'wb_listora_prepare_card_data' ) ) {
 			'count'   => (int) $idx_row['review_count'],
 		);
 
-		// Card fields.
-		$card_fields = array();
-		if ( $type ) {
-			foreach ( $type->get_card_fields() as $field ) {
-				$key   = $field->get_key();
-				$value = $meta[ $key ] ?? '';
-				$shown = wb_listora_field_display( $field, $meta, $type );
-				if ( null === $shown || '' === $shown['value'] ) {
-					continue;
-				}
-				$display = $shown['value'];
-
-				$badge_class = '';
-				if ( 'checkbox' === $field->get_type() && $value ) {
-					$display     = $field->get_label();
-					$badge_class = 'listora-card__meta-item--badge';
-				}
-				if ( 'business_hours' === $field->get_type() ) {
-					continue; // Open Now handled separately.
-				}
-
-				$card_fields[] = array(
-					'key'           => $key,
-					'label'         => $shown['label'],
-					'display_value' => $display,
-					'aria_label'    => '' !== $shown['aria'] ? $shown['label'] . ' ' . $shown['aria'] : '',
-					'badge_class'   => $badge_class,
-				);
-			}
-		}
+		$card_fields = $type ? wb_listora_card_fields( $type, $meta ) : array();
 
 		// Features.
 		$feature_terms = wp_get_object_terms( $post_id, 'listora_listing_feature' );
@@ -1593,6 +1608,331 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 }
 
 /**
+ * The rows a card shows for a listing: the one list behind the website card and the API.
+ *
+ * @since 2.2.0
+ *
+ * @param \WBListora\Core\Listing_Type $type The listing's type.
+ * @param array<string, mixed>          $meta The values this viewer may see.
+ * @return array<int, array{key: string, label: string, display_value: string, aria_label: string, badge_class: string}>
+ */
+function wb_listora_card_fields( $type, array $meta ): array {
+	$rows = array();
+	foreach ( $type->get_card_fields() as $field ) {
+		$shown = wb_listora_field_display( $field, $meta, $type );
+		// Open Now is shown on its own, not as a row.
+		if ( null === $shown || '' === $shown['value'] || 'business_hours' === $field->get_type() ) {
+			continue;
+		}
+		$rows[] = array(
+			'key'           => $field->get_key(),
+			'label'         => $shown['label'],
+			'display_value' => $shown['value'],
+			'aria_label'    => '' !== $shown['aria'] ? $shown['label'] . ' ' . $shown['aria'] : '',
+			'badge_class'   => in_array( $field->get_type(), array( 'checkbox', 'toggle' ), true ) ? 'listora-card__meta-item--badge' : '',
+		);
+	}
+	return $rows;
+}
+
+/**
+ * A listing's price as its own card shows it: "$895", "$140K – $185K", "$$$ - Upscale" or "Free".
+ *
+ * Found by kind of field, not by name: a price field, a number marked as
+ * currency, or any field whose `schema_prop` is `priceRange` (what a custom
+ * select needs to count as the price). The first one with a value wins.
+ *
+ * @since 2.2.0
+ *
+ * @param \WBListora\Core\Listing_Type $type The listing's type.
+ * @param array<string, mixed>          $meta The values this viewer may see.
+ * @return string Empty when there is no price, or it is hidden.
+ */
+function wb_listora_card_price( $type, array $meta ): string {
+	foreach ( $type->get_all_fields() as $field ) {
+		if ( 'price' === $field->get_type() || $field->get( 'currency' ) || 'priceRange' === $field->get( 'schema_prop' ) ) {
+			$shown = wb_listora_field_display( $field, $meta, $type );
+			if ( $shown && '' !== $shown['value'] ) {
+				return $shown['value'];
+			}
+		}
+	}
+	return '';
+}
+
+/**
+ * One row of the listing page's field tabs, or null when there is nothing to show.
+ *
+ * The one rule behind the website tabs and `fields` in `/listings/{id}/detail`.
+ *
+ * @since 2.2.0
+ *
+ * @param \WBListora\Core\Field        $field Field.
+ * @param array<string, mixed>         $meta  The values this viewer may see.
+ * @param \WBListora\Core\Listing_Type $type  The listing's type.
+ * @return array{key: string, label: string, value: string, type: string, url: string}|null
+ */
+function wb_listora_detail_field( $field, array $meta, $type ): ?array {
+	if ( ! $field->check_conditional( $meta ) ) {
+		return null;
+	}
+	$shown = wb_listora_field_display( $field, $meta, $type, true );
+	if ( null === $shown || '' === $shown['value'] ) {
+		return null;
+	}
+
+	$kind  = $field->get_type();
+	$value = $shown['value'];
+	$url   = '';
+	if ( in_array( $kind, array( 'url', 'video', 'email', 'phone' ), true ) ) {
+		$url = wb_listora_field_link( $kind, $value );
+	} elseif ( in_array( $kind, array( 'file', 'image' ), true ) ) {
+		$file = $meta[ $field->get_key() ] ?? 0;
+		$url  = (string) wp_get_attachment_url( absint( is_array( $file ) ? reset( $file ) : $file ) );
+	}
+
+	if ( in_array( $kind, array( 'url', 'video' ), true ) ) {
+		if ( '' === $url ) {
+			return null; // Not a web address, so nothing safe to show or open.
+		}
+		$host  = (string) wp_parse_url( $url, PHP_URL_HOST );
+		$value = '' !== $host ? $host : $url;
+	} elseif ( in_array( $kind, array( 'checkbox', 'toggle' ), true ) ) {
+		$value = __( 'Yes', 'wb-listora' ); // The label already names it.
+	}
+
+	return array(
+		'key'   => $field->get_key(),
+		'label' => $shown['label'],
+		'value' => $value,
+		'type'  => $kind,
+		'url'   => $url,
+	);
+}
+
+/**
+ * A safe address to open for a link, video, email or phone value.
+ *
+ * Only http, https, mailto and tel ever come out.
+ *
+ * @since 2.2.0
+ *
+ * @param string $kind  Field type: url, video, email or phone.
+ * @param string $value Stored value.
+ * @return string Empty when the value cannot be opened.
+ */
+function wb_listora_field_link( string $kind, string $value ): string {
+	if ( 'email' === $kind ) {
+		return is_email( $value ) ? 'mailto:' . $value : '';
+	}
+	if ( 'phone' === $kind ) {
+		$number = (string) preg_replace( '/[^0-9+]/', '', $value );
+		return preg_match( '/[0-9]/', $number ) ? 'tel:' . $number : '';
+	}
+	return esc_url_raw( trim( $value ), array( 'http', 'https' ) );
+}
+
+/**
+ * The values an app may show: what the listing page shows, minus fields kept out of the API.
+ *
+ * The same for every viewer. `meta` in the API gives an owner every stored
+ * value for the edit form; display text must not.
+ *
+ * @since 2.2.0
+ *
+ * @param int $post_id Listing ID.
+ * @return array<string, mixed>
+ */
+function wb_listora_api_display_values( int $post_id ): array {
+	$type   = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( $post_id );
+	$values = \WBListora\Core\Meta_Handler::get_visible_values( $post_id );
+	foreach ( $type ? $type->get_all_fields() : array() as $field ) {
+		if ( ! $field->get( 'show_in_rest' ) ) {
+			unset( $values[ $field->get_key() ] );
+		}
+	}
+	return $values;
+}
+
+/**
+ * `card_fields` for the API: the website card's rows, as text ready to show.
+ *
+ * @since 2.2.0
+ *
+ * @param int $post_id Listing ID.
+ * @return array<int, array{key: string, label: string, value: string, aria_label: string}>
+ */
+function wb_listora_api_card_fields( int $post_id ): array {
+	$type = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( $post_id );
+	return array_map(
+		static fn( $row ) => array(
+			'key'        => $row['key'],
+			'label'      => $row['label'],
+			'value'      => $row['display_value'],
+			'aria_label' => $row['aria_label'],
+		),
+		$type ? wb_listora_card_fields( $type, wb_listora_api_display_values( $post_id ) ) : array()
+	);
+}
+
+/**
+ * `fields` for the API: the listing page's rows, as text ready to show.
+ *
+ * Photos, social links, opening hours and the address have their own keys.
+ *
+ * @since 2.2.0
+ *
+ * @param int $post_id Listing ID.
+ * @return array<int, array{key: string, label: string, value: string, type: string, url: string, group: string}>
+ */
+function wb_listora_api_detail_fields( int $post_id ): array {
+	$type = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( $post_id );
+	if ( ! $type ) {
+		return array();
+	}
+	$meta = wb_listora_api_display_values( $post_id );
+	$meta[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( $post_id );
+
+	$rows = array();
+	foreach ( $type->get_field_groups() as $group ) {
+		foreach ( $group->get_fields() as $field ) {
+			if ( in_array( $field->get_type(), array( 'gallery', 'social_links', 'business_hours', 'map_location' ), true ) ) {
+				continue;
+			}
+			$row = wb_listora_detail_field( $field, $meta, $type );
+			if ( $row ) {
+				$rows[] = $row + array( 'group' => $group->get_label() );
+			}
+		}
+	}
+	return $rows;
+}
+
+/**
+ * What a visitor can do with a listing, most important first.
+ *
+ * The type's own action (Book, Get tickets, Apply, ...), then Call, Website and
+ * Email. The website's buttons and the API's `actions` both read this. Found by
+ * field key: a new flag on the defaults would never reach existing sites.
+ *
+ * `in_person` tells an app if it may link to a payment; always false on events.
+ *
+ * @since 2.2.0
+ *
+ * @param int                       $post_id Listing ID.
+ * @param array<string, mixed>|null $meta    The values this viewer may see. Null for the API's.
+ * @return array<int, array<string, mixed>> Each has key, label, url and kind (external, phone or email).
+ */
+function wb_listora_listing_actions( int $post_id, ?array $meta = null ): array {
+	$type    = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( $post_id );
+	$meta    = $meta ?? wb_listora_api_display_values( $post_id );
+	$actions = array();
+
+	if ( $type ) {
+		$meta += array( \WBListora\Core\Field::CATEGORY_SOURCE => \WBListora\Core\Field::category_condition_values_for( $post_id ) );
+
+		$add = static function ( string $key, string $label, string $field_key, string $kind, array $extra = array() ) use ( $type, $meta, &$actions ) {
+			$field = $type->get_field( $field_key );
+			$value = $meta[ $field_key ] ?? '';
+			$url   = $field && is_string( $value ) && $field->check_conditional( $meta ) ? wb_listora_field_link( $kind, $value ) : '';
+			if ( '' !== $url ) {
+				$actions[ $key ] = array(
+					'key'   => $key,
+					'label' => $label,
+					'url'   => $url,
+					'kind'  => 'url' === $kind ? 'external' : $kind,
+				) + $extra;
+			}
+		};
+
+		$add( 'book', __( 'Book', 'wb-listora' ), 'booking_url', 'url' );
+		if ( ! wb_listora_event_ended( $post_id ) ) {
+			$add( 'tickets', __( 'Get tickets', 'wb-listora' ), 'ticket_url', 'url', array( 'in_person' => false ) );
+		}
+		if ( ! wb_listora_job_closed( $post_id ) ) {
+			$add( 'apply', _x( 'Apply', 'job listing button', 'wb-listora' ), 'apply_url', 'url' );
+		}
+		$add( 'appointment', __( 'Book appointment', 'wb-listora' ), 'appointment_url', 'url' );
+		$add( 'enroll', __( 'Enroll', 'wb-listora' ), 'enrollment_url', 'url', array( 'in_person' => in_array( $meta['format'] ?? '', array( 'in-person', 'hybrid' ), true ) ) );
+
+		// The usual key first, then any other phone field: a classified has only `seller_phone`.
+		$phones = array( 'phone' );
+		foreach ( $type->get_all_fields() as $field ) {
+			if ( 'phone' === $field->get_type() ) {
+				$phones[] = $field->get_key();
+			}
+		}
+		foreach ( $phones as $phone_key ) {
+			if ( ! isset( $actions['call'] ) ) {
+				$add( 'call', __( 'Call', 'wb-listora' ), $phone_key, 'phone' );
+			}
+		}
+		$add( 'website', __( 'Website', 'wb-listora' ), 'website', 'url' );
+		$add( 'email', __( 'Email', 'wb-listora' ), 'email', 'email' );
+	}
+
+	/**
+	 * Filter: what a visitor can do with a listing, on its page and in the API.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array $actions Ordered list, each with key, label, url and kind.
+	 * @param int   $post_id Listing ID.
+	 */
+	return array_values( (array) apply_filters( 'wb_listora_listing_actions', array_values( $actions ), $post_id ) );
+}
+
+/**
+ * Whether a site-local day or time has passed. A day without a time lasts until midnight.
+ *
+ * @since 2.2.0
+ *
+ * @param string $value     Stored date or datetime.
+ * @param bool   $whole_day Let the whole day count, whatever the time.
+ * @return bool False when there is no usable value.
+ */
+function wb_listora_wall_time_passed( string $value, bool $whole_day = false ): bool {
+	$date = '' === trim( $value ) ? false : date_create_immutable( $value, wp_timezone() );
+	if ( ! $date ) {
+		return false;
+	}
+	if ( $whole_day || ! str_contains( $value, ':' ) ) {
+		$date = $date->modify( 'tomorrow' );
+	}
+	return $date->getTimestamp() <= time();
+}
+
+/**
+ * Whether an event is over: the last date of a repeating one, else its end, else its start day.
+ *
+ * @since 2.2.0
+ *
+ * @param int $post_id Listing ID.
+ * @return bool
+ */
+function wb_listora_event_ended( int $post_id ): bool {
+	$start = (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'start_date', '' );
+	if ( ! in_array( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'recurrence_type', '' ), array( '', 'none' ), true ) ) {
+		return '' !== $start && null === \WBListora\Core\Recurrence::get_next_occurrence( $post_id );
+	}
+	$end = (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'end_date', '' );
+	return '' !== $end ? wb_listora_wall_time_passed( $end ) : wb_listora_wall_time_passed( $start, true );
+}
+
+/**
+ * Whether a job takes no more applications: filled, or its deadline day is over.
+ *
+ * @since 2.2.0
+ *
+ * @param int $post_id Listing ID.
+ * @return bool
+ */
+function wb_listora_job_closed( int $post_id ): bool {
+	return filter_var( \WBListora\Core\Meta_Handler::get_value( $post_id, 'position_filled', '' ), FILTER_VALIDATE_BOOLEAN )
+		|| wb_listora_wall_time_passed( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'deadline', '' ) );
+}
+
+/**
  * The label a listing type's field shows for a stored value ("$$" -> "$$ - Moderate").
  *
  * For callers that hold a type slug and a raw value but not the Field object,
@@ -1681,6 +2021,7 @@ if ( ! function_exists( 'wb_listora_format_card_value' ) ) {
 				return is_numeric( $value ) ? wb_listora_format_currency( (float) $value ) : '';
 
 			case 'checkbox':
+			case 'toggle':
 				return $value ? $field->get_label() : '';
 
 			case 'number':
@@ -1688,8 +2029,17 @@ if ( ! function_exists( 'wb_listora_format_card_value' ) ) {
 				if ( ! is_numeric( $value ) ) {
 					return '';
 				}
+				$number = (float) $value;
 				// One site currency for every amount, prices and salaries alike.
-				return $field->get( 'currency' ) ? wb_listora_format_currency( (float) $value ) : number_format_i18n( (float) $value );
+				if ( $field->get( 'currency' ) ) {
+					return wb_listora_format_currency( $number );
+				}
+				// A year ("Year Built", not "price per year") takes no thousands separator.
+				if ( preg_match( '/(^|(?<!per)[_-])year([_-]|$)/', (string) $field->get_key() ) && $number >= 1000 && $number < 3000 && floor( $number ) === $number ) {
+					return (string) (int) $number;
+				}
+				// 2.5 bathrooms are not 3.
+				return number_format_i18n( $number, min( 2, strlen( substr( (string) strrchr( (string) $number, '.' ), 1 ) ) ) );
 
 			case 'date':
 				return wb_listora_wall_date( (string) $value );
@@ -1728,6 +2078,8 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 	 * {@see wb_listora_prepare_card_data()}, which costs ~7 queries per card;
 	 * this uses one `search_index` read plus two cache primes.
 	 *
+	 * Any status is returned: pass only listings the viewer may see.
+	 *
 	 * @since 1.5.0
 	 *
 	 * @param int[] $listing_ids Listing post IDs.
@@ -1742,7 +2094,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 			return array();
 		}
 
-		_prime_post_caches( $listing_ids, false, true );
+		_prime_post_caches( $listing_ids, true, true ); // Terms too: the type decides which fields show.
 
 		$prefix       = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 		$placeholders = implode( ',', array_fill( 0, count( $listing_ids ), '%d' ) );
@@ -1810,12 +2162,68 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				'listing_type'      => $type,
 				'listing_type_name' => $type_object ? $type_object->get_name() : '',
 				'is_featured'       => (bool) $index['is_featured'],
-				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) ),
+				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::visible_address( $listing_id ) ),
+				'card_fields'       => wb_listora_api_card_fields( $listing_id ),
+				'price'             => $type_object ? wb_listora_card_price( $type_object, wb_listora_api_display_values( $listing_id ) ) : '',
 			);
 		}
 
 		return $cards;
 	}
+}
+
+
+/**
+ * Add what `/search` says about a listing's state to rows of another REST list.
+ *
+ * Hours, time zone, verified, saved by this viewer, and what Pro adds (badges). Kept out of
+ * {@see wb_listora_get_listing_cards()}, which also feeds map pins and automations, and never
+ * cached with the rows: hours and saved state change on their own.
+ *
+ * @since 2.2.0
+ *
+ * @param array<int, array<string, mixed>> $rows Rows with `id` or `listing_id`.
+ * @return array<int, array<string, mixed>>
+ */
+function wb_listora_add_listing_status( array $rows ) {
+	$ids = array_map( static fn( $row ) => (int) ( $row['id'] ?? $row['listing_id'] ?? 0 ), $rows );
+	if ( ! $ids ) {
+		return $rows;
+	}
+
+	_prime_post_caches( $ids, true, true );
+	\WBListora\Core\Favorites_Cache::prime( $ids );
+	\WBListora\Core\Business_Hours::prime( $ids );
+
+	/**
+	 * Fires when a list is about to show these listings.
+	 *
+	 * Hook here to load for the whole page at once what a per-listing filter such as
+	 * `wb_listora_rest_listing_response` or `wb_listora_card_view_data` would otherwise read one by one.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int[] $ids Listing post IDs on the page.
+	 */
+	do_action( 'wb_listora_prime_listings', $ids );
+
+	foreach ( $ids as $key => $id ) {
+		$row = array_merge(
+			$rows[ $key ],
+			array(
+				'id'           => $id,
+				'is_verified'  => wb_listora_is_verified( $id ),
+				'is_favorited' => \WBListora\Core\Favorites_Cache::is_favorited( $id ),
+				'hours'        => \WBListora\Core\Business_Hours::get( $id ),
+				'timezone'     => \WBListora\Core\Business_Hours::get_effective_timezone( $id ),
+			)
+		);
+
+		/** This filter is documented in includes/rest/class-search-controller.php */
+		$rows[ $key ] = apply_filters( 'wb_listora_rest_listing_response', $row, get_post( $id ) );
+	}
+
+	return $rows;
 }
 
 if ( ! function_exists( 'wb_listora_get_map_tiles' ) ) {
@@ -2299,6 +2707,46 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	}
 }
 
+
+/**
+ * What the Block button on a review needs, and the dialog it opens.
+ *
+ * Loads the dialog here so it is on the page exactly when the button is.
+ *
+ * @since 2.2.0
+ *
+ * @param int    $user_id Member to block.
+ * @param string $name    Their display name.
+ * @return array{blockUserId:int,blockTitle:string,blockMessage:string}
+ */
+function wb_listora_block_button_context( int $user_id, string $name ): array {
+	wp_enqueue_style( 'listora-confirm' );
+	wp_enqueue_script( 'listora-confirm' );
+
+	/**
+	 * Filters what a member reads before they block someone. Plain text.
+	 *
+	 * For a plugin that makes a block reach further than Listora.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param string $message The text.
+	 * @param int    $user_id Member about to be blocked.
+	 */
+	$message = apply_filters(
+		'wb_listora_block_member_message',
+		__( 'You will not see each other\'s reviews, and you cannot contact each other. You can unblock them on your dashboard, under Profile, in Blocked Members.', 'wb-listora' ),
+		$user_id
+	);
+
+	return array(
+		'blockUserId'  => $user_id,
+		/* translators: %s: member's display name. */
+		'blockTitle'   => sprintf( __( 'Block %s?', 'wb-listora' ), $name ),
+		'blockMessage' => (string) $message,
+	);
+}
+
 if ( ! function_exists( 'wb_listora_directions_url' ) ) {
 	/**
 	 * Driving-directions URL for a coordinate pair.
@@ -2404,6 +2852,23 @@ if ( ! function_exists( 'wb_listora_format_address_parts' ) ) {
 			'locality' => implode( ', ', $parts ),
 			'country'  => trim( (string) ( $address['country'] ?? '' ) ),
 		);
+	}
+}
+
+/**
+ * Load the members of a list, and what their pictures need, in one go. Call it before the loop.
+ *
+ * @since 2.2.0
+ *
+ * @param array<int|string> $user_ids Member IDs.
+ */
+function wb_listora_prime_members( array $user_ids ): void {
+	$user_ids = array_filter( array_map( 'intval', $user_ids ) );
+	cache_users( $user_ids );
+	// Jetonomy filters every member picture and reads its own table for each one. Older versions have no prime().
+	$prime = array( '\Jetonomy\Avatar', 'prime' );
+	if ( is_callable( $prime ) ) {
+		call_user_func( $prime, $user_ids );
 	}
 }
 

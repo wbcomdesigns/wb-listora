@@ -38,7 +38,7 @@ class Email_Change {
 	 * Register the confirmation handler.
 	 */
 	public static function init(): void {
-		add_action( 'template_redirect', array( __CLASS__, 'maybe_confirm' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'maybe_confirm' ), 0 ); // Before the login walls (1 and 2): the token is the credential.
 	}
 
 	/**

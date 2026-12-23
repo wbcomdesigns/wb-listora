@@ -1330,6 +1330,17 @@ class Settings_Page {
 							</td>
 						</tr>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Require a subcategory', 'wb-listora' ); ?></th>
+							<td>
+								<label>
+									<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[require_subcategory]" value="0" />
+									<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[require_subcategory]" value="1" aria-describedby="require_subcategory_help" <?php checked( ! empty( $s['require_subcategory'] ) ); ?> />
+									<?php esc_html_e( 'Members must choose a subcategory when the main category has one', 'wb-listora' ); ?>
+								</label>
+								<p class="description" id="require_subcategory_help"><?php esc_html_e( 'Existing listings stay as they are until their owner edits them in the form. Imports and wp-admin can still use a main category.', 'wb-listora' ); ?></p>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><label for="captcha_provider"><?php esc_html_e( 'CAPTCHA provider', 'wb-listora' ); ?></label></th>
 							<td>
 								<select id="captcha_provider" name="<?php echo esc_attr( $opt ); ?>[captcha_provider]">

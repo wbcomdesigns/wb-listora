@@ -474,7 +474,7 @@ class GeoJSON_Importer {
 	}
 
 	/**
-	 * Set geo data (address meta and listora_geo table) for a listing.
+	 * Set the address meta for a listing. The indexer, run at the end of the import, writes the geo row.
 	 *
 	 * @param int   $post_id Post ID.
 	 * @param array $data    Mapped listing data.
@@ -495,34 +495,12 @@ class GeoJSON_Importer {
 			'state'       => $address['state'] ?? '',
 			'country'     => $address['country'] ?? '',
 			'postal_code' => $address['postal_code'] ?? '',
-			'lat'         => (float) $lat,
-			'lng'         => (float) $lng,
+			// No coordinates stays empty, never 0,0 (see wb_listora_has_place()).
+			'lat'         => wb_listora_has_place( $lat, $lng ) ? (float) $lat : '',
+			'lng'         => wb_listora_has_place( $lat, $lng ) ? (float) $lng : '',
 		);
 
 		\WBListora\Core\Meta_Handler::set_value( $post_id, 'address', $address_meta );
-
-		// Insert into geo table if we have coordinates.
-		if ( $lat && $lng ) {
-			global $wpdb;
-
-			$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-
-			$wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- write to a custom plugin table with no WP API.
-				"{$prefix}geo", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-				array(
-					'listing_id'  => $post_id,
-					'lat'         => (float) $lat,
-					'lng'         => (float) $lng,
-					'address'     => $address_meta['address'],
-					'city'        => $address_meta['city'],
-					'state'       => $address_meta['state'],
-					'country'     => $address_meta['country'],
-					'postal_code' => $address_meta['postal_code'],
-					'geohash'     => \WBListora\Search\Geo_Query::encode_geohash( (float) $lat, (float) $lng ),
-					'timezone'    => '',
-				)
-			);
-		}
 	}
 
 	/**

@@ -1,13 +1,13 @@
 {
   "mode": "combo",
-  "release_version": "2.1.4",
-  "pro_version": "2.1.4",
-  "ran_at": "2026-12-15T20:39:37Z",
+  "release_version": "2.2.0",
+  "pro_version": "2.2.0",
+  "ran_at": "2026-12-23T07:14:46Z",
   "commits": {
-    "free": "c8bba129",
-    "pro": "957b084"
+    "free": "bb4d6243",
+    "pro": "c4e5c37"
   },
-  "theme": "reign-theme 8.1.3",
+  "theme": "reign-theme 8.1.4",
   "sections": {
     "A_fresh_install": {
       "pass": 4,
@@ -15,24 +15,24 @@
       "skipped": 4
     },
     "B_upgrade": {
-      "pass": 2,
-      "fail": 0,
-      "skipped": 2
-    },
-    "C_core_flows": {
-      "pass": 9,
-      "fail": 0,
-      "skipped": 39
-    },
-    "D_regression_guards": {
-      "pass": 70,
-      "fail": 0,
-      "skipped": 397
-    },
-    "E_pro_smoke": {
       "pass": 3,
       "fail": 0,
-      "skipped": 35
+      "skipped": 1
+    },
+    "C_core_flows": {
+      "pass": 25,
+      "fail": 0,
+      "skipped": 23
+    },
+    "D_regression_guards": {
+      "pass": 203,
+      "fail": 0,
+      "skipped": 296
+    },
+    "E_pro_smoke": {
+      "pass": 29,
+      "fail": 0,
+      "skipped": 9
     },
     "E2_environment": {
       "pass": 0,
@@ -40,14 +40,14 @@
       "skipped": 0
     },
     "F_cross_browser": {
-      "pass": 2,
+      "pass": 3,
       "fail": 0,
-      "skipped": 3
+      "skipped": 2
     },
     "S_pro_supplements": {
-      "pass": 1,
+      "pass": 39,
       "fail": 0,
-      "skipped": 23
+      "skipped": 9
     }
   },
   "core_rows": {
@@ -74,280 +74,118 @@
     ]
   },
   "release_d_rows": {
-    "version": "2.1.4",
+    "version": "2.2.0",
     "executed": [
-      "D.type-switch-shows-type-filters",
-      "D.empty-state-invite-only-when-open",
-      "D.review-form-clears-on-pending",
-      "D.stored-captcha-provider-invalid",
-      "D.off-feature-post-types-known",
-      "D.credits-settings-need-pro",
-      "D.awaiting-credits-follows-switch",
-      "D.hidden-page-out-of-sitemap",
-      "D.settings-put-refuses-bad-choice",
-      "D.blank-number-stays-blank",
-      "D.seo-page-og-type",
-      "D.seo-pages-own-head",
-      "D.seo-pages-routing",
-      "D.filter-panel-shows-url-choice",
-      "D.location-field-shows-name",
-      "D.featured-badge-one-look",
-      "D.dark-muted-surface",
-      "D.single-listing-390",
-      "D.one-login-prompt",
-      "D.one-pager",
-      "D.dashboard-header-actions",
-      "D.card-actions-narrow",
-      "D.needs-free-components",
-      "D.field-key-collides-with-arg",
-      "D.captcha-draft-reuse",
-      "D.plan-featured-reach",
-      "D.menu-offer-block-theme",
-      "D.map-wheel-cooperative",
-      "D.category-picker-parent-child",
-      "D.card-category-badge",
-      "D.grid-card-layout-options",
-      "D.list-screen-header-placement",
-      "D.credit-banner-follows-charge",
-      "D.parent-category-allows-children",
-      "D.plural-forms",
-      "D.js-literals-translatable",
-      "D.leaflet-tiles-any-provider"
+      "D.content-wall",
+      "D.photo-location-removed",
+      "D.hidden-address",
+      "D.listing-bar-primary-action",
+      "D.author-listings",
+      "D.require-subcategory",
+      "D.wizard-location",
+      "D.notifications-paged",
+      "D.block-asks-first",
+      "D.number-fields",
+      "D.price-sort",
+      "D.guest-contact-token",
+      "D.private-reviews-lists",
+      "D.etag-per-viewer",
+      "S45",
+      "S46",
+      "S47",
+      "S48",
+      "D.same-date-pages",
+      "D.charged-once-in-parallel",
+      "D.import-broken-row",
+      "D.visual-import-fields",
+      "D.refund-low-balance",
+      "D.need-published-no-review-mail",
+      "D.failed-import-file"
     ],
-    "not_executed": [],
-    "not_applicable": [
-      "D.hidden-credits-charge-nothing: free-alone walk (needs Pro off); its Pro-on counterpart D.credit-banner-follows-charge ran here",
-      "D.credits-settings-need-pro (Free-alone half): free-alone walk; Pro-on half ran",
-      "D.hidden-page-out-of-sitemap (Pro-off half): free-alone walk; Pro-on half ran",
-      "D.off-feature-post-types-known (disabled 'Manage Pricing Plans' button): only reachable Free-alone because the Credits tab is absent in combo with Monetization off; free-alone walk"
-    ],
-    "older_d_rows_executed": [
-      "D.location-zero-pair",
-      "D.required-fields-server",
-      "D.delete-others-listing",
-      "D.select-settings-keep-listed-values",
-      "D.coupon-needs-a-plan",
-      "D.product-schema",
-      "D.phone-presentation",
-      "D.abilities",
-      "D.signin-keeps-tab",
-      "D.setting-default-single-source",
-      "D.map-provider-registry",
-      "D.terms-acceptance-enforced",
-      "D.rest-strings-arrive-decoded",
-      "D.tags-are-a-discovery-dimension",
-      "D.dashboard-tabs-no-db-errors",
-      "D.dashboard-title-follows-tab",
-      "D.needs-archive-is-the-marketplace",
-      "D.map-fatal",
-      "D.app-config-app-enabled-fail-closed",
-      "D.listings-column-defaults",
-      "D.submission-off-hides-invitations",
-      "D.feature-off-page-404s-for-visitors-only",
-      "D.plus-code-search",
-      "D.core-printed-tags",
-      "D.follow-theme-look",
-      "D.admin-screens-one-look",
-      "D.listing-surfaces-agree",
-      "D.one-startup-notice",
-      "D.settings-notices-on-their-tab",
-      "D.moderator-activate-role",
-      "D.contact-listing-without-owner",
-      "D.favorite-count-live",
-      "D.rest-featured-image-one-shape"
-    ],
-    "partial": [
-      "D.seo-pages-routing (new type without permalink re-save and phpunit not run)",
-      "D.needs-free-components (both seeded needs are expired: card urgency pills and Open/Pending/Fulfilled pills not exercised)",
-      "D.field-key-collides-with-arg (param naming checked via helper + REST; end-to-end fixture type not built)",
-      "D.captcha-draft-reuse (widget and Save Draft present with pass-keys; retry-after-draft submit not exercised)",
-      "D.map-wheel-cooperative (directory map only; sidebar, picker, wp-admin location field, pinch not exercised)",
-      "D.plural-forms (directory count at 0/1/N and PHP sweep; Quick View, renewal modal, Pro Load More, badge rule, coupon sentence not exercised)",
-      "D.js-literals-translatable (grep sweep only; Post a Need and Quick View announce not exercised)",
-      "D.credit-banner-follows-charge (draft-edit case not exercised)",
-      "D.card-category-badge (render checked via do_blocks; 390 wrapping, card block option, Load More not exercised)",
-      "D.plan-featured-reach (run through the plugin's batch and renewal functions via wp eval, not the Scheduled Actions screen; phpunit not run)",
-      "D.leaflet-tiles-any-provider (after Find, tab switch and Pro Google sidebar +/- not exercised)",
-      "D.menu-offer-block-theme (render_offer output on TT5 and Reign; dashboard row and wizard last step not seen because pages are already linked)",
-      "D.parent-category-allows-children / D.category-picker-parent-child (UI at 1280 and 390, REST, hotel negative case; directory filter select did not list the QA terms)",
-      "C.member.review-create (create, pending, helpful vote, dashboard listing done; owner reply and moderator approve not done)"
-    ]
+    "not_executed": []
   },
+  "failures": [],
   "hard_fails": [],
   "untested": [
+    "A3 architecture checks, A4, A7, A8, B3, B4",
+    "Outside accounts: credit-pack checkout (Stripe/PayPal/Woo), licence and updater, Google Maps/Places, reCAPTCHA, real Zapier/Slack",
+    "S15, S16 (partial: only plan_activated observed), other S rows",
+    "E.verification (partial), E.reverse-listings, moderator bulk reassign, need quote reject",
+    "BuddyPress, migration, infinite scroll, SEO beyond one page",
+    "440 older D rows not executed",
+    "Real Firefox and Safari"
+  ],
+  "debug_log_issues": [
     {
-      "id": "B1",
-      "reason": "upgrade from 2.1.3 zip was done by another walk on http://localhost:8899 (not touched here)",
-      "needs": "nothing further in this walk"
-    },
-    {
-      "id": "B3",
-      "reason": "no pre-2.1.4 build on this long-lived site; A6 proved the caps are present, not that an upgrade re-grants them",
-      "needs": "upgrade site"
-    },
-    {
-      "id": "F.firefox-desktop / F.safari-ios",
-      "reason": "Chromium-only harness",
-      "needs": "manual Firefox and iOS Safari pass"
-    },
-    {
-      "id": "F.rtl",
-      "reason": "no RTL locale installed and no network install attempted",
-      "needs": "ar locale"
-    },
-    {
-      "id": "E.credit-system (live gateway purchase)",
-      "reason": "dummy gateway checkout not driven",
-      "needs": "gateway checkout run"
-    },
-    {
-      "id": "Free-alone halves",
-      "reason": "free-alone walk runs after this one",
-      "needs": "free-alone walk"
-    },
-    {
-      "id": "Older D rows (about 400 rows)",
-      "reason": "executed 33 older D rows; the rest not reached",
-      "needs": "top-up walk"
+      "section": "B_upgrade/C",
+      "level": "deprecated",
+      "line": "str_getcsv(): the $escape parameter must be provided (PHP 8.5), seen when running action-scheduler over WP-CLI",
+      "file": "wb-listora/vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Scheduler_command.php:138",
+      "origin": "for"
     }
   ],
   "coverage": {
-    "rows": "91 of 594 executed (15.3%): 16 CORE, 37 of 38 release D rows (the 38th is a free-alone row), 33 older D rows, B2, B4, F.chromium, F.a11y. Below the requested 17% (about 102 rows); above the gate's 15% floor.",
-    "viewports": "1280 and 1440 and 390 on the fix-round rows; 1920 on admin list screens; 320, 390, 820, 1440 for listing tabs",
-    "dark": "Reign dark via bx-color-mode set before load: directory 1440, listing detail, dashboard, add-listing at 1440 and 390, no white surfaces except Leaflet map tiles; restored to light",
-    "roles": "anonymous, subscriber (elena, hana, journey_other), editor (journey_editor), administrator (1), subscriber with no listings (leo)",
-    "rtl": "not run",
-    "browsers": "Chromium only"
+    "core": "16/16",
+    "release_d": "25/25",
+    "older_d": 182,
+    "viewports": [
+      1440,
+      390
+    ]
   },
-  "verdict": "SHIP",
-  "top3": [
-    "No hard fail and no new wb-listora / wb-listora-pro line in debug.log; all 16 CORE rows and 37 of the 38 release D rows ran on Free 8b3d1218 + Pro 957b084 (the 38th is free-alone).",
-    "All eleven fix-round rows PASS: type-switch filters, empty-state invite, review form clears on pending, invalid stored captcha provider fails closed (real refusal with Cloudflare test secret), off-feature post types hidden and uneditable incl. XML-RPC, SEO og:type and own head with Yoast and Rank Math, Reign dark surfaces, one login prompt, one pager, dashboard header actions, card actions.",
-    "Coverage is 91 of 594 rows (15.3%), under the 17% target; about 400 older D rows were not reached. Observations to review: a Leads dashboard tab keeps the generic 'My Dashboard' title; the runbook rows for listing tabs (2.1.3 'wrapping') and the Free column count disagree with current behaviour."
-  ],
-  "failures": [],
-  "debug_log_issues": [],
   "manual_required": [
-    "Firefox desktop: Business Hours flatpickr, map popups, 768px dashboard, search autocomplete keyboard",
-    "Safari iOS: sticky CTA vs admin bar, wizard step transitions, map popup tap targets",
-    "RTL pass with an Arabic locale",
-    "Live dummy-gateway credit purchase end to end",
-    "Google Maps with a real key: Pro sidebar map +/- 28px, preview after Find",
-    "Needs card pills with an open need (both seeded needs are expired)",
-    "Free-alone walk: hidden-credits-charge-nothing, disabled Manage Pricing Plans button, Free-alone halves"
-  ],
-  "runbook_drift": [
-    "A3 names tables listora_credit_log and listora_saved_searches; both are retired (saved searches are user meta, credits use listora_credit_ledger)",
-    "C.cron says 6 recurring jobs; site has 8 pending Free jobs (adds review_reminder_cron and weekly_summary) and 12 Pro jobs; WP-Cron has none",
-    "C.rest.app-config says 32 features in combo; this site returns 31 keys in features{}",
-    "C.credits.gateway-surface says 401 code missing_signature; the code is listora_webhook_unauthorized with data.reason=missing_signature",
-    "D.field-key-collides-with-arg says /listing-types/{slug}/fields carries param; it is on /listing-types/{slug} filters[] and filterable_fields[]",
-    "D.dark-muted-surface names body.dark-scheme; Reign 8.1.3 uses dark-mode on html and body",
-    "A5 on the fresh 8899 site: /compare-listings/ is 404 (page not created at activation; wb_listora_register_page registers it) - confirm intended",
-    "Pre-existing: 4 failed Action Scheduler rows from 2026-10-11 ('no callbacks registered') for wb_listora_pro_expire_needs, saved_search_alerts, analytics_cleanup, webhook_log_cleanup",
-    "D.field-key-collides-with-arg: param is on filterable_fields[] (filters is null) of GET /listing-types/{slug}",
-    "D.upload-limit names a 200/hour rate limit; not exercised (would need 200 uploads)",
-    "D.review-totals needs a rejected review fixture; none exists on this site, so not run",
-    "D.phone-presentation (2.1.3) says every listing tab visible, wrapping, no sideways scroll; D.single-listing-390 (2.1.4) and current behaviour are one scrollable row with the active tab in view. At 320 and 390 the tab strip scrolls inside itself and the page does not overflow.",
-    "D.listings-column-defaults says 11 columns; the default Listings view now shows 9 columns (thumb, title, type, location, rating, featured, reports, author, date) with title 285px at 1440 and tallest row 75px.",
-    "B4 says 8 pending recurring Free jobs; the site has more than 12 pending wb-listora/pro jobs in Action Scheduler and 0 wb_listora WP-Cron events (previous run noted 8 Free + 12 Pro).",
-    "Brief names captcha provider 'turnstile'; the stored slug is cloudflare_turnstile (any other value acts as no captcha)."
+    "F.firefox-desktop",
+    "F.safari-ios"
   ],
   "observations": [
-    "Both seeded needs are expired, so Needs grid cards cannot show Open/Pending urgency pills.",
-    "/restaurant-in-brooklyn/ is noindex,follow with no SEO plugin; with Yoast 29.1 or Rank Math each gives one og:type website, canonical, description, ItemList, BreadcrumbList.",
-    "Switching a type chip on the directory collapses the Filters panel (UX note).",
-    "Cloudflare test secret 2x0000000000000000000000000000000AA produces listora_captcha_failed (403) and listora_captcha_missing (400) as expected.",
-    "The Leads dashboard tab (elena, owner) keeps the generic title 'My Dashboard' while the other eleven tabs title themselves (D.dashboard-title-follows-tab names only some tabs). Low severity, not filed as a failure.",
-    "Console noise 'Blocked script execution in about:blank' (about 187 per admin page) is the Playwright harness, as in the earlier run.",
-    "Rank Math wrote hidden-column usermeta for admin 1 (five manageedit-*columnshidden keys with rank_math entries); it made the Listings table show 15 columns and a 178px title until I removed those keys. Cleaned.",
-    "Application passwords: I created and then deleted ALL application passwords for users 1 and 209. If admin 1 had a pre-existing app password it was removed (not checked beforehand).",
-    "Elena (195) listing 13764 spent 10 credits; test ledger rows 351-353 were removed so her balance is back to 160.",
-    "Coupon validate route requires plan_id (missing gives rest_missing_callback_param); plan_id 0 gives plan_required 'Choose a listing plan first'.",
-    "Search REST sort param name for title was not confirmed (sort=title did not give alphabetical order); not judged."
+    "Pass 3 re-checked only the fixed items plus a console/debug.log look at listing, directory, dashboard and Listora admin home (no errors, debug.log unchanged) on free 661efd99 / pro 37ed307. Other rows were walked on b26bc75d / 7e2f8ff; section B on 8233 is the older pass-1 snapshot.",
+    "Street numbers still reorder in RTL (seen in pass 2, not re-checked).",
+    "Owner decision: with credits but no purchase path (admin-granted credits only) a paid plan charges on submit but renews free (listings-controller.php:2000; same in 2.1.4). Its comment says 'free ... like submitting', which is not what submitting does.",
+    "E.verification not counted: admin metabox -> Verified badge and toggle off work, but there is no owner 'request verification' on the dashboard, which the runbook asks for.",
+    "Runbook drift: /post-need/ is /post-a-need/; no 'Reverse Listings' admin page (needs live under Needs); moderator queue is wp-admin pending listings plus a block, not dashboard #moderator-queue; S15 '+2 for two anonymous views' is deduped by the 30-minute window.",
+    "Website dashboard has no Notifications screen although readme.txt and the runbook speak of it (REST/app only).",
+    "30s autosave draft later shows as a '100% match' duplicate to the same member.",
+    "Wizard with no network geocoding: typed city+country still asks for a map point or 'global directory'.",
+    "Many controls are 40px high or less, below 44px; above WCAG AA 24px.",
+    "Comparison is on but no Compare page exists until the owner clicks 'Create 1 page'.",
+    "wp-login.php logs a ViewTransition pageerror on redirect (theme/core, not Listora)."
   ],
-  "method": "Single Sonnet session on listora.local (Chromium via Playwright MCP, WP-CLI wrapper, curl); no code edits, no git operations. Pro-off and Free-alone rows left to the free-alone walk; 8899 not touched.",
-  "cleanup": {
-    "listings_deleted": [
-      13756,
-      13758,
-      13760,
-      13764,
-      13766,
-      13768
-    ],
-    "attachments_deleted": [
-      13763
-    ],
-    "reviews_deleted": [
-      160,
-      161,
-      162
-    ],
-    "review_votes_removed": "hana.sato votes on reviews 1 and 2, helpful_count decremented",
-    "credit_ledger_rows_removed": [
-      351,
-      352,
-      353
-    ],
-    "elena_balance": "160 (as before)",
-    "terms_created_and_deleted": [
-      1336,
-      1337,
-      1338
-    ],
-    "options_restored_byte_exact": [
-      "wb_listora_settings (several times)",
-      "wb_listora_pro_features (several times)",
-      "wb_listora_pro_seo_enabled (0)",
-      "wb_listora_features",
-      "_listora_allowed_categories on business type",
-      "plan 8561 _listora_plan_features"
-    ],
-    "options_unchanged": [
-      "users_can_register=0",
-      "WPLANG=en_US",
-      "enable_xmlrpc=false"
-    ],
-    "plugins_installed_then_removed": [
-      "wordpress-seo 29.1",
-      "seo-by-rank-math"
-    ],
-    "other_removed": [
-      "application passwords users 1 and 209",
-      "Rank Math usermeta columnshidden on user 1"
-    ],
-    "theme": "Twenty Twenty-Five activated briefly, back on reign-theme 8.1.3",
-    "final_plugins": "wb-listora, wb-listora-pro, woocommerce, woocommerce-gateway-dummy active; mu: dev-auto-login, local-no-auto-updates",
-    "browser_mode": "bx-color-mode light, logged in as a test user"
-  },
-  "commit_note": "c8bba129 (dashboard fallback title, unknown-key refusal on settings PUT, Free-alone beyond-limit radio hidden, runbook rows) re-verified by QA on the touched surfaces, Pro on and off.",
-  "rerun_on_final_heads": {
-    "commits": {
-      "free": "c8bba129",
-      "pro": "957b084"
+  "top3": [
+    "Owner decision: a paid plan renews free when no credit purchase path exists",
+    "Upgrade section ran on an older snapshot than the final commits",
+    "Firefox, Safari and outside-account flows not walked"
+  ],
+  "verdict": "WARN",
+  "resolved": [
+    {
+      "id": "E.moderator.review-claim-assignment",
+      "was": "With 1 active moderator, a new claim and a new review got no assignment; a new pending listing did",
+      "seen": "37ed307: with 2 active moderators, pending review / claim / pending review / claim went to users 6,3,6,3; an auto-approved review got none"
     },
-    "rows": [
-      {
-        "id": "D.dashboard-fallback-title",
-        "result": "pass",
-        "evidence": "journey_owner: all 12 tabs are titled by their own label (Overview, My Listings, Reviews, My Claims, Leads, Analytics, Favorites, My Needs, My Responses, Saved Searches, Credits, Profile); ?tab=bogus -> Overview; the in-page switch to Leads -> \"Leads \u2013 Listora\"; elena (no Leads tab) ?tab=leads -> \"Overview \u2013 Listora\" + \"Showing Overview instead.\""
-      },
-      {
-        "id": "D.settings-put-refuses-bad-choice (unknown keys)",
-        "result": "pass",
-        "evidence": "PUT {\"settings\":{...}}, a typo key, and valid+unknown each -> 400 listora_unknown_setting naming the keys, nothing saved; valid flat -> 200 and stored; a GET-all -> PUT-all round trip -> 200; every stored option key is in known_keys(); option restored byte-identical"
-      },
-      {
-        "id": "D.credits-settings-need-pro (beyond-limit radio)",
-        "result": "pass",
-        "evidence": "Pro on: Credits > Limits keeps the radio (block/credits) and the number overflow cost. Pro off: no radio and no text, the hidden fields carry behavior=credits and overflow=7, a UI Save Changes gives \"Settings saved.\" and the values stay credits/7; no overflow at 390. Options restored; Pro reactivated"
-      },
-      {
-        "id": "D.needs-free-components (pills)",
-        "result": "pass",
-        "evidence": "Needs 8564/8565 open: /needs/ lists both at 1440/390 with no overflow; urgency badges Normal=info and Flexible=success; urgency chips with one aria-pressed; clicking Flexible -> ?need_urgency=flexible, Flexible active, and only the Two-bedroom need shown"
-      }
-    ]
-  }
+    {
+      "id": "E.audit-log.csv-export",
+      "was": "Audit Log > Export CSV downloads one quoted line with literal \\n and doubled quotes (104 KB, 0 newlines)",
+      "seen": "37ed307: button downloads audit-log-2026-12-23.csv, 683 rows of 8 columns; guest 401, subscriber 403"
+    },
+    {
+      "id": "E.needs.email-subject-entities",
+      "was": "Member posts need 'catering & cake'; subjects read 'catering &amp; cake' (6 recipient types)",
+      "seen": "37ed307: awaiting-review, new-request, need-live, new-response and quote-accepted subjects show plain '&'"
+    },
+    {
+      "id": "C.rest.listings-cursor-handoff",
+      "was": "per_page=61: 93 of 122 seen with 28 repeats; per_page=25: 37 of 122",
+      "seen": "661efd99: documented as unsupported (docs/website/developer-guide/rest-api.md:29); cursor=0 walk gives 129 of 129 once at per_page 25, 61, 100"
+    },
+    {
+      "id": "F.rtl.quick-view-phone",
+      "was": "Quick View showed '555-0443 (718)'",
+      "seen": "ar locale, owner and guest, 1440 and 390: '(718) 555-0443', dir=ltr"
+    },
+    {
+      "id": "E.needs.own-need-new-request",
+      "was": "need author got 'New request for your listing' for their own need",
+      "seen": "author with a matching listing got none; another member (maya) and admin did"
+    }
+  ]
 }

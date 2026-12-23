@@ -11,7 +11,7 @@ For high-consideration directory categories - picking a hotel, comparing real-es
 
 The feature is a self-contained system:
 
-- **A native `listora-pro/comparison` Gutenberg block** renders the side-by-side table - placed on a dedicated "Compare Listings" page that the activator auto-creates.
+- **A native `listora-pro/comparison` Gutenberg block** renders the side-by-side table - placed on a dedicated "Compare Listings" page. Activating Pro does not create it (see step 2 below).
 - **A "Compare" toggle on every listing card + detail page** (rendered via the `wb_listora_card_actions` and `wb_listora_after_listing_fields` hooks) lets visitors add or remove a listing from their comparison set.
 - **A floating comparison bar** at the bottom of every page shows the current selection (2-4 listings), with a "Compare now" button that jumps to the comparison page.
 - **Selection state is stored in `localStorage`**, so visitors can keep browsing - open new tabs, follow links - and their comparison set survives.
@@ -25,7 +25,10 @@ The feature is a self-contained system:
 ### As a site owner - enable + place
 
 1. **Enable the feature:** Listora → Settings → Features → **Comparison** (default: on since 1.1.0 - turn it off if you don't want this UX).
-2. **Verify the auto-created page:** WP Admin → Pages → look for **Compare Listings**. The activator ensures it exists with the `listora-pro/comparison` block. If it's missing or has the wrong block, click **Pages → Add New**, title it "Compare Listings", and insert the block manually.
+2. **Add the Compare Listings page.** Activating Pro creates no pages. Until this page exists, the Compare buttons stay hidden. Add it in one of these ways:
+   - Go to **Listora → Dashboard**. Under **Getting Started**, the item **Pages for Pro features** names the missing pages. Click **Create**.
+   - Go to **Listora → Settings → General → Pages** and click **Create page** next to **Compare Listings**, or choose a page of your own that has the Comparison block.
+   - Switching **Comparison** from off to on also adds the page, unless you deleted it before.
 3. **Customize what gets compared** (optional): in the block editor, select the Comparison block and use Inspector → Field Groups to toggle which sections appear (Core, Pricing, Features, Ratings, Services, Hours).
 4. **Confirm the Compare button is showing on listings:** visit a listing card in your directory; the "Compare" toggle should appear in the card-actions row. On the listing page it is **Add to Compare** under **More**.
 
@@ -47,7 +50,7 @@ The Compare page reads `?compare=` from the URL, so a fully-formed link like `/c
 | Setting | Location | Default | Notes |
 |---|---|---|---|
 | Feature toggle | Settings → Features → Comparison | **On** | On by default since 1.1.0 - turn off intentionally |
-| Compare page | (auto-created on activation) | `/compare-listings/` | Idempotent - the activator verifies the page exists with the right block |
+| Compare page | Settings → General → Pages | Not created on activation | `/compare-listings/` when Listora creates it. Compare buttons stay hidden until the page exists |
 | Block field groups | Inspector → Field Groups | All 6 enabled | Per-block override; same Compare page can host multiple blocks with different field selections |
 | Max selections | (system) | 4 | Hardcoded UX limit; comparison tables wider than 4 columns hurt readability |
 | Storage | `localStorage` | - | Cleared by the visitor's browser settings; not synced across devices |

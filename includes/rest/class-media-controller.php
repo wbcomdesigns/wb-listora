@@ -109,6 +109,11 @@ class Media_Controller extends WP_REST_Controller {
 			return new WP_Error( 'listora_invalid_image', __( 'Please upload a JPEG, PNG, WebP or GIF image.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 
+		$clean = \WBListora\Core\Photo_Cleaner::clean( (string) $file['tmp_name'] );
+		if ( is_wp_error( $clean ) ) {
+			return $clean;
+		}
+
 		$id = media_handle_upload(
 			'file',
 			0,

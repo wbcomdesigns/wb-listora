@@ -744,23 +744,6 @@ $wrapper_attrs = get_block_wrapper_attributes(
 				$detail_review_pending = \WBListora\Core\Listing_Data::has_pending_review( $post_id, get_current_user_id() );
 				$detail_user_reviewed  = $detail_review_pending || \WBListora\Core\Listing_Data::review_limit_reached( $post_id, get_current_user_id() );
 			}
-
-			// Prime reviewer user cache to avoid N+1 get_user_by() in the template loop.
-			$reviewer_ids = array_values(
-				array_unique(
-					array_filter(
-						array_map(
-							static function ( $row ) {
-								return isset( $row['user_id'] ) ? (int) $row['user_id'] : 0;
-							},
-							$detail_reviews
-						)
-					)
-				)
-			);
-			if ( ! empty( $reviewer_ids ) ) {
-				cache_users( $reviewer_ids );
-			}
 		}
 
 		// ─── Tabs / Sections (overridable template) ───
@@ -1074,12 +1057,9 @@ $wrapper_attrs = get_block_wrapper_attributes(
 					<div class="listora-submission__field">
 						<label for="listora-report-reason" class="listora-submission__label"><?php esc_html_e( 'Reason', 'wb-listora' ); ?> *</label>
 						<select id="listora-report-reason" name="reason" class="listora-input" required>
-							<option value="inaccurate"><?php esc_html_e( 'Inaccurate information', 'wb-listora' ); ?></option>
-							<option value="spam"><?php esc_html_e( 'Spam or misleading', 'wb-listora' ); ?></option>
-							<option value="closed"><?php esc_html_e( 'Permanently closed', 'wb-listora' ); ?></option>
-							<option value="duplicate"><?php esc_html_e( 'Duplicate listing', 'wb-listora' ); ?></option>
-							<option value="offensive"><?php esc_html_e( 'Offensive or inappropriate', 'wb-listora' ); ?></option>
-							<option value="other"><?php esc_html_e( 'Something else', 'wb-listora' ); ?></option>
+							<?php foreach ( \WBListora\Admin\Report_Metabox::reasons() as $listora_reason_key => $listora_reason_label ) : ?>
+								<option value="<?php echo esc_attr( $listora_reason_key ); ?>"><?php echo esc_html( $listora_reason_label ); ?></option>
+							<?php endforeach; ?>
 						</select>
 					</div>
 					<div class="listora-submission__field">
@@ -1097,19 +1077,24 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	</div>
 	<?php endif; ?>
 
-	<?php // ─── Mobile Sticky Bar ─── Only for Call or Visit: a lone Save covered content and repeats the one above. ?>
-	<?php if ( $phone || $website ) : ?>
+	<?php // ─── Mobile Sticky Bar ─── The first two things to do; email stays in the Contact card. A lone Save covered content and repeats the one above. ?>
+	<?php
+	$bar_actions = array_slice(
+		array_filter(
+			wb_listora_listing_actions( (int) $post_id, $meta ),
+			static fn( $action ) => 'email' !== $action['kind']
+		),
+		0,
+		2
+	);
+	?>
+	<?php if ( $bar_actions ) : ?>
 	<div class="listora-detail__mobile-bar">
-		<?php if ( $phone ) : ?>
-		<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>" class="listora-btn listora-btn--primary">
-			<?php esc_html_e( 'Call', 'wb-listora' ); ?>
+		<?php foreach ( $bar_actions as $index => $action ) : ?>
+		<a href="<?php echo esc_url( $action['url'] ); ?>" class="listora-btn <?php echo 0 === $index ? 'listora-btn--primary' : 'listora-btn--secondary'; ?>"<?php echo 'external' === $action['kind'] ? ' target="_blank" rel="noopener"' : ''; ?>>
+			<?php echo esc_html( $action['label'] ); ?>
 		</a>
-		<?php endif; ?>
-		<?php if ( $website ) : ?>
-		<a href="<?php echo esc_url( $website ); ?>" class="listora-btn listora-btn--secondary" target="_blank" rel="noopener">
-			<?php esc_html_e( 'Visit', 'wb-listora' ); ?>
-		</a>
-		<?php endif; ?>
+		<?php endforeach; ?>
 		<?php if ( $show_favorite ) : ?>
 		<button type="button" class="listora-btn listora-btn--secondary" data-wp-on--click="actions.toggleFavorite" data-wp-class--is-favorited="state.isFavorited" data-wp-bind--aria-pressed="state.isFavorited" data-wp-bind--aria-label="state.favoriteAriaLabel" aria-label="<?php esc_attr_e( 'Save to favorites', 'wb-listora' ); ?>">
 			<span data-wp-bind--hidden="state.isFavorited"><?php esc_html_e( 'Save', 'wb-listora' ); ?></span>

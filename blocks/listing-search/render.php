@@ -172,6 +172,9 @@ if ( ! empty( $search_url_features ) ) {
 if ( ! empty( $search_url_tags ) ) {
 	$search_url_filters['tags'] = array_keys( $search_url_tags );
 }
+if ( $search_url_args['author'] ) {
+	$search_url_filters['author'] = $search_url_args['author'];
+}
 
 $listora_state_seed = array(
 	'searchQuery'      => $search_url_keyword,

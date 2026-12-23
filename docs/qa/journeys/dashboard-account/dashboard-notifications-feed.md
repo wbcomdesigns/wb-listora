@@ -33,7 +33,7 @@ RETIRE-CANDIDATE (owner decides): the member dashboard has NO Notifications tab 
 
 ### 1. The feed works
 - **Action**: `GET /wp-json/listora/v1/dashboard/notifications?per_page=3` as {owner}.
-- **Expect**: `200 {notifications:[{type, message, listing_id, date, read}], unread_count}`. `type` is one of `review_received`, `claim_approved`, `claim_rejected`, `claim_submitted`, `listing_approved`, `listing_rejected`, `listing_expired`; messages such as `Your listing "<title>" was approved`. `per_page` accepts 1-50 (default 20).
+- **Expect**: `200 {notifications:[{id, type, message, listing_id, date, read}], unread_count, total, pages, has_more}`; `page=2` gives the next rows, a page past the end is empty with `has_more: false`. `type` is one of `review_received`, `claim_approved`, `claim_rejected`, `claim_submitted`, `listing_approved`, `listing_rejected`, `listing_expired`; messages such as `Your listing "<title>" was approved`. `per_page` accepts 1-50 (default 20).
 - **Read-back**: item count <= 3; boundary: `per_page=0`, `51`, `abc` are clamped or rejected with a 400, never a 500 (Not verified live).
 
 ### 2. Mark read
@@ -43,7 +43,7 @@ RETIRE-CANDIDATE (owner decides): the member dashboard has NO Notifications tab 
 
 ### 3. Empty feed (N = 0)
 - **Action**: GET as a member with no reviews, claims or listings.
-- **Expect**: `200 {notifications:[], unread_count:0}`, not an error.
+- **Expect**: `200 {notifications:[], unread_count:0, total:0, pages:0, has_more:false}`, not an error.
 - **Read-back**: body matches.
 
 ### 4. A new event appears and is unread

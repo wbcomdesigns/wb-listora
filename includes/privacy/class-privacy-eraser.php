@@ -273,6 +273,7 @@ class Privacy_Eraser {
 			if ( false === $updated ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 				$wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
+				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', (int) $review_id );
 			}
 
 			$listing_ids[] = (int) $row['listing_id'];

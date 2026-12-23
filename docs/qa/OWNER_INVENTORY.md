@@ -479,7 +479,7 @@ BuddyPress notifications: 0 · WooCommerce emails: 0 · mail filters: 13
 - `wb_listora_rest_prepare_favorite` — includes/rest/class-favorites-controller.php
 - `wb_listora_before_add_favorite` — includes/rest/class-favorites-controller.php
 - `wb_listora_before_remove_favorite` — includes/rest/class-favorites-controller.php
-- `wb_listora_search_author_filter_enabled` — includes/rest/class-search-controller.php
+- `wb_listora_search_author_filter_enabled` — includes/search/search-url-helpers.php
 - `wb_listora_search_args` — includes/rest/class-search-controller.php
 - `wb_listora_search_results` — includes/rest/class-search-controller.php
 - `wb_listora_rest_prepare_search_result` — includes/rest/class-search-controller.php

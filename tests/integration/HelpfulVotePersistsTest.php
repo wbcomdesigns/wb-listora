@@ -33,5 +33,38 @@ class HelpfulVotePersistsTest extends WP_UnitTestCase {
 
 		wp_set_current_user( $author );
 		$this->assertFalse( array_column( Listing_Data::get_reviews( $listing ), 'user_voted', 'title' )['Great'], 'Another member\'s vote is not yours.' );
+
+		// The API says the same, to the voter only.
+		foreach ( array( array( $voter, true ), array( $author, false ), array( 0, false ) ) as [ $viewer, $expected ] ) {
+			wp_set_current_user( $viewer );
+			$this->assertSame( array( 'Fine' => false, 'Great' => $expected ), $this->api_votes( $listing ), "Viewer $viewer" );
+		}
+	}
+
+	public function test_the_api_reads_the_votes_once_for_the_page() {
+		global $wpdb;
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish' ) );
+		for ( $i = 0; $i < 5; $i++ ) {
+			$wpdb->insert( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews', array( 'listing_id' => $listing, 'user_id' => self::factory()->user->create(), 'overall_rating' => 4, 'title' => "R$i", 'content' => 'A long enough review text here.', 'status' => 'approved', 'created_at' => current_time( 'mysql', true ), 'updated_at' => current_time( 'mysql', true ) ) );
+		}
+		wp_set_current_user( self::factory()->user->create() );
+
+		$reads = 0;
+		add_filter(
+			'query',
+			function ( $sql ) use ( &$reads ) {
+				$reads += (int) str_contains( $sql, 'review_votes' );
+				return $sql;
+			}
+		);
+		$this->assertCount( 5, $this->api_votes( $listing ) );
+		$this->assertSame( 1, $reads );
+	}
+
+	private function api_votes( int $listing ): array {
+		$data  = rest_do_request( new WP_REST_Request( 'GET', "/listora/v1/listings/$listing/reviews" ) )->get_data();
+		$votes = array_column( $data['reviews'], 'user_voted', 'title' );
+		ksort( $votes );
+		return $votes;
 	}
 }

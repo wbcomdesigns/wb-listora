@@ -2,7 +2,7 @@
 
 > **Availability:** Pro only.
 
-WB Listora is **Free + Pro by design** - Pro never replaces Free, it consumes Free's documented surfaces (400+ hooks + 74 REST routes + template overrides). The same surfaces are open to you for third-party extensions, themes, and custom integrations.
+WB Listora is **Free + Pro by design** - Pro never replaces Free, it consumes Free's documented surfaces (400+ hooks + 81 REST routes + template overrides). The same surfaces are open to you for third-party extensions, themes, and custom integrations.
 
 ## How Pro extends Free
 
@@ -83,7 +83,7 @@ Drawn from `audit/derived/cross-plugin-coupling.json` (29 pairs as of 2026-05-20
 | **SEO Pages** | `wb_listora_rest_prepare_listing` + `init` rewrite rules | URL `/type-in-location/` pattern rendering |
 | **Saved Searches** | `wb_listora_rest_api_init` (action) | Registers Pro's `/saved-searches` REST routes |
 | **Credits / Pricing Plans** | `wb_listora_after_create_listing` + `wb_listora_pro_listing_paused` / `wb_listora_pro_listing_resumed` | Credit-gated submission flow |
-| **Pages auto-creation** | `wb_listora_register_pages` (action) - Pro registers Compare / Buy Credits / Needs pages | Single canonical activator-time page-registration surface |
+| **Pages** | `wb_listora_register_pages` (action) - Pro registers Compare / Buy Credits / Needs pages | Registers the pages without creating them. The site owner creates them, or switches their feature on |
 | **Reset Settings** | `wb_listora_after_reset_settings` (action) + `wb_listora_reset_option_keys` (filter) | Purge Pro options when admin clicks "Reset all settings" |
 
 ## Pro features at a glance

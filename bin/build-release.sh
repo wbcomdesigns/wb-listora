@@ -112,19 +112,14 @@ rsync -a --delete \
   --exclude='phpunit.xml' \
   --exclude='phpunit.xml.dist' \
   --exclude='wpml-config.xml.bak' \
-  --exclude='CLAUDE.md' \
-  --exclude='AGENTS.md' \
+  --exclude='*.md' \
   --exclude='/.wp-env.json' \
   --exclude='/.wp-env.override.json' \
   --exclude='/*.mjs' \
   --exclude='*.log' \
   --exclude='wp-content/' \
-  --exclude='libs/wbcom-credits-sdk/CHANGELOG.md' \
-  --exclude='libs/wbcom-credits-sdk/README.md' \
   --exclude='libs/wbcom-credits-sdk/composer.json' \
   --exclude='libs/wbcom-credits-sdk/docs/' \
-  --exclude='libs/wbcom-credits-sdk/ROADMAP.md' \
-  --exclude='libs/wbcom-credits-sdk/CONSUMERS.md' \
   --exclude='/vendor/wbcom-credits-sdk/' \
   --exclude='/vendor/wbcom-credits-sdk' \
   ./ "${STAGE_DIR}/"

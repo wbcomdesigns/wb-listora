@@ -657,6 +657,8 @@ export function initMapPickers( step ) {
 		if ( ! hasExisting && 'geolocation' in navigator ) {
 			navigator.geolocation.getCurrentPosition(
 				( position ) => {
+					// A place picked while the browser was still asking stays.
+					if ( coordField( parent, 'lat' )?.value ) return;
 					const lat = position.coords.latitude;
 					const lng = position.coords.longitude;
 					const latlng = L.latLng( lat, lng );

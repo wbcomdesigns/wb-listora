@@ -251,7 +251,7 @@ $grid_pinned_type_object = $listing_type ? \WBListora\Core\Listing_Type_Registry
 $grid_pinned_type_label  = $grid_pinned_type_object ? $grid_pinned_type_object->get_name() : '';
 
 $grid_visitor_filtered = false;
-foreach ( array( 'keyword', 'category', 'location', 'features', 'tags', 'min_rating', 'date_filter', 'date_from', 'date_to', 'bounds', 'lat', 'featured_only' ) as $grid_filter_key ) {
+foreach ( array( 'keyword', 'category', 'location', 'features', 'tags', 'min_rating', 'date_filter', 'date_from', 'date_to', 'bounds', 'lat', 'featured_only', 'author' ) as $grid_filter_key ) {
 	if ( ! empty( $search_args[ $grid_filter_key ] ) ) {
 		$grid_visitor_filtered = true;
 		break;
@@ -285,6 +285,7 @@ $view_data = array(
 	'pinned_type'           => $grid_visitor_filtered ? '' : $listing_type,
 	'pinned_type_label'     => $grid_pinned_type_label,
 	'base_url'              => $base_url,
+	'author_label'          => empty( $search_args['author'] ) ? '' : wb_listora_author_filter_label( (int) $search_args['author'] ),
 );
 
 // Self-reference for sub-templates.

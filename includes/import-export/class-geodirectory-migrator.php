@@ -520,13 +520,8 @@ class Geodirectory_Migrator extends Migration_Base {
 		 */
 		if ( ! empty( $detail['business_hours'] ) ) {
 			$hours = Hours_Mapper::from_geodirectory( maybe_unserialize( $detail['business_hours'] ) );
-			if ( ! empty( $hours ) ) {
-				$meta['business_hours'] = $hours;
-			} else {
-				// Keep the unreadable original so nothing is lost and the
-				// existing migrated-hours reporting can flag it for the owner.
-				$meta['_migrated_hours_raw'] = $detail['business_hours'];
-			}
+			// Unreadable hours go on as they are: store_migrated_hours() keeps them aside and reports them.
+			$meta['business_hours'] = $hours ? $hours : $detail['business_hours'];
 		}
 
 		// Price range.

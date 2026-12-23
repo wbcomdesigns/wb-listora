@@ -42,6 +42,7 @@ class Search_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'search' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 					'args'                => $this->get_search_args(),
 				),
 			)
@@ -318,40 +319,6 @@ class Search_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Resolve the `author` filter, honouring the site's own policy.
-	 *
-	 * Only ever returns published listings (the candidate query hardcodes
-	 * `status = 'publish'`), and the member-to-listing map is already
-	 * crawlable, but a site owner may still judge the enumeration risk
-	 * differently, hence the filter escape hatch.
-	 *
-	 * @since 1.5.0
-	 *
-	 * @param int $author_id Requested author id.
-	 * @return int The id to filter on, or 0 to ignore the filter.
-	 */
-	private static function resolve_author_filter( $author_id ) {
-		$author_id = max( 0, (int) $author_id );
-
-		if ( ! $author_id ) {
-			return 0;
-		}
-
-		/**
-		 * Whether the public `author` search filter is honoured.
-		 *
-		 * Return false to have the parameter ignored, restoring pre-1.5.0
-		 * behaviour for sites that read it as member enumeration.
-		 *
-		 * @since 1.5.0
-		 *
-		 * @param bool $enabled   Whether to honour the filter.
-		 * @param int  $author_id The requested author.
-		 */
-		return apply_filters( 'wb_listora_search_author_filter_enabled', true, $author_id ) ? $author_id : 0;
-	}
-
-	/**
 	 * Build engine args from a request, with bounds validated.
 	 *
 	 * Shared by /search and /search/map-clusters so the two cannot diverge on
@@ -385,7 +352,7 @@ class Search_Controller extends WP_REST_Controller {
 			'min_rating'    => $request->get_param( 'min_rating' ),
 			'featured_only' => (bool) $request->get_param( 'featured_only' ),
 			'verified_only' => (bool) $request->get_param( 'verified_only' ),
-			'author'        => self::resolve_author_filter( (int) $request->get_param( 'author' ) ),
+			'author'        => wb_listora_resolve_author_filter( $request->get_param( 'author' ) ),
 			'open_now'      => $request->get_param( 'open_now' ),
 			'date_filter'   => $request->get_param( 'date_filter' ),
 			'date_from'     => $request->get_param( 'date_from' ),
@@ -616,6 +583,10 @@ class Search_Controller extends WP_REST_Controller {
 			}
 		}
 
+		// The page's pictures and authors at once, not per card. A made-up excerpt reads the author.
+		\WBListora\Core\Batch_Prime::thumbnails( $ids );
+		update_post_author_caches( $posts );
+
 		// Prime taxonomy term cache for all posts.
 		update_object_term_cache( $ids, 'listora_listing' );
 
@@ -628,6 +599,9 @@ class Search_Controller extends WP_REST_Controller {
 		// Prime the normalised business-hours block for the whole page in one
 		// query (see the `hours` / `timezone` fields assembled below).
 		\WBListora\Core\Business_Hours::prime( $ids );
+
+		/** This action is documented in includes/class-template-helpers.php */
+		do_action( 'wb_listora_prime_listings', $ids );
 
 		$listings = array();
 		$registry = \WBListora\Core\Listing_Type_Registry::instance();
@@ -654,6 +628,8 @@ class Search_Controller extends WP_REST_Controller {
 				'listing_type_name' => $type ? $type->get_name() : '',
 				'featured_image'    => $this->get_image_data( get_post_thumbnail_id( $post->ID ) ),
 				'meta'              => $all_meta,
+				// The website card's rows as ready text; `meta` stays raw.
+				'card_fields'       => wb_listora_api_card_fields( (int) $post->ID ),
 				'rating'            => array(
 					'average' => (float) ( $all_meta['avg_rating'] ?? 0 ),
 					'count'   => (int) ( $all_meta['review_count'] ?? 0 ),
@@ -705,7 +681,10 @@ class Search_Controller extends WP_REST_Controller {
 			 * Cast to float: MySQL returns DECIMAL as a string, and a client
 			 * should not have to coerce a coordinate before using it.
 			 */
-			$listing['geo'] = isset( $geo_map[ $post->ID ] )
+			// A hidden address closes here at once, before the background rebuild (as in /detail).
+			$address_hidden = ! \WBListora\Core\Meta_Handler::visible_address( (int) $post->ID, 'rest' )
+				&& array_filter( (array) \WBListora\Core\Meta_Handler::get_value( $post->ID, 'address', array() ) );
+			$listing['geo'] = isset( $geo_map[ $post->ID ] ) && ! $address_hidden
 				? array(
 					'lat' => (float) $geo_map[ $post->ID ]['lat'],
 					'lng' => (float) $geo_map[ $post->ID ]['lng'],
@@ -772,7 +751,7 @@ class Search_Controller extends WP_REST_Controller {
 			function ( $term ) {
 				return array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => wb_listora_decode_text( $term->name ),
 					'slug' => $term->slug,
 				);
 			},
@@ -875,51 +854,11 @@ class Search_Controller extends WP_REST_Controller {
 			);
 		}
 
-		// Search category names.
-		$cat_results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT t.term_id, t.name, t.slug FROM {$wpdb->terms} t
-			INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
-			WHERE tt.taxonomy = 'listora_listing_cat' AND t.name LIKE %s
-			ORDER BY t.name LIMIT %d",
-				$wpdb->esc_like( $query ) . '%',
-				3
-			),
-			ARRAY_A
+		$suggestions = array_merge(
+			$suggestions,
+			$this->suggest_terms( $query, 'listora_listing_cat', 'category', __( 'Category', 'wb-listora' ), 't.name' ),
+			$this->suggest_terms( $query, 'listora_listing_location', 'location', __( 'Location', 'wb-listora' ), 'tt.count DESC, t.name' )
 		);
-
-		foreach ( $cat_results as $cat ) {
-			$suggestions[] = array(
-				'type' => 'category',
-				'id'   => (int) $cat['term_id'],
-				'text' => wb_listora_decode_text( $cat['name'] ),
-				'meta' => __( 'Category', 'wb-listora' ),
-				'url'  => get_term_link( (int) $cat['term_id'], 'listora_listing_cat' ),
-			);
-		}
-
-		// Search location names.
-		$loc_results = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT t.term_id, t.name, t.slug FROM {$wpdb->terms} t
-			INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
-			WHERE tt.taxonomy = 'listora_listing_location' AND tt.count > 0 AND t.name LIKE %s
-			ORDER BY tt.count DESC, t.name LIMIT %d",
-				$wpdb->esc_like( $query ) . '%',
-				3
-			),
-			ARRAY_A
-		);
-
-		foreach ( $loc_results as $loc ) {
-			$suggestions[] = array(
-				'type' => 'location',
-				'id'   => (int) $loc['term_id'],
-				'text' => wb_listora_decode_text( $loc['name'] ),
-				'meta' => __( 'Location', 'wb-listora' ),
-				'url'  => get_term_link( (int) $loc['term_id'], 'listora_listing_location' ),
-			);
-		}
 
 		// Limit total suggestions.
 		$suggestions = array_slice( $suggestions, 0, $limit );
@@ -929,5 +868,59 @@ class Search_Controller extends WP_REST_Controller {
 		set_transient( $cache_key, $data, 15 * MINUTE_IN_SECONDS );
 
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * Up to three terms whose name starts with the typed text and that lead to at least one listing.
+	 *
+	 * @param string $query    Typed text.
+	 * @param string $taxonomy Taxonomy.
+	 * @param string $type     Suggestion type.
+	 * @param string $label    What the suggestion is, for the visitor.
+	 * @param string $order_by Fixed SQL, never request data.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function suggest_terms( $query, $taxonomy, $type, $label, $order_by ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- get_terms() cannot search by the start of a name; the answer is cached by suggest().
+		$terms = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT t.term_id, t.name, tt.count FROM {$wpdb->terms} t
+				INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
+				WHERE tt.taxonomy = %s AND t.name LIKE %s
+				ORDER BY {$order_by}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed SQL from suggest().
+				$taxonomy,
+				$wpdb->esc_like( $query ) . '%'
+			)
+		);
+
+		$suggestions = array();
+		foreach ( (array) $terms as $term ) {
+			if ( ! $term->count ) {
+				// A parent is worth offering when a term below it holds listings.
+				$children = get_term_children( (int) $term->term_id, $taxonomy );
+				if ( is_wp_error( $children ) || ! $children ) {
+					continue;
+				}
+				_prime_term_caches( $children, false );
+				if ( ! array_sum( wp_list_pluck( array_filter( array_map( 'get_term', $children ) ), 'count' ) ) ) {
+					continue;
+				}
+			}
+
+			$suggestions[] = array(
+				'type' => $type,
+				'id'   => (int) $term->term_id,
+				'text' => wb_listora_decode_text( $term->name ),
+				'meta' => $label,
+				'url'  => get_term_link( (int) $term->term_id, $taxonomy ),
+			);
+			if ( 3 === count( $suggestions ) ) {
+				break;
+			}
+		}
+
+		return $suggestions;
 	}
 }

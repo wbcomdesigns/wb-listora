@@ -2,7 +2,7 @@
 
 Open **Listora > Settings > Submissions** for how members add listings and what needs your approval. **Listora > Settings > Credits > Limits** sets how many listings each role may add.
 
-![Settings Submission - admin UI screenshot (1.0.5)](../images/settings-submission.webp)
+![Submission settings: who can add listings, moderation and form style](../images/settings-submission.webp)
 
 ## Account required
 
@@ -39,8 +39,19 @@ add_filter( 'wb_listora_submission_layout_mode', function ( $mode ) {
 
 ## Uploads
 
-- **Max file size**: the largest image or attachment, in MB. The default is 5. Your server's `upload_max_filesize` is the real ceiling.
+- **Max file size** is shown for information only. Your server sets it with `upload_max_filesize` and `post_max_size`. Ask your host to raise it if members need bigger files.
 - **Max gallery images**: how many gallery images one listing may carry, from 1 to 100. The default is 20.
+
+## Require a subcategory
+
+Off by default. Turn it on when members file listings under a main category such as "Food and Drink" instead of a subcategory such as "Italian".
+
+- The submission form asks for a subcategory whenever the chosen category has one the listing type allows. A category without subcategories is accepted as it is.
+- Existing listings do not change. Their owner is asked for a subcategory the next time they edit the listing in the form.
+- A draft can be saved without one. It is needed before the listing is submitted.
+- Imports and wp-admin can still use a main category.
+
+The API follows the same rule for members and answers `400 listora_subcategory_required`, naming the category.
 
 ## CAPTCHA
 

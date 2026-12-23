@@ -267,6 +267,7 @@ class Dashboard_Data {
 
 	/**
 	 * A page of approved reviews on the member's listings, newest first.
+	 * Each row carries `user_name`, the name the listing page shows.
 	 *
 	 * @param int $user_id  Member ID.
 	 * @param int $per_page Rows.
@@ -293,7 +294,12 @@ class Dashboard_Data {
 			ARRAY_A
 		);
 
-		return self::without_reviewer_ip( (array) $rows );
+		$rows = self::without_reviewer_ip( (array) $rows );
+		cache_users( array_filter( array_map( 'intval', array_column( $rows, 'user_id' ) ) ) );
+		foreach ( $rows as &$row ) {
+			$row['user_name'] = wb_listora_review_author_name( (int) $row['user_id'] );
+		}
+		return $rows;
 	}
 
 	/**

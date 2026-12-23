@@ -391,7 +391,15 @@ class Submission_Controller extends WP_REST_Controller {
 		// Listing submission requires an account — there is no guest path.
 		// A logged-out visitor is directed to log in / register by the
 		// submission block, and reaches this endpoint only via a crafted
-		// request, which we reject here.
+		// request, which we reject here. 401 is for them alone: an app signs a member out on it.
+		if ( is_user_logged_in() ) {
+			return new \WP_Error(
+				'listora_forbidden',
+				__( 'Your account does not have permission to add listings on this site. If you think it should, please contact the site owner.', 'wb-listora' ),
+				array( 'status' => 403 )
+			);
+		}
+
 		return new \WP_Error(
 			'listora_unauthorized',
 			__( 'Please log in to submit a listing.', 'wb-listora' ),
@@ -829,7 +837,7 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		if ( 'draft' !== $status ) {
-			$listora_required_check = $this->missing_required_fields( $request, $type_slug );
+			$listora_required_check = $this->missing_required_fields( $request, $type_slug ) ?? $this->subcategory_error( $request, $type_slug );
 			if ( is_wp_error( $listora_required_check ) ) {
 				return $listora_required_check;
 			}
@@ -1361,12 +1369,9 @@ class Submission_Controller extends WP_REST_Controller {
 		}
 
 		if ( ! $saving_as_draft ) {
-			$listora_required_check = $this->missing_required_fields(
-				$request,
-				(string) \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id )?->get_slug(),
-				(int) $post_id,
-				$is_submit_transition
-			);
+			$listora_type_slug      = (string) \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id )?->get_slug();
+			$listora_required_check = $this->missing_required_fields( $request, $listora_type_slug, (int) $post_id, $is_submit_transition )
+				?? $this->subcategory_error( $request, $listora_type_slug, (int) $post_id, $is_submit_transition );
 			if ( is_wp_error( $listora_required_check ) ) {
 				return $listora_required_check;
 			}
@@ -1773,6 +1778,27 @@ class Submission_Controller extends WP_REST_Controller {
 				'fields' => array_keys( $missing ),
 			)
 		);
+	}
+
+	/**
+	 * Refuse a category that still needs a subcategory, while the owner requires one.
+	 *
+	 * Judges what the request picks, not the categories an edit keeps: the form shows one, so the
+	 * member could never correct the others.
+	 *
+	 * @param WP_REST_Request $request   Request.
+	 * @param string          $type_slug Listing type slug.
+	 * @param int             $post_id   Existing listing, or 0 for a new one.
+	 * @param bool            $going_live True when a draft is submitted: the stored categories count when none are sent.
+	 * @return WP_Error|null
+	 */
+	private function subcategory_error( $request, $type_slug, int $post_id = 0, bool $going_live = false ): ?WP_Error {
+		$picked = $this->sanitize_category_ids( $request->get_param( 'categories' ) ?? array( $request->get_param( 'category' ) ) );
+		if ( ! $picked && $going_live ) {
+			$picked = (array) wp_get_object_terms( $post_id, 'listora_listing_cat', array( 'fields' => 'ids' ) );
+		}
+
+		return wb_listora_subcategory_error( $picked, $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null, $post_id );
 	}
 
 	/**

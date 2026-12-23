@@ -40,7 +40,7 @@ class Activation_Redirect {
 	 * Skips:
 	 *  - Network admin (multisite super-admin redirects break activation flow).
 	 *  - Bulk plugin activation (`?activate-multi=true`).
-	 *  - AJAX / cron / REST contexts.
+	 *  - AJAX / cron / REST / WP-CLI contexts (there the redirect ends the command: Pro stayed off).
 	 *  - Users who have explicitly dismissed the wizard (`_wb_listora_wizard_dismissed` user meta).
 	 *  - Sites where setup is already marked complete.
 	 *
@@ -56,7 +56,7 @@ class Activation_Redirect {
 		// one redirect. Notably, activating Free + Pro together lands on
 		// `plugins.php?activate-multi=true`; returning without deleting lets the
 		// flag survive to the next normal admin page load, where it fires.
-		if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		if ( wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 			return;
 		}
 

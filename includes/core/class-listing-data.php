@@ -359,31 +359,19 @@ class Listing_Data {
 			$wpdb->prepare(
 				"SELECT * FROM {$prefix}reviews
 			WHERE listing_id = %d AND status = 'approved'{$block_sql}
-			ORDER BY {$order_by} LIMIT %d",
+			ORDER BY {$order_by}, id DESC LIMIT %d",
 				array_merge( array( $listing_id ), $block_args, array( $limit ) )
 			),
 			ARRAY_A
 		);
-
-		// One lookup for the page, so a reload still shows the member's own votes.
-		$voted   = array();
-		$user_id = get_current_user_id();
-		if ( $rows && $user_id ) {
-			$ids   = array_map( 'intval', array_column( $rows, 'id' ) );
-			$voted = array_flip(
-				array_map(
-					'intval',
-					$wpdb->get_col(
-						$wpdb->prepare(
-							"SELECT review_id FROM {$prefix}review_votes WHERE user_id = %d AND review_id IN ( " . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )',
-							array_merge( array( $user_id ), $ids )
-						)
-					)
-				)
-			);
-		}
 		// phpcs:enable
 
+		// Authors and photos of the whole list in one go; the templates read them per review.
+		wb_listora_prime_members( array_column( $rows, 'user_id' ) );
+		$photos = array_map( static fn( $row ) => array_map( 'absint', (array) json_decode( (string) $row['photos'], true ) ), $rows );
+		_prime_post_caches( array_filter( array_merge( array(), ...$photos ) ), false, true );
+
+		$voted = self::voted_review_ids( array_column( $rows, 'id' ) );
 		foreach ( $rows as &$row ) {
 			unset( $row['ip_address'] );
 			$row['user_voted'] = isset( $voted[ (int) $row['id'] ] );
@@ -391,6 +379,34 @@ class Listing_Data {
 		unset( $row );
 
 		return $rows;
+	}
+
+	/**
+	 * Which of these reviews the current user marked helpful, in one query for the page.
+	 *
+	 * @param array<int|string> $review_ids Review IDs.
+	 * @return array<int, int> Keyed by review ID; empty for a guest.
+	 */
+	public static function voted_review_ids( array $review_ids ): array {
+		$user_id = get_current_user_id();
+		if ( ! $review_ids || ! $user_id ) {
+			return array();
+		}
+
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$ids    = array_map( 'intval', $review_ids );
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom table, placeholders only.
+		$voted = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT review_id FROM {$prefix}review_votes WHERE user_id = %d AND review_id IN ( " . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ' )',
+				array_merge( array( $user_id ), $ids )
+			)
+		);
+		// phpcs:enable
+
+		return array_flip( array_map( 'intval', $voted ) );
 	}
 
 	/**
@@ -409,6 +425,34 @@ class Listing_Data {
 	}
 
 	/**
+	 * This member's own review of the listing, whatever its status. One per member and listing.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int $listing_id Listing ID.
+	 * @param int $user_id    User ID.
+	 * @return array{id: int, status: string}|null Null when there is none, and for a guest.
+	 */
+	public static function get_user_review( $listing_id, $user_id ): ?array {
+		if ( ! $user_id ) {
+			return null;
+		}
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$row    = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
+			$wpdb->prepare(
+				"SELECT id, status FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$listing_id,
+				$user_id
+			)
+		);
+		return $row ? array(
+			'id'     => (int) $row->id,
+			'status' => (string) $row->status,
+		) : null;
+	}
+
+	/**
 	 * Whether this user has a review on the listing awaiting moderation.
 	 *
 	 * A pending review is invisible in the list, so the form shows a notice
@@ -421,18 +465,7 @@ class Listing_Data {
 	 * @return bool
 	 */
 	public static function has_pending_review( $listing_id, $user_id ) {
-		if ( ! $user_id ) {
-			return false;
-		}
-		global $wpdb;
-		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
-			$wpdb->prepare(
-				"SELECT id FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d AND status = 'pending' LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-				$listing_id,
-				$user_id
-			)
-		);
+		return 'pending' === ( self::get_user_review( $listing_id, $user_id )['status'] ?? '' );
 	}
 
 	/**
@@ -443,19 +476,6 @@ class Listing_Data {
 	 * @return bool
 	 */
 	public static function has_user_reviewed( $listing_id, $user_id ) {
-		if ( ! $user_id ) {
-			return false;
-		}
-
-		global $wpdb;
-		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-
-		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table with no WP API, read must be live.
-			$wpdb->prepare(
-				"SELECT id FROM {$prefix}reviews WHERE listing_id = %d AND user_id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-				$listing_id,
-				$user_id
-			)
-		);
+		return null !== self::get_user_review( $listing_id, $user_id );
 	}
 }

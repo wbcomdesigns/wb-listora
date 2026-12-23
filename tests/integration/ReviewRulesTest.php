@@ -78,4 +78,25 @@ class ReviewRulesTest extends WP_UnitTestCase {
 		$this->assertSame( 'listora_review_too_short', $response->get_data()['code'] );
 		$this->assertSame( 200, $this->post( "/reviews/{$this->review}", array( 'content' => 'Still a long enough review.' ) )->get_status() );
 	}
+
+	public function test_only_a_real_edit_goes_back_for_approval() {
+		wp_set_current_user( $this->author );
+		global $wpdb;
+		$table  = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews';
+		$same   = array(
+			'overall_rating' => 4,
+			'title'          => "Good & Anna's place",
+			'content'        => "Two lines \"quoted\"\nand an emoji \u{1F600} to keep.",
+		);
+		$status = function ( array $params ) use ( $wpdb, $table, $same ) {
+			$wpdb->update( $table, array( 'status' => 'approved' ) + $same, array( 'id' => $this->review ) );
+			$this->assertSame( 200, $this->post( "/reviews/{$this->review}", $params )->get_status() );
+			return $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE id = %d", $this->review ) );
+		};
+
+		$this->assertSame( 'approved', $status( $same ), 'Nothing changed, so nothing to approve.' );
+		$this->assertSame( 'pending', $status( array( 'title' => 'New title' ) + $same ) );
+		$this->assertSame( 'pending', $status( array( 'content' => 'Another long enough review text.' ) + $same ) );
+		$this->assertSame( 'pending', $status( array( 'overall_rating' => 5 ) + $same ) );
+	}
 }

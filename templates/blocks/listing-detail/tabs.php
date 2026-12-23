@@ -68,7 +68,6 @@ foreach ( $field_groups as $listora_rg ) {
 		if ( in_array( $listora_rg_type, array( 'gallery', 'social_links' ), true ) ) {
 			continue;
 		}
-		$listora_rg_val = $meta[ $listora_rg_field->get_key() ] ?? '';
 		if ( 'business_hours' === $listora_rg_type ) {
 			// A bare !empty() on raw meta counts a stored shape that normalizes
 			// to zero real ranges (e.g. an empty day-keyed dict) as content,
@@ -79,8 +78,7 @@ foreach ( $field_groups as $listora_rg ) {
 			}
 			continue;
 		}
-		$listora_rg_display = wb_listora_format_card_value( $listora_rg_field, $listora_rg_val );
-		if ( '' !== $listora_rg_display ) {
+		if ( null !== wb_listora_detail_field( $listora_rg_field, $meta, $type ) ) {
 			$listora_rg_has_content = true;
 			break;
 		}
@@ -195,7 +193,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 					continue;
 				}
 				// A ticked box answers with "Yes"; the label is the term already.
-				if ( 'checkbox' === $field->get_type() ) {
+				if ( in_array( $field->get_type(), array( 'checkbox', 'toggle' ), true ) ) {
 					$display = __( 'Yes', 'wb-listora' );
 				}
 				?>
@@ -287,9 +285,6 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 					continue;
 				}
 
-				$key   = $field->get_key();
-				$value = $meta[ $key ] ?? '';
-
 				// Skip complex types that render separately, and the contact
 				// details / address the sidebar and header already show.
 				if ( in_array( $field->get_type(), array( 'gallery', 'social_links' ), true ) || $listora_field_is_surfaced( $field ) ) {
@@ -318,18 +313,11 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 					continue;
 				}
 
-				// Skip when the display value would be empty so the dl doesn't
-				// render a label with no answer. The full value: this is the
-				// listing's own page, not a card.
-				$shown   = wb_listora_field_display( $field, $meta, $type, true );
-				$display = $shown ? $shown['value'] : '';
-				if ( '' === $display ) {
+				// The full value, not a card's short one. The app's detail screen
+				// gets this same row from the API.
+				$row = wb_listora_detail_field( $field, $meta, $type );
+				if ( null === $row ) {
 					continue;
-				}
-				// A ticked box answers with "Yes"; the label is the term already
-				// (not "Delivery Available: Delivery Available").
-				if ( 'checkbox' === $field->get_type() ) {
-					$display = __( 'Yes', 'wb-listora' );
 				}
 
 				// File / image type: the value is an attachment ID. Render the
@@ -358,18 +346,14 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 				}
 				?>
 			<div class="listora-detail__field-item">
-				<dt><?php echo esc_html( $shown['label'] ); ?></dt>
+				<dt><?php echo esc_html( $row['label'] ); ?></dt>
 				<dd>
-					<?php if ( in_array( $field->get_type(), array( 'url', 'video' ), true ) ) : ?>
-					<a href="<?php echo esc_url( $value ); ?>" target="_blank" rel="noopener"><?php echo esc_html( wp_parse_url( $value, PHP_URL_HOST ) ?: $value ); ?></a>
-					<?php elseif ( 'email' === $field->get_type() ) : ?>
-					<a href="mailto:<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $value ); ?></a>
-					<?php elseif ( 'phone' === $field->get_type() ) : ?>
-					<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $value ) ); ?>"><?php echo esc_html( $value ); ?></a>
-					<?php elseif ( 'textarea' === $field->get_type() ) : ?>
-						<?php echo wp_kses_post( wpautop( esc_html( $display ) ) ); ?>
+					<?php if ( '' !== $row['url'] ) : ?>
+					<a href="<?php echo esc_url( $row['url'] ); ?>"<?php echo in_array( $row['type'], array( 'url', 'video' ), true ) ? ' target="_blank" rel="noopener"' : ''; ?><?php echo 'phone' === $row['type'] ? ' dir="ltr"' : ''; ?>><?php echo esc_html( $row['value'] ); ?></a>
+					<?php elseif ( 'textarea' === $row['type'] ) : ?>
+						<?php echo wp_kses_post( wpautop( esc_html( $row['value'] ) ) ); ?>
 					<?php else : ?>
-						<?php echo esc_html( $display ); ?>
+						<?php echo esc_html( $row['value'] ); ?>
 					<?php endif; ?>
 				</dd>
 			</div>
@@ -642,18 +626,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 							type="button"
 							class="listora-detail__review-block-btn"
 							data-wp-on--click="actions.blockReviewAuthor"
-							data-wp-context='
-							<?php
-							echo esc_attr(
-								wp_json_encode(
-									array(
-										'blockUserId'   => $rev_user_id,
-										'blockUserName' => $rev_name,
-									)
-								)
-							);
-							?>
-							'
+							<?php echo wp_interactivity_data_wp_context( wb_listora_block_button_context( (int) $rev_user_id, (string) $rev_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 							aria-label="
 							<?php
 							/* translators: %s: reviewer display name. */
@@ -698,9 +671,9 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 				</div>
 				<?php endforeach; ?>
 			</div>
-		<?php else : ?>
+		<?php elseif ( empty( $detail_review_pending ) ) : ?>
 			<?php
-			// Same empty state as the Reviews block.
+			// Same empty state as the Reviews block. A member whose own review waits reads the notice below instead.
 			wb_listora_render_empty_state(
 				array(
 					'icon'        => 'message-square',

@@ -20,7 +20,7 @@ Nothing is removed. B's review still exists, still counts for the owner, and is 
 
 ### As a member - block someone
 
-From any review, use the block control on the reviewer's card. The review disappears from your view immediately.
+From any review, use **Block** on the reviewer's card. A question says what blocking does and where to undo it; when you confirm, the review disappears from your view immediately.
 
 ### As a member - see and lift your blocks
 
@@ -34,9 +34,9 @@ Three REST routes on the account resource:
 
 | Method | Route | Does |
 |---|---|---|
-| `GET` | `/listora/v1/account/blocks` | The current member's block list |
-| `POST` | `/listora/v1/account/blocks` | Block a member |
-| `DELETE` | `/listora/v1/account/blocks/{user_id}` | Unblock a member |
+| `GET` | `/listora/v1/me/blocks` | The current member's block list |
+| `POST` | `/listora/v1/me/blocks` | Block a member |
+| `DELETE` | `/listora/v1/me/blocks/{user_id}` | Unblock a member |
 
 Template helpers for theme authors:
 
@@ -46,7 +46,7 @@ wb_listora_can_contact( $a, $b );         // false when either has blocked the o
 wb_listora_is_blocked_pair( $a, $b );     // true when a block exists in either direction
 ```
 
-Filter the resolved list with `wb_listora_blocked_members` (receives the ID array and the user ID). Two actions fire on change: `wb_listora_member_blocked` and `wb_listora_member_unblocked`, both receiving the acting user and the target. Both are also published as [automation triggers](automation-triggers.md).
+Filter the resolved list with `wb_listora_blocked_members` (receives the ID array and the user ID). What you add is hidden from the member but never saved as their own block (since 2.2.0). Change the text of the question with `wb_listora_block_member_message` (receives the text and the member's ID, since 2.2.0). Two actions fire on change: `wb_listora_member_blocked` and `wb_listora_member_unblocked`, both receiving the acting user and the target. Both are also published as [automation triggers](automation-triggers.md).
 
 ## Good to know
 

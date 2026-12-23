@@ -78,8 +78,10 @@ The throwaway member above stands in for {owner}; never use a real account.
   ```bash
   wp user application-password list "$USER" --format=count
   ```
-- **Expect**: still exactly **1** row (`qa-install-1`). `App_Connect::forget_older_installs()` (`includes/auth/class-app-connect.php:156`) prunes older rows
-  carrying the same `app_id` on core's `wp_create_application_password` action.
+- **Expect**: still exactly **1** row (`qa-install-1`). The exchange marks its own mint (`App_Connect::note_own_connect()`), and
+  `App_Connect::forget_older_installs()` (`includes/auth/class-app-connect.php`) then prunes older rows carrying the same `app_id`
+  on core's `wp_create_application_password` action. A mint nobody marked (another app's, through core's authorize screen with a
+  non-Listora `success_url`) prunes nothing, so a third-party app sending one `app_id` from two devices keeps both.
 - **Then** run it once more with a DIFFERENT `app_id` (`qa-install-2`) and expect **2** rows —
   a second device must not evict the first.
 - **Fail means**: either a member's credential list grows without bound on every reconnect, or
@@ -176,7 +178,7 @@ Files by area:
 
 - `includes/rest/class-auth-controller.php:63` route, `:112` `issue_app_password` (both lockout buckets, coarse ceiling, `no-store`)
 - `includes/auth/class-app-credentials.php:64` `is_enabled`, `:88` `exchange`, `:34` `MAX_FAILURES`, `:39` `FAILURE_WINDOW`, `:262` `translate_auth_error` (uniform failure)
-- `includes/auth/class-app-connect.php:156` `forget_older_installs`
+- `includes/auth/class-app-connect.php` `note_own_connect`, `note_core_connect`, `forget_older_installs`
 - `includes/admin/class-advanced-settings-tab.php:49` the control; `includes/admin/class-settings-page.php:115` `sanitize_app_password_login`
 
 ## Not verified

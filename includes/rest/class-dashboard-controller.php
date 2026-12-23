@@ -254,6 +254,11 @@ class Dashboard_Controller extends WP_REST_Controller {
 							'type'              => 'string',
 							'sanitize_callback' => 'rest_sanitize_request_arg',
 						),
+						'notification_prefs' => array(
+							'description'          => __( 'Email choices to change, event => on or off. Events left out keep their value.', 'wb-listora' ),
+							'type'                 => 'object',
+							'additionalProperties' => array( 'type' => 'boolean' ),
+						),
 					),
 				),
 			)
@@ -269,6 +274,13 @@ class Dashboard_Controller extends WP_REST_Controller {
 					'callback'            => array( $this, 'get_notifications' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
 					'args'                => array(
+						'page'     => array(
+							'type'              => 'integer',
+							'default'           => 1,
+							'minimum'           => 1,
+							'validate_callback' => 'rest_validate_request_arg',
+							'sanitize_callback' => 'absint',
+						),
 						'per_page' => array(
 							'type'              => 'integer',
 							'default'           => 20,
@@ -419,7 +431,10 @@ class Dashboard_Controller extends WP_REST_Controller {
 				'author'         => $user_id,
 				'posts_per_page' => $per_page,
 				'paged'          => $page,
-				'orderby'        => 'date',
+				'orderby'        => array(
+					'date' => 'DESC',
+					'ID'   => 'DESC',
+				),
 				'order'          => 'DESC',
 				'post_status'    => $post_status,
 			),
@@ -620,7 +635,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$cached     = wp_cache_get( $cache_key, Cache::GROUP_DASHBOARD );
 
 		if ( false !== $cached ) {
-			return new WP_REST_Response( $cached, 200 );
+			return new WP_REST_Response( self::with_photos( $cached ), 200 );
 		}
 
 		$written        = Dashboard_Data::list_reviews_written( $user_id, $per_page, $offset, $cursor );
@@ -646,7 +661,26 @@ class Dashboard_Controller extends WP_REST_Controller {
 
 		wp_cache_set( $cache_key, $data, Cache::GROUP_DASHBOARD );
 
-		return new WP_REST_Response( $data, 200 );
+		return new WP_REST_Response( self::with_photos( $data ), 200 );
+	}
+
+	/**
+	 * Swap each row's stored photo IDs for the photos this member may see.
+	 *
+	 * After the cache on purpose: blocking someone or switching review photos off counts at once.
+	 *
+	 * @param array<string, mixed> $data Reviews answer with raw rows.
+	 * @return array<string, mixed>
+	 */
+	private static function with_photos( array $data ): array {
+		$photos = \WBListora\Core\Reviews_Model::photos( array_merge( $data['written'], $data['received'] ) );
+		foreach ( array( 'written', 'received' ) as $list ) {
+			foreach ( $data[ $list ] as &$row ) {
+				$row['photos'] = $photos[ (int) $row['id'] ] ?? array();
+			}
+			unset( $row );
+		}
+		return $data;
 	}
 
 	/**
@@ -666,10 +700,18 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$favorite_count = Dashboard_Data::count_favorites( $user_id );
 
 		// Notification preferences.
-		$notification_prefs = array();
-		foreach ( array_keys( self::member_notification_events() ) as $event ) {
+		$notification_prefs  = array();
+		$notification_events = array();
+		foreach ( self::member_notification_events() as $event => $name ) {
 			$meta_value                   = get_user_meta( $user_id, '_listora_notify_' . $event, true );
 			$notification_prefs[ $event ] = '' === $meta_value ? true : (bool) $meta_value;
+			// The switches worth showing: a kind the site owner turned off is never sent.
+			if ( wb_listora_notification_enabled( $event ) ) {
+				$notification_events[] = array(
+					'key'  => (string) $event,
+					'name' => (string) $name,
+				);
+			}
 		}
 
 		$social_links = get_user_meta( $user_id, '_listora_social_links', true );
@@ -689,6 +731,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 			'avatar_url'               => get_avatar_url( $user_id, array( 'size' => 96 ) ),
 			'bio'                      => $user->description,
 			'notification_preferences' => $notification_prefs,
+			'notification_events'      => $notification_events,
 			'listing_count'            => $listing_count,
 			'review_count'             => $review_count,
 			'favorite_count'           => $favorite_count,
@@ -835,12 +878,12 @@ class Dashboard_Controller extends WP_REST_Controller {
 			}
 		}
 
-		// Update notification preferences — stored as individual meta keys.
+		// Update notification preferences — stored as individual meta keys. Only the choices that
+		// were sent: a caller that changes one must not switch the others off.
 		$prefs = $request->get_param( 'notification_prefs' );
 		if ( is_array( $prefs ) ) {
-			foreach ( array_keys( self::member_notification_events() ) as $event ) {
-				$value = ! empty( $prefs[ $event ] ) ? '1' : '0';
-				update_user_meta( $user_id, '_listora_notify_' . $event, $value );
+			foreach ( array_intersect_key( $prefs, self::member_notification_events() ) as $event => $wants ) {
+				update_user_meta( $user_id, '_listora_notify_' . $event, $wants ? '1' : '0' );
 			}
 		}
 
@@ -858,192 +901,145 @@ class Dashboard_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Get notification feed for current user.
+	 * Every event a member is told about, as one SQL source with one row per event, dates in UTC.
 	 *
-	 * Builds notifications from recent reviews on user's listings and recent claim updates.
+	 * The list and the unread count both read it, so they cannot disagree. A published listing
+	 * counts from its publish date: an edit is not a new approval.
+	 *
+	 * @param int $user_id Member.
+	 * @return string Prepared SQL: type, object_id, listing_id, rating, event_at.
+	 */
+	private function notification_events_sql( int $user_id ): string {
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+
+		return (string) $wpdb->prepare(
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix
+			"SELECT 'review_received' AS type, r.id AS object_id, r.listing_id, r.overall_rating AS rating, r.created_at AS event_at
+				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
+				WHERE p.post_author = %d AND r.user_id <> %d AND r.status = 'approved'
+			UNION ALL
+			SELECT 'review_reply', r.id, r.listing_id, 0, r.owner_reply_at
+				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
+				WHERE r.user_id = %d AND p.post_author <> %d AND r.status = 'approved' AND r.owner_reply_at IS NOT NULL AND r.owner_reply <> ''
+			UNION ALL
+			SELECT CASE c.status WHEN 'approved' THEN 'claim_approved' WHEN 'rejected' THEN 'claim_rejected' ELSE 'claim_submitted' END,
+				c.id, c.listing_id, 0, CASE c.status WHEN 'pending' THEN c.created_at ELSE c.updated_at END
+				FROM {$prefix}claims c
+				WHERE c.user_id = %d AND c.status IN ( 'approved', 'rejected', 'pending' )
+			UNION ALL
+			SELECT CASE p.post_status WHEN 'publish' THEN 'listing_approved' WHEN 'listora_rejected' THEN 'listing_rejected' ELSE 'listing_expired' END,
+				p.ID, p.ID, 0, CASE p.post_status WHEN 'publish' THEN p.post_date_gmt ELSE p.post_modified_gmt END
+				FROM {$wpdb->posts} p
+				WHERE p.post_author = %d AND p.post_type = 'listora_listing' AND p.post_status IN ( 'publish', 'listora_rejected', 'listora_expired' )",
+			// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$user_id,
+			$user_id,
+			$user_id,
+			$user_id,
+			$user_id,
+			$user_id
+		);
+	}
+
+	/**
+	 * The sentence for one notification.
+	 *
+	 * @param string $type   Event type.
+	 * @param string $title  Listing title, '' when the listing is gone.
+	 * @param int    $rating Stars, for a review.
+	 * @return string
+	 */
+	private function notification_message( string $type, string $title, int $rating ): string {
+		if ( 'review_received' === $type ) {
+			return sprintf(
+				/* translators: 1: star rating, 2: listing title */
+				__( 'New %1$d-star review on %2$s', 'wb-listora' ),
+				$rating,
+				'' !== $title ? $title : __( 'your listing', 'wb-listora' )
+			);
+		}
+
+		$title = '' !== $title ? $title : __( 'a listing', 'wb-listora' );
+		switch ( $type ) {
+			case 'review_reply':
+				/* translators: %s: listing title */
+				return sprintf( __( 'The owner replied to your review of "%s"', 'wb-listora' ), $title );
+			case 'claim_approved':
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your claim for "%s" was approved', 'wb-listora' ), $title );
+			case 'claim_rejected':
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your claim for "%s" was rejected', 'wb-listora' ), $title );
+			case 'claim_submitted':
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your claim for "%s" is pending review', 'wb-listora' ), $title );
+			case 'listing_approved':
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your listing "%s" was approved', 'wb-listora' ), $title );
+			case 'listing_rejected':
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your listing "%s" was rejected', 'wb-listora' ), $title );
+			default:
+				/* translators: %s: listing title */
+				return sprintf( __( 'Your listing "%s" has expired', 'wb-listora' ), $title );
+		}
+	}
+
+	/**
+	 * Get notification feed for current user: reviews, owner replies, claims and listing decisions.
+	 *
+	 * @since 2.2.0 Takes `page`, and answers with `total`, `pages` and `has_more`.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response
 	 */
 	public function get_notifications( $request ) {
 		global $wpdb;
-		$prefix   = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-		$user_id  = get_current_user_id();
-		$per_page = $request->get_param( 'per_page' );
+		$user_id = get_current_user_id();
+		$events  = $this->notification_events_sql( $user_id );
+		$read_at = (string) get_user_meta( $user_id, '_listora_notifications_read_at', true );
+		$read_at = '' !== $read_at ? $read_at : '1970-01-01 00:00:00';
 
-		// Last-read timestamp for determining unread status.
-		$read_at = get_user_meta( $user_id, '_listora_notifications_read_at', true );
-		if ( ! $read_at ) {
-			$read_at = '1970-01-01 00:00:00';
-		}
+		$per_page = (int) $request->get_param( 'per_page' );
+		$offset   = ( (int) $request->get_param( 'page' ) - 1 ) * $per_page;
 
-		$notifications = array();
-
-		// 1. Recent reviews on user's listings.
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$reviews = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT r.id, r.listing_id, r.overall_rating, r.user_id as reviewer_id, r.created_at, si.title as listing_title
-				FROM {$prefix}reviews r
-				JOIN {$wpdb->posts} p ON r.listing_id = p.ID
-				LEFT JOIN {$prefix}search_index si ON r.listing_id = si.listing_id
-				WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved'
-				ORDER BY r.created_at DESC LIMIT %d",
-				$user_id,
-				$user_id,
-				$per_page
-			),
-			ARRAY_A
-		);
-
-		foreach ( $reviews as $review ) {
-			$listing_title = $review['listing_title'] ?: __( 'your listing', 'wb-listora' );
-
-			$notifications[] = array(
-				'type'       => 'review_received',
-				'message'    => sprintf(
-					/* translators: 1: star rating, 2: listing title */
-					__( 'New %1$d-star review on %2$s', 'wb-listora' ),
-					(int) $review['overall_rating'],
-					$listing_title
-				),
-				'listing_id' => (int) $review['listing_id'],
-				'date'       => $review['created_at'],
-				'read'       => $review['created_at'] <= $read_at,
-			);
-		}
-
-		// 2. Recent claim updates for the user.
-		$claims = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT c.id, c.listing_id, c.status, c.created_at, c.updated_at, si.title as listing_title
-				FROM {$prefix}claims c
-				LEFT JOIN {$prefix}search_index si ON c.listing_id = si.listing_id
-				WHERE c.user_id = %d
-				ORDER BY c.updated_at DESC LIMIT %d",
-				$user_id,
-				$per_page
-			),
-			ARRAY_A
-		);
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin tables, no WP API; $events is prepared above
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM ( {$events} ) e ORDER BY event_at DESC, object_id DESC, type LIMIT %d OFFSET %d", $per_page, $offset ), ARRAY_A );
+		$counts = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM( event_at > %s ) AS unread FROM ( {$events} ) e", $read_at ), ARRAY_A );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		foreach ( $claims as $claim ) {
-			$listing_title = $claim['listing_title'] ?: __( 'a listing', 'wb-listora' );
-			$event_date    = $claim['updated_at'];
+		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, false );
 
-			switch ( $claim['status'] ) {
-				case 'approved':
-					$notifications[] = array(
-						'type'       => 'claim_approved',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your claim for "%s" was approved', 'wb-listora' ), $listing_title ),
-						'listing_id' => (int) $claim['listing_id'],
-						'date'       => $event_date,
-						'read'       => $event_date <= $read_at,
-					);
-					break;
-
-				case 'rejected':
-					$notifications[] = array(
-						'type'       => 'claim_rejected',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your claim for "%s" was rejected', 'wb-listora' ), $listing_title ),
-						'listing_id' => (int) $claim['listing_id'],
-						'date'       => $event_date,
-						'read'       => $event_date <= $read_at,
-					);
-					break;
-
-				case 'pending':
-					$notifications[] = array(
-						'type'       => 'claim_submitted',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your claim for "%s" is pending review', 'wb-listora' ), $listing_title ),
-						'listing_id' => (int) $claim['listing_id'],
-						'date'       => $claim['created_at'],
-						'read'       => $claim['created_at'] <= $read_at,
-					);
-					break;
+		$notifications = array();
+		foreach ( $rows as $row ) {
+			$listing = get_post( (int) $row['listing_id'] );
+			// Another member's listing that is no longer public keeps its present title to itself.
+			$title = $listing && ( (int) $listing->post_author === $user_id || is_post_publicly_viewable( $listing ) ) ? $listing->post_title : '';
+			$item  = array(
+				// Stable per event: the same row keeps its id between requests.
+				'id'         => $row['type'] . '-' . $row['object_id'],
+				'type'       => $row['type'],
+				'message'    => $this->notification_message( $row['type'], $title, (int) $row['rating'] ),
+				'listing_id' => (int) $row['listing_id'],
+				'date'       => $row['event_at'],
+				'read'       => $row['event_at'] <= $read_at,
+			);
+			if ( in_array( $row['type'], array( 'review_received', 'review_reply' ), true ) ) {
+				$item['review_id'] = (int) $row['object_id'];
 			}
+			$notifications[] = $item;
 		}
 
-		// 3. Listing status changes — check for recently approved/rejected/expired listings.
-		$status_posts = get_posts(
-			array(
-				'post_type'      => 'listora_listing',
-				'author'         => $user_id,
-				'post_status'    => array( 'publish', 'listora_rejected', 'listora_expired' ),
-				'posts_per_page' => $per_page,
-				'orderby'        => 'modified',
-				'order'          => 'DESC',
-			)
-		);
-
-		foreach ( $status_posts as $sp ) {
-			$event_date = $sp->post_modified;
-
-			switch ( $sp->post_status ) {
-				case 'publish':
-					$notifications[] = array(
-						'type'       => 'listing_approved',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your listing "%s" was approved', 'wb-listora' ), $sp->post_title ),
-						'listing_id' => $sp->ID,
-						'date'       => $event_date,
-						'read'       => $event_date <= $read_at,
-					);
-					break;
-
-				case 'listora_rejected':
-					$notifications[] = array(
-						'type'       => 'listing_rejected',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your listing "%s" was rejected', 'wb-listora' ), $sp->post_title ),
-						'listing_id' => $sp->ID,
-						'date'       => $event_date,
-						'read'       => $event_date <= $read_at,
-					);
-					break;
-
-				case 'listora_expired':
-					$notifications[] = array(
-						'type'       => 'listing_expired',
-						/* translators: %s: listing title */
-						'message'    => sprintf( __( 'Your listing "%s" has expired', 'wb-listora' ), $sp->post_title ),
-						'listing_id' => $sp->ID,
-						'date'       => $event_date,
-						'read'       => $event_date <= $read_at,
-					);
-					break;
-			}
-		}
-
-		// Sort all notifications by date descending.
-		usort(
-			$notifications,
-			function ( $a, $b ) {
-				return strtotime( $b['date'] ) - strtotime( $a['date'] );
-			}
-		);
-
-		// Limit to requested per_page.
-		$notifications = array_slice( $notifications, 0, $per_page );
-
-		// Unread count.
-		$unread_count = count(
-			array_filter(
-				$notifications,
-				function ( $n ) {
-					return ! $n['read'];
-				}
-			)
-		);
+		$total = (int) ( $counts['total'] ?? 0 );
 
 		return new WP_REST_Response(
 			array(
 				'notifications' => $notifications,
-				'unread_count'  => $unread_count,
+				'unread_count'  => (int) ( $counts['unread'] ?? 0 ),
+				'total'         => $total,
+				'pages'         => (int) ceil( $total / $per_page ),
+				'has_more'      => ( $offset + count( $rows ) ) < $total,
 			),
 			200
 		);

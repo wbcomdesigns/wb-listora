@@ -73,6 +73,39 @@
 	gap: var(--listora-space-2);
 }
 
+/* Two classes, so a theme's link colour does not win. */
+.listora-grid__filter-chip.listora-grid__filter-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--listora-space-2);
+	max-width: 100%;
+	min-height: var(--listora-tap-target);
+	align-self: flex-start;
+	padding-inline: var(--listora-space-4) var(--listora-space-3);
+	border: 1px solid var(--listora-border-default);
+	border-radius: var(--listora-radius-full);
+	background: var(--listora-bg-surface);
+	color: var(--listora-fg-default);
+	font-size: var(--listora-card-meta-size);
+	font-weight: var(--listora-weight-semibold);
+	text-decoration: none;
+}
+
+.listora-grid__filter-chip.listora-grid__filter-chip:hover,
+.listora-grid__filter-chip.listora-grid__filter-chip:focus-visible {
+	border-color: var(--listora-accent);
+}
+
+.listora-grid__filter-chip-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.listora-grid__filter-chip svg {
+	flex: none;
+}
+
 /* ─── View Toggle (segmented control) ───
  *
  * Specificity boost via descendant chain `.listora-grid__view-toggle

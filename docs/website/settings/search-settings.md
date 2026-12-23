@@ -31,6 +31,12 @@ Default sort is set on the block, not in Settings.
 
 Visitors can still change the order with the sort list above the grid. See [Search and Filters](../features/search-and-filters.md).
 
+## Near me radius
+
+Go to **Listora > Settings > General** and set **Near me radius**, from 1 to 500. The default is 5. It uses the distance unit chosen on the same screen.
+
+This is how far a **Near me** search looks at first. Visitors can change it next to the search bar.
+
 ## Search index
 
 WB Listora keeps a separate search table so searches stay fast. It updates when a listing is created, edited or deleted. To rebuild it by hand:
@@ -42,14 +48,11 @@ You can also run `wp listora reindex`. Do this after a bulk import or after bulk
 
 ## Search cache
 
-**Search results TTL** and **Facet counts TTL** are on **Listora > Settings > Advanced**, under **Cache**. They set how many minutes search results and filter counts are kept. Set either to 0 to turn that cache off.
+**Search results TTL** is on **Listora > Settings > Advanced**, under **Cache**. It sets how many minutes search results are kept, from 0 to 120. Set it to 0 to turn the cache off.
 
 ## What you cannot set
 
-These have no setting today:
-
-- A default radius for **Near Me** searches. It is fixed.
-- A switch for search suggestions. They show as visitors type.
+There is no switch for search suggestions. They show as visitors type.
 
 ## Related
 

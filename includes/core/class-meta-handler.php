@@ -338,6 +338,29 @@ class Meta_Handler {
 	}
 
 	/**
+	 * The address a viewer may see, or an empty array when it is hidden.
+	 *
+	 * The one rule for search, the map, distance and street search: a hidden
+	 * address is indexed as no address. Index with 'detail', never 'rest':
+	 * 'rest' returns every field to an editor, so a rebuild started by an
+	 * admin would put hidden addresses back.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param int    $post_id Listing ID.
+	 * @param string $context 'detail' or 'rest', see get_visible_values().
+	 * @return array<string, mixed>
+	 */
+	public static function visible_address( int $post_id, string $context = 'detail' ): array {
+		// A listing with no type has no switch, so nobody chose to hide its address.
+		$address = Listing_Type_Registry::instance()->get_for_post( $post_id )
+			? ( self::get_visible_values( $post_id, $context )['address'] ?? array() )
+			: self::get_value( $post_id, 'address', array() );
+		// Old directory data can hold a plain string.
+		return is_array( $address ) ? $address : array_filter( array( 'address' => (string) $address ) );
+	}
+
+	/**
 	 * Meta values a viewer may see: what the listing page shows.
 	 *
 	 * Drops fields switched off with "Show on listing page" (and, for the API,

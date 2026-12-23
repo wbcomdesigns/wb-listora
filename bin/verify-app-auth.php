@@ -19,8 +19,9 @@
  *      screen and nowhere else.
  *   5. `POST /auth/app-password` mints a working Basic credential for a good
  *      password and refuses a wrong one with the uniform 401.
- *   6. Reconnect replaces on EVERY door: two mints with one app_id leave one
- *      row; a hand-made row (no app_id) is never touched.
+ *   6. Reconnect replaces on OUR doors only: a marked mint leaves one row per
+ *      app_id, an unmarked (third-party) mint keeps the older row, and a
+ *      hand-made row (no app_id) is never touched.
  *
  * Listora has no ban/suspension concept (no is_banned / suspended state in
  * the permission layer), so there is no ban-gate case here.
@@ -258,7 +259,8 @@ if ( is_wp_error( $listora_user_id ) ) {
 		"status {$listora_status} code " . ( isset( $listora_body['code'] ) ? $listora_body['code'] : '-' )
 	);
 
-	// ── 6. Reconnect replaces, on EVERY door ─────────────────────────────
+	// ── 6. Reconnect replaces, on OUR doors only ─────────────────────────
+	\WBListora\Auth\App_Connect::note_own_connect( $listora_user_id, $listora_app_id );
 	WP_Application_Passwords::create_new_application_password(
 		$listora_user_id,
 		array(
@@ -276,6 +278,7 @@ if ( is_wp_error( $listora_user_id ) ) {
 	listora_auth_check( 'replace.one-row-per-install', 1 === count( $listora_rows ), count( $listora_rows ) . ' rows for one app_id' );
 
 	WP_Application_Passwords::create_new_application_password( $listora_user_id, array( 'name' => 'Hand-made' ) );
+	\WBListora\Auth\App_Connect::note_own_connect( $listora_user_id, $listora_app_id );
 	WP_Application_Passwords::create_new_application_password(
 		$listora_user_id,
 		array(
@@ -285,6 +288,17 @@ if ( is_wp_error( $listora_user_id ) ) {
 	);
 	$listora_all = WP_Application_Passwords::get_user_application_passwords( $listora_user_id );
 	listora_auth_check( 'replace.handmade-untouched', 2 === count( $listora_all ), count( $listora_all ) . ' rows total (want hand-made + one app row)' );
+
+	// A third-party app sending the same app_id from another device is not ours: both rows stay.
+	WP_Application_Passwords::create_new_application_password(
+		$listora_user_id,
+		array(
+			'name'   => 'Other app',
+			'app_id' => $listora_app_id,
+		)
+	);
+	$listora_all = WP_Application_Passwords::get_user_application_passwords( $listora_user_id );
+	listora_auth_check( 'replace.third-party-kept', 3 === count( $listora_all ), count( $listora_all ) . ' rows total (want the unmarked mint added, nothing pruned)' );
 
 	wp_delete_user( $listora_user_id );
 }

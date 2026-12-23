@@ -101,6 +101,7 @@ class Settings_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::READABLE,
 					'callback'            => array( $this, 'get_app_config' ),
 					'permission_callback' => '__return_true',
+					'listora_etag'        => true,
 				),
 			)
 		);
@@ -597,6 +598,11 @@ class Settings_Controller extends WP_REST_Controller {
 			// Credits" - a word instead of an instruction for someone whose listing
 			// is parked for credits).
 			'listing_statuses'  => $listing_statuses,
+			// The lists the two report routes check, so a client never offers a reason that is refused.
+			'report_reasons'    => array(
+				'listing' => self::options( \WBListora\Admin\Report_Metabox::reasons() ),
+				'review'  => self::options( wb_listora_get_review_report_reasons() ),
+			),
 			'default_country'   => (string) wb_listora_get_setting( 'default_country', '' ),
 			'default_city'      => (string) wb_listora_get_setting( 'default_city', '' ),
 			'moderation'        => (string) wb_listora_get_setting( 'moderation', 'manual' ),
@@ -647,14 +653,16 @@ class Settings_Controller extends WP_REST_Controller {
 			'min_app_version'   => '0.0.0',
 
 			/*
-			 * Branding for the app shell. Free has no branding settings of its
-			 * own, so it declares the shape and leaves it empty — Pro's white
-			 * label feature fills it through the filter. Free never reads Pro's
-			 * options (INV-1: no runtime dependency on Pro).
+			 * Branding for the app shell. `app_name` is the site title, which
+			 * the app's sign-in names the site by. Free has no other branding
+			 * settings, so it leaves the rest empty — Pro's white label feature
+			 * fills them through the filter. Free never reads Pro's options
+			 * (INV-1: no runtime dependency on Pro).
 			 *
 			 * Every field is optional. Clients MUST provide their own fallback.
 			 */
 			'branding'          => array(
+				'app_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
 				'accent_color' => '',
 				'logo_url'     => '',
 				'login_bg_url' => '',
@@ -711,6 +719,12 @@ class Settings_Controller extends WP_REST_Controller {
 				'string' => wp_timezone_string(),
 				'offset' => (float) get_option( 'gmt_offset' ),
 			),
+			// The shape every Wbcom app reads; `timezone` stays for older clients.
+			'time'              => array(
+				'site_timezone' => (string) get_option( 'timezone_string', '' ),
+				'gmt_offset'    => (float) get_option( 'gmt_offset', 0 ),
+				'server_utc'    => gmdate( 'Y-m-d\TH:i:s\Z' ),
+			),
 		);
 
 		/**
@@ -728,7 +742,34 @@ class Settings_Controller extends WP_REST_Controller {
 		 */
 		$data = (array) apply_filters( 'wb_listora_app_config', $data, $request );
 
+		// After the filter, so it follows what Pro and the site decided.
+		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) ) {
+			$data['disabled'] = array(
+				'code'    => defined( 'WB_LISTORA_PRO_VERSION' ) ? 'licence_inactive' : 'pro_inactive',
+				'message' => __( 'The app is not available for this site yet. You can use the website.', 'wb-listora' ),
+			);
+		}
+
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * A key => label map as a list, so JSON keeps its order.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<string,string> $map Key => label.
+	 * @return array<int,array{value:string,label:string}>
+	 */
+	private static function options( array $map ): array {
+		$options = array();
+		foreach ( $map as $value => $label ) {
+			$options[] = array(
+				'value' => (string) $value,
+				'label' => (string) $label,
+			);
+		}
+		return $options;
 	}
 
 	/**

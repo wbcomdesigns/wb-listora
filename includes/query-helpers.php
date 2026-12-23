@@ -531,6 +531,59 @@ if ( ! function_exists( 'wb_listora_sort_terms_hierarchically' ) ) {
 }
 
 /**
+ * The refusal for a category that still needs a subcategory, while the owner's "Require a
+ * subcategory" setting is on. The same on every route that writes a listing.
+ *
+ * Only subcategories the submission form would offer count: the ones the listing type allows, plus
+ * those the listing already carries. So a member is never asked for one they cannot pick. People
+ * who may edit other members' listings sort them, so they are never refused.
+ *
+ * @since 2.2.0
+ *
+ * @param int[]                             $term_ids Category term IDs about to be stored.
+ * @param \WBListora\Core\Listing_Type|null $type     The listing's type; null counts every subcategory.
+ * @param int                               $post_id  Existing listing, or 0 for a new one.
+ * @return \WP_Error|null
+ */
+function wb_listora_subcategory_error( array $term_ids, $type = null, int $post_id = 0 ): ?\WP_Error {
+	if ( ! wb_listora_get_setting( 'require_subcategory', false ) || current_user_can( 'edit_others_listora_listings' ) ) {
+		return null;
+	}
+
+	$offered = $type ? wb_listora_expand_category_ids_with_descendants( $type->get_allowed_categories() ) : null;
+	if ( $offered && $post_id ) {
+		$stored  = wp_get_object_terms( $post_id, 'listora_listing_cat', array( 'fields' => 'ids' ) );
+		$offered = array_merge( $offered, is_wp_error( $stored ) ? array() : array_map( 'intval', $stored ) );
+	}
+
+	foreach ( array_filter( $term_ids ) as $term_id ) {
+		$children = get_terms(
+			array(
+				'taxonomy'   => 'listora_listing_cat',
+				'parent'     => (int) $term_id,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
+		if ( is_wp_error( $children ) || ! $children || ( null !== $offered && ! array_intersect( $children, $offered ) ) ) {
+			continue;
+		}
+
+		return new \WP_Error(
+			'listora_subcategory_required',
+			/* translators: %s: category name, e.g. Food and Drink. */
+			sprintf( __( 'Choose a subcategory of %s.', 'wb-listora' ), wb_listora_decode_text( get_term_field( 'name', (int) $term_id, 'listora_listing_cat', 'raw' ) ) ),
+			array(
+				'status' => 400,
+				'fields' => array( 'category' ),
+			)
+		);
+	}
+
+	return null;
+}
+
+/**
  * A text cell made safe for a CSV export: a leading = + - @ tab or CR is
  * prefixed with a quote so a spreadsheet does not run it as a formula.
  * Use for text that members or visitors wrote, never for numbers.

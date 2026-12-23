@@ -1262,7 +1262,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			state.selectedType = slug;
-			state.filters = {};
+			// The old type's fields go; one member's listings stay one member's.
+			state.filters = state.filters.author ? { author: state.filters.author } : {};
 			state.currentPage = 1;
 
 			// Narrow the Features checkboxes to what this type allows. They are
@@ -1773,22 +1774,20 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				description: fd.get( 'description' ) || '',
 			};
 
-			// Notification preferences live under notification_prefs[event_key].
-			// Social links live under social_links[platform_slug]. Walk the
-			// FormData once and route each into the right sub-object.
+			// Notification preferences live under notification_prefs[event_key],
+			// social links under social_links[platform_slug].
 			const prefs = {};
 			const socials = {};
 			for ( const [ key, value ] of fd.entries() ) {
-				const prefMatch = key.match( /^notification_prefs\[([^\]]+)\]$/ );
-				if ( prefMatch ) {
-					prefs[ prefMatch[ 1 ] ] = value;
-					continue;
-				}
 				const socialMatch = key.match( /^social_links\[([^\]]+)\]$/ );
 				if ( socialMatch ) {
 					socials[ socialMatch[ 1 ] ] = value;
 				}
 			}
+			// FormData leaves out an unticked box, and the server keeps a choice that is not sent.
+			form.querySelectorAll( 'input[name^="notification_prefs["]' ).forEach( ( box ) => {
+				prefs[ box.name.slice( 'notification_prefs['.length, -1 ) ] = box.checked;
+			} );
 			payload.notification_prefs = prefs;
 			payload.social_links = socials;
 
@@ -2112,6 +2111,19 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			const btn = event && event.target ? event.target.closest( 'button' ) : null;
+
+			// Never block without asking: no dialog, no block.
+			const confirmed = !! window.listoraConfirm && await window.listoraConfirm( {
+				title: ctx.blockTitle,
+				message: ctx.blockMessage,
+				confirmLabel: listoraI18n.block,
+				cancelLabel: listoraI18n.cancel,
+				tone: 'danger',
+			} );
+			if ( ! confirmed ) {
+				return;
+			}
+
 			if ( btn ) {
 				btn.disabled = true;
 			}

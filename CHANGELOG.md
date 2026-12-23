@@ -2,6 +2,79 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.2.0] - 2026-12-23
+
+- New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.
+- New      - The API sends listing fields as text ready to show, and an ordered list of what a visitor can do.
+- New      - Favorites, related listings and automations carry the listing's price as its card shows it.
+- New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route. Needs BuddyNext 1.3.5; with an older version listings stay public.
+- New      - A reviewer sees in Notifications when the owner replies to their review.
+- New      - `/dashboard/notifications` has pages: send `page`, read `total`, `pages` and `has_more`.
+- New      - The directory can show one member's listings: `/listings/?listora_author=12`, with a "By <name>" chip that removes it.
+- New      - With BuddyNext 1.3.5, listing, review and claim updates show in the member's BuddyNext bell, with a switch for each kind, and each one names its listing so a tap can open it.
+- New      - Settings > Submissions > Require a subcategory: members must choose a subcategory when the main category has one. Off by default.
+- New      - Guests in the Listora app can message a listing: `/listings/{id}/detail` gives them the same `contact_token` the listing page prints.
+- New      - `/settings/app-config` sends the reasons a listing or review can be reported for, as `report_reasons`.
+- New      - `/listings/{id}/reviews` sends `viewer_review`, the member's own review and its status, so an app can say it is waiting for approval.
+- New      - Each review in `/listings/{id}/reviews` sends `user_voted`: whether the signed-in member already marked it helpful.
+- New      - Each review in the API sends `author_exists`, so an app offers Block only for an account that is still there.
+- New      - Saved and related listings in the API carry opening hours, the verified mark, badges and the saved state, as search results do.
+- Improve  - While the app is on, settings and the setup checklist say when the terms, community guidelines or abuse contact are empty.
+- Improve  - The setup wizard has a map: find your city and the country, city and map position fill themselves.
+- Improve  - My Dashboard shows who wrote each review on your listings; `/dashboard/reviews` returns it as `user_name`.
+- Improve  - In Leads, the listing has its own line and the phone number is easy to tap.
+- Improve  - On a private community, a member who still has to confirm their email goes from a listing to that page, not to a message about the site owner.
+- Improve  - The app map gets at most 500 marks per answer, grouped by zoom level, so it stays fast on a big directory. Every listing is still counted.
+- Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
+- Improve  - Reviews and the blocked members list load their members and photos in one go, also with Jetonomy active, so a long list no longer needs more database queries.
+- Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+- Fix      - Featured, renewal and listing charges are taken once when two requests arrive at the same moment.
+- Fix      - One broken row in a CSV or JSON import no longer brings in the rows before it again; the row is named and the import goes on.
+- Fix      - Moving from Directorist, GeoDirectory or ListingPro reports opening hours it cannot read and keeps the original, and Directorist prices come along.
+- Fix      - The uploaded file of an import that failed is removed from the site.
+- Fix      - A signed-in member who may not add listings is told so by the API (403), instead of being asked to log in.
+- Fix      - A directory whose listings share a date, as after an import, shows every listing once across the pages of My Dashboard, claims, favorites and reviews, and rebuilding the search index skips none.
+- Fix      - The Listora app's sign-in page names your site by its title, not by its address.
+- Fix      - A saved search for one member's listings no longer names a member whose name the site hides.
+- Fix      - Sorting by price, low to high, puts listings without a price last.
+- Fix      - Search suggestions no longer offer a category without listings, and offer a place whose listings are filed under the places inside it.
+- Fix      - Setup no longer leaves the map on New York when only a city or country was entered, and the checklist no longer counts New York as set up.
+- Fix      - Answering the browser's location question late no longer moves a place already picked on the map.
+- Fix      - The API no longer returns the street or exact position of an address hidden by the listing type or plan.
+- Fix      - A Position Filled switch reads "Position Filled" on cards and "Yes" on the listing page, not "1".
+- Fix      - A classified listing gets a Call button from its seller's phone number.
+- Fix      - MediaVerse's chat button no longer covers Save changes on the dashboard's Profile tab, or Submit on the one-page listing form.
+- Fix      - A year field shows 2019, not 2,019, and a number field keeps its decimals: 2.5 bathrooms no longer reads 3.
+- Fix      - On phones, MediaVerse's chat button no longer covers Save on the listing page.
+- Fix      - The unread notification count no longer changes with how many rows are asked for, and editing a published listing no longer says it was approved again.
+- Fix      - A review waiting for approval is announced to the listing owner when it is approved, not before, and a paid listing going live is announced like its email.
+- Fix      - Notifications are marked read at the right time on sites away from UTC.
+- Fix      - Changing one email choice through the API no longer switches the others off.
+- Fix      - Block on a review asks first and says where to unblock; it used to block on the first tap.
+- Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
+- Fix      - A map view across the 180 degree line (Fiji, for example) shows the listings on both sides.
+- Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+- Fix      - After sending a review that waits for approval, a member no longer reads "Be the first" beside it.
+- Fix      - The status labels in My Dashboard have enough contrast in light and dark.
+- Fix      - Category and tag names in the search API arrive as plain text, `Bar & Grill`.
+- Fix      - The last page of `/listings` no longer says there is another one, with `offset` or with `cursor`.
+- Fix      - Search filters no longer show a heading with nothing under it, such as Start Date & Time for events.
+- Fix      - Phone numbers keep their order on right-to-left sites.
+- Fix      - Installing Free and Pro with WP-CLI, one after the other, no longer leaves Pro switched off.
+- Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
+- Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
+- Security - A guest can no longer get past a closed directory. Update soon if yours is closed.
+- Security - While the directory is closed, listings also leave the Yoast and Rank Math sitemaps.
+- Security - WordPress's own media routes no longer show photos of a review that is waiting or was refused.
+- Security - A member's notifications no longer show the new title of someone else's listing that is not public.
+- Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, `object_type` and `url`, and writes its sentence as plain text in the member's language.
+- Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.
+- Dev      - `/listings/{id}/reviews` and `/dashboard/reviews` send `photos`: a small and a large address and a description for each. In `/dashboard/reviews` it was the stored text of IDs before. New filter `wb_listora_review_photos`.
+- Dev      - `wb_listora_get_author_listings_url( $user_id )` returns the directory address for one member's listings, or an empty string. `wb_listora_search_author_filter_enabled` now switches the filter off on the page as well as in REST.
+- Dev      - New action `wb_listora_prime_listings` with the listing IDs of a page, fired before search, saved, related and grid listings are built, to load data for all of them at once.
+- Dev      - `GET /dashboard/profile` sends `notification_events`: the key and name of each email a member can switch off.
+- Dev      - `wb_listora_content_walled()`, with the filters `wb_listora_require_login_for_content` and `wb_listora_content_can_access`, says whether a visitor may see the directory. `wb_listora_hold_page_url` names the page where a refused member can fix it.
+
 ## [2.1.4] - 2026-12-15
 
 - New      - Grid and card blocks can show a category badge on each card (Card badge option).

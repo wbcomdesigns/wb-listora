@@ -51,6 +51,8 @@ Filters once travelled as `?category=`, `?type=`, `?page=`, `?location=`, names 
 - **b.** Next page keeps the filter: `?listora_category=...&listora_page=2` (`templates/blocks/listing-grid/pagination.php:29-96`). A page past the end shows the last page: `?listora_page=99999` -> `currentPage == pages`.
 - **c.** Pro load-more appends the next page; `rel=next` carries only `listora_` names; REST keeps its names (`/listora/v1/search?category=`). Pro saved search stores engine names (`category`, `type`) when saved from a `listora_` URL; its Run link uses `listora_` names. Not verified live.
 
+- **d.** `?listora_author={member}`: the grid count and the map's pins are that member's only; the chip reads "By <name>". Sort, a type tab and page 2 keep it. The chip's x keeps type and sort and drops author and page. `?listora_author=abc` is the whole directory; an unknown number gives no results and "By one member". A member without a published listing also reads "By one member". With Owner Name off the chip never shows the name. A saved search keeps the author.
+
 ### 5. 2000+ rows
 - **Expect**: filter + page past last prove the clamp on a multi-page set; the large member list is covered by `dashboard-account/dashboard-tabs-paginate-every-row.md`.
 

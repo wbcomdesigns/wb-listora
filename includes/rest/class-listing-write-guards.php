@@ -54,7 +54,37 @@ class Listing_Write_Guards {
 			return $media;
 		}
 
-		return $prepared;
+		return self::check_category( $request ) ?? $prepared;
+	}
+
+	/**
+	 * The owner's "Require a subcategory" setting, as on `/submit`.
+	 *
+	 * A draft may wait. Otherwise the categories sent are checked, or the stored
+	 * ones when this write takes a draft live.
+	 *
+	 * @param \WP_REST_Request $request Incoming request.
+	 * @return \WP_Error|null
+	 */
+	private static function check_category( $request ): ?\WP_Error {
+		$post_id = (int) ( $request['id'] ?? 0 );
+		$drafts  = array( 'draft', 'auto-draft' );
+		$stored  = $post_id ? (string) get_post_status( $post_id ) : 'draft';
+		if ( in_array( (string) ( $request['status'] ?? $stored ), $drafts, true ) ) {
+			return null;
+		}
+
+		$category_ids = $request['listing-categories'];
+		if ( null === $category_ids && $post_id && in_array( $stored, $drafts, true ) ) {
+			$category_ids = wp_get_object_terms( $post_id, 'listora_listing_cat', array( 'fields' => 'ids' ) );
+		}
+
+		$registry = \WBListora\Core\Listing_Type_Registry::instance();
+		$type_ids = (array) ( $request['listing-types'] ?? array() );
+		$type     = $type_ids ? get_term( (int) reset( $type_ids ), 'listora_listing_type' ) : null;
+		$type     = $type instanceof \WP_Term ? $registry->get( $type->slug ) : ( $post_id ? $registry->get_for_post( $post_id ) : null );
+
+		return wb_listora_subcategory_error( array_map( 'intval', (array) $category_ids ), $type, $post_id );
 	}
 
 	/**

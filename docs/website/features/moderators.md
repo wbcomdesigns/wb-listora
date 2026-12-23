@@ -64,7 +64,7 @@ Since 2.1.3 only someone who may delete other members' listings can delete them,
 
 Moderators reach the Needs screen from **Listora → Moderation → Needs**. See [Needs Marketplace](needs-marketplace.md).
 
-**Round-robin assignment:** When a listing, review or claim is submitted, it is assigned to the next active moderator in the rotation. Paused moderators are skipped.
+**Round-robin assignment:** When a listing, review or claim is submitted, it is assigned to the next active moderator in the rotation. A review that is published without approval is not assigned. Paused moderators are skipped.
 
 **Moderator column in All Listings:** The **Moderator** column on **Listora → Listings** is hidden until your site has an active moderator, because until then every row would read **Unassigned**. You can show it any time from **Screen Options**.
 

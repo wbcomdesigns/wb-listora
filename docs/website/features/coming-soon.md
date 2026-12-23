@@ -1,6 +1,6 @@
 # Coming Soon Mode
 
-> **Availability:** Pro only. Requires [WB Listora Pro](../getting-started/activating-pro.md). Free sites are always publicly visible once the directory page is published.
+> **Availability:** Pro only. Requires [WB Listora Pro](../getting-started/activating-pro.md). A Free site is public once the directory page is published, unless it runs on a private BuddyNext community with BuddyNext 1.3.5 or later (see below).
 
 ## What it does
 
@@ -51,6 +51,20 @@ Change **Directory Visibility** back to **Public** and save. The directory is im
 In Coming Soon mode, visitors to a directory page (a listing URL, an archive, a taxonomy page or a page with a Listora block) see the Coming Soon page. With **Whole site** selected, they see it on every page.
 
 In Private mode, visitors are redirected to the WordPress login page. After logging in, they are sent back to the page they requested.
+
+## On a private BuddyNext community
+
+> **Needs WB Listora 2.2.0 and BuddyNext 1.3.5 or later.** With an older BuddyNext, listings stay public even when the community is private. With Pro, set Visibility Mode to Private until you update BuddyNext.
+
+When BuddyNext's **Private Community** switch is on, the directory is private too, with Free or Pro and whatever the Visibility Mode says. Visitors who are not signed in are sent to your login page and come back to the listing they asked for. Listings also leave feeds, sitemaps, site search, link previews and the API. Members see everything.
+
+To keep a public directory on a private community, add this to a small plugin or your child theme:
+
+```php
+add_filter( 'wb_listora_require_login_for_content', '__return_false', 99 );
+```
+
+If your site uses a page cache, clear it once after you turn the switch on.
 
 ## Tips
 

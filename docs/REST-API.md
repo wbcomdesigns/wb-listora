@@ -122,7 +122,7 @@ Available filters:
 |---|---|---|---|
 | GET | `/listings` | List listings (paginated, filterable) | public |
 | GET | `/listings/{id}` | Single listing | public |
-| GET | `/listings/{id}/detail` | Enriched listing (for app detail view) | public |
+| GET | `/listings/{id}/detail` | Enriched listing (for app detail view). A guest also gets `contact_token` when the contact form is on (send it as `_wpnonce` in a JSON body to `/contact-form`) and, with Pro analytics, `track_token` (send it as `analytics_nonce` to `/analytics/track`). Both live 12 to 24 hours; on a 403 load the listing again | public |
 | GET | `/listings/{id}/related` | Related listings | public |
 | DELETE | `/listings/{id}` | Soft-delete owned listing | owner |
 | POST | `/listings/{id}/feature` | Upgrade listing to Featured. 403 `listora_feature_unavailable` when Featured upgrade cost is 0 and the caller is not listing staff | owner |
@@ -203,12 +203,24 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 |---|---|---|---|
 | GET | `/dashboard/stats` | Counts + trends for the current user | logged-in |
 | GET | `/dashboard/listings` | User's listings | logged-in |
-| GET | `/dashboard/reviews` | User's reviews (written + received) | logged-in |
+| GET | `/dashboard/reviews` | User's reviews (written + received; received rows carry the reviewer's `user_name`) | logged-in |
 | GET | `/dashboard/claims` | User's claims | logged-in |
 | GET | `/dashboard/profile` | User profile payload | logged-in |
 | PUT | `/dashboard/profile` | Update profile | logged-in |
-| GET | `/dashboard/notifications` | User notifications | logged-in |
+| GET | `/dashboard/notifications` | User notifications, newest first. `page`, `per_page` (1-50); answers `notifications`, `unread_count`, `total`, `pages`, `has_more` (paging since 2.2.0) | logged-in |
 | PUT | `/dashboard/notifications/read` | Mark notifications as read | logged-in |
+
+Notification rows: `id` (stable, `{type}-{object id}`), `type`, `message`, `listing_id`, `date` (UTC),
+`read`, and `review_id` on `review_received` and `review_reply`. `unread_count` covers every unread
+event, not only the rows on the page. `PUT /dashboard/profile` takes `notification_prefs` as event =>
+boolean and changes only the events sent. `GET /dashboard/profile` lists the switches worth showing in
+`notification_events` (`key`, and `name` in the site's language); kinds the site owner turned off are left out.
+
+Review rows in `/listings/{id}/reviews` and `/dashboard/reviews` carry `photos` (since 2.2.0): a list of
+`id`, `small`, `large` and `alt`. Photos follow their review: while it waits, was refused, or its author is
+blocked, only the author and moderators get them. Pro fills the list through `wb_listora_review_photos`.
+`limits.review_photos` (`max`, `max_bytes`, `mime`) in `/settings/app-config` is
+sent only to a signed-in member who may add photos.
 
 ### Listing types
 
@@ -230,6 +242,12 @@ Query params: `keyword`, `type`, `category`, `location`, `lat`, `lng`, `radius`,
 | POST | `/settings/maps` | Verify Google Maps API key | admin |
 
 ### `contract_version` — what it promises, and what it does not
+
+`/settings/app-config`, `/listing-types`, `/search`, `/listings/{id}/detail` and `/favorites` send an
+`ETag`. Send it back as `If-None-Match` and an unchanged answer is a 304 with no body.
+
+App config carries `time` (`site_timezone`, `gmt_offset`, `server_utc`) and, when `app_enabled` is
+false, `disabled` (`code`: `pro_inactive` or `licence_inactive`, and a `message` to show).
 
 `GET /settings/app-config` returns a `contract_version` integer. It is the only
 endpoint that carries one.
@@ -309,6 +327,17 @@ which plugin release you are talking to, read `plugin_version` from
 | POST | `/coupons/validate` | Validate against a plan | logged-in |
 | POST | `/coupons/generate-code` | Suggest a random code | admin |
 
+### Push notifications (Pro, since 2.2.0)
+
+| Method | Path | Purpose | Auth |
+|---|---|---|---|
+| POST | `/me/push-tokens` | Add the member's own phone. Body `token`: an Expo push token | logged-in |
+| DELETE | `/me/push-tokens?token={token}` | Remove it, on sign-out | logged-in |
+
+`features.native_push` in the app config is true when these routes exist. A member has at most 5
+phones; a sixth removes the oldest. A phone belongs to the last member who added it. A push carries
+`type`, `id` (the listing) and `site`, and follows the member's email choice for that event.
+
 ### Badges
 
 | Method | Path | Purpose | Auth |
@@ -327,7 +356,7 @@ which plugin release you are talking to, read `plugin_version` from
 
 | Method | Path | Purpose | Auth |
 |---|---|---|---|
-| POST | `/listings/{id}/contact` | Deprecated in 2.0.0 (removed in 2.2.0): alias of `/listings/{id}/contact-form` | public (nonce) |
+| POST | `/listings/{id}/contact` | Deprecated in 2.0.0 (removed after the new Listora app is out): alias of `/listings/{id}/contact-form` | public (nonce) |
 
 ---
 

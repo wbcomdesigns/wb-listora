@@ -65,11 +65,11 @@ defined( 'ABSPATH' ) || exit;
 					<span class="listora-badge listora-badge--success" data-listora-lead-status><?php /* translators: %s: date the reply was sent. */ echo esc_html( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( (string) $lead['replied_at'] ) ) ); ?></span>
 					<?php endif; ?>
 				</div>
+				<a class="listora-dashboard__lead-listing" href="<?php echo esc_url( (string) get_permalink( $lead['listing_id'] ) ); ?>"><?php echo esc_html( $lead['listing_title'] ); ?></a>
 				<div class="listora-dashboard__lead-meta">
-					<a href="<?php echo esc_url( (string) get_permalink( $lead['listing_id'] ) ); ?>"><?php echo esc_html( $lead['listing_title'] ); ?></a>
 					<span class="listora-dashboard__lead-date"><?php echo esc_html( wb_listora_date_label( (string) $lead['created_at'], '', wb_listora_datetime_format() ) ); ?></span>
 					<?php if ( '' !== $lead['phone'] ) : ?>
-					<a class="listora-dashboard__lead-date" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ); ?>"><?php echo esc_html( $lead['phone'] ); ?></a>
+					<a class="listora-dashboard__lead-phone" dir="ltr" href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ); ?>"><?php echo esc_html( $lead['phone'] ); ?></a>
 					<?php endif; ?>
 				</div>
 				<p class="listora-dashboard__lead-message"><?php echo esc_html( $lead['message'] ); ?></p>

@@ -1,6 +1,6 @@
 # WB Listora (Free) - Capability Catalog
 
-**Generated:** 2026-09-30, corrected 2026-10-11 · **Version:** 2.0.0 · **Branch:** 2.0.0
+**Generated:** 2026-09-30, updated 2026-12-23 · **Version:** 2.2.0 · **Branch:** 2.2.0
 
 This is the plugin-owned master list of functionality, per **rule 7 of the `wbcom-mobile-app` skill**. It is the
 **spine** a mobile app's coverage matrix maps against: every row here is either claimed by an app module, explicitly
@@ -66,6 +66,9 @@ depends on another plugin, the Notes column says so.
 |---|---|---|---|---|---|
 | View a single listing (gallery carousel, sidebar, tabs) | guest, member | block `listora/listing-detail` | `GET /listings/{id}` | always-on | `blocks/listing-detail/render.php`. Public by design. Photos render as a carousel with arrows, dots and a thumbnail strip. Tags render as chips linking to a filtered directory. |
 | Fetch an enriched single listing (mobile/app shape) | guest, member | REST | `GET /listings/{id}/detail` | always-on | **Primary mobile detail route.** Includes `social_links`, RFC-3339 `created_at`/`updated_at`, one `featured_image` shape shared with `/search` and `/related`, decoded strings, and `owner: {name, url}` when Show Who Listed It is on. Journeys `integrations-api/listing-rest-contract.md`, `directory-search/search-rest-listing-row-fields.md`, `integrations-api/listing-rest-contract.md`. |
+| Do the listing's own main action (Book, Get tickets, Apply, Book appointment, Enroll) from the bar on a phone | guest, member | detail bar, app | `actions` in `GET /listings/{id}/detail`, built by `wb_listora_listing_actions()` | always-on | Since 2.2.0. Ordered list; the first one leads the bar. |
+| Browse one member's listings | guest, member | directory `?listora_author={id}` | `author` on `GET /search` | filter `wb_listora_search_author_filter_enabled` | Since 2.2.0. Address from `wb_listora_get_author_listings_url()`. |
+| Be asked to sign in first on a private site | guest | every page, block, feed, search, sitemap and API route | `Content_Wall`, `wb_listora_content_walled()` | filters `wb_listora_require_login_for_content`, `wb_listora_content_can_access` | Since 2.2.0. On with BuddyNext's Private Community, or Pro's Private / Coming Soon. Refused requests answer `listora_login_required`. |
 | Watch a listing's video | guest, member | detail tabs | `wp_oembed_get()` in `templates/blocks/listing-detail/tabs.php` | always-on | Any oEmbed provider WordPress supports. Video URL is a field on every listing type since 1.8.0. |
 | See who listed the business | guest, member | detail header | `wb_listora_get_listing_owner_name()` in `includes/helpers.php` | `owner_name` | Uses the listing's Contact Name, else the account display name; never a login or email. Filters `wb_listora_listing_owner_name` / `_owner_url`. Journey `listing-detail/listing-owner-name.md`. |
 | View a listing's social links ("Follow" card) | guest, member | template `listing-detail/sidebar.php` | `_listora_social_links` meta via `/listings/{id}/detail` | always-on | Platforms from `Field::social_link_platforms()`, filterable via `wb_listora_social_platforms`. |
@@ -135,6 +138,8 @@ Services can be switched off per listing type (Type Editor); existing services a
 | Choose features / amenities allowed for the type | member | wizard details step | `features` on `POST /submit` | `submission` | Only the type's allowlist is offered; a disallowed feature is refused with a named error (`wb_listora_refuse_disallowed_features` restores drop-and-accept). |
 | Enter social links per platform | member | wizard details step | `Field::social_link_platforms()` | `submission` | |
 | Upload a featured image (pick or drag-drop) and gallery | member | wizard media step | `POST /wp/v2/media` then `POST /submit` | `submission` | Photos attach to the listing in the Media Library; works on WooCommerce sites. Only the uploader's media can be attached. Journeys `submission/submission-featured-image-drag-drop.md`, `submission/submit-a-listing-wizard-end-to-end.md`. |
+| Have the location taken out of photos I add | member | wizard media step, app | `Core\Photo_Cleaner` on `POST /wp/v2/media` | always-on | Since 2.2.0. A photo whose location cannot be removed is refused with the reason. |
+| Choose a subcategory when the main category has one | member | wizard, app | `POST /submit` answers `listora_subcategory_required` | setting `require_subcategory` (off by default) | Since 2.2.0. |
 | Add a video URL | member | wizard media step | `POST /submit` | `submission` | Video URL is a field on every listing type. |
 | Pick a plan / pay with credits when the site charges | member | wizard plan step | `wb_listora_submission_plan_step` | `submission` | Plans and packs are Pro. Free supplies the step, the "Buy credits" path that saves the draft first, and refuses publishing a plan-less listing when the site charges credits. Journey `submission/submission-save-draft-and-resume.md`. |
 | Be blocked when my submission is spam | member | wizard | `WBListora\Anti_Spam` | `submission` | Akismet + URL-density + blacklist; fails open on Akismet outage. A bare web address is refused as a title. Journey `access-security/spam-protection-layers.md`, `submission/title-is-not-a-url.md`. |
@@ -153,8 +158,9 @@ page title. A dashboard page can be scoped to one listing type (block attribute 
 | See reviews I wrote / received | member, owner | dashboard reviews tab | `GET /dashboard/reviews` | `reviews` | |
 | Edit my public profile and email preferences | member | dashboard profile tab | `GET|PUT /dashboard/profile` | always-on | Changing the account email needs the current password and a confirmation from the new address. Journey `dashboard-account/dashboard-profile-tab.md`. |
 | See and unblock members I blocked | member | dashboard profile tab | `GET /me/blocks`, `DELETE /me/blocks/{user_id}` | always-on | Journey `dashboard-account/dashboard-profile-tab.md`. |
-| Read my notifications + unread count | member | REST only (app) | `GET /dashboard/notifications` | always-on | No web tab renders this feed today; the web dashboard exposes email preferences on the Profile tab instead. |
+| Read my notifications + unread count | member | REST only (app) | `GET /dashboard/notifications` (paged since 2.2.0) | always-on | No web tab renders this feed today; the web dashboard exposes email preferences on the Profile tab instead. |
 | Mark notifications read | member | REST only (app) | `PUT /dashboard/notifications/read` | always-on | |
+| See listing, review and claim updates in my BuddyNext bell, with a switch for each kind | member | BuddyNext bell | `Workflow\Suite_Notifications` | BuddyNext 1.3.5 or later | Since 2.2.0. Beside Listora's own feed and emails. |
 | See my credit balance | member | dashboard credits tab | `libs/wbcom-credits-sdk` | always-on when a purchase path exists | Shown only when the site has a configured purchase path (`wb_listora_should_show_member_credits()`). Balance is in credits, not ledger units. Gateway and ledger-reason labels are translatable and filterable (`wb_listora_credit_gateway_labels`, `wb_listora_credit_reason_label`). Selling packs is Pro. |
 | Use the dashboard on mobile (2-col -> stacked) | member | dashboard | CSS | always-on | Journey `dashboard-account/dashboard-layout-and-navigation.md`, `theme-presentation/sm-button-tap-target.md`. |
 

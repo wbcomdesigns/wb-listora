@@ -77,12 +77,15 @@ class Search_Indexer implements Search_Indexer_Interface {
 		add_action( 'before_delete_post', array( $this, 'mark_deleting' ), 1, 1 );
 		add_action( 'deleted_post', array( $this, 'unmark_deleting' ), 10, 1 );
 
+		// The index follows the "Show on listing page" switch, so a type save that flips it needs a rebuild.
+		add_filter( 'update_term_metadata', array( $this, 'on_field_groups_update' ), 10, 4 );
+
 		// Background reindex chain — kicked off by Migrator on upgrades.
 		add_action( self::REINDEX_CRON_HOOK, array( $this, 'process_scheduled_reindex' ) );
 	}
 
 	/**
-	 * Reindex a listing when its featured flag or featured-until date changes.
+	 * Reindex a listing when its featured flag, featured-until date or plan changes.
 	 *
 	 * @since 2.0.0
 	 *
@@ -93,7 +96,7 @@ class Search_Indexer implements Search_Indexer_Interface {
 	 */
 	public function on_featured_meta_changed( $meta_id, $object_id, $meta_key ): void {
 		$object_id = (int) $object_id;
-		if ( ! in_array( $meta_key, array( \WBListora\Core\Featured::META_IS_FEATURED, \WBListora\Core\Featured::META_FEATURED_UNTIL, '_listora_is_claimed', '_listora_is_verified' ), true )
+		if ( ! in_array( $meta_key, array( \WBListora\Core\Featured::META_IS_FEATURED, \WBListora\Core\Featured::META_FEATURED_UNTIL, '_listora_is_claimed', '_listora_is_verified', '_listora_plan_id' ), true )
 			|| isset( $this->deleting[ $object_id ] )
 			|| 'listora_listing' !== get_post_type( $object_id )
 			|| 'trash' === get_post_status( $object_id ) ) {
@@ -130,15 +133,58 @@ class Search_Indexer implements Search_Indexer_Interface {
 	}
 
 	/**
+	 * Rebuild the index when a type save hides or shows the address.
+	 *
+	 * Runs before the write, while the old field groups can still be read.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param mixed  $check      Short-circuit value, returned unchanged.
+	 * @param int    $term_id    Listing type term ID.
+	 * @param string $meta_key   Meta key.
+	 * @param mixed  $meta_value New value.
+	 * @return mixed
+	 */
+	public function on_field_groups_update( $check, $term_id, $meta_key, $meta_value ) {
+		if ( '_listora_field_groups' === $meta_key ) {
+			$old = get_term_meta( (int) $term_id, $meta_key, true );
+			// A new type has no field groups, and no listings to rebuild.
+			if ( is_array( $old ) && self::address_shown( $old ) !== self::address_shown( $meta_value ) ) {
+				self::schedule_full_reindex();
+			}
+		}
+		return $check;
+	}
+
+	/**
+	 * Whether a type's field groups show the address on the listing page.
+	 *
+	 * @param mixed $groups Field groups.
+	 * @return bool
+	 */
+	public static function address_shown( $groups ): bool {
+		foreach ( is_array( $groups ) ? $groups : array() as $group ) {
+			foreach ( (array) ( $group['fields'] ?? array() ) as $field ) {
+				if ( 'address' === ( $field['key'] ?? '' ) ) {
+					return (bool) ( $field['show_in_detail'] ?? true );
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Kick off a background full reindex.
 	 *
-	 * Called from migrations whenever the indexer's output schema changes
-	 * (a new field added to meta_text, a new taxonomy indexed, etc.). Resets
-	 * the offset cursor and schedules the first cron tick — subsequent ticks
-	 * re-schedule themselves until every listing has been re-indexed.
+	 * Called when the indexer's output changes for listings nobody edited: a
+	 * migration, or an address switch. Starts the cursor again and schedules
+	 * the first tick; ticks re-schedule themselves until every listing is done.
+	 *
+	 * The cursor is "offset:run". A new run ID tells a tick already in progress
+	 * that it must not move the cursor past listings the new run has to redo.
 	 */
 	public static function schedule_full_reindex(): void {
-		delete_option( 'wb_listora_reindex_offset' );
+		update_option( 'wb_listora_reindex_offset', '0:' . wp_generate_uuid4(), false );
 		\WBListora\Workflow\Cron_Scheduler::schedule_single( self::REINDEX_CRON_HOOK, array(), 30 );
 	}
 
@@ -150,14 +196,22 @@ class Search_Indexer implements Search_Indexer_Interface {
 	 * last successfully processed batch instead of restarting at zero.
 	 */
 	public function process_scheduled_reindex(): void {
-		$offset = (int) get_option( 'wb_listora_reindex_offset', 0 );
+		$cursor = (string) get_option( 'wb_listora_reindex_offset', '0' );
+		$offset = (int) $cursor;
 
 		$processed = $this->reindex_chunk( $offset, self::REINDEX_CHUNK_SIZE );
 
-		if ( $processed >= self::REINDEX_CHUNK_SIZE ) {
+		// Another request may have started a new run meanwhile; its cursor wins.
+		wp_cache_delete( 'wb_listora_reindex_offset', 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+		$restarted = (string) get_option( 'wb_listora_reindex_offset', '0' ) !== $cursor;
+
+		if ( $restarted || $processed >= self::REINDEX_CHUNK_SIZE ) {
 			// Likely more listings remain: advance the cursor and queue the
 			// next tick (Action Scheduler first, so it also runs where WP-Cron is off).
-			update_option( 'wb_listora_reindex_offset', $offset + $processed, false );
+			if ( ! $restarted ) {
+				update_option( 'wb_listora_reindex_offset', ( $offset + $processed ) . strstr( $cursor, ':' ), false );
+			}
 			\WBListora\Workflow\Cron_Scheduler::schedule_single( self::REINDEX_CRON_HOOK, array(), 60 );
 			return;
 		}
@@ -305,6 +359,9 @@ class Search_Indexer implements Search_Indexer_Interface {
 		$meta_parts = array();
 		if ( $type ) {
 			foreach ( $type->get_searchable_fields() as $field ) {
+				if ( 'address' === $field->get_key() ) {
+					continue; // Added below, and only when visitors may see it.
+				}
 				$value = \WBListora\Core\Meta_Handler::get_value( $post_id, $field->get_key() );
 				if ( is_array( $value ) ) {
 					$meta_parts[] = implode( ' ', $value );
@@ -342,17 +399,17 @@ class Search_Indexer implements Search_Indexer_Interface {
 		}
 
 		// Location data.
-		$addr    = \WBListora\Core\Meta_Handler::get_value( $post_id, 'address', array() );
-		$lat     = is_array( $addr ) ? (float) ( $addr['lat'] ?? 0 ) : 0;
-		$lng     = is_array( $addr ) ? (float) ( $addr['lng'] ?? 0 ) : 0;
-		$city    = is_array( $addr ) ? ( $addr['city'] ?? '' ) : '';
-		$country = is_array( $addr ) ? ( $addr['country'] ?? '' ) : '';
+		$addr    = \WBListora\Core\Meta_Handler::visible_address( (int) $post_id );
+		$lat     = (float) ( $addr['lat'] ?? 0 );
+		$lng     = (float) ( $addr['lng'] ?? 0 );
+		$city    = $addr['city'] ?? '';
+		$country = $addr['country'] ?? '';
 
 		// Index human-readable address fragments (city, region, country, full
 		// address line) so queries like "Italian Manhattan" or "hotel paris"
 		// match the right listings even though those tokens live in a meta
 		// array, not the post content.
-		if ( is_array( $addr ) ) {
+		if ( $addr ) {
 			$addr_text = trim(
 				implode(
 					' ',
@@ -516,9 +573,9 @@ class Search_Indexer implements Search_Indexer_Interface {
 		global $wpdb;
 
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
-		$addr   = \WBListora\Core\Meta_Handler::get_value( $post_id, 'address', array() );
+		$addr   = \WBListora\Core\Meta_Handler::visible_address( (int) $post_id );
 
-		if ( ! is_array( $addr ) || ! wb_listora_has_place( $addr['lat'] ?? null, $addr['lng'] ?? null ) ) {
+		if ( ! wb_listora_has_place( $addr['lat'] ?? null, $addr['lng'] ?? null ) ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
 			$wpdb->delete( "{$prefix}geo", array( 'listing_id' => $post_id ) );
 			return;
@@ -929,6 +986,9 @@ class Search_Indexer implements Search_Indexer_Interface {
 			'post_status'    => 'any',
 			'posts_per_page' => $args['batch_size'],
 			'paged'          => 1,
+			// Not the date: imported listings share one, and a tie can skip rows between batches.
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
 			'fields'         => 'ids',
 		);
 

@@ -25,11 +25,11 @@ Renders a command-palette-style search bar. Visitors type a keyword and see auto
 
 ### Listing Grid
 
-Displays listing cards in a responsive grid. Visitors can switch between **Grid view** (1-4 columns) and **List view** (horizontal cards). A toolbar shows the result count, a view toggle, and a sort dropdown. Pagination uses numbered pages with prev/next links. Skeleton placeholders show during loading.
+Displays listing cards in a responsive grid. Visitors can switch between **Grid view** (1-6 columns) and **List view** (horizontal cards). A toolbar shows the result count, a view toggle, and a sort dropdown. Pagination uses numbered pages with prev/next links. Skeleton placeholders show during loading.
 
 When nothing matches, the grid says so. It invites visitors to **Add a listing** only while listing submission is on and they are allowed to submit. A grid limited to one listing type says that type has no listings yet.
 
-**Block settings:** Default columns (1-4), items per page, default sort, pre-filter by listing type.
+**Block settings:** Columns (1-6), items per page, default view (grid or list), pre-filter by listing type. The default sort is set on the **Listing Search** block.
 
 ### Listing Detail
 
@@ -39,7 +39,7 @@ Used automatically on single listing pages - you don't need to add this block ma
 
 Since 1.2.0, listings with a business hours field display an **Open now** or **Closed** status badge next to the hours on the detail page. The badge is timezone-aware and handles overnight shifts (e.g., a venue open from 10 PM to 2 AM).
 
-**Actions at the top of the listing page:** **Contact owner** is the main button, shown when the contact form is available to the visitor. Next to it are **Directions** (when the listing has a map position), **Save** and **Share**. **More** holds the occasional ones: **Claim**, **Report** and, with Pro comparison on, **Add to Compare**. Each appears only when it applies, so an owner is not offered Claim or Report on their own listing. On phones, a listing with a phone number or website also gets a bar with **Call**, **Visit** and **Save**.
+**Actions at the top of the listing page:** **Contact owner** is the main button, shown when the contact form is available to the visitor. Next to it are **Directions** (when the listing has a map position), **Save** and **Share**. **More** holds the occasional ones: **Claim**, **Report** and, with Pro comparison on, **Add to Compare**. Each appears only when it applies, so an owner is not offered Claim or Report on their own listing. On phones, a listing also gets a bar with **Save** and the first two things a visitor can do: the listing type's own action (**Book**, **Get tickets**, **Apply**, **Book appointment** or **Enroll**, when its link is filled in), then **Call**, then **Website**. **Apply** goes away when the job is filled or its deadline has passed, and **Get tickets** when the event is over.
 
 ### Listing Reviews
 

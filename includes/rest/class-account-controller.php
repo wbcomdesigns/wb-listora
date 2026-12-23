@@ -176,7 +176,7 @@ class Account_Controller extends WP_REST_Controller {
 
 		if ( $ids ) {
 			// One primed query for the page rather than one per row.
-			cache_users( $ids );
+			wb_listora_prime_members( $ids );
 		}
 
 		$items = array();

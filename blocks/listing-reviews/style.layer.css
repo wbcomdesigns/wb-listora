@@ -302,8 +302,10 @@
 }
 
 .listora-reviews__helpful-btn,
-.listora-reviews__report-btn {
+.listora-reviews__report-btn,
+.listora-reviews__block-btn {
 	all: unset;
+	padding: 0.4rem 0.75rem;
 	cursor: pointer;
 	display: inline-flex;
 	align-items: center;

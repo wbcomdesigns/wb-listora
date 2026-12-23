@@ -105,6 +105,21 @@
             "id": "hook-consumed-never-fired:wb_listora_weekly_summary_batch",
             "reason": "Async batch: Weekly_Summary::run() queues it with Cron_Scheduler::enqueue_async( self::BATCH_HOOK, ... ); Action Scheduler fires it.",
             "severity": "error"
+        },
+        {
+            "id": "hook-consumed-never-fired:wb_listora_community_notification_types",
+            "reason": "Fired by BuddyNext 1.3.5 and later, outside the pair scan: ModuleWiring::wire() applies '{prefix}_community_notification_types' for each adopted plugin. Without BuddyNext the callback does nothing, as intended.",
+            "severity": "error"
+        },
+        {
+            "id": "hook-consumed-never-fired:wb_listora_community_notification_visible",
+            "reason": "Fired by BuddyNext 1.3.5 and later, outside the pair scan: ModuleWiring::wire() applies '{prefix}_community_notification_visible' for each adopted plugin. Without BuddyNext the callback does nothing, as intended.",
+            "severity": "error"
+        },
+        {
+            "id": "hook-consumed-never-fired:wb_listora_pro_send_push",
+            "reason": "Queued by Cron_Scheduler::enqueue_async( self::HOOK ) in Push::queue(); the name comes from a class constant, which the scan cannot follow.",
+            "severity": "error"
         }
     ]
 }

@@ -105,7 +105,12 @@ class App_Credentials {
 			);
 		}
 
+		// The password field takes the account password only, as wp-login.php does. On a REST
+		// request core would also accept an application password here, so a leaked, revocable
+		// app credential could be exchanged for a fresh one that outlives its revoke.
+		add_filter( 'application_password_is_api_request', '__return_false', PHP_INT_MAX );
 		$user = wp_authenticate( $username, $password );
+		remove_filter( 'application_password_is_api_request', '__return_false', PHP_INT_MAX );
 
 		if ( is_wp_error( $user ) ) {
 			return self::translate_auth_error( $user );
@@ -132,9 +137,9 @@ class App_Credentials {
 			);
 		}
 
-		// No pre-prune needed: App_Connect::forget_older_installs() runs on
-		// core's wp_create_application_password action and replaces older rows
-		// for this app_id, whichever door minted the new one.
+		// This door is ours, so the mint replaces the install's older rows:
+		// App_Connect::forget_older_installs() acts only on a marked mint.
+		App_Connect::note_own_connect( (int) $user->ID, (string) $app_id );
 		$created = \WP_Application_Passwords::create_new_application_password(
 			$user->ID,
 			array(

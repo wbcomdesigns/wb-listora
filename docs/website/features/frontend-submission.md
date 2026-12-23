@@ -27,6 +27,7 @@ The **Listing Submission** block gives registered users a multi-step form to add
 - **Edit approval** - require re-approval when a listing is edited.
 - **Allowed types** - restrict which listing types accept submissions.
 - **Image limits** - maximum number of gallery images per listing.
+- **Require a subcategory** (since 2.2.0) - members choose a subcategory when the main category has one. See [Submission Settings](../settings/submission-settings.md).
 - **Expiration** - days until a listing expires (0 = never).
 - **Submission form style** (since 1.2.0) - choose **Step-by-step wizard** or **Single page form** site-wide. The block's Layout Mode attribute overrides this per instance. See [Submission Settings](../settings/submission-settings.md) for details.
 

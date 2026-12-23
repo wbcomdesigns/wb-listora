@@ -254,6 +254,7 @@ final class Charge {
 		$result = wb_listora_with_credits_lock(
 			$user_id,
 			static function () use ( $post_id, $user_id ) {
+				clean_post_cache( $post_id ); // Another request may have charged it while we waited for the lock.
 				$cost = wb_listora_listing_submission_cost( $post_id );
 				if ( $cost <= 0 ) {
 					return true;

@@ -233,7 +233,7 @@ class Leads_Page {
 		$when = wb_listora_date_label( (string) $lead['created_at'], '', wb_listora_datetime_format() );
 		$from = '<span class="listora-row-title">' . esc_html( $lead['name'] ) . '</span><br><a href="' . esc_url( 'mailto:' . $lead['email'] ) . '">' . esc_html( $lead['email'] ) . '</a>';
 		if ( '' !== $lead['phone'] ) {
-			$from .= '<br><span class="listora-muted">' . esc_html( $lead['phone'] ) . '</span>';
+			$from .= '<br><bdi dir="ltr" class="listora-muted">' . esc_html( $lead['phone'] ) . '</bdi>';
 		}
 		$edit = get_edit_post_link( $lead['listing_id'] );
 
@@ -302,7 +302,7 @@ class Leads_Page {
 		$listing = $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( $lead['listing_title'] ) . '</a>' : esc_html( $lead['listing_title'] );
 		$rows    = array(
 			__( 'Email', 'wb-listora' )    => '<a href="' . esc_url( 'mailto:' . $lead['email'] ) . '">' . esc_html( $lead['email'] ) . '</a>',
-			__( 'Phone', 'wb-listora' )    => '' !== $lead['phone'] ? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ) . '">' . esc_html( $lead['phone'] ) . '</a>' : '',
+			__( 'Phone', 'wb-listora' )    => '' !== $lead['phone'] ? '<a href="' . esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $lead['phone'] ) ) . '"><bdi dir="ltr">' . esc_html( $lead['phone'] ) . '</bdi></a>' : '',
 			__( 'Listing', 'wb-listora' )  => $listing,
 			__( 'Received', 'wb-listora' ) => esc_html( $when ),
 			__( 'Status', 'wb-listora' )   => self::status_badge( $lead ),

@@ -226,7 +226,7 @@ class Claims_Model {
 		$sql = "SELECT c.*, p.post_title as listing_title, u.display_name as user_name, u.user_email
 			FROM {$table} c{$joins}
 			WHERE {$clause['where']}
-			ORDER BY c.created_at {$order}
+			ORDER BY c.created_at {$order}, c.id {$order}
 			LIMIT %d OFFSET %d";
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
@@ -324,7 +324,7 @@ class Claims_Model {
 				"SELECT c.id, c.listing_id, c.user_id, c.status, c.created_at, p.post_title AS listing_title
 				FROM {$table} c LEFT JOIN {$wpdb->posts} p ON p.ID = c.listing_id
 				WHERE c.user_id IN ({$placeholders})
-				ORDER BY c.created_at DESC
+				ORDER BY c.created_at DESC, c.id DESC
 				LIMIT %d",
 				...$params
 			),

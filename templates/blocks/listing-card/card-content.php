@@ -135,7 +135,8 @@ do_action( 'wb_listora_before_card_content', $view_data );
 					<span class="listora-sr-only"><?php echo esc_html( $field_data['aria_label'] ); ?></span>
 					<span aria-hidden="true"><?php echo esc_html( $value ); ?></span>
 				<?php else : ?>
-					<?php echo esc_html( $value ); ?>
+					<?php // Digits alone, such as a phone number, change order on a right-to-left page. ?>
+					<bdi<?php echo preg_match( '/\p{L}/u', $value ) ? '' : ' dir="ltr"'; ?>><?php echo esc_html( $value ); ?></bdi>
 				<?php endif; ?>
 			</span>
 			<?php

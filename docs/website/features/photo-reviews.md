@@ -45,10 +45,12 @@ Photo reviews are enabled automatically with WB Listora Pro. No toggle required.
 
 - Encourage photo reviews by mentioning them in your directory's onboarding emails to business owners and submitters.
 - If you have moderation enabled, review photo submissions regularly - photos need the same moderation attention as text.
-- Image file size: remind reviewers to upload reasonably sized images (under 5MB each) to keep upload times short. You can enforce this via server-side PHP settings.
+- Image file size: remind reviewers to upload reasonably sized images (under 5MB each) to keep upload times short. You can enforce a limit in your PHP settings.
 - Photos are stored as WordPress attachments carrying the `_listora_member_media` meta, so the Media Library, media pickers and `GET /wp/v2/media` leave them out. They are included in the review REST response.
 
-A review accepts up to 5 photos, and any photo over 5 MB is skipped. Both limits are fixed in the plugin and have no setting.
+A review accepts up to 5 photos, each up to your server's upload limit. Neither has a setting. A photo that cannot be saved is named with the reason, and the others are kept.
+
+**Location is removed.** Phones write the place a photo was taken into the file. Listora takes that out before the photo is stored, along with the camera details. The picture and its quality stay the same. Photos uploaded before version 2.2.0 are not changed.
 
 ## Common issues
 

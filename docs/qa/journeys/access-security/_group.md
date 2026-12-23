@@ -2,7 +2,7 @@
 group: access-security
 plugin: wb-listora
 scope: Who may do what: capability map, member suspension, rate limits, spam layers, REST nonce gate, block-attribute and search-SQL trust boundaries
-journeys: 8
+journeys: 10
 site_profile: required
 ---
 # Access and security: what an agent checks here

@@ -221,6 +221,13 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			$filter_options = $filter['options'];
 			$filter_value   = $filter['value'] ?? '';
 			$filter_values  = array_map( 'strval', (array) $filter_value );
+			// A type without a control below, or a choice without choices, would be a heading with nothing under it.
+			$has_control = in_array( $filter_type, array( 'select', 'radio', 'multiselect' ), true )
+				? ! empty( $filter_options )
+				: in_array( $filter_type, array( 'checkbox', 'business_hours', 'number', 'price' ), true );
+			if ( ! $has_control ) {
+				continue;
+			}
 			?>
 			<div class="listora-search__filter-group">
 				<span class="listora-search__filter-label" id="<?php echo esc_attr( $id_prefix . 'filter-' . $filter_key . '-label' ); ?>">

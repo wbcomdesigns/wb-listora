@@ -36,7 +36,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 		<p style="margin:0 0 1.5rem;font-size:0.9rem;color:<?php echo esc_attr( $colors['text_muted'] ); ?>;line-height:1.6;">
 			<?php esc_html_e( 'Email:', 'wb-listora' ); ?> <a href="mailto:<?php echo esc_attr( $sender_email ); ?>" style="color:<?php echo esc_attr( $colors['primary'] ); ?>;"><?php echo esc_html( $sender_email ); ?></a>
 			<?php if ( '' !== (string) $sender_phone ) : ?>
-				<br><?php esc_html_e( 'Phone:', 'wb-listora' ); ?> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', (string) $sender_phone ) ); ?>" style="color:<?php echo esc_attr( $colors['primary'] ); ?>;"><?php echo esc_html( $sender_phone ); ?></a>
+				<br><?php esc_html_e( 'Phone:', 'wb-listora' ); ?> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', (string) $sender_phone ) ); ?>" style="color:<?php echo esc_attr( $colors['primary'] ); ?>;"><bdi dir="ltr"><?php echo esc_html( $sender_phone ); ?></bdi></a>
 			<?php endif; ?>
 		</p>
 		<p style="margin:0;">

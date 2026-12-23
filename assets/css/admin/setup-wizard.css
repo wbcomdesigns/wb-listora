@@ -255,6 +255,10 @@
 
 /* ── Location step: coordinate pair ── */
 
+.listora-wizard__map {
+	margin-block-end: 1.25rem;
+}
+
 .listora-wizard__field--coords {
 	display: flex;
 	gap: 1rem;

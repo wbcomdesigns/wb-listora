@@ -239,7 +239,9 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 	 */
 	$listora_blocked = array();
 	if ( class_exists( '\WBListora\Core\Member_Blocks' ) ) {
-		foreach ( \WBListora\Core\Member_Blocks::blocked_by( get_current_user_id() ) as $listora_blocked_id ) {
+		$listora_blocked_ids = \WBListora\Core\Member_Blocks::blocked_by( get_current_user_id() );
+		wb_listora_prime_members( $listora_blocked_ids );
+		foreach ( $listora_blocked_ids as $listora_blocked_id ) {
 			$listora_blocked_user = get_user_by( 'id', $listora_blocked_id );
 			if ( ! $listora_blocked_user ) {
 				// Deleted since the block was made; the deleted_user hook purges

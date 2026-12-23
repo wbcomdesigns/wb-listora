@@ -103,6 +103,7 @@ if ( $recent_reviews ) :
 		<div class="listora-dashboard__review-row">
 			<div class="listora-dashboard__review-header">
 				<div class="listora-dashboard__review-meta">
+					<strong class="listora-dashboard__review-author"><?php echo esc_html( $review['user_name'] ); ?></strong>
 					<?php wb_listora_render_stars( (int) $review['overall_rating'] ); ?>
 					<span class="listora-dashboard__review-listing">
 						<a class="listora-dashboard__review-listing-link" href="<?php echo esc_url( get_permalink( (int) $review['listing_id'] ) ); ?>"><?php echo esc_html( $review['listing_title'] ); ?></a>

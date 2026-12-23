@@ -37,7 +37,14 @@ class Payload {
 
 		$cards = wb_listora_get_listing_cards( array( $listing_id ) );
 
-		return isset( $cards[ $listing_id ] ) ? $cards[ $listing_id ] : null;
+		if ( ! isset( $cards[ $listing_id ] ) ) {
+			return null;
+		}
+
+		// The receiver is the site owner's own, so a place hidden from visitors stays here.
+		$cards[ $listing_id ]['location'] = wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) );
+
+		return $cards[ $listing_id ];
 	}
 
 	/**

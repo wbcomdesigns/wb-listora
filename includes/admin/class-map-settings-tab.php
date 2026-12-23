@@ -23,6 +23,26 @@ class Map_Settings_Tab {
 	const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 	/**
+	 * The map start the owner chose, or null while it is still the shipped one.
+	 *
+	 * Activation stores every default, so a stored value alone does not mean a choice.
+	 *
+	 * @return array{lat: float, lng: float}|null
+	 */
+	public static function chosen_center(): ?array {
+		$d   = wb_listora_get_default_settings();
+		$lat = (float) wb_listora_get_setting( 'map_default_lat', $d['map_default_lat'] );
+		$lng = (float) wb_listora_get_setting( 'map_default_lng', $d['map_default_lng'] );
+		if ( $lat === $d['map_default_lat'] && $lng === $d['map_default_lng'] ) {
+			return null;
+		}
+		return array(
+			'lat' => $lat,
+			'lng' => $lng,
+		);
+	}
+
+	/**
 	 * Render the Maps tab.
 	 */
 	public static function render(): void {

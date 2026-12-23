@@ -312,7 +312,7 @@ class Reviews_Controller extends WP_REST_Controller {
 				$wpdb->prepare(
 					"SELECT r.* FROM {$prefix}reviews r
 				WHERE r.listing_id = %d AND r.status = 'approved'{$block_sql}
-				ORDER BY {$order_by} LIMIT %d OFFSET %d",
+				ORDER BY {$order_by}, r.id DESC LIMIT %d OFFSET %d",
 					array_merge( array( $listing_id ), $block_args, array( $per_page, $offset ) )
 				),
 				ARRAY_A
@@ -323,20 +323,8 @@ class Reviews_Controller extends WP_REST_Controller {
 		// The same public figures the listing page, cards and schema show.
 		$summary = \WBListora\Core\Listing_Data::get_review_distribution( $listing_id );
 
-		// Batch-load all review authors in a single query (avoids N+1 get_user_by calls).
-		$user_ids  = array_unique( array_filter( array_column( $rows, 'user_id' ) ) );
-		$users_map = array();
-		if ( ! empty( $user_ids ) ) {
-			$users = get_users(
-				array(
-					'include' => array_map( 'intval', $user_ids ),
-					'fields'  => array( 'ID', 'display_name', 'user_email' ),
-				)
-			);
-			foreach ( $users as $u ) {
-				$users_map[ (int) $u->ID ] = $u;
-			}
-		}
+		// One read for every author on the page: name, picture and profile link then find them in the cache.
+		wb_listora_prime_members( array_column( $rows, 'user_id' ) );
 
 		// Format reviews. `false` (not `null`) is passed for a row whose author
 		// isn't in the batch map — `null` means "not provided, go resolve it
@@ -344,11 +332,16 @@ class Reviews_Controller extends WP_REST_Controller {
 		// checked, no match" would trigger a per-row get_userdata() call for
 		// every former-member review, reintroducing the N+1 this batch fetch
 		// exists to avoid.
+		$photos  = \WBListora\Core\Reviews_Model::photos( $rows );
+		$voted   = \WBListora\Core\Listing_Data::voted_review_ids( array_column( $rows, 'id' ) );
 		$reviews = array_map(
-			function ( $row ) use ( $users_map, $request ) {
-				$row_user_id = (int) $row['user_id'];
-				$user        = array_key_exists( $row_user_id, $users_map ) ? $users_map[ $row_user_id ] : false;
-				return self::format_review_row( $row, $request, $user );
+			function ( $row ) use ( $request, $photos, $voted ) {
+				$user = wp_cache_get( (int) $row['user_id'], 'users' ) ? get_userdata( (int) $row['user_id'] ) : false;
+				return array(
+					'photos'     => $photos[ (int) $row['id'] ] ?? array(),
+					// The viewer marked it helpful. List only: a webhook has no viewer.
+					'user_voted' => isset( $voted[ (int) $row['id'] ] ),
+				) + self::format_review_row( $row, $request, $user );
 			},
 			$rows
 		);
@@ -365,19 +358,21 @@ class Reviews_Controller extends WP_REST_Controller {
 
 		$response = new WP_REST_Response(
 			array(
-				'reviews'     => $reviews,
-				'summary'     => array(
+				'reviews'       => $reviews,
+				'summary'       => array(
 					'average'      => $summary['avg'],
 					'total'        => $summary['total'],
 					'distribution' => $summary['dist'],
 				),
-				'total'       => $total,
-				'pages'       => (int) ceil( $total / $per_page ),
-				'has_more'    => $has_more,
+				'total'         => $total,
+				'pages'         => (int) ceil( $total / $per_page ),
+				'has_more'      => $has_more,
 				// Cursor surfaced on every response so clients can switch
 				// modes without a separate first-page call.
-				'cursor'      => $cursor_active ? $cursor : null,
-				'next_cursor' => $next_cursor,
+				'cursor'        => $cursor_active ? $cursor : null,
+				'next_cursor'   => $next_cursor,
+				// The viewer's own review in any status: with one, the site refuses another.
+				'viewer_review' => \WBListora\Core\Listing_Data::get_user_review( $listing_id, get_current_user_id() ),
 			),
 			200
 		);
@@ -415,6 +410,8 @@ class Reviews_Controller extends WP_REST_Controller {
 			'id'               => (int) $row['id'],
 			'listing_id'       => (int) $row['listing_id'],
 			'user_id'          => $row_user_id,
+			// False for a deleted or erased account: it cannot be blocked. An empty picture does not say so.
+			'author_exists'    => (bool) $user,
 			'user_name'        => wb_listora_review_author_name( $row_user_id ),
 			'user_avatar'      => $user ? get_avatar_url( $row_user_id, array( 'size' => 48 ) ) : '',
 			'user_profile_url' => $user_profile_url,
@@ -430,19 +427,18 @@ class Reviews_Controller extends WP_REST_Controller {
 		/**
 		 * Filters a single review in the REST response list.
 		 *
-		 * `$request` is `null` when this fires from the automation trigger
-		 * payload builder ({@see \WBListora\Automation\Payload::review()})
-		 * rather than an actual REST request — there is no request to pass.
-		 * A listener calling `$request->get_param()` unconditionally will
-		 * fatal in that path; guard with `$request instanceof WP_REST_Request`
-		 * first.
+		 * `$request` is `null` when the automation payload builder fires this
+		 * ({@see \WBListora\Automation\Payload::review()}): check
+		 * `$request instanceof WP_REST_Request` before using it.
 		 *
 		 * @param array                $review_data Review data.
 		 * @param int                  $review_id   Review ID.
 		 * @param WP_REST_Request|null $request     REST request, or null when
 		 *                                          fired outside a REST request.
+		 * @param array                $row         The stored review, so a listener need not read it
+		 *                                          again. Missing after a create or an update.
 		 */
-		return apply_filters( 'wb_listora_rest_prepare_review', $review_data, (int) $row['id'], $request );
+		return apply_filters( 'wb_listora_rest_prepare_review', $review_data, (int) $row['id'], $request, $row );
 	}
 
 	/**
@@ -687,10 +683,23 @@ class Reviews_Controller extends WP_REST_Controller {
 			return $check;
 		}
 
-		$content_changed = $request->has_param( 'overall_rating' ) || $request->has_param( 'title' ) || $request->has_param( 'content' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$stored = (array) $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT overall_rating, title, content, status FROM {$prefix}reviews WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$review_id
+			),
+			ARRAY_A
+		);
+
+		// Apps send every field on save, so only a value that differs from the stored one is an edit.
+		$changed = array();
+		foreach ( array( 'overall_rating', 'title', 'content' ) as $field ) {
+			$changed[ $field ] = $request->has_param( $field ) && (string) $request->get_param( $field ) !== (string) ( $stored[ $field ] ?? '' );
+		}
 
 		// An edit is new text: the same spam check as a new review.
-		if ( $request->has_param( 'title' ) || $request->has_param( 'content' ) ) {
+		if ( $changed['title'] || $changed['content'] ) {
 			$spam = \WBListora\Anti_Spam::check_member_text( 'review', (string) $request->get_param( 'title' ), (string) $request->get_param( 'content' ) );
 			if ( is_wp_error( $spam ) ) {
 				return $spam;
@@ -699,13 +708,13 @@ class Reviews_Controller extends WP_REST_Controller {
 
 		$data = array( 'updated_at' => current_time( 'mysql', true ) );
 
-		if ( $request->has_param( 'overall_rating' ) ) {
+		if ( $changed['overall_rating'] ) {
 			$data['overall_rating'] = (int) $request->get_param( 'overall_rating' );
 		}
-		if ( $request->has_param( 'title' ) ) {
+		if ( $changed['title'] ) {
 			$data['title'] = $request->get_param( 'title' );
 		}
-		if ( $request->has_param( 'content' ) ) {
+		if ( $changed['content'] ) {
 			$data['content'] = (string) $request->get_param( 'content' );
 			$valid           = $this->validate_review_content( $data['content'] );
 			if ( is_wp_error( $valid ) ) {
@@ -729,7 +738,7 @@ class Reviews_Controller extends WP_REST_Controller {
 			}
 			$data['status'] = sanitize_key( $request->get_param( 'status' ) );
 			$status_changed = true;
-		} elseif ( $content_changed && ! current_user_can( 'moderate_listora_reviews' ) ) {
+		} elseif ( in_array( true, $changed, true ) && ! current_user_can( 'moderate_listora_reviews' ) ) {
 			/*
 			 * A non-moderator's content/rating edit sends an approved review
 			 * back to pending, unless the site's Reviews settings auto-approve
@@ -739,18 +748,9 @@ class Reviews_Controller extends WP_REST_Controller {
 			$auto_approve          = is_array( $review_settings ) && ! empty( $review_settings['auto_approve'] );
 			$requires_remoderation = (bool) apply_filters( 'wb_listora_review_edit_requires_moderation', ! $auto_approve, $review_id, $request );
 
-			if ( $requires_remoderation ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-				$current_status = $wpdb->get_var(
-					$wpdb->prepare(
-						"SELECT status FROM {$prefix}reviews WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
-						$review_id
-					)
-				);
-				if ( 'approved' === $current_status ) {
-					$data['status'] = 'pending';
-					$status_changed = true;
-				}
+			if ( $requires_remoderation && 'approved' === ( $stored['status'] ?? '' ) ) {
+				$data['status'] = 'pending';
+				$status_changed = true;
 			}
 		}
 
@@ -1006,13 +1006,7 @@ class Reviews_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Resolve the canonical report-reason vocabulary (D11 single source of truth).
-	 *
-	 * Delegates to `\WBListora\Admin\Report_Metabox::reasons()` so the
-	 * review-report `reason` enum, the listing-report enum, and the admin meta
-	 * box labels all draw from one map and can never drift apart. Referencing the
-	 * class autoloads its file on demand even on the frontend, where the admin
-	 * class is not otherwise pulled in.
+	 * The reasons a review can be reported for. Listings have their own list.
 	 *
 	 * @return array<string,string> Reason key => label.
 	 */

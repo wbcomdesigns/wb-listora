@@ -18,6 +18,7 @@ Since 1.2.0, WB Listora registers handlers for WordPress's built-in personal dat
 |---|---|---|
 | Audit log entries attributed to the user | Yes - action, target, timestamp, IP | Yes - audit entries erased |
 | Leads (contact-form messages sent by the user) | Yes - listing name, name, phone, message, date | Yes - lead records removed |
+| Phones registered for push notifications (since 2.2.0) | Yes - push token | Yes - phones removed |
 
 ## How it works
 

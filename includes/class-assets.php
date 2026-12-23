@@ -369,6 +369,7 @@ class Assets {
 				// Blocking is symmetric and hides content in both directions, so
 				// the confirmation says what actually happened rather than a
 				// bare "Done".
+				'block'                      => __( 'Block', 'wb-listora' ),
 				'memberBlocked'              => __( 'Member blocked. You will no longer see their reviews or messages.', 'wb-listora' ),
 				'memberBlockFailed'          => __( 'Could not block this member. Please try again.', 'wb-listora' ),
 				'memberUnblocked'            => __( 'Member unblocked. Their reviews will be visible again.', 'wb-listora' ),
@@ -480,6 +481,9 @@ class Assets {
 				// Submission gallery cap, enforced client-side too so picking more than
 				// N images from the media library cannot bypass it.
 				'maxGalleryImages'           => max( 1, (int) wb_listora_get_setting( 'max_gallery_images', 20 ) ),
+				// Same rule the server applies: wb_listora_subcategory_error().
+				'requireSubcategory'         => (bool) wb_listora_get_setting( 'require_subcategory', false ),
+				'jsSelectSubcategory'        => __( 'Select a subcategory', 'wb-listora' ),
 				/* translators: %d: maximum number of gallery images */
 				'galleryLimitReached'        => wb_listora_js_plural( _n_noop( 'You can upload a maximum of %d gallery image.', 'You can upload a maximum of %d gallery images.', 'wb-listora' ) ),
 				/* translators: 1: images that can still be added, 2: images selected */
