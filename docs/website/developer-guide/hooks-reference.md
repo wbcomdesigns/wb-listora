@@ -583,7 +583,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_bp_reviews_limit` | filter | 20, $user_id | `includes/features/class-buddy-press-integration.php:804` | - |
 | `wb_listora_pro_bp_reviews_nav_label` | filter | string $label | `includes/features/class-buddy-press-integration.php:988` | - |
 | `wb_listora_pro_bp_reviews_view_data` | filter | $view_data, $user_id | `includes/features/class-buddy-press-integration.php:883` | - |
-| `wb_listora_pro_moderation_review_statuses` | filter | array | `includes/features/class-moderator.php:518` | - |
+| `wb_listora_pro_moderation_review_statuses` | filter | array | `includes/features/class-moderator.php:517` | - |
 | `wb_listora_pro_review_max_photos` | filter | int $max | `includes/features/class-photo-reviews.php:346` | - |
 | `wb_listora_pro_review_photo_max_bytes` | filter | int $bytes | `includes/features/class-photo-reviews.php:365` | - |
 | `wb_listora_rest_prepare_multi_criteria_review` | filter | $review, $review_id, $context | `includes/features/class-multi-criteria-reviews.php:97` | - |
@@ -702,20 +702,20 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_before_update_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:736` | - |
 | `wb_listora_pro_create_need_capability` | filter | _(none)_ | `includes/features/class-reverse-listings.php:742` | - |
 | `wb_listora_pro_dashboard_needs_bundle` | filter | $out, $user_id | `includes/rest/class-need-responses-controller.php:457` | - |
-| `wb_listora_pro_email_need_approved_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:446` | - |
-| `wb_listora_pro_email_need_approved_view_data` | filter | mixed $view_data, mixed $buyer, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:439` | - |
+| `wb_listora_pro_email_need_approved_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:447` | - |
+| `wb_listora_pro_email_need_approved_view_data` | filter | mixed $view_data, mixed $buyer, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:440` | - |
 | `wb_listora_pro_email_need_expired_subject` | filter | string $subject, array $view_data | `includes/needs/class-need-notifier.php:175` | - |
-| `wb_listora_pro_email_need_match_subject` | filter | $subject, $view_data | `includes/needs/class-need-notifier.php:258` | - |
-| `wb_listora_pro_email_need_match_view_data` | filter | $view_data, $owner, $need, $listing | `includes/needs/class-need-notifier.php:246` | - |
-| `wb_listora_pro_email_need_pending_mod_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $mod | `includes/needs/class-need-notifier.php:395` | - |
-| `wb_listora_pro_email_need_pending_mod_view_data` | filter | mixed $view_data, mixed $mod, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:388` | - |
-| `wb_listora_pro_email_need_rejected_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:499` | - |
-| `wb_listora_pro_email_need_rejected_view_data` | filter | mixed $view_data, mixed $buyer, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:492` | - |
-| `wb_listora_pro_email_need_response_subject` | filter | $subject, $view_data | `includes/needs/class-need-notifier.php:321` | - |
-| `wb_listora_pro_email_need_response_view_data` | filter | $view_data, $need_author, $need, $listing, $response | `includes/needs/class-need-notifier.php:312` | - |
+| `wb_listora_pro_email_need_match_subject` | filter | $subject, $view_data | `includes/needs/class-need-notifier.php:259` | - |
+| `wb_listora_pro_email_need_match_view_data` | filter | $view_data, $owner, $need, $listing | `includes/needs/class-need-notifier.php:247` | - |
+| `wb_listora_pro_email_need_pending_mod_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $mod | `includes/needs/class-need-notifier.php:396` | - |
+| `wb_listora_pro_email_need_pending_mod_view_data` | filter | mixed $view_data, mixed $mod, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:389` | - |
+| `wb_listora_pro_email_need_rejected_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:500` | - |
+| `wb_listora_pro_email_need_rejected_view_data` | filter | mixed $view_data, mixed $buyer, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:493` | - |
+| `wb_listora_pro_email_need_response_subject` | filter | $subject, $view_data | `includes/needs/class-need-notifier.php:322` | - |
+| `wb_listora_pro_email_need_response_view_data` | filter | $view_data, $need_author, $need, $listing, $response | `includes/needs/class-need-notifier.php:313` | - |
 | `wb_listora_pro_email_need_updated_subject` | filter | string $subject, array $view_data | `includes/needs/class-need-notifier.php:94` | - |
 | `wb_listora_pro_email_response_closed_subject` | filter | string $subject, array $view_data | `includes/needs/class-need-notifier.php:140` | - |
-| `wb_listora_pro_email_response_status_view_data` | filter | mixed $view_data, mixed $vendor, mixed $need, mixed $status, mixed $subject | `includes/needs/class-need-notifier.php:567` | - |
+| `wb_listora_pro_email_response_status_view_data` | filter | mixed $view_data, mixed $vendor, mixed $need, mixed $status, mixed $subject | `includes/needs/class-need-notifier.php:568` | - |
 | `wb_listora_pro_need_auto_publish` | filter | bool $auto | `includes/admin/class-needs-settings.php:37` | - |
 | `wb_listora_pro_need_card_view_data` | filter | $need | `templates/blocks/needs-grid/needs-grid.php:156` | - |
 | `wb_listora_pro_need_closed` | action | $need_id | `includes/features/class-reverse-listings.php:1582` | - |
@@ -745,19 +745,19 @@ hooks have proven wiring before you rely on one.
 |---|---|---|---|---|
 | `wb_listora_pro_after_email_moderator_reassigned` | action | $reassign_vars | `templates/emails/moderator-reassigned.php:81` | - |
 | `wb_listora_pro_before_email_moderator_reassigned` | action | $reassign_vars | `templates/emails/moderator-reassigned.php:29` | - |
-| `wb_listora_pro_email_moderator_reassigned_subject` | filter | $subject, $view_data | `includes/features/class-moderator.php:1815` | - |
-| `wb_listora_pro_email_moderator_reassigned_view_data` | filter | $view_data, $to_user, $from_user, $reassigned | `includes/features/class-moderator.php:1812` | - |
+| `wb_listora_pro_email_moderator_reassigned_subject` | filter | $subject, $view_data | `includes/features/class-moderator.php:1814` | - |
+| `wb_listora_pro_email_moderator_reassigned_view_data` | filter | $view_data, $to_user, $from_user, $reassigned | `includes/features/class-moderator.php:1811` | - |
 | `wb_listora_pro_moderator_assigned` | action | $moderator_id, $object_id, $object_type | `includes/features/class-moderator.php:361` | - |
-| `wb_listora_pro_moderator_reassigned` | action | $from_id, $to_id, (int) $updated | `includes/features/class-moderator.php:1765` | - |
-| `wb_listora_pro_moderators_per_page` | filter | int $per_page | `includes/features/class-moderator.php:1106` | - |
+| `wb_listora_pro_moderator_reassigned` | action | $from_id, $to_id, (int) $updated | `includes/features/class-moderator.php:1764` | - |
+| `wb_listora_pro_moderators_per_page` | filter | int $per_page | `includes/features/class-moderator.php:1105` | - |
 
 ### Notifications (25)
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
 | `wb_listora_email_content_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:109` | - |
-| `wb_listora_email_footer_text` | filter | '', $event, $view_data | `includes/class-email-helpers.php:140` | - |
-| `wb_listora_email_logo_url` | filter | '', $event, $view_data | `includes/class-email-helpers.php:139` | - |
+| `wb_listora_email_footer_text` | filter | '', $event, $view_data | `includes/class-email-helpers.php:141` | - |
+| `wb_listora_email_logo_url` | filter | '', $event, $view_data | `includes/class-email-helpers.php:140` | - |
 | `wb_listora_email_subject_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:109` | - |
 | `wb_listora_pro_after_email_digest` | action | $digest_vars | `templates/emails/digest.php:88` | - |
 | `wb_listora_pro_after_email_lead` | action | $lead_vars | `templates/emails/lead-notification.php:78` | - |
@@ -769,7 +769,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_email_digest_subject` | filter | $subject, $view_data | `includes/features/class-notification-digest.php:558` | - |
 | `wb_listora_pro_email_digest_view_data` | filter | $view_data, $to | `includes/features/class-notification-digest.php:548` | - |
 | `wb_listora_pro_email_headers` | filter | array( 'Content-Type: text/html; charset=UTF-8' ), 'need_match', $view_data | `includes/features/class-advanced-search.php:766` | - |
-| `wb_listora_pro_email_{$event}_subject` | filter | mixed $subject, mixed $event, mixed $view_data, mixed $body, mixed $template | `includes/needs/class-need-notifier.php:580` | - |
+| `wb_listora_pro_email_{$event}_subject` | filter | mixed $subject, mixed $event, mixed $view_data, mixed $body, mixed $template | `includes/needs/class-need-notifier.php:581` | - |
 | `wb_listora_pro_email_{$event}_view_data` | filter | array $data, \WP_User $user | `includes/notifications/class-credit-notifier.php:295` | - |
 | `wb_listora_pro_urgent_notification_events` | filter | $urgent_events, $event, $vars | `includes/features/class-notification-digest.php:364` | - |
 | `wb_listora_pro_webhook_delivery_retried` | action | int $log_id | `includes/features/class-outgoing-webhooks.php:2200` | - |

@@ -21,10 +21,12 @@ WB Listora exposes **81 REST routes** under the `listora/v1` namespace, and Pro 
 "total": 247,
 "pages": 21,
 "has_more": true,
-"cursor": "WyJsaXN0aW5nIiwxMjM0XQ==",
-"next_cursor": "WyJsaXN0aW5nIiwxNDQ0XQ=="
+"cursor": null,
+"next_cursor": 1234
 }
 ```
+
+To walk every listing in `/listings`, start with `cursor=0` and send each `next_cursor` back as `cursor`. Do not switch from `page` to `cursor` halfway: pages are sorted by date, the cursor by ID.
 
 **Error contract:**
 
