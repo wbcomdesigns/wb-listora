@@ -38,12 +38,15 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
-= 2.2.2 - December 2026 =
+= 2.2.1 - December 2026 =
+
+A closed directory also closes the page-head API of Yoast and Rank Math.
 
 * New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
 * Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
 * Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 * Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
+* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text shows as it was typed.
 * Fix      - Removing demo content gives each listing type its own features and categories back.
 * Fix      - Listora blocks look the same in the block editor as on the site.
 * Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
@@ -51,18 +54,11 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - The profile ability for AI tools saves social links. Before, it removed them.
 * Fix      - An AI tool that changes the title of a draft listing no longer publishes it.
 * Fix      - The API answers "not found" for a listing or service target that does not exist, and gives service names as they were typed.
-* Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
-* Compat   - Released together with WB Listora Pro 2.2.2. Install both updates together.
-
-= 2.2.1 - December 2026 =
-
-A closed directory also closes the page-head API of Yoast and Rank Math.
-
-* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text shows as it was typed.
 * Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
 * Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
 * Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
+* Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
 * Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
 * Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
 * Dev      - Abilities have translatable labels and state all four flags. Those that overwrite saved data are now marked destructive, so their REST method is DELETE.

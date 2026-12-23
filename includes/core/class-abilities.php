@@ -372,7 +372,7 @@ class Abilities {
 			/**
 			 * Filters the descriptions of ability inputs. Pro adds its own here.
 			 *
-			 * @since 2.2.2
+			 * @since 2.2.1
 			 *
 			 * @param array<string, string> $texts "ability.input", "first part of the route/input" or "input" => description.
 			 */

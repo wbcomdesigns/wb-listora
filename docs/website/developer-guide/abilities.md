@@ -25,7 +25,7 @@ The REST method follows the ability's annotations:
 
 ## Set up a directory
 
-Since 2.2.2 these abilities cover the setup of a site. Each has a REST route for administrators too.
+Since 2.2.1 these abilities cover the setup of a site. Each has a REST route for administrators too.
 
 | Ability | Route | What it does |
 |---|---|---|

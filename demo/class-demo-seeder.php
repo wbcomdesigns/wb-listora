@@ -111,7 +111,7 @@ class Demo_Seeder {
 	/**
 	 * Seed some listings of a pack: nothing is downloaded and no mail is sent.
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param string               $pack    Pack slug.
 	 * @param int                  $skip    Listings of the pack to pass over.
@@ -238,7 +238,7 @@ class Demo_Seeder {
 			/**
 			 * The plugin's demo content, for a content pack or an installer to word for another business.
 			 *
-			 * @since 2.2.2
+			 * @since 2.2.1
 			 *
 			 * @param array  $content `listings`: one row, as in demo/*-pack.php. Without a title the row is not changed.
 			 * @param string $id      Always 'listora' here.

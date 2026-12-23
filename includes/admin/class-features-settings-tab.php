@@ -254,7 +254,7 @@ class Features_Settings_Tab {
 	/**
 	 * Whether a feature is switched on, read from the option its owner saves it in.
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param string               $key Feature key.
 	 * @param array<string, mixed> $cfg Its registry row.
@@ -273,7 +273,7 @@ class Features_Settings_Tab {
 	/**
 	 * Save feature switches. The screen and the settings registry share it.
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @param array<string, bool> $changes Feature key => on. The others keep their state.
 	 * @return void

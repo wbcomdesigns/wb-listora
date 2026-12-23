@@ -60,7 +60,7 @@ class Assets {
 	 * On the site each block asks for them while it renders. In the editor that render is a REST
 	 * answer, so the request is lost and the preview has no colors, spacing or buttons.
 	 *
-	 * @since 2.2.2
+	 * @since 2.2.1
 	 *
 	 * @return void
 	 */

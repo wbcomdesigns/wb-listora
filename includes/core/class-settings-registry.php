@@ -7,7 +7,7 @@
  * save function. A test compares this list with the fields the screen prints.
  *
  * @package WBListora\Core
- * @since 2.2.2
+ * @since 2.2.1
  */
 
 namespace WBListora\Core;
@@ -60,7 +60,7 @@ final class Settings_Registry {
 		/**
 		 * Filters the settings AI tools and scripts can read and change. Add-ons add their own rows.
 		 *
-		 * @since 2.2.2
+		 * @since 2.2.1
 		 *
 		 * @param array<string, array<string, mixed>> $rows Setting id => row.
 		 */
