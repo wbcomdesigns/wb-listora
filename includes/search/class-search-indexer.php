@@ -30,6 +30,11 @@ class Search_Indexer implements Search_Indexer_Interface {
 	const REINDEX_CRON_HOOK = 'wb_listora_search_reindex';
 
 	/**
+	 * Taxonomies whose terms are part of a listing's index row.
+	 */
+	const INDEXED_TAXONOMIES = array( 'listora_listing_type', 'listora_listing_cat', 'listora_listing_location', 'listora_listing_feature' );
+
+	/**
 	 * Per-tick batch size for the background reindex.
 	 *
 	 * Sized so a single tick stays well under PHP max_execution_time on
@@ -54,6 +59,10 @@ class Search_Indexer implements Search_Indexer_Interface {
 		// above runs before the listing_type term exists. Without this hook
 		// the search_index row gets listing_type="" until the next save.
 		add_action( 'set_object_terms', array( $this, 'on_terms_changed' ), 20, 6 );
+		// Taking a term off, or deleting the term, does not fire set_object_terms.
+		add_action( 'deleted_term_relationships', array( $this, 'on_terms_removed' ), 20, 3 );
+		add_action( 'pre_delete_term', array( $this, 'mark_term_deleting' ) );
+		add_action( 'delete_term', array( $this, 'on_term_deleted' ), 20, 5 );
 
 		// Re-index at the tail of the submission flow — meta (address for
 		// lat/lng/city/country, featured flag, verified flag, claimed flag)
@@ -103,6 +112,64 @@ class Search_Indexer implements Search_Indexer_Interface {
 			return;
 		}
 		$this->reindex_after_listing_action( $object_id );
+	}
+
+	/**
+	 * Term being deleted in this request, 0 when none.
+	 *
+	 * @var int
+	 */
+	private $deleting_term = 0;
+
+	/**
+	 * `pre_delete_term`: note the term, so its listings are not reindexed one by one.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int $term_id Term ID.
+	 * @return void
+	 */
+	public function mark_term_deleting( $term_id ): void {
+		$this->deleting_term = (int) $term_id;
+	}
+
+	/**
+	 * `deleted_term_relationships`: a listing lost a term.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int        $object_id Listing ID.
+	 * @param array<int> $tt_ids    Term taxonomy IDs taken off.
+	 * @param string     $taxonomy  Taxonomy.
+	 * @return void
+	 */
+	public function on_terms_removed( $object_id, $tt_ids, $taxonomy ): void {
+		$object_id = (int) $object_id;
+		// A listing being deleted loses its terms too; a reindex would bring it back.
+		if ( $this->deleting_term || isset( $this->deleting[ $object_id ] ) || 'trash' === get_post_status( $object_id ) ) {
+			return;
+		}
+		$this->on_terms_changed( $object_id, array(), $tt_ids, $taxonomy, false, array() );
+	}
+
+	/**
+	 * `delete_term`: clear stored results now, rebuild the index in the background.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int               $term_id    Term ID.
+	 * @param int               $tt_id      Term taxonomy ID.
+	 * @param string            $taxonomy   Taxonomy.
+	 * @param mixed             $term       Deleted term.
+	 * @param array<int|string> $object_ids Listings that had the term.
+	 * @return void
+	 */
+	public function on_term_deleted( $term_id, $tt_id, $taxonomy, $term, $object_ids ): void {
+		$this->deleting_term = 0;
+		if ( $object_ids && in_array( $taxonomy, self::INDEXED_TAXONOMIES, true ) ) {
+			$this->invalidate_caches( 0 );
+			self::schedule_full_reindex();
+		}
 	}
 
 	/**
@@ -286,14 +353,7 @@ class Search_Indexer implements Search_Indexer_Interface {
 	 * @param array<int>       $old_tt_ids Old term taxonomy IDs (unused).
 	 */
 	public function on_terms_changed( $object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids ): void {
-		static $our_taxonomies = array(
-			'listora_listing_type',
-			'listora_listing_cat',
-			'listora_listing_location',
-			'listora_listing_feature',
-		);
-
-		if ( ! in_array( $taxonomy, $our_taxonomies, true ) ) {
+		if ( ! in_array( $taxonomy, self::INDEXED_TAXONOMIES, true ) ) {
 			return;
 		}
 

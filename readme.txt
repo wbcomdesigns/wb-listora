@@ -52,6 +52,7 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - Removing demo content gives each listing type its own features and categories back.
 * Fix      - Listora blocks look the same in the block editor as on the site.
 * Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
+* Fix      - A listing leaves a category's search results at once when the category is taken off it or deleted.
 * Fix      - The API gives a draft listing its real creation date.
 * Fix      - The profile ability for AI tools saves social links. Before, it removed them.
 * Fix      - An AI tool that changes the title of a draft listing no longer publishes it.

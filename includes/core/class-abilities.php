@@ -649,7 +649,7 @@ class Abilities {
 					}
 					$value = $row[ $name ];
 					if ( is_array( $value ) && isset( $value['rendered'] ) ) { // Titles and texts of WordPress' own post routes.
-						$value = trim( html_entity_decode( wp_strip_all_tags( (string) $value['rendered'] ), ENT_QUOTES, 'UTF-8' ) );
+						$value = trim( html_entity_decode( wp_strip_all_tags( (string) $value['rendered'] ), ENT_QUOTES, 'UTF-8' ) ); // decode-ok: goes out as JSON text, never as HTML.
 					}
 					if ( is_string( $value ) && str_ends_with( $field, '~' ) && mb_strlen( $value ) > self::EXCERPT ) {
 						$value = mb_substr( $value, 0, self::EXCERPT ) . '…';

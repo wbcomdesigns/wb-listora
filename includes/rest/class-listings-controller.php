@@ -129,9 +129,9 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			if ( null !== $counts || ! $is_list( $query ) ) {
 				return $clauses;
 			}
-			$below = $cursor ? $cursor : PHP_INT_MAX;
+			$below = $cursor ? absint( $cursor ) : PHP_INT_MAX;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WordPress's own clauses for this list, counted once for the total and once for what is left.
-			$counts = $wpdb->get_row( "SELECT COUNT( DISTINCT {$wpdb->posts}.ID ) AS total, COUNT( DISTINCT CASE WHEN {$wpdb->posts}.ID < " . (int) $below . " THEN {$wpdb->posts}.ID END ) AS remaining FROM {$wpdb->posts} {$clauses['join']} WHERE 1=1 {$clauses['where']}" );
+			$counts = $wpdb->get_row( "SELECT COUNT( DISTINCT {$wpdb->posts}.ID ) AS total, COUNT( DISTINCT CASE WHEN {$wpdb->posts}.ID < {$below} THEN {$wpdb->posts}.ID END ) AS remaining FROM {$wpdb->posts} {$clauses['join']} WHERE 1=1 {$clauses['where']}" );
 
 			$clauses['where']  .= $wpdb->prepare( " AND {$wpdb->posts}.ID < %d", $below );
 			$clauses['orderby'] = "{$wpdb->posts}.ID DESC";
