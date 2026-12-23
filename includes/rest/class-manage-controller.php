@@ -11,6 +11,7 @@
 namespace WBListora\REST;
 
 use WBListora\Core\Settings_Registry;
+use WBListora\Core\Setup;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -63,6 +64,29 @@ class Manage_Controller {
 							'type'        => 'boolean',
 							'default'     => false,
 							'description' => __( 'Only show what would change.', 'wb-listora' ),
+						),
+					),
+				),
+			)
+		);
+		register_rest_route(
+			WB_LISTORA_REST_NAMESPACE,
+			'/manage/setup',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => static fn() => new WP_REST_Response( Setup::state() ),
+					'permission_callback' => array( $this, 'permission' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'run_setup' ),
+					'permission_callback' => array( $this, 'permission' ),
+					'args'                => array(
+						'dry_run' => array(
+							'type'        => 'boolean',
+							'default'     => false,
+							'description' => __( 'Only show what would be done.', 'wb-listora' ),
 						),
 					),
 				),
@@ -171,6 +195,23 @@ class Manage_Controller {
 				'dry_run' => $dry_run,
 				'changed' => (object) $changed,
 			)
+		);
+	}
+
+	/**
+	 * Do the missing parts of setup.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function run_setup( WP_REST_Request $request ): WP_REST_Response {
+		$dry_run = (bool) $request->get_param( 'dry_run' );
+		$changed = Setup::run( $dry_run );
+		return new WP_REST_Response(
+			array(
+				'dry_run' => $dry_run,
+				'changed' => $changed,
+			) + Setup::state()
 		);
 	}
 }

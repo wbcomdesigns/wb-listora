@@ -954,7 +954,7 @@ class Admin {
 	 *
 	 * @return array[] Checklist items with 'label', 'done', 'icon', and optional 'url'.
 	 */
-	private function get_onboarding_checklist() {
+	public static function get_onboarding_checklist() {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 
@@ -1122,7 +1122,7 @@ class Admin {
 			return;
 		}
 
-		$checklist     = $this->get_onboarding_checklist();
+		$checklist     = self::get_onboarding_checklist();
 		$completed     = count( array_filter( $checklist, fn( $item ) => $item['done'] ) );
 		$total         = count( $checklist );
 		$all_done      = $completed === $total;

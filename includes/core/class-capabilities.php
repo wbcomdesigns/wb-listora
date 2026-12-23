@@ -457,6 +457,28 @@ class Capabilities {
 	}
 
 	/**
+	 * Names of the roles that lack a permission add_caps() gives them.
+	 *
+	 * Who may add listings is the owner's choice, so that one is not counted.
+	 *
+	 * @since 2.2.2
+	 *
+	 * @return string[]
+	 */
+	public static function missing_roles(): array {
+		$names   = wp_roles()->get_names();
+		$missing = array();
+		foreach ( self::get_caps_map() as $slug => $caps ) {
+			unset( $caps[ self::CAP_SUBMIT_LISTING ] );
+			$role = get_role( $slug );
+			if ( $role && array_diff_key( $caps, $role->capabilities ) ) {
+				$missing[] = $names[ $slug ];
+			}
+		}
+		return $missing;
+	}
+
+	/**
 	 * The flat, de-duplicated list of every custom capability the plugin grants.
 	 *
 	 * Derived from get_caps_map() so it can never drift from what add_caps()

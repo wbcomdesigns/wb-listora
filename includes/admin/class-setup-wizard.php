@@ -315,7 +315,7 @@ class Setup_Wizard {
 
 			case 'done':
 				// Save settings and mark complete.
-				$this->finalize_setup( $data );
+				self::finalize_setup( $data );
 				delete_option( 'wb_listora_setup_data' );
 				self::close_session();
 				set_transient( 'wb_listora_just_completed_setup_' . get_current_user_id(), time(), 60 );
@@ -1032,7 +1032,7 @@ class Setup_Wizard {
 		// render() only reaches here inside an open session, so this finalizes a
 		// first run AND a deliberate re-run. The session and step data are then
 		// retired together, so a reload or replayed POST has nothing to apply.
-		$this->finalize_setup( $data );
+		self::finalize_setup( $data );
 		delete_option( 'wb_listora_setup_data' );
 		delete_transient( self::finish_key() );
 		self::close_session();
@@ -1270,7 +1270,7 @@ class Setup_Wizard {
 	 * @param int $term_id Listing type term ID.
 	 * @return bool
 	 */
-	private function has_demo_listings( int $term_id ): bool {
+	private static function has_demo_listings( int $term_id ): bool {
 		return (bool) get_posts(
 			array(
 				'post_type'   => 'listora_listing',
@@ -1298,7 +1298,7 @@ class Setup_Wizard {
 	 *
 	 * @param array $data Wizard configuration data.
 	 */
-	private function finalize_setup( $data ) {
+	public static function finalize_setup( $data ) {
 		$settings = get_option( 'wb_listora_settings', array() );
 
 		// Only a run that reached the location step has these; blank stays blank.
@@ -1378,7 +1378,7 @@ class Setup_Wizard {
 				}
 				// A demo pack imported during this run keeps its types visible.
 				$active = in_array( $type->get_slug(), $selected, true )
-					|| ( ! empty( $data['import_demo'] ) && $this->has_demo_listings( $term->term_id ) );
+					|| ( ! empty( $data['import_demo'] ) && self::has_demo_listings( $term->term_id ) );
 				update_term_meta( $term->term_id, '_listora_status', $active ? 'active' : 'draft' );
 			}
 		}
