@@ -63,6 +63,19 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<!--\/?[0-9a-f]{32}-->/', $html );
 	}
 
+	public function test_a_second_shortcode_pass_runs_nothing() {
+		$listing = $this->listing( $this->member );
+		$block   = '<!-- wp:listora/listing-card {"listingId":' . $listing->ID . '} /-->';
+		$html    = apply_filters( 'the_content', $block ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$this->assertStringNotContainsString( 'RAN', do_shortcode( do_shortcode( $html ) ) );
+		$this->assertStringNotContainsString( 'RAN', do_shortcode( do_shortcode( Shortcode_Guard::content( $listing ) ) ) );
+
+		add_shortcode( 'listora_lt_own', static fn() => '<b>[lt_probe]</b><script>a[0]</script>' );
+		$html = do_shortcode( do_shortcode( '[listora_lt_own]' ) );
+		remove_shortcode( 'listora_lt_own' );
+		$this->assertSame( '<b>&#091;lt_probe]</b><script>a[0]</script>', $html );
+	}
+
 	public function test_text_that_changes_hands_cannot_run() {
 		// Claim approved for, or handed back to, an admin.
 		$listing = $this->listing( $this->member );
@@ -78,6 +91,14 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		wp_update_post( array( 'ID' => $listing->ID, 'post_content' => 'New [lt_probe]' ) );
 		$this->assertStringContainsString( 'New [lt_probe]', $this->shown( get_post( $listing->ID ) ) );
 
+		// A scheduled job cleans the text it saves; that is no change.
+		$listing = $this->listing( $this->admin, 'Job [lt_probe] <iframe src="https://example.org"></iframe>' );
+		wp_set_current_user( 0 );
+		kses_init_filters();
+		wp_update_post( array( 'ID' => $listing->ID, 'post_status' => 'draft' ) );
+		kses_remove_filters();
+		$this->assertStringContainsString( 'Job RAN', $this->shown( get_post( $listing->ID ) ) );
+
 		// Account deleted, posts given to an admin.
 		$listing = $this->listing( $this->member );
 		wp_set_current_user( $this->admin );
@@ -90,7 +111,7 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 
 	public function test_encode_keeps_block_data_and_imports_are_not_trusted() {
 		$block = '<!-- wp:gallery {"ids":[1,2],"caption":"[lt_probe]"} -->[lt_probe]<!-- /wp:gallery -->';
-		$this->assertSame( '<!-- wp:gallery {"ids":[1,2],"caption":"&#91;lt_probe]"} -->&#91;lt_probe]<!-- /wp:gallery -->', Shortcode_Guard::encode( $block ) );
-		$this->assertSame( 'a &#91;lt_probe]', wb_listora_clean_outside_html( 'a [lt_probe]' ) );
+		$this->assertSame( '<!-- wp:gallery {"ids":[1,2],"caption":"&#091;lt_probe]"} -->&#091;lt_probe]<!-- /wp:gallery -->', Shortcode_Guard::encode( $block ) );
+		$this->assertSame( 'a &#091;lt_probe]', wb_listora_clean_outside_html( 'a [lt_probe]' ) );
 	}
 }

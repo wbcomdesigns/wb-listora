@@ -11,8 +11,9 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * WordPress prints blocks at the_content priority 9 and reads shortcodes in the
- * finished page at 11. What our blocks print is final, so "[" becomes "&#91;"
- * there, which browsers show as "[". The page's own shortcodes are outside our
+ * finished page at 11. What our blocks print is final, so "[" becomes "&#091;"
+ * there, which browsers show as "[". Never "&#91;": do_shortcode() turns that
+ * back into "[" for the next pass. The page's own shortcodes are outside our
  * blocks and work as before. The blocks are marked first and cleaned later:
  * WordPress fills in Interactivity API data after the render_block filters.
  *
@@ -44,11 +45,12 @@ final class Shortcode_Guard {
 	public static function init(): void {
 		self::$mark = bin2hex( random_bytes( 16 ) );
 		add_filter( 'render_block', array( self::class, 'mark_block' ), PHP_INT_MAX, 2 );
+		add_filter( 'do_shortcode_tag', array( self::class, 'own_shortcode' ), PHP_INT_MAX, 2 );
 		// Late, so it runs after every filter that adds a block at priority 10.
 		add_action( 'wp_loaded', array( self::class, 'hook_content' ), PHP_INT_MAX );
 
 		add_filter( 'the_content', array( self::class, 'loop_content' ), 1 );
-		add_filter( 'wp_insert_post_data', array( self::class, 'on_save' ), PHP_INT_MAX, 2 );
+		add_filter( 'wp_insert_post_data', array( self::class, 'on_save' ), PHP_INT_MAX, 3 );
 		// WordPress moves the posts of a removed user with a direct query, past the filter above.
 		add_action( 'delete_user', array( self::class, 'on_user_removed' ), 10, 2 );
 		add_action(
@@ -86,6 +88,17 @@ final class Shortcode_Guard {
 	}
 
 	/**
+	 * Clean what our own shortcodes print at once: a page builder may run shortcodes again over the result.
+	 *
+	 * @param mixed  $html Shortcode output.
+	 * @param string $tag  Shortcode name.
+	 * @return mixed
+	 */
+	public static function own_shortcode( $html, $tag ) {
+		return is_string( $html ) && str_starts_with( $tag, 'listora_' ) ? self::clean( '<!--' . self::$mark . '-->' . $html . '<!--/' . self::$mark . '-->' ) : $html;
+	}
+
+	/**
 	 * Mark finished HTML of ours. Outside the content filters nothing would remove the marks, so none are added.
 	 *
 	 * @param string $html Finished HTML.
@@ -119,7 +132,7 @@ final class Shortcode_Guard {
 			} elseif ( $close === $part ) {
 				--$depth;
 			} else {
-				$out .= $depth > 0 && ! preg_match( '#^<(?:script|style)\b#i', $part ) ? str_replace( '[', '&#91;', $part ) : $part;
+				$out .= $depth > 0 && ! preg_match( '#^<(?:script|style)\b#i', $part ) ? str_replace( '[', '&#091;', $part ) : $part;
 			}
 		}
 		return $out;
@@ -148,7 +161,7 @@ final class Shortcode_Guard {
 	}
 
 	/**
-	 * Text with "[" stored as "&#91;", so no shortcode in it can run.
+	 * Text with "[" stored as "&#091;", so no shortcode in it can run.
 	 *
 	 * In block comments only quoted text changes: "[" is also part of the block's data there.
 	 *
@@ -158,10 +171,10 @@ final class Shortcode_Guard {
 	public static function encode( string $html ): string {
 		$encoded = preg_replace_callback(
 			'~<!--.*?-->|\[~s',
-			static fn( $found ) => '[' === $found[0] ? '&#91;' : (string) preg_replace_callback( '~"(?:[^"\\\\]++|\\\\.)*+"~s', static fn( $text ) => str_replace( '[', '&#91;', $text[0] ), $found[0] ),
+			static fn( $found ) => '[' === $found[0] ? '&#091;' : (string) preg_replace_callback( '~"(?:[^"\\\\]++|\\\\.)*+"~s', static fn( $text ) => str_replace( '[', '&#091;', $text[0] ), $found[0] ),
 			$html
 		);
-		return $encoded ?? str_replace( '[', '&#91;', $html );
+		return $encoded ?? str_replace( '[', '&#091;', $html );
 	}
 
 	/**
@@ -169,16 +182,17 @@ final class Shortcode_Guard {
 	 * an editor without that right changed it, or the listing changed hands.
 	 *
 	 * @param array<string, mixed> $data    Slashed post data about to be saved.
-	 * @param array<string, mixed> $postarr Data passed to wp_insert_post().
+	 * @param array<string, mixed> $postarr Data passed to wp_insert_post(), cleaned.
+	 * @param array<string, mixed> $sent    The same as it was sent. A scheduled job cleans text it did not change, so only this shows a change.
 	 * @return array<string, mixed>
 	 */
-	public static function on_save( $data, $postarr ) {
+	public static function on_save( $data, $postarr, $sent = array() ) {
 		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! str_contains( (string) $data['post_content'], '[' ) || ! self::trusted( (int) $data['post_author'] ) ) {
 			return $data;
 		}
 		$content = (string) wp_unslash( $data['post_content'] );
 		$before  = empty( $postarr['ID'] ) ? null : get_post( (int) $postarr['ID'] );
-		$changed = ! $before || $before->post_content !== $content;
+		$changed = ! $before || $before->post_content !== (string) wp_unslash( $sent['post_content'] ?? $data['post_content'] );
 		$moved   = $before && (int) $before->post_author !== (int) $data['post_author'] && ! self::trusted( (int) $before->post_author );
 
 		if ( $moved || ( $changed && ! self::trusted( get_current_user_id() ) ) ) {
