@@ -360,7 +360,7 @@ class Suite_Notifications {
 		$link     = $this->listing_link( $listing_id ) . $anchor;
 		$switched = switch_to_user_locale( $recipient_id );
 		// Titles arrive as HTML; the sentence is plain text.
-		$sentence = html_entity_decode( wp_strip_all_tags( $message() ), ENT_QUOTES, 'UTF-8' );
+		$sentence = html_entity_decode( wp_strip_all_tags( $message() ), ENT_QUOTES, 'UTF-8' ); // decode-ok: plain text for a phone or another plugin's list; BuddyNext strips tags and prints it with esc_html().
 		if ( $switched ) {
 			restore_previous_locale();
 		}
@@ -408,7 +408,7 @@ class Suite_Notifications {
 				'context'      => array(
 					'type'  => 'listing',
 					'id'    => (int) $listing_id,
-					'label' => html_entity_decode( wp_strip_all_tags( get_post( (int) $listing_id )->post_title ?? '' ), ENT_QUOTES, 'UTF-8' ),
+					'label' => html_entity_decode( wp_strip_all_tags( get_post( (int) $listing_id )->post_title ?? '' ), ENT_QUOTES, 'UTF-8' ), // decode-ok: plain text; BuddyNext runs sanitize_text_field() on it.
 				),
 			)
 		);

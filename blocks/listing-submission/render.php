@@ -471,7 +471,7 @@ if (
 	$credit_enabled = true;
 	// MAJOR units, so it is comparable with $credit_default_cost below and reads
 	// as credits rather than the ledger's minor units.
-	$credit_balance      = wb_listora_credit_balance( get_current_user_id() );
+	$credit_balance = wb_listora_credit_balance( get_current_user_id() );
 	// What submitting this form charges, by the save routes' rule: a new listing pays the member's
 	// cost, a saved draft pays when submitted, and editing a listing already submitted is free.
 	if ( ! $is_edit_mode ) {

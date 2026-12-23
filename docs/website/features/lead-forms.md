@@ -13,7 +13,7 @@ Pro used to replace the Free form with its own Lead Form. It no longer does. Pro
 
 ## Deprecated Pro route and hooks
 
-If you built something on the old Pro lead form, it keeps working through 2.1.x and is removed in 2.2.0. Each use logs a deprecation notice when `WP_DEBUG` is on.
+If you built something on the old Pro lead form, it still works in 2.2.0. A later version removes it, so move to the new names. Each use logs a deprecation notice when `WP_DEBUG` is on.
 
 | Old | Use instead |
 |---|---|

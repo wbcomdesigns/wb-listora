@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.1.4
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,9 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
-= 2.2.0 - Unreleased =
+= 2.2.0 - December 2026 =
+
+Private communities close the directory, listings lead with their own action, and photos no longer carry their location.
 
 * New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.
 * New      - The API sends listing fields as text ready to show, and an ordered list of what a visitor can do.

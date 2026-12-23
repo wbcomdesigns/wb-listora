@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.1.4",
+    "version": "2.2.0",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -790,6 +790,15 @@
         "handler": "Leads_Controller::get_item / delete_item",
         "permission": "item_permission (listing owner or manage_listora_settings; 404 otherwise)",
         "purpose": "Read or delete one lead"
+      },
+      {
+        "route": "/listora/v1/leads/(?P<id>[\\d]+)/reply",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Leads_Controller::reply",
+        "permission": "item_permission (listing owner or manage_listora_settings; 404 otherwise)",
+        "purpose": "Send the owner's reply to a lead by email and save it"
       }
     ]
   },
@@ -7625,6 +7634,330 @@
         "WB Listora Pro SEO_Pages",
         "WB Listora Pro BuddyPress_Integration"
       ]
+    },
+    {
+      "name": "wb_listora_abilities",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "array $rows"
+      ],
+      "where": "includes/core/class-abilities.php:143",
+      "purpose": "Filters the Listora ability rows. Pro adds its own here.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_ability_mcp_public",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "bool $public",
+        "string $name"
+      ],
+      "where": "includes/core/class-abilities.php:211",
+      "purpose": "Filters whether an MCP connector is offered a Listora ability. The ability's own permission check applies either way.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_after_delete_claim",
+      "type": "action",
+      "args_count": 3,
+      "args_signature": [
+        "int $id",
+        "array<string, mixed>",
+        "\\WP_REST_Request|null $request"
+      ],
+      "where": "includes/core/class-claims-model.php:107",
+      "purpose": "Fires after a claim is deleted.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_any_member_can_submit",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $any_member"
+      ],
+      "where": "includes/core/class-capabilities.php:388",
+      "purpose": "Whether any logged-in member can add listings while the owner has not narrowed the roles.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_attachment_in_use",
+      "type": "filter",
+      "args_count": 3,
+      "args_signature": [
+        "bool $used",
+        "int $attachment_id",
+        "int $exclude_id"
+      ],
+      "where": "includes/core/class-listing-data-eraser.php:437",
+      "purpose": "Whether a file about to be deleted with a listing is in use somewhere Listora cannot see, such as a plugin's own table. Return true to keep it.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_before_delete_claim",
+      "type": "filter",
+      "args_count": 3,
+      "args_signature": [
+        "true|\\WP_Error $check",
+        "int $id",
+        "\\WP_REST_Request|null $request"
+      ],
+      "where": "includes/core/class-claims-model.php:86",
+      "purpose": "Filter: return a WP_Error to stop a claim being deleted.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_dashboard_listing_meta",
+      "type": "action",
+      "args_count": 1,
+      "args_signature": [
+        "\\WP_Post $listing"
+      ],
+      "where": "templates/blocks/user-dashboard/tab-listings.php:329",
+      "purpose": "Fires at the end of a My Listings row's meta line, for add-ons that tag a listing (plan, renewal).",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_detail_more_actions",
+      "type": "action",
+      "args_count": 1,
+      "args_signature": [
+        "int $post_id"
+      ],
+      "where": "blocks/listing-detail/render.php:637",
+      "purpose": "Fires inside the listing detail \"More\" menu.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_display_amount",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "array{amount: float, currency: string} $display",
+        "bool $exact"
+      ],
+      "where": "includes/class-template-helpers.php:2464",
+      "purpose": "Filter the amount and currency shown, before formatting.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_display_timezone",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "\\DateTimeZone $timezone",
+        "int $user_id"
+      ],
+      "where": "includes/helpers.php:401",
+      "purpose": "The timezone Listora shows times in. Return a member's own timezone to show each member their local time.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_follow_theme_style",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $follow"
+      ],
+      "where": "includes/class-assets.php:118",
+      "purpose": "Whether Listora takes borders, corner radius, button size and page edges from the active theme.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_grant_upload_files_to_submitters",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "bool $grant",
+        "\\WP_User $user"
+      ],
+      "where": "includes/core/class-capabilities.php:350",
+      "purpose": "Whether members who may submit listings also get WordPress's upload_files capability. Default false.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_hide_member_media",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "bool $hide"
+      ],
+      "where": "includes/class-plugin.php:231",
+      "purpose": "Whether the Media Library leaves out photos added by members. Default true.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_label_notice_post_types",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "string[] $types"
+      ],
+      "where": "includes/core/class-post-types.php:40",
+      "purpose": "Filter the post types that get save notices built from their labels.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_lead_replied",
+      "type": "action",
+      "args_count": 3,
+      "args_signature": [
+        "int $id",
+        "string $reply",
+        "int $user_id"
+      ],
+      "where": "includes/core/class-leads.php:344",
+      "purpose": "After a reply to a lead was sent and saved.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_map_providers",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "Map_Provider[] $providers"
+      ],
+      "where": "includes/core/class-map-provider-registry.php:39",
+      "purpose": "Register map providers.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_near_me_radius_options",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "int[] $options"
+      ],
+      "where": "wb-listora.php:711",
+      "purpose": "Filter: the radius choices shown next to the search bar once \"Near me\" is active.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_owner_bar_label",
+      "type": "filter",
+      "args_count": 3,
+      "args_signature": [
+        "string $label",
+        "bool $is_author",
+        "int $post_id"
+      ],
+      "where": "blocks/listing-detail/render.php:352",
+      "purpose": "Filter the sentence in the bar above a listing for its owner or a manager.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_plan_entitlements",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "array $entitlements",
+        "int $plan_id"
+      ],
+      "where": "includes/core/class-entitlements.php:128",
+      "purpose": "A plan's limits. Pro's pricing plans fill this from the plan editor.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_public_meta_keys",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "string[] $keys",
+        "int $post_id"
+      ],
+      "where": "includes/core/class-meta-handler.php:397",
+      "purpose": "Filter: non-field listing meta keys that are public on the page and in the API.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_search_features_visible",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "int $count"
+      ],
+      "where": "templates/blocks/listing-search/filters.php:165",
+      "purpose": "How many features the filter panel shows before \"show more\". Default 8.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_send_lead_reply",
+      "type": "filter",
+      "args_count": 4,
+      "args_signature": [
+        "bool $sent",
+        "array<string, mixed>",
+        "string $reply",
+        "int $user_id"
+      ],
+      "where": "includes/core/class-leads.php:318",
+      "purpose": "Send a lead reply. Free's Notifications sends it; return true once sent.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_should_send_notification",
+      "type": "filter",
+      "args_count": 4,
+      "args_signature": [
+        "bool $send",
+        "string $event_key",
+        "int $user_id",
+        "array $context"
+      ],
+      "where": "includes/workflow/class-notifications.php:1242",
+      "purpose": "Filter: whether to send this notification. The demo import returns false while it publishes.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_submission_title_placeholder",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "string $placeholder",
+        "string $listing_type"
+      ],
+      "where": "templates/blocks/listing-submission/step-basic.php:41",
+      "purpose": "Example text in the listing title field.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_user_public_name",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "string $name",
+        "\\WP_User $user"
+      ],
+      "where": "includes/helpers.php:493",
+      "purpose": "Filter: the public name of a member.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_visible_meta",
+      "type": "filter",
+      "args_count": 3,
+      "args_signature": [
+        "array $values",
+        "int $post_id",
+        "string $context"
+      ],
+      "where": "includes/core/class-meta-handler.php:410",
+      "purpose": "Filter: the meta values shown for a listing on the page or in the API.",
+      "consumed_by": []
+    },
+    {
+      "name": "wb_listora_weekly_summary_due",
+      "type": "action",
+      "args_count": 2,
+      "args_signature": [
+        "int $owner_id",
+        "array<string,mixed> $summary"
+      ],
+      "where": "includes/workflow/class-weekly-summary.php:143",
+      "purpose": "An owner's weekly summary is ready to mail. Notifications sends it.",
+      "consumed_by": []
     }
   ],
   "frontend_assets": {
@@ -7819,9 +8152,9 @@
     "ci_local": "npm run lint:js && npm run lint:css && composer phpstan && composer phpcs && composer phpunit"
   },
   "generated": {
-    "at": "2026-09-30",
-    "from": "release gate D reconciliation - 1.9.0",
-    "branch": "1.9.0",
+    "at": "2026-12-23",
+    "from": "release gate D - 2.2.0",
+    "branch": "2.2.0",
     "schema_version": "v2.1",
     "scan_scope": "distignore+refined",
     "scan_path": ".",
@@ -7829,6 +8162,11 @@
     "js_file_count": 70,
     "css_file_count": 50,
     "refresh_history": [
+      {
+        "date": "2026-12-23",
+        "type": "release delta - 2.2.0",
+        "summary": "Fired hooks compared with the source and REST routes with the live registry; every missing one added."
+      },
       {
         "date": "2026-09-30",
         "type": "release gate D reconciliation - 1.9.0",
@@ -8869,8 +9207,8 @@
       "includes/**/*.php"
     ]
   },
-  "generated_at": "2026-09-30",
-  "hooks_fired_count": 423,
+  "generated_at": "2026-12-23",
+  "hooks_fired_count": 460,
   "static_utilities": [
     {
       "class": "WBListora\\Core\\Photo_Cleaner",
@@ -8968,7 +9306,7 @@
       "filters": "wb_listora_review_criteria (via wb_listora_get_review_criteria)"
     }
   ],
-  "release_verification": "2026-09-30: re-verified for the second 1.9.0 retag - adds wb_listora_render_credit_billing_form() (template helper) and assets/js/credit-billing.js (window.listoraCreditBilling); no hook, route, option or CPT added.",
+  "release_verification": "2026-12-23: 2.2.0 - every fired hook and every REST route in the code is listed.",
   "entry_point_exceptions": [
     {
       "data": "favorites table",

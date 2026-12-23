@@ -1854,7 +1854,7 @@ function wb_listora_listing_actions( int $post_id, ?array $meta = null ): array 
 			$add( 'tickets', __( 'Get tickets', 'wb-listora' ), 'ticket_url', 'url', array( 'in_person' => false ) );
 		}
 		if ( ! wb_listora_job_closed( $post_id ) ) {
-			$add( 'apply', __( 'Apply', 'wb-listora' ), 'apply_url', 'url' );
+			$add( 'apply', _x( 'Apply', 'job listing button', 'wb-listora' ), 'apply_url', 'url' );
 		}
 		$add( 'appointment', __( 'Book appointment', 'wb-listora' ), 'appointment_url', 'url' );
 		$add( 'enroll', __( 'Enroll', 'wb-listora' ), 'enrollment_url', 'url', array( 'in_person' => in_array( $meta['format'] ?? '', array( 'in-person', 'hybrid' ), true ) ) );

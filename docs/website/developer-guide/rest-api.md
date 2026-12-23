@@ -396,7 +396,7 @@ When **wb-listora-pro** is active, every route below registers under the same `l
 
 | Method | Route | Permission | Purpose |
 |---|---|---|---|
-| POST | `/listings/{id}/contact` | public + nonce | Deprecated in 2.0.0, removed in 2.2.0: an alias of `/listings/{id}/contact-form` |
+| POST | `/listings/{id}/contact` | public + nonce | Deprecated in 2.0.0, still answers in 2.2.0, removed in a later version: an alias of `/listings/{id}/contact-form` |
 
 ## Filters & extensibility
 
