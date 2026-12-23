@@ -2,7 +2,7 @@
 
 All notable changes to WB Listora will be documented in this file.
 
-## [2.2.1] - 2026-12-23
+## [2.3.0] - 2026-12-23
 
 - New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
 - Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
@@ -24,7 +24,7 @@ All notable changes to WB Listora will be documented in this file.
 - Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
 - Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
 - Dev      - Abilities have translatable labels and state all four flags. Those that overwrite saved data are now marked destructive, so their REST method is DELETE.
-- Compat   - Released together with WB Listora Pro 2.2.1. Install both updates together.
+- Compat   - Released together with WB Listora Pro 2.3.0. Install both updates together.
 
 ## [2.2.0] - 2026-12-23
 

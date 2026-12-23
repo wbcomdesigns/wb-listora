@@ -188,7 +188,7 @@ function wb_listora_sideload_listing_image( string $url, int $post_id, string $n
  * Pictures that work replace the saved gallery; when none works, it stays as it was.
  * shortcut: importing the same file again downloads its pictures again, like the featured image does.
  *
- * @since 2.2.1
+ * @since 2.3.0
  *
  * @param int   $post_id Listing ID.
  * @param mixed $value   Media IDs and web addresses, as a list or as text with a comma, semicolon, "|" or space between them.
@@ -230,7 +230,7 @@ function wb_listora_import_gallery( int $post_id, $value ): array {
 /**
  * The report line for pictures wb_listora_import_gallery() could not add.
  *
- * @since 2.2.1
+ * @since 2.3.0
  *
  * @param string   $where  "Row 12", "Feature 3" or the listing's title.
  * @param string[] $failed Entries that could not be added.

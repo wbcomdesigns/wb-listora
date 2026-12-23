@@ -5,7 +5,7 @@
  * Administrators only. The website and the app keep using their own routes.
  *
  * @package WBListora\REST
- * @since 2.2.1
+ * @since 2.3.0
  */
 
 namespace WBListora\REST;
@@ -326,7 +326,7 @@ class Manage_Controller {
 		/**
 		 * Filter what the plugin says about itself.
 		 *
-		 * @since 2.2.1
+		 * @since 2.3.0
 		 *
 		 * @param array<string, mixed> $about The answer of manage/describe.
 		 */

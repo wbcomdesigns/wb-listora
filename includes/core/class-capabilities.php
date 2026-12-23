@@ -461,7 +461,7 @@ class Capabilities {
 	 *
 	 * Who may add listings is the owner's choice, so that one is not counted.
 	 *
-	 * @since 2.2.1
+	 * @since 2.3.0
 	 *
 	 * @return string[]
 	 */

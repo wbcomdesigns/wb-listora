@@ -6,7 +6,7 @@
  * over REST needs: how many of what, small steps, a dry run, and nothing fetched or sent.
  *
  * @package WBListora\Core
- * @since 2.2.1
+ * @since 2.3.0
  */
 
 namespace WBListora\Core;

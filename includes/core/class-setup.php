@@ -6,7 +6,7 @@
  * owner's choice (types, place, map, payments) is reported, never guessed.
  *
  * @package WBListora\Core
- * @since 2.2.1
+ * @since 2.3.0
  */
 
 namespace WBListora\Core;
@@ -103,7 +103,7 @@ class Setup {
 		/**
 		 * Filter the parts of setup that can be done without a decision of the owner.
 		 *
-		 * @since 2.2.1
+		 * @since 2.3.0
 		 *
 		 * @param array<string, array{missing: string[], run: callable}> $fixes Names of what is missing, and what makes them.
 		 */

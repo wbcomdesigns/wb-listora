@@ -1,6 +1,6 @@
 <?php
 /**
- * Cursor lists, imported galleries, hidden setting keys and ability flags (2.2.1).
+ * Cursor lists, imported galleries, hidden setting keys and ability flags (2.3.0).
  *
  * @package WBListora\Tests
  */

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  * never be stored under such an author with a live one (see on_save(), on_user_removed()
  * and the importers).
  *
- * @since 2.2.1
+ * @since 2.3.0
  */
 final class Shortcode_Guard {
 

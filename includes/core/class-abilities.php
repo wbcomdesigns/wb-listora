@@ -150,7 +150,7 @@ class Abilities {
 		 * @since 2.1.3
 		 *
 		 * @param array $rows name => [ method, route (under listora/v1), description, label, readonly, destructive, idempotent, open_world, output ].
-		 *                    The shape before 2.2.1, [ method, route, description, 'read' or 'destroy' ], still works.
+		 *                    The shape before 2.3.0, [ method, route, description, 'read' or 'destroy' ], still works.
 		 */
 		return (array) apply_filters( 'wb_listora_abilities', $rows );
 	}
@@ -166,7 +166,7 @@ class Abilities {
 				continue;
 			}
 
-			if ( ! isset( $row[7] ) ) { // A row in the shape before 2.2.1.
+			if ( ! isset( $row[7] ) ) { // A row in the shape before 2.3.0.
 				$flag = $row[3] ?? '';
 				$read = 'GET' === $method || 'read' === $flag;
 				$row  = array( $method, $route, $description, ucfirst( str_replace( '-', ' ', $name ) ), $read, 'DELETE' === $method || 'destroy' === $flag, $read || 'PUT' === $method || 'DELETE' === $method, false );
@@ -372,7 +372,7 @@ class Abilities {
 			/**
 			 * Filters the descriptions of ability inputs. Pro adds its own here.
 			 *
-			 * @since 2.2.1
+			 * @since 2.3.0
 			 *
 			 * @param array<string, string> $texts "ability.input", "first part of the route/input" or "input" => description.
 			 */

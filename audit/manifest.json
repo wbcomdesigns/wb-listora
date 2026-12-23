@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.2.1",
+    "version": "2.3.0",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -40,7 +40,7 @@
       "1.8.0 release delta (2026-09-23, targeted, hand-authored - never the deterministic generator). ADDED IN 1.8.0: +5 REST routes for the BuddyNext space showcase (POST /listings/{id}/spaces, GET /spaces/{space_id}/listings, GET /spaces/{space_id}/listings/pending, POST /spaces/{space_id}/listings/{id}/approve, DELETE /spaces/{space_id}/listings/{id}; includes/rest/class-space-listings-controller.php); +1 table listora_space_listings (Space_Listings_Model); fired hooks: +9 filters recorded earlier (space showcase/member gates, 4 cron per-run ceilings fired through a variable name, 3 listing-report filters) plus 8 more @since 1.8.0 found in this pass (wb_listora_admin_features_checkbox_grid, wb_listora_lead_recorded, wb_listora_listing_owner_name, wb_listora_listing_owner_url, wb_listora_map_block_clustering, wb_listora_member_listing_statuses, wb_listora_services_enabled, wb_listora_user_can_act); wb_listora_review_after_content gains a Free consumer (per-criterion stars); dashboard-stats filter now runs on cache hits; review owner_reply returns 403 listora_review_not_approved for non-approved reviews; admin review moderation dispatches the review REST routes. No new admin screens, WP-CLI subcommands or caps in 1.8.0. DRIFT RECONCILED IN THIS PASS (predates 1.8.0, verified against the live REST registry and git history): REST 63 -> 71 (+/listings/{id}/report from 1.2.x, +/me/blocks and /me/blocks/{user_id} from 1.5.0, +the 5 space routes above); tables 11 -> 12; admin_pages: duplicate top-level 'listora' entry folded into one, +Service Categories (1.6.0) and +Integrations (1.2.1), and the Listora/Reviews/Claims capabilities corrected to view_listora_dashboard / moderate_listora_reviews / manage_listora_claims; wp_cli +repair-locations and +repair-credit-ledger (both 1.5.0); hooks_fired +17 (the 8 x 1.8.0 above, 8 x 1.7.0: wb_listora_before_system_renew_listing, wb_listora_credit_purchase_paths, wb_listora_currencies, wb_listora_email_change_confirmed, wb_listora_media_attached_to_listing, wb_listora_page_mapping_forgotten, wb_listora_should_expire_listing, wb_listora_trusted_package_hosts; and wb_listora_cleanup_unverified_listings, the cron hook the CLI fires through a class constant). hooks_fired_count equals the array length.",
       "1.9.0 delta (targeted, hand-authored): +1 public helper wb_listora_member_review_statuses_sql() (includes/helpers.php) - the one status set for a member's own review count and list on the dashboard and in REST dashboard/stats, /reviews and /profile (card 10331641303). No new hooks, routes or tables.",
       "1.9.0 delta (URL params, card 10335750932): +3 public helpers in includes/search/search-url-helpers.php - wb_listora_url_arg() (read listora_{name}, bare-name fallback), wb_listora_url_args() (search args to listora_ query args), wb_listora_search_args_from_query() (stored query map to engine names). Page-URL filter params renamed to listora_*; REST params unchanged. No new hooks, routes or tables.",
-      "2.2.1 delta (targeted, hand-authored): site setup over REST and abilities. New classes Settings_Registry (every setting by id; filter wb_listora_settings_registry; OPENS lists values that need confirm), Setup (state/run; filter wb_listora_setup_fixes) and Demo_Content (kinds/state/seed in steps), all in includes/core, behind Manage_Controller (/manage/settings, /setup, /describe, /demo; manage_options). New filter wb_listora_describe. No new table, option or stored key. Bundled demo photos in demo/images."
+      "2.3.0 delta (targeted, hand-authored): site setup over REST and abilities. New classes Settings_Registry (every setting by id; filter wb_listora_settings_registry; OPENS lists values that need confirm), Setup (state/run; filter wb_listora_setup_fixes) and Demo_Content (kinds/state/seed in steps), all in includes/core, behind Manage_Controller (/manage/settings, /setup, /describe, /demo; manage_options). New filter wb_listora_describe. No new table, option or stored key. Bundled demo photos in demo/images."
     ]
   },
   "rest": {
@@ -8206,7 +8206,7 @@
   "generated": {
     "at": "2026-12-23",
     "from": "release gate D - 2.2.0",
-    "branch": "2.2.1",
+    "branch": "2.3.0",
     "schema_version": "v2.1",
     "scan_scope": "distignore+refined",
     "scan_path": ".",
