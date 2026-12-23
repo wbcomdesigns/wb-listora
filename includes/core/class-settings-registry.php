@@ -28,12 +28,19 @@ final class Settings_Registry {
 	const HIDDEN = '********';
 
 	/**
-	 * Values that let other services or the public in: they need a yes, as every secret does.
+	 * Settings that guard the site: their values from closed to open. A step to a later value needs a yes,
+	 * as every secret does. An add-on's row can say the same in `opens`.
 	 */
 	const OPENS = array(
-		'app_password_login'        => true,
-		'feature.outgoing_webhooks' => true,
-		'visibility'                => 'public',
+		'app_password_login'        => array( false, true ),
+		'feature.outgoing_webhooks' => array( false, true ),
+		'visibility'                => array( 'coming_soon', 'private', 'public' ),
+		'visibility_scope'          => array( 'site', 'directory' ),
+		'moderation'                => array( 'manual', 'auto_approve' ),
+		'reviews.auto_approve'      => array( false, true ),
+		'need_moderation'           => array( 'manual', 'auto' ),
+		'submission_who'            => array( 'roles', 'any' ),
+		'captcha_provider'          => array( 'a provider', 'none' ),
 	);
 
 	/**
@@ -41,7 +48,7 @@ final class Settings_Registry {
 	 *
 	 * A row has section (a settings tab), group (the box on it), label, type and description. Optional:
 	 * choices (value => label), min, max, default, secret, option (a WordPress option of its own; add
-	 * `key` when that option is an array), read and write (callables).
+	 * `key` when that option is an array), read and write (callables), opens (values from closed to open).
 	 * Types: boolean, integer, number, string, html, url, email, color, list, page.
 	 * Without option or write, the id is a key in wb_listora_settings; "." goes one level down.
 	 *
@@ -187,7 +194,7 @@ final class Settings_Registry {
 					'old' => $old[ $id ],
 					'new' => $new[ $id ],
 				);
-				if ( $secret || ( isset( self::OPENS[ $id ] ) && self::OPENS[ $id ] === $new[ $id ] ) ) {
+				if ( $secret || self::opens( $id, $rows[ $id ], $old[ $id ], $new[ $id ] ) ) {
 					$result[ $id ]['needs_confirm'] = true;
 				}
 			}
@@ -197,7 +204,7 @@ final class Settings_Registry {
 		}
 		$sensitive = array_keys( array_filter( $result, static fn( $change ) => isset( $change['needs_confirm'] ) ) );
 		if ( $sensitive && ! $confirm ) {
-			return self::refuse( array_fill_keys( $sensitive, __( 'This changes a key or opens the site. Ask the site owner, then send confirm: true.', 'wb-listora' ) ) );
+			return self::refuse( array_fill_keys( $sensitive, __( 'This changes a key, or lets more people, posts or services in. Ask the site owner, then send confirm: true.', 'wb-listora' ) ) );
 		}
 
 		if ( null !== $stored ) {
@@ -218,6 +225,23 @@ final class Settings_Registry {
 			$result[ $id ]['new'] = $new[ $id ];
 		}
 		return $result;
+	}
+
+	/**
+	 * Whether a change lets more people, posts or services in.
+	 *
+	 * @param string               $id  Setting id.
+	 * @param array<string, mixed> $row Row.
+	 * @param mixed                $old Value now.
+	 * @param mixed                $new Value asked for.
+	 * @return bool
+	 */
+	private static function opens( string $id, array $row, $old, $new ): bool {
+		if ( 'submission_roles' === $id ) {
+			return (bool) array_diff( (array) $new, (array) $old );
+		}
+		$steps = $row['opens'] ?? self::OPENS[ $id ] ?? array();
+		return (int) array_search( $new, $steps, true ) > (int) array_search( $old, $steps, true );
 	}
 
 	/**

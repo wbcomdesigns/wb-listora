@@ -70,6 +70,13 @@ class ManageSettingsTest extends WP_UnitTestCase {
 			$this->assertSame( 'REAL-KEY', get_option( 'wb_listora_settings' )['google_maps_key'] );
 			$this->assertNotSame( 7, get_option( 'wb_listora_settings' )['per_page'] ?? 0 );
 		}
+		$needs = fn( $id, $value ) => isset( $this->send( 'PUT', array( 'settings' => array( $id => $value ), 'dry_run' => true ) )->get_data()['changed']->{$id}['needs_confirm'] );
+		foreach ( array( 'moderation' => array( 'manual', 'auto_approve' ), 'captcha_provider' => array( 'recaptcha_v2', 'none' ), 'submission_roles' => array( array( 'editor' ), array( 'editor', 'subscriber' ) ), 'submission_who' => array( 'roles', 'any' ) ) as $id => $values ) {
+			Settings_Registry::update( array( $id => $values[0] ), false, true );
+			$this->assertTrue( $needs( $id, $values[1] ), $id );
+			Settings_Registry::update( array( $id => $values[1] ), false, true );
+			$this->assertFalse( $needs( $id, $values[0] ), $id );
+		}
 		$this->assertSame( 200, $this->send( 'PUT', array( 'settings' => array( 'google_maps_key' => '' ), 'confirm' => true ) )->get_status() );
 		$this->assertSame( '', get_option( 'wb_listora_settings' )['google_maps_key'] );
 		$this->send( 'PUT', array( 'settings' => array( 'app_password_login' => true ), 'confirm' => true ) );
