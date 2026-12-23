@@ -42,7 +42,13 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 A closed directory also closes the page-head API of Yoast and Rank Math.
 
+* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text shows as it was typed.
+* Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
+* Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
+* Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
+* Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
+* Dev      - Abilities have translatable labels and state all four flags. Those that overwrite saved data are now marked destructive, so their REST method is DELETE.
 * Compat   - Released together with WB Listora Pro 2.2.1. Install both updates together.
 
 = 2.2.0 - December 2026 =
