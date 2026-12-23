@@ -2,10 +2,10 @@
   "mode": "combo",
   "release_version": "2.2.0",
   "pro_version": "2.2.0",
-  "ran_at": "2026-12-23T06:08:10Z",
+  "ran_at": "2026-12-23T07:14:46Z",
   "commits": {
-    "free": "661efd99",
-    "pro": "37ed307"
+    "free": "bb4d6243",
+    "pro": "c4e5c37"
   },
   "theme": "reign-theme 8.1.4",
   "sections": {
@@ -15,24 +15,24 @@
       "skipped": 4
     },
     "B_upgrade": {
-      "pass": 2,
+      "pass": 3,
       "fail": 0,
-      "skipped": 2
+      "skipped": 1
     },
     "C_core_flows": {
-      "pass": 17,
+      "pass": 25,
       "fail": 0,
-      "skipped": 31
+      "skipped": 23
     },
     "D_regression_guards": {
-      "pass": 52,
+      "pass": 203,
       "fail": 0,
-      "skipped": 440
+      "skipped": 296
     },
     "E_pro_smoke": {
-      "pass": 23,
+      "pass": 29,
       "fail": 0,
-      "skipped": 15
+      "skipped": 9
     },
     "E2_environment": {
       "pass": 0,
@@ -45,9 +45,9 @@
       "skipped": 2
     },
     "S_pro_supplements": {
-      "pass": 15,
+      "pass": 39,
       "fail": 0,
-      "skipped": 33
+      "skipped": 9
     }
   },
   "core_rows": {
@@ -93,7 +93,14 @@
       "S45",
       "S46",
       "S47",
-      "S48"
+      "S48",
+      "D.same-date-pages",
+      "D.charged-once-in-parallel",
+      "D.import-broken-row",
+      "D.visual-import-fields",
+      "D.refund-low-balance",
+      "D.need-published-no-review-mail",
+      "D.failed-import-file"
     ],
     "not_executed": []
   },
@@ -119,8 +126,8 @@
   ],
   "coverage": {
     "core": "16/16",
-    "release_d": "17/17",
-    "older_d": 38,
+    "release_d": "25/25",
+    "older_d": 182,
     "viewports": [
       1440,
       390
