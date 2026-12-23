@@ -210,8 +210,8 @@ class Abilities {
 	/**
 	 * Whether AI tools (an MCP connector, an AI chat) are offered this ability.
 	 *
-	 * All are, except those that answer with a secret or a private link, hold messages from
-	 * visitors or logs, or reach people outside the site: text a visitor wrote could steer an
+	 * All are, except those that answer with a secret, a private link, tax details or members'
+	 * email addresses, hold messages from visitors or logs, or reach people outside the site: text a visitor wrote could steer an
 	 * assistant that can also send mail.
 	 *
 	 * @param string $name       Ability name without the namespace.
@@ -220,7 +220,7 @@ class Abilities {
 	 */
 	private static function is_public( string $name, bool $open_world ): bool {
 		// A new webhook answers with its signing secret; the others answer with a receipt link that opens without a login.
-		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries' );
+		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'list-webhooks', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses' );
 		$public  = ! $open_world && ! in_array( $name, $private, true );
 
 		/**
@@ -229,7 +229,7 @@ class Abilities {
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param bool   $public Default true, except secrets, private links, visitors' messages, logs and outgoing mail.
+		 * @param bool   $public Default true, except secrets, private links, tax details, members' emails, messages, logs and outgoing mail.
 		 * @param string $name   Ability name without the namespace.
 		 */
 		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );
@@ -277,7 +277,7 @@ class Abilities {
 			'items' => array( 'type' => 'integer' ),
 		);
 		// Form plumbing: browser tokens and spam traps mean nothing here.
-		$args = array_diff_key( (array) ( $handler['args'] ?? array() ), array_flip( array( 'listora_nonce', 'listora_hp_field', 'hp', 'listora_captcha_token', 'listora_captcha_provider' ) ) );
+		$args = array_diff_key( (array) ( $handler['args'] ?? array() ), array_flip( array( '_wpnonce', 'listora_nonce', 'listora_hp_field', 'hp', 'listora_captcha_token', 'listora_captcha_provider' ) ) );
 
 		foreach ( $args as $key => $arg ) {
 			$property = array_intersect_key( (array) $arg, $keep );
@@ -290,6 +290,16 @@ class Abilities {
 			}
 		}
 
+		if ( 'submit-listing' === $name ) {
+			// Only read by the spam and duplicate checks, never saved: the listing's own are meta_website and meta_address.
+			unset( $properties['website'], $properties['lat'], $properties['lng'] );
+		}
+		if ( 'claim-listing' === $name ) {
+			unset( $properties['role'] ); // The route does not save it.
+		}
+		if ( isset( $properties['status'] ) && in_array( $name, array( 'submit-listing', 'update-listing' ), true ) ) {
+			$properties['status']['description'] = __( 'Send "draft" to keep a new listing or a draft unpublished. Does not take a live listing offline: use deactivate-listing.', 'wb-listora' );
+		}
 		if ( 'update-my-profile' === $name ) {
 			unset( $properties['email'] ); // Changing it needs the account password, which must never go through an AI tool.
 		}
@@ -353,15 +363,13 @@ class Abilities {
 				}
 				return $properties;
 
-			case 'create-review':
-				return array( 'review_photos' => $ids + array( 'description' => __( 'Media IDs of photos for the review.', 'wb-listora' ) ) );
-
 			case 'update-my-profile':
 				return array(
 					'social_links' => array(
-						'type'        => 'array',
-						'items'       => array( 'type' => 'object' ),
-						'description' => __( 'List of { platform, url }.', 'wb-listora' ),
+						'type'                 => 'object',
+						'properties'           => array_fill_keys( array_keys( Field::social_link_platforms() ), array( 'type' => 'string' ) ),
+						'additionalProperties' => false,
+						'description'          => __( 'Profile address per platform. Replaces all saved links, so send the ones to keep too.', 'wb-listora' ),
 					),
 				);
 		}

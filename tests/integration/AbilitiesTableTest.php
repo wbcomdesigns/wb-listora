@@ -79,6 +79,21 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $allowed );
 	}
 
+	public function test_the_profile_keeps_the_social_links_it_is_sent() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$links = array( 'facebook' => 'https://facebook.com/a' );
+		$this->run_it( 'update-my-profile', array( 'social_links' => $links, 'confirm' => true ) );
+		$this->assertSame( $links, $this->run_it( 'get-my-profile' )['social_links'] );
+		$this->assertWPError( wp_get_ability( 'listora/update-my-profile' )->execute( array( 'social_links' => array( array( 'platform' => 'facebook', 'url' => 'https://facebook.com/b' ) ), 'confirm' => true ) ) );
+		$this->assertSame( $links, $this->run_it( 'get-my-profile' )['social_links'], 'A wrong shape must not wipe them.' );
+	}
+
+	public function test_a_draft_has_a_real_date() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'draft', 'post_date' => '2026-03-04 05:06:07' ) );
+		$this->assertStringStartsWith( '2026-03-04T', $this->run_it( 'get-listing', array( 'id' => $id ) )['created_at'] );
+	}
+
 	public function test_the_contract_runs() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$this->assertSame( WB_LISTORA_VERSION, $this->run_it( 'describe' )['version'] );

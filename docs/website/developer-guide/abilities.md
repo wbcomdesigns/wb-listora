@@ -63,8 +63,11 @@ The photos come with the plugin, so nothing is downloaded, and no email is sent.
 AI tools are offered every ability except those that:
 
 - answer with a secret or a private link, such as a new webhook's signing secret or a receipt;
-- hold visitors' messages or logs: enquiries, claims, the audit log, the email log and webhook deliveries;
-- send something outside the site: emails and webhooks.
+- show members' email addresses, tax details or webhook addresses: moderators, coupon usage, billing details and webhooks;
+- hold private messages or logs: enquiries, claims, quotes on a need, the audit log, the email log and webhook deliveries;
+- exist to send something outside the site: emails and webhooks.
+
+Other abilities can still cause the site's normal notification emails, for example when a listing is submitted or a review is approved.
 
 An administrator can still run those over REST. To offer one, or hide another:
 

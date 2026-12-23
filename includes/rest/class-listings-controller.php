@@ -756,7 +756,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// ISO-8601 timestamps for headless clients: the stock schema has no
 		// stable RFC-3339 GMT fields, so expose `created_at` / `updated_at`.
-		$data['created_at'] = mysql_to_rfc3339( $post->post_date_gmt );
+		$data['created_at'] = mysql_to_rfc3339( get_gmt_from_date( $post->post_date ) ); // A draft has no post_date_gmt.
 		$data['updated_at'] = mysql_to_rfc3339( $post->post_modified_gmt );
 
 		// Add taxonomy terms.
@@ -853,7 +853,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			'author_id'      => (int) $post->post_author,
 			'date'           => $post->post_date,
 			'modified'       => $post->post_modified,
-			'created_at'     => mysql_to_rfc3339( $post->post_date_gmt ),
+			'created_at'     => mysql_to_rfc3339( get_gmt_from_date( $post->post_date ) ), // A draft has no post_date_gmt.
 			'updated_at'     => mysql_to_rfc3339( $post->post_modified_gmt ),
 			'featured_image' => $featured_image,
 			'url'            => get_permalink( $post_id ),

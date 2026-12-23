@@ -23,12 +23,12 @@ class SecurityReview213Test extends WP_UnitTestCase {
 	}
 
 	public function test_reads_that_return_member_emails_are_not_offered_to_mcp() {
-		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_mcp_public' );
+		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_public' );
 		$method->setAccessible( true );
-		$this->assertFalse( $method->invoke( null, 'get-coupon-usage', true ) );
-		$this->assertFalse( $method->invoke( null, 'list-moderators', true ) );
-		$this->assertFalse( $method->invoke( null, 'list-leads', true ) );
-		$this->assertFalse( $method->invoke( null, 'get-lead', true ) );
+		$this->assertFalse( $method->invoke( null, 'get-coupon-usage', false ) );
+		$this->assertFalse( $method->invoke( null, 'list-moderators', false ) );
+		$this->assertFalse( $method->invoke( null, 'list-leads', false ) );
+		$this->assertFalse( $method->invoke( null, 'get-lead', false ) );
 	}
 
 	public function test_the_visitor_answers_whoever_wrote_the_reply() {
