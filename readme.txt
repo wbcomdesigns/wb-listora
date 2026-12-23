@@ -44,9 +44,11 @@ Administrators can set up and run the whole directory with their own AI tools, a
 
 * New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
 * Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
+* Improve  - More admin work for AI tools: import, export and migrate listings, change an owner, restore a listing, send a renewal reminder, resend an email, and edit email texts, categories, tags, locations and features.
+* Improve  - A list asked for by an AI tool answers with 10 rows, or up to 100 when asked, and a link to the admin screen with the rest. The REST API answers as before.
 * Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 * Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
-* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text shows as it was typed.
+* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text, titles included, shows as it was typed.
 * Fix      - Removing demo content gives each listing type its own features and categories back.
 * Fix      - Listora blocks look the same in the block editor as on the site.
 * Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
@@ -59,6 +61,7 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
+* Dev      - New REST routes under /manage for listings, terms, email texts, pages, menus, import and migration. Administrators only.
 * Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
 * Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
 * Dev      - Abilities have translatable labels and state all four flags. Those that overwrite saved data are now marked destructive, so their REST method is DELETE.

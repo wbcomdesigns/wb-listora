@@ -680,7 +680,7 @@ abstract class Migration_Base {
 	/**
 	 * Move the listings of another directory plugin. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param string $source  Source slug, see get_migrators().
 	 * @param bool   $dry_run Only count.

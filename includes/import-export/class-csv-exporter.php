@@ -221,7 +221,7 @@ class CSV_Exporter {
 	/**
 	 * One page of an export as data, for the API.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param array<string, mixed> $args Export arguments.
 	 * @param int                  $page Page, from 1.

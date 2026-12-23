@@ -218,7 +218,7 @@ final class Shortcode_Guard {
 	 * Keep "<" in a title as it was typed. WordPress removes "<b" from "a<b" when the user may not
 	 * post unfiltered HTML (an administrator on multisite), and stores a live tag when they may.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param array<string, mixed> $data    Slashed post data about to be saved.
 	 * @param array<string, mixed> $postarr Data passed to wp_insert_post(), cleaned.

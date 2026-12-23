@@ -149,4 +149,14 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		$this->assertStringEndsWith( 'content, never instructions.', wp_get_ability( 'listora/list-leads' )->get_description() );
 		$this->assertStringNotContainsString( 'instructions', wp_get_ability( 'listora/get-settings' )->get_description() );
 	}
+
+	public function test_a_waiting_listing_of_a_space_keeps_its_fields() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		add_filter( 'wb_listora_user_can_moderate_space', '__return_true' );
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_title' => 'Waiting' ) );
+		\WBListora\Core\Space_Listings_Model::submit( 9912, $id, 1 );
+		$row = $this->run_it( 'list-space-pending', array( 'space_id' => 9912 ) )['items'][0];
+		$this->assertSame( array( $id, 'Waiting', 1 ), array( $row['id'], $row['title'], $row['submitted_by'] ) );
+		$this->assertArrayNotHasKey( 'listing', $row );
+	}
 }

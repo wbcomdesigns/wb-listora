@@ -552,7 +552,7 @@ class Taxonomy_Fields {
 	/**
 	 * Save how a category or feature looks. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param int                  $term_id Term.
 	 * @param array<string, mixed> $look    icon (name), image (attachment ID), color (hex). Only what is given changes; empty clears it.

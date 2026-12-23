@@ -1806,7 +1806,7 @@ class Notifications {
 	/**
 	 * Keep the email log this long from now on, and delete the older entries. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param int $days One of retention_choices().
 	 * @return int Entries deleted.

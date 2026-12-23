@@ -240,7 +240,7 @@ class Email_Templates_Page {
 	/**
 	 * Change the text of one email. The other emails keep theirs.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param string               $event   Event key from get_event_map().
 	 * @param array<string, mixed> $changes Subject, body or both, unslashed. An empty one goes back to the default.

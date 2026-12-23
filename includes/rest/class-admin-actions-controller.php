@@ -5,7 +5,7 @@
  * Each route calls the function its screen calls.
  *
  * @package WBListora\REST
- * @since 2.4.0
+ * @since 2.3.0
  */
 
 namespace WBListora\REST;

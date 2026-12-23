@@ -828,7 +828,7 @@ class Listing_Columns {
 	/**
 	 * Accept a listing whose owner did not click the link in the email. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param int $post_id Listing waiting for its email check.
 	 * @return string Its status now.
@@ -914,7 +914,7 @@ class Listing_Columns {
 	/**
 	 * Send the renewal reminder of one listing now. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param int $post_id Listing.
 	 * @return void

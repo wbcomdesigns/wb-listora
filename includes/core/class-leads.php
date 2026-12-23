@@ -375,7 +375,7 @@ class Leads {
 	/**
 	 * Keep leads this long from now on, and delete the older ones. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @param int $months One of retention_choices().
 	 * @return void

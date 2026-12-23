@@ -88,7 +88,7 @@ class Abilities {
 		'search-listings'      => array( array( 'listings' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o distance:x is_featured:b is_verified:b excerpt:s~' ), 'edit.php?post_type=listora_listing', array( 's' => 'keyword', 'listora_type_filter' => 'type' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one row per line.
 		'list-listings'        => array( array( 'listings' => 'id:i title:s status:s listing_type:s link:s date:s author:i rating:o is_featured:b is_verified:b excerpt:s~' ), 'edit.php?post_type=listora_listing', array( 's' => 'search', 'post_status' => 'status' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one row per line.
 		'list-space-listings'  => array( array( 'items' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o excerpt:s~' ) ),
-		'list-space-pending'   => array( array( 'items' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o excerpt:s~' ) ),
+		'list-space-pending'   => array( array( 'items' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o excerpt:s~ submitted_by:i submitted_at:s' ) ),
 		'list-my-listings'     => array( array( 'listings' => 'id:i title:s status:s type:s url:s edit_url:s date:s expiry:s' ), 'edit.php?post_type=listora_listing' ),
 		'list-reviews'         => array( array( 'reviews' => 'id:i listing_id:i user_id:i user_name:s overall_rating:i title:s content:s owner_reply:x created_at:s' ), 'admin.php?page=listora-reviews&status=all' ),
 		'list-review-queue'    => array(
@@ -640,6 +640,7 @@ class Abilities {
 		foreach ( (array) ( $list[0] ?? array() ) as $key => $fields ) {
 			foreach ( (array) ( $data[ $key ] ?? array() ) as $i => $row ) {
 				$row   = (array) $row;
+				$row  += (array) ( $row['listing'] ?? array() ); // A space's waiting list keeps the listing one level down.
 				$short = array();
 				foreach ( explode( ' ', $fields ) as $field ) {
 					$name = explode( ':', $field )[0];

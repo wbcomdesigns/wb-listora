@@ -339,7 +339,7 @@ class Menu_Prompt {
 	/**
 	 * Put the pages no menu has yet into the site menu. The screen and the API share it.
 	 *
-	 * @since 2.4.0
+	 * @since 2.3.0
 	 *
 	 * @return int Links added.
 	 */
