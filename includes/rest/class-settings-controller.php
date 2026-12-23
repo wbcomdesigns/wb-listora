@@ -20,6 +20,10 @@ use WP_REST_Server;
  */
 class Settings_Controller extends WP_REST_Controller {
 
+	/** Settings holding a key; a reader sees only that one is set. */
+	private const SECRETS = array( 'captcha_secret_key', 'google_maps_key', 'kakao_maps_key', 'naver_maps_key', 'amap_maps_key', 'amap_security_code' );
+	private const HIDDEN  = '********';
+
 	protected $namespace = WB_LISTORA_REST_NAMESPACE;
 	protected $rest_base = 'settings';
 
@@ -444,8 +448,14 @@ class Settings_Controller extends WP_REST_Controller {
 	public function get_all_settings( $request ) {
 		$settings = get_option( 'wb_listora_settings', array() );
 		$defaults = wb_listora_get_default_settings();
+		$settings = wp_parse_args( $settings, $defaults );
+		foreach ( self::SECRETS as $key ) {
+			if ( ! empty( $settings[ $key ] ) ) {
+				$settings[ $key ] = self::HIDDEN;
+			}
+		}
 
-		return new WP_REST_Response( wp_parse_args( $settings, $defaults ), 200 );
+		return new WP_REST_Response( $settings, 200 );
 	}
 
 	/**
@@ -453,6 +463,12 @@ class Settings_Controller extends WP_REST_Controller {
 	 */
 	public function update_settings( $request ) {
 		$params = $request->get_params();
+		// Settings read here and sent back whole: a hidden key means "no change", never the new key.
+		foreach ( self::SECRETS as $key ) {
+			if ( self::HIDDEN === ( $params[ $key ] ?? null ) ) {
+				unset( $params[ $key ] );
+			}
+		}
 
 		// Route through the ONE canonical sanitizer that the wp-admin options.php
 		// path uses. A private type-switch handling only bool/int/float and falling
