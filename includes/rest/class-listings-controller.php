@@ -929,7 +929,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// Full content only in detail mode — cuts card payload by 10–50 KB.
 		if ( ! $card_mode ) {
-			$data['content'] = apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+			$data['content'] = \WBListora\Core\Shortcode_Guard::content( $post );
 			// Editors get the full text for the edit form; everyone else what the plan shows.
 			if ( ! wb_listora_user_can_edit_listing( $post_id ) ) {
 				$data['content'] = \WBListora\Core\Entitlements::description( $post_id, $data['content'] );

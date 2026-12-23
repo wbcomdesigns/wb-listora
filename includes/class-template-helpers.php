@@ -3424,6 +3424,21 @@ if ( ! function_exists( 'wb_listora_clean_line' ) ) {
 
 		return wp_kses_post( $kept ?? (string) $html );
 	}
+
+	/**
+	 * A description from an import file or another outside source: cleaned like
+	 * wb_listora_clean_html(), and shortcodes in it never run.
+	 *
+	 * The importing admin becomes the author but did not write the text.
+	 *
+	 * @since 2.2.1
+	 *
+	 * @param mixed $html Raw description; arrays and objects give ''.
+	 * @return string
+	 */
+	function wb_listora_clean_outside_html( $html ) {
+		return \WBListora\Core\Shortcode_Guard::encode( wb_listora_clean_html( $html ) );
+	}
 }
 
 if ( ! function_exists( 'wb_listora_render_icon' ) ) {

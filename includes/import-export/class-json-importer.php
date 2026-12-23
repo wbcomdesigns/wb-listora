@@ -203,9 +203,9 @@ class JSON_Importer {
 
 		// Description.
 		if ( isset( $item['description'] ) ) {
-			$data['description'] = wb_listora_clean_html( $item['description'] );
+			$data['description'] = wb_listora_clean_outside_html( $item['description'] );
 		} elseif ( isset( $item['content'] ) ) {
-			$data['description'] = wb_listora_clean_html( $item['content'] );
+			$data['description'] = wb_listora_clean_outside_html( $item['content'] );
 		}
 
 		// Categories (accept string, array, or comma-separated).

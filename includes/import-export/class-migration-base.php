@@ -407,6 +407,10 @@ abstract class Migration_Base {
 			'post_status'  => sanitize_text_field( $data['status'] ?? 'publish' ),
 			'post_author'  => absint( $data['author_id'] ?? get_current_user_id() ),
 		);
+		if ( empty( $data['author_id'] ) ) {
+			// Writer unknown: the text lands under the admin running the migration.
+			$post_data['post_content'] = \WBListora\Core\Shortcode_Guard::encode( $post_data['post_content'] );
+		}
 
 		if ( ! empty( $data['date'] ) ) {
 			$post_data['post_date']     = $data['date'];

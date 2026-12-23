@@ -242,9 +242,9 @@ class GeoJSON_Importer {
 
 		// Description.
 		if ( isset( $props['description'] ) ) {
-			$data['description'] = wb_listora_clean_html( $props['description'] );
+			$data['description'] = wb_listora_clean_outside_html( $props['description'] );
 		} elseif ( isset( $props['content'] ) ) {
-			$data['description'] = wb_listora_clean_html( $props['content'] );
+			$data['description'] = wb_listora_clean_outside_html( $props['content'] );
 		}
 
 		// Categories.

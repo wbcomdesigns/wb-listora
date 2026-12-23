@@ -1,0 +1,96 @@
+<?php
+/**
+ * Shortcodes run only in text written by someone trusted with unfiltered HTML.
+ *
+ * @package WBListora\Tests
+ */
+
+use WBListora\Core\Shortcode_Guard;
+
+/**
+ * @group listora
+ */
+class ShortcodeGuardTest extends WP_UnitTestCase {
+
+	private int $admin;
+	private int $member;
+
+	public function set_up() {
+		parent::set_up();
+		add_shortcode( 'lt_probe', static fn() => 'RAN' );
+		$this->admin  = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$this->member = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		if ( is_multisite() ) {
+			grant_super_admin( $this->admin );
+		}
+	}
+
+	public function tear_down() {
+		remove_shortcode( 'lt_probe' );
+		parent::tear_down();
+	}
+
+	private function listing( int $author, string $content = 'Text [lt_probe] end' ): WP_Post {
+		wp_set_current_user( $author );
+		return self::factory()->post->create_and_get( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $author, 'post_title' => 'T [lt_probe]', 'post_content' => $content ) );
+	}
+
+	private function shown( WP_Post $post ): string {
+		return html_entity_decode( Shortcode_Guard::content( $post ), ENT_QUOTES );
+	}
+
+	public function test_description_follows_the_author() {
+		$this->assertStringContainsString( 'Text [lt_probe] end', $this->shown( $this->listing( $this->member ) ) );
+		$this->assertStringContainsString( 'Text RAN end', $this->shown( $this->listing( $this->admin ) ) );
+		$this->assertStringNotContainsString( 'RAN', $this->shown( $this->listing( $this->member, '<!-- wp:search {"label":"[lt_probe]"} /-->' ) ) );
+	}
+
+	public function test_feeds_and_theme_loops_follow_the_author_too() {
+		foreach ( array( $this->member => 0, $this->admin => 1 ) as $author => $ran ) {
+			$GLOBALS['post'] = $this->listing( $author );
+			setup_postdata( $GLOBALS['post'] );
+			$this->assertSame( $ran, substr_count( apply_filters( 'the_content', get_the_content() ), 'RAN' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		}
+		wp_reset_postdata();
+	}
+
+	public function test_blocks_print_text_and_the_page_keeps_its_own() {
+		$listing = $this->listing( $this->member );
+		$block   = '<!-- wp:listora/listing-card {"listingId":' . $listing->ID . '} /-->';
+		$html    = apply_filters( 'the_content', 'Page [lt_probe]' . "\n\n" . $block . "\n\n" . 'After [lt_probe]' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$this->assertSame( 2, substr_count( $html, 'RAN' ), 'Only the two on the page itself run.' );
+		$this->assertStringContainsString( 'T [lt_probe]', html_entity_decode( $html ) );
+		$this->assertDoesNotMatchRegularExpression( '/<!--\/?[0-9a-f]{32}-->/', $html );
+	}
+
+	public function test_text_that_changes_hands_cannot_run() {
+		// Claim approved for, or handed back to, an admin.
+		$listing = $this->listing( $this->member );
+		wp_set_current_user( $this->admin );
+		wp_update_post( array( 'ID' => $listing->ID, 'post_author' => $this->admin ) );
+		$this->assertStringContainsString( 'Text [lt_probe] end', $this->shown( get_post( $listing->ID ) ) );
+
+		// An editor without the right rewrites an admin's listing; an unrelated save leaves the admin's own shortcode alone.
+		$listing = $this->listing( $this->admin );
+		wp_set_current_user( $this->member );
+		wp_update_post( array( 'ID' => $listing->ID, 'post_status' => 'pending' ) );
+		$this->assertStringContainsString( 'RAN', $this->shown( get_post( $listing->ID ) ) );
+		wp_update_post( array( 'ID' => $listing->ID, 'post_content' => 'New [lt_probe]' ) );
+		$this->assertStringContainsString( 'New [lt_probe]', $this->shown( get_post( $listing->ID ) ) );
+
+		// Account deleted, posts given to an admin.
+		$listing = $this->listing( $this->member );
+		wp_set_current_user( $this->admin );
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		is_multisite() ? remove_user_from_blog( $this->member, get_current_blog_id(), $this->admin ) : wp_delete_user( $this->member, $this->admin );
+		$post = get_post( $listing->ID );
+		$this->assertSame( $this->admin, (int) $post->post_author );
+		$this->assertStringContainsString( 'Text [lt_probe] end', $this->shown( $post ) );
+	}
+
+	public function test_encode_keeps_block_data_and_imports_are_not_trusted() {
+		$block = '<!-- wp:gallery {"ids":[1,2],"caption":"[lt_probe]"} -->[lt_probe]<!-- /wp:gallery -->';
+		$this->assertSame( '<!-- wp:gallery {"ids":[1,2],"caption":"&#91;lt_probe]"} -->&#91;lt_probe]<!-- /wp:gallery -->', Shortcode_Guard::encode( $block ) );
+		$this->assertSame( 'a &#91;lt_probe]', wb_listora_clean_outside_html( 'a [lt_probe]' ) );
+	}
+}

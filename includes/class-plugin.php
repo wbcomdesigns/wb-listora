@@ -402,6 +402,7 @@ final class Plugin {
 		Core\Claim_Proofs::init();
 		Core\Review_Share::init();
 		Core\Entitlements::init();
+		Core\Shortcode_Guard::init();
 
 		// Every Listora Site Health check, registered from one place.
 		Core\Site_Health::init();

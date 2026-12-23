@@ -1,0 +1,220 @@
+<?php
+/**
+ * Text members type is printed as typed, never run as a shortcode.
+ *
+ * @package WBListora
+ */
+
+namespace WBListora\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * WordPress prints blocks at the_content priority 9 and reads shortcodes in the
+ * finished page at 11. What our blocks print is final, so "[" becomes "&#91;"
+ * there, which browsers show as "[". The page's own shortcodes are outside our
+ * blocks and work as before. The blocks are marked first and cleaned later:
+ * WordPress fills in Interactivity API data after the render_block filters.
+ *
+ * Descriptions go through the_content themselves. Shortcodes in them work when
+ * the author may post unfiltered HTML, so text of anyone else must never be
+ * stored under such an author with a live "[" (see on_save(), on_user_removed()
+ * and the importers).
+ *
+ * @since 2.2.1
+ */
+final class Shortcode_Guard {
+
+	private const PREFIX  = 'listora/';
+	private const FILTERS = array( 'the_content', 'widget_block_content' );
+	private const TYPES   = array( 'listora_listing', 'listora_need' );
+
+	/**
+	 * Name of the marks, random per request so typed text can never match it.
+	 *
+	 * @var string
+	 */
+	private static string $mark = '';
+
+	/**
+	 * Hook the output and save filters.
+	 *
+	 * @return void
+	 */
+	public static function init(): void {
+		self::$mark = bin2hex( random_bytes( 16 ) );
+		add_filter( 'render_block', array( self::class, 'mark_block' ), PHP_INT_MAX, 2 );
+		// Late, so it runs after every filter that adds a block at priority 10.
+		add_action( 'wp_loaded', array( self::class, 'hook_content' ), PHP_INT_MAX );
+
+		add_filter( 'the_content', array( self::class, 'loop_content' ), 1 );
+		add_filter( 'wp_insert_post_data', array( self::class, 'on_save' ), PHP_INT_MAX, 2 );
+		// WordPress moves the posts of a removed user with a direct query, past the filter above.
+		add_action( 'delete_user', array( self::class, 'on_user_removed' ), 10, 2 );
+		add_action(
+			'remove_user_from_blog',
+			static function ( $user_id, $blog_id, $reassign = 0 ) {
+				self::on_user_removed( $user_id, $reassign );
+			},
+			10,
+			3
+		);
+	}
+
+	/**
+	 * Clean the content before shortcodes run, and again after: a block printed
+	 * by a shortcode is marked too.
+	 *
+	 * @return void
+	 */
+	public static function hook_content(): void {
+		foreach ( self::FILTERS as $filter ) {
+			add_filter( $filter, array( self::class, 'clean' ), 10 );
+			add_filter( $filter, array( self::class, 'clean' ), 12 );
+		}
+	}
+
+	/**
+	 * Mark our blocks, Free's and Pro's.
+	 *
+	 * @param mixed $html  Block HTML.
+	 * @param mixed $block Parsed block.
+	 * @return mixed
+	 */
+	public static function mark_block( $html, $block ) {
+		return is_string( $html ) && str_starts_with( (string) ( $block['blockName'] ?? '' ), self::PREFIX ) ? self::mark( $html ) : $html;
+	}
+
+	/**
+	 * Mark finished HTML of ours. Outside the content filters nothing would remove the marks, so none are added.
+	 *
+	 * @param string $html Finished HTML.
+	 * @return string
+	 */
+	public static function mark( string $html ): string {
+		return '' !== self::$mark && array_filter( self::FILTERS, 'doing_filter' ) ? '<!--' . self::$mark . '-->' . $html . '<!--/' . self::$mark . '-->' : $html;
+	}
+
+	/**
+	 * Replace "[" between the marks and remove the marks.
+	 *
+	 * Scripts and styles stay as they are: "[" is code there. Never print typed
+	 * text inside a script or style in a block.
+	 *
+	 * @param mixed $content Page or widget content.
+	 * @return mixed
+	 */
+	public static function clean( $content ) {
+		if ( ! is_string( $content ) || ! str_contains( $content, self::$mark ) ) {
+			return $content;
+		}
+		$open  = '<!--' . self::$mark . '-->';
+		$close = '<!--/' . self::$mark . '-->';
+		$depth = 0;
+		$out   = '';
+		$parts = preg_split( '#(<!--/?' . self::$mark . '-->|<(?:script|style)\b.*?</(?:script|style)>)#is', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+		foreach ( false === $parts ? array( $open, str_replace( array( $open, $close ), '', $content ) ) : $parts as $part ) {
+			if ( $open === $part ) {
+				++$depth;
+			} elseif ( $close === $part ) {
+				--$depth;
+			} else {
+				$out .= $depth > 0 && ! preg_match( '#^<(?:script|style)\b#i', $part ) ? str_replace( '[', '&#91;', $part ) : $part;
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * A listing's or request's text through the_content. Shortcodes run only for a trusted author.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return string
+	 */
+	public static function content( \WP_Post $post ): string {
+		$text = self::trusted( (int) $post->post_author ) ? $post->post_content : self::encode( $post->post_content );
+		return (string) apply_filters( 'the_content', $text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
+	}
+
+	/**
+	 * The same rule where WordPress or a theme prints the text itself: feeds and archives.
+	 *
+	 * @param mixed $content Content of the post in the loop.
+	 * @return mixed
+	 */
+	public static function loop_content( $content ) {
+		$post = get_post();
+		return $post && in_array( $post->post_type, self::TYPES, true ) && $content === $post->post_content && ! self::trusted( (int) $post->post_author ) ? self::encode( $content ) : $content;
+	}
+
+	/**
+	 * Text with "[" stored as "&#91;", so no shortcode in it can run.
+	 *
+	 * In block comments only quoted text changes: "[" is also part of the block's data there.
+	 *
+	 * @param string $html Text or HTML.
+	 * @return string
+	 */
+	public static function encode( string $html ): string {
+		$encoded = preg_replace_callback(
+			'~<!--.*?-->|\[~s',
+			static fn( $found ) => '[' === $found[0] ? '&#91;' : (string) preg_replace_callback( '~"(?:[^"\\\\]++|\\\\.)*+"~s', static fn( $text ) => str_replace( '[', '&#91;', $text[0] ), $found[0] ),
+			$html
+		);
+		return $encoded ?? str_replace( '[', '&#91;', $html );
+	}
+
+	/**
+	 * Encode text that lands under a trusted author but was not written by one:
+	 * an editor without that right changed it, or the listing changed hands.
+	 *
+	 * @param array<string, mixed> $data    Slashed post data about to be saved.
+	 * @param array<string, mixed> $postarr Data passed to wp_insert_post().
+	 * @return array<string, mixed>
+	 */
+	public static function on_save( $data, $postarr ) {
+		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! str_contains( (string) $data['post_content'], '[' ) || ! self::trusted( (int) $data['post_author'] ) ) {
+			return $data;
+		}
+		$content = (string) wp_unslash( $data['post_content'] );
+		$before  = empty( $postarr['ID'] ) ? null : get_post( (int) $postarr['ID'] );
+		$changed = ! $before || $before->post_content !== $content;
+		$moved   = $before && (int) $before->post_author !== (int) $data['post_author'] && ! self::trusted( (int) $before->post_author );
+
+		if ( $moved || ( $changed && ! self::trusted( get_current_user_id() ) ) ) {
+			$data['post_content'] = wp_slash( self::encode( $content ) );
+		}
+		return $data;
+	}
+
+	/**
+	 * Encode a removed user's texts before WordPress gives them to a trusted user.
+	 *
+	 * @param int|string      $user_id  User being removed.
+	 * @param int|string|null $reassign Who gets the posts.
+	 * @return void
+	 */
+	public static function on_user_removed( $user_id, $reassign ): void {
+		if ( ! self::trusted( (int) $reassign ) || self::trusted( (int) $user_id ) ) {
+			return;
+		}
+		global $wpdb;
+		$posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off, only this user's texts holding "[".
+			$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_author = %d AND post_type IN ( %s, %s ) AND post_content LIKE %s", (int) $user_id, self::TYPES[0], self::TYPES[1], '%[%' )
+		);
+		foreach ( $posts as $post ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => self::encode( $post->post_content ) ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- like WordPress's own reassign, no save hooks.
+			clean_post_cache( (int) $post->ID );
+		}
+	}
+
+	/**
+	 * Whether this user may post unfiltered HTML, the right WordPress ties to trust in what someone writes.
+	 *
+	 * @param int $user_id User ID; 0 is nobody.
+	 * @return bool
+	 */
+	private static function trusted( int $user_id ): bool {
+		return $user_id > 0 && user_can( $user_id, 'unfiltered_html' ); // phpcs:ignore WordPress.WP.Capabilities -- a property of the writer, not a permission gate for the viewer.
+	}
+}

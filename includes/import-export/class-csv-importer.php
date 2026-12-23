@@ -202,7 +202,7 @@ class CSV_Importer {
 			array(
 				'post_type'    => 'listora_listing',
 				'post_title'   => wb_listora_clean_line( $data['title'] ),
-				'post_content' => wb_listora_clean_html( $data['description'] ?? '' ),
+				'post_content' => wb_listora_clean_outside_html( $data['description'] ?? '' ),
 				'post_status'  => 'publish',
 				'post_author'  => get_current_user_id(),
 			),
