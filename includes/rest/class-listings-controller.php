@@ -91,170 +91,102 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	}
 
 	/**
-	 * Override the collection endpoint to support optional cursor
-	 * pagination (`?cursor=<last-seen-id>`).
+	 * The collection in the Listora envelope, by page or by cursor (`?cursor=<last-seen-id>`).
 	 *
-	 * Without `cursor`, delegates to the parent unchanged. With it, runs a
-	 * keyset query (`WHERE ID < ? ORDER BY ID DESC LIMIT ?`) and adds
-	 * `cursor` + `next_cursor` so clients can chain pages without OFFSET cost.
+	 * Both modes run WordPress's own query, so every filter and permission
+	 * check applies to both. The cursor mode sorts by ID, newest first, and
+	 * starts below the cursor instead of using OFFSET.
 	 *
 	 * @param WP_REST_Request $request REST request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function get_items( $request ) {
-		$cursor_param = $request->get_param( 'cursor' );
+		$cursor    = $request->get_param( 'cursor' );
+		$by_cursor = null !== $cursor && '' !== $cursor;
+		$cursor    = $by_cursor ? max( 0, (int) $cursor ) : null;
+		$last_id   = null;
+		$counts    = null;
 
-		// `null` and empty-string (the standard "absent" representations
-		// for optional integer args) → fall through to parent OFFSET path.
-		if ( null === $cursor_param || '' === $cursor_param ) {
-			// The OFFSET path delegates the whole query+render loop to
-			// WP_REST_Posts_Controller, which exposes no seam between "the
-			// posts are known" and "prepare_item_for_response() runs per post".
-			// `the_posts` is that seam: it fires inside the WP_Query with the
-			// full result set, which is exactly the batch we need to prime so
-			// the per-row reads in prepare_item_for_response() are cache hits
-			// rather than one query per listing. Scoped tightly around the
-			// parent call and removed immediately after.
-			$primer = function ( $posts, $query = null ) {
-				if ( $query instanceof \WP_Query && 'listora_listing' === $query->get( 'post_type' ) ) {
-					$this->prime_batch_caches( wp_list_pluck( (array) $posts, 'ID' ) );
-				}
-				return $posts;
-			};
+		$is_list = static fn( $query ) => $query instanceof \WP_Query && 'listora_listing' === $query->get( 'post_type' );
 
-			add_filter( 'the_posts', $primer, 10, 2 );
-			$response = parent::get_items( $request );
-			remove_filter( 'the_posts', $primer, 10 );
-
-			if ( ! $response instanceof WP_REST_Response ) {
-				return $response;   // WP_Error — pass through unchanged.
+		// The parent has no seam between "the posts are known" and
+		// "prepare_item_for_response() runs per post". `the_posts` is that seam:
+		// prime the whole page there, so the per-row reads are cache hits.
+		$primer = function ( $posts, $query = null ) use ( $is_list, &$last_id ) {
+			if ( $is_list( $query ) ) {
+				$ids     = wp_list_pluck( (array) $posts, 'ID' );
+				$last_id = $ids ? (int) end( $ids ) : null;
+				$this->prime_batch_caches( $ids );
 			}
+			return $posts;
+		};
 
-			// Cursor mode (below) returns the Listora envelope
-			// { listings, total, pages, has_more, cursor, next_cursor }.
-			// /search returns the same envelope. The OFFSET branch must not return a
-			// bare array from parent::get_items() with pagination in X-WP-Total /
-			// X-WP-TotalPages headers: same payload, three different shapes across one
-			// product. Wrap here so every list endpoint emits one canonical shape.
-			$items = $response->get_data();
-			$items = is_array( $items ) ? $items : array();
+		// The cursor takes the place of page and offset; the totals are counted below.
+		$no_paging = static fn( $args ) => array_merge( $args, array( 'paged' => 1, 'offset' => 0, 'no_found_rows' => true ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one line reads better here.
 
+		$from_cursor = static function ( $clauses, $query ) use ( $is_list, $cursor, &$counts ) {
+			global $wpdb;
+			if ( null !== $counts || ! $is_list( $query ) ) {
+				return $clauses;
+			}
+			$below = $cursor ? $cursor : PHP_INT_MAX;
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WordPress's own clauses for this list, counted once for the total and once for what is left.
+			$counts = $wpdb->get_row( "SELECT COUNT( DISTINCT {$wpdb->posts}.ID ) AS total, COUNT( DISTINCT CASE WHEN {$wpdb->posts}.ID < " . (int) $below . " THEN {$wpdb->posts}.ID END ) AS remaining FROM {$wpdb->posts} {$clauses['join']} WHERE 1=1 {$clauses['where']}" );
+
+			$clauses['where']  .= $wpdb->prepare( " AND {$wpdb->posts}.ID < %d", $below );
+			$clauses['orderby'] = "{$wpdb->posts}.ID DESC";
+			return $clauses;
+		};
+
+		add_filter( 'the_posts', $primer, 10, 2 );
+		if ( $by_cursor ) {
+			add_filter( 'rest_listora_listing_query', $no_paging, PHP_INT_MAX );
+			add_filter( 'posts_clauses', $from_cursor, PHP_INT_MAX, 2 );
+		}
+		try {
+			$response = parent::get_items( $request );
+		} finally {
+			remove_filter( 'the_posts', $primer, 10 );
+			remove_filter( 'rest_listora_listing_query', $no_paging, PHP_INT_MAX );
+			remove_filter( 'posts_clauses', $from_cursor, PHP_INT_MAX );
+		}
+
+		if ( ! $response instanceof WP_REST_Response ) {
+			return $response;   // WP_Error — pass through unchanged.
+		}
+
+		$items    = $response->get_data();
+		$items    = is_array( $items ) ? $items : array();
+		$per_page = max( 1, (int) $request->get_param( 'per_page' ) );
+
+		if ( $by_cursor ) {
+			$total    = (int) ( $counts->total ?? 0 );
+			$pages    = (int) ceil( $total / $per_page );
+			$has_more = (int) ( $counts->remaining ?? 0 ) > $per_page;
+			$last_id  = $has_more ? $last_id : null;
+			$response->set_headers( array( 'X-WP-Total' => (string) $total ) ); // The parent's page links do not fit a cursor.
+		} else {
 			$headers = $response->get_headers();
 			$total   = isset( $headers['X-WP-Total'] ) ? (int) $headers['X-WP-Total'] : count( $items );
 			$pages   = isset( $headers['X-WP-TotalPages'] ) ? (int) $headers['X-WP-TotalPages'] : 0;
-
-			$per_page     = max( 1, (int) $request->get_param( 'per_page' ) );
-			$current_page = max( 1, (int) $request->get_param( 'page' ) );
 			// `offset` wins over `page` in WP_Query, so it decides here too.
-			$offset   = $request->get_param( 'offset' ) ?? ( $current_page - 1 ) * $per_page;
+			$offset   = $request->get_param( 'offset' ) ?? ( max( 1, (int) $request->get_param( 'page' ) ) - 1 ) * $per_page;
 			$has_more = (int) $offset + $per_page < $total;
-
-			// next_cursor lets clients switch from OFFSET to CURSOR mode
-			// without re-fetching the first page.
-			$last        = end( $items );
-			$next_cursor = is_array( $last ) && isset( $last['id'] ) ? (int) $last['id'] : null;
-
-			$response->set_data(
-				array(
-					'listings'    => $items,
-					'total'       => $total,
-					'pages'       => $pages,
-					'has_more'    => $has_more,
-					'cursor'      => null,
-					'next_cursor' => $next_cursor,
-				)
-			);
-			$response->header( 'X-WP-NextCursor', (string) ( $next_cursor ?? '' ) );
-
-			return $response;
 		}
 
-		$cursor   = max( 0, (int) $cursor_param );
-		$per_page = (int) $request->get_param( 'per_page' );
-		if ( $per_page < 1 ) {
-			$per_page = 10;
-		}
-		$per_page = min( $per_page, 100 );
-
-		global $wpdb;
-
-		$cursor_id = $cursor > 0 ? $cursor : PHP_INT_MAX;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- direct core-table query no WP API covers
-		$post_ids = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts}
-				WHERE post_type = 'listora_listing'
-				AND post_status = 'publish'
-				AND ID < %d
-				ORDER BY ID DESC
-				LIMIT %d",
-				$cursor_id,
-				$per_page + 1 // One extra row tells whether another page follows.
-			)
-		);
-		$has_more = count( $post_ids ) > $per_page;
-		$post_ids = array_map( 'intval', array_slice( (array) $post_ids, 0, $per_page ) );
-
-		// Total uses the same authorless filter — it's a coarse counter
-		// for "how many published listings exist". Cached per request.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- direct core-table query no WP API covers
-		$total = (int) $wpdb->get_var(
-			"SELECT COUNT(*) FROM {$wpdb->posts}
-			WHERE post_type = 'listora_listing'
-			AND post_status = 'publish'"
-		);
-
-		$items = array();
-		if ( ! empty( $post_ids ) ) {
-			$posts = get_posts(
-				array(
-					'post_type'        => 'listora_listing',
-					'post__in'         => $post_ids,
-					'orderby'          => 'post__in',
-					'posts_per_page'   => count( $post_ids ),
-					'suppress_filters' => false,
-				)
-			);
-
-			// Warm post-meta + taxonomy caches for the entire result set in
-			// a single query each, so prepare_item_for_response()'s per-post
-			// get_post_meta() / get_the_terms() calls become cache hits
-			// instead of N round-trips. At 100K listings this is the
-			// difference between linear and quadratic load on the listings
-			// list endpoint (Phase 1.2 — N+1 fix).
-			$listing_ids = wp_list_pluck( $posts, 'ID' );
-			if ( ! empty( $listing_ids ) ) {
-				update_post_caches( $posts, 'listora_listing', true, true );
-				update_object_term_cache( $listing_ids, 'listora_listing' );
-				update_post_author_caches( $posts ); // The page mode gets this from WordPress.
-
-				$this->prime_batch_caches( $listing_ids );
-			}
-
-			foreach ( $posts as $post ) {
-				$prepared = $this->prepare_item_for_response( $post, $request );
-				if ( ! is_wp_error( $prepared ) ) {
-					$items[] = $this->prepare_response_for_collection( $prepared );
-				}
-			}
-		}
-
-		$next_cursor = $has_more && ! empty( $post_ids ) ? (int) end( $post_ids ) : null;
-
-		$response = new WP_REST_Response(
+		// The same envelope as /search. next_cursor on a normal page lets a
+		// client switch to the cursor without fetching the first page again.
+		$response->set_data(
 			array(
 				'listings'    => $items,
 				'total'       => $total,
-				'pages'       => $per_page > 0 ? (int) ceil( $total / $per_page ) : 0,
+				'pages'       => $pages,
 				'has_more'    => $has_more,
 				'cursor'      => $cursor,
-				'next_cursor' => $next_cursor,
-			),
-			200
+				'next_cursor' => $last_id,
+			)
 		);
-
-		$response->header( 'X-WP-Total', (string) $total );
-		$response->header( 'X-WP-NextCursor', (string) ( $next_cursor ?? '' ) );
+		$response->header( 'X-WP-NextCursor', (string) ( $last_id ?? '' ) );
 
 		return $response;
 	}
