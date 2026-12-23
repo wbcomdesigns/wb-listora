@@ -1,6 +1,6 @@
 # REST API
 
-WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro adds **72** more (146 together). Every one is listed in the [complete endpoint index](#complete-endpoint-index) at the foot of this page. Every customer-facing surface (frontend listing UI, submission wizard, user dashboard, search, reviews, claims, favorites) is REST-driven; AJAX is reserved for admin-only operations (per the plugin's REST-first architecture rule).
+WB Listora exposes **81 REST routes** under the `listora/v1` namespace, and Pro adds **74** more (155 together). Every one is listed in the [complete endpoint index](#complete-endpoint-index) at the foot of this page. Every customer-facing surface (frontend listing UI, submission wizard, user dashboard, search, reviews, claims, favorites) is REST-driven; AJAX is reserved for admin-only operations (per the plugin's REST-first architecture rule).
 
 **Base URL:** `<your-site>/wp-json/listora/v1/`
 
@@ -41,6 +41,10 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 **Permission-denial codes:** since 1.1.0, denied requests return structured codes instead of the generic `rest_forbidden` - `listora_unauthorized` with HTTP **401** when the caller is not authenticated, and `listora_forbidden` with HTTP **403** when an authenticated caller lacks the required capability or ownership. This applies to the Settings + notification-log endpoints (Free) and the Analytics + Photo Reviews endpoints (Pro); ownership failures correctly return 403.
 
 *Generated from `audit/manifest.json`. Re-run `/wp-plugin-onboard --refresh` after non-trivial commits to regenerate.*
+
+## Answers that did not change (since 2.2.0)
+
+App config, listing types, search, listing detail and favorites send an `ETag` header. Send it back as `If-None-Match`; when nothing changed the answer is `304` with no body.
 
 ## Listings (12)
 
@@ -85,7 +89,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `POST` | `/listora/v1/listings/(?P<id>[\d]+)/contact-form` | Public with the per-listing nonce, or an authenticated app | `WBListora\Contact_Form::handle_submit` | The listing contact form (name, email, optional phone, message). Saves a lead and emails the owner. 3 per sender per hour, 20 per listing per day. |
+| `POST` | `/listora/v1/listings/(?P<id>[\d]+)/contact-form` | Public with the per-listing nonce, or an authenticated app | `WBListora\Contact_Form::handle_submit` | The listing contact form (name, email, optional phone, message). Saves a lead and emails the owner. A guest in an app sends the `contact_token` from `/listings/{id}/detail` as `_wpnonce` (since 2.2.0). 3 per sender per hour, 20 per listing per day. |
 | `GET` | `/listora/v1/leads` | Logged in | `WBListora\REST\Leads_Controller::get_items` | Leads the caller's listings received (all leads for `manage_listora_settings`). Filters `listing_id`, `search`, `after`, `before`; `page`, `per_page`; `X-WP-Total` headers. |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | The listing owner or a site manager | `WBListora\REST\Leads_Controller::get_item / delete_item` | Read or delete one lead; 404 for anyone else. |
 | `POST` | `/listora/v1/leads/{id}/reply` | The listing owner or a site manager | `WBListora\REST\Leads_Controller` | Email a reply to the person who wrote (`reply`); Reply-To is the owner. |
@@ -150,7 +154,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 |---|---|---|---|---|
 | `GET` | `/listora/v1/dashboard/notifications` | `logged_in_permissions` | `Dashboard_Controller::get_notifications` | In-app notifications, in pages (`page`, `per_page` up to 50, since 2.2.0) |
 | `PUT` | `/listora/v1/dashboard/notifications/read` | `logged_in_permissions` | `Dashboard_Controller::mark_notifications_read` | Mark notifications read |
-| `GET, PUT` | `/listora/v1/dashboard/profile` | `logged_in_permissions` | `Dashboard_Controller::get_profile / update_profile` | Dashboard profile (name, bio) |
+| `GET, PUT` | `/listora/v1/dashboard/profile` | `logged_in_permissions` | `Dashboard_Controller::get_profile / update_profile` | Dashboard profile (name, bio). `notification_events` lists the `key` and `name` of each email the member can switch off; a kind the site turned off is left out (since 2.2.0) |
 | `GET` | `/listora/v1/dashboard/stats` | `logged_in_permissions` | `Dashboard_Controller::get_stats` | User dashboard stats (60s transient) |
 
 ## Listing Types (4)
@@ -177,7 +181,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | `GET` | `/listora/v1/settings/notifications/preview` | Admin | `Settings_Controller::preview_notification` | One email as it would be sent, with sample values (`event_key`); nothing is mailed or logged |
 | `POST` | `/listora/v1/settings/notifications/test` | Admin | `Settings_Controller::send_test_notification` | Send test notification email |
 
-## Miscellaneous (7)
+## Miscellaneous (8)
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
@@ -185,6 +189,7 @@ WB Listora exposes **74 REST routes** under the `listora/v1` namespace, and Pro 
 | `POST` | `/listora/v1/import/csv` | Admin | `Import_Export_Controller::import_csv` | Import CSV |
 | `POST` | `/listora/v1/import/geojson` | Admin | `Import_Export_Controller::import_geojson` | Import GeoJSON with geo |
 | `POST` | `/listora/v1/import/json` | Admin | `Import_Export_Controller::import_json` | Import JSON |
+| `POST` | `/listora/v1/media` | `upload_permissions` | `Media_Controller` | Upload one image (`file`). For members who may add a listing or already own one. The place the photo was taken is removed (since 2.2.0) |
 | `POST` | `/listora/v1/submit` | `submit_listing_permissions` | `Submission_Controller::submit_listing` | Frontend listing submission |
 | `POST` | `/listora/v1/submit/check-duplicate` | `logged_in_permissions` | `Submission_Controller::check_duplicate_endpoint` | Pre-submit duplicate check |
 | `PUT` | `/listora/v1/submit/{id}` | Owner | `Submission_Controller::edit_listing` | Owner edit listing |
@@ -392,6 +397,23 @@ When **wb-listora-pro** is active, every route below registers under the same `l
 | PUT | `/saved-searches/{id}` | auth + owner | Rename or update frequency |
 | DELETE | `/saved-searches/{id}` | auth + owner | Delete |
 
+### Phone notifications
+
+For the Listora app, since 2.2.0. The app config sends `features.native_push: true` when the site has these routes.
+
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| POST | `/me/push-tokens` | auth | Add this phone. Body: `token`, an Expo push token such as `ExponentPushToken[xxxx]`. Answers 201. The phone moves to this member if someone else used it before. A member keeps the five newest phones |
+| DELETE | `/me/push-tokens` | auth | Remove this phone, same `token`. Send it before the member signs out |
+
+### Review photos
+
+| Method | Route | Permission | Purpose |
+|---|---|---|---|
+| POST | `/reviews/{id}/photos` | the review's author | Add photos to a review, as files in `photos`. The answer has `photos`, `count` and `refused`: the `name` and `message` of each photo that was not saved. 400 when none was saved |
+
+The app config sends `limits.review_photos` (`max`, `max_bytes`, `mime`) to members who may add photos.
+
 ### Deprecated Pro contact route
 
 | Method | Route | Permission | Purpose |
@@ -428,8 +450,8 @@ Generated from the running server (`rest_get_server()->get_routes()`), not from
 prose, so it cannot drift from what is actually registered. The curated sections
 above explain what the main endpoints are *for*; this is the exhaustive list.
 
-**146 endpoints** on a site with Free + Pro active: 74 registered by Free,
-72 by Pro. A Free-only site will not serve the Pro rows.
+**155 endpoints** on a site with Free + Pro active: 81 registered by Free,
+74 by Pro. A Free-only site will not serve the Pro rows.
 
 Regenerate with:
 
@@ -437,31 +459,13 @@ Regenerate with:
 wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === strpos( $r, "/listora/v1" ) ) { echo $r, "\n"; } }'
 ```
 
-### Free (100)
+### Free (81)
 
 | Method | Route | Permission |
 |---|---|---|
-| `GET` | `/listora/v1/analytics/overview` | closure |
-| `GET` | `/listora/v1/analytics/search` | closure |
-| `GET` | `/listora/v1/audit-log/stats` | closure |
 | `POST` | `/listora/v1/auth/app-password` | Public |
-| `GET, POST` | `/listora/v1/badges` | closure |
 | `POST, GET` | `/listora/v1/claims` | `logged_in_permissions` |
-| `GET` | `/listora/v1/reviews` | `review_permissions` |
-| `GET` | `/listora/v1/listings/reports` | `listing_report_permissions` |
-| `DELETE` | `/listora/v1/listings/{id}/reports` | `clear_report_permissions` |
-| `GET` | `/listora/v1/members/suspended` | `member_permissions` |
-| `POST, DELETE` | `/listora/v1/members/{user_id}/suspension` | `target_permissions` |
 | `POST, PUT, PATCH` | `/listora/v1/claims/{id}` | `admin_permissions` |
-| `GET` | `/listora/v1/compare` | closure |
-| `GET` | `/listora/v1/compare/preview` | closure |
-| `POST` | `/listora/v1/coupons/validate` | `wb_listora_require_logged_in` |
-| `GET` | `/listora/v1/credit-packs` | closure |
-| `GET` | `/listora/v1/credits` | `wb_listora_require_logged_in` |
-| `POST` | `/listora/v1/credits/admin-add` | closure |
-| `POST` | `/listora/v1/credits/purchase-plan` | `wb_listora_require_logged_in` |
-| `GET` | `/listora/v1/credits/receipt/{id}` | `wb_listora_require_logged_in` |
-| `POST` | `/listora/v1/credits/refund` | closure |
 | `GET` | `/listora/v1/dashboard/claims` | `logged_in_permissions` |
 | `GET` | `/listora/v1/dashboard/listings` | `logged_in_permissions` |
 | `GET` | `/listora/v1/dashboard/notifications` | `logged_in_permissions` |
@@ -477,14 +481,17 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/import/json` | `manage_options_permissions` |
 | `GET` | `/listora/v1/import/progress/{run_id}` | `progress_permissions` |
 | `POST` | `/listora/v1/import/queue/csv` | `progress_permissions` |
-| `GET, POST` | `/listora/v1/listing-types` | Public |
-| `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/listing-types/{slug}` | Public |
 | `GET` | `/listora/v1/leads` | `is_user_logged_in` |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | `item_permission` |
 | `POST` | `/listora/v1/leads/{id}/reply` | `item_permission` |
+| `GET, POST` | `/listora/v1/listing-types` | Public |
+| `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/listing-types/{slug}` | Public |
 | `GET` | `/listora/v1/listing-types/{slug}/categories` | Public |
 | `GET` | `/listora/v1/listing-types/{slug}/fields` | Public |
 | `GET, POST` | `/listora/v1/listings` | `get_items_permissions_check` |
+| `POST` | `/listora/v1/listings/bulk` | Public |
+| `POST` | `/listora/v1/listings/bulk-moderate` | `bulk_moderate_permissions` |
+| `GET` | `/listora/v1/listings/reports` | `listing_report_permissions` |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/listings/{id}` | `get_item_permissions_check` |
 | `POST` | `/listora/v1/listings/{id}/contact-form` | `check_permission` |
 | `POST` | `/listora/v1/listings/{id}/deactivate` | `deactivate_listing_permissions` |
@@ -495,39 +502,28 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/listings/{id}/renew` | `renew_listing_permissions` |
 | `GET` | `/listora/v1/listings/{id}/renewal-quote` | `renew_listing_permissions` |
 | `POST` | `/listora/v1/listings/{id}/report` | `report_listing_permissions` |
+| `DELETE` | `/listora/v1/listings/{id}/reports` | `clear_report_permissions` |
 | `POST` | `/listora/v1/listings/{id}/spaces` | `can_submit` |
 | `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | `read_reviews_permissions` |
 | `GET, POST` | `/listora/v1/listings/{listing_id}/services` | Public |
 | `POST` | `/listora/v1/listings/{listing_id}/services/reorder` | `create_service_permissions` |
-| `POST` | `/listora/v1/listings/bulk` | Public |
-| `POST` | `/listora/v1/listings/bulk-moderate` | `bulk_moderate_permissions` |
 | `DELETE` | `/listora/v1/me` | `logged_in_permissions` |
 | `GET, POST` | `/listora/v1/me/blocks` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me/blocks/{user_id}` | `logged_in_permissions` |
 | `POST` | `/listora/v1/me/deactivate` | `logged_in_permissions` |
 | `POST` | `/listora/v1/me/reactivate` | `logged_in_permissions` |
-| `GET` | `/listora/v1/moderators` | closure |
-| `POST` | `/listora/v1/moderators/{user_id}/activate` | closure |
-| `POST` | `/listora/v1/moderators/{user_id}/deactivate` | closure |
-| `GET` | `/listora/v1/moderators/{user_id}/queue` | closure |
-| `POST` | `/listora/v1/moderators/reassign` | closure |
-| `GET` | `/listora/v1/moderators/stats` | closure |
-| `GET, POST` | `/listora/v1/needs` | closure |
-| `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/needs/{id}` | closure |
-| `GET` | `/listora/v1/plans` | closure |
+| `POST` | `/listora/v1/media` | `upload_permissions` |
+| `GET` | `/listora/v1/members/suspended` | `member_permissions` |
+| `POST, DELETE` | `/listora/v1/members/{user_id}/suspension` | `target_permissions` |
+| `GET` | `/listora/v1/reviews` | `review_permissions` |
 | `POST, PUT, PATCH, DELETE` | `/listora/v1/reviews/{id}` | `update_review_permissions` |
 | `POST` | `/listora/v1/reviews/{id}/helpful` | `logged_in_permissions` |
-| `POST` | `/listora/v1/reviews/{id}/photos` | closure |
 | `POST` | `/listora/v1/reviews/{id}/reply` | `owner_reply_permissions` |
 | `POST` | `/listora/v1/reviews/{id}/report` | `logged_in_permissions` |
-| `GET, POST` | `/listora/v1/saved-searches` | `wb_listora_require_logged_in` |
-| `POST, PUT, PATCH, DELETE` | `/listora/v1/saved-searches/{id}` | `wb_listora_require_logged_in` |
 | `GET` | `/listora/v1/search` | Public |
 | `GET` | `/listora/v1/search/map-clusters` | Public. At most 500 marks; `total` counts every listing (since 2.2.0) |
 | `GET` | `/listora/v1/search/suggest` | Public |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/services/{id}` | Public |
-| `GET` | `/listora/v1/services/compare` | closure |
-| `GET` | `/listora/v1/services/search` | closure |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/settings` | `manage_settings_permissions` |
 | `GET` | `/listora/v1/settings/app-config` | Public |
 | `GET` | `/listora/v1/settings/export` | `manage_settings_permissions` |
@@ -539,31 +535,45 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET` | `/listora/v1/settings/notifications/preview` | `manage_settings_permissions` |
 | `POST` | `/listora/v1/settings/notifications/test` | `manage_settings_permissions` |
 | `GET` | `/listora/v1/spaces/{space_id}/listings` | `can_view` |
+| `GET` | `/listora/v1/spaces/{space_id}/listings/pending` | `can_moderate` |
 | `DELETE` | `/listora/v1/spaces/{space_id}/listings/{id}` | `can_remove` |
 | `POST` | `/listora/v1/spaces/{space_id}/listings/{id}/approve` | `can_moderate` |
-| `GET` | `/listora/v1/spaces/{space_id}/listings/pending` | `can_moderate` |
 | `POST` | `/listora/v1/submission/resend-verification` | Public |
 | `GET` | `/listora/v1/submission/verify` | Public |
 | `POST` | `/listora/v1/submit` | `submit_listing_permissions` |
-| `POST, PUT, PATCH` | `/listora/v1/submit/{id}` | closure |
 | `POST` | `/listora/v1/submit/check-duplicate` | closure |
+| `POST, PUT, PATCH` | `/listora/v1/submit/{id}` | closure |
 | `GET` | `/listora/v1/unsubscribe` | Public |
 
-### Pro (45)
+### Pro (74)
 
 | Method | Route | Permission |
 |---|---|---|
 | `GET` | `/listora/v1/analytics/listing/{id}` | `analytics_permissions` |
+| `GET` | `/listora/v1/analytics/overview` | closure |
+| `GET` | `/listora/v1/analytics/search` | closure |
 | `POST` | `/listora/v1/analytics/track` | `check_track_permission` |
 | `GET` | `/listora/v1/audit-log` | `check_audit_log_permission` |
 | `GET` | `/listora/v1/audit-log/export` | `check_audit_log_permission` |
+| `GET` | `/listora/v1/audit-log/stats` | closure |
+| `GET, POST` | `/listora/v1/badges` | closure |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/badges/{id}` | `admin_permission` |
+| `GET` | `/listora/v1/compare` | closure |
+| `GET` | `/listora/v1/compare/preview` | closure |
 | `GET, POST` | `/listora/v1/coupons` | `admin_permissions_check` |
+| `POST` | `/listora/v1/coupons/generate-code` | `admin_permissions_check` |
+| `POST` | `/listora/v1/coupons/validate` | `wb_listora_require_logged_in` |
 | `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/coupons/{id}` | `admin_permissions_check` |
 | `GET` | `/listora/v1/coupons/{id}/usage` | `admin_permissions_check` |
-| `POST` | `/listora/v1/coupons/generate-code` | `admin_permissions_check` |
+| `GET` | `/listora/v1/credit-packs` | closure |
+| `GET` | `/listora/v1/credits` | `wb_listora_require_logged_in` |
+| `POST` | `/listora/v1/credits/admin-add` | closure |
+| `POST` | `/listora/v1/credits/purchase-plan` | `wb_listora_require_logged_in` |
 | `GET` | `/listora/v1/credits/receipt/by-token/{token}` | `check_token_receipt_permission` |
+| `GET` | `/listora/v1/credits/receipt/{id}` | `wb_listora_require_logged_in` |
+| `POST` | `/listora/v1/credits/refund` | closure |
 | `GET` | `/listora/v1/dashboard/needs` | `dashboard_needs_permissions_check` |
+| `GET` | `/listora/v1/dashboard/responses` | `dashboard_needs_permissions_check` |
 | `POST` | `/listora/v1/import/cancel/{batch_id}` | `check_admin` |
 | `GET` | `/listora/v1/import/fields` | `check_admin` |
 | `GET` | `/listora/v1/import/google/details` | `check_admin_permission` |
@@ -580,21 +590,36 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/listings/{id}/contact` | `check_permission` |
 | `POST` | `/listora/v1/listings/{listing_id}/badges` | `admin_permission` |
 | `DELETE` | `/listora/v1/listings/{listing_id}/badges/{badge_id}` | `admin_permission` |
+| `POST, DELETE` | `/listora/v1/me/push-tokens` | `check_permission` |
 | `GET` | `/listora/v1/migration/detect` | `check_admin` |
 | `GET` | `/listora/v1/migration/fields` | `check_admin` |
 | `POST` | `/listora/v1/migration/preview` | `check_admin` |
 | `POST` | `/listora/v1/migration/run` | `check_admin` |
 | `GET` | `/listora/v1/migration/status/{run_id}` | `check_admin` |
+| `GET` | `/listora/v1/moderators` | closure |
+| `POST` | `/listora/v1/moderators/reassign` | closure |
+| `GET` | `/listora/v1/moderators/stats` | closure |
+| `POST` | `/listora/v1/moderators/{user_id}/activate` | closure |
+| `POST` | `/listora/v1/moderators/{user_id}/deactivate` | closure |
+| `GET` | `/listora/v1/moderators/{user_id}/queue` | closure |
+| `GET, POST` | `/listora/v1/needs` | closure |
+| `GET` | `/listora/v1/needs/matching/{listing_id}` | `matching_permissions_check` |
+| `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/needs/{id}` | closure |
 | `POST` | `/listora/v1/needs/{id}/close` | `close_need_permissions_check` |
 | `POST` | `/listora/v1/needs/{id}/respond` | `respond_permissions_check` |
 | `GET` | `/listora/v1/needs/{id}/responses` | `get_responses_permissions_check` |
 | `POST, PUT, PATCH` | `/listora/v1/needs/{id}/responses/{resp_id}` | `update_response_permissions_check` |
-| `GET` | `/listora/v1/needs/matching/{listing_id}` | `matching_permissions_check` |
+| `GET` | `/listora/v1/plans` | closure |
+| `POST` | `/listora/v1/reviews/{id}/photos` | closure |
+| `GET, POST` | `/listora/v1/saved-searches` | `wb_listora_require_logged_in` |
+| `POST, PUT, PATCH, DELETE` | `/listora/v1/saved-searches/{id}` | `wb_listora_require_logged_in` |
+| `GET` | `/listora/v1/services/compare` | closure |
+| `GET` | `/listora/v1/services/search` | closure |
 | `GET, POST, PUT, PATCH` | `/listora/v1/settings/billing` | `rest_permission` |
 | `GET` | `/listora/v1/webhook-deliveries` | `admin_permission` |
 | `POST` | `/listora/v1/webhook-deliveries/{id}/retry` | `admin_permission` |
 | `GET, POST` | `/listora/v1/webhooks` | `admin_permission` |
+| `POST` | `/listora/v1/webhooks/payment` | `verify_auth` |
 | `GET, PUT, DELETE` | `/listora/v1/webhooks/{id}` | `admin_permission` |
 | `GET` | `/listora/v1/webhooks/{id}/log` | `admin_permission` |
 | `POST` | `/listora/v1/webhooks/{id}/test` | `admin_permission` |
-| `POST` | `/listora/v1/webhooks/payment` | `verify_auth` |

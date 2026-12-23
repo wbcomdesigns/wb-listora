@@ -185,7 +185,7 @@ Every WB Listora capability at a glance. Use this page to decide whether Free co
 
 | Capability | Free | Pro |
 |---|:---:|:---:|
-| **REST API** | Yes 74 routes | Yes +72 routes |
+| **REST API** | Yes 81 routes | Yes +74 routes |
 | **Action / filter hooks** | Yes 400+ hooks (actions and filters) | Yes adds extension points |
 | **WP-CLI commands** | Yes 13: `stats`, `reindex`, `test-email`, `cleanup`, `listing-types`, `import`, `export`, `repair`, `repair-locations`, `repair-credit-ledger`, `audit-prices`, `migrate`, `demo` | Yes Pro QA seeder (`wp listora-pro demo seed/remove`) |
 | **Template overrides** (WooCommerce-style) | Yes | Yes |

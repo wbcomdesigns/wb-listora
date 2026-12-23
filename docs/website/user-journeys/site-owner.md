@@ -61,7 +61,7 @@ What you do:
 - **Settings → Notifications** - confirm the per-event emails are on; send a test email to confirm SMTP works.
 - **Settings → Reviews** - auto-approve or hand-moderate; set minimum review length.
 
-![Settings Submissions - moderation toggle + expiration window + per-step config](../images/settings-submission.webp)
+![Submission settings: who can add listings, moderation and form style](../images/settings-submission.webp)
 
 ## Stage 5 - Activate Pro (Day 3-4, ~20 minutes) - optional
 

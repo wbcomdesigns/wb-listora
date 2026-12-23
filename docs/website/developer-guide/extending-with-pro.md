@@ -2,7 +2,7 @@
 
 > **Availability:** Pro only.
 
-WB Listora is **Free + Pro by design** - Pro never replaces Free, it consumes Free's documented surfaces (400+ hooks + 74 REST routes + template overrides). The same surfaces are open to you for third-party extensions, themes, and custom integrations.
+WB Listora is **Free + Pro by design** - Pro never replaces Free, it consumes Free's documented surfaces (400+ hooks + 81 REST routes + template overrides). The same surfaces are open to you for third-party extensions, themes, and custom integrations.
 
 ## How Pro extends Free
 
