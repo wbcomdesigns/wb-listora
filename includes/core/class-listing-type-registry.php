@@ -225,30 +225,18 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 	/**
 	 * Create the defaults in one request only, however many arrive together after activation.
 	 *
-	 * A database lock, so nothing is stored and a request that dies lets go of it. The option goes last:
-	 * after a half-finished run the next request creates what is missing.
+	 * The option goes last: after a half-finished run the next request creates what is missing.
 	 */
 	private function create_defaults_once(): void {
-		global $wpdb;
-
-		$lock = 'wb_listora_' . md5( $wpdb->dbname . $wpdb->prefix );
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- a lock, and an option that must be read past the cache.
-		// '0': still busy elsewhere, a later request looks again. NULL: this database has no locks, go on without.
-		if ( '0' === $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 10 )', $lock ) ) ) {
-			return;
-		}
-
-		try {
-			if ( $wpdb->get_var( "SELECT 1 FROM {$wpdb->options} WHERE option_name = 'wb_listora_needs_defaults'" ) ) {
-				$this->create_defaults();
-				delete_option( 'wb_listora_needs_defaults' );
-			} else {
-				wp_cache_delete( 'alloptions', 'options' ); // Loaded before the other request finished.
-			}
-		} finally {
-			$wpdb->query( $wpdb->prepare( 'DO RELEASE_LOCK( %s )', $lock ) );
-		}
-		// phpcs:enable
+		Setup::one_at_a_time(
+			function (): void {
+				if ( get_option( 'wb_listora_needs_defaults' ) ) {
+					$this->create_defaults();
+					delete_option( 'wb_listora_needs_defaults' );
+				}
+			},
+			array( 'wb_listora_needs_defaults' )
+		);
 	}
 
 	/**

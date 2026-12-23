@@ -594,14 +594,18 @@ final class Page_Registry {
 			return $id;
 		}
 
-		$created = get_option( self::OPTION_CREATED, array() );
-		$created = is_array( $created ) ? $created : array();
+		// Requests that arrive together would each create the page: one does, the others then find it.
+		Setup::one_at_a_time(
+			static function () use ( $key, &$id ): void {
+				$id = self::get_id( $key );
+				if ( $id <= 0 && ! isset( ( (array) get_option( self::OPTION_CREATED, array() ) )[ $key ] ) ) {
+					$id = self::create( $key );
+				}
+			},
+			array( self::$registry[ $key ]['option_key'], self::OPTION_CREATED, 'wb_listora_settings' )
+		);
 
-		if ( isset( $created[ $key ] ) ) {
-			return 0;
-		}
-
-		return self::create( $key );
+		return $id;
 	}
 
 	/**
