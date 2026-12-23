@@ -583,21 +583,20 @@ class Demo_Seeder {
 	 * back exactly what the demo added and nothing the owner made.
 	 */
 	private static function track_created_terms() {
-		static $tracking = false;
-		if ( $tracking ) {
-			return;
+		add_action( 'created_term', array( __CLASS__, 'mark_term' ), 10, 3 );
+	}
+
+	/**
+	 * Mark one term as the demo's.
+	 *
+	 * @param int    $term_id  Term ID.
+	 * @param int    $tt_id    Term taxonomy ID.
+	 * @param string $taxonomy Taxonomy.
+	 */
+	public static function mark_term( $term_id, $tt_id, $taxonomy ) {
+		if ( 0 === strpos( (string) $taxonomy, 'listora_' ) ) {
+			update_term_meta( (int) $term_id, '_listora_demo_content', 1 );
 		}
-		$tracking = true;
-		add_action(
-			'created_term',
-			static function ( $term_id, $tt_id, $taxonomy ) {
-				if ( 0 === strpos( (string) $taxonomy, 'listora_' ) ) {
-					update_term_meta( (int) $term_id, '_listora_demo_content', 1 );
-				}
-			},
-			10,
-			3
-		);
 	}
 
 	/**
@@ -1491,10 +1490,50 @@ class Demo_Seeder {
 			$deleted += $round;
 		} while ( $round > 0 );
 
-		if ( $deleted ) {
-			\WBListora\Core\Listing_Type_Registry::instance()->flush();
-		}
+		self::restore_allow_lists();
+		\WBListora\Core\Listing_Type_Registry::instance()->flush();
 
 		return $deleted;
+	}
+
+	/**
+	 * Undo allow_terms(): take removed terms out of the types' lists.
+	 *
+	 * A list that then names every feature there is goes back to "every feature", or one the
+	 * owner adds later would not be offered.
+	 */
+	private static function restore_allow_lists(): void {
+		$types = get_terms(
+			array(
+				'taxonomy'   => 'listora_listing_type',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
+		foreach ( array( 'listora_listing_cat' => '_listora_allowed_categories', 'listora_listing_feature' => '_listora_allowed_features' ) as $taxonomy => $meta_key ) { // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- two pairs.
+			$all = array_map(
+				'intval',
+				(array) get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+						'fields'     => 'ids',
+					)
+				)
+			);
+			foreach ( is_array( $types ) ? $types : array() as $type_id ) {
+				$have = array_filter( array_map( 'intval', (array) get_term_meta( (int) $type_id, $meta_key, true ) ) );
+				$left = array_values( array_intersect( $have, $all ) );
+				if ( ! $have || ! $left ) {
+					continue;
+				}
+				if ( '_listora_allowed_features' === $meta_key && ! array_diff( $all, $left ) ) {
+					$left = array();
+				}
+				if ( count( $left ) !== count( $have ) ) {
+					update_term_meta( (int) $type_id, $meta_key, $left );
+				}
+			}
+		}
 	}
 }

@@ -116,6 +116,22 @@ class ManageDemoTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_the_types_offer_what_they_did_before() {
+		wp_insert_term( 'Generic feature', 'listora_listing_feature' );
+		$hotel = \WBListora\Core\Listing_Type_Registry::instance()->install_default( 'hotel' );
+		$event = \WBListora\Core\Listing_Type_Registry::instance()->install_default( 'event' );
+		$own   = wp_insert_term( 'Only for events', 'listora_listing_feature' )['term_id'];
+		update_term_meta( $hotel, '_listora_allowed_features', array() );
+		update_term_meta( $event, '_listora_allowed_features', array( $own ) );
+		$lists = static fn() => array( get_term_meta( $hotel, '_listora_allowed_features', true ), get_term_meta( $hotel, '_listora_allowed_categories', true ), get_term_meta( $event, '_listora_allowed_features', true ) );
+		$then  = $lists();
+		$this->demo( 'POST', array( 'kinds' => array( 'hotel' => 3 ) ) );
+		$this->demo( 'POST', array( 'step' => 'hotel:3,event:2@3' ) );
+		$this->assertNotSame( $then, $lists() );
+		$this->demo( 'DELETE', array( 'confirm' => true ) );
+		$this->assertEquals( $then, $lists() );
+	}
+
 	public function test_a_member_with_a_demo_login_gets_no_demo_reviews() {
 		$real = self::factory()->user->create( array( 'user_login' => 'author1', 'user_email' => 'real@example.org' ) );
 		$this->assertNotContains( $real, \WBListora\Demo\Demo_Seeder::ensure_test_users() );
