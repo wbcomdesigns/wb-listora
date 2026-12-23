@@ -42,7 +42,8 @@
       "D.etag-per-viewer",
       "S45",
       "S46",
-      "S47"
+      "S47",
+      "S48"
     ],
     "older_d": [
       "D.terms-acceptance-enforced",
@@ -200,6 +201,7 @@
     "S12": "audit_log/badges/webhooks off: classes not loaded, REST routes gone",
     "S13": "purchase-plan returns coupon block, GET /credits coupons[], usage 200 admin / 403 member / 401 guest, list shows used",
     "S14": "deliveries shape; retry delivered 409, unknown 404, guest 401, member 403",
-    "S20": "click event 200; guest without nonce 403; enum enforced"
+    "S20": "click event 200; guest without nonce 403; enum enforced",
+    "S48": "Free 2.1.4 + the fixed Pro on 8234: Private and Coming Soon, guest gets no listing from 17 addresses (page, ?p=, REST lists, REST search, site search, feeds, sitemap, oEmbed); blog and wp-login.php 200; admin sees all and the update notice; member sees Private; Public unchanged"
   }
 }

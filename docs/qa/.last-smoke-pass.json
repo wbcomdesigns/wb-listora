@@ -45,7 +45,7 @@
       "skipped": 2
     },
     "S_pro_supplements": {
-      "pass": 14,
+      "pass": 15,
       "fail": 0,
       "skipped": 33
     }
@@ -92,7 +92,8 @@
       "D.etag-per-viewer",
       "S45",
       "S46",
-      "S47"
+      "S47",
+      "S48"
     ],
     "not_executed": []
   },
