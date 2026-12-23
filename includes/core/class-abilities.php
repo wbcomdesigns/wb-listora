@@ -168,7 +168,7 @@ class Abilities {
 			list( , , , $label, $readonly, $destructive, $idempotent, $open_world ) = $row;
 
 			$output = (string) ( $row[8] ?? '' );
-			$public = self::is_public( $name );
+			$public = self::is_public( $name, $open_world );
 
 			$args = array(
 				'label'               => $label,
@@ -204,14 +204,18 @@ class Abilities {
 	/**
 	 * Whether AI tools (an MCP connector, an AI chat) are offered this ability.
 	 *
-	 * All are, except those that answer with a signing secret or a private link.
+	 * All are, except those that answer with a secret or a private link, hold messages from
+	 * visitors or logs, or reach people outside the site: text a visitor wrote could steer an
+	 * assistant that can also send mail.
 	 *
-	 * @param string $name Ability name without the namespace.
+	 * @param string $name       Ability name without the namespace.
+	 * @param bool   $open_world Whether it reaches beyond the site.
 	 * @return bool
 	 */
-	private static function is_public( string $name ): bool {
+	private static function is_public( string $name, bool $open_world ): bool {
 		// A new webhook answers with its signing secret; the others answer with a receipt link that opens without a login.
-		$public = ! in_array( $name, array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' ), true );
+		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries' );
+		$public  = ! $open_world && ! in_array( $name, $private, true );
 
 		/**
 		 * Filters whether AI tools are offered a Listora ability. Only
@@ -219,7 +223,7 @@ class Abilities {
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param bool   $public Default true, except abilities that answer with a secret or a private link.
+		 * @param bool   $public Default true, except secrets, private links, visitors' messages, logs and outgoing mail.
 		 * @param string $name   Ability name without the namespace.
 		 */
 		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );
