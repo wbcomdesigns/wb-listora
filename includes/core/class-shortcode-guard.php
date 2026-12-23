@@ -181,14 +181,21 @@ final class Shortcode_Guard {
 	 * @return mixed
 	 */
 	public static function loop_content( $content ) {
-		$post = self::$excerpts ? end( self::$excerpts ) : get_post();
-		if ( ! is_string( $content ) || ! $post || ! in_array( $post->post_type, self::TYPES, true ) || self::trusted( (int) $post->post_author ) ) {
+		if ( ! is_string( $content ) ) {
 			return $content;
 		}
-		// Only the post's own text, never a page builder's template around it. WordPress splits it at
-		// "more" and "nextpage", and trims it for an excerpt, so then it no longer equals the stored text.
-		$own = $content === $post->post_content || self::$excerpts || preg_match( '~<!--(?:more|nextpage)~', $post->post_content );
-		return $own ? self::encode( $content ) : $content;
+		// The post an excerpt is made for and the post in the loop: either one is reason enough.
+		foreach ( array( end( self::$excerpts ), get_post() ) as $i => $post ) {
+			if ( ! $post instanceof \WP_Post || ! in_array( $post->post_type, self::TYPES, true ) || self::trusted( (int) $post->post_author ) ) {
+				continue;
+			}
+			// Only the post's own text, never a page builder's template around it. WordPress splits it at
+			// "more" and "nextpage", and trims it for an excerpt, so then it no longer equals the stored text.
+			if ( 0 === $i || $content === $post->post_content || preg_match( '~<!--(?:more|nextpage)~', $post->post_content ) ) {
+				return self::encode( $content );
+			}
+		}
+		return $content;
 	}
 
 	/**

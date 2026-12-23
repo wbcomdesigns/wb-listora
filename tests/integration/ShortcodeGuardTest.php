@@ -79,6 +79,23 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $ran );
 	}
 
+	public function test_a_listing_printed_inside_another_posts_excerpt_is_still_checked() {
+		$page    = self::factory()->post->create_and_get( array( 'post_type' => 'page', 'post_author' => $this->admin, 'post_excerpt' => 'Page' ) );
+		$listing = $this->listing( $this->member );
+		$inside  = '';
+		$print   = static function ( $text ) use ( $listing, &$inside ) {
+			$GLOBALS['post'] = $listing;
+			$inside          = apply_filters( 'the_content', $listing->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			return $text;
+		};
+		add_filter( 'get_the_excerpt', $print );
+		get_the_excerpt( $page );
+		remove_filter( 'get_the_excerpt', $print );
+		unset( $GLOBALS['post'] );
+		$this->assertStringContainsString( 'end', $inside );
+		$this->assertStringNotContainsString( 'RAN', $inside );
+	}
+
 	public function test_backslashes_in_an_import_open_no_block() {
 		register_block_type( 'lt/probe', array( 'render_callback' => static fn() => 'BLOCKRAN' ) );
 		wp_set_current_user( $this->admin );
