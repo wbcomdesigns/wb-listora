@@ -114,7 +114,7 @@ do_action( 'wb_listora_before_dashboard_reviews', $view_data );
 					'replyOpen'       => $listora_allow_reply && $review_id === $listora_open_reply,
 					'replySubmitting' => false,
 					'replyError'      => '',
-					'replyText'       => isset( $review['owner_reply'] ) ? (string) $review['owner_reply'] : '',
+					'replyText'       => wb_listora_decode_text( $review['owner_reply'] ?? '' ),
 				)
 			);
 			?>

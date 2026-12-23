@@ -182,6 +182,64 @@ function wb_listora_sideload_listing_image( string $url, int $post_id, string $n
 	return $id;
 }
 
+/**
+ * Save the gallery of an imported listing: the one place every importer uses, Free and Pro.
+ *
+ * Pictures that work replace the saved gallery; when none works, it stays as it was.
+ * shortcut: importing the same file again downloads its pictures again, like the featured image does.
+ *
+ * @since 2.3.0
+ *
+ * @param int   $post_id Listing ID.
+ * @param mixed $value   Media IDs and web addresses, as a list or as text with a comma, semicolon, "|" or space between them.
+ * @return string[] Entries that could not be added.
+ */
+function wb_listora_import_gallery( int $post_id, $value ): array {
+	$items  = is_array( $value ) ? $value : preg_split( '/[\s,;|]+/', is_scalar( $value ) ? (string) $value : '', -1, PREG_SPLIT_NO_EMPTY );
+	$media  = (string) ( wp_get_upload_dir()['baseurl'] ?? '' );
+	$ids    = array();
+	$failed = array();
+
+	foreach ( (array) $items as $item ) {
+		$item = is_scalar( $item ) ? trim( (string) $item ) : (string) wp_json_encode( $item );
+		$id   = 0;
+		if ( ctype_digit( $item ) ) {
+			$id = (int) $item;
+		} elseif ( '' !== $media && str_starts_with( $item, $media . '/' ) ) {
+			$id = attachment_url_to_postid( $item );
+		} elseif ( wp_http_validate_url( $item ) ) {
+			$id = wb_listora_sideload_listing_image( $item, $post_id );
+			if ( ! is_wp_error( $id ) && ! wp_attachment_is_image( $id ) ) {
+				wp_delete_attachment( $id, true ); // Just downloaded, and no picture.
+			}
+		}
+
+		if ( ! is_wp_error( $id ) && $id && wp_attachment_is_image( $id ) ) {
+			$ids[] = (int) $id;
+		} else {
+			$failed[] = $item;
+		}
+	}
+
+	if ( $ids ) {
+		\WBListora\Core\Meta_Handler::set_value( $post_id, 'gallery', array_values( array_unique( $ids ) ) );
+	}
+	return $failed;
+}
+
+/**
+ * The report line for pictures wb_listora_import_gallery() could not add.
+ *
+ * @since 2.3.0
+ *
+ * @param string   $where  "Row 12", "Feature 3" or the listing's title.
+ * @param string[] $failed Entries that could not be added.
+ * @return string
+ */
+function wb_listora_import_gallery_message( string $where, array $failed ): string {
+	/* translators: 1: row reference such as "Row 12", 2: comma-separated picture addresses or media IDs */
+	return sprintf( __( '%1$s: these gallery pictures could not be added: %2$s.', 'wb-listora' ), $where, implode( ', ', $failed ) );
+}
 
 if ( ! function_exists( 'wb_listora_get_import_progress' ) ) {
 	/**

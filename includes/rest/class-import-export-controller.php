@@ -210,7 +210,11 @@ class Import_Export_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function import_csv( $request ) {
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_import_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 
 		if ( empty( $files['file'] ) || empty( $files['file']['tmp_name'] ) ) {
 			return new WP_Error(
@@ -228,16 +232,6 @@ class Import_Export_Controller extends WP_REST_Controller {
 			return new WP_Error(
 				'listora_import_invalid_type',
 				__( 'Invalid file type. Please upload a CSV file.', 'wb-listora' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		// Validate upload error.
-		if ( ! empty( $file['error'] ) ) {
-			return new WP_Error(
-				'listora_import_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
 				array( 'status' => 400 )
 			);
 		}
@@ -289,7 +283,11 @@ class Import_Export_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function import_json( $request ) {
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_import_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 
 		if ( empty( $files['file'] ) || empty( $files['file']['tmp_name'] ) ) {
 			return new WP_Error(
@@ -307,16 +305,6 @@ class Import_Export_Controller extends WP_REST_Controller {
 			return new WP_Error(
 				'listora_import_invalid_type',
 				__( 'Invalid file type. Please upload a JSON file.', 'wb-listora' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		// Validate upload error.
-		if ( ! empty( $file['error'] ) ) {
-			return new WP_Error(
-				'listora_import_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
 				array( 'status' => 400 )
 			);
 		}
@@ -345,7 +333,11 @@ class Import_Export_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function import_geojson( $request ) {
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_import_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 
 		if ( empty( $files['file'] ) || empty( $files['file']['tmp_name'] ) ) {
 			return new WP_Error(
@@ -363,16 +355,6 @@ class Import_Export_Controller extends WP_REST_Controller {
 			return new WP_Error(
 				'listora_import_invalid_type',
 				__( 'Invalid file type. Please upload a GeoJSON file.', 'wb-listora' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		// Validate upload error.
-		if ( ! empty( $file['error'] ) ) {
-			return new WP_Error(
-				'listora_import_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
 				array( 'status' => 400 )
 			);
 		}

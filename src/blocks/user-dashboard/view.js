@@ -1068,7 +1068,8 @@ document.addEventListener( 'submit', async ( event ) => {
 			return;
 		}
 		const sent = row.querySelector( '[data-listora-lead-sent]' );
-		row.querySelector( '[data-listora-lead-sent-text]' ).textContent = data.reply;
+		// The answer carries the stored text ("&lt;"); show the characters.
+		row.querySelector( '[data-listora-lead-sent-text]' ).textContent = new window.DOMParser().parseFromString( data.reply, 'text/html' ).body.textContent;
 		sent.hidden = false;
 		const status = row.querySelector( '[data-listora-lead-status]' );
 		status.textContent = form.dataset.sentText;

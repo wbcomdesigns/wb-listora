@@ -532,7 +532,7 @@ function wb_listora_description_for_textarea( string $content ): string {
 	$content = preg_replace( '/<!--\s*\/?wp:.*?-->/s', '', $content );
 	$content = preg_replace( '/<\/(p|h[1-6]|li|blockquote)>|<br\s*\/?>/i', "\n\n", (string) $content );
 
-	return trim( preg_replace( "/\n{3,}/", "\n\n", wp_strip_all_tags( (string) $content ) ) );
+	return trim( preg_replace( "/\n{3,}/", "\n\n", wb_listora_decode_text( wp_strip_all_tags( (string) $content ) ) ) );
 }
 
 /**

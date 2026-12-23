@@ -4,7 +4,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.2.1",
+    "version": "2.3.0",
     "namespace": "WBListora",
     "extends": null
   },
@@ -15,7 +15,7 @@
     "render_helpers": "includes/class-render-helpers.php (render_empty_state, render_tabs)"
   },
   "counts": {
-    "rest_endpoints": 82,
+    "rest_endpoints": 101,
     "ajax_handlers": 6,
     "admin_pages": 15,
     "blocks": 11,
@@ -85,7 +85,7 @@
   "generated": {
     "at": "2026-12-23",
     "from": "release gate D reconciliation 2.2.0",
-    "branch": "2.2.1",
+    "branch": "2.3.0",
     "schema_version": "v2.1",
     "summary_size_budget_bytes": 3072,
     "previous_at": "2026-09-30T00:00:00Z"

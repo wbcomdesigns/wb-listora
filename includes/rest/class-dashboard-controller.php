@@ -231,7 +231,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 						),
 						'description'  => array(
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						// Text the route reads; declared so a list is refused (Request_Shape_Guard).
 						'first_name'   => array(

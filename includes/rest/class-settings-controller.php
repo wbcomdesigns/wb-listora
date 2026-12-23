@@ -20,6 +20,10 @@ use WP_REST_Server;
  */
 class Settings_Controller extends WP_REST_Controller {
 
+	/** Settings holding a key; a reader sees only that one is set. */
+	private const SECRETS = array( 'captcha_secret_key', 'google_maps_key', 'kakao_maps_key', 'naver_maps_key', 'amap_maps_key', 'amap_security_code' );
+	private const HIDDEN  = '********';
+
 	protected $namespace = WB_LISTORA_REST_NAMESPACE;
 	protected $rest_base = 'settings';
 
@@ -128,6 +132,13 @@ class Settings_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'import_settings' ),
 					'permission_callback' => array( $this, 'manage_settings_permissions' ),
+					'args'                => array(
+						'settings' => array(
+							'type'                 => 'object',
+							'additionalProperties' => true,
+							'description'          => __( 'The "settings" part of an export, or some of it.', 'wb-listora' ),
+						),
+					),
 				),
 			)
 		);
@@ -424,10 +435,7 @@ class Settings_Controller extends WP_REST_Controller {
 			);
 		}
 
-		update_option( \WBListora\Workflow\Notifications::RETENTION_OPTION_KEY, $days, false );
-
-		// Trigger an immediate prune so the new policy applies right away.
-		$dropped = \WBListora\Workflow\Notifications::prune_log();
+		$dropped = \WBListora\Workflow\Notifications::set_retention( $days );
 
 		return new WP_REST_Response(
 			array(
@@ -445,14 +453,59 @@ class Settings_Controller extends WP_REST_Controller {
 		$settings = get_option( 'wb_listora_settings', array() );
 		$defaults = wb_listora_get_default_settings();
 
-		return new WP_REST_Response( wp_parse_args( $settings, $defaults ), 200 );
+		return new WP_REST_Response( self::hide_secrets( wp_parse_args( $settings, $defaults ) ), 200 );
+	}
+
+	/**
+	 * Settings as a reader may see them.
+	 *
+	 * @param array<string, mixed> $settings Settings.
+	 * @return array<string, mixed>
+	 */
+	private static function hide_secrets( array $settings ): array {
+		foreach ( self::SECRETS as $key ) {
+			if ( ! empty( $settings[ $key ] ) ) {
+				$settings[ $key ] = self::HIDDEN;
+			}
+		}
+		return $settings;
+	}
+
+	/**
+	 * Sent settings without the hidden keys: a hidden key means "no change", never the new key.
+	 *
+	 * @param array<string, mixed> $sent Settings from a request.
+	 * @return array<string, mixed>
+	 */
+	private static function drop_hidden( array $sent ): array {
+		foreach ( self::SECRETS as $key ) {
+			if ( self::HIDDEN === ( $sent[ $key ] ?? null ) ) {
+				unset( $sent[ $key ] );
+			}
+		}
+		return $sent;
+	}
+
+	/**
+	 * The answer when nothing that was sent is a setting.
+	 *
+	 * @param array<int, int|string> $names Names sent.
+	 * @return WP_Error
+	 */
+	private static function unknown_settings( array $names ): WP_Error {
+		return new WP_Error(
+			'listora_unknown_setting',
+			/* translators: %s: comma-separated names sent in the request */
+			sprintf( __( 'Nothing was saved. These are not settings: %s.', 'wb-listora' ), implode( ', ', $names ) ),
+			array( 'status' => 400 )
+		);
 	}
 
 	/**
 	 * Update settings (admin).
 	 */
 	public function update_settings( $request ) {
-		$params = $request->get_params();
+		$params = self::drop_hidden( $request->get_params() );
 
 		// Route through the ONE canonical sanitizer that the wp-admin options.php
 		// path uses. A private type-switch handling only bool/int/float and falling
@@ -469,12 +522,7 @@ class Settings_Controller extends WP_REST_Controller {
 		$body    = $request->get_json_params() ?: $request->get_body_params();
 		$unknown = array_values( array_diff( array_keys( (array) $body ), \WBListora\Admin\Settings_Page::known_keys() ) );
 		if ( $unknown ) {
-			return new WP_Error(
-				'listora_unknown_setting',
-				/* translators: %s: comma-separated names sent in the request */
-				sprintf( __( 'Nothing was saved. These are not settings: %s.', 'wb-listora' ), implode( ', ', $unknown ) ),
-				array( 'status' => 400 )
-			);
+			return self::unknown_settings( $unknown );
 		}
 
 		// A REST caller is told when a choice is refused; the sanitizer alone would keep the old value silently.
@@ -496,16 +544,16 @@ class Settings_Controller extends WP_REST_Controller {
 			);
 		}
 
+		$wrong = \WBListora\Core\Settings_Registry::problems( array_intersect_key( $params, (array) $body ) );
+		if ( $wrong ) {
+			return $wrong;
+		}
+
 		$sanitized = \WBListora\Admin\Settings_Page::sanitize( $params );
 
 		// autoload=false: this option holds ~40 keys including secrets and is
 		// only read on admin/REST requests, never on every front-end page load.
 		update_option( 'wb_listora_settings', $sanitized, false );
-
-		// Flush rewrite rules if slugs changed.
-		if ( isset( $params['listing_slug'] ) || isset( $params['category_slug'] ) ) {
-			flush_rewrite_rules();
-		}
 
 		return new WP_REST_Response( array( 'updated' => true ), 200 );
 	}
@@ -810,7 +858,7 @@ class Settings_Controller extends WP_REST_Controller {
 	 * Deletes the stored option so defaults regenerate automatically.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
 	public function reset_settings( $request ) {
 		$keys    = array_values( array_filter( array_map( 'sanitize_key', (array) $request->get_param( 'keys' ) ) ) );
@@ -858,6 +906,12 @@ class Settings_Controller extends WP_REST_Controller {
 				}
 			}
 
+			// The screen also sends fields that hold no setting, so only a request that names none at all is refused.
+			$known = array_merge( \WBListora\Admin\Settings_Page::known_keys(), $option_keys, array_keys( $aliases ) );
+			if ( ! array_intersect( array_merge( $keys, $options ), $known ) ) {
+				return self::unknown_settings( array_merge( $keys, $options ) );
+			}
+
 			$settings = (array) get_option( 'wb_listora_settings', array() );
 			foreach ( $keys as $key ) {
 				unset( $settings[ $key ] );
@@ -877,13 +931,11 @@ class Settings_Controller extends WP_REST_Controller {
 		 */
 		do_action( 'wb_listora_after_reset_settings', $option_keys );
 
-		$defaults = wb_listora_get_default_settings();
-
 		return new WP_REST_Response(
 			array(
 				'reset'    => true,
 				'scope'    => ( $keys || $options ) ? 'tab' : 'all',
-				'settings' => $defaults,
+				'settings' => self::hide_secrets( wp_parse_args( get_option( 'wb_listora_settings', array() ), wb_listora_get_default_settings() ) ),
 				'cleared'  => array_values( $option_keys ),
 			),
 			200
@@ -892,6 +944,8 @@ class Settings_Controller extends WP_REST_Controller {
 
 	/**
 	 * Export settings as JSON (GET /settings/export).
+	 *
+	 * The file holds the real keys on purpose: owners use it to move a site.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
 	 * @return WP_REST_Response
@@ -905,7 +959,7 @@ class Settings_Controller extends WP_REST_Controller {
 				'plugin'   => 'wb-listora',
 				'version'  => defined( 'WB_LISTORA_VERSION' ) ? WB_LISTORA_VERSION : '1.0.0',
 				'exported' => gmdate( 'Y-m-d\TH:i:s\Z' ),
-				'settings' => wp_parse_args( $settings, $defaults ),
+				'settings' => $request->get_param( 'hide_keys' ) ? self::hide_secrets( wp_parse_args( $settings, $defaults ) ) : wp_parse_args( $settings, $defaults ),
 			),
 			200
 		);
@@ -921,7 +975,7 @@ class Settings_Controller extends WP_REST_Controller {
 	 * Accepts a JSON body with a "settings" key containing settings to merge.
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
 	public function import_settings( $request ) {
 		$body = $request->get_json_params();
@@ -933,7 +987,17 @@ class Settings_Controller extends WP_REST_Controller {
 			);
 		}
 
-		$imported = $body['settings'];
+		// A file from another version may name settings this one does not have: they are left out, and named.
+		$ignored = array_values( array_diff( array_keys( $body['settings'] ), \WBListora\Admin\Settings_Page::known_keys() ) );
+		if ( count( $ignored ) === count( $body['settings'] ) ) {
+			return self::unknown_settings( $ignored );
+		}
+
+		$imported = self::drop_hidden( $body['settings'] );
+		$wrong    = \WBListora\Core\Settings_Registry::problems( $imported );
+		if ( $wrong ) {
+			return $wrong;
+		}
 		$stored   = (array) get_option( 'wb_listora_settings', array() );
 
 		// A file may hold part of a group of switches; the rest of the group stays.
@@ -950,14 +1014,11 @@ class Settings_Controller extends WP_REST_Controller {
 		// autoload=false — see update_settings(); never read on the public front end.
 		update_option( 'wb_listora_settings', $clean, false );
 
-		if ( isset( $imported['listing_slug'] ) || isset( $imported['category_slug'] ) ) {
-			flush_rewrite_rules();
-		}
-
 		return new WP_REST_Response(
 			array(
 				'imported' => true,
-				'settings' => $clean,
+				'settings' => self::hide_secrets( $clean ),
+				'ignored'  => $ignored,
 			),
 			200
 		);

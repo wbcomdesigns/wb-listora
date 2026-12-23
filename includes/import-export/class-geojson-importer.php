@@ -152,6 +152,11 @@ class GeoJSON_Importer {
 				$stats['messages'][] = sprintf( __( 'Feature %1$d: %2$s', 'wb-listora' ), $row_num, $result->get_error_message() );
 			} else {
 				++$stats['imported'];
+				$failed = empty( $mapped['gallery'] ) ? array() : wb_listora_import_gallery( (int) $result, $mapped['gallery'] );
+				if ( $failed ) {
+					/* translators: %d: row or feature number */
+					$stats['messages'][] = wb_listora_import_gallery_message( sprintf( __( 'Feature %d', 'wb-listora' ), $row_num ), $failed );
+				}
 				$missing = wb_listora_import_hold_incomplete( (int) $result, (string) $type_slug );
 				if ( $missing ) {
 					/* translators: %d: row or feature number */
@@ -206,6 +211,7 @@ class GeoJSON_Importer {
 					__( 'Invalid GeoJSON: FeatureCollection missing "features" array.', 'wb-listora' )
 				);
 			}
+			$data['features'] = array_values( $data['features'] );
 			return $data;
 		}
 
@@ -235,16 +241,16 @@ class GeoJSON_Importer {
 
 		// Title.
 		if ( isset( $props['title'] ) ) {
-			$data['title'] = sanitize_text_field( $props['title'] );
+			$data['title'] = wb_listora_clean_line( $props['title'] );
 		} elseif ( isset( $props['name'] ) ) {
-			$data['title'] = sanitize_text_field( $props['name'] );
+			$data['title'] = wb_listora_clean_line( $props['name'] );
 		}
 
 		// Description.
 		if ( isset( $props['description'] ) ) {
-			$data['description'] = wp_kses_post( $props['description'] );
+			$data['description'] = wb_listora_clean_outside_html( $props['description'] );
 		} elseif ( isset( $props['content'] ) ) {
-			$data['description'] = wp_kses_post( $props['content'] );
+			$data['description'] = wb_listora_clean_outside_html( $props['content'] );
 		}
 
 		// Categories.
@@ -270,15 +276,15 @@ class GeoJSON_Importer {
 		}
 
 		// Featured image URL.
-		if ( isset( $props['image_url'] ) ) {
+		if ( is_string( $props['image_url'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $props['image_url'] );
-		} elseif ( isset( $props['image'] ) ) {
+		} elseif ( is_string( $props['image'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $props['image'] );
 		}
 
 		// Gallery.
-		if ( isset( $props['gallery'] ) && is_array( $props['gallery'] ) ) {
-			$data['gallery'] = array_map( 'esc_url_raw', $props['gallery'] );
+		if ( ! empty( $props['gallery'] ) ) {
+			$data['gallery'] = $props['gallery']; // Media IDs or addresses; wb_listora_import_gallery() checks each.
 		}
 
 		// Post status.

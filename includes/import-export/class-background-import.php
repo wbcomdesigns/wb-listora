@@ -522,6 +522,10 @@ class Background_Import {
 			$created[]     = (int) $post_id;
 			++$imported;
 
+			$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( (int) $post_id, $data['gallery'] );
+			if ( $failed ) {
+				self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
+			}
 			$missing = wb_listora_import_hold_incomplete( (int) $post_id, (string) $type_slug );
 			if ( $missing ) {
 				self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
@@ -778,6 +782,9 @@ class Background_Import {
 		if ( ! empty( $item['image_url'] ) ) {
 			$data['image_url'] = (string) $item['image_url'];
 		}
+		if ( ! empty( $item['gallery'] ) ) {
+			$data['gallery'] = $item['gallery'];
+		}
 		if ( ! empty( $item['meta'] ) && is_array( $item['meta'] ) ) {
 			foreach ( $item['meta'] as $key => $value ) {
 				$data[ 'meta_' . sanitize_key( $key ) ] = is_scalar( $value ) ? (string) $value : wp_json_encode( $value );
@@ -800,8 +807,8 @@ class Background_Import {
 		$post_id = wp_insert_post(
 			array(
 				'post_type'    => 'listora_listing',
-				'post_title'   => sanitize_text_field( (string) $data['title'] ),
-				'post_content' => wp_kses_post( (string) ( $data['description'] ?? '' ) ),
+				'post_title'   => wb_listora_clean_line( $data['title'] ),
+				'post_content' => wb_listora_clean_outside_html( $data['description'] ?? '' ),
 				'post_status'  => 'publish',
 				'post_author'  => get_current_user_id(),
 			),
@@ -919,7 +926,11 @@ class Background_Import {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function rest_queue_csv( $request ) {
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_import_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 
 		if ( empty( $files['file'] ) || empty( $files['file']['tmp_name'] ) ) {
 			return new \WP_Error(
@@ -936,15 +947,6 @@ class Background_Import {
 			return new \WP_Error(
 				'listora_import_invalid_type',
 				__( 'Invalid file type. Please upload a CSV file.', 'wb-listora' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		if ( ! empty( $file['error'] ) ) {
-			return new \WP_Error(
-				'listora_import_upload_error',
-				/* translators: %d: PHP upload error code */
-				sprintf( __( 'File upload error (code %d).', 'wb-listora' ), (int) $file['error'] ),
 				array( 'status' => 400 )
 			);
 		}

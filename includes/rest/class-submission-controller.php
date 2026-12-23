@@ -100,7 +100,7 @@ class Submission_Controller extends WP_REST_Controller {
 						'duplicate_explanation'   => array(
 							'type'              => 'string',
 							'default'           => '',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					) + Request_Shape_Guard::single_value_args(
 						array(
@@ -271,6 +271,9 @@ class Submission_Controller extends WP_REST_Controller {
 								__( 'You do not have permission to perform this action.', 'wb-listora' ),
 								array( 'status' => 401 )
 							);
+						}
+						if ( 'listora_listing' !== get_post_type( (int) $request->get_param( 'id' ) ) ) {
+							return new \WP_Error( 'listora_not_found', __( 'Listing not found.', 'wb-listora' ), array( 'status' => 404 ) );
 						}
 						if ( ! wb_listora_user_can_edit_listing( (int) $request->get_param( 'id' ) ) ) {
 							return new \WP_Error(
@@ -755,8 +758,8 @@ class Submission_Controller extends WP_REST_Controller {
 			return $rate_check;
 		}
 
-		$title       = sanitize_text_field( $request->get_param( 'title' ) ?? '' );
-		$description = wp_kses_post( (string) ( $request->get_param( 'description' ) ?? '' ) );
+		$title       = wb_listora_clean_line( $request->get_param( 'title' ) );
+		$description = wb_listora_clean_html( $request->get_param( 'description' ) );
 		$type_slug   = sanitize_text_field( $request->get_param( 'listing_type' ) ?? '' );
 		$category    = absint( $request->get_param( 'category' ) ?? 0 );
 		$tags        = sanitize_text_field( $request->get_param( 'tags' ) ?? '' );
@@ -1033,7 +1036,7 @@ class Submission_Controller extends WP_REST_Controller {
 			// can review it during moderation. Also flag the listing so the
 			// admin column can surface it without a meta_query on text.
 			if ( $confirmed_not_duplicate ) {
-				$explanation = sanitize_textarea_field( (string) ( $request->get_param( 'duplicate_explanation' ) ?? '' ) );
+				$explanation = wb_listora_clean_text( $request->get_param( 'duplicate_explanation' ) );
 				if ( '' !== $explanation ) {
 					update_post_meta( $post_id, '_listora_duplicate_explanation', $explanation );
 				}
@@ -1314,7 +1317,7 @@ class Submission_Controller extends WP_REST_Controller {
 
 		$title = $request->get_param( 'title' );
 		if ( null !== $title ) {
-			if ( '' === trim( sanitize_text_field( (string) $title ) ) ) {
+			if ( '' === trim( wb_listora_clean_line( $title ) ) ) {
 				return new WP_Error( 'listora_title_required', __( 'Title is required.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
 			// Same check as the create path. Without it here, editing is a
@@ -1331,7 +1334,7 @@ class Submission_Controller extends WP_REST_Controller {
 				);
 			}
 
-			$update_data['post_title'] = sanitize_text_field( $title );
+			$update_data['post_title'] = wb_listora_clean_line( $title );
 		}
 
 		$description = $request->get_param( 'description' );
@@ -1341,7 +1344,7 @@ class Submission_Controller extends WP_REST_Controller {
 		if ( null !== $description
 			&& trim( str_replace( "\r\n", "\n", (string) $description ) ) !== wb_listora_description_for_textarea( (string) $post->post_content )
 		) {
-			$update_data['post_content'] = wp_kses_post( (string) $description );
+			$update_data['post_content'] = wb_listora_clean_html( $description );
 		}
 
 		// Publish a still-draft listing when the caller submits it (i.e. is
@@ -1505,7 +1508,7 @@ class Submission_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response
 	 */
 	public function check_duplicate_endpoint( $request ) {
-		$title = sanitize_text_field( $request->get_param( 'title' ) );
+		$title = wb_listora_clean_line( $request->get_param( 'title' ) );
 		$type  = sanitize_text_field( $request->get_param( 'type' ) ?? '' );
 		$lat   = $request->get_param( 'lat' );
 		$lng   = $request->get_param( 'lng' );
@@ -1594,7 +1597,7 @@ class Submission_Controller extends WP_REST_Controller {
 				if ( $percent > 80 ) {
 					$duplicates[] = array(
 						'id'         => (int) $post->ID,
-						'title'      => $post->post_title,
+						'title'      => wb_listora_decode_text( $post->post_title ), // The form prints it with textContent.
 						'similarity' => round( $percent ),
 						'url'        => get_permalink( $post->ID ),
 					);
@@ -1639,7 +1642,7 @@ class Submission_Controller extends WP_REST_Controller {
 					if ( $percent > 60 ) {
 						$duplicates[] = array(
 							'id'         => (int) $near->post_id,
-							'title'      => $near->post_title,
+							'title'      => wb_listora_decode_text( $near->post_title ),
 							'similarity' => round( $percent ),
 							'distance'   => round( (float) $near->distance ),
 							'url'        => get_permalink( $near->post_id ),
@@ -1726,11 +1729,11 @@ class Submission_Controller extends WP_REST_Controller {
 		$description = $request->get_param( 'description' );
 		if ( null !== $description && $post_id ) {
 			$plain = static fn( $text ) => preg_replace( '/\s+/', ' ', trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES ) ) ); // decode-ok: tags stripped first; used only to compare two texts.
-			if ( $plain( $description ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
+			if ( $plain( wb_listora_clean_html( $description ) ) === $plain( get_post_field( 'post_content', $post_id, 'raw' ) ) ) {
 				$description = null;
 			}
 		}
-		return \WBListora\Core\Entitlements::check( $plan_id, $photos, null === $description ? null : (string) $description );
+		return \WBListora\Core\Entitlements::check( $plan_id, $photos, null === $description ? null : wb_listora_clean_html( $description ) );
 	}
 
 	/**

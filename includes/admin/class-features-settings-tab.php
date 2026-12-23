@@ -92,39 +92,6 @@ class Features_Settings_Tab {
 			}
 		}
 
-		// The Free option stores all Free-side toggle states; non-free `store`
-		// values (e.g. `wb_listora_pro_features`) are read directly so the
-		// single screen shows the CURRENT value for every toggle regardless of
-		// which plugin owns it. Cache each option read once per render.
-		$free_features = function_exists( 'wb_listora_get_features' ) ? wb_listora_get_features() : array();
-		$store_cache   = array();
-
-		/**
-		 * Resolve the current enabled state for a feature row from its `store`.
-		 *
-		 * @param string               $key Feature key.
-		 * @param array<string, mixed> $cfg Feature config.
-		 * @return bool
-		 */
-		$resolve_enabled = static function ( $key, $cfg ) use ( $free_features, &$store_cache ) {
-			$store = isset( $cfg['store'] ) ? (string) $cfg['store'] : 'free';
-			if ( 'free' === $store || 'wb_listora_features' === $store ) {
-				return ! empty( $free_features[ $key ] );
-			}
-			if ( ! array_key_exists( $store, $store_cache ) ) {
-				$opt                   = get_option( $store, array() );
-				$store_cache[ $store ] = is_array( $opt ) ? $opt : array();
-			}
-			// A key present in the stored option is authoritative; a key the
-			// owning plugin has not yet persisted falls back to the registry
-			// `default` so a newly-shipped external feature shows its intended
-			// state (mirrors the owning plugin's own default back-fill).
-			if ( array_key_exists( $key, $store_cache[ $store ] ) ) {
-				return ! empty( $store_cache[ $store ][ $key ] );
-			}
-			return ! empty( $cfg['default'] );
-		};
-
 		// Build the action URL for admin-post submission.
 		$action_url = admin_url( 'admin-post.php' );
 
@@ -173,7 +140,7 @@ class Features_Settings_Tab {
 						<div class="listora-features-list" role="list">
 							<?php
 							foreach ( $group['rows'] as $key => $cfg ) :
-								$is_on   = $resolve_enabled( $key, $cfg );
+								$is_on   = self::state( $key, $cfg );
 								$desc_id = 'wb-listora-feat-desc-' . $key;
 								?>
 								<div class="listora-feature-row" role="listitem">
@@ -266,6 +233,58 @@ class Features_Settings_Tab {
 			}
 		}
 
+		self::store( array_replace( array_fill_keys( array_keys( $registry ), false ), $input ) );
+
+		// `tab=features` keeps the SSR branch active. The fragment must be the
+		// tab key (`#features`), which settings-nav.js looks up as
+		// `[data-section="features"]`; the section DOM id (`#section-features`)
+		// would miss and fall back to the General tab.
+		$redirect = add_query_arg(
+			array(
+				'page'             => 'listora-settings',
+				'tab'              => 'features',
+				'features-updated' => '1',
+			),
+			admin_url( 'admin.php' )
+		) . '#features';
+		wp_safe_redirect( $redirect );
+		exit;
+	}
+
+	/**
+	 * Whether a feature is switched on, read from the option its owner saves it in.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string               $key Feature key.
+	 * @param array<string, mixed> $cfg Its registry row.
+	 * @return bool
+	 */
+	public static function state( string $key, array $cfg ): bool {
+		$store = (string) ( $cfg['store'] ?? 'free' );
+		if ( 'free' === $store || 'wb_listora_features' === $store ) {
+			$store = 'wb_listora_features';
+		}
+		$stored = get_option( $store, array() );
+		// A switch its owner has not saved yet shows its default.
+		return is_array( $stored ) && array_key_exists( $key, $stored ) ? ! empty( $stored[ $key ] ) : ! empty( $cfg['default'] );
+	}
+
+	/**
+	 * Save feature switches. The screen and the settings registry share it.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param array<string, bool> $changes Feature key => on. The others keep their state.
+	 * @return void
+	 */
+	public static function store( array $changes ): void {
+		$registry = wb_listora_features_registry();
+		$input    = array();
+		foreach ( $registry as $key => $cfg ) {
+			$input[ $key ] = (bool) ( $changes[ $key ] ?? self::state( $key, $cfg ) );
+		}
+
 		// Persist ONLY the Free-side toggles (rows whose `store` is the Free
 		// option) to `wb_listora_features`. Pro / 3rd-party rows carry a
 		// different `store` and are persisted by their own listener on the
@@ -277,7 +296,7 @@ class Features_Settings_Tab {
 			if ( 'free' !== $store && 'wb_listora_features' !== $store ) {
 				continue;
 			}
-			$out[ $key ] = ! empty( $input[ $key ] );
+			$out[ $key ] = $input[ $key ];
 		}
 
 		update_option( 'wb_listora_features', $out );
@@ -299,20 +318,5 @@ class Features_Settings_Tab {
 		 *                                             Free and external alike.
 		 */
 		do_action( 'wb_listora_save_features_extra', $input );
-
-		// `tab=features` keeps the SSR branch active. The fragment must be the
-		// tab key (`#features`), which settings-nav.js looks up as
-		// `[data-section="features"]`; the section DOM id (`#section-features`)
-		// would miss and fall back to the General tab.
-		$redirect = add_query_arg(
-			array(
-				'page'             => 'listora-settings',
-				'tab'              => 'features',
-				'features-updated' => '1',
-			),
-			admin_url( 'admin.php' )
-		) . '#features';
-		wp_safe_redirect( $redirect );
-		exit;
 	}
 }

@@ -568,11 +568,11 @@ class Services {
 		}
 
 		if ( isset( $data['title'] ) ) {
-			$clean['title'] = sanitize_text_field( $data['title'] );
+			$clean['title'] = wb_listora_clean_line( $data['title'] );
 		}
 
 		if ( isset( $data['description'] ) ) {
-			$clean['description'] = sanitize_textarea_field( $data['description'] );
+			$clean['description'] = wb_listora_clean_text( $data['description'] );
 		}
 
 		if ( array_key_exists( 'price', $data ) ) {

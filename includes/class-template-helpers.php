@@ -3375,6 +3375,72 @@ if ( ! function_exists( 'wb_listora_decode_text' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_clean_line' ) ) {
+	/**
+	 * One line of member text, cleaned for storage with a typed "<" kept.
+	 *
+	 * WordPress reads "a<b and c>d" as a tag and drops it. Here "<" is stored as
+	 * "&lt;" first. Codes already there stay, so text the app encoded is not
+	 * encoded twice. Print it with esc_html(), also inside a textarea.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param mixed $text Raw text; arrays and objects give ''.
+	 * @return string
+	 */
+	function wb_listora_clean_line( $text ) {
+		return is_scalar( $text ) ? sanitize_text_field( str_replace( '<', '&lt;', (string) $text ) ) : '';
+	}
+
+	/**
+	 * Several lines of member text; see wb_listora_clean_line().
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param mixed $text Raw text; arrays and objects give ''.
+	 * @return string
+	 */
+	function wb_listora_clean_text( $text ) {
+		return is_scalar( $text ) ? sanitize_textarea_field( str_replace( '<', '&lt;', (string) $text ) ) : '';
+	}
+
+	/**
+	 * A listing description, cleaned for storage. Formatting WordPress allows in
+	 * a post stays; any other "<" is text and is kept as "&lt;".
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param mixed $html Raw description; arrays and objects give ''.
+	 * @return string
+	 */
+	function wb_listora_clean_html( $html ) {
+		if ( ! is_scalar( $html ) ) {
+			return '';
+		}
+		$tags = implode( '|', array_map( 'preg_quote', array_keys( wp_kses_allowed_html( 'post' ) ) ) );
+		// An attribute needs a value, so "a<b and c>d" is text. Possessive (++, *+): no backtracking on long input.
+		$attributes = '(?:\s*+(?:(?:allowfullscreen|autoplay|controls|disabled|hidden|loop|muted|nowrap|open|playsinline|reversed)(?=[\s/>])|[^\s"\'<>/=]++\s*+=\s*+(?:"[^"]*+"|\'[^\']*+\'|[^\s"\'<>]++)))*+';
+		$kept       = preg_replace( '~<(?!!--|/?(?:' . $tags . ')(?=[\s/>])' . $attributes . '\s*+/?>)~i', '&lt;', (string) $html );
+
+		return wp_kses_post( $kept ?? (string) $html );
+	}
+
+	/**
+	 * A description from an import file or another outside source: cleaned like
+	 * wb_listora_clean_html(), and shortcodes in it never run.
+	 *
+	 * The importing admin becomes the author but did not write the text.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param mixed $html Raw description; arrays and objects give ''.
+	 * @return string
+	 */
+	function wb_listora_clean_outside_html( $html ) {
+		return \WBListora\Core\Shortcode_Guard::encode( wb_listora_clean_html( $html ) );
+	}
+}
+
 if ( ! function_exists( 'wb_listora_render_icon' ) ) {
 
 	/**

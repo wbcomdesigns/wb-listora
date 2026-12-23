@@ -219,6 +219,44 @@ class Email_Templates_Page {
 	}
 
 	/**
+	 * The parts of one email's own text that are worth keeping; an empty part follows the default.
+	 *
+	 * @param array<string, mixed> $raw Subject and body as sent, unslashed.
+	 * @return array{subject?:string, body?:string}
+	 */
+	private static function clean( array $raw ): array {
+		$entry   = array();
+		$subject = sanitize_text_field( (string) ( $raw['subject'] ?? '' ) );
+		$body    = wp_kses_post( (string) ( $raw['body'] ?? '' ) );
+		if ( '' !== $subject ) {
+			$entry['subject'] = $subject;
+		}
+		if ( '' !== trim( $body ) ) {
+			$entry['body'] = $body;
+		}
+		return $entry;
+	}
+
+	/**
+	 * Change the text of one email. The other emails keep theirs.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string               $event   Event key from get_event_map().
+	 * @param array<string, mixed> $changes Subject, body or both, unslashed. An empty one goes back to the default.
+	 * @return void
+	 */
+	public static function set_override( string $event, array $changes ): void {
+		$all   = self::get_overrides();
+		$entry = self::clean( array_merge( $all[ $event ] ?? array(), $changes ) );
+		unset( $all[ $event ] );
+		if ( $entry ) {
+			$all[ $event ] = $entry;
+		}
+		update_option( self::OPTION_KEY, $all, false );
+	}
+
+	/**
 	 * Read the full overrides map.
 	 *
 	 * @return array<string, array{subject?:string, body?:string}>
@@ -581,16 +619,7 @@ class Email_Templates_Page {
 				continue;
 			}
 
-			$subject = isset( $raw[ $event ]['subject'] ) ? sanitize_text_field( (string) $raw[ $event ]['subject'] ) : '';
-			$body    = isset( $raw[ $event ]['body'] ) ? wp_kses_post( (string) $raw[ $event ]['body'] ) : '';
-
-			$entry = array();
-			if ( '' !== $subject ) {
-				$entry['subject'] = $subject;
-			}
-			if ( '' !== trim( $body ) ) {
-				$entry['body'] = $body;
-			}
+			$entry = self::clean( (array) ( $raw[ $event ] ?? array() ) );
 
 			// Only store events that actually have an override — keeps the
 			// option lean and "absent === default" semantics intact.

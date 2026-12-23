@@ -1350,5 +1350,32 @@ function wb_listora_clean_photo( string $path ) {
 	return \WBListora\Core\Photo_Cleaner::clean( $path );
 }
 
+/**
+ * Why an upload did not arrive. Ask this before anything reads the file.
+ *
+ * @since 2.3.0
+ *
+ * @param mixed  $file One entry of the request's files; null when there is none.
+ * @param string $code Code for the error.
+ * @return WP_Error|null Null when the file arrived, or none was sent.
+ */
+function wb_listora_upload_error( $file, string $code ) {
+	$error = is_array( $file ) && is_scalar( $file['error'] ?? 0 ) ? (int) ( $file['error'] ?? 0 ) : 0;
+	$post  = wp_convert_hr_to_bytes( (string) ini_get( 'post_max_size' ) );
+	// PHP drops the whole form when it is over post_max_size, so no file is listed at all.
+	$dropped = ! $file && $post > 0 && isset( $_SERVER['CONTENT_LENGTH'] ) && (int) $_SERVER['CONTENT_LENGTH'] > $post;
+
+	if ( $dropped || UPLOAD_ERR_INI_SIZE === $error || UPLOAD_ERR_FORM_SIZE === $error ) {
+		/* translators: %s: largest allowed file size, such as 2 MB */
+		$message = sprintf( __( 'This file is too large. The limit is %s.', 'wb-listora' ), (string) size_format( wp_max_upload_size() ) );
+	} elseif ( UPLOAD_ERR_OK === $error || UPLOAD_ERR_NO_FILE === $error ) {
+		return null;
+	} else {
+		/* translators: %d: PHP upload error code */
+		$message = sprintf( __( 'File upload error (code %d).', 'wb-listora' ), $error );
+	}
+	return new WP_Error( $code, $message, array( 'status' => 400 ) );
+}
+
 // Request, query and listing helpers live beside this file.
 require_once __DIR__ . '/query-helpers.php';

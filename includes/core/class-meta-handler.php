@@ -235,7 +235,7 @@ class Meta_Handler {
 				'type'              => 'string',
 				'single'            => true,
 				'default'           => '',
-				'sanitize_callback' => 'sanitize_textarea_field',
+				'sanitize_callback' => 'wb_listora_clean_text',
 				'show_in_rest'      => true,
 				'auth_callback'     => function () {
 					return current_user_can( 'edit_others_listora_listings' );

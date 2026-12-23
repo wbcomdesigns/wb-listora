@@ -92,12 +92,12 @@ class Reviews_Controller extends WP_REST_Controller {
 						'title'            => array(
 							'type'              => 'string',
 							'required'          => true,
-							'sanitize_callback' => 'sanitize_text_field',
+							'sanitize_callback' => 'wb_listora_clean_line',
 						),
 						'content'          => array(
 							'type'              => 'string',
 							'required'          => true,
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						'criteria_ratings' => array(
 							'type'        => 'object',
@@ -131,11 +131,11 @@ class Reviews_Controller extends WP_REST_Controller {
 						),
 						'title'          => array(
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_text_field',
+							'sanitize_callback' => 'wb_listora_clean_line',
 						),
 						'content'        => array(
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						// Moderator-only status change. Anything outside this enum
 						// is rejected by the REST framework with 400. Authors can
@@ -183,7 +183,7 @@ class Reviews_Controller extends WP_REST_Controller {
 						'content' => array(
 							'type'              => 'string',
 							'required'          => true,
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
 				),
@@ -210,7 +210,7 @@ class Reviews_Controller extends WP_REST_Controller {
 						'details' => array(
 							'type'              => 'string',
 							'default'           => '',
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
 				),

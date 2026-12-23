@@ -22,13 +22,13 @@ class SecurityReview213Test extends WP_UnitTestCase {
 		remove_filter( 'get_user_metadata', $suspended, 10 );
 	}
 
-	public function test_reads_that_return_member_emails_are_not_offered_to_mcp() {
-		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_mcp_public' );
+	public function test_ability_answers_hide_what_works_without_a_login() {
+		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'hide_secrets' );
 		$method->setAccessible( true );
-		$this->assertFalse( $method->invoke( null, 'get-coupon-usage', true ) );
-		$this->assertFalse( $method->invoke( null, 'list-moderators', true ) );
-		$this->assertFalse( $method->invoke( null, 'list-leads', true ) );
-		$this->assertFalse( $method->invoke( null, 'get-lead', true ) );
+		$this->assertSame(
+			array( 'items' => array( array( 'id' => 3, 'url' => 'https://example.com', 'secret' => str_repeat( '*', 32 ) ) ), 'latest_receipt_url' => '', 'history' => array( array( 'receipt_url' => '' ) ) ),
+			$method->invoke( null, array( 'items' => array( array( 'id' => 3, 'url' => 'https://example.com', 'secret' => 'whsec_x' ) ), 'latest_receipt_url' => 'https://a/?token=1', 'history' => array( array( 'receipt_url' => 'https://a/?token=2' ) ) ) )
+		);
 	}
 
 	public function test_the_visitor_answers_whoever_wrote_the_reply() {

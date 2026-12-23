@@ -58,13 +58,13 @@ class SearchEngineInputsTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '&amp;', $row['excerpt'] );
 	}
 
-	public function test_encoded_markup_in_an_excerpt_never_decodes_into_a_tag() {
+	public function test_an_excerpt_is_plain_text_with_real_tags_removed() {
 		$id = self::factory()->post->create(
 			array(
 				'post_type'    => 'listora_listing',
 				'post_status'  => 'publish',
 				'post_title'   => 'Markup check',
-				'post_excerpt' => 'Hi &lt;script&gt;alert(1)&lt;/script&gt; there',
+				'post_excerpt' => 'Hi <b>all</b>, a&lt;b and c&gt;d there',
 			)
 		);
 		( new \WBListora\Search\Search_Indexer() )->index_listing( $id );
@@ -73,6 +73,7 @@ class SearchEngineInputsTest extends WP_UnitTestCase {
 		$data = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/search' ) )->get_data();
 		$row  = current( wp_list_filter( $data['listings'], array( 'id' => $id ) ) );
 
-		$this->assertStringNotContainsString( '<script', $row['excerpt'] );
+		// Plain text like the title: tags go, a typed "<" stays. Clients print it as text, never as HTML.
+		$this->assertSame( 'Hi all, a<b and c>d there', $row['excerpt'] );
 	}
 }

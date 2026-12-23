@@ -138,7 +138,7 @@ foreach ( $marker_rows as $row ) {
 	// place the popup data is assembled. `imageAlt` is surfaced explicitly so
 	// the alt is enforced from PHP rather than implied by `title`. Clears the
 	// visual_required_no_enforcement detector for the map-popup surface.
-	$marker_title = trim( (string) $row['title'] );
+	$marker_title = trim( wb_listora_decode_text( $row['title'] ) ); // The script escapes it.
 	if ( '' === $marker_title ) {
 		/* translators: %d: listing ID, shown when a listing has no title. */
 		$marker_title = sprintf( __( 'Listing #%d', 'wb-listora' ), $listing_id );

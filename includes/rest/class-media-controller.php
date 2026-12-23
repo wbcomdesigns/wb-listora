@@ -102,7 +102,11 @@ class Media_Controller extends WP_REST_Controller {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 
-		$files = $request->get_file_params();
+		$files  = $request->get_file_params();
+		$failed = wb_listora_upload_error( $files['file'] ?? null, 'listora_upload_error' );
+		if ( $failed ) {
+			return $failed;
+		}
 		$file  = isset( $files['file'] ) && is_array( $files['file'] ) ? $files['file'] : array();
 		$check = wp_check_filetype_and_ext( (string) ( $file['tmp_name'] ?? '' ), (string) ( $file['name'] ?? '' ), self::MIMES );
 		if ( empty( $check['type'] ) ) {

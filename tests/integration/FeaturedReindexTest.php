@@ -52,5 +52,38 @@ class FeaturedReindexTest extends WP_UnitTestCase {
 
 		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}listora_search_index WHERE listing_id = %d", $id ) ) );
 	}
-}
 
+	private function in_category( string $slug ): array {
+		return ( new \WBListora\Search\Search_Engine() )->search( array( 'category' => $slug ) )['listing_ids'];
+	}
+
+	public function test_a_removed_or_deleted_category_leaves_stored_search_results() {
+		global $wpdb;
+		$cat = self::factory()->term->create_and_get( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Zebrahouse' ) );
+		$ids = self::factory()->post->create_many( 2, array( 'post_type' => 'listora_listing', 'post_status' => 'publish' ) );
+		foreach ( $ids as $id ) {
+			wp_set_object_terms( $id, $cat->term_id, 'listora_listing_cat' );
+		}
+		$text = static fn( $id ) => (string) $wpdb->get_var( $wpdb->prepare( "SELECT meta_text FROM {$wpdb->prefix}listora_search_index WHERE listing_id = %d", $id ) );
+		$this->assertEqualSets( $ids, $this->in_category( $cat->slug ) );
+
+		wp_remove_object_terms( $ids[0], $cat->term_id, 'listora_listing_cat' );
+		$this->assertSame( array( $ids[1] ), array_map( 'intval', $this->in_category( $cat->slug ) ) );
+		$this->assertStringNotContainsString( 'Zebrahouse', $text( $ids[0] ) );
+
+		wp_delete_term( $cat->term_id, 'listora_listing_cat' );
+		$this->assertSame( array(), $this->in_category( $cat->slug ) );
+		$this->assertNotFalse( get_option( 'wb_listora_reindex_offset' ), 'The rows are rebuilt in the background.' );
+	}
+
+	public function test_hard_deleting_a_listing_with_a_category_leaves_no_index_row() {
+		global $wpdb;
+		$cat = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat' ) );
+		$id  = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish' ) );
+		wp_set_object_terms( $id, $cat, 'listora_listing_cat' );
+
+		wp_delete_post( $id, true );
+
+		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}listora_search_index WHERE listing_id = %d", $id ) ) );
+	}
+}

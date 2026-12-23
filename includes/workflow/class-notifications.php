@@ -1804,6 +1804,19 @@ class Notifications {
 	}
 
 	/**
+	 * Keep the email log this long from now on, and delete the older entries. The screen and the API share it.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int $days One of retention_choices().
+	 * @return int Entries deleted.
+	 */
+	public static function set_retention( int $days ): int {
+		update_option( self::RETENTION_OPTION_KEY, $days, false );
+		return self::prune_log();
+	}
+
+	/**
 	 * Drop entries older than the retention window. Called daily by cron.
 	 *
 	 * Forever (0 days) keeps everything.

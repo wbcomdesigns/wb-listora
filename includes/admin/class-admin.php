@@ -954,7 +954,7 @@ class Admin {
 	 *
 	 * @return array[] Checklist items with 'label', 'done', 'icon', and optional 'url'.
 	 */
-	private function get_onboarding_checklist() {
+	public static function get_onboarding_checklist() {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 
@@ -1122,7 +1122,7 @@ class Admin {
 			return;
 		}
 
-		$checklist     = $this->get_onboarding_checklist();
+		$checklist     = self::get_onboarding_checklist();
 		$completed     = count( array_filter( $checklist, fn( $item ) => $item['done'] ) );
 		$total         = count( $checklist );
 		$all_done      = $completed === $total;
@@ -2013,7 +2013,7 @@ class Admin {
 		} else {
 			$html .= '<div class="listora-reply-form" data-review-id="' . esc_attr( (string) $rev['id'] ) . '">';
 			$html .= '<label class="screen-reader-text" for="listora-reply-' . esc_attr( (string) $rev['id'] ) . '">' . esc_html__( 'Owner reply', 'wb-listora' ) . '</label>';
-			$html .= '<textarea id="listora-reply-' . esc_attr( (string) $rev['id'] ) . '" class="listora-reply-textarea large-text" rows="4" placeholder="' . esc_attr__( 'Write a reply the listing page will show under this review', 'wb-listora' ) . '">' . esc_textarea( (string) $rev['owner_reply'] ) . '</textarea>';
+			$html .= '<textarea id="listora-reply-' . esc_attr( (string) $rev['id'] ) . '" class="listora-reply-textarea large-text" rows="4" placeholder="' . esc_attr__( 'Write a reply the listing page will show under this review', 'wb-listora' ) . '">' . esc_html( (string) $rev['owner_reply'] ) . '</textarea>';
 			$html .= '<p><button type="button" class="listora-btn listora-btn--primary listora-btn--sm listora-reply-submit">' . esc_html( '' === trim( (string) $rev['owner_reply'] ) ? __( 'Post reply', 'wb-listora' ) : __( 'Update reply', 'wb-listora' ) ) . '</button></p>';
 			$html .= '<div class="listora-reply-status" role="status"></div></div>';
 		}
@@ -2076,7 +2076,7 @@ class Admin {
 
 		// Optional reason from the Reject dialog; it is the text of the rejection email.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the row-action nonce was checked above.
-		$reason  = isset( $_GET['claim_reason'] ) ? sanitize_textarea_field( wp_unslash( $_GET['claim_reason'] ) ) : '';
+		$reason  = isset( $_GET['claim_reason'] ) ? wb_listora_clean_text( wp_unslash( $_GET['claim_reason'] ) ) : '';
 		$done    = 0;
 		$same    = 0;
 		$claimed = 0;
@@ -2539,60 +2539,11 @@ class Admin {
 		$source  = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : '';
 		$dry_run = isset( $_POST['dry_run'] ) && '1' === $_POST['dry_run'];
 
-		if ( empty( $source ) ) {
-			wp_send_json_error( array( 'message' => __( 'No migration source specified.', 'wb-listora' ) ) );
+		$stats = \WBListora\ImportExport\Migration_Base::run_source( $source, $dry_run );
+		if ( is_wp_error( $stats ) ) {
+			wp_send_json_error( array( 'message' => $stats->get_error_message() ) );
 		}
-
-		$migrators = \WBListora\ImportExport\Migration_Base::get_migrators();
-		$target    = null;
-
-		foreach ( $migrators as $migrator ) {
-			if ( $migrator->get_source_slug() === $source ) {
-				$target = $migrator;
-				break;
-			}
-		}
-
-		if ( ! $target ) {
-			wp_send_json_error(
-				array(
-					'message' => sprintf(
-						/* translators: %s: source slug */
-						__( 'Unknown migration source: %s', 'wb-listora' ),
-						$source
-					),
-				)
-			);
-		}
-
-		if ( ! $target->detect() ) {
-			wp_send_json_error(
-				array(
-					'message' => sprintf(
-						/* translators: %s: source plugin name */
-						__( '%s data not found on this site.', 'wb-listora' ),
-						$target->get_source_name()
-					),
-				)
-			);
-		}
-
-		// Increase time limit for large migrations.
-		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 600 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- large migrations need more than the default time limit.
-		}
-
-		$stats = $target->migrate_all( $dry_run );
-
-		wp_send_json_success(
-			array(
-				'imported' => $stats['imported'],
-				'skipped'  => $stats['skipped'],
-				'errors'   => $stats['errors'],
-				'total'    => $stats['total'],
-				'dry_run'  => $dry_run,
-			)
-		);
+		wp_send_json_success( $stats );
 	}
 
 	/**

@@ -121,7 +121,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field listora-submission__field--full">
 				<label for="listora-bio" class="listora-submission__label"><?php esc_html_e( 'Bio', 'wb-listora' ); ?></label>
-				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3"><?php echo esc_textarea( $user->description ); ?></textarea>
+				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3"><?php echo esc_html( $user->description ); ?></textarea>
 			</div>
 		</div>
 

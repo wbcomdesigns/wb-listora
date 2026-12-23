@@ -407,6 +407,10 @@ abstract class Migration_Base {
 			'post_status'  => sanitize_text_field( $data['status'] ?? 'publish' ),
 			'post_author'  => absint( $data['author_id'] ?? get_current_user_id() ),
 		);
+		if ( empty( $data['author_id'] ) ) {
+			// Writer unknown: the text lands under the admin running the migration.
+			$post_data['post_content'] = \WBListora\Core\Shortcode_Guard::encode( $post_data['post_content'] );
+		}
 
 		if ( ! empty( $data['date'] ) ) {
 			$post_data['post_date']     = $data['date'];
@@ -671,6 +675,40 @@ abstract class Migration_Base {
 	protected function get_source_meta( $post_id, $key, $default_value = '' ) {
 		$value = get_post_meta( $post_id, $key, true );
 		return ( '' !== $value && false !== $value ) ? $value : $default_value;
+	}
+
+	/**
+	 * Move the listings of another directory plugin. The screen and the API share it.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $source  Source slug, see get_migrators().
+	 * @param bool   $dry_run Only count.
+	 * @return array{imported:int,skipped:int,errors:int,total:int,dry_run:bool}|\WP_Error
+	 */
+	public static function run_source( string $source, bool $dry_run ) {
+		foreach ( self::get_migrators() as $migrator ) {
+			if ( $migrator->get_source_slug() !== $source ) {
+				continue;
+			}
+			if ( ! $migrator->detect() ) {
+				/* translators: %s: source plugin name */
+				return new \WP_Error( 'listora_migration_no_data', sprintf( __( '%s data not found on this site.', 'wb-listora' ), $migrator->get_source_name() ), array( 'status' => 404 ) );
+			}
+			if ( function_exists( 'set_time_limit' ) ) {
+				set_time_limit( 600 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- large migrations need more than the default time limit.
+			}
+			$stats = $migrator->migrate_all( $dry_run );
+			return array(
+				'imported' => (int) $stats['imported'],
+				'skipped'  => (int) $stats['skipped'],
+				'errors'   => (int) $stats['errors'],
+				'total'    => (int) $stats['total'],
+				'dry_run'  => $dry_run,
+			);
+		}
+		/* translators: %s: source slug */
+		return new \WP_Error( 'listora_migration_unknown', sprintf( __( 'Unknown migration source: %s', 'wb-listora' ), $source ), array( 'status' => 400 ) );
 	}
 
 	/**

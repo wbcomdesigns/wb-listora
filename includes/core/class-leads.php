@@ -130,7 +130,7 @@ class Leads {
 				'name'       => mb_substr( sanitize_text_field( (string) ( $lead['name'] ?? '' ) ), 0, 191 ),
 				'email'      => mb_substr( sanitize_email( (string) ( $lead['email'] ?? '' ) ), 0, 191 ),
 				'phone'      => mb_substr( sanitize_text_field( (string) ( $lead['phone'] ?? '' ) ), 0, 50 ),
-				'message'    => sanitize_textarea_field( (string) ( $lead['message'] ?? '' ) ),
+				'message'    => wb_listora_clean_text( $lead['message'] ?? '' ),
 				'created_at' => current_time( 'mysql', true ),
 			),
 			array( '%d', '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
@@ -275,7 +275,7 @@ class Leads {
 		if ( ! self::user_can_manage( $lead, $user_id ) ) {
 			return new \WP_Error( 'listora_lead_forbidden', __( 'Only the listing owner can reply to this lead.', 'wb-listora' ), array( 'status' => 403 ) );
 		}
-		$reply = trim( sanitize_textarea_field( $reply ) );
+		$reply = trim( wb_listora_clean_text( $reply ) );
 		if ( '' === $reply ) {
 			return new \WP_Error( 'listora_lead_reply_empty', __( 'Write a reply first.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
@@ -370,6 +370,19 @@ class Leads {
 	public static function retention_months(): int {
 		$months = (int) get_option( self::RETENTION_OPTION, self::DEFAULT_RETENTION );
 		return array_key_exists( $months, self::retention_choices() ) ? $months : self::DEFAULT_RETENTION;
+	}
+
+	/**
+	 * Keep leads this long from now on, and delete the older ones. The screen and the API share it.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int $months One of retention_choices().
+	 * @return void
+	 */
+	public static function set_retention( int $months ): void {
+		update_option( self::RETENTION_OPTION, $months, false );
+		self::prune();
 	}
 
 	/**

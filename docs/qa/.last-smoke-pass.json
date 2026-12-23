@@ -1,18 +1,18 @@
 {
   "mode": "combo",
-  "release_version": "2.2.1",
-  "pro_version": "2.2.1",
-  "ran_at": "2026-12-23T08:22:44Z",
+  "release_version": "2.3.0",
+  "pro_version": "2.3.0",
+  "ran_at": "2026-12-23T18:13:23Z",
   "commits": {
-    "free": "7c5f9f9b",
-    "pro": "e5fb4b9"
+    "free": "c95b05be",
+    "pro": "b978012"
   },
-  "theme": "reign-theme 8.1.4",
+  "theme": "buddyx, with BuddyNext 1.3.4 and WPMediaVerse 2.8.2, WordPress 7.2",
   "sections": {
     "A_fresh_install": {
-      "pass": 4,
+      "pass": 5,
       "fail": 0,
-      "skipped": 4
+      "skipped": 3
     },
     "B_upgrade": {
       "pass": 3,
@@ -20,34 +20,24 @@
       "skipped": 1
     },
     "C_core_flows": {
-      "pass": 25,
+      "pass": 9,
       "fail": 0,
-      "skipped": 23
+      "skipped": 39
     },
     "D_regression_guards": {
-      "pass": 204,
+      "pass": 104,
       "fail": 0,
-      "skipped": 296
+      "skipped": 402
     },
     "E_pro_smoke": {
-      "pass": 29,
-      "fail": 0,
-      "skipped": 9
-    },
-    "E2_environment": {
-      "pass": 0,
-      "fail": 0,
-      "skipped": 0
-    },
-    "F_cross_browser": {
       "pass": 3,
       "fail": 0,
-      "skipped": 2
+      "skipped": 35
     },
-    "S_pro_supplements": {
-      "pass": 39,
+    "F_cross_browser": {
+      "pass": 2,
       "fail": 0,
-      "skipped": 9
+      "skipped": 3
     }
   },
   "core_rows": {
@@ -75,34 +65,32 @@
   },
   "release_d_rows": {
     "executed": [
-      "D.seo-head-closed"
+      "D.seo-head-closed",
+      "D.term-removed-search",
+      "D.import-wrong-types",
+      "D.settings-import-refused",
+      "D.upload-too-large",
+      "D.other-site-people"
     ],
     "not_executed": []
   },
   "failures": [],
   "hard_fails": [],
+  "how_rows_ran": "A, B, C, E and F were walked by hand. In D, the rows of this release were run live, except D.other-site-people (its test on a network install) and the Rank Math half of D.seo-head-closed (unit test). The older D rows counted here (98) are the ones whose named PHPUnit test passed in the full suites on this code; they were not walked in a browser.",
+  "code_walked": "The hand walk began on 8df001ea / 869cce01. What changed after it (settings import and reset, uploads, imports, abilities that need confirm, demo claims, network guards, translations) was run again on its own, not the whole walk.",
   "untested": [
-    "A3 architecture checks, A4, A7, A8, B3, B4",
-    "Outside accounts: credit-pack checkout (Stripe/PayPal/Woo), licence and updater, Google Maps/Places, reCAPTCHA, real Zapier/Slack",
-    "S15, S16 (partial: only plan_activated observed), other S rows",
-    "E.verification (partial), E.reverse-listings, moderator bulk reassign, need quote reject",
-    "BuddyPress, migration, infinite scroll, SEO beyond one page",
-    "440 older D rows not executed",
-    "Real Firefox and Safari"
+    "A3, A4, A7, B3",
+    "Every other C, D and E row, and the Pro supplement rows (S)",
+    "Outside accounts: credit checkout (Stripe, PayPal, WooCommerce), licence and updater, Google Maps and Places, reCAPTCHA",
+    "A real MCP client, a full walk on a network",
+    "Real Firefox and Safari",
+    "A helpful vote on a review"
   ],
-  "debug_log_issues": [
-    {
-      "section": "B_upgrade/C",
-      "level": "deprecated",
-      "line": "str_getcsv(): the $escape parameter must be provided (PHP 8.5), seen when running action-scheduler over WP-CLI",
-      "file": "wb-listora/vendor/woocommerce/action-scheduler/classes/WP_CLI/ActionScheduler_WPCLI_Scheduler_command.php:138",
-      "origin": "for"
-    }
-  ],
+  "debug_log_issues": [],
   "coverage": {
     "core": "16/16",
-    "release_d": "1/1",
-    "older_d": 182,
+    "release_d": "6/6",
+    "older_d_by_test": 98,
     "viewports": [
       1440,
       390
@@ -113,55 +101,12 @@
     "F.safari-ios"
   ],
   "observations": [
-    "Pass 3 re-checked only the fixed items plus a console/debug.log look at listing, directory, dashboard and Listora admin home (no errors, debug.log unchanged) on free 661efd99 / pro 37ed307. Other rows were walked on b26bc75d / 7e2f8ff; section B on 8233 is the older pass-1 snapshot.",
-    "Street numbers still reorder in RTL (seen in pass 2, not re-checked).",
-    "Owner decision: with credits but no purchase path (admin-granted credits only) a paid plan charges on submit but renews free (listings-controller.php:2000; same in 2.1.4). Its comment says 'free ... like submitting', which is not what submitting does.",
-    "E.verification not counted: admin metabox -> Verified badge and toggle off work, but there is no owner 'request verification' on the dashboard, which the runbook asks for.",
-    "Runbook drift: /post-need/ is /post-a-need/; no 'Reverse Listings' admin page (needs live under Needs); moderator queue is wp-admin pending listings plus a block, not dashboard #moderator-queue; S15 '+2 for two anonymous views' is deduped by the 30-minute window.",
-    "Website dashboard has no Notifications screen although readme.txt and the runbook speak of it (REST/app only).",
-    "30s autosave draft later shows as a '100% match' duplicate to the same member.",
-    "Wizard with no network geocoding: typed city+country still asks for a map point or 'global directory'.",
-    "Many controls are 40px high or less, below 44px; above WCAG AA 24px.",
-    "Comparison is on but no Compare page exists until the owner clicks 'Create 1 page'.",
-    "wp-login.php logs a ViewTransition pageerror on redirect (theme/core, not Listora)."
+    "Submission: photo, plan, submit; the listing went live and 8 credits were charged once. Without credits the plan step says why and keeps the draft.",
+    "Settings: all 11 tabs with a Save button saved unchanged; the only difference was five defaults written down.",
+    "Upgrade 2.2.1 to 2.3.0 with 122 listings: same table counts, settings and roles; 8 + 2 background jobs.",
+    "Yoast 29.2 page-head route as a guest: 200 when open, 401 when private.",
+    "Text search finds a listing by a category's new name only after the listing is next indexed.",
+    "Owner decision still open: a paid plan renews free when no credits are on sale."
   ],
-  "top3": [
-    "Owner decision: a paid plan renews free when no credit purchase path exists",
-    "Upgrade section ran on an older snapshot than the final commits",
-    "Firefox, Safari and outside-account flows not walked"
-  ],
-  "verdict": "WARN",
-  "resolved": [
-    {
-      "id": "E.moderator.review-claim-assignment",
-      "was": "With 1 active moderator, a new claim and a new review got no assignment; a new pending listing did",
-      "seen": "37ed307: with 2 active moderators, pending review / claim / pending review / claim went to users 6,3,6,3; an auto-approved review got none"
-    },
-    {
-      "id": "E.audit-log.csv-export",
-      "was": "Audit Log > Export CSV downloads one quoted line with literal \\n and doubled quotes (104 KB, 0 newlines)",
-      "seen": "37ed307: button downloads audit-log-2026-12-23.csv, 683 rows of 8 columns; guest 401, subscriber 403"
-    },
-    {
-      "id": "E.needs.email-subject-entities",
-      "was": "Member posts need 'catering & cake'; subjects read 'catering &amp; cake' (6 recipient types)",
-      "seen": "37ed307: awaiting-review, new-request, need-live, new-response and quote-accepted subjects show plain '&'"
-    },
-    {
-      "id": "C.rest.listings-cursor-handoff",
-      "was": "per_page=61: 93 of 122 seen with 28 repeats; per_page=25: 37 of 122",
-      "seen": "661efd99: documented as unsupported (docs/website/developer-guide/rest-api.md:29); cursor=0 walk gives 129 of 129 once at per_page 25, 61, 100"
-    },
-    {
-      "id": "F.rtl.quick-view-phone",
-      "was": "Quick View showed '555-0443 (718)'",
-      "seen": "ar locale, owner and guest, 1440 and 390: '(718) 555-0443', dir=ltr"
-    },
-    {
-      "id": "E.needs.own-need-new-request",
-      "was": "need author got 'New request for your listing' for their own need",
-      "seen": "author with a matching listing got none; another member (maya) and admin did"
-    }
-  ],
-  "carried_from": "2.2.1 changes one condition in Content_Wall::guard_rest(). Only D.seo-head-closed was walked for it; every other row is carried from the 2.2.0 walk (c6f47608 / c4e5c37), not walked again."
+  "verdict": "WARN"
 }

@@ -9,6 +9,9 @@
 
 use WBListora\Core\Space_Listings_Model;
 
+/**
+ * @group listora
+ */
 class SpaceListingsContractTest extends WP_UnitTestCase {
 
 	/**

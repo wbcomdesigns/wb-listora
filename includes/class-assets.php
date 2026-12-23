@@ -55,10 +55,43 @@ class Assets {
 	}
 
 	/**
-	 * Enqueue frontend assets.
-	 * Block-specific assets are loaded via block.json — this handles shared assets only.
+	 * Load the shared styles in the block editor's canvas.
+	 *
+	 * On the site each block asks for them while it renders. In the editor that render is a REST
+	 * answer, so the request is lost and the preview has no colors, spacing or buttons.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @return void
 	 */
-	public function enqueue_frontend() {
+	public function enqueue_editor_canvas() {
+		if ( ! is_admin() ) {
+			return;
+		}
+		$this->register_shared_styles();
+		wp_enqueue_style( 'listora-base' );
+		// WordPress queues block styles first; they must still print after the shared ones, as on the site.
+		foreach ( \WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $type ) {
+			if ( ! str_starts_with( (string) $name, 'listora' ) ) {
+				continue;
+			}
+			foreach ( $type->style_handles as $handle ) {
+				if ( isset( wp_styles()->registered[ $handle ] ) && ! in_array( 'listora-base', wp_styles()->registered[ $handle ]->deps, true ) ) {
+					wp_styles()->registered[ $handle ]->deps[] = 'listora-base';
+				}
+			}
+		}
+	}
+
+	/**
+	 * Register the shared styles: tokens, components, base and the theme bridge. Runs once per request.
+	 *
+	 * @return void
+	 */
+	private function register_shared_styles() {
+		if ( wp_style_is( 'listora-base', 'registered' ) ) {
+			return;
+		}
 		// v2 token layer — loads BEFORE listora-base so any selector
 		// in shared.css or block CSS can reference the new --listora-{space,
 		// text-size,fg,bg,border,radius,shadow}-* tokens.
@@ -96,11 +129,11 @@ class Assets {
 		// Theme isolation: the one unlayered Listora stylesheet (see
 		// assets/css/listora-isolation.css and Theme_Defenses). A dependency of
 		// listora-base, so every surface that prints Listora styles gets it.
-		// Registered empty when isolation is switched off: without the layers
+		// Registered empty in the block editor and when isolation is off: without the layers
 		// its revert-layer reset would strip Listora's own styles too.
 		wp_register_style(
 			'listora-isolation',
-			( is_admin() || \WBListora\Core\Theme_Defenses::isolation_enabled() ) ? WB_LISTORA_PLUGIN_URL . 'assets/css/listora-isolation.css' : false,
+			( ! is_admin() && \WBListora\Core\Theme_Defenses::isolation_enabled() ) ? WB_LISTORA_PLUGIN_URL . 'assets/css/listora-isolation.css' : false,
 			array(),
 			WB_LISTORA_VERSION
 		);
@@ -190,6 +223,14 @@ class Assets {
 				wp_enqueue_style( 'listora-theme-bridge' );
 			}
 		}
+	}
+
+	/**
+	 * Enqueue frontend assets.
+	 * Block-specific assets are loaded via block.json — this handles shared assets only.
+	 */
+	public function enqueue_frontend() {
+		$this->register_shared_styles();
 
 		// Confirm modal — registered, enqueued by blocks that need it (listing-detail, user-dashboard).
 		// Depends on listora-variables (and the theme bridge, when active) so

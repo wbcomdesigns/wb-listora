@@ -133,6 +133,11 @@ class JSON_Importer {
 				$stats['messages'][] = sprintf( __( 'Row %1$d: %2$s', 'wb-listora' ), $row_num, $result->get_error_message() );
 			} else {
 				++$stats['imported'];
+				$failed = empty( $mapped['gallery'] ) ? array() : wb_listora_import_gallery( (int) $result, $mapped['gallery'] );
+				if ( $failed ) {
+					/* translators: %d: row or feature number */
+					$stats['messages'][] = wb_listora_import_gallery_message( sprintf( __( 'Row %d', 'wb-listora' ), $row_num ), $failed );
+				}
 				$missing = wb_listora_import_hold_incomplete( (int) $result, (string) $type_slug );
 				if ( $missing ) {
 					/* translators: %d: row or feature number */
@@ -182,7 +187,7 @@ class JSON_Importer {
 			$data = array( $data );
 		}
 
-		return $data;
+		return array_values( $data );
 	}
 
 	/**
@@ -196,16 +201,16 @@ class JSON_Importer {
 
 		// Title.
 		if ( isset( $item['title'] ) ) {
-			$data['title'] = sanitize_text_field( $item['title'] );
+			$data['title'] = wb_listora_clean_line( $item['title'] );
 		} elseif ( isset( $item['name'] ) ) {
-			$data['title'] = sanitize_text_field( $item['name'] );
+			$data['title'] = wb_listora_clean_line( $item['name'] );
 		}
 
 		// Description.
 		if ( isset( $item['description'] ) ) {
-			$data['description'] = wp_kses_post( $item['description'] );
+			$data['description'] = wb_listora_clean_outside_html( $item['description'] );
 		} elseif ( isset( $item['content'] ) ) {
-			$data['description'] = wp_kses_post( $item['content'] );
+			$data['description'] = wb_listora_clean_outside_html( $item['content'] );
 		}
 
 		// Categories (accept string, array, or comma-separated).
@@ -231,15 +236,15 @@ class JSON_Importer {
 		}
 
 		// Featured image URL.
-		if ( isset( $item['image_url'] ) ) {
+		if ( is_string( $item['image_url'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $item['image_url'] );
-		} elseif ( isset( $item['image'] ) ) {
+		} elseif ( is_string( $item['image'] ?? null ) ) {
 			$data['image_url'] = esc_url_raw( $item['image'] );
 		}
 
 		// Gallery images.
-		if ( isset( $item['gallery'] ) && is_array( $item['gallery'] ) ) {
-			$data['gallery'] = array_map( 'esc_url_raw', $item['gallery'] );
+		if ( ! empty( $item['gallery'] ) ) {
+			$data['gallery'] = $item['gallery']; // Media IDs or addresses; wb_listora_import_gallery() checks each.
 		}
 
 		// Post status.

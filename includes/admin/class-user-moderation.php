@@ -77,7 +77,7 @@ class User_Moderation {
 
 	/**
 	 * Whether this member may be suspended by the current user: never yourself,
-	 * never a fellow moderator.
+	 * never a fellow moderator, and on a network never someone of another site only.
 	 *
 	 * @since 2.1.3
 	 *
@@ -85,7 +85,9 @@ class User_Moderation {
 	 * @return bool
 	 */
 	public static function can_target( int $user_id ): bool {
-		return get_current_user_id() !== $user_id && ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
+		return get_current_user_id() !== $user_id
+			&& ( is_user_member_of_blog( $user_id ) || is_super_admin() )
+			&& ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
 	}
 
 	/**
@@ -432,7 +434,7 @@ class User_Moderation {
 							rows="3"
 							cols="50"
 							class="regular-text"
-						><?php echo esc_textarea( $reason ); ?></textarea>
+						><?php echo esc_html( $reason ); ?></textarea>
 					</p>
 					<p class="description">
 						<?php esc_html_e( 'Recorded for your own reference and shown in the Users list. It is not emailed to the member.', 'wb-listora' ); ?>
@@ -470,7 +472,7 @@ class User_Moderation {
 
 		$wants_suspended = ! empty( $_POST['listora_member_suspended'] );
 		$reason          = isset( $_POST['listora_member_suspended_reason'] )
-			? sanitize_textarea_field( wp_unslash( $_POST['listora_member_suspended_reason'] ) )
+			? wb_listora_clean_text( wp_unslash( $_POST['listora_member_suspended_reason'] ) )
 			: '';
 
 		if ( $wants_suspended ) {

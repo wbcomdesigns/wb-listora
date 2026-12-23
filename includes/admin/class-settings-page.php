@@ -461,11 +461,6 @@ class Settings_Page {
 			$sanitized['legal_abuse_contact_email'] = sanitize_email( trim( (string) $input['legal_abuse_contact_email'] ) );
 		}
 
-		// Flush rewrites if slugs changed.
-		if ( ( $old['listing_slug'] ?? '' ) !== ( $sanitized['listing_slug'] ?? '' ) ) {
-			add_action( 'shutdown', 'flush_rewrite_rules' );
-		}
-
 		return $sanitized;
 	}
 

@@ -95,6 +95,60 @@ class Demo_Seeder {
 	private static $types_ready = array();
 
 	/**
+	 * The part a stepped run asked for, or null when a whole pack runs.
+	 *
+	 * @var array{at: int, skip: int, take: int, people: int[], since: int, profile: array<string, mixed>, created: int[]}|null
+	 */
+	private static $part = null;
+
+	/**
+	 * Listing ID => its title in the pack, for the photo when a content pack renamed the listing.
+	 *
+	 * @var array<int, string>
+	 */
+	private static $pack_titles = array();
+
+	/**
+	 * Seed some listings of a pack: nothing is downloaded and no mail is sent.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string               $pack    Pack slug.
+	 * @param int                  $skip    Listings of the pack to pass over.
+	 * @param int                  $take    Listings to make.
+	 * @param int[]                $people  Members to own the listings and write the reviews; none for the demo accounts.
+	 * @param int                  $since   Earliest publish time, 0 for the last 60 days.
+	 * @param array<string, mixed> $profile business, audience, tone, language.
+	 * @return int[] IDs of the new listings.
+	 */
+	public static function seed_part( string $pack, int $skip, int $take, array $people, int $since, array $profile ): array {
+		if ( ! in_array( $pack, wb_listora_get_demo_packs(), true ) ) {
+			return array();
+		}
+		self::$part          = array(
+			'at'      => 0,
+			'skip'    => $skip,
+			'take'    => $take,
+			'people'  => $people,
+			'since'   => $since,
+			'profile' => $profile,
+			'created' => array(),
+		);
+		self::$reviewer_pool = $people;
+		add_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX );
+		try {
+			require __DIR__ . '/' . $pack . '-pack.php';
+		} catch ( \Throwable $e ) {
+			wb_listora_log( 'Demo: ' . $pack . ' pack: ' . $e->getMessage() );
+		}
+		remove_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX );
+		$created             = self::$part['created'];
+		self::$part          = null;
+		self::$reviewer_pool = array();
+		return $created;
+	}
+
+	/**
 	 * Build an Unsplash CDN URL for a given photo seed and dimensions.
 	 *
 	 * @param string $seed   Photo ID (e.g., `photo-1414235077428-338989a2e8c0`).
@@ -172,6 +226,31 @@ class Demo_Seeder {
 	 * @return int|false Post ID on success, false if duplicate.
 	 */
 	public static function seed_listing( $data ) {
+		$pack_title = $data['title'];
+		if ( self::$part ) {
+			$at = self::$part['at']++;
+			if ( $at < self::$part['skip'] || $at >= self::$part['skip'] + self::$part['take'] ) {
+				return false;
+			}
+			if ( self::$part['people'] ) {
+				$data['author_id'] = self::$part['people'][ $at % count( self::$part['people'] ) ];
+			}
+			/**
+			 * The plugin's demo content, for a content pack or an installer to word for another business.
+			 *
+			 * @since 2.3.0
+			 *
+			 * @param array  $content `listings`: one row, as in demo/*-pack.php. Without a title the row is not changed.
+			 * @param string $id      Always 'listora' here.
+			 * @param array  $profile business, audience, tone, language: what the caller asked for.
+			 */
+			$content = (array) apply_filters( 'wbcom_demo_content', array( 'listings' => array( $data ) ), 'listora', self::$part['profile'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- one name in every Wbcom plugin, so a content pack hooks once.
+			$row     = $content['listings'][0] ?? null;
+			if ( is_array( $row ) && is_string( $row['title'] ?? null ) && '' !== trim( $row['title'] ) ) {
+				$data = array_merge( $data, $row );
+			}
+		}
+
 		// Idempotency: skip if listing with this title already exists.
 		$existing = get_posts(
 			array(
@@ -201,6 +280,11 @@ class Demo_Seeder {
 
 		if ( is_wp_error( $post_id ) ) {
 			return false;
+		}
+
+		self::$pack_titles[ $post_id ] = $pack_title;
+		if ( self::$part ) {
+			self::$part['created'][] = $post_id;
 		}
 
 		self::ensure_type( $data['type'] );
@@ -250,7 +334,7 @@ class Demo_Seeder {
 		// Spread publish dates over the last 60 days (stable per title) so a demo
 		// directory has a real "newest" order and the New badge marks a few
 		// listings, not every one imported the same minute.
-		$days_ago = isset( $data['days_ago'] ) ? (int) $data['days_ago'] : (int) ( crc32( $data['title'] ) % 60 );
+		$days_ago = isset( $data['days_ago'] ) ? (int) $data['days_ago'] : (int) ( crc32( $data['title'] ) % ( empty( self::$part['since'] ) ? 60 : max( 1, (int) ( ( time() - self::$part['since'] ) / DAY_IN_SECONDS ) ) ) );
 		$date_gmt = gmdate( 'Y-m-d H:i:s', time() - $days_ago * DAY_IN_SECONDS - (int) ( crc32( strrev( $data['title'] ) ) % DAY_IN_SECONDS ) );
 
 		// Publishing demo content is not news: no "approved" email per sample listing.
@@ -499,21 +583,20 @@ class Demo_Seeder {
 	 * back exactly what the demo added and nothing the owner made.
 	 */
 	private static function track_created_terms() {
-		static $tracking = false;
-		if ( $tracking ) {
-			return;
+		add_action( 'created_term', array( __CLASS__, 'mark_term' ), 10, 3 );
+	}
+
+	/**
+	 * Mark one term as the demo's.
+	 *
+	 * @param int    $term_id  Term ID.
+	 * @param int    $tt_id    Term taxonomy ID.
+	 * @param string $taxonomy Taxonomy.
+	 */
+	public static function mark_term( $term_id, $tt_id, $taxonomy ) {
+		if ( 0 === strpos( (string) $taxonomy, 'listora_' ) ) {
+			update_term_meta( (int) $term_id, '_listora_demo_content', 1 );
 		}
-		$tracking = true;
-		add_action(
-			'created_term',
-			static function ( $term_id, $tt_id, $taxonomy ) {
-				if ( 0 === strpos( (string) $taxonomy, 'listora_' ) ) {
-					update_term_meta( (int) $term_id, '_listora_demo_content', 1 );
-				}
-			},
-			10,
-			3
-		);
 	}
 
 	/**
@@ -578,7 +661,7 @@ class Demo_Seeder {
 		// same remote image again. The demo packs reuse a small pool of Unsplash
 		// photo IDs across listings (featured + gallery), so this collapses many
 		// redundant 10s-capped downloads into a single fetch per unique URL.
-		if ( isset( self::$url_attachment_cache[ $url ] ) && self::$url_attachment_cache[ $url ] > 0 ) {
+		if ( ! empty( self::$url_attachment_cache[ $url ] ) && get_post( self::$url_attachment_cache[ $url ] ) ) {
 			return self::$url_attachment_cache[ $url ];
 		}
 
@@ -620,7 +703,13 @@ class Demo_Seeder {
 		}
 
 		try {
-			$tmp = \download_url( $url, $timeout );
+			$bundled = __DIR__ . '/images/' . $url;
+			if ( preg_match( '/^photo-[\w-]+\.webp$/', $url ) ) {
+				$tmp = wp_tempnam( $url );
+				$tmp = copy( $bundled, $tmp ) ? $tmp : new \WP_Error( 'copy_failed', 'could not copy the photo' );
+			} else {
+				$tmp = \download_url( $url, $timeout );
+			}
 		} catch ( \Throwable $e ) {
 			wb_listora_log( 'Demo: download threw for ' . $url . ': ' . $e->getMessage() );
 			return 0;
@@ -690,7 +779,7 @@ class Demo_Seeder {
 		if ( null === $map ) {
 			$map = (array) require __DIR__ . '/photos.php';
 		}
-		$title = html_entity_decode( (string) get_post_field( 'post_title', $post_id, 'raw' ), ENT_QUOTES, 'UTF-8' ); // decode-ok: array key lookup only, never printed.
+		$title = self::$pack_titles[ $post_id ] ?? html_entity_decode( (string) get_post_field( 'post_title', $post_id, 'raw' ), ENT_QUOTES, 'UTF-8' ); // decode-ok: array key lookup only, never printed.
 		return array_values( (array) ( $map[ $title ] ?? array() ) );
 	}
 
@@ -713,7 +802,11 @@ class Demo_Seeder {
 			return 0;
 		}
 
-		$attachment_id = self::sideload_image( self::build_image_url( $photos[0], 1200, 800 ), $post_id, get_the_title( $post_id ) );
+		$attachment_id = self::$part ? 0 : self::sideload_image( self::build_image_url( $photos[0], 1200, 800 ), $post_id, get_the_title( $post_id ) );
+		// The small copy in the plugin: for a run that may not download, and for a site that cannot.
+		if ( ! $attachment_id && file_exists( __DIR__ . '/images/' . $photos[0] . '.webp' ) ) {
+			$attachment_id = self::sideload_image( $photos[0] . '.webp', $post_id, get_the_title( $post_id ) );
+		}
 		if ( $attachment_id > 0 ) {
 			set_post_thumbnail( $post_id, $attachment_id );
 		}
@@ -730,7 +823,7 @@ class Demo_Seeder {
 	 * @return int[] Attachment IDs in the gallery (may be empty).
 	 */
 	public static function seed_gallery( $post_id, $count = self::GALLERY_MAX ) {
-		if ( self::$skip_images || $count < 1 ) {
+		if ( self::$skip_images || self::$part || $count < 1 ) {
 			return array();
 		}
 
@@ -1016,11 +1109,15 @@ class Demo_Seeder {
 		if ( empty( self::$reviewer_pool ) ) {
 			return 0;
 		}
-		$turn                               = self::$reviewer_turn[ $listing_id ] ?? 0;
+		$pool = array_values( array_diff( self::$reviewer_pool, array( (int) get_post_field( 'post_author', $listing_id ) ) ) );
+		$turn = self::$reviewer_turn[ $listing_id ] ?? 0;
+		if ( $turn >= count( $pool ) ) {
+			return 0; // One review per member and listing, and none by its owner.
+		}
 		self::$reviewer_turn[ $listing_id ] = $turn + 1;
 
 		// Offset by listing so the first review is not always the same person.
-		return self::$reviewer_pool[ ( $turn + $listing_id ) % count( self::$reviewer_pool ) ];
+		return $pool[ ( $turn + $listing_id ) % count( $pool ) ];
 	}
 
 	/**
@@ -1039,7 +1136,10 @@ class Demo_Seeder {
 		foreach ( self::get_test_user_defs() as $def ) {
 			$user = get_user_by( 'login', $def['login'] );
 			if ( $user ) {
-				$ids[ $def['login'] ] = (int) $user->ID;
+				// A real member may have the same login: demo reviews never go under their name.
+				if ( $def['email'] === $user->user_email ) {
+					$ids[ $def['login'] ] = (int) $user->ID;
+				}
 				continue;
 			}
 
@@ -1074,6 +1174,10 @@ class Demo_Seeder {
 	 * @return int User ID, or 1 (admin) as last resort.
 	 */
 	public static function get_random_user_id( $role = 'subscriber' ) {
+		if ( ! empty( self::$part['people'] ) ) {
+			return self::$part['people'][ array_rand( self::$part['people'] ) ];
+		}
+
 		// First preference: demo test users matching the requested role.
 		$users = get_users(
 			array(
@@ -1204,13 +1308,26 @@ class Demo_Seeder {
 			// A claimant is any member asking to own the listing, so draw from the whole
 			// demo member pool; the one `author` account would claim every listing.
 			$claimer = self::get_random_user_id( 'subscriber' );
-			if ( $claimer && $claimer > 1 ) {
+			if ( $claimer && $claimer > 1 && (int) get_post_field( 'post_author', $post_id ) !== $claimer ) {
+				global $wpdb;
+				// No owner reviews their own listing, so a reviewer's claim stays pending.
+				$approved = 0 === $index % 6 && ! $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE listing_id = %d AND user_id = %d LIMIT 1', $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews', $post_id, $claimer ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- demo content, one lookup.
 				self::seed_claim(
 					$post_id,
 					$claimer,
 					sprintf( 'I am the verified owner / manager of "%s". Please confirm my claim so I can keep the listing up to date.', get_the_title( $post_id ) ),
-					0 === $index % 6 ? 'approved' : 'pending'
+					$approved ? 'approved' : 'pending'
 				);
+				if ( $approved ) {
+					// What an approved claim does: the listing is theirs.
+					wp_update_post(
+						array(
+							'ID'          => $post_id,
+							'post_author' => $claimer,
+						)
+					);
+					update_post_meta( $post_id, '_listora_is_claimed', true );
+				}
 			}
 		}
 
@@ -1386,10 +1503,50 @@ class Demo_Seeder {
 			$deleted += $round;
 		} while ( $round > 0 );
 
-		if ( $deleted ) {
-			\WBListora\Core\Listing_Type_Registry::instance()->flush();
-		}
+		self::restore_allow_lists();
+		\WBListora\Core\Listing_Type_Registry::instance()->flush();
 
 		return $deleted;
+	}
+
+	/**
+	 * Undo allow_terms(): take removed terms out of the types' lists.
+	 *
+	 * A list that then names every feature there is goes back to "every feature", or one the
+	 * owner adds later would not be offered.
+	 */
+	private static function restore_allow_lists(): void {
+		$types = get_terms(
+			array(
+				'taxonomy'   => 'listora_listing_type',
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
+		foreach ( array( 'listora_listing_cat' => '_listora_allowed_categories', 'listora_listing_feature' => '_listora_allowed_features' ) as $taxonomy => $meta_key ) { // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- two pairs.
+			$all = array_map(
+				'intval',
+				(array) get_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+						'fields'     => 'ids',
+					)
+				)
+			);
+			foreach ( is_array( $types ) ? $types : array() as $type_id ) {
+				$have = array_filter( array_map( 'intval', (array) get_term_meta( (int) $type_id, $meta_key, true ) ) );
+				$left = array_values( array_intersect( $have, $all ) );
+				if ( ! $have || ! $left ) {
+					continue;
+				}
+				if ( '_listora_allowed_features' === $meta_key && ! array_diff( $all, $left ) ) {
+					$left = array();
+				}
+				if ( count( $left ) !== count( $have ) ) {
+					update_term_meta( (int) $type_id, $meta_key, $left );
+				}
+			}
+		}
 	}
 }

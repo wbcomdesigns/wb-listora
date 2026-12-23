@@ -136,6 +136,37 @@ final class Plugin {
 	}
 
 	/**
+	 * Ask for new rewrite rules when a saved address differs from the one before it.
+	 *
+	 * On the next load: in this request the post type and taxonomies still have the old address.
+	 *
+	 * @param mixed $old   Settings before, or the option name when they are saved for the first time.
+	 * @param mixed $value Settings now.
+	 * @return void
+	 */
+	public function refresh_changed_addresses( $old, $value ) {
+		$addresses = array_flip( array( 'listing_slug', 'category_slug', 'tag_slug', 'location_slug', 'feature_slug' ) );
+		$defaults  = wb_listora_get_default_settings();
+		$before    = array_intersect_key( array_merge( $defaults, is_array( $old ) ? $old : array() ), $addresses );
+		$after     = array_intersect_key( array_merge( $defaults, (array) $value ), $addresses );
+		if ( array_diff_assoc( $after, $before ) ) {
+			set_transient( 'wb_listora_flush_rewrites_pending', 1, DAY_IN_SECONDS );
+		}
+	}
+
+	/**
+	 * A full reset deletes the settings, so the addresses go back to their defaults.
+	 *
+	 * @param string $option Option about to be deleted.
+	 * @return void
+	 */
+	public function refresh_reset_addresses( $option ) {
+		if ( 'wb_listora_settings' === $option ) {
+			$this->refresh_changed_addresses( get_option( $option ), array() );
+		}
+	}
+
+	/**
 	 * Flush rewrite rules once after activation, on the next init.
 	 *
 	 * Activation sets the `wb_listora_flush_rewrites_pending` transient instead
@@ -319,6 +350,9 @@ final class Plugin {
 
 		// Deferred rewrite flush after activation; see maybe_flush_pending_rewrites().
 		add_action( 'init', array( $this, 'maybe_flush_pending_rewrites' ), 99 );
+		add_action( 'add_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
+		add_action( 'update_option_wb_listora_settings', array( $this, 'refresh_changed_addresses' ), 10, 2 );
+		add_action( 'delete_option', array( $this, 'refresh_reset_addresses' ) );
 
 		// Essential pages activation could not create (activation runs after
 		// `init`, before the page registry fills at priority 5). Priority 6 so
@@ -402,6 +436,7 @@ final class Plugin {
 		Core\Claim_Proofs::init();
 		Core\Review_Share::init();
 		Core\Entitlements::init();
+		Core\Shortcode_Guard::init();
 
 		// Every Listora Site Health check, registered from one place.
 		Core\Site_Health::init();
@@ -497,6 +532,8 @@ final class Plugin {
 		add_action( 'init', array( $this, 'register_blocks' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( new Assets(), 'enqueue_frontend' ) );
 		add_action( 'admin_enqueue_scripts', array( new Assets(), 'enqueue_admin' ) );
+		add_action( 'enqueue_block_assets', array( new Assets(), 'enqueue_editor_canvas' ) );
+		add_action( 'enqueue_block_assets', array( $this, 'mark_styles_rtl' ), 100 );
 
 		// Mark every Listora-prefixed style handle as RTL-aware so WordPress
 		// auto-loads the matching `*-rtl.css` sibling whenever is_rtl() is true.
@@ -807,6 +844,8 @@ final class Plugin {
 			new REST\Submission_Controller(),
 			new REST\Dashboard_Controller(),
 			new REST\Settings_Controller(),
+			new REST\Manage_Controller(),
+			new REST\Admin_Actions_Controller(),
 			new REST\Import_Export_Controller(),
 			new REST\Services_Controller(),
 			new REST\Leads_Controller(),

@@ -214,7 +214,7 @@ class Member_Suspension {
 		}
 
 		update_user_meta( $user_id, self::META_SUSPENDED, 1 );
-		update_user_meta( $user_id, self::META_REASON, sanitize_textarea_field( $reason ) );
+		update_user_meta( $user_id, self::META_REASON, wb_listora_clean_text( $reason ) );
 		update_user_meta( $user_id, self::META_SINCE, current_time( 'mysql', true ) );
 		update_user_meta( $user_id, self::META_BY, $by ? $by : get_current_user_id() );
 

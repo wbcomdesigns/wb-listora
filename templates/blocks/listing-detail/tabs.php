@@ -128,7 +128,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 	<div role="tabpanel" data-listora-panel="overview" id="panel-overview<?php echo esc_attr( $id_suffix ); ?>" aria-labelledby="tab-overview<?php echo esc_attr( $id_suffix ); ?>" class="listora-detail__panel">
 		<?php if ( $post->post_content ) : ?>
 		<div class="listora-detail__description listora-prose" itemprop="description">
-			<?php echo wp_kses_post( \WBListora\Core\Entitlements::description( (int) $post->ID, apply_filters( 'the_content', $post->post_content ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter; the plan may cut the description for display. ?>
+			<?php echo wp_kses_post( \WBListora\Core\Entitlements::description( (int) $post->ID, \WBListora\Core\Shortcode_Guard::content( $post ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WP filter; the plan may cut the description for display. ?>
 		</div>
 		<?php endif; ?>
 
@@ -572,7 +572,7 @@ do_action( 'wb_listora_before_detail_tabs', $view_data );
 					<div
 						class="listora-detail__review-reply-control"
 						data-wp-interactive="listora/directory"
-						data-wp-context='<?php echo esc_attr( wp_json_encode( array( 'reviewId' => (int) $rev['id'], 'replyOpen' => false, 'replySubmitting' => false, 'replyError' => '', 'replyText' => (string) ( $rev['owner_reply'] ?? '' ) ) ) ); ?>'
+						data-wp-context='<?php echo esc_attr( wp_json_encode( array( 'reviewId' => (int) $rev['id'], 'replyOpen' => false, 'replySubmitting' => false, 'replyError' => '', 'replyText' => wb_listora_decode_text( $rev['owner_reply'] ?? '' ) ) ) ); ?>'
 					>
 						<button type="button" class="listora-btn listora-btn--text listora-btn--sm listora-dashboard__reply-trigger" data-wp-on--click="actions.openReplyForm" data-wp-class--is-hidden="context.replyOpen">
 							<?php echo empty( $rev['owner_reply'] ) ? esc_html__( 'Reply', 'wb-listora' ) : esc_html__( 'Edit reply', 'wb-listora' ); ?>

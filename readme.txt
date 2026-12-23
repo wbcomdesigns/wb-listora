@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.1
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,12 +38,41 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
-= 2.2.1 - December 2026 =
+= 2.3.0 - December 2026 =
 
-A closed directory also closes the page-head API of Yoast and Rank Math.
+Administrators can set up and run the whole directory with their own AI tools, and a closed directory also closes the page-head API of Yoast and Rank Math.
 
+* New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
+* Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
+* Improve  - More admin work for AI tools: import, export and migrate listings, change an owner, restore a listing, send a renewal reminder, resend an email, and edit email texts, categories, tags, locations and features.
+* Improve  - A list asked for by an AI tool answers with 10 rows, or up to 100 when asked, and a link to the admin screen with the rest. The REST API answers as before.
+* Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
+* Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
+* Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text, titles included, shows as it was typed.
+* Fix      - Removing demo content gives each listing type its own features and categories back.
+* Fix      - Listora blocks look the same in the block editor as on the site.
+* Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
+* Fix      - A listing leaves a category's search results at once when the category is taken off it or deleted.
+* Fix      - A JSON or GeoJSON import no longer stops when a value has the wrong type, such as a list where a web address belongs. The value is left out.
+* Fix      - Importing settings with a wrong value changes nothing and says what is wrong. Before, a wrong number could become 1. Settings this version does not know are left out and named in the answer.
+* Fix      - Resetting some settings over the API answers with the settings as they are now, and with an error when none of the names is a setting.
+* Fix      - A file over the server's upload limit is called too large, with the limit. Before, a large photo was called unreadable.
+* Fix      - On a network of sites, only a network administrator can suspend someone who is not a member of the site.
+* Fix      - A listing whose demo claim is approved belongs to the member who claimed it.
+* Fix      - The API gives a draft listing its real creation date.
+* Fix      - The profile ability for AI tools saves social links. Before, it removed them.
+* Fix      - An AI tool that changes the title of a draft listing no longer publishes it.
+* Fix      - The API answers "not found" for a listing or service target that does not exist, and gives service names as they were typed.
+* Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
+* Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
+* Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
-* Compat   - Released together with WB Listora Pro 2.2.1. Install both updates together.
+* Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
+* Dev      - New REST routes under /manage for listings, terms, email texts, pages, menus, import and migration. Administrators only.
+* Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
+* Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
+* Dev      - Abilities have translatable labels and state all four flags. Those that overwrite saved data are now marked destructive, so their REST method is DELETE.
+* Compat   - Released together with WB Listora Pro 2.3.0. Install both updates together.
 
 = 2.2.0 - December 2026 =
 

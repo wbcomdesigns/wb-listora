@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 class CSV_Exporter {
 
 	/**
+	 * Rows on one page of an export over the API.
+	 */
+	const PAGE = 500;
+
+	/**
 	 * Export arguments with defaults filled in.
 	 *
 	 * @param array<string, mixed> $args Export arguments.
@@ -89,14 +94,13 @@ class CSV_Exporter {
 	}
 
 	/**
-	 * Write the header row and one row per listing to an open stream.
+	 * The columns of an export.
 	 *
-	 * @param array<string, mixed> $args   Export arguments.
-	 * @param int[]                $ids    Listing IDs from listing_ids().
-	 * @param resource             $handle Writable stream.
-	 * @return void
+	 * @param array<string, mixed> $args Export arguments.
+	 * @param int[]                $ids  Every listing in the export, from listing_ids().
+	 * @return array{0:string[],1:array<string,string>} Column names, and field key => label for the ones after the fixed columns.
 	 */
-	private static function write( array $args, array $ids, $handle ): void {
+	private static function columns( array $args, array $ids ): array {
 		$args = self::parse_args( $args );
 
 		// Build headers.
@@ -145,8 +149,17 @@ class CSV_Exporter {
 			$headers[] = in_array( strtolower( $label ), $core, true ) ? sprintf( '%s (%s)', $label, $key ) : $label;
 		}
 
-		fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $headers ), ',', '"', '\\' );
+		return array( $headers, $meta_fields );
+	}
 
+	/**
+	 * One row per listing, loaded in small batches.
+	 *
+	 * @param int[]                 $ids         Listing IDs.
+	 * @param array<string, string> $meta_fields Second part of columns().
+	 * @return \Generator<int, array<int, mixed>>
+	 */
+	private static function rows( array $ids, array $meta_fields ): \Generator {
 		foreach ( array_chunk( $ids, 200 ) as $batch ) {
 			$posts = get_posts(
 				array(
@@ -178,15 +191,51 @@ class CSV_Exporter {
 				// header labels, used only for the header row above).
 				foreach ( array_keys( $meta_fields ) as $key ) {
 					$value = \WBListora\Core\Meta_Handler::get_value( $post->ID, $key );
-					$row[] = is_array( $value ) ? wp_json_encode( $value ) : (string) $value;
+					$row[] = is_array( $value ) ? wp_json_encode( $value ) : wb_listora_decode_text( (string) $value );
 				}
 
-				fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $row ), ',', '"', '\\' );
+				yield $row;
 			}
 
 			// Keep memory flat across a large export.
 			wp_cache_flush_runtime();
 		}
+	}
+
+	/**
+	 * Write the header row and one row per listing to an open stream.
+	 *
+	 * @param array<string, mixed> $args   Export arguments.
+	 * @param int[]                $ids    Listing IDs from listing_ids().
+	 * @param resource             $handle Writable stream.
+	 * @return void
+	 */
+	private static function write( array $args, array $ids, $handle ): void {
+		list( $headers, $meta_fields ) = self::columns( $args, $ids );
+		fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $headers ), ',', '"', '\\' );
+		foreach ( self::rows( $ids, $meta_fields ) as $row ) {
+			fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $row ), ',', '"', '\\' );
+		}
+	}
+
+	/**
+	 * One page of an export as data, for the API.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param array<string, mixed> $args Export arguments.
+	 * @param int                  $page Page, from 1.
+	 * @return array{columns?:string[],rows:array<int, array<int, mixed>>,total:int,total_pages:int} The column names are on page 1 only.
+	 */
+	public static function page( array $args, int $page ): array {
+		$ids                       = self::listing_ids( array( 'per_page' => -1 ) + $args );
+		list( $names, $fields )    = self::columns( $args, $ids );
+		$result                    = 1 === $page ? array( 'columns' => $names ) : array();
+		return $result + array(
+			'rows'        => iterator_to_array( self::rows( array_slice( $ids, ( $page - 1 ) * self::PAGE, self::PAGE ), $fields ), false ),
+			'total'       => count( $ids ),
+			'total_pages' => (int) ceil( count( $ids ) / self::PAGE ),
+		);
 	}
 
 	/**

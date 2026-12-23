@@ -388,11 +388,11 @@ function wb_listora_field_filters( $type, array $params ) {
 		} elseif ( null === $value ) {
 			continue;
 		} elseif ( is_array( $value ) ) {
-			$filters[ $key ] = array_map( 'sanitize_text_field', $value );
+			$filters[ $key ] = array_map( 'wb_listora_clean_line', $value );
 		} elseif ( false !== strpos( (string) $value, ',' ) ) {
-			$filters[ $key ] = array_map( 'trim', array_map( 'sanitize_text_field', explode( ',', (string) $value ) ) );
+			$filters[ $key ] = array_map( 'trim', array_map( 'wb_listora_clean_line', explode( ',', (string) $value ) ) );
 		} else {
-			$filters[ $key ] = sanitize_text_field( (string) $value );
+			$filters[ $key ] = wb_listora_clean_line( $value );
 		}
 	}
 
@@ -417,7 +417,7 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 	function wb_listora_search_args_from_url( array $overrides = array() ) {
 		$text = static function ( $name ) {
 			$value = wb_listora_url_arg( $name );
-			return is_array( $value ) ? '' : sanitize_text_field( $value );
+			return is_array( $value ) ? '' : wb_listora_clean_line( $value );
 		};
 		$key  = static function ( $name ) {
 			$value = wb_listora_url_arg( $name );

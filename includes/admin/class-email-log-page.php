@@ -32,8 +32,7 @@ class Email_Log_Page {
 		} elseif ( 'retention' === $do && isset( $_POST['retention_days'] ) ) {
 			$days = (int) $_POST['retention_days'];
 			if ( array_key_exists( $days, \WBListora\Workflow\Notifications::retention_choices() ) ) {
-				update_option( \WBListora\Workflow\Notifications::RETENTION_OPTION_KEY, $days, false );
-				\WBListora\Workflow\Notifications::prune_log();
+				\WBListora\Workflow\Notifications::set_retention( $days );
 				$notice = 'retention';
 			}
 		}
