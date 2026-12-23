@@ -366,6 +366,11 @@ class Listing_Data {
 		);
 		// phpcs:enable
 
+		// Authors and photos of the whole list in one go; the templates read them per review.
+		cache_users( array_filter( array_map( 'intval', array_column( $rows, 'user_id' ) ) ) );
+		$photos = array_map( static fn( $row ) => array_map( 'absint', (array) json_decode( (string) $row['photos'], true ) ), $rows );
+		_prime_post_caches( array_filter( array_merge( array(), ...$photos ) ), false, true );
+
 		$voted = self::voted_review_ids( array_column( $rows, 'id' ) );
 		foreach ( $rows as &$row ) {
 			unset( $row['ip_address'] );

@@ -744,23 +744,6 @@ $wrapper_attrs = get_block_wrapper_attributes(
 				$detail_review_pending = \WBListora\Core\Listing_Data::has_pending_review( $post_id, get_current_user_id() );
 				$detail_user_reviewed  = $detail_review_pending || \WBListora\Core\Listing_Data::review_limit_reached( $post_id, get_current_user_id() );
 			}
-
-			// Prime reviewer user cache to avoid N+1 get_user_by() in the template loop.
-			$reviewer_ids = array_values(
-				array_unique(
-					array_filter(
-						array_map(
-							static function ( $row ) {
-								return isset( $row['user_id'] ) ? (int) $row['user_id'] : 0;
-							},
-							$detail_reviews
-						)
-					)
-				)
-			);
-			if ( ! empty( $reviewer_ids ) ) {
-				cache_users( $reviewer_ids );
-			}
 		}
 
 		// ─── Tabs / Sections (overridable template) ───
