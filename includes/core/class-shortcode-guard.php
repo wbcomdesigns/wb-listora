@@ -243,13 +243,19 @@ final class Shortcode_Guard {
 	 * @return array<string, mixed>
 	 */
 	public static function on_save( $data, $postarr, $sent = array() ) {
-		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! preg_match( '~\[|<!--~', (string) $data['post_content'] ) || ! self::trusted( (int) $data['post_author'] ) ) {
+		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! self::trusted( (int) $data['post_author'] ) ) {
+			return $data;
+		}
+		$before = empty( $postarr['ID'] ) ? null : get_post( (int) $postarr['ID'] );
+		$moved  = $before && (int) $before->post_author !== (int) $data['post_author'] && ! self::trusted( (int) $before->post_author );
+		if ( $moved ) {
+			self::encode_stored( 'JOIN %i p ON p.ID = t.post_parent WHERE t.post_type = \'revision\' AND p.ID = %d', (int) $before->ID );
+		}
+		if ( ! preg_match( '~\[|<!--~', (string) $data['post_content'] ) ) {
 			return $data;
 		}
 		$content = (string) wp_unslash( $data['post_content'] );
-		$before  = empty( $postarr['ID'] ) ? null : get_post( (int) $postarr['ID'] );
 		$changed = ! $before || $before->post_content !== (string) wp_unslash( $sent['post_content'] ?? $data['post_content'] );
-		$moved   = $before && (int) $before->post_author !== (int) $data['post_author'] && ! self::trusted( (int) $before->post_author );
 
 		if ( $moved || ( $changed && ! self::trusted( get_current_user_id() ) ) ) {
 			$data['post_content'] = wp_slash( self::encode( $content ) );
@@ -268,13 +274,26 @@ final class Shortcode_Guard {
 		if ( ! self::trusted( (int) $reassign ) || self::trusted( (int) $user_id ) ) {
 			return;
 		}
+		$types = "'" . implode( "', '", self::TYPES ) . "'";
+		self::encode_stored( "JOIN %i p ON p.ID = t.ID WHERE p.post_type IN ( {$types} ) AND p.post_author = %d", (int) $user_id );
+		self::encode_stored( "JOIN %i p ON p.ID = t.post_parent WHERE t.post_type = 'revision' AND p.post_type IN ( {$types} ) AND p.post_author = %d", (int) $user_id );
+	}
+
+	/**
+	 * Encode saved texts in place, like WordPress's own reassign: no save hooks.
+	 *
+	 * @param string $which Rest of the query, from fixed text: a join on the posts table and one number.
+	 * @param int    $id    The number.
+	 * @return void
+	 */
+	private static function encode_stored( string $which, int $id ): void {
 		global $wpdb;
-		$posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off, only this user's texts holding "[" or a comment.
-			$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_author = %d AND post_type IN ( %s, %s ) AND ( post_content LIKE %s OR post_content LIKE %s )", (int) $user_id, self::TYPES[0], self::TYPES[1], '%[%', '%<!--%' )
+		$texts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off, only texts holding "[" or a comment.
+			$wpdb->prepare( "SELECT t.ID, t.post_content FROM %i t {$which} AND ( t.post_content LIKE %s OR t.post_content LIKE %s )", $wpdb->posts, $wpdb->posts, $id, '%[%', '%<!--%' ) // phpcs:ignore WordPress.DB.PreparedSQL -- $which is fixed text of this class.
 		);
-		foreach ( $posts as $post ) {
-			$wpdb->update( $wpdb->posts, array( 'post_content' => self::encode( $post->post_content ) ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- like WordPress's own reassign, no save hooks.
-			clean_post_cache( (int) $post->ID );
+		foreach ( $texts as $text ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => self::encode( $text->post_content ) ), array( 'ID' => $text->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- see above.
+			clean_post_cache( (int) $text->ID );
 		}
 	}
 

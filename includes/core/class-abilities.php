@@ -258,7 +258,7 @@ class Abilities {
 				'label'               => $label,
 				'description'         => $description,
 				'category'            => self::CATEGORY,
-				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive || $open_world ),
+				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive || ( $open_world && ! $readonly ) ),
 				'execute_callback'    => static function ( $input = array() ) use ( $method, $route, $output, $list ) {
 					$input = (array) $input;
 					if ( isset( self::handler( $method, $route )['args']['per_page'] ) ) {

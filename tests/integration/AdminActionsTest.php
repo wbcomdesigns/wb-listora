@@ -153,4 +153,23 @@ class AdminActionsTest extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'content', rest_do_request( '/listora/v1/listings' )->get_data()[0] ?? rest_do_request( '/listora/v1/listings' )->get_data()['listings'][0], 'the app keeps the full rows' );
 		$this->assertFalse( $this->ask( 'list-leads' )['has_more'] );
 	}
+
+	public function test_old_versions_are_safe_after_a_change_of_author() {
+		$member = self::factory()->user->create();
+		foreach ( array( 'ability', 'removed' ) as $way ) {
+			$id  = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $member, 'post_content' => 'Plain' ) );
+			$old = self::factory()->post->create( array( 'post_type' => 'revision', 'post_status' => 'inherit', 'post_parent' => $id, 'post_author' => $member, 'post_content' => 'Hi [gallery]' ) );
+			if ( 'ability' === $way ) {
+				$this->ask( 'set-listing-author', array( 'id' => $id, 'user_id' => get_current_user_id(), 'confirm' => true ) );
+			} else {
+				do_action( 'delete_user', $member, get_current_user_id(), get_userdata( $member ) );
+			}
+			$this->assertStringNotContainsString( '[gallery]', get_post( $old )->post_content, $way );
+		}
+	}
+
+	public function test_taking_the_captcha_away_needs_confirm() {
+		update_option( 'wb_listora_settings', array( 'captcha_site_key' => 'abc' ) + (array) get_option( 'wb_listora_settings', array() ) );
+		$this->assertWPError( $this->ask( 'update-settings', array( 'settings' => array( 'captcha_site_key' => '' ) ) ) );
+	}
 }

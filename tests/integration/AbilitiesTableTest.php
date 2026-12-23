@@ -54,7 +54,7 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 			if ( false !== ( $input['additionalProperties'] ?? null ) || empty( $ability->get_output_schema()['type'] ) ) {
 				$wrong[] = "$name: schemas";
 			}
-			if ( ( ! empty( $flags['destructive'] ) || ! empty( $flags['open_world'] ) ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
+			if ( ( ! empty( $flags['destructive'] ) || ( ! empty( $flags['open_world'] ) && empty( $flags['readonly'] ) ) ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
 				$wrong[] = "$name: destroys or sends without confirm";
 			}
 			foreach ( (array) ( $input['properties'] ?? array() ) as $key => $property ) {

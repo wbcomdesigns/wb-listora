@@ -247,6 +247,9 @@ final class Settings_Registry {
 		if ( 'submission_roles' === $id ) {
 			return (bool) array_diff( (array) $new, (array) $old );
 		}
+		if ( 'captcha_site_key' === $id ) {
+			return '' !== (string) $old && '' === (string) $new; // No key: no CAPTCHA.
+		}
 		$steps = $row['opens'] ?? self::OPENS[ $id ] ?? array();
 		return (int) array_search( $new, $steps, true ) > (int) array_search( $old, $steps, true );
 	}
