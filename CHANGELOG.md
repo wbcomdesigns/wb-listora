@@ -31,6 +31,8 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Featured, renewal and listing charges are taken once when two requests arrive at the same moment.
 - Fix      - One broken row in a CSV or JSON import no longer brings in the rows before it again; the row is named and the import goes on.
 - Fix      - Moving from Directorist, GeoDirectory or ListingPro reports opening hours it cannot read and keeps the original, and Directorist prices come along.
+- Fix      - The uploaded file of an import that failed is removed from the site.
+- Fix      - A signed-in member who may not add listings is told so by the API (403), instead of being asked to log in.
 - Fix      - A directory whose listings share a date, as after an import, shows every listing once across the pages of My Dashboard, claims, favorites and reviews, and rebuilding the search index skips none.
 - Fix      - The Listora app's sign-in page names your site by its title, not by its address.
 - Fix      - A saved search for one member's listings no longer names a member whose name the site hides.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T06:58:37+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:15:18+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -527,6 +527,7 @@ msgid "Log in to add your listing and manage it from your dashboard."
 msgstr "Log in om je vermelding toe te voegen en te beheren vanuit je dashboard."
 
 #: blocks/listing-submission/render.php:193
+#: includes/rest/class-submission-controller.php:398
 msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
@@ -3012,8 +3013,8 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1044
-#: includes/import-export/class-background-import.php:1051
+#: includes/import-export/class-background-import.php:1043
+#: includes/import-export/class-background-import.php:1050
 #: includes/rest/class-claims-controller.php:638
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
@@ -8365,7 +8366,7 @@ msgid "Add at least one photo to continue."
 msgstr "Voeg minimaal één foto toe om door te gaan."
 
 #: includes/class-assets.php:343
-#: includes/rest/class-submission-controller.php:665
+#: includes/rest/class-submission-controller.php:673
 msgid "Please accept the Terms of Service to continue."
 msgstr "Accepteer de servicevoorwaarden om door te gaan."
 
@@ -9176,7 +9177,7 @@ msgstr ""
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-space-listings-controller.php:159
 #: includes/rest/class-space-listings-controller.php:405
-#: includes/rest/class-submission-controller.php:1237
+#: includes/rest/class-submission-controller.php:1245
 #: includes/workflow/renewal-helpers.php:41
 msgid "Listing not found."
 msgstr "Vermelding niet gevonden."
@@ -13460,7 +13461,7 @@ msgstr "Testmail"
 msgid "No migrator is registered for that source."
 msgstr "Er is geen migrator geregistreerd voor die bron."
 
-#: includes/import-export/class-background-import.php:329
+#: includes/import-export/class-background-import.php:328
 #. translators: %d: number of failed attempts at the same import chunk.
 #, php-format
 msgid "Import failed after %d attempt at the same chunk."
@@ -13468,48 +13469,48 @@ msgid_plural "Import failed after %d attempts at the same chunk."
 msgstr[0] "Import mislukt na %d poging voor hetzelfde blok."
 msgstr[1] "Import mislukt na %d pogingen voor hetzelfde blok."
 
-#: includes/import-export/class-background-import.php:441
+#: includes/import-export/class-background-import.php:440
 #. translators: %s: demo pack slug
 #, php-format
 msgid "Demo pack \"%s\" not found, skipped."
 msgstr "Demopakket \"%s\" niet gevonden, overgeslagen."
 
-#: includes/import-export/class-background-import.php:473
+#: includes/import-export/class-background-import.php:472
 msgid "Import source file is missing."
 msgstr "Het bronbestand voor de import ontbreekt."
 
-#: includes/import-export/class-background-import.php:575
+#: includes/import-export/class-background-import.php:574
 msgid "The migration source is no longer available."
 msgstr "De migratiebron is niet meer beschikbaar."
 
-#: includes/import-export/class-background-import.php:870
+#: includes/import-export/class-background-import.php:869
 msgid "Background import run identifier."
 msgstr "Identificatie van de achtergrondimportrun."
 
-#: includes/import-export/class-background-import.php:895
+#: includes/import-export/class-background-import.php:894
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "Slug van het vermeldingstype voor geïmporteerde vermeldingen."
 
-#: includes/import-export/class-background-import.php:903
+#: includes/import-export/class-background-import.php:902
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "Toewijzing van kolomindex naar veldsleutel, JSON-gecodeerd."
 
-#: includes/import-export/class-background-import.php:928
+#: includes/import-export/class-background-import.php:927
 #: includes/rest/class-import-export-controller.php:218
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "Geen CSV-bestand geüpload. Verstuur het bestand als \"file\" in "
 "multipart/form-data."
 
-#: includes/import-export/class-background-import.php:939
+#: includes/import-export/class-background-import.php:938
 #: includes/rest/class-import-export-controller.php:230
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Ongeldig bestandstype. Upload een CSV-bestand."
 
-#: includes/import-export/class-background-import.php:948
+#: includes/import-export/class-background-import.php:947
 #: includes/rest/class-claims-controller.php:316
 #: includes/rest/class-import-export-controller.php:240
 #: includes/rest/class-import-export-controller.php:319
@@ -13519,31 +13520,31 @@ msgstr "Ongeldig bestandstype. Upload een CSV-bestand."
 msgid "File upload error (code %d)."
 msgstr "Fout bij het uploaden van het bestand (code %d)."
 
-#: includes/import-export/class-background-import.php:963
+#: includes/import-export/class-background-import.php:962
 #: includes/rest/class-import-export-controller.php:260
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 "Ongeldige of lege kolomtoewijzing. Koppel minstens één kolom aan een veld "
 "van de vermelding."
 
-#: includes/import-export/class-background-import.php:1025
+#: includes/import-export/class-background-import.php:1024
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr "Importrun niet gevonden. Mogelijk is hij al voltooid en opgeruimd."
 
-#: includes/import-export/class-background-import.php:1328
+#: includes/import-export/class-background-import.php:1332
 msgid "The import source file could not be read."
 msgstr "Het bronbestand voor de import kon niet worden gelezen."
 
-#: includes/import-export/class-background-import.php:1342
+#: includes/import-export/class-background-import.php:1346
 msgid "Could not create the import staging directory."
 msgstr "Kan de tijdelijke map voor de import niet aanmaken."
 
-#: includes/import-export/class-background-import.php:1361
-#: includes/import-export/class-background-import.php:1429
+#: includes/import-export/class-background-import.php:1365
+#: includes/import-export/class-background-import.php:1433
 msgid "Could not stage the import file for background processing."
 msgstr "Kan het importbestand niet voorbereiden voor achtergrondverwerking."
 
-#: includes/import-export/class-background-import.php:1395
+#: includes/import-export/class-background-import.php:1399
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -13553,11 +13554,11 @@ msgstr ""
 "Dit JSON-bestand is te groot om veilig te importeren. Splits het op in "
 "kleinere bestanden of exporteer het als CSV (limiet: %s)."
 
-#: includes/import-export/class-background-import.php:1406
+#: includes/import-export/class-background-import.php:1410
 msgid "Could not read the uploaded JSON file."
 msgstr "Kan het geüploade JSON-bestand niet lezen."
 
-#: includes/import-export/class-background-import.php:1416
+#: includes/import-export/class-background-import.php:1420
 msgid "The uploaded file is not valid JSON."
 msgstr "Het geüploade bestand is geen geldige JSON."
 
@@ -15115,60 +15116,60 @@ msgstr[1] ""
 msgid "Listing submission is currently disabled."
 msgstr "Het indienen van vermeldingen is momenteel uitgeschakeld."
 
-#: includes/rest/class-submission-controller.php:397
+#: includes/rest/class-submission-controller.php:405
 msgid "Please log in to submit a listing."
 msgstr "Meld je aan om een vermelding in te dienen."
 
-#: includes/rest/class-submission-controller.php:521
+#: includes/rest/class-submission-controller.php:529
 msgid "One or more selected features are not available for this listing type."
 msgstr ""
 "Een of meer geselecteerde kenmerken zijn niet beschikbaar voor dit "
 "vermeldingstype."
 
-#: includes/rest/class-submission-controller.php:525
+#: includes/rest/class-submission-controller.php:533
 msgid "Some of these features are not available for the chosen listing type."
 msgstr ""
 "Sommige van deze kenmerken zijn niet beschikbaar voor het gekozen "
 "vermeldingstype."
 
-#: includes/rest/class-submission-controller.php:683
+#: includes/rest/class-submission-controller.php:691
 msgid "Submission blocked."
 msgstr "Indiening geblokkeerd."
 
-#: includes/rest/class-submission-controller.php:690
-#: includes/rest/class-submission-controller.php:1230
+#: includes/rest/class-submission-controller.php:698
+#: includes/rest/class-submission-controller.php:1238
 msgid "Security check failed."
 msgstr "Beveiligingscontrole mislukt."
 
-#: includes/rest/class-submission-controller.php:733
+#: includes/rest/class-submission-controller.php:741
 msgid "You do not have permission to edit this listing."
 msgstr "Je hebt geen toestemming om deze vermelding te bewerken."
 
-#: includes/rest/class-submission-controller.php:772
-#: includes/rest/class-submission-controller.php:1310
+#: includes/rest/class-submission-controller.php:780
+#: includes/rest/class-submission-controller.php:1318
 msgid "Title is required."
 msgstr "Titel is verplicht."
 
-#: includes/rest/class-submission-controller.php:781
-#: includes/rest/class-submission-controller.php:1318
+#: includes/rest/class-submission-controller.php:789
+#: includes/rest/class-submission-controller.php:1326
 msgid "Enter the name of the business or listing, not a web address."
 msgstr "Voer de naam van het bedrijf of de vermelding in, geen webadres."
 
-#: includes/rest/class-submission-controller.php:800
+#: includes/rest/class-submission-controller.php:808
 msgid "Please choose a listing type."
 msgstr "Kies een vermeldingstype."
 
-#: includes/rest/class-submission-controller.php:813
+#: includes/rest/class-submission-controller.php:821
 #. translators: %s: submitted listing type slug.
 #, php-format
 msgid "\"%s\" is not a listing type on this site."
 msgstr "\"%s\" is geen vermeldingstype op deze site."
 
-#: includes/rest/class-submission-controller.php:825
+#: includes/rest/class-submission-controller.php:833
 msgid "That listing type is not open for submissions yet."
 msgstr "Dat vermeldingstype staat nog niet open voor inzendingen."
 
-#: includes/rest/class-submission-controller.php:879
+#: includes/rest/class-submission-controller.php:887
 msgid ""
 "Potential duplicate listing(s) found. Please confirm this is not a "
 "duplicate to proceed."
@@ -15176,7 +15177,7 @@ msgstr ""
 "Mogelijke dubbele vermelding(en) gevonden. Bevestig dat dit geen duplicaat "
 "is om door te gaan."
 
-#: includes/rest/class-submission-controller.php:892
+#: includes/rest/class-submission-controller.php:900
 msgid ""
 "Please explain how your business is different from the listed duplicates "
 "(at least 20 characters)."
@@ -15184,7 +15185,7 @@ msgstr ""
 "Leg uit hoe je bedrijf verschilt van de vermelde dubbele vermeldingen "
 "(minimaal 20 tekens)."
 
-#: includes/rest/class-submission-controller.php:1052
+#: includes/rest/class-submission-controller.php:1060
 msgid ""
 "Your listing could not be saved because the site was busy. Please submit it "
 "again."
@@ -15192,7 +15193,7 @@ msgstr ""
 "Je vermelding kon niet worden opgeslagen omdat de site het druk had. Dien "
 "ze opnieuw in."
 
-#: includes/rest/class-submission-controller.php:1167
+#: includes/rest/class-submission-controller.php:1175
 #. translators: 1: credits required, 2: current balance
 #, php-format
 msgid ""
@@ -15208,7 +15209,7 @@ msgstr[1] ""
 "Een vermelding indienen kost %1$s credits en je hebt %2$s. Koop credits en "
 "dien daarna opnieuw in."
 
-#: includes/rest/class-submission-controller.php:1189
+#: includes/rest/class-submission-controller.php:1197
 msgid ""
 "Listing saved. It will activate as soon as you top up enough credits to "
 "cover the selected plan."
@@ -15216,15 +15217,15 @@ msgstr ""
 "Vermelding opgeslagen. Ze wordt geactiveerd zodra je genoeg credits hebt "
 "aangevuld om het gekozen plan te dekken."
 
-#: includes/rest/class-submission-controller.php:1191
+#: includes/rest/class-submission-controller.php:1199
 msgid "Draft saved."
 msgstr "Concept opgeslagen."
 
-#: includes/rest/class-submission-controller.php:1193
+#: includes/rest/class-submission-controller.php:1201
 msgid "Your listing is live."
 msgstr "Je vermelding is live."
 
-#: includes/rest/class-submission-controller.php:1195
+#: includes/rest/class-submission-controller.php:1203
 msgid ""
 "Your listing was submitted and is waiting for review. We will email you "
 "when it is approved."
@@ -15232,15 +15233,15 @@ msgstr ""
 "Je vermelding is ingediend en wacht op beoordeling. We mailen je zodra ze "
 "is goedgekeurd."
 
-#: includes/rest/class-submission-controller.php:1404
+#: includes/rest/class-submission-controller.php:1412
 msgid "Your listing could not be saved. Nothing was changed."
 msgstr "Je vermelding kon niet worden opgeslagen. Er is niets gewijzigd."
 
-#: includes/rest/class-submission-controller.php:1472
+#: includes/rest/class-submission-controller.php:1480
 msgid "Your listing has been updated."
 msgstr "Je vermelding is bijgewerkt."
 
-#: includes/rest/class-submission-controller.php:1767
+#: includes/rest/class-submission-controller.php:1775
 #. translators: %s: comma-separated field labels.
 #, php-format
 msgid "Please fill in: %s."

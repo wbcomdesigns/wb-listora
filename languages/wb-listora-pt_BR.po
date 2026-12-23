@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T06:58:37+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:15:18+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -527,6 +527,7 @@ msgid "Log in to add your listing and manage it from your dashboard."
 msgstr "Faça login para adicionar seu anúncio e gerenciá-lo no seu painel."
 
 #: blocks/listing-submission/render.php:193
+#: includes/rest/class-submission-controller.php:398
 msgid ""
 "Your account does not have permission to add listings on this site. If you "
 "think it should, please contact the site owner."
@@ -3008,8 +3009,8 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1044
-#: includes/import-export/class-background-import.php:1051
+#: includes/import-export/class-background-import.php:1043
+#: includes/import-export/class-background-import.php:1050
 #: includes/rest/class-claims-controller.php:638
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
@@ -8317,7 +8318,7 @@ msgid "Add at least one photo to continue."
 msgstr "Adicione pelo menos uma foto para continuar."
 
 #: includes/class-assets.php:343
-#: includes/rest/class-submission-controller.php:665
+#: includes/rest/class-submission-controller.php:673
 msgid "Please accept the Terms of Service to continue."
 msgstr "Aceite os Termos de Serviço para continuar."
 
@@ -9124,7 +9125,7 @@ msgstr "O contato com os proprietários de anúncios está desativado neste site
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-space-listings-controller.php:159
 #: includes/rest/class-space-listings-controller.php:405
-#: includes/rest/class-submission-controller.php:1237
+#: includes/rest/class-submission-controller.php:1245
 #: includes/workflow/renewal-helpers.php:41
 msgid "Listing not found."
 msgstr "Anúncio não encontrado."
@@ -13406,7 +13407,7 @@ msgstr "E-mail de teste"
 msgid "No migrator is registered for that source."
 msgstr "Nenhum migrador está registrado para essa origem."
 
-#: includes/import-export/class-background-import.php:329
+#: includes/import-export/class-background-import.php:328
 #. translators: %d: number of failed attempts at the same import chunk.
 #, php-format
 msgid "Import failed after %d attempt at the same chunk."
@@ -13414,48 +13415,48 @@ msgid_plural "Import failed after %d attempts at the same chunk."
 msgstr[0] "A importação falhou após %d tentativa no mesmo bloco."
 msgstr[1] "A importação falhou após %d tentativas no mesmo bloco."
 
-#: includes/import-export/class-background-import.php:441
+#: includes/import-export/class-background-import.php:440
 #. translators: %s: demo pack slug
 #, php-format
 msgid "Demo pack \"%s\" not found, skipped."
 msgstr "Pacote de demonstração \"%s\" não encontrado, ignorado."
 
-#: includes/import-export/class-background-import.php:473
+#: includes/import-export/class-background-import.php:472
 msgid "Import source file is missing."
 msgstr "O arquivo de origem da importação está ausente."
 
-#: includes/import-export/class-background-import.php:575
+#: includes/import-export/class-background-import.php:574
 msgid "The migration source is no longer available."
 msgstr "A origem da migração não está mais disponível."
 
-#: includes/import-export/class-background-import.php:870
+#: includes/import-export/class-background-import.php:869
 msgid "Background import run identifier."
 msgstr "Identificador da execução da importação em segundo plano."
 
-#: includes/import-export/class-background-import.php:895
+#: includes/import-export/class-background-import.php:894
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "Slug do tipo de anúncio para os anúncios importados."
 
-#: includes/import-export/class-background-import.php:903
+#: includes/import-export/class-background-import.php:902
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "Mapeamento do índice da coluna para a chave do campo, codificado em JSON."
 
-#: includes/import-export/class-background-import.php:928
+#: includes/import-export/class-background-import.php:927
 #: includes/rest/class-import-export-controller.php:218
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "Nenhum arquivo CSV foi enviado. Envie o arquivo como \"file\" em "
 "multipart/form-data."
 
-#: includes/import-export/class-background-import.php:939
+#: includes/import-export/class-background-import.php:938
 #: includes/rest/class-import-export-controller.php:230
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Tipo de arquivo inválido. Envie um arquivo CSV."
 
-#: includes/import-export/class-background-import.php:948
+#: includes/import-export/class-background-import.php:947
 #: includes/rest/class-claims-controller.php:316
 #: includes/rest/class-import-export-controller.php:240
 #: includes/rest/class-import-export-controller.php:319
@@ -13465,35 +13466,35 @@ msgstr "Tipo de arquivo inválido. Envie um arquivo CSV."
 msgid "File upload error (code %d)."
 msgstr "Erro no envio do arquivo (código %d)."
 
-#: includes/import-export/class-background-import.php:963
+#: includes/import-export/class-background-import.php:962
 #: includes/rest/class-import-export-controller.php:260
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 "Mapeamento de colunas inválido ou vazio. Associe pelo menos uma coluna a um "
 "campo do anúncio."
 
-#: includes/import-export/class-background-import.php:1025
+#: includes/import-export/class-background-import.php:1024
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr ""
 "Execução de importação não encontrada. Ela pode ter sido concluída e "
 "removida."
 
-#: includes/import-export/class-background-import.php:1328
+#: includes/import-export/class-background-import.php:1332
 msgid "The import source file could not be read."
 msgstr "Não foi possível ler o arquivo de origem da importação."
 
-#: includes/import-export/class-background-import.php:1342
+#: includes/import-export/class-background-import.php:1346
 msgid "Could not create the import staging directory."
 msgstr "Não foi possível criar o diretório de preparação da importação."
 
-#: includes/import-export/class-background-import.php:1361
-#: includes/import-export/class-background-import.php:1429
+#: includes/import-export/class-background-import.php:1365
+#: includes/import-export/class-background-import.php:1433
 msgid "Could not stage the import file for background processing."
 msgstr ""
 "Não foi possível preparar o arquivo de importação para o processamento em "
 "segundo plano."
 
-#: includes/import-export/class-background-import.php:1395
+#: includes/import-export/class-background-import.php:1399
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -13503,11 +13504,11 @@ msgstr ""
 "Este arquivo JSON é grande demais para ser importado com segurança. "
 "Divida-o em arquivos menores ou exporte como CSV (limite: %s)."
 
-#: includes/import-export/class-background-import.php:1406
+#: includes/import-export/class-background-import.php:1410
 msgid "Could not read the uploaded JSON file."
 msgstr "Não foi possível ler o arquivo JSON enviado."
 
-#: includes/import-export/class-background-import.php:1416
+#: includes/import-export/class-background-import.php:1420
 msgid "The uploaded file is not valid JSON."
 msgstr "O arquivo enviado não é um JSON válido."
 
@@ -15050,60 +15051,60 @@ msgstr[1] ""
 msgid "Listing submission is currently disabled."
 msgstr "O envio de anúncios está desabilitado no momento."
 
-#: includes/rest/class-submission-controller.php:397
+#: includes/rest/class-submission-controller.php:405
 msgid "Please log in to submit a listing."
 msgstr "Faça login para enviar um anúncio."
 
-#: includes/rest/class-submission-controller.php:521
+#: includes/rest/class-submission-controller.php:529
 msgid "One or more selected features are not available for this listing type."
 msgstr ""
 "Um ou mais recursos selecionados não estão disponíveis para este tipo de "
 "anúncio."
 
-#: includes/rest/class-submission-controller.php:525
+#: includes/rest/class-submission-controller.php:533
 msgid "Some of these features are not available for the chosen listing type."
 msgstr ""
 "Alguns destes recursos não estão disponíveis para o tipo de anúncio "
 "escolhido."
 
-#: includes/rest/class-submission-controller.php:683
+#: includes/rest/class-submission-controller.php:691
 msgid "Submission blocked."
 msgstr "Envio bloqueado."
 
-#: includes/rest/class-submission-controller.php:690
-#: includes/rest/class-submission-controller.php:1230
+#: includes/rest/class-submission-controller.php:698
+#: includes/rest/class-submission-controller.php:1238
 msgid "Security check failed."
 msgstr "Falha na verificação de segurança."
 
-#: includes/rest/class-submission-controller.php:733
+#: includes/rest/class-submission-controller.php:741
 msgid "You do not have permission to edit this listing."
 msgstr "Você não tem permissão para editar este anúncio."
 
-#: includes/rest/class-submission-controller.php:772
-#: includes/rest/class-submission-controller.php:1310
+#: includes/rest/class-submission-controller.php:780
+#: includes/rest/class-submission-controller.php:1318
 msgid "Title is required."
 msgstr "O título é obrigatório."
 
-#: includes/rest/class-submission-controller.php:781
-#: includes/rest/class-submission-controller.php:1318
+#: includes/rest/class-submission-controller.php:789
+#: includes/rest/class-submission-controller.php:1326
 msgid "Enter the name of the business or listing, not a web address."
 msgstr "Informe o nome do negócio ou do anúncio, não um endereço da web."
 
-#: includes/rest/class-submission-controller.php:800
+#: includes/rest/class-submission-controller.php:808
 msgid "Please choose a listing type."
 msgstr "Escolha um tipo de anúncio."
 
-#: includes/rest/class-submission-controller.php:813
+#: includes/rest/class-submission-controller.php:821
 #. translators: %s: submitted listing type slug.
 #, php-format
 msgid "\"%s\" is not a listing type on this site."
 msgstr "\"%s\" não é um tipo de anúncio neste site."
 
-#: includes/rest/class-submission-controller.php:825
+#: includes/rest/class-submission-controller.php:833
 msgid "That listing type is not open for submissions yet."
 msgstr "Esse tipo de anúncio ainda não está aberto para envios."
 
-#: includes/rest/class-submission-controller.php:879
+#: includes/rest/class-submission-controller.php:887
 msgid ""
 "Potential duplicate listing(s) found. Please confirm this is not a "
 "duplicate to proceed."
@@ -15111,7 +15112,7 @@ msgstr ""
 "Possível(is) anúncio(s) duplicado(s) encontrado(s). Confirme que não é um "
 "duplicado para continuar."
 
-#: includes/rest/class-submission-controller.php:892
+#: includes/rest/class-submission-controller.php:900
 msgid ""
 "Please explain how your business is different from the listed duplicates "
 "(at least 20 characters)."
@@ -15119,7 +15120,7 @@ msgstr ""
 "Explique como o seu negócio é diferente dos duplicados listados (no mínimo "
 "20 caracteres)."
 
-#: includes/rest/class-submission-controller.php:1052
+#: includes/rest/class-submission-controller.php:1060
 msgid ""
 "Your listing could not be saved because the site was busy. Please submit it "
 "again."
@@ -15127,7 +15128,7 @@ msgstr ""
 "Não foi possível salvar o seu anúncio porque o site estava ocupado. Envie-o "
 "novamente."
 
-#: includes/rest/class-submission-controller.php:1167
+#: includes/rest/class-submission-controller.php:1175
 #. translators: 1: credits required, 2: current balance
 #, php-format
 msgid ""
@@ -15143,7 +15144,7 @@ msgstr[1] ""
 "Enviar um anúncio custa %1$s créditos e você tem %2$s. Compre créditos e "
 "envie novamente."
 
-#: includes/rest/class-submission-controller.php:1189
+#: includes/rest/class-submission-controller.php:1197
 msgid ""
 "Listing saved. It will activate as soon as you top up enough credits to "
 "cover the selected plan."
@@ -15151,15 +15152,15 @@ msgstr ""
 "Anúncio salvo. Ele será ativado assim que você adicionar créditos "
 "suficientes para cobrir o plano selecionado."
 
-#: includes/rest/class-submission-controller.php:1191
+#: includes/rest/class-submission-controller.php:1199
 msgid "Draft saved."
 msgstr "Rascunho salvo."
 
-#: includes/rest/class-submission-controller.php:1193
+#: includes/rest/class-submission-controller.php:1201
 msgid "Your listing is live."
 msgstr "Seu anúncio está no ar."
 
-#: includes/rest/class-submission-controller.php:1195
+#: includes/rest/class-submission-controller.php:1203
 msgid ""
 "Your listing was submitted and is waiting for review. We will email you "
 "when it is approved."
@@ -15167,15 +15168,15 @@ msgstr ""
 "Seu anúncio foi enviado e está aguardando aprovação. Enviaremos um e-mail "
 "quando ele for aprovado."
 
-#: includes/rest/class-submission-controller.php:1404
+#: includes/rest/class-submission-controller.php:1412
 msgid "Your listing could not be saved. Nothing was changed."
 msgstr "Não foi possível salvar o seu anúncio. Nada foi alterado."
 
-#: includes/rest/class-submission-controller.php:1472
+#: includes/rest/class-submission-controller.php:1480
 msgid "Your listing has been updated."
 msgstr "Seu anúncio foi atualizado."
 
-#: includes/rest/class-submission-controller.php:1767
+#: includes/rest/class-submission-controller.php:1775
 #. translators: %s: comma-separated field labels.
 #, php-format
 msgid "Please fill in: %s."

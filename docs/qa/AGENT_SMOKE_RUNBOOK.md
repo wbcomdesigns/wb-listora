@@ -989,6 +989,8 @@ Rule: every customer-visible fix adds a D row in the same PR. After 2 clean rele
 | D.import-broken-row | 2.2.0 | A row that failed hard stopped its group of 25; the retry created the rows before it again. | Queue a 30-row CSV with a filter that throws on row 28 and run Action Scheduler: 29 listings, none twice, the broken row named in the messages. Test `BackgroundImportOwnerTest`. |
 | D.visual-import-fields | 2.2.0 | Visual Import saved phone, email, website, price range and hours where nothing reads them. | Import a CSV with those columns and the automatic mapping: the listing page shows all of them. Hours as plain text (`Mon-Fri 9-5`): the preview warns and the listing has none. A template saved on 2.1.4 fills the dropdowns and imports. Test `VisualImportSavesFieldsTest`. |
 | D.refund-low-balance | 2.2.0 | Removing credits already spent on a plan sent "running low (-10 left)" before the plan charge came back. | Buy 10, spend 10 on a plan, Remove credits 10: one refund email, no low-balance email, balance 0. Test `RemoveCreditsAfterRefundTest`. |
+| D.need-published-no-review-mail | 2.2.0 | With needs published right away, moderators still got "New need awaiting review". | Needs set to publish right away: post one; the buyer gets "live", nobody gets "awaiting review". Set to review: moderators get it once. |
+| D.failed-import-file | 2.2.0 | The uploaded file of a failed import stayed in uploads, with contact details in it. | Make a queued CSV import fail three times: status failed, and `uploads/wb-listora-import/` is empty. Test `BackgroundImportOwnerTest`. |
 
 ## E - Pro-only flows (combo mode)
 

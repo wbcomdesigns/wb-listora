@@ -391,7 +391,15 @@ class Submission_Controller extends WP_REST_Controller {
 		// Listing submission requires an account — there is no guest path.
 		// A logged-out visitor is directed to log in / register by the
 		// submission block, and reaches this endpoint only via a crafted
-		// request, which we reject here.
+		// request, which we reject here. 401 is for them alone: an app signs a member out on it.
+		if ( is_user_logged_in() ) {
+			return new \WP_Error(
+				'listora_forbidden',
+				__( 'Your account does not have permission to add listings on this site. If you think it should, please contact the site owner.', 'wb-listora' ),
+				array( 'status' => 403 )
+			);
+		}
+
 		return new \WP_Error(
 			'listora_unauthorized',
 			__( 'Please log in to submit a listing.', 'wb-listora' ),

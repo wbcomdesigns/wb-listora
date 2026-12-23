@@ -1737,7 +1737,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1108",
+      "where": "includes/rest/class-submission-controller.php:1116",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2342,7 +2342,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1461",
+      "where": "includes/rest/class-submission-controller.php:1469",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2699,7 +2699,7 @@
         "mixed($title) $title",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:917",
+      "where": "includes/rest/class-submission-controller.php:925",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3083,7 +3083,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1251",
+      "where": "includes/rest/class-submission-controller.php:1259",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -4416,7 +4416,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1388",
+      "where": "includes/import-export/class-background-import.php:1392",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4978,7 +4978,7 @@
         "mixed",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1453",
+      "where": "includes/rest/class-submission-controller.php:1461",
       "purpose": "Plugin extension hook",
       "consumed_by": []
     },
@@ -5610,7 +5610,7 @@
         "int[] $disallowed",
         "string $type_slug"
       ],
-      "where": "includes/rest/class-submission-controller.php:508",
+      "where": "includes/rest/class-submission-controller.php:516",
       "purpose": "Return false to drop disallowed feature terms silently instead of returning 400.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -5724,7 +5724,7 @@
       "type": "filter",
       "args_count": 2,
       "args_signature": "(bool $required, WP_REST_Request $request)",
-      "where": "includes/rest/class-submission-controller.php:796",
+      "where": "includes/rest/class-submission-controller.php:804",
       "purpose": "Escape hatch for the 1.6.0 listing_type requirement on /submit (production rule 3).",
       "consumed_by": []
     },

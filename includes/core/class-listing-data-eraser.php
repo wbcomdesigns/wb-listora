@@ -418,7 +418,7 @@ class Listing_Data_Eraser {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $list is a fixed fragment with its own placeholders.
 		$used = $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->postmeta} WHERE post_id NOT IN ( %d, %d ) AND meta_key NOT IN ( '_wp_attachment_metadata', '_wp_attachment_backup_sizes', '_edit_last', '_edit_lock' ) AND ( {$list} ) LIMIT 1", $exclude_id, $attachment_id, $id, $serial, $quoted ) )
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->usermeta} WHERE {$list} LIMIT 1", $id, $serial, $quoted ) )
-			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->termmeta} WHERE {$list} LIMIT 1", $id, $serial, $quoted ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->termmeta} WHERE meta_key NOT IN ( '_listora_allowed_features', '_listora_allowed_categories' ) AND ( {$list} ) LIMIT 1", $id, $serial, $quoted ) )
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE ID <> %d AND post_parent <> %d AND post_type NOT IN ( 'revision', 'attachment' ) AND ( post_content LIKE %s OR post_content LIKE %s OR post_content LIKE %s ) LIMIT 1", $exclude_id, $exclude_id, $class, $next, '' !== $stem ? $stem : $class ) )
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE ( option_name IN ( 'site_icon', 'site_logo' ) AND option_value = %s ) OR ( option_name LIKE %s AND option_value LIKE %s ) LIMIT 1", $id, $wpdb->esc_like( 'widget_' ) . '%', '' !== $stem ? $stem : $class ) )
 			|| (int) get_theme_mod( 'custom_logo' ) === (int) $attachment_id;

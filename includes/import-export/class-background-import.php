@@ -320,8 +320,7 @@ class Background_Import {
 				$state['chunk_retries'] = $retries;
 
 				if ( $retries >= self::MAX_CHUNK_RETRIES ) {
-					$state['status'] = self::STATUS_FAILED;
-					self::put_state( $run_id, $state );
+					self::mark_failed( $run_id );
 					self::append_message(
 						$run_id,
 						sprintf(
@@ -1263,6 +1262,11 @@ class Background_Import {
 		}
 		$state['status'] = self::STATUS_FAILED;
 		self::put_state( $run_id, $state );
+
+		// A failed run never resumes, and the file may hold contact details. A migration's source is a name, not a file.
+		if ( ! empty( $state['source'] ) && file_exists( $state['source'] ) ) {
+			wp_delete_file( $state['source'] );
+		}
 	}
 
 	// ─── Small utilities ───

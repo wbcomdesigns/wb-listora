@@ -65,4 +65,19 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		sort( $titles );
 		$this->assertSame( array( 'QA Chunk Four', 'QA Chunk One', 'QA Chunk Two' ), $titles );
 	}
+
+	public function test_a_failed_run_leaves_no_source_file_in_uploads() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$dir    = wp_upload_dir()['basedir'] . '/wb-listora-import/*';
+		$before = (array) glob( $dir );
+		$file   = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, "title\nQA Gone\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, '', array( 0 => 'title' ), 1 );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$this->assertCount( count( $before ) + 1, (array) glob( $dir ) );
+
+		( new ReflectionMethod( Background_Import::class, 'mark_failed' ) )->invoke( null, $run_id );
+		$this->assertSame( $before, (array) glob( $dir ) );
+	}
 }
