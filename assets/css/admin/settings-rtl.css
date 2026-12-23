@@ -754,6 +754,7 @@
 	}
 
 	.listora-impex__mapping-col {
+		flex: none; /* In a column a basis of 0 is a height of 0. */
 		white-space: normal;
 	}
 }
