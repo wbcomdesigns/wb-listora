@@ -1,8 +1,8 @@
 {
   "mode": "combo",
-  "release_version": "2.2.0",
-  "pro_version": "2.2.0",
-  "ran_at": "2026-12-23T07:14:46Z",
+  "release_version": "2.2.1",
+  "pro_version": "2.2.1",
+  "ran_at": "2026-12-23T08:22:44Z",
   "commits": {
     "free": "bb4d6243",
     "pro": "c4e5c37"
@@ -25,7 +25,7 @@
       "skipped": 23
     },
     "D_regression_guards": {
-      "pass": 203,
+      "pass": 204,
       "fail": 0,
       "skipped": 296
     },
@@ -74,33 +74,8 @@
     ]
   },
   "release_d_rows": {
-    "version": "2.2.0",
     "executed": [
-      "D.content-wall",
-      "D.photo-location-removed",
-      "D.hidden-address",
-      "D.listing-bar-primary-action",
-      "D.author-listings",
-      "D.require-subcategory",
-      "D.wizard-location",
-      "D.notifications-paged",
-      "D.block-asks-first",
-      "D.number-fields",
-      "D.price-sort",
-      "D.guest-contact-token",
-      "D.private-reviews-lists",
-      "D.etag-per-viewer",
-      "S45",
-      "S46",
-      "S47",
-      "S48",
-      "D.same-date-pages",
-      "D.charged-once-in-parallel",
-      "D.import-broken-row",
-      "D.visual-import-fields",
-      "D.refund-low-balance",
-      "D.need-published-no-review-mail",
-      "D.failed-import-file"
+      "D.seo-head-closed"
     ],
     "not_executed": []
   },
@@ -126,7 +101,7 @@
   ],
   "coverage": {
     "core": "16/16",
-    "release_d": "25/25",
+    "release_d": "1/1",
     "older_d": 182,
     "viewports": [
       1440,
@@ -187,5 +162,6 @@
       "was": "need author got 'New request for your listing' for their own need",
       "seen": "author with a matching listing got none; another member (maya) and admin did"
     }
-  ]
+  ],
+  "carried_from": "2.2.1 changes one condition in Content_Wall::guard_rest(). Only D.seo-head-closed was walked for it; every other row is carried from the 2.2.0 walk (c6f47608 / c4e5c37), not walked again."
 }

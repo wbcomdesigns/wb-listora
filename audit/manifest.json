@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -8154,7 +8154,7 @@
   "generated": {
     "at": "2026-12-23",
     "from": "release gate D - 2.2.0",
-    "branch": "2.2.0",
+    "branch": "2.2.1",
     "schema_version": "v2.1",
     "scan_scope": "distignore+refined",
     "scan_path": ".",

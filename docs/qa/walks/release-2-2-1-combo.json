@@ -1,0 +1,16 @@
+{
+  "walk": "release-2-2-1-combo",
+  "ran_at": "2026-12-23T08:22:44Z",
+  "mode": "combo",
+  "carried_from": "2.2.1 changes one condition in Content_Wall::guard_rest(). Only D.seo-head-closed was walked for it; every other row is carried from the 2.2.0 walk (c6f47608 / c4e5c37), not walked again.",
+  "executed_rows": {
+    "core": [],
+    "release_d": [
+      "D.seo-head-closed"
+    ],
+    "older_d": []
+  },
+  "evidence": {
+    "D.seo-head-closed": "Yoast 29.1 and Rank Math, three requests each: 401 when closed, answered when open"
+  }
+}
