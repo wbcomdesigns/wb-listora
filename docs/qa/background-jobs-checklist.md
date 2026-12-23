@@ -36,7 +36,9 @@ One-off (scheduled on an event, never recurring):
 |---|---|---|---|
 | `wb_listora_search_reindex` | Free `Search_Indexer` | A migration changes the index shape; chains itself in chunks | Search finds every listing after an update |
 | `wb_listora_bg_import_batch` / `_finalize` | Free `Background_Import` | A background import starts / each batch ends | Import progress reaches 100%, listings owned by the importer |
+| `wb_listora_bg_import_watch` | Free `Background_Import` | An import starts; repeats every 20 minutes until it is over | An import whose process was killed continues at the next row; three kills at one row end it as failed |
 | `listora_import_batch` | Pro `Visual_Importer` | Each visual-import batch | Visual import completes |
+| `listora_import_watch` | Pro `Visual_Importer` | A visual import starts; repeats every 20 minutes until it is over | Same as Free; the screen shows the failure and Retry continues at that row |
 | `wb_listora_pro_deliver_webhook` | Pro `Outgoing_Webhooks` | A webhook event, a retry, a manual Retry / Test | Webhook log row moves to delivered / failed |
 | `wb_listora_pro_saved_search_alerts_batch` | Pro `Advanced_Search` | The alert job has more saved searches than one batch | All saved searches receive their alert |
 

@@ -80,4 +80,122 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		( new ReflectionMethod( Background_Import::class, 'mark_failed' ) )->invoke( null, $run_id );
 		$this->assertSame( $before, (array) glob( $dir ) );
 	}
+
+	/**
+	 * Serve every picture; the given callback sees each request first.
+	 */
+	private function serve_pictures( callable $on_request ): callable {
+		$serve = static function ( $pre, $args, $url ) use ( $on_request ) {
+			$on_request( $url, $args );
+			file_put_contents( $args['filename'], base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			return array(
+				'headers'  => array(),
+				'body'     => '',
+				'response' => array( 'code' => 200, 'message' => 'OK' ),
+				'cookies'  => array(),
+				'filename' => $args['filename'],
+			);
+		};
+		add_filter( 'pre_http_request', $serve, 10, 3 );
+		return $serve;
+	}
+
+	private function queue_with_pictures( int $rows, string $title ): string {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$csv = "title,image,gallery\n";
+		for ( $i = 1; $i <= $rows; $i++ ) {
+			$csv .= "$title $i,https://example.com/main-$i.png,https://example.com/a-$i.png|https://example.com/b-$i.png\n";
+		}
+		$file = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, $csv ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, '', array( 'title', 'image_url', 'gallery' ), $rows );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		return $run_id;
+	}
+
+	/** Run a chunk the way a killed process leaves it: no handler gets to run. */
+	private function run_and_kill( string $run_id ): void {
+		$option = Background_Import::STATE_PREFIX . $run_id;
+		update_option( $option, array( 'status' => 'running', 'working' => true ) + get_option( $option ) );
+		try {
+			( new ReflectionMethod( Background_Import::class, 'process_unit' ) )->invoke( null, $run_id, get_option( $option ) );
+			$this->fail( 'The process was not cut off.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 'killed', $e->getMessage() );
+		}
+	}
+
+	/** Let the time without progress pass. */
+	private function wait_for_watch( string $run_id ): void {
+		foreach ( array( '', Background_Import::ROWS_SUFFIX ) as $suffix ) {
+			$option = Background_Import::STATE_PREFIX . $run_id . $suffix;
+			$value  = get_option( $option );
+			if ( $value ) {
+				update_option( $option, array( 'active_at' => time() - Background_Import::WATCH_AFTER ) + $value );
+			}
+		}
+	}
+
+	public function test_a_killed_import_continues_and_creates_no_listing_twice() {
+		$killed = false;
+		$limits = array();
+		$serve  = $this->serve_pictures(
+			static function ( $url, $args ) use ( &$killed, &$limits ) {
+				$limits[ basename( $url ) ] = $args['timeout'];
+				if ( ! $killed && str_ends_with( $url, 'b-7.png' ) ) {
+					$killed = true;
+					throw new \RuntimeException( 'killed' );
+				}
+			}
+		);
+		$run_id = $this->queue_with_pictures( 12, 'QA Killed' );
+		$this->run_and_kill( $run_id );
+
+		Background_Import::watch( $run_id );
+		$this->assertSame( 0, wb_listora_get_import_progress( $run_id )['processed'], 'Still moving a moment ago: left alone.' );
+		$this->wait_for_watch( $run_id );
+		Background_Import::watch( $run_id );
+		$progress = wb_listora_get_import_progress( $run_id );
+		$this->assertSame( array( 'queued', 7, 7 ), array( $progress['status'], $progress['processed'], $progress['imported'] ) );
+		$this->assertStringContainsString( 'interrupted', implode( ' ', $progress['messages'] ) );
+
+		for ( $i = 0; $i < 5 && ! $progress['done']; $i++ ) {
+			Background_Import::run_batch( $run_id );
+			Background_Import::run_finalize( $run_id );
+			$progress = wb_listora_get_import_progress( $run_id );
+		}
+		remove_filter( 'pre_http_request', $serve, 10 );
+
+		$this->assertSame( array( 'done', 12, 12, 0 ), array( $progress['status'], $progress['processed'], $progress['imported'], $progress['skipped'] ) );
+		$ids = get_posts( array( 'post_type' => 'listora_listing', 'post_status' => 'any', 's' => 'QA Killed', 'numberposts' => -1, 'fields' => 'ids' ) );
+		$this->assertCount( 12, $ids );
+		foreach ( $ids as $id ) {
+			$this->assertTrue( has_post_thumbnail( $id ), get_the_title( $id ) );
+			$this->assertCount( 2, (array) \WBListora\Core\Meta_Handler::get_value( $id, 'gallery' ), get_the_title( $id ) );
+		}
+		$this->assertSame( 15, $limits['a-1.png'], 'A slow gallery picture gives up after 15 seconds.' );
+		$this->assertFalse( get_option( Background_Import::STATE_PREFIX . $run_id . Background_Import::ROWS_SUFFIX ) );
+	}
+
+	public function test_an_import_killed_three_times_at_one_row_fails_with_a_message() {
+		$run_id = $this->queue_with_pictures( 2, 'QA Stuck' );
+		$option = Background_Import::STATE_PREFIX . $run_id;
+		for ( $i = 0; $i < 3; $i++ ) {
+			update_option( $option, array( 'status' => 'running', 'working' => true, 'active_at' => 1 ) + get_option( $option ) );
+			Background_Import::watch( $run_id );
+		}
+		$progress = wb_listora_get_import_progress( $run_id );
+		$this->assertSame( 'failed', $progress['status'] );
+		$this->assertStringContainsString( '3 attempts', end( $progress['messages'] ) );
+	}
+
+	public function test_an_import_only_waiting_for_its_turn_uses_no_attempt() {
+		$run_id = $this->queue_with_pictures( 2, 'QA Waiting' );
+		for ( $i = 0; $i < 4; $i++ ) {
+			$this->wait_for_watch( $run_id );
+			Background_Import::watch( $run_id );
+		}
+		$this->assertSame( 'queued', wb_listora_get_import_progress( $run_id )['status'] );
+	}
 }

@@ -51,11 +51,39 @@ class Background_Import {
 	const HOOK_FINALIZE = 'wb_listora_bg_import_finalize';
 
 	/**
+	 * Hook that looks after a run: a server that kills the process leaves no exception to catch.
+	 *
+	 * @var string
+	 */
+	const HOOK_WATCH = 'wb_listora_bg_import_watch';
+
+	/**
+	 * Seconds without progress after which a run counts as killed. Longer than the slowest single row.
+	 *
+	 * @var int
+	 */
+	const WATCH_AFTER = 20 * MINUTE_IN_SECONDS;
+
+	/**
+	 * Seconds after which a chunk stops and lets the next job go on: rows with pictures are slow.
+	 *
+	 * @var int
+	 */
+	const CHUNK_SECONDS = 20;
+
+	/**
 	 * Option-name prefix for per-run state. The opaque run_id is appended.
 	 *
 	 * @var string
 	 */
 	const STATE_PREFIX = 'wb_listora_bg_import_';
+
+	/**
+	 * Added to a run's option name for the rows of the chunk at work; see note_rows().
+	 *
+	 * @var string
+	 */
+	const ROWS_SUFFIX = '_rows';
 
 	/**
 	 * Rows processed per chunk for file-based (CSV/JSON) imports.
@@ -104,6 +132,7 @@ class Background_Import {
 	public static function init(): void {
 		add_action( self::HOOK_BATCH, array( __CLASS__, 'run_batch' ), 10, 1 );
 		add_action( self::HOOK_FINALIZE, array( __CLASS__, 'run_finalize' ), 10, 1 );
+		add_action( self::HOOK_WATCH, array( __CLASS__, 'watch' ), 10, 1 );
 
 		// Self-register the progress endpoint inside the plugin's REST cycle.
 		add_action( 'wb_listora_rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
@@ -288,7 +317,7 @@ class Background_Import {
 	 * @return void
 	 */
 	private static function run_batch_as_owner( string $run_id ): void {
-		$state  = self::get_state( $run_id );
+		$state = self::get_state( $run_id );
 		if ( null === $state ) {
 			return;
 		}
@@ -299,7 +328,8 @@ class Background_Import {
 			return;
 		}
 
-		$state['status'] = self::STATUS_RUNNING;
+		$state['status']  = self::STATUS_RUNNING;
+		$state['working'] = true;
 		self::put_state( $run_id, $state );
 
 		try {
@@ -314,27 +344,7 @@ class Background_Import {
 			self::append_message( $run_id, $e->getMessage() );
 			self::bump( $run_id, 'errors', 1 );
 
-			$state = self::get_state( $run_id );
-			if ( null !== $state ) {
-				$retries                = (int) ( $state['chunk_retries'] ?? 0 ) + 1;
-				$state['chunk_retries'] = $retries;
-
-				if ( $retries >= self::MAX_CHUNK_RETRIES ) {
-					self::mark_failed( $run_id );
-					self::append_message(
-						$run_id,
-						sprintf(
-							/* translators: %d: number of failed attempts at the same import chunk. */
-							_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', (int) $retries, 'wb-listora' ),
-							$retries
-						)
-					);
-				} else {
-					$state['status'] = self::STATUS_QUEUED;
-					self::put_state( $run_id, $state );
-					self::enqueue_batch( $run_id ); // PENDING-only dedupe permits this self-requeue.
-				}
-			}
+			self::retry( $run_id );
 
 			throw $e; // Re-throw so AS records the failure on this action.
 		}
@@ -349,10 +359,9 @@ class Background_Import {
 
 		// A committed chunk clears the consecutive-failure counter so a long
 		// import with scattered transient errors is not cut short.
-		if ( ! empty( $state['chunk_retries'] ) ) {
-			$state['chunk_retries'] = 0;
-			self::put_state( $run_id, $state );
-		}
+		$state['chunk_retries'] = 0;
+		$state['working']       = false;
+		self::put_state( $run_id, $state );
 
 		if ( $has_more ) {
 			self::enqueue_batch( $run_id );
@@ -364,6 +373,78 @@ class Background_Import {
 		$state['status'] = self::STATUS_FINALIZE;
 		self::put_state( $run_id, $state );
 		self::enqueue_finalize( $run_id );
+	}
+
+	/**
+	 * Try the current chunk again, or mark the run failed after {@see self::MAX_CHUNK_RETRIES} tries without progress.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return void
+	 */
+	private static function retry( string $run_id ): void {
+		$state = self::save_rows( $run_id );
+		if ( null === $state ) {
+			return;
+		}
+
+		$retries                = (int) ( $state['chunk_retries'] ?? 0 ) + 1;
+		$state['chunk_retries'] = $retries;
+		$state['working']       = false;
+		$finalizing             = self::STATUS_FINALIZE === $state['status'];
+		if ( ! $finalizing ) {
+			$state['status'] = self::STATUS_QUEUED;
+		}
+		self::put_state( $run_id, $state );
+
+		if ( $retries >= self::MAX_CHUNK_RETRIES ) {
+			self::mark_failed( $run_id );
+			self::append_message(
+				$run_id,
+				sprintf(
+					/* translators: %d: number of failed attempts at the same import chunk. */
+					_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', $retries, 'wb-listora' ),
+					$retries
+				)
+			);
+		} elseif ( $finalizing ) {
+			self::enqueue_finalize( $run_id );
+		} else {
+			self::enqueue_batch( $run_id ); // PENDING-only dedupe permits a self-requeue.
+		}
+	}
+
+	/**
+	 * Continue a run whose process was killed (memory, time limit, a restart). Runs until the run is over.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return void
+	 */
+	public static function watch( $run_id ): void {
+		$run_id = (string) $run_id;
+		$state  = self::get_state( $run_id );
+		if ( null === $state || in_array( $state['status'] ?? '', array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			return;
+		}
+
+		$rows   = get_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		$active = max( (int) ( $state['active_at'] ?? 0 ), (int) ( is_array( $rows ) ? $rows['active_at'] : 0 ) );
+		if ( $active <= time() - self::WATCH_AFTER ) {
+			if ( ! empty( $state['working'] ) ) {
+				self::append_message( $run_id, __( 'The import was interrupted and continues where it stopped.', 'wb-listora' ) );
+				self::retry( $run_id );
+			} elseif ( self::STATUS_FINALIZE === $state['status'] ) {
+				self::enqueue_finalize( $run_id ); // Nothing was cut off; only a lost job is queued again.
+			} else {
+				self::enqueue_batch( $run_id );
+			}
+		}
+
+		$state = self::get_state( $run_id );
+		if ( self::STATUS_FAILED !== ( $state['status'] ?? '' ) ) {
+			Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
+		}
 	}
 
 	/**
@@ -379,6 +460,12 @@ class Background_Import {
 		if ( null === $state ) {
 			return;
 		}
+
+		if ( in_array( $state['status'] ?? '', array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			return;
+		}
+		$state['working'] = true;
+		self::put_state( $run_id, $state );
 
 		$post_ids = array_values( array_unique( array_map( 'intval', (array) ( $state['created'] ?? array() ) ) ) );
 
@@ -398,6 +485,7 @@ class Background_Import {
 		}
 
 		$state['status']      = self::STATUS_DONE;
+		$state['working']     = false;
 		$state['finished_at'] = time();
 		self::put_state( $run_id, $state );
 	}
@@ -456,13 +544,16 @@ class Background_Import {
 	/**
 	 * Process one chunk of rows from a CSV/JSON source. Each row is
 	 * fingerprinted and skipped if its hash is already mapped for this run,
-	 * so a retried chunk never double-creates listings.
+	 * so a retried chunk never double-creates listings. Each new listing is
+	 * recorded before its pictures load, so a killed process continues at the
+	 * next row.
 	 *
 	 * @param string              $run_id Run identifier.
 	 * @param array<string,mixed> $state  Current run state.
 	 * @return bool True if more rows remain after this chunk.
 	 */
 	private static function process_file_chunk( string $run_id, array $state ): bool {
+		$state  = self::save_rows( $run_id ) ?? $state; // What a killed process left.
 		$kind   = (string) ( $state['kind'] ?? 'csv' );
 		$source = (string) ( $state['source'] ?? '' );
 		$offset = (int) ( $state['cursor'] ?? 0 );
@@ -474,35 +565,53 @@ class Background_Import {
 			return false;
 		}
 
+		$type_slug = (string) ( $state['type_slug'] ?? '' );
+		$mapping   = (array) ( $state['mapping'] ?? array() );
+		$until     = time() + self::CHUNK_SECONDS;
+
+		// The listing the last process was cut off at. Forgotten first: a picture that kills the process does so once.
+		if ( ! empty( $state['unfinished'] ) ) {
+			$cut_off             = $state['unfinished'];
+			$state['unfinished'] = null;
+			self::put_state( $run_id, $state );
+			self::finish_listing( $run_id, (int) $cut_off['id'], (array) $cut_off['data'], $type_slug );
+		}
+
 		$rows = self::read_rows( $kind, $source, $offset, $limit );
 		if ( empty( $rows ) ) {
 			return false;
 		}
 
-		$type_slug = (string) ( $state['type_slug'] ?? '' );
-		$mapping   = (array) ( $state['mapping'] ?? array() );
-		$seen      = (array) ( $state['seen'] ?? array() ); // hash => post_id.
-		$created   = (array) ( $state['created'] ?? array() );
-
-		$imported = 0;
-		$skipped  = 0;
-		$errors   = 0;
+		$seen = (array) ( $state['seen'] ?? array() ); // hash => post_id.
+		$done = array(
+			'cursor'     => $offset,
+			'imported'   => 0,
+			'skipped'    => 0,
+			'errors'     => 0,
+			'seen'       => array(),
+			'unfinished' => null,
+		);
 
 		foreach ( $rows as $row ) {
+			if ( time() >= $until ) {
+				break;
+			}
+			++$done['cursor'];
+
 			$data = ( 'csv' === $kind )
 				? self::map_csv_row( $row, $mapping )
 				: self::map_json_row( $row );
 
 			if ( empty( $data['title'] ) ) {
-				++$skipped;
+				++$done['skipped'];
 				continue;
 			}
 
 			$hash = self::row_hash( $kind, $type_slug, $data );
 
 			// Idempotency: a hash already created this run is a retry — skip.
-			if ( isset( $seen[ $hash ] ) ) {
-				++$skipped;
+			if ( isset( $seen[ $hash ] ) || isset( $done['seen'][ $hash ] ) ) {
+				++$done['skipped'];
 				continue;
 			}
 
@@ -513,38 +622,55 @@ class Background_Import {
 				$post_id = new \WP_Error( 'listora_import_row_failed', $data['title'] . ': ' . $e->getMessage() );
 			}
 			if ( is_wp_error( $post_id ) ) {
-				++$errors;
+				++$done['errors'];
 				self::append_message( $run_id, $post_id->get_error_message() );
 				continue;
 			}
 
-			$seen[ $hash ] = (int) $post_id;
-			$created[]     = (int) $post_id;
-			++$imported;
+			$done['seen'][ $hash ] = $post_id;
+			++$done['imported'];
+			$done['unfinished'] = array(
+				'id'   => $post_id,
+				'data' => $data,
+			);
+			self::note_rows( $run_id, $done );
 
-			$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( (int) $post_id, $data['gallery'] );
-			if ( $failed ) {
-				self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
-			}
-			$missing = wb_listora_import_hold_incomplete( (int) $post_id, (string) $type_slug );
-			if ( $missing ) {
-				self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
+			self::finish_listing( $run_id, $post_id, $data, $type_slug );
+			$done['unfinished'] = null;
+			self::note_rows( $run_id, $done );
+		}
+
+		self::note_rows( $run_id, $done );
+		self::save_rows( $run_id );
+
+		return $done['cursor'] < $offset + count( $rows ) || count( $rows ) >= $limit;
+	}
+
+	/**
+	 * The slow part of a row: its pictures, then the check for missing required fields.
+	 *
+	 * @param string              $run_id    Run identifier.
+	 * @param int                 $post_id   The new listing.
+	 * @param array<string,mixed> $data      Mapped row data.
+	 * @param string              $type_slug Listing type slug.
+	 * @return void
+	 */
+	private static function finish_listing( string $run_id, int $post_id, array $data, string $type_slug ): void {
+		if ( ! empty( $data['image_url'] ) && ! has_post_thumbnail( $post_id ) ) {
+			$image_id = wb_listora_sideload_listing_image( (string) $data['image_url'], $post_id );
+			if ( $image_id && ! is_wp_error( $image_id ) ) {
+				set_post_thumbnail( $post_id, $image_id );
 			}
 		}
 
-		// Persist the advanced cursor + idempotency map BEFORE returning so a
-		// crash after this point resumes from the next chunk, not this one.
-		$state              = self::get_state( $run_id ) ?? $state;
-		$state['cursor']    = $offset + count( $rows );
-		$state['processed'] = (int) ( $state['processed'] ?? 0 ) + count( $rows );
-		$state['imported']  = (int) ( $state['imported'] ?? 0 ) + $imported;
-		$state['skipped']   = (int) ( $state['skipped'] ?? 0 ) + $skipped;
-		$state['errors']    = (int) ( $state['errors'] ?? 0 ) + $errors;
-		$state['seen']      = $seen;
-		$state['created']   = $created;
-		self::put_state( $run_id, $state );
-
-		return count( $rows ) >= $limit;
+		$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( $post_id, $data['gallery'] );
+		if ( $failed ) {
+			self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
+		}
+		$missing = wb_listora_import_hold_incomplete( $post_id, $type_slug );
+		if ( $missing ) {
+			self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
+		}
 	}
 
 	/**
@@ -795,9 +921,8 @@ class Background_Import {
 	}
 
 	/**
-	 * Create a listing from mapped data. Delegates to the same logic the
-	 * synchronous importers use (term resolution, meta, image sideload),
-	 * reusing the 1.1.0 image dedupe/timeout work rather than duplicating it.
+	 * Create a listing from mapped data, with the term and meta helpers the
+	 * synchronous importers use. Its pictures follow in finish_listing().
 	 *
 	 * @param array<string,mixed> $data      Mapped listing data.
 	 * @param string              $type_slug Listing type slug.
@@ -836,13 +961,6 @@ class Background_Import {
 		foreach ( $data as $key => $value ) {
 			if ( 0 === strpos( (string) $key, 'meta_' ) && class_exists( '\WBListora\Core\Meta_Handler' ) ) {
 				\WBListora\Core\Meta_Handler::set_value( $post_id, substr( (string) $key, 5 ), $value );
-			}
-		}
-
-		if ( ! empty( $data['image_url'] ) ) {
-			$image_id = wb_listora_sideload_listing_image( (string) $data['image_url'], (int) $post_id );
-			if ( $image_id && ! is_wp_error( $image_id ) ) {
-				set_post_thumbnail( $post_id, $image_id );
 			}
 		}
 
@@ -1102,6 +1220,8 @@ class Background_Import {
 			return $run_id;
 		}
 
+		Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
+
 		$total     = (int) ( $state['total'] ?? 0 );
 		$use_async = Cron_Scheduler::has_action_scheduler() && $total > self::SYNC_THRESHOLD;
 
@@ -1137,7 +1257,8 @@ class Background_Import {
 			if ( null === $state ) {
 				return;
 			}
-			$state['status'] = self::STATUS_RUNNING;
+			$state['status']  = self::STATUS_RUNNING;
+			$state['working'] = true;
 			self::put_state( $run_id, $state );
 
 			try {
@@ -1213,7 +1334,50 @@ class Background_Import {
 		if ( '' === $run_id ) {
 			return;
 		}
+		$state['active_at'] = time();
 		update_option( self::STATE_PREFIX . $run_id, $state, false );
+	}
+
+	/**
+	 * Note the rows done in this chunk. Apart from the run state, which holds every row of
+	 * the import and is too big to write once per row.
+	 *
+	 * @param string              $run_id Run identifier.
+	 * @param array<string,mixed> $done   Position, counters and new listings of this chunk.
+	 * @return void
+	 */
+	private static function note_rows( string $run_id, array $done ): void {
+		update_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX, $done + array( 'active_at' => time() ), false );
+	}
+
+	/**
+	 * Move the noted rows into the run state. Safe to repeat: rows already in it are not counted twice.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return array<string,mixed>|null The run state.
+	 */
+	private static function save_rows( string $run_id ): ?array {
+		$state = self::get_state( $run_id );
+		$done  = get_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		if ( null === $state || ! is_array( $done ) ) {
+			return $state;
+		}
+
+		$rows = $done['cursor'] - (int) ( $state['cursor'] ?? 0 );
+		if ( $rows > 0 ) {
+			$state['cursor']        = $done['cursor'];
+			$state['processed']     = (int) ( $state['processed'] ?? 0 ) + $rows;
+			$state['seen']          = (array) ( $state['seen'] ?? array() ) + $done['seen'];
+			$state['created']       = array_merge( (array) ( $state['created'] ?? array() ), array_values( $done['seen'] ) );
+			$state['unfinished']    = $done['unfinished'];
+			$state['chunk_retries'] = 0;
+			foreach ( array( 'imported', 'skipped', 'errors' ) as $counter ) {
+				$state[ $counter ] = (int) ( $state[ $counter ] ?? 0 ) + $done[ $counter ];
+			}
+			self::put_state( $run_id, $state );
+		}
+		delete_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		return $state;
 	}
 
 	/**

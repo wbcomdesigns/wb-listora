@@ -208,7 +208,7 @@ function wb_listora_import_gallery( int $post_id, $value ): array {
 		} elseif ( '' !== $media && str_starts_with( $item, $media . '/' ) ) {
 			$id = attachment_url_to_postid( $item );
 		} elseif ( wp_http_validate_url( $item ) ) {
-			$id = wb_listora_sideload_listing_image( $item, $post_id );
+			$id = wb_listora_sideload_listing_image( $item, $post_id, '', 15 ); // A gallery has many: one slow server must not hold the import.
 			if ( ! is_wp_error( $id ) && ! wp_attachment_is_image( $id ) ) {
 				wp_delete_attachment( $id, true ); // Just downloaded, and no picture.
 			}

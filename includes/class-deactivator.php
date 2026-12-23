@@ -26,6 +26,7 @@ class Deactivator {
 				\WBListora\Search\Search_Indexer::REINDEX_CRON_HOOK,
 				\WBListora\ImportExport\Background_Import::HOOK_BATCH,
 				\WBListora\ImportExport\Background_Import::HOOK_FINALIZE,
+				\WBListora\ImportExport\Background_Import::HOOK_WATCH,
 			)
 		);
 

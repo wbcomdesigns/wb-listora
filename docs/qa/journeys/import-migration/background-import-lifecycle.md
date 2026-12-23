@@ -32,7 +32,7 @@ site_profile: required
 - Resolve placeholders from docs/qa/sites/<site>.json (see README).
 - Start paths (all share one engine): Setup Wizard demo step (`admin.php?page=listora-setup&rerun=1&step=demo`), Settings > Advanced > "Re-run Demo Import" (`#listora-demo-import-btn`, progress box `#listora-demo-import-progress`), `wp listora demo seed`, `Background_Import::queue_demo([...])`, or `Background_Import::queue_file(...)` for files.
 - Baselines: `LISTINGS_BEFORE` = `wp post list --post_type=listora_listing --post_status=any --format=count`; byte size of `debug.log`.
-- Constants: `SYNC_THRESHOLD` 10 rows (more uses the async path), `MAX_CHUNK_RETRIES` 3, state option `wb_listora_bg_import_{run_id}` (autoload off), AS hook `wb_listora_bg_import_batch`, group `wb-listora`.
+- Constants: `SYNC_THRESHOLD` 10 rows (more uses the async path), `MAX_CHUNK_RETRIES` 3, state option `wb_listora_bg_import_{run_id}` (autoload off), AS hook `wb_listora_bg_import_batch`, group `wb-listora`. A chunk also ends after `CHUNK_SECONDS` (20). Rows of the chunk at work are noted in `wb_listora_bg_import_{run_id}_rows`; `wb_listora_bg_import_watch` continues a run without progress for `WATCH_AFTER` (20 minutes).
 
 ## Steps
 
@@ -55,6 +55,7 @@ site_profile: required
 ### 5. Kill the Action Scheduler runner mid-import, then restart it
 - **Action**: at `percent` between 1 and 99 stop the runner, then `wp action-scheduler run --group=wb-listora`.
 - **Expect**: continues from the persisted cursor (never from row 0); `processed` only moves forward.
+- **Real kill**: `kill -9` the PHP process of a CSV import with galleries. Set `active_at` to `1` in the run's options (or wait 20 minutes) and fire `wb_listora_bg_import_watch` with the run id. The run continues at the next row, the message log says it was interrupted, and no title exists twice.
 
 ### 6. No duplicates or re-sideloaded images after the resume
 - **Action**: on `status=done` recount listings.
@@ -118,7 +119,7 @@ site_profile: required
 | Wizard hangs / request over 10 s | chunk ran inline | `includes/import-export/class-background-import.php` `enqueue_batch`, `wb_listora_bg_import_use_async` |
 | Progress 200 for non-admin | gate dropped | `progress_permissions` |
 | Run restarts from 0 | cursor not persisted before return | `process_file_chunk` / `process_demo_unit` `put_state` order |
-| Duplicates after resume | `$seen[$hash]` guard | `process_file_chunk` |
+| Duplicates after resume | row not noted before its pictures, or the `$seen[$hash]` guard | `process_file_chunk`, `note_rows`, `save_rows` |
 | Not searchable | finalize never enqueued | `run_finalize`, `HOOK_FINALIZE` |
 | Run stays `running` | catch block not terminal | `class-background-import.php` catch block (retry cap) |
 | `failed` becomes `done` | drain path lacks the failed check | both drain paths |
