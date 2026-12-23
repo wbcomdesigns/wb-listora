@@ -12,6 +12,11 @@ use WBListora\Core\Page_Registry;
  */
 class ManageSetupTest extends WP_UnitTestCase {
 
+	public function tear_down() {
+		\WBListora\Core\Capabilities::sync_submission_roles( \WBListora\Core\Capabilities::default_submission_roles() ); // Role changes stay in memory after the rollback.
+		parent::tear_down();
+	}
+
 	public function set_up() {
 		parent::set_up();
 		do_action( 'rest_api_init' );

@@ -103,7 +103,7 @@ class ListingFixes221Test extends WP_UnitTestCase {
 		$old  = static fn( $rows ) => $rows + array( 'old-shape' => array( 'POST', '/search', 'Old', 'destroy' ) );
 		$rows = \WBListora\Core\Abilities::definitions();
 		foreach ( $rows as $name => $row ) {
-			$this->assertCount( 9, $row, $name );
+			$this->assertContains( count( $row ), array( 9, 10 ), $name ); // The tenth part says how a list is shortened.
 			$this->assertNotEmpty( $row[3], $name );
 			$this->assertSame( array(), array_filter( array_slice( $row, 4, 4 ), static fn( $flag ) => ! is_bool( $flag ) ), $name );
 			$this->assertFalse( $row[4] && $row[5], $name );

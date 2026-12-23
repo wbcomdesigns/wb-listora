@@ -86,7 +86,8 @@ Reference products: Reign, Wbcom Essential and Wbcom Demo Installer. The other W
       - A wrong type in an output schema makes the whole ability fail. Run every list with rows in it.
     - Reference: WP Career Board 1.9.0, `core/class-abilities.php`.
 22. **No ability deletes a member's account (owner, 2026-12-23).** The site owner does that in the admin screens. Removing a member from a list, suspending or hiding them is not account deletion and stays allowed.
-23. **No ability refunds a customer, or records or releases a payout (owner, 2026-12-23).** The site owner does those in the admin screens. Remove an existing one. Reading orders, balances and payout history stays allowed, and so does moving credits, which is not money.
+23. **No ability refunds a customer, or records or releases a payout (owner, 2026-12-23).** The site owner does those in the admin screens. Remove an existing one. Reading orders, balances and payout history stays allowed, and so does moving credits, which is not money. Automatic payouts are the same: an ability may read when and how they run, but the settings, import, reset and setup abilities refuse to change it, and the message names the admin screen.
+24. **A password that is a setting is a key.** A mailbox or SMTP password, like an API key, is in the settings abilities because the owner types it in the admin screen (rule 19): masked on read, `confirm: true` on change, and its server and user change only together with a new password. A member's login password is never taken or returned.
 17. **No PHP notices on any input.** Test with WP_DEBUG and WP_DEBUG_LOG on, and require an empty debug.log after the test run. Customizer choices can be arrays (image choices), not only strings.
 
 ## How WordPress defines it (reference, WP 7.2 core, MCP Adapter 0.7.4, AI plugin 1.6.0)

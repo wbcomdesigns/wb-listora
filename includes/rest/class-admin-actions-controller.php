@@ -618,7 +618,7 @@ class Admin_Actions_Controller {
 		$look     = array_filter( array_intersect_key( $request->get_params(), array_flip( array( 'icon', 'color', 'image' ) ) ), static fn( $value ) => null !== $value );
 		$fields   = array_filter( array_intersect_key( $request->get_params(), array_flip( array( 'name', 'slug', 'description', 'parent' ) ) ), static fn( $value ) => null !== $value );
 
-		if ( $id && ! get_term( $id, $taxonomy ) instanceof \WP_Term ) {
+		if ( null !== $request->get_param( 'id' ) && ! get_term( $id, $taxonomy ) instanceof \WP_Term ) {
 			return self::no_term();
 		}
 		$wrong = array_diff( array_keys( $look ), self::LOOK[ $kind ] ?? array() );
