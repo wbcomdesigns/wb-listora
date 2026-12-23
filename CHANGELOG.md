@@ -48,8 +48,13 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - Blocking or unblocking a member no longer saves the people another plugin hides as the member's own blocks.
 - Fix      - A map view across the 180 degree line (Fiji, for example) shows the listings on both sides.
 - Fix      - The app map no longer shows a false pin at 0,0 for listings without a location.
+- Fix      - Installing Free and Pro with WP-CLI, one after the other, no longer leaves Pro switched off.
 - Security - Photos members add to a listing no longer carry the place they were taken. The picture and its quality stay the same.
 - Security - On a private community, a guest can no longer learn a listing's name from its number, its photos or the start of its address.
+- Security - A guest can no longer get past a closed directory. Update soon if yours is closed.
+- Security - While the directory is closed, listings also leave the Yoast and Rank Math sitemaps.
+- Security - WordPress's own media routes no longer show photos of a review that is waiting or was refused.
+- Security - A member's notifications no longer show the new title of someone else's listing that is not public.
 - Dev      - Notification rows carry a stable `id`, and reviews a `review_id`. `wb_listora_notification_created` also fires for `review_reply`, carries `listing_id`, `object_type` and `url`, and writes its sentence as plain text in the member's language.
 - Dev      - App config carries `time` and, when the app is off, `disabled`. Config, listing types, search, listing detail and favorites answer 304 to `If-None-Match`.
 - Dev      - `/listings/{id}/reviews` and `/dashboard/reviews` send `photos`: a small and a large address and a description for each. In `/dashboard/reviews` it was the stored text of IDs before. New filter `wb_listora_review_photos`.

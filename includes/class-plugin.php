@@ -201,6 +201,47 @@ final class Plugin {
 	}
 
 	/**
+	 * Core's media routes never list review photos to someone who cannot moderate reviews: they would
+	 * show those of a review that is waiting or was refused. The reviews routes send the public ones.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param array<string, mixed> $args Attachment query args.
+	 * @return array<string, mixed>
+	 */
+	public function hide_review_photos( $args ) {
+		if ( current_user_can( 'moderate_listora_reviews' ) ) {
+			return $args;
+		}
+		$clause             = array(
+			'key'     => '_listora_review_photo',
+			'compare' => 'NOT EXISTS',
+		);
+		$args['meta_query'] = empty( $args['meta_query'] ) ? array( $clause ) : array( $args['meta_query'], $clause ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one indexed meta_key, attachments only.
+		return $args;
+	}
+
+	/**
+	 * The same for one photo by its number, except to the member who added it.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @param mixed            $result  Response so far.
+	 * @param \WP_REST_Request $request Request.
+	 * @param string           $route   Route pattern the request matched.
+	 * @return mixed
+	 */
+	public function hide_review_photo( $result, $request, $route ) {
+		$id = (int) $request['id'];
+		if ( null !== $result || 0 !== strpos( (string) $route, '/wp/v2/media/' ) || ! get_post_meta( $id, '_listora_review_photo', true )
+			|| current_user_can( 'moderate_listora_reviews' ) || ( is_user_logged_in() && (int) get_post_field( 'post_author', $id ) === get_current_user_id() ) ) {
+			return $result;
+		}
+		// Core's own answer for a number that does not exist.
+		return new \WP_Error( 'rest_post_invalid_id', __( 'Invalid post ID.', 'default' ), array( 'status' => 404 ) ); // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- core's sentence.
+	}
+
+	/**
 	 * Same rule for the Media Library list screen (upload.php), where
 	 * `?listora_member_media=1` lists only members' photos.
 	 *
@@ -295,6 +336,8 @@ final class Plugin {
 		add_filter( 'ajax_query_attachments_args', array( $this, 'restrict_media_to_own_uploads' ) );
 		add_filter( 'ajax_query_attachments_args', array( $this, 'hide_member_media' ) );
 		add_filter( 'rest_attachment_query', array( $this, 'hide_member_media' ) );
+		add_filter( 'rest_attachment_query', array( $this, 'hide_review_photos' ), 20 );
+		add_filter( 'rest_dispatch_request', array( $this, 'hide_review_photo' ), 10, 3 );
 		add_action( 'pre_get_posts', array( $this, 'hide_member_media_in_library' ) );
 		add_filter( 'views_upload', array( $this, 'member_media_view' ) );
 

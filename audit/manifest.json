@@ -4175,7 +4175,7 @@
         "mixed($message) $message",
         "mixed"
       ],
-      "where": "includes/class-plugin.php:1241",
+      "where": "includes/class-plugin.php:1284",
       "purpose": "Listing expiration handling",
       "consumed_by": []
     },
@@ -4494,7 +4494,7 @@
       "name": "wb_listora_late_print_script_modules",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/class-plugin.php:924",
+      "where": "includes/class-plugin.php:967",
       "purpose": "Opt out of the late script-module print workaround.",
       "consumed_by": []
     },
@@ -5803,7 +5803,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/class-plugin.php:795",
+      "where": "includes/class-plugin.php:838",
       "purpose": "REST API functionality",
       "consumed_by": [
         {
@@ -5909,7 +5909,7 @@
         "mixed($listing) $listing",
         "WP_Post|int $post"
       ],
-      "where": "includes/rest/class-search-controller.php:703",
+      "where": "includes/rest/class-search-controller.php:706",
       "purpose": "Adds to one listing row of /search and, since 2.2.0, of /favorites and /listings/{id}/related (wb_listora_add_listing_status() in includes/class-template-helpers.php)",
       "consumed_by": [
         {
@@ -7574,7 +7574,7 @@
       "args_signature": [
         "string $message"
       ],
-      "where": "includes/core/class-content-wall.php:79",
+      "where": "includes/core/class-content-wall.php:86",
       "purpose": "What a visitor reads when the directory is not shown to them.",
       "consumed_by": [
         "WB Listora Pro Coming_Soon"
@@ -7587,7 +7587,7 @@
       "args_signature": [
         "string $url"
       ],
-      "where": "includes/core/class-content-wall.php:97",
+      "where": "includes/core/class-content-wall.php:104",
       "purpose": "The page where a signed-in member the site refused can clear it themselves (confirm an email). Empty: they read the refusal.",
       "consumed_by": [
         "BuddyNext Core\\PrivateCommunity"
@@ -7601,7 +7601,7 @@
         "string[] $open",
         "string $route"
       ],
-      "where": "includes/core/class-content-wall.php:350",
+      "where": "includes/core/class-content-wall.php:357",
       "purpose": "REST route prefixes that stay open behind the login wall.",
       "consumed_by": [
         "WB Listora Pro Coming_Soon"
@@ -7614,7 +7614,7 @@
       "args_signature": [
         "bool $hide"
       ],
-      "where": "includes/core/class-content-wall.php:249",
+      "where": "includes/core/class-content-wall.php:256",
       "purpose": "Whether site search hides listings from a visitor behind the wall.",
       "consumed_by": [
         "WB Listora Pro Coming_Soon"
@@ -7784,7 +7784,7 @@
       "args_signature": [
         "bool $hide"
       ],
-      "where": "includes/class-plugin.php:231",
+      "where": "includes/class-plugin.php:272",
       "purpose": "Whether the Media Library leaves out photos added by members. Default true.",
       "consumed_by": []
     },
@@ -9235,6 +9235,12 @@
       "entry": "wb_listora_field_filter_param( $field_key ), wb_listora_field_filter_params( $field_filters )",
       "purpose": "2.1.4: the one search-URL name for each field filter, so links, the filter panel and Pro infinite scroll read and write the same param.",
       "consumers": "listing-search, listing-grid, Pro Infinite_Scroll"
+    },
+    {
+      "class": "(global) wb_listora_clean_photo()",
+      "entry": "wb_listora_clean_photo( $path )",
+      "purpose": "2.2.0: takes hidden data, such as the place, out of an uploaded photo's temporary file. Every member upload goes through it before WordPress stores the photo.",
+      "consumers": "Pro Photo_Reviews (Free's /media calls Photo_Cleaner::clean() itself)"
     },
     {
       "class": "(global) 2.1.4 plural helpers",

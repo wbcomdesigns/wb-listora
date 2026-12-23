@@ -307,14 +307,52 @@ class ContentWallTest extends WP_UnitTestCase {
 		$this->assertStringStartsWith( 'to ' . wp_login_url(), $to );
 		$this->assertStringNotContainsString( 'secret-new-name', $to );
 		$this->assertSame( 'none', $this->core_redirect( home_url( '/?name=harbour-cafe' ) ) );
+		$plain = home_url( '/?listora_listing=secret-new-name' );
+		$this->assertFalse( \WBListora\Core\Content_Wall::guard_canonical( $plain ), 'Plain permalinks.' );
+		$this->assertSame( home_url( '/?p=0' ), \WBListora\Core\Content_Wall::guard_canonical( home_url( '/?p=0' ) ) );
 	}
 
 	public function test_an_emailed_confirmation_link_still_works() {
+		// Both are answered before any wall: this one, and Pro's at 1.
+		$this->assertSame( 0, has_action( 'template_redirect', array( \WBListora\Auth\Email_Change::class, 'maybe_confirm' ) ) );
+		$first = array();
+		foreach ( $GLOBALS['wp_filter']['template_redirect']->callbacks[0] ?? array() as $callback ) {
+			$first[] = is_array( $callback['function'] ) ? $callback['function'][1] : '';
+		}
+		$this->assertContains( 'handle_verify_url', $first );
+	}
+
+	public function test_a_made_up_confirmation_link_opens_nothing() {
 		$this->close();
-		$_GET['listora-verify'] = 'token';
-		$result                 = $this->page( add_query_arg( 'listora-verify', 'token', get_permalink( $this->listing ) ) );
-		unset( $_GET['listora-verify'] );
-		$this->assertSame( 'open', $result );
+		foreach ( array( 'listora-verify', 'listora-confirm-email' ) as $word ) {
+			$_GET[ $word ] = '1';
+			$result        = $this->page( add_query_arg( $word, '1', get_permalink( $this->listing ) ) );
+			$feed          = $this->page( home_url( "/?feed=rss2&post_type=listora_listing&$word=1" ) );
+			unset( $_GET[ $word ] );
+			$this->assertStringStartsWith( 'to ' . wp_login_url(), $result, $word );
+			$this->assertSame( 'status 401', $feed, $word );
+		}
+	}
+
+	public function test_a_photos_own_address_and_seo_plugins_stay_closed() {
+		$photo = self::factory()->attachment->create( array( 'post_parent' => $this->listing, 'post_name' => 'quay-view' ) );
+		$ask   = static fn( string $hook, string $type ): bool => (bool) apply_filters( $hook, false, $type );
+		$this->assertFalse( $ask( 'wpseo_sitemap_exclude_post_type', 'listora_listing' ) );
+
+		$this->close();
+		$this->assertStringStartsWith( 'to ' . wp_login_url(), $this->page( home_url( '/?attachment=quay-view' ) ), "photo $photo" );
+		foreach ( array( 'wpseo_sitemap_exclude_', 'rank_math/sitemap/exclude_' ) as $hook ) {
+			$this->assertTrue( $ask( $hook . 'post_type', 'listora_listing' ) );
+			$this->assertTrue( $ask( $hook . 'taxonomy', 'listora_listing_cat' ) );
+			$this->assertFalse( $ask( $hook . 'post_type', 'post' ) );
+		}
+		$this->assertFalse( apply_filters( 'rank_math/sitemap/enable_caching', true ) );
+
+		$head = new WP_REST_Request( 'GET', '/yoast/v1/get_head' );
+		$head->set_param( 'url', home_url( '/?p=' . $this->listing ) );
+		$this->assertWPError( \WBListora\Core\Content_Wall::guard_rest( null, $head, '/yoast/v1/get_head' ) );
+		$head->set_param( 'url', home_url( '/?p=' . self::factory()->post->create() ) );
+		$this->assertNull( \WBListora\Core\Content_Wall::guard_rest( null, $head, '/yoast/v1/get_head' ) );
 	}
 
 	public function test_blocks_search_previews_sitemaps_and_activity() {

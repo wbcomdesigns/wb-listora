@@ -34,7 +34,7 @@ final class Content_Wall {
 	 * @return void
 	 */
 	public static function init(): void {
-		// After Pro's own screens (1), before its landing pages (5) and redirect_canonical() (10).
+		// After the emailed links (0) and Pro's own screens (1), before its landing pages (5) and redirect_canonical() (10).
 		add_action( 'template_redirect', array( self::class, 'guard_page' ), 2 );
 		add_filter( 'redirect_canonical', array( self::class, 'guard_canonical' ) );
 		// Late: this names the types to search. A wall that runs after it and only expects "everything" (Career Board's) would
@@ -52,6 +52,13 @@ final class Content_Wall {
 		add_filter( 'oembed_request_post_id', array( self::class, 'guard_oembed' ) );
 		add_filter( 'wp_sitemaps_post_types', array( self::class, 'guard_sitemap' ) );
 		add_filter( 'wp_sitemaps_taxonomies', array( self::class, 'guard_sitemap' ) );
+		// Yoast and Rank Math ask the same question with the same arguments.
+		add_filter( 'wpseo_sitemap_exclude_post_type', array( self::class, 'guard_seo_sitemap' ), 10, 2 );
+		add_filter( 'wpseo_sitemap_exclude_taxonomy', array( self::class, 'guard_seo_sitemap' ), 10, 2 );
+		add_filter( 'rank_math/sitemap/exclude_post_type', array( self::class, 'guard_seo_sitemap' ), 10, 2 );
+		add_filter( 'rank_math/sitemap/exclude_taxonomy', array( self::class, 'guard_seo_sitemap' ), 10, 2 );
+		// Rank Math would go on serving the copy it stored while the directory was open.
+		add_filter( 'rank_math/sitemap/enable_caching', static fn( $enabled ) => $enabled && ! wb_listora_content_walled( 0 ) );
 		add_filter( 'bp_activity_get_where_conditions', array( self::class, 'guard_activity' ) );
 	}
 
@@ -113,11 +120,6 @@ final class Content_Wall {
 	 * @return void
 	 */
 	public static function guard_page(): void {
-		// Emailed links that carry their own token; each handler still checks it.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- presence check only.
-		if ( ! empty( $_GET['listora-verify'] ) || ! empty( $_GET['listora-confirm-email'] ) ) {
-			return;
-		}
 		// The page first: the answer can cost a membership check, and most pages are not ours.
 		if ( ! self::is_directory_page() || ! wb_listora_content_walled() ) {
 			return;
@@ -149,7 +151,7 @@ final class Content_Wall {
 	public static function is_directory_page(): bool {
 		// The query var also catches ?post_type[]=listora_listing, which WordPress renders as the blog home.
 		// WordPress answers ?p=<number> of a listing with "not found", then redirects to its address, which holds its name.
-		$is_directory = is_singular( self::POST_TYPES )
+		$is_directory = ( is_singular() && self::is_walled_post( (int) get_queried_object_id() ) )
 			|| self::is_walled_post( (int) max( get_query_var( 'p' ), get_query_var( 'page_id' ), get_query_var( 'attachment_id' ) ) )
 			|| array_intersect( array_merge( self::POST_TYPES, array( 'any' ) ), (array) get_query_var( 'post_type' ) )
 			|| is_tax( self::taxonomies() );
@@ -193,7 +195,12 @@ final class Content_Wall {
 	 * @return string|false
 	 */
 	public static function guard_canonical( $url ) {
-		return $url && wb_listora_content_walled() && self::is_walled_post( url_to_postid( $url ) ) ? false : $url;
+		if ( ! $url || ! wb_listora_content_walled() ) {
+			return $url;
+		}
+		// With plain permalinks the address is ?listora_listing=<name>, which url_to_postid() does not read.
+		wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+		return array_intersect_key( $query, array_flip( self::POST_TYPES ) ) || self::is_walled_post( url_to_postid( $url ) ) ? false : $url;
 	}
 
 	/**
@@ -399,7 +406,9 @@ final class Content_Wall {
 	 */
 	public static function guard_rest( $result, $request, $route ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassBeforeLastUsed, Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- filter signature.
 		$covered = self::covers( (string) $route )
-			|| ( 0 === strpos( (string) $route, '/wp/v2/media/' ) && self::is_walled_post( (int) $request['id'] ) );
+			|| ( 0 === strpos( (string) $route, '/wp/v2/media/' ) && self::is_walled_post( (int) $request['id'] ) )
+			// The page head an SEO plugin gives for an address: a listing's title, description and photo.
+			|| ( in_array( $route, array( '/yoast/v1/get_head', '/rankmath/v1/getHead' ), true ) && self::is_walled_post( url_to_postid( (string) $request['url'] ) ) );
 		if ( null !== $result || ! $covered || ! wb_listora_content_walled() ) {
 			return $result;
 		}
@@ -471,6 +480,17 @@ final class Content_Wall {
 		return wb_listora_content_walled()
 			? array_diff_key( $types, array_flip( self::POST_TYPES ), array_flip( self::taxonomies() ) )
 			: $types;
+	}
+
+	/**
+	 * The same for an SEO plugin's sitemap. Judged as a guest: one file serves everybody.
+	 *
+	 * @param bool   $exclude Whether it is left out already.
+	 * @param string $name    Post type or taxonomy.
+	 * @return bool
+	 */
+	public static function guard_seo_sitemap( $exclude, $name ) {
+		return $exclude || ( in_array( $name, array_merge( self::POST_TYPES, self::taxonomies() ), true ) && wb_listora_content_walled( 0 ) );
 	}
 
 	/**

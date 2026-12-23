@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T04:00:52+00:00\n"
+"POT-Creation-Date: 2026-12-23T04:35:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -3885,7 +3885,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1553
 #: includes/core/class-listing-type-defaults.php:1753
 #: includes/import-export/class-csv-importer.php:62
-#: includes/rest/class-search-controller.php:857
+#: includes/rest/class-search-controller.php:860
 #: templates/blocks/listing-detail/sidebar.php:112
 #: templates/blocks/listing-search/search-bar.php:95
 #: assets/js/admin/type-editor.js:141
@@ -5105,7 +5105,7 @@ msgstr ""
 #: includes/admin/class-services-metabox.php:252
 #: includes/admin/class-services-metabox.php:329
 #: includes/import-export/class-csv-importer.php:60
-#: includes/rest/class-search-controller.php:856
+#: includes/rest/class-search-controller.php:859
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
 #: assets/js/admin/type-editor.js:564
@@ -8129,15 +8129,15 @@ msgstr ""
 msgid "Add listings to the XML sitemap so search engines can discover them."
 msgstr ""
 
-#: includes/class-plugin.php:265
+#: includes/class-plugin.php:306
 msgid "Listing member media"
 msgstr ""
 
-#: includes/class-plugin.php:1233
+#: includes/class-plugin.php:1276
 msgid "This listing has expired and may no longer be accurate. Please contact the listing owner for current information."
 msgstr ""
 
-#: includes/class-plugin.php:1312
+#: includes/class-plugin.php:1355
 msgid "Listora Full Width"
 msgstr ""
 
@@ -8880,15 +8880,15 @@ msgstr ""
 msgid "Failed to delete claim."
 msgstr ""
 
-#: includes/core/class-content-wall.php:65
+#: includes/core/class-content-wall.php:72
 msgid "This directory is for members. Sign in to see it."
 msgstr ""
 
-#: includes/core/class-content-wall.php:67
+#: includes/core/class-content-wall.php:74
 msgid "Finish setting up your account to see this directory."
 msgstr ""
 
-#: includes/core/class-content-wall.php:69
+#: includes/core/class-content-wall.php:76
 msgid "Your account does not have access to this directory. Contact the site owner if you think this is a mistake."
 msgstr ""
 
@@ -13026,7 +13026,7 @@ msgstr ""
 msgid "Your listing \"%s\" has expired"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:1057
+#: includes/rest/class-dashboard-controller.php:1059
 msgid "Notifications marked as read."
 msgstr ""
 
@@ -13471,7 +13471,7 @@ msgid "The bounds parameter needs all four corners. Missing: %s"
 msgstr ""
 
 #. translators: %s: parameter name
-#: includes/rest/class-search-controller.php:778
+#: includes/rest/class-search-controller.php:781
 #, php-format
 msgid "The %s parameter must be a valid date in Y-m-d format."
 msgstr ""

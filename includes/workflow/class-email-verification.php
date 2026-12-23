@@ -72,7 +72,7 @@ class Email_Verification {
 	 * the daily cleanup handler. The job itself is in Cron_Scheduler::jobs().
 	 */
 	public function __construct() {
-		add_action( 'template_redirect', array( $this, 'handle_verify_url' ), 1 );
+		add_action( 'template_redirect', array( $this, 'handle_verify_url' ), 0 ); // Before the login walls (1 and 2): the token is the credential.
 		add_action( self::CRON_HOOK, array( $this, 'cleanup_unverified_listings' ) );
 	}
 

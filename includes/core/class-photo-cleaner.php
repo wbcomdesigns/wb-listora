@@ -261,13 +261,17 @@ final class Photo_Cleaner {
 		if ( false !== $xmp && preg_match( '/GPS|Location|City/', substr( $bytes, $xmp ) ) ) {
 			return true;
 		}
-		preg_match_all( '/II\x2A\0|MM\0\x2A/', $bytes, $found, PREG_OFFSET_CAPTURE );
-		foreach ( $found[0] as $match ) {
-			if ( null !== self::tag( substr( $bytes, $match[1], 65536 ), 0x8825 ) ) {
+		$at = 0;
+		for ( $i = 0; $i < 50; $i++ ) {
+			if ( ! preg_match( '/II\x2A\0|MM\0\x2A/', $bytes, $found, PREG_OFFSET_CAPTURE, $at ) ) {
+				return false;
+			}
+			if ( null !== self::tag( substr( $bytes, $found[0][1], 65536 ), 0x8825 ) ) {
 				return true;
 			}
+			$at = $found[0][1] + 4;
 		}
-		return false;
+		return true; // No photo holds this many: a file made to keep the server busy.
 	}
 
 	/**

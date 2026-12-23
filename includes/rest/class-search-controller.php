@@ -681,7 +681,10 @@ class Search_Controller extends WP_REST_Controller {
 			 * Cast to float: MySQL returns DECIMAL as a string, and a client
 			 * should not have to coerce a coordinate before using it.
 			 */
-			$listing['geo'] = isset( $geo_map[ $post->ID ] )
+			// A hidden address closes here at once, before the background rebuild (as in /detail).
+			$address_hidden = ! \WBListora\Core\Meta_Handler::visible_address( (int) $post->ID, 'rest' )
+				&& array_filter( (array) \WBListora\Core\Meta_Handler::get_value( $post->ID, 'address', array() ) );
+			$listing['geo'] = isset( $geo_map[ $post->ID ] ) && ! $address_hidden
 				? array(
 					'lat' => (float) $geo_map[ $post->ID ]['lat'],
 					'lng' => (float) $geo_map[ $post->ID ]['lng'],

@@ -243,6 +243,10 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'review_reply-' . $review ), array_column( $feed['notifications'], 'id' ) );
 		$this->assertSame( 1, $feed['unread_count'] );
 		$this->assertNotContains( 'review_reply', array_column( $this->feed( $this->owner )['notifications'], 'type' ) );
+
+		wp_update_post( array( 'ID' => $listing, 'post_status' => 'draft', 'post_title' => 'Unannounced name' ) );
+		$this->assertStringNotContainsString( 'Unannounced name', wp_json_encode( $this->feed( $this->guest ) ) );
+		$this->assertStringContainsString( 'Unannounced name', wp_json_encode( $this->feed( $this->owner ) ) );
 	}
 
 	public function test_one_email_choice_leaves_the_others() {

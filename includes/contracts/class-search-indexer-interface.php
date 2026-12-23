@@ -35,4 +35,14 @@ interface Search_Indexer_Interface {
 	 * @return void
 	 */
 	public function remove_from_index( $post_id );
+
+	/**
+	 * Start a background rebuild of every listing, when what the index holds
+	 * changes for listings nobody edited.
+	 *
+	 * @since 2.2.0
+	 *
+	 * @return void
+	 */
+	public static function schedule_full_reindex(): void;
 }

@@ -19,6 +19,9 @@ class ListQueriesTest extends WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 		do_action( 'rest_api_init' );
+		// A test that alters a table commits what came before it, so an earlier run can leave rows here.
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->prefix}" . WB_LISTORA_TABLE_PREFIX . 'search_index' );
 		$term       = static fn( $taxonomy, $name ) => self::factory()->term->create( array( 'taxonomy' => $taxonomy, 'name' => $name ) );
 		$this->cats = array( $term( 'listora_listing_cat', 'Zoo' ), $term( 'listora_listing_cat', 'Art' ), $term( 'listora_listing_cat', 'Music' ) );
 		$tags       = array( $term( 'listora_listing_tag', 'late' ), $term( 'listora_listing_tag', 'early' ) );

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T04:00:52+00:00\n"
+"POT-Creation-Date: 2026-12-23T04:35:16+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4384,7 +4384,7 @@ msgstr "Изображение"
 #: includes/core/class-listing-type-defaults.php:1553
 #: includes/core/class-listing-type-defaults.php:1753
 #: includes/import-export/class-csv-importer.php:62
-#: includes/rest/class-search-controller.php:857
+#: includes/rest/class-search-controller.php:860
 #: templates/blocks/listing-detail/sidebar.php:112
 #: templates/blocks/listing-search/search-bar.php:95
 #: assets/js/admin/type-editor.js:141
@@ -5947,7 +5947,7 @@ msgstr "Длительность (мин)"
 #: includes/admin/class-services-metabox.php:252
 #: includes/admin/class-services-metabox.php:329
 #: includes/import-export/class-csv-importer.php:60
-#: includes/rest/class-search-controller.php:856
+#: includes/rest/class-search-controller.php:859
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
 #: assets/js/admin/type-editor.js:564 src/blocks/listing-card/index.js:77
@@ -9426,11 +9426,11 @@ msgstr ""
 "Добавлять объявления в XML-карту сайта, чтобы поисковые системы могли их "
 "находить."
 
-#: includes/class-plugin.php:265
+#: includes/class-plugin.php:306
 msgid "Listing member media"
 msgstr "Медиафайлы участников объявлений"
 
-#: includes/class-plugin.php:1233
+#: includes/class-plugin.php:1276
 msgid ""
 "This listing has expired and may no longer be accurate. Please contact the "
 "listing owner for current information."
@@ -9438,7 +9438,7 @@ msgstr ""
 "Срок действия этого объявления истёк, и информация может быть неактуальной. "
 "Свяжитесь с владельцем объявления, чтобы получить актуальные сведения."
 
-#: includes/class-plugin.php:1312
+#: includes/class-plugin.php:1355
 msgid "Listora Full Width"
 msgstr "Listora во всю ширину"
 
@@ -10250,15 +10250,15 @@ msgstr "Заявка не найдена."
 msgid "Failed to delete claim."
 msgstr "Не удалось удалить заявку."
 
-#: includes/core/class-content-wall.php:65
+#: includes/core/class-content-wall.php:72
 msgid "This directory is for members. Sign in to see it."
 msgstr "Этот каталог доступен только участникам. Войдите, чтобы его увидеть."
 
-#: includes/core/class-content-wall.php:67
+#: includes/core/class-content-wall.php:74
 msgid "Finish setting up your account to see this directory."
 msgstr "Завершите настройку учётной записи, чтобы увидеть этот каталог."
 
-#: includes/core/class-content-wall.php:69
+#: includes/core/class-content-wall.php:76
 msgid ""
 "Your account does not have access to this directory. Contact the site owner "
 "if you think this is a mistake."
@@ -14556,7 +14556,7 @@ msgstr "Ваше объявление \"%s\" отклонено"
 msgid "Your listing \"%s\" has expired"
 msgstr "Срок действия вашего объявления \"%s\" истёк"
 
-#: includes/rest/class-dashboard-controller.php:1057
+#: includes/rest/class-dashboard-controller.php:1059
 msgid "Notifications marked as read."
 msgstr "Уведомления отмечены как прочитанные."
 
@@ -15061,7 +15061,7 @@ msgstr "Дата окончания произвольного диапазон�
 msgid "The bounds parameter needs all four corners. Missing: %s"
 msgstr "Параметр bounds требует все четыре угла. Отсутствуют: %s"
 
-#: includes/rest/class-search-controller.php:778
+#: includes/rest/class-search-controller.php:781
 #. translators: %s: parameter name
 #, php-format
 msgid "The %s parameter must be a valid date in Y-m-d format."

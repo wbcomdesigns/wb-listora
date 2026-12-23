@@ -152,6 +152,7 @@ class HiddenAddressTest extends WP_UnitTestCase {
 		$this->save_type( false );
 		// The detail route closes at once, before the rebuild.
 		$this->assertNull( $this->get( "/listings/{$this->id}/detail" )['geo']['lat'] );
+		$this->assertStringNotContainsString( '40.74', wp_json_encode( $this->get( '/search', array( 'type' => self::TYPE ) ) ) );
 
 		// An admin's rebuild must not put it back: editors see every field.
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );

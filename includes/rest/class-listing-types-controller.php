@@ -729,7 +729,7 @@ class Listing_Types_Controller extends WP_REST_Controller {
 			'moderation'         => array(
 				'type'              => 'string',
 				'default'           => 'global',
-				'enum'              => array( 'manual', 'auto', 'none' ),
+				'enum'              => array( 'global', 'manual', 'auto', 'none' ),
 				'sanitize_callback' => 'sanitize_text_field',
 			),
 			'expiration_days'    => array(

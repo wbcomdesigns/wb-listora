@@ -1011,11 +1011,13 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$notifications = array();
 		foreach ( $rows as $row ) {
 			$listing = get_post( (int) $row['listing_id'] );
-			$item    = array(
+			// Another member's listing that is no longer public keeps its present title to itself.
+			$title = $listing && ( (int) $listing->post_author === $user_id || is_post_publicly_viewable( $listing ) ) ? $listing->post_title : '';
+			$item  = array(
 				// Stable per event: the same row keeps its id between requests.
 				'id'         => $row['type'] . '-' . $row['object_id'],
 				'type'       => $row['type'],
-				'message'    => $this->notification_message( $row['type'], $listing ? $listing->post_title : '', (int) $row['rating'] ),
+				'message'    => $this->notification_message( $row['type'], $title, (int) $row['rating'] ),
 				'listing_id' => (int) $row['listing_id'],
 				'date'       => $row['event_at'],
 				'read'       => $row['event_at'] <= $read_at,

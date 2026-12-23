@@ -84,8 +84,8 @@
   },
   "generated": {
     "at": "2026-12-23",
-    "from": "gate D reconciliation 1.9.0",
-    "branch": "1.9.0",
+    "from": "release gate D reconciliation 2.2.0",
+    "branch": "2.2.0",
     "schema_version": "v2.1",
     "summary_size_budget_bytes": 3072,
     "previous_at": "2026-09-30T00:00:00Z"

@@ -98,6 +98,31 @@ class MemberMediaTest extends WP_UnitTestCase {
 		remove_filter( 'wb_listora_hide_member_media', '__return_false' );
 	}
 
+	public function test_core_media_routes_do_not_show_review_photos() {
+		$member  = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish' ) );
+		$photo   = $this->attachment( $member, $listing );
+		$other   = $this->attachment( $member, $listing );
+		update_post_meta( $photo, '_listora_review_photo', 5 );
+		$list = static function () use ( $listing ): array {
+			$request = new WP_REST_Request( 'GET', '/wp/v2/media' );
+			$request->set_param( 'parent', array( $listing ) );
+			return wp_list_pluck( rest_do_request( $request )->get_data(), 'id' );
+		};
+		$one  = static fn( int $id ): int => rest_do_request( new WP_REST_Request( 'GET', "/wp/v2/media/$id" ) )->get_status();
+
+		foreach ( array( 0, self::factory()->user->create( array( 'role' => 'subscriber' ) ) ) as $user ) {
+			wp_set_current_user( $user );
+			$this->assertSame( array( $other ), $list() );
+			$this->assertSame( 404, $one( $photo ) );
+			$this->assertSame( 200, $one( $other ) );
+		}
+		wp_set_current_user( $member );
+		$this->assertSame( 200, $one( $photo ), 'Their own photo.' );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertContains( $photo, $list() );
+	}
+
 	public function test_media_library_view_lists_only_member_photos() {
 		global $pagenow;
 		$member = self::factory()->user->create( array( 'role' => 'subscriber' ) );

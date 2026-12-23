@@ -178,6 +178,13 @@ class PhotoCleanerTest extends WP_UnitTestCase {
 		$this->assertWPError( Photo_Cleaner::clean( '' ) );
 	}
 
+	public function test_a_file_made_to_keep_the_server_busy_is_refused_quickly() {
+		$path  = $this->file( str_repeat( "II*\0\x08\0\0\0", 250000 ), 'jpg' ); // 2 MB; took minutes.
+		$start = microtime( true );
+		$this->assertWPError( Photo_Cleaner::clean( $path ) );
+		$this->assertLessThan( 5, microtime( true ) - $start );
+	}
+
 	public function test_the_upload_route_cleans_before_wordpress_stores() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		list( $bytes ) = $this->photos()['JPEG, EXIF'];

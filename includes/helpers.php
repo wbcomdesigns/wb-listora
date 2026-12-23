@@ -1337,5 +1337,18 @@ function wb_listora_js_plural( array $nooped ): array {
 	return array_values( $forms );
 }
 
+/**
+ * Take the hidden data, such as the place, out of an uploaded photo, in place.
+ * Call it on the temporary file, before WordPress stores it.
+ *
+ * @since 2.2.0
+ *
+ * @param string $path Absolute path.
+ * @return true|WP_Error An error means the photo must not be stored.
+ */
+function wb_listora_clean_photo( string $path ) {
+	return \WBListora\Core\Photo_Cleaner::clean( $path );
+}
+
 // Request, query and listing helpers live beside this file.
 require_once __DIR__ . '/query-helpers.php';
