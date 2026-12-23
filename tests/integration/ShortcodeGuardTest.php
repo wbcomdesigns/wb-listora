@@ -63,6 +63,13 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<!--\/?[0-9a-f]{32}-->/', $html );
 	}
 
+	public function test_pro_blocks_are_covered() {
+		register_block_type( 'listora-pro/lt-probe', array( 'render_callback' => static fn() => 'T [lt_probe]' ) );
+		$html = apply_filters( 'the_content', '<!-- wp:listora-pro/lt-probe /-->' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		unregister_block_type( 'listora-pro/lt-probe' );
+		$this->assertStringNotContainsString( 'RAN', $html );
+	}
+
 	public function test_a_second_shortcode_pass_runs_nothing() {
 		$listing = $this->listing( $this->member );
 		$block   = '<!-- wp:listora/listing-card {"listingId":' . $listing->ID . '} /-->';
@@ -74,6 +81,43 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$html = do_shortcode( do_shortcode( '[listora_lt_own]' ) );
 		remove_shortcode( 'listora_lt_own' );
 		$this->assertSame( '<b>&#091;lt_probe]</b><script>a[0]</script>', $html );
+	}
+
+	public function test_blocks_in_member_text_never_run() {
+		register_block_type( 'lt/probe', array( 'render_callback' => static fn() => 'BLOCKRAN' ) );
+		$texts = array(
+			'plain'  => 'Text <!-- wp:lt/probe /--> end',
+			'nested' => 'Text <!--<!-- wp:lt/probe /--> wp:lt/probe /--> end',
+			'pair'   => 'Text <!-- wp:shortcode -->[lt_probe]<!-- /wp:shortcode --> end',
+			'more'   => 'Text <!--more--> [lt_probe] <!-- wp:lt/probe /--> end',
+			'trim'   => 'Text [lt_pro[lt_probe]be] <!--<!-- wp:lt/probe /--> wp:lt/probe /--> end',
+		);
+		$ran = array();
+		foreach ( $texts as $name => $text ) {
+			$post            = $this->listing( $this->member, $text );
+			$GLOBALS['post'] = $post;
+			setup_postdata( $post );
+			$html = array(
+				'page'    => Shortcode_Guard::content( $post ),
+				'loop'    => apply_filters( 'the_content', get_the_content() ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+				'excerpt' => get_the_excerpt( $post ),
+				'import'  => apply_filters( 'the_content', wb_listora_clean_outside_html( $text ) ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+			);
+			wp_set_current_user( $this->admin );
+			wp_update_post( array( 'ID' => $post->ID, 'post_author' => $this->admin ) );
+			$html['claimed'] = Shortcode_Guard::content( get_post( $post->ID ) );
+			foreach ( $html as $where => $out ) {
+				if ( str_contains( $out, 'RAN' ) ) {
+					$ran[] = "$name/$where";
+				}
+			}
+			$this->assertStringContainsString( 'end', $html['page'] );
+		}
+		$trusted = Shortcode_Guard::content( $this->listing( $this->admin, $texts['plain'] ) );
+		unregister_block_type( 'lt/probe' );
+		wp_reset_postdata();
+		$this->assertSame( array(), $ran );
+		$this->assertStringContainsString( 'BLOCKRAN', $trusted );
 	}
 
 	public function test_text_that_changes_hands_cannot_run() {
@@ -109,9 +153,9 @@ class ShortcodeGuardTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Text [lt_probe] end', $this->shown( $post ) );
 	}
 
-	public function test_encode_keeps_block_data_and_imports_are_not_trusted() {
+	public function test_encode_removes_blocks_and_imports_are_not_trusted() {
 		$block = '<!-- wp:gallery {"ids":[1,2],"caption":"[lt_probe]"} -->[lt_probe]<!-- /wp:gallery -->';
-		$this->assertSame( '<!-- wp:gallery {"ids":[1,2],"caption":"&#091;lt_probe]"} -->&#091;lt_probe]<!-- /wp:gallery -->', Shortcode_Guard::encode( $block ) );
+		$this->assertSame( '&#091;lt_probe]', Shortcode_Guard::encode( $block ) );
 		$this->assertSame( 'a &#091;lt_probe]', wb_listora_clean_outside_html( 'a [lt_probe]' ) );
 	}
 }
