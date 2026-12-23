@@ -135,6 +135,10 @@ class Abilities {
 			'update-settings'         => array( 'PUT', '/manage/settings', __( 'Change settings by id. All are saved or none. Answers with the old and new values; dry_run only shows them.', 'wb-listora' ), __( 'Update settings', 'wb-listora' ), false, false, true, false, 'dry_run:b changed:o' ),
 			'get-setup-state'         => array( 'GET', '/manage/setup', __( 'See which setup steps are done, which are not and where to do them. can_fix lists what run-setup would add.', 'wb-listora' ), __( 'Get setup state', 'wb-listora' ), true, false, true, false, 'complete:b steps:l can_fix:l' ),
 			'run-setup'               => array( 'POST', '/manage/setup', __( 'Add missing pages, role permissions and standard settings. Never changes what the owner chose or deleted. dry_run only lists it.', 'wb-listora' ), __( 'Run setup', 'wb-listora' ), false, false, true, false, 'dry_run:b changed:l complete:b steps:l can_fix:l' ),
+			'describe'                => array( 'GET', '/manage/describe', __( 'What this plugin is, what visitors can do with it, its settings sections and the demo content it can add.', 'wb-listora' ), __( 'Describe Listora', 'wb-listora' ), true, false, true, false, 'name:s summary:s version:s pro:o does:l demo_kinds:l settings_sections:l needs:l setup_complete:b' ),
+			'get-demo-state'          => array( 'GET', '/manage/demo', __( 'See whether the site has demo content, and how much.', 'wb-listora' ), __( 'Get demo state', 'wb-listora' ), true, false, true, false, 'present:b counts:o build_id:s?' ),
+			'seed-demo'               => array( 'POST', '/manage/demo', __( 'Add sample listings with photos and reviews, a few per call. Call again with next_step until it is null. Sends no mail. dry_run only shows the plan.', 'wb-listora' ), __( 'Add demo content', 'wb-listora' ), false, false, true, false, 'created:o counts:o next_step:s? notes:l' ),
+			'remove-demo'             => array( 'DELETE', '/manage/demo', __( 'Remove the demo content for good. Listings the owner made stay.', 'wb-listora' ), __( 'Remove demo content', 'wb-listora' ), false, true, true, false, 'removed:o present:b counts:o build_id:s?' ),
 			'get-notification-log'    => array( 'GET', '/settings/notifications/log', __( 'See which emails were sent or failed.', 'wb-listora' ), __( 'Get notification log', 'wb-listora' ), true, false, true, false, 'enabled:b retention_days:i entries:l total:i page:i per_page:i pages:i' ),
 			'preview-notification'    => array( 'GET', '/settings/notifications/preview', __( 'Preview a notification email.', 'wb-listora' ), __( 'Preview notification', 'wb-listora' ), true, false, true, false, 'subject:s body:s' ),
 			'send-test-notification'  => array( 'POST', '/settings/notifications/test', __( 'Send a test notification email.', 'wb-listora' ), __( 'Send test notification', 'wb-listora' ), false, false, false, true, 'sent:b error:s subject:s recipient:s' ),
@@ -413,7 +417,9 @@ class Abilities {
 	 * @return \WP_REST_Request
 	 */
 	private static function request( string $method, string $route, array $input ): \WP_REST_Request {
-		unset( $input['confirm'] );
+		if ( '/manage/demo' !== $route ) {
+			unset( $input['confirm'] ); // Only this route asks for it itself.
+		}
 		$url_params = array();
 		$path       = preg_replace_callback(
 			'/\{(\w+)\}/',

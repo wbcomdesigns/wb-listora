@@ -58,6 +58,10 @@ class Suite_Notifications {
 			return;
 		}
 
+		if ( get_post_meta( $post->ID, '_listora_demo_content', true ) ) {
+			return; // Sample content is no news to anyone.
+		}
+
 		$recipient = (int) $post->post_author;
 		$title     = $post->post_title;
 
