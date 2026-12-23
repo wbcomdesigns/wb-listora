@@ -1,6 +1,6 @@
 <?php
 /**
- * Text members type is printed as typed, never run as a shortcode.
+ * Text members type is printed as typed, never run as a shortcode or a block.
  *
  * @package WBListora
  */
@@ -17,16 +17,16 @@ defined( 'ABSPATH' ) || exit;
  * blocks and work as before. The blocks are marked first and cleaned later:
  * WordPress fills in Interactivity API data after the render_block filters.
  *
- * Descriptions go through the_content themselves. Shortcodes in them work when
- * the author may post unfiltered HTML, so text of anyone else must never be
- * stored under such an author with a live "[" (see on_save(), on_user_removed()
+ * Descriptions go through the_content themselves. Shortcodes and blocks in them
+ * work when the author may post unfiltered HTML, so text of anyone else must
+ * never be stored under such an author with a live one (see on_save(), on_user_removed()
  * and the importers).
  *
  * @since 2.2.1
  */
 final class Shortcode_Guard {
 
-	private const PREFIX  = 'listora/';
+	private const BLOCKS  = '~^listora(-pro)?/~';
 	private const FILTERS = array( 'the_content', 'widget_block_content' );
 	private const TYPES   = array( 'listora_listing', 'listora_need' );
 
@@ -84,7 +84,7 @@ final class Shortcode_Guard {
 	 * @return mixed
 	 */
 	public static function mark_block( $html, $block ) {
-		return is_string( $html ) && str_starts_with( (string) ( $block['blockName'] ?? '' ), self::PREFIX ) ? self::mark( $html ) : $html;
+		return is_string( $html ) && preg_match( self::BLOCKS, (string) ( $block['blockName'] ?? '' ) ) ? self::mark( $html ) : $html;
 	}
 
 	/**
@@ -157,24 +157,27 @@ final class Shortcode_Guard {
 	 */
 	public static function loop_content( $content ) {
 		$post = get_post();
-		return $post && in_array( $post->post_type, self::TYPES, true ) && $content === $post->post_content && ! self::trusted( (int) $post->post_author ) ? self::encode( $content ) : $content;
+		if ( ! is_string( $content ) || ! $post || ! in_array( $post->post_type, self::TYPES, true ) || self::trusted( (int) $post->post_author ) ) {
+			return $content;
+		}
+		// Only the post's own text, never a page builder's template around it. WordPress splits it at
+		// "more" and "nextpage", and trims it for an excerpt, so then it no longer equals the stored text.
+		$own = $content === $post->post_content || doing_filter( 'get_the_excerpt' ) || preg_match( '~<!--(?:more|nextpage)~', $post->post_content );
+		return $own ? self::encode( $content ) : $content;
 	}
 
 	/**
-	 * Text with "[" stored as "&#091;", so no shortcode in it can run.
+	 * Text in which nothing can run: block comments are removed and "[" is stored as "&#091;".
 	 *
-	 * In block comments only quoted text changes: "[" is also part of the block's data there.
+	 * Removing a comment can join the halves of another one around it, so any opener left is made text.
 	 *
 	 * @param string $html Text or HTML.
 	 * @return string
 	 */
 	public static function encode( string $html ): string {
-		$encoded = preg_replace_callback(
-			'~<!--.*?-->|\[~s',
-			static fn( $found ) => '[' === $found[0] ? '&#091;' : (string) preg_replace_callback( '~"(?:[^"\\\\]++|\\\\.)*+"~s', static fn( $text ) => str_replace( '[', '&#091;', $text[0] ), $found[0] ),
-			$html
-		);
-		return $encoded ?? str_replace( '[', '&#091;', $html );
+		$html = preg_replace( '~<!--\s*+/?wp:.*?-->~s', '', $html ) ?? str_replace( '<!--', '&lt;!--', $html );
+		$html = preg_replace( '~<!--(?=\s*+/?wp:)~', '&lt;!--', $html ) ?? str_replace( '<!--', '&lt;!--', $html );
+		return str_replace( '[', '&#091;', $html );
 	}
 
 	/**
@@ -187,7 +190,7 @@ final class Shortcode_Guard {
 	 * @return array<string, mixed>
 	 */
 	public static function on_save( $data, $postarr, $sent = array() ) {
-		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! str_contains( (string) $data['post_content'], '[' ) || ! self::trusted( (int) $data['post_author'] ) ) {
+		if ( ! in_array( $data['post_type'] ?? '', self::TYPES, true ) || ! preg_match( '~\[|<!--~', (string) $data['post_content'] ) || ! self::trusted( (int) $data['post_author'] ) ) {
 			return $data;
 		}
 		$content = (string) wp_unslash( $data['post_content'] );
@@ -213,8 +216,8 @@ final class Shortcode_Guard {
 			return;
 		}
 		global $wpdb;
-		$posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off, only this user's texts holding "[".
-			$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_author = %d AND post_type IN ( %s, %s ) AND post_content LIKE %s", (int) $user_id, self::TYPES[0], self::TYPES[1], '%[%' )
+		$posts = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off, only this user's texts holding "[" or a comment.
+			$wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_author = %d AND post_type IN ( %s, %s ) AND ( post_content LIKE %s OR post_content LIKE %s )", (int) $user_id, self::TYPES[0], self::TYPES[1], '%[%', '%<!--%' )
 		);
 		foreach ( $posts as $post ) {
 			$wpdb->update( $wpdb->posts, array( 'post_content' => self::encode( $post->post_content ) ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- like WordPress's own reassign, no save hooks.
