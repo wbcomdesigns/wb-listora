@@ -330,6 +330,20 @@ class Menu_Prompt {
 
 		check_admin_referer( 'wb_listora_add_pages_to_menu' );
 
+		$added = self::add_pages();
+
+		wp_safe_redirect( add_query_arg( 'listora_menu_items_added', $added, self::return_url() ) );
+		exit;
+	}
+
+	/**
+	 * Put the pages no menu has yet into the site menu. The screen and the API share it.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @return int Links added.
+	 */
+	public static function add_pages(): int {
 		$pages = self::unlinked_pages();
 		$added = 0;
 
@@ -366,8 +380,7 @@ class Menu_Prompt {
 			}
 		}
 
-		wp_safe_redirect( add_query_arg( 'listora_menu_items_added', $added, self::return_url() ) );
-		exit;
+		return $added;
 	}
 
 	/**

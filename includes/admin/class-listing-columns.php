@@ -819,6 +819,21 @@ class Listing_Columns {
 			wp_die( esc_html__( 'Permission denied.', 'wb-listora' ) );
 		}
 
+		self::mark_verified( $post_id );
+
+		wp_safe_redirect( add_query_arg( array( 'listora_verified' => 1 ), admin_url( 'edit.php?post_type=listora_listing' ) ) );
+		exit;
+	}
+
+	/**
+	 * Accept a listing whose owner did not click the link in the email. The screen and the API share it.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int $post_id Listing waiting for its email check.
+	 * @return string Its status now.
+	 */
+	public static function mark_verified( int $post_id ): string {
 		$new_status = 'auto' === wb_listora_listing_moderation( (int) $post_id ) ? 'publish' : 'pending';
 
 		wp_update_post(
@@ -850,8 +865,7 @@ class Listing_Columns {
 			do_action( 'wb_listora_listing_pending_admin', $post_id );
 		}
 
-		wp_safe_redirect( add_query_arg( array( 'listora_verified' => 1 ), admin_url( 'edit.php?post_type=listora_listing' ) ) );
-		exit;
+		return (string) get_post_status( $post_id );
 	}
 
 	/**
@@ -890,15 +904,27 @@ class Listing_Columns {
 				continue;
 			}
 
-			// Compute days_until_expiry for the email's "%d days" copy.
-			$exp_ts = \WBListora\Workflow\Status_Manager::expiry_timestamp( (int) $post_id );
-			$days   = $exp_ts > 0 ? max( 1, (int) ceil( ( $exp_ts - time() ) / DAY_IN_SECONDS ) ) : 7;
-
-			do_action( 'wb_listora_listing_expiring', (int) $post_id, $days );
+			self::remind( (int) $post_id );
 			++$sent;
 		}
 
 		return add_query_arg( 'listora_renewal_reminders', (int) $sent, $sendback );
+	}
+
+	/**
+	 * Send the renewal reminder of one listing now. The screen and the API share it.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int $post_id Listing.
+	 * @return void
+	 */
+	public static function remind( int $post_id ): void {
+		// Compute days_until_expiry for the email's "%d days" copy.
+		$exp_ts = \WBListora\Workflow\Status_Manager::expiry_timestamp( $post_id );
+		$days   = $exp_ts > 0 ? max( 1, (int) ceil( ( $exp_ts - time() ) / DAY_IN_SECONDS ) ) : 7;
+
+		do_action( 'wb_listora_listing_expiring', $post_id, $days );
 	}
 
 	/**

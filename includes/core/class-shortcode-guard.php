@@ -75,6 +75,7 @@ final class Shortcode_Guard {
 			},
 			11
 		);
+		add_filter( 'wp_insert_post_data', array( self::class, 'on_title' ), 10, 3 );
 		add_filter( 'wp_insert_post_data', array( self::class, 'on_save' ), PHP_INT_MAX, 3 );
 		// WordPress moves the posts of a removed user with a direct query, past the filter above.
 		add_action( 'delete_user', array( self::class, 'on_user_removed' ), 10, 2 );
@@ -211,6 +212,25 @@ final class Shortcode_Guard {
 		$html = preg_replace( '~<!--(?!(?:more|nextpage)-->).*?-->~s', '', $html ) ?? $html;
 		$html = preg_replace( '~<(?=\\\\*+!\\\\*+-\\\\*+-)(?!!--(?:more|nextpage)-->)~', '&lt;', $html ) ?? str_replace( '<', '&lt;', $html );
 		return str_replace( '[', '&#091;', $html );
+	}
+
+	/**
+	 * Keep "<" in a title as it was typed. WordPress removes "<b" from "a<b" when the user may not
+	 * post unfiltered HTML (an administrator on multisite), and stores a live tag when they may.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param array<string, mixed> $data    Slashed post data about to be saved.
+	 * @param array<string, mixed> $postarr Data passed to wp_insert_post(), cleaned.
+	 * @param array<string, mixed> $sent    The same as it was sent.
+	 * @return array<string, mixed>
+	 */
+	public static function on_title( $data, $postarr, $sent = array() ) {
+		$title = (string) ( $sent['post_title'] ?? '' );
+		if ( str_contains( $title, '<' ) && in_array( $data['post_type'] ?? '', array( ...self::TYPES, 'listora_plan' ), true ) ) {
+			$data['post_title'] = sanitize_post_field( 'post_title', str_replace( '<', '&lt;', $title ), (int) ( $postarr['ID'] ?? 0 ), 'db' );
+		}
+		return $data;
 	}
 
 	/**

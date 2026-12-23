@@ -373,6 +373,19 @@ class Leads {
 	}
 
 	/**
+	 * Keep leads this long from now on, and delete the older ones. The screen and the API share it.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int $months One of retention_choices().
+	 * @return void
+	 */
+	public static function set_retention( int $months ): void {
+		update_option( self::RETENTION_OPTION, $months, false );
+		self::prune();
+	}
+
+	/**
 	 * Retention choices for the Leads screen.
 	 *
 	 * @return array<int, string> Months => label.

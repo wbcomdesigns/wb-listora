@@ -204,7 +204,7 @@ final class Settings_Registry {
 		}
 		$sensitive = array_keys( array_filter( $result, static fn( $change ) => isset( $change['needs_confirm'] ) ) );
 		if ( $sensitive && ! $confirm ) {
-			return self::refuse( array_fill_keys( $sensitive, __( 'This changes a key, or lets more people, posts or services in. Ask the site owner, then send confirm: true.', 'wb-listora' ) ) );
+			return self::refuse( array_fill_keys( $sensitive, __( 'This changes a key, lets more people, posts or services in, or deletes older entries. Ask the site owner, then send confirm: true.', 'wb-listora' ) ) );
 		}
 
 		if ( null !== $stored ) {
@@ -235,7 +235,7 @@ final class Settings_Registry {
 	}
 
 	/**
-	 * Whether a change lets more people, posts or services in.
+	 * Whether a change lets more people, posts or services in, or deletes older entries.
 	 *
 	 * @param string               $id  Setting id.
 	 * @param array<string, mixed> $row Row.
@@ -437,6 +437,38 @@ final class Settings_Registry {
 	}
 
 	/**
+	 * A row that says how long something is kept. Keeping it shorter deletes data, so that needs confirm.
+	 *
+	 * @param string             $section     Settings tab id.
+	 * @param string             $group       Screen that has it.
+	 * @param string             $label       Label.
+	 * @param string             $description What it does.
+	 * @param array<int, string> $choices     Time => label; 0 is for ever.
+	 * @param int                $default_time Time when nothing is saved.
+	 * @param callable           $read        Reads the time.
+	 * @param callable           $write       Saves the time and deletes what is older.
+	 * @return array<string, mixed>
+	 */
+	private static function retention( string $section, string $group, string $label, string $description, array $choices, int $default_time, callable $read, callable $write ): array {
+		$times = array_diff( array_keys( $choices ), array( 0 ) );
+		rsort( $times );
+		return self::row(
+			$section,
+			$group,
+			$label,
+			'string',
+			$description,
+			array(
+				'choices' => $choices,
+				'default' => (string) $default_time,
+				'read'    => static fn() => (string) $read(),
+				'write'   => static fn( $value ) => $write( (int) $value ),
+				'opens'   => array_map( 'strval', array_merge( array( 0 ), $times ) ),
+			)
+		);
+	}
+
+	/**
 	 * General.
 	 *
 	 * @return array<string, array<string, mixed>>
@@ -620,6 +652,8 @@ final class Settings_Registry {
 			'legal_terms_url'                => self::row( 'advanced', $legal, __( 'Terms of service address', 'wb-listora' ), 'url', __( 'Used when no terms page is chosen.', 'wb-listora' ) ),
 			'legal_community_guidelines_url' => self::row( 'advanced', $legal, __( 'Community guidelines URL', 'wb-listora' ), 'url', __( 'Optional. Rules for reviews and user submissions.', 'wb-listora' ) ),
 			'legal_abuse_contact_email'      => self::row( 'advanced', $legal, __( 'Abuse contact email', 'wb-listora' ), 'email', __( 'Where people report objectionable content. The app stores require one.', 'wb-listora' ) ),
+			'leads_retention_months'         => self::retention( 'advanced', __( 'Leads screen', 'wb-listora' ), __( 'Keep messages for', 'wb-listora' ), __( 'Months. Older messages from visitors are deleted every day. 0 keeps them until somebody deletes them.', 'wb-listora' ), Leads::retention_choices(), Leads::DEFAULT_RETENTION, array( Leads::class, 'retention_months' ), array( Leads::class, 'set_retention' ) ),
+			'email_log_retention_days'       => self::retention( 'advanced', __( 'Email log screen', 'wb-listora' ), __( 'Keep emails for', 'wb-listora' ), __( 'Days. Older entries of the email log are deleted every day. 0 keeps them all.', 'wb-listora' ), \WBListora\Workflow\Notifications::retention_choices(), \WBListora\Workflow\Notifications::DEFAULT_RETENTION_DAYS, array( \WBListora\Workflow\Notifications::class, 'get_retention_days' ), array( \WBListora\Workflow\Notifications::class, 'set_retention' ) ),
 			'search_cache_ttl'               => self::row( 'advanced', __( 'Cache', 'wb-listora' ), __( 'Search results TTL', 'wb-listora' ), 'integer', __( 'Minutes that search results are kept. Set to 0 to disable caching for search queries.', 'wb-listora' ) ),
 			'debug_logging'                  => self::row( 'advanced', __( 'Debug', 'wb-listora' ), __( 'Debug logging', 'wb-listora' ), 'boolean', __( 'Requires WP_DEBUG and WP_DEBUG_LOG in wp-config.php. Output appears in wp-content/debug.log.', 'wb-listora' ) ),
 		);

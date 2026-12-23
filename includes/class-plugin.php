@@ -845,6 +845,7 @@ final class Plugin {
 			new REST\Dashboard_Controller(),
 			new REST\Settings_Controller(),
 			new REST\Manage_Controller(),
+			new REST\Admin_Actions_Controller(),
 			new REST\Import_Export_Controller(),
 			new REST\Services_Controller(),
 			new REST\Leads_Controller(),

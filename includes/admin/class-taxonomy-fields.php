@@ -530,28 +530,50 @@ class Taxonomy_Fields {
 			return;
 		}
 
-		// Icon.
-		if ( isset( $_POST['listora_icon'] ) ) {
-			update_term_meta( $term_id, '_listora_icon', sanitize_text_field( wp_unslash( $_POST['listora_icon'] ) ) );
-		}
+		self::save_posted_look( (int) $term_id );
+	}
 
-		// Image.
-		if ( isset( $_POST['listora_image'] ) ) {
-			$image_id = absint( $_POST['listora_image'] );
-			if ( $image_id ) {
-				update_term_meta( $term_id, '_listora_image', $image_id );
-			} else {
-				delete_term_meta( $term_id, '_listora_image' );
+	/**
+	 * Save the icon, picture and colour the form sent.
+	 *
+	 * @param int $term_id Term.
+	 * @return void
+	 */
+	private static function save_posted_look( int $term_id ): void {
+		$look = array();
+		foreach ( array( 'icon', 'image', 'color' ) as $part ) {
+			if ( isset( $_POST[ 'listora_' . $part ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- both callers verify it.
+				$look[ $part ] = sanitize_text_field( wp_unslash( $_POST[ 'listora_' . $part ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- both callers verify it.
 			}
 		}
+		self::save_look( $term_id, $look );
+	}
 
-		// Color.
-		if ( isset( $_POST['listora_color'] ) ) {
-			$color = sanitize_hex_color( wp_unslash( $_POST['listora_color'] ) );
-			if ( $color ) {
-				update_term_meta( $term_id, '_listora_color', $color );
+	/**
+	 * Save how a category or feature looks. The screen and the API share it.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int                  $term_id Term.
+	 * @param array<string, mixed> $look    icon (name), image (attachment ID), color (hex). Only what is given changes; empty clears it.
+	 * @return void
+	 */
+	public static function save_look( int $term_id, array $look ): void {
+		if ( isset( $look['icon'] ) ) {
+			update_term_meta( $term_id, '_listora_icon', sanitize_text_field( (string) $look['icon'] ) );
+		}
+		$clean = array();
+		if ( isset( $look['image'] ) ) {
+			$clean['_listora_image'] = absint( $look['image'] );
+		}
+		if ( isset( $look['color'] ) ) {
+			$clean['_listora_color'] = sanitize_hex_color( (string) $look['color'] );
+		}
+		foreach ( $clean as $key => $value ) {
+			if ( $value ) {
+				update_term_meta( $term_id, $key, $value );
 			} else {
-				delete_term_meta( $term_id, '_listora_color' );
+				delete_term_meta( $term_id, $key );
 			}
 		}
 	}
@@ -626,9 +648,7 @@ class Taxonomy_Fields {
 			return;
 		}
 
-		if ( isset( $_POST['listora_icon'] ) ) {
-			update_term_meta( $term_id, '_listora_icon', sanitize_text_field( wp_unslash( $_POST['listora_icon'] ) ) );
-		}
+		self::save_posted_look( (int) $term_id );
 	}
 
 	/**

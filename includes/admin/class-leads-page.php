@@ -55,8 +55,7 @@ class Leads_Page {
 		} elseif ( 'retention' === $do && isset( $_POST['retention_months'] ) ) {
 			$months = (int) $_POST['retention_months'];
 			if ( array_key_exists( $months, Leads::retention_choices() ) ) {
-				update_option( Leads::RETENTION_OPTION, $months, false );
-				Leads::prune();
+				Leads::set_retention( $months );
 				$notice = 'retention';
 			}
 		}

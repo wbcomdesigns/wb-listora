@@ -24,6 +24,52 @@ class Abilities {
 	const CATEGORY = 'listora';
 
 	/**
+	 * Rows of a list when nobody asks for a number.
+	 */
+	private const PER_PAGE = 10;
+
+	/**
+	 * Letters of a long text in a list.
+	 */
+	private const EXCERPT = 200;
+
+	/**
+	 * What a list answers with: a few fields per row, and the admin screen that has the whole list.
+	 *
+	 * Name => [ list key => fields in the short form of output_schema(), "~" cuts text that a get ability
+	 * returns in full; screen; address argument of the screen => input ]. A list without fields is short already.
+	 */
+	private const LISTS = array(
+		'search-listings'      => array( array( 'listings' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o distance:x is_featured:b is_verified:b excerpt:s~' ), 'edit.php?post_type=listora_listing', array( 's' => 'keyword', 'listora_type_filter' => 'type' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one row per line.
+		'list-listings'        => array( array( 'listings' => 'id:i title:s status:s listing_type:s link:s date:s author:i rating:o is_featured:b is_verified:b excerpt:s~' ), 'edit.php?post_type=listora_listing', array( 's' => 'search', 'post_status' => 'status' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one row per line.
+		'list-space-listings'  => array( array( 'items' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o excerpt:s~' ) ),
+		'list-space-pending'   => array( array( 'items' => 'id:i title:s status:s listing_type:s url:s date:s author:i rating:o excerpt:s~' ) ),
+		'list-my-listings'     => array( array( 'listings' => 'id:i title:s status:s type:s url:s edit_url:s date:s expiry:s' ), 'edit.php?post_type=listora_listing' ),
+		'list-reviews'         => array( array( 'reviews' => 'id:i listing_id:i user_id:i user_name:s overall_rating:i title:s content:s owner_reply:x created_at:s' ), 'admin.php?page=listora-reviews&status=all' ),
+		'list-review-queue'    => array(
+			array( 'items' => 'id:i listing_id:i listing_title:s user_id:i user_name:s overall_rating:i title:s content:s status:s owner_reply:x reports:l created_at:s' ),
+			'admin.php?page=listora-reviews&status=all',
+			array(
+				's'      => 'search',
+				'status' => 'status',
+			),
+		),
+		'list-my-reviews'      => array(
+			array(
+				'written'  => 'id:i listing_id:i listing_title:s overall_rating:i title:s content:s status:s owner_reply:x created_at:s',
+				'received' => 'id:i listing_id:i listing_title:s user_id:i user_name:s overall_rating:i title:s content:s status:s owner_reply:x created_at:s',
+			),
+			'admin.php?page=listora-reviews&status=all',
+		),
+		'list-claims'          => array( array(), 'admin.php?page=listora-claims&status=all', array( 'status' => 'status' ) ),
+		'list-my-claims'       => array( array(), 'admin.php?page=listora-claims&status=all' ),
+		'list-leads'           => array( array( 'items' => 'id:i listing_id:i listing_title:s name:s email:s phone:s message:s~ reply:x~ created_at:s replied_at:x' ), 'admin.php?page=listora-leads', array( 's' => 'search' ) ),
+		'list-listing-reports' => array( array(), 'edit.php?post_type=listora_listing' ),
+		'get-notification-log' => array( array(), 'admin.php?page=listora-email-log' ),
+		'list-blocked-members' => array( array( 'items' => 'id:i display_name:s' ) ),
+	);
+
+	/**
 	 * Register hooks.
 	 */
 	public function init(): void {
@@ -142,6 +188,31 @@ class Abilities {
 			'get-notification-log'    => array( 'GET', '/settings/notifications/log', __( 'See which emails were sent or failed.', 'wb-listora' ), __( 'Get notification log', 'wb-listora' ), true, false, true, false, 'enabled:b retention_days:i entries:l total:i page:i per_page:i pages:i' ),
 			'preview-notification'    => array( 'GET', '/settings/notifications/preview', __( 'Preview a notification email.', 'wb-listora' ), __( 'Preview notification', 'wb-listora' ), true, false, true, false, 'subject:s body:s' ),
 			'send-test-notification'  => array( 'POST', '/settings/notifications/test', __( 'Send a test notification email.', 'wb-listora' ), __( 'Send test notification', 'wb-listora' ), false, false, false, true, 'sent:b error:s subject:s recipient:s' ),
+
+			// What the admin screens do.
+			'verify-listing-email'     => array( 'POST', '/manage/listings/{id}/verify-email', __( 'Accept a listing whose owner did not click the link in the email. It is published or goes to moderation, and the usual emails go out.', 'wb-listora' ), __( 'Verify listing email', 'wb-listora' ), false, false, false, true, 'id:i status:s' ),
+			'restore-listing'          => array( 'POST', '/manage/listings/{id}/restore', __( 'Take a listing out of the bin. It comes back as a draft.', 'wb-listora' ), __( 'Restore listing', 'wb-listora' ), false, false, false, false, 'id:i status:s' ),
+			'set-listing-author'       => array( 'PUT', '/manage/listings/{id}/author', __( 'Give a listing another owner. Its messages go to the new owner too.', 'wb-listora' ), __( 'Set listing author', 'wb-listora' ), false, true, true, false, 'id:i user_id:i status:s' ),
+			'send-renewal-reminder'    => array( 'POST', '/manage/renewal-reminders', __( 'Email the owners of these listings that their listing is about to expire.', 'wb-listora' ), __( 'Send renewal reminder', 'wb-listora' ), false, false, false, true, 'reminded:i' ),
+			'resend-notification'      => array( 'POST', '/manage/email-log/{id}/resend', __( 'Send an email from the log again, to the same person.', 'wb-listora' ), __( 'Resend notification', 'wb-listora' ), false, false, false, true, 'sent:b recipient:s' ),
+			'clear-notification-log'   => array( 'DELETE', '/settings/notifications/log', __( 'Empty the email log.', 'wb-listora' ), __( 'Clear notification log', 'wb-listora' ), false, true, true, false, '*' ),
+			'get-email-templates'      => array( 'GET', '/manage/email-templates', __( 'List the emails the directory sends, with the owner\'s own texts. An empty subject or body means the default is used.', 'wb-listora' ), __( 'Get email templates', 'wb-listora' ), true, false, true, false, 'templates:l total:i' ),
+			'update-email-template'    => array( 'PUT', '/manage/email-templates/{event}', __( 'Change the subject or text of one email.', 'wb-listora' ), __( 'Update email template', 'wb-listora' ), false, true, false, false, 'event:s label:s description:s to:s placeholders:l customized:b subject:s body:s' ),
+			'reset-email-template'     => array( 'DELETE', '/manage/email-templates/{event}', __( 'Take one email back to its default subject and text.', 'wb-listora' ), __( 'Reset email template', 'wb-listora' ), false, true, true, false, 'event:s label:s description:s to:s placeholders:l customized:b subject:s body:s' ),
+			'reindex-search'           => array( 'POST', '/manage/reindex', __( 'Rebuild the search index in the background.', 'wb-listora' ), __( 'Rebuild search index', 'wb-listora' ), false, false, true, false, 'scheduled:b' ),
+			'create-page'              => array( 'POST', '/manage/pages', __( 'Create a page of the directory that is missing.', 'wb-listora' ), __( 'Create page', 'wb-listora' ), false, false, false, false, 'id:i url:s' ),
+			'add-pages-to-menu'        => array( 'POST', '/manage/menu', __( 'Add the pages of the directory that are in no menu to the site menu.', 'wb-listora' ), __( 'Add pages to menu', 'wb-listora' ), false, false, true, false, 'added:i' ),
+			'list-migrations'          => array( 'GET', '/manage/migrations', __( 'List the directory plugins listings can be moved from, and which have data here.', 'wb-listora' ), __( 'List migrations', 'wb-listora' ), true, false, true, false, 'sources:l' ),
+			'run-migration'            => array( 'POST', '/manage/migrations', __( 'Copy the listings of another directory plugin into this one. Try dry_run first.', 'wb-listora' ), __( 'Run migration', 'wb-listora' ), false, true, false, false, 'imported:i skipped:i errors:i total:i dry_run:b' ),
+			'export-listings'          => array( 'GET', '/manage/export/listings', __( 'Export listings as rows, 500 on a page. The column names are on page 1.', 'wb-listora' ), __( 'Export listings', 'wb-listora' ), true, false, true, false, 'columns:l rows:l total:i total_pages:i' ),
+			'import-listings'          => array( 'POST', '/manage/import/listings', __( 'Import listings from CSV, JSON or GeoJSON text. Try dry_run first.', 'wb-listora' ), __( 'Import listings', 'wb-listora' ), false, true, false, false, 'imported:i errors:i skipped:i messages:l dry_run:b' ),
+			'export-settings'          => array( 'GET', '/settings/export', __( 'Export the settings as a backup. Saved keys are hidden, and importing a hidden key keeps the saved one.', 'wb-listora' ), __( 'Export settings', 'wb-listora' ), true, false, true, false, 'plugin:s version:s exported:s settings:o' ),
+			'import-settings'          => array( 'POST', '/settings/import', __( 'Put back exported settings. Settings that are not sent stay.', 'wb-listora' ), __( 'Import settings', 'wb-listora' ), false, true, false, false, 'imported:b settings:o' ),
+			'reset-settings'           => array( 'DELETE', '/settings', __( 'Take settings back to their defaults: the ones named, or all of them when none is named.', 'wb-listora' ), __( 'Reset settings', 'wb-listora' ), false, true, true, false, '*' ),
+			'list-terms'               => array( 'GET', '/manage/terms', __( 'List the categories, tags, locations, features or service categories.', 'wb-listora' ), __( 'List categories and other terms', 'wb-listora' ), true, false, true, false, 'terms:l total:i pages:i more_url:s' ),
+			'create-term'              => array( 'POST', '/manage/terms', __( 'Create a category, tag, location, feature or service category.', 'wb-listora' ), __( 'Create category or other term', 'wb-listora' ), false, false, false, false, 'id:i name:s slug:s description:s parent:i count:i url:s icon:s color:s image:i' ),
+			'update-term'              => array( 'PUT', '/manage/terms/{id}', __( 'Change a category, tag, location, feature or service category. Only what is sent changes.', 'wb-listora' ), __( 'Update category or other term', 'wb-listora' ), false, true, true, false, 'id:i name:s slug:s description:s parent:i count:i url:s icon:s color:s image:i' ),
+			'delete-term'              => array( 'DELETE', '/manage/terms/{id}', __( 'Delete a category, tag, location, feature or service category. The listings in it stay.', 'wb-listora' ), __( 'Delete category or other term', 'wb-listora' ), false, true, true, false, 'deleted:b' ),
 		);
 
 		/**
@@ -149,10 +220,16 @@ class Abilities {
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param array $rows name => [ method, route (under listora/v1), description, label, readonly, destructive, idempotent, open_world, output ].
+		 * @param array $rows name => [ method, route (under listora/v1), description, label, readonly, destructive, idempotent, open_world, output, list ]; list is a value of LISTS.
 		 *                    The shape before 2.3.0, [ method, route, description, 'read' or 'destroy' ], still works.
 		 */
-		return (array) apply_filters( 'wb_listora_abilities', $rows );
+		$rows = (array) apply_filters( 'wb_listora_abilities', $rows );
+		foreach ( self::LISTS as $name => $short ) {
+			if ( isset( $rows[ $name ][8] ) ) {
+				$rows[ $name ][9] ??= $short;
+			}
+		}
+		return $rows;
 	}
 
 	/**
@@ -174,6 +251,7 @@ class Abilities {
 			list( , , , $label, $readonly, $destructive, $idempotent, $open_world ) = $row;
 
 			$output = (string) ( $row[8] ?? '' );
+			$list   = (array) ( $row[9] ?? array() );
 			$public = self::is_public( $name );
 
 			$args = array(
@@ -181,8 +259,13 @@ class Abilities {
 				'description'         => $description,
 				'category'            => self::CATEGORY,
 				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive || $open_world ),
-				'execute_callback'    => static function ( $input = array() ) use ( $method, $route, $output ) {
-					return self::run( $method, $route, (array) $input, str_starts_with( $output, '[]' ) );
+				'execute_callback'    => static function ( $input = array() ) use ( $method, $route, $output, $list ) {
+					$input = (array) $input;
+					if ( isset( self::handler( $method, $route )['args']['per_page'] ) ) {
+						$input += array( 'per_page' => self::PER_PAGE );
+					}
+					$data = self::run( $method, $route, $input, str_starts_with( $output, '[]' ) );
+					return is_array( $data ) ? self::shorten( $data, $list, $input ) : $data;
 				},
 				'permission_callback' => static function ( $input = array() ) use ( $method, $route ) {
 					// One place for every row: AI access is for administrators.
@@ -201,7 +284,7 @@ class Abilities {
 				),
 			);
 			if ( '' !== $output ) {
-				$args['output_schema'] = self::output_schema( $output );
+				$args['output_schema'] = self::output_schema( $output, $list );
 			}
 			wp_register_ability( 'listora/' . $name, $args );
 		}
@@ -299,6 +382,10 @@ class Abilities {
 			if ( empty( $property['type'] ) ) {
 				$property += in_array( $key, array( 'features', 'categories' ), true ) ? $ids : array( 'type' => 'integer' );
 			}
+			if ( 'per_page' === $key ) {
+				$property['default'] = self::PER_PAGE;
+				$property['maximum'] = min( 100, (int) ( $property['maximum'] ?? 100 ) );
+			}
 			$properties[ $key ] = $property;
 			if ( ! empty( $arg['required'] ) ) {
 				$required[] = (string) $key;
@@ -324,7 +411,7 @@ class Abilities {
 
 		preg_match_all( '/\{(\w+)\}/', $route, $path );
 		foreach ( $path[1] as $key ) {
-			$properties[ $key ] = array( 'type' => 'slug' === $key ? 'string' : 'integer' );
+			$properties[ $key ] = array( 'type' => in_array( $key, array( 'slug', 'event' ), true ) ? 'string' : 'integer' );
 			$required[]         = $key;
 		}
 
@@ -442,10 +529,11 @@ class Abilities {
 	 * Types: s string, i integer, n number, b boolean, l list, o object, x any; "?" may be null.
 	 * "[]" is a bare list, answered as { items, total }. "*" is an object whose keys depend on the site.
 	 *
-	 * @param string $output Short form.
+	 * @param string       $output Short form.
+	 * @param array<mixed> $list   Value of LISTS.
 	 * @return array<string, mixed>
 	 */
-	private static function output_schema( string $output ): array {
+	private static function output_schema( string $output, array $list = array() ): array {
 		if ( '*' === $output ) {
 			return array( 'type' => 'object' );
 		}
@@ -461,6 +549,9 @@ class Abilities {
 			'o' => 'object',
 		);
 		$properties = array();
+		if ( ( $list || str_contains( $output, 'pages:i' ) ) && ! str_contains( $output, 'has_more' ) ) {
+			$output .= ' has_more:b';
+		}
 		foreach ( explode( ' ', $output ) as $part ) {
 			list( $key, $type ) = explode( ':', $part );
 			$code               = $type[0];
@@ -470,10 +561,65 @@ class Abilities {
 				$properties[ $key ] = array( 'type' => str_ends_with( $type, '?' ) ? array( $types[ $code ], 'null' ) : $types[ $code ] );
 			}
 		}
+		foreach ( (array) ( $list[0] ?? array() ) as $key => $fields ) {
+			$properties[ $key ]['items'] = self::output_schema( str_replace( '~', '', $fields ) );
+		}
+		if ( ! empty( $list[1] ) ) {
+			$properties['more_url'] = array(
+				'type'        => 'string',
+				'description' => __( 'Admin screen with the whole list. It can show more than was asked for: it does not have every filter.', 'wb-listora' ),
+			);
+		}
 		return array(
 			'type'       => 'object',
 			'properties' => $properties,
 		);
+	}
+
+	/**
+	 * Cut a list to the fields of its schema and say where the rest is. Only for abilities: the app uses the full rows of the routes.
+	 *
+	 * @param array<string, mixed> $data  Answer of the route.
+	 * @param array<mixed>         $list  Value of LISTS.
+	 * @param array<string, mixed> $input Ability input.
+	 * @return array<string, mixed>
+	 */
+	private static function shorten( array $data, array $list, array $input ): array {
+		$pages = $data['pages'] ?? $data['total_pages'] ?? null;
+		if ( null !== $pages && ! isset( $data['has_more'] ) ) {
+			$data['has_more'] = max( 1, (int) ( $input['page'] ?? 1 ) ) < (int) $pages;
+		}
+		foreach ( (array) ( $list[0] ?? array() ) as $key => $fields ) {
+			foreach ( (array) ( $data[ $key ] ?? array() ) as $i => $row ) {
+				$row   = (array) $row;
+				$short = array();
+				foreach ( explode( ' ', $fields ) as $field ) {
+					$name = explode( ':', $field )[0];
+					if ( ! array_key_exists( $name, $row ) ) {
+						continue;
+					}
+					$value = $row[ $name ];
+					if ( is_array( $value ) && isset( $value['rendered'] ) ) { // Titles and texts of WordPress' own post routes.
+						$value = trim( html_entity_decode( wp_strip_all_tags( (string) $value['rendered'] ), ENT_QUOTES, 'UTF-8' ) );
+					}
+					if ( is_string( $value ) && str_ends_with( $field, '~' ) && mb_strlen( $value ) > self::EXCERPT ) {
+						$value = mb_substr( $value, 0, self::EXCERPT ) . '…';
+					}
+					$short[ $name ] = $value;
+				}
+				$data[ $key ][ $i ] = $short;
+			}
+		}
+		if ( ! empty( $list[1] ) ) {
+			$filters = array();
+			foreach ( (array) ( $list[2] ?? array() ) as $argument => $from ) {
+				if ( isset( $input[ $from ] ) && is_scalar( $input[ $from ] ) && '' !== (string) $input[ $from ] ) {
+					$filters[ $argument ] = rawurlencode( (string) $input[ $from ] );
+				}
+			}
+			$data['more_url'] = add_query_arg( $filters, admin_url( $list[1] ) );
+		}
+		return $data;
 	}
 
 	/**
@@ -490,6 +636,9 @@ class Abilities {
 		}
 		if ( 'PUT /submit/{id}' === $method . ' ' . $route && ! isset( $input['status'] ) && 'draft' === get_post_status( (int) ( $input['id'] ?? 0 ) ) ) {
 			$input['status'] = 'draft'; // The submit form publishes a draft by saving it; a change of its title must not.
+		}
+		if ( '/settings/export' === $route ) {
+			$input['hide_keys'] = true; // The owner's own backup file holds the keys; an answer to an AI tool does not.
 		}
 		$url_params = array();
 		$path       = preg_replace_callback(

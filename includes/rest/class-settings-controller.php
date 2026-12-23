@@ -132,6 +132,13 @@ class Settings_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'import_settings' ),
 					'permission_callback' => array( $this, 'manage_settings_permissions' ),
+					'args'                => array(
+						'settings' => array(
+							'type'                 => 'object',
+							'additionalProperties' => true,
+							'description'          => __( 'The "settings" part of an export, or some of it.', 'wb-listora' ),
+						),
+					),
 				),
 			)
 		);
@@ -428,10 +435,7 @@ class Settings_Controller extends WP_REST_Controller {
 			);
 		}
 
-		update_option( \WBListora\Workflow\Notifications::RETENTION_OPTION_KEY, $days, false );
-
-		// Trigger an immediate prune so the new policy applies right away.
-		$dropped = \WBListora\Workflow\Notifications::prune_log();
+		$dropped = \WBListora\Workflow\Notifications::set_retention( $days );
 
 		return new WP_REST_Response(
 			array(
@@ -936,7 +940,7 @@ class Settings_Controller extends WP_REST_Controller {
 				'plugin'   => 'wb-listora',
 				'version'  => defined( 'WB_LISTORA_VERSION' ) ? WB_LISTORA_VERSION : '1.0.0',
 				'exported' => gmdate( 'Y-m-d\TH:i:s\Z' ),
-				'settings' => wp_parse_args( $settings, $defaults ),
+				'settings' => $request->get_param( 'hide_keys' ) ? self::hide_secrets( wp_parse_args( $settings, $defaults ) ) : wp_parse_args( $settings, $defaults ),
 			),
 			200
 		);
