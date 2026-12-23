@@ -40,12 +40,12 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 = 2.2.0 - December 2026 =
 
-Private communities close the directory, listings lead with their own action, and photos no longer carry their location.
+Listings lead with their own action, photos no longer carry their location, and a private community can close the directory (with BuddyNext 1.3.5).
 
 * New      - The bar on a phone's listing page leads with the listing's own action: Book, Get tickets, Apply, Book appointment or Enroll.
 * New      - The API sends listing fields as text ready to show, and an ordered list of what a visitor can do.
 * New      - Favorites, related listings and automations carry the listing's price as its card shows it.
-* New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route.
+* New      - A private BuddyNext community closes the directory too: guests sign in first, on every page, block, feed, search, sitemap and API route. Needs BuddyNext 1.3.5; with an older version listings stay public.
 * New      - A reviewer sees in Notifications when the owner replies to their review.
 * New      - `/dashboard/notifications` has pages: send `page`, read `total`, `pages` and `has_more`.
 * New      - The directory can show one member's listings: `/listings/?listora_author=12`, with a "By <name>" chip that removes it.
