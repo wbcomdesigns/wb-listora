@@ -532,6 +532,8 @@ final class Plugin {
 		add_action( 'init', array( $this, 'register_blocks' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( new Assets(), 'enqueue_frontend' ) );
 		add_action( 'admin_enqueue_scripts', array( new Assets(), 'enqueue_admin' ) );
+		add_action( 'enqueue_block_assets', array( new Assets(), 'enqueue_editor_canvas' ) );
+		add_action( 'enqueue_block_assets', array( $this, 'mark_styles_rtl' ), 100 );
 
 		// Mark every Listora-prefixed style handle as RTL-aware so WordPress
 		// auto-loads the matching `*-rtl.css` sibling whenever is_rtl() is true.
