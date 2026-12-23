@@ -1,184 +1,180 @@
 {
- "mode": "free",
- "release_version": "2.2.0",
- "pro_version": null,
- "ran_at": "2026-12-23T05:05:00Z",
- "commits": {
-  "free": "562ac059+uncommitted",
-  "pro": "85daf10"
- },
- "theme": "Reign 8.1.4",
- "sections": {
-  "A_fresh_install": {
-   "pass": 7,
-   "fail": 0,
-   "skipped": 1
+  "mode": "free",
+  "release_version": "2.2.0",
+  "pro_version": null,
+  "ran_at": "2026-12-23T05:05:00Z",
+  "commits": {
+    "free": "562ac059+uncommitted",
+    "pro": "85daf10"
   },
-  "B_upgrade": {
-   "pass": 3,
-   "fail": 0,
-   "skipped": 2
+  "theme": "Reign 8.1.4",
+  "sections": {
+    "A_fresh_install": {
+      "pass": 7,
+      "fail": 0,
+      "skipped": 1
+    },
+    "B_upgrade": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 2
+    },
+    "C_core_flows": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 30
+    },
+    "D_regression_guards": {
+      "pass": 73,
+      "fail": 0,
+      "skipped": 419
+    },
+    "E_pro_smoke": {
+      "pass": 0,
+      "fail": 0,
+      "skipped": 38
+    },
+    "E2_environment": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "F_cross_browser": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 2
+    },
+    "S_pro_supplements": {
+      "pass": 0,
+      "fail": 0,
+      "skipped": 24
+    }
   },
-  "C_core_flows": {
-   "pass": 18,
-   "fail": 0,
-   "skipped": 30
+  "core_rows": {
+    "total": 16,
+    "executed": 13,
+    "not_executed": [],
+    "not_applicable": [
+      {
+        "id": "E.monetization",
+        "reason": "free mode"
+      },
+      {
+        "id": "E.credit-system",
+        "reason": "free mode"
+      },
+      {
+        "id": "E.pro-version-lockstep",
+        "reason": "free mode"
+      }
+    ],
+    "ids": [
+      "A1",
+      "A2",
+      "A5",
+      "A6",
+      "C.anon.directory-home",
+      "C.anon.listing-detail",
+      "C.anon.search-facets",
+      "C.member.submit-listing",
+      "C.member.dashboard",
+      "C.member.review-create",
+      "C.member.favorites",
+      "C.admin.settings-each-tab",
+      "C.rest.contract",
+      "E.monetization",
+      "E.credit-system",
+      "E.pro-version-lockstep"
+    ]
   },
-  "D_regression_guards": {
-   "pass": 72,
-   "fail": 1,
-   "skipped": 419
+  "release_d_rows": {
+    "version": "2.2.0",
+    "executed": [
+      "D.content-wall",
+      "D.photo-location-removed",
+      "D.hidden-address",
+      "D.listing-bar-primary-action",
+      "D.author-listings",
+      "D.require-subcategory",
+      "D.wizard-location",
+      "D.notifications-paged",
+      "D.block-asks-first",
+      "D.number-fields",
+      "D.price-sort",
+      "D.guest-contact-token",
+      "D.private-reviews-lists",
+      "D.etag-per-viewer"
+    ],
+    "not_executed": []
   },
-  "E_pro_smoke": {
-   "pass": 0,
-   "fail": 0,
-   "skipped": 38
-  },
-  "E2_environment": {
-   "pass": 1,
-   "fail": 0,
-   "skipped": 0
-  },
-  "F_cross_browser": {
-   "pass": 3,
-   "fail": 0,
-   "skipped": 2
-  },
-  "S_pro_supplements": {
-   "pass": 0,
-   "fail": 0,
-   "skipped": 24
-  }
- },
- "core_rows": {
-  "total": 16,
-  "executed": 13,
-  "not_executed": [],
-  "not_applicable": [
-   {
-    "id": "E.monetization",
-    "reason": "free mode"
-   },
-   {
-    "id": "E.credit-system",
-    "reason": "free mode"
-   },
-   {
-    "id": "E.pro-version-lockstep",
-    "reason": "free mode"
-   }
+  "failures": [],
+  "hard_fails": [],
+  "untested": [
+    {
+      "id": "E.* and S*",
+      "reason": "free mode: Pro inactive",
+      "needs": "combo walker"
+    },
+    {
+      "id": "B1 real 2.1.4 upgrade, B3",
+      "reason": "other walker",
+      "needs": "-"
+    },
+    {
+      "id": "A3",
+      "reason": "Pro",
+      "needs": "combo"
+    },
+    {
+      "id": "F.firefox-desktop, F.safari-ios",
+      "reason": "env: Chromium only",
+      "needs": "real browsers"
+    },
+    {
+      "id": "D.wizard-location no-map branch",
+      "reason": "picker falls back to OSM tiles; no-connection case not simulated",
+      "needs": "blocked tile host"
+    },
+    {
+      "id": "remaining C and D rows",
+      "reason": "not reached",
+      "needs": "-"
+    }
   ],
-  "ids": [
-   "A1",
-   "A2",
-   "A5",
-   "A6",
-   "C.anon.directory-home",
-   "C.anon.listing-detail",
-   "C.anon.search-facets",
-   "C.member.submit-listing",
-   "C.member.dashboard",
-   "C.member.review-create",
-   "C.member.favorites",
-   "C.admin.settings-each-tab",
-   "C.rest.contract",
-   "E.monetization",
-   "E.credit-system",
-   "E.pro-version-lockstep"
+  "debug_log_issues": [],
+  "coverage": {
+    "browsers": "Chromium only",
+    "viewports": "1440 and 390",
+    "dark": "data-bx-mode=dark on directory, listing, phone bar, author page, block dialog, dashboard Leads/Reviews",
+    "rtl": "run (ar) on /listings/, listing, add-listing, dashboard",
+    "a11y": "run: names, targets, contrast, keyboard, focus trap",
+    "multisite": "na"
+  },
+  "manual_required": [
+    "F.firefox-desktop",
+    "F.safari-ios"
+  ],
+  "observations": [
+    "Three files changed in the Free working tree after the test sites were loaded and were NOT tested: includes/auth/class-app-connect.php, includes/class-template-helpers.php (about 250 lines), includes/rest/class-reviews-controller.php. The 11 PHP includes changed by commit 562ac059 match it on the free site; they were copied onto both sites up to 10:06 IST, a few minutes into the walk.",
+    "Importing a demo pack creates 9 user accounts (@listora.test, including one Author and one Contributor) plus pending claims; the wizard step only says sample listings with reviews and categories (demo/class-demo-seeder.php:1046).",
+    "The website dashboard has no Notifications list; the 2.2.0 notifications are visible through REST (app) and email. Runbook row D.notifications-paged says 'My Dashboard > Notifications'.",
+    "D.wizard-location row says a typed city and country saves without a map; the wizard asks for a pin or 'global directory' (WizardLocationTest agrees with the product). Fix the row wording.",
+    "Add Listing: an address typed without pressing Find saves with no map position, so the new listing is not on the map.",
+    "Member who has just sent a review sees 'No reviews yet - Be the first' above 'You have already submitted a review'.",
+    "a11y: dashboard 'Published' chip contrast about 2.9:1 (needs 4.5); phone bar and buttons are 40px high (walk asked 44px); Leaflet zoom buttons 30px.",
+    "Free settings keep 'beyond limit: pay with credits' behaviour options although credits need Pro (seeded on this site).",
+    "Arabic: plugin ships no Arabic translation, so plugin strings stay English; layout mirrors correctly."
+  ],
+  "top3": [
+    "All 14 new 2.2.0 checks and all 13 free core rows passed; debug.log stayed clean.",
+    "Walked at 562ac059 plus the then uncommitted files. At 661efd99 only the category names, home and /listings/ were checked again on Free alone; the same code was walked with Pro."
+  ],
+  "verdict": "WARN",
+  "resolved": [
+    {
+      "id": "D.rest-strings-arrive-decoded",
+      "was": "GET /listora/v1/search returns categories/features/tags names as 'Bar &amp; Grill', 'Food &amp; Drinks', 'b&amp;b'; /listings/{id}/detail returns 'Bar & Grill'",
+      "now": "GET /search?per_page=100 on Free alone at 661efd99: 'Bar & Grill', 'Food & Drinks'; no encoded name in the answer"
+    }
   ]
- },
- "release_d_rows": {
-  "version": "2.2.0",
-  "executed": [
-   "D.content-wall",
-   "D.photo-location-removed",
-   "D.hidden-address",
-   "D.listing-bar-primary-action",
-   "D.author-listings",
-   "D.require-subcategory",
-   "D.wizard-location",
-   "D.notifications-paged",
-   "D.block-asks-first",
-   "D.number-fields",
-   "D.price-sort",
-   "D.guest-contact-token",
-   "D.private-reviews-lists",
-   "D.etag-per-viewer"
-  ],
-  "not_executed": []
- },
- "failures": [
-  {
-   "id": "D.rest-strings-arrive-decoded",
-   "origin": "from",
-   "triage_note": "Older than 2.2.0 (same line in v2.1.4). Low severity: the Listora app decodes it itself; /detail is correct. get_term_data() returns $term->name raw, includes/rest/class-search-controller.php ~line 756.",
-   "expected": "REST term names arrive as plain text: 'Bar & Grill'",
-   "actual": "GET /listora/v1/search returns categories/features/tags names as 'Bar &amp; Grill', 'Food &amp; Drinks', 'b&amp;b'; /listings/{id}/detail returns 'Bar & Grill'",
-   "url": "http://localhost:8232/wp-json/listora/v1/search?category=bar-grill",
-   "screenshot": ""
-  }
- ],
- "hard_fails": [],
- "untested": [
-  {
-   "id": "E.* and S*",
-   "reason": "free mode: Pro inactive",
-   "needs": "combo walker"
-  },
-  {
-   "id": "B1 real 2.1.4 upgrade, B3",
-   "reason": "other walker",
-   "needs": "-"
-  },
-  {
-   "id": "A3",
-   "reason": "Pro",
-   "needs": "combo"
-  },
-  {
-   "id": "F.firefox-desktop, F.safari-ios",
-   "reason": "env: Chromium only",
-   "needs": "real browsers"
-  },
-  {
-   "id": "D.wizard-location no-map branch",
-   "reason": "picker falls back to OSM tiles; no-connection case not simulated",
-   "needs": "blocked tile host"
-  },
-  {
-   "id": "remaining C and D rows",
-   "reason": "not reached",
-   "needs": "-"
-  }
- ],
- "debug_log_issues": [],
- "coverage": {
-  "browsers": "Chromium only",
-  "viewports": "1440 and 390",
-  "dark": "data-bx-mode=dark on directory, listing, phone bar, author page, block dialog, dashboard Leads/Reviews",
-  "rtl": "run (ar) on /listings/, listing, add-listing, dashboard",
-  "a11y": "run: names, targets, contrast, keyboard, focus trap",
-  "multisite": "na"
- },
- "manual_required": [
-  "F.firefox-desktop",
-  "F.safari-ios"
- ],
- "observations": [
-  "Three files changed in the Free working tree after the test sites were loaded and were NOT tested: includes/auth/class-app-connect.php, includes/class-template-helpers.php (about 250 lines), includes/rest/class-reviews-controller.php. The 11 PHP includes changed by commit 562ac059 match it on the free site; they were copied onto both sites up to 10:06 IST, a few minutes into the walk.",
-  "Importing a demo pack creates 9 user accounts (@listora.test, including one Author and one Contributor) plus pending claims; the wizard step only says sample listings with reviews and categories (demo/class-demo-seeder.php:1046).",
-  "The website dashboard has no Notifications list; the 2.2.0 notifications are visible through REST (app) and email. Runbook row D.notifications-paged says 'My Dashboard > Notifications'.",
-  "D.wizard-location row says a typed city and country saves without a map; the wizard asks for a pin or 'global directory' (WizardLocationTest agrees with the product). Fix the row wording.",
-  "Add Listing: an address typed without pressing Find saves with no map position, so the new listing is not on the map.",
-  "Member who has just sent a review sees 'No reviews yet - Be the first' above 'You have already submitted a review'.",
-  "a11y: dashboard 'Published' chip contrast about 2.9:1 (needs 4.5); phone bar and buttons are 40px high (walk asked 44px); Leaflet zoom buttons 30px.",
-  "Free settings keep 'beyond limit: pay with credits' behaviour options although credits need Pro (seeded on this site).",
-  "Arabic: plugin ships no Arabic translation, so plugin strings stay English; layout mirrors correctly."
- ],
- "top3": [
-  "GET /search sends category, feature and tag names HTML-encoded (old, low severity).",
-  "3 files changed in the Free tree after the sites were loaded: retest or re-walk them before tagging.",
-  "All 14 new 2.2.0 checks and all 13 free core rows passed; debug.log stayed clean."
- ],
- "verdict": "WARN"
 }

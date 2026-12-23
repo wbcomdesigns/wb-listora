@@ -197,7 +197,7 @@
   "D.featured-block-empty-state": "empty card instead of nothing",
   "D.submission-preserves-multi-category": "two categories kept after frontend edit",
   "D.listing-delete-cascade": "force delete leaves 0 rows in reviews, index, services, analytics, leads",
-  "D.rest-strings-arrive-decoded": "FAIL: /search term names arrive with &amp;",
+  "D.rest-strings-arrive-decoded": "failed first (/search names arrived with &amp;), fixed; at 661efd99 they read Bar & Grill",
   "A4": "Activation on Plugins screen redirected to the setup wizard",
   "A7": "10 listing types seeded",
   "A8": "Restaurant demo pack imported 20 listings in the background",
