@@ -298,7 +298,9 @@ class Abilities {
 			unset( $properties['role'] ); // The route does not save it.
 		}
 		if ( isset( $properties['status'] ) && in_array( $name, array( 'submit-listing', 'update-listing' ), true ) ) {
-			$properties['status']['description'] = __( 'Send "draft" to keep a new listing or a draft unpublished. Does not take a live listing offline: use deactivate-listing.', 'wb-listora' );
+			$properties['status']['description'] = 'submit-listing' === $name
+				? __( 'Send "draft" to save it unpublished. Otherwise it is published, or waits for approval if the site asks for that.', 'wb-listora' )
+				: __( 'A draft stays a draft until you send "publish". Does not take a live listing offline: use deactivate-listing.', 'wb-listora' );
 		}
 		if ( 'update-my-profile' === $name ) {
 			unset( $properties['email'] ); // Changing it needs the account password, which must never go through an AI tool.
@@ -309,6 +311,17 @@ class Abilities {
 		foreach ( $path[1] as $key ) {
 			$properties[ $key ] = array( 'type' => 'slug' === $key ? 'string' : 'integer' );
 			$required[]         = $key;
+		}
+
+		$texts = self::input_texts();
+		$area  = explode( '/', $route )[1];
+		foreach ( $properties as $key => $property ) {
+			if ( empty( $property['description'] ) ) {
+				$text = $texts[ $name . '.' . $key ] ?? $texts[ $area . '/' . $key ] ?? $texts[ $key ] ?? '';
+				if ( '' !== $text ) {
+					$properties[ $key ]['description'] = $text;
+				}
+			}
 		}
 
 		if ( $destructive ) {
@@ -334,6 +347,41 @@ class Abilities {
 	}
 
 	/**
+	 * What each input means, where its route does not say.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function input_texts(): array {
+		static $texts = null;
+		if ( null === $texts ) {
+			/**
+			 * Filters the descriptions of ability inputs. Pro adds its own here.
+			 *
+			 * @since 2.2.2
+			 *
+			 * @param array<string, string> $texts "ability.input", "first part of the route/input" or "input" => description.
+			 */
+			$texts = (array) apply_filters( 'wb_listora_ability_input_texts', require __DIR__ . '/ability-inputs.php' );
+		}
+		return $texts;
+	}
+
+	/**
+	 * Profile address per social platform, as an input.
+	 *
+	 * @param string $description What it is.
+	 * @return array<string, mixed>
+	 */
+	private static function social_links_schema( string $description ): array {
+		return array(
+			'type'                 => 'object',
+			'properties'           => array_fill_keys( array_keys( Field::social_link_platforms() ), array( 'type' => 'string' ) ),
+			'additionalProperties' => false,
+			'description'          => $description,
+		);
+	}
+
+	/**
 	 * What a route reads but does not declare.
 	 *
 	 * @param string               $name Ability name without the namespace.
@@ -348,7 +396,9 @@ class Abilities {
 				foreach ( Listing_Type_Registry::instance()->get_all() as $type ) {
 					foreach ( $type->get_all_fields() as $field ) {
 						$key    = 'meta_' . $field->get_key();
-						$schema = $field->get_rest_schema();
+						$schema = 'social_links' === $field->get_type()
+							? self::social_links_schema( '' )
+							: $field->get_rest_schema();
 						if ( isset( $properties[ $key ] ) ) {
 							// Two types may use one key for different kinds of value.
 							if ( ( $properties[ $key ]['type'] ?? '' ) !== ( $schema['type'] ?? '' ) ) {
@@ -365,12 +415,7 @@ class Abilities {
 
 			case 'update-my-profile':
 				return array(
-					'social_links' => array(
-						'type'                 => 'object',
-						'properties'           => array_fill_keys( array_keys( Field::social_link_platforms() ), array( 'type' => 'string' ) ),
-						'additionalProperties' => false,
-						'description'          => __( 'Profile address per platform. Replaces all saved links, so send the ones to keep too.', 'wb-listora' ),
-					),
+					'social_links' => self::social_links_schema( __( 'Profile address per platform. Replaces all saved links, so send the ones to keep too.', 'wb-listora' ) ),
 				);
 		}
 		return array();
@@ -428,6 +473,9 @@ class Abilities {
 		if ( ! str_starts_with( $route, '/manage/' ) ) {
 			unset( $input['confirm'] ); // Only these routes ask for it themselves.
 		}
+		if ( 'PUT /submit/{id}' === $method . ' ' . $route && ! isset( $input['status'] ) && 'draft' === get_post_status( (int) ( $input['id'] ?? 0 ) ) ) {
+			$input['status'] = 'draft'; // The submit form publishes a draft by saving it; a change of its title must not.
+		}
 		$url_params = array();
 		$path       = preg_replace_callback(
 			'/\{(\w+)\}/',
@@ -469,7 +517,11 @@ class Abilities {
 		}
 		// A boolean: core logs a WP_Error from a permission callback as developer misuse.
 		$allowed = call_user_func( $handler['permission_callback'], self::request( $method, $route, $input ) );
-		return ! is_wp_error( $allowed ) && $allowed;
+		if ( is_wp_error( $allowed ) ) {
+			// Let "not found" through: run() asks the route again, which refuses with that 404 where this could only say 403.
+			return 404 === ( $allowed->get_error_data()['status'] ?? 0 );
+		}
+		return (bool) $allowed;
 	}
 
 	/**

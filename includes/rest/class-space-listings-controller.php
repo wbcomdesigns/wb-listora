@@ -423,7 +423,7 @@ class Space_Listings_Controller {
 	 * listing down (the team), or a member withdrawing their own.
 	 *
 	 * @param WP_REST_Request $request Request.
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
 	public function remove( WP_REST_Request $request ) {
 		$space_id = (int) $request['space_id'];
@@ -436,6 +436,9 @@ class Space_Listings_Controller {
 		 */
 		$prior_status = Space_Listings_Model::status_for( $space_id, $listing );
 		$author_id    = (int) get_post_field( 'post_author', $listing );
+		if ( '' === $prior_status ) {
+			return new WP_Error( 'listora_not_found', __( 'This listing is not in this space.', 'wb-listora' ), array( 'status' => 404 ) );
+		}
 
 		if ( $actor_id > 0 && $actor_id === $author_id ) {
 			$context = 'withdraw';

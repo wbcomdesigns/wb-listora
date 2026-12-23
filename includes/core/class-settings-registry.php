@@ -222,7 +222,14 @@ final class Settings_Registry {
 		}
 		$new = self::values( $rows );
 		foreach ( $result as $id => $change ) {
+			if ( empty( $rows[ $id ]['secret'] ) && $new[ $id ] === $change['old'] ) {
+				$errors[] = $id;
+			}
 			$result[ $id ]['new'] = $new[ $id ];
+		}
+		if ( $errors ) {
+			/* translators: %s: setting names */
+			return new \WP_Error( 'listora_setting_not_saved', sprintf( __( 'The site did not save: %s. Other settings you sent are saved.', 'wb-listora' ), implode( ', ', $errors ) ), array( 'status' => 500 ) );
 		}
 		return $result;
 	}

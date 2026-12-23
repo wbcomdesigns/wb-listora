@@ -370,6 +370,7 @@ hooks have proven wiring before you rely on one.
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
 | `wb_listora_abilities` | filter | array $rows | `includes/core/class-abilities.php:143` | - |
+| `wb_listora_ability_input_texts` | filter | array $texts | `includes/core/class-abilities.php:364` | - |
 | `wb_listora_ability_mcp_public` | filter | bool $public, string $name | `includes/core/class-abilities.php:211` | - |
 | `wb_listora_account_deactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:140` | - |
 | `wb_listora_account_deleted` | action | _(none)_ | `includes/privacy/class-account-manager.php:432` | - |

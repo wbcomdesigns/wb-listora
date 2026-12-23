@@ -7688,6 +7688,17 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_ability_input_texts",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "array $texts"
+      ],
+      "where": "includes/core/class-abilities.php:364",
+      "purpose": "Filters the descriptions of ability inputs. Pro adds its own here.",
+      "consumed_by": []
+    },
+    {
       "name": "wb_listora_ability_mcp_public",
       "type": "filter",
       "args_count": 2,

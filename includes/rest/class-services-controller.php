@@ -300,6 +300,10 @@ class Services_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_service( $request ) {
+		if ( 'listora_listing' !== get_post_type( (int) $request->get_param( 'listing_id' ) ) ) {
+			return new WP_Error( 'listora_not_found', __( 'Listing not found.', 'wb-listora' ), array( 'status' => 404 ) );
+		}
+
 		$data = array(
 			'listing_id'       => $request->get_param( 'listing_id' ),
 			'title'            => $request->get_param( 'title' ),
@@ -451,7 +455,7 @@ class Services_Controller extends WP_REST_Controller {
 		$data = array(
 			'id'               => (int) $service['id'],
 			'listing_id'       => (int) $service['listing_id'],
-			'title'            => $service['title'],
+			'title'            => wb_listora_decode_text( $service['title'] ),
 			'description'      => $service['description'],
 			'price'            => null !== $service['price'] ? (float) $service['price'] : null,
 			'price_type'       => $service['price_type'],

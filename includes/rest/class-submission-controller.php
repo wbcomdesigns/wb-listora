@@ -272,6 +272,9 @@ class Submission_Controller extends WP_REST_Controller {
 								array( 'status' => 401 )
 							);
 						}
+						if ( 'listora_listing' !== get_post_type( (int) $request->get_param( 'id' ) ) ) {
+							return new \WP_Error( 'listora_not_found', __( 'Listing not found.', 'wb-listora' ), array( 'status' => 404 ) );
+						}
 						if ( ! wb_listora_user_can_edit_listing( (int) $request->get_param( 'id' ) ) ) {
 							return new \WP_Error(
 								'listora_forbidden',

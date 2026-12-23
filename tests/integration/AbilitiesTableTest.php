@@ -54,6 +54,11 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 			if ( ! empty( $flags['destructive'] ) && ! in_array( 'confirm', (array) ( $input['required'] ?? array() ), true ) ) {
 				$wrong[] = "$name: destructive without confirm";
 			}
+			foreach ( (array) ( $input['properties'] ?? array() ) as $key => $property ) {
+				if ( empty( $property['description'] ) ) {
+					$wrong[] = "$name: $key has no description";
+				}
+			}
 			if ( ! empty( $flags['readonly'] ) && ! empty( $flags['destructive'] ) ) {
 				$wrong[] = "$name: reads and destroys";
 			}
@@ -92,6 +97,33 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'draft', 'post_date' => '2026-03-04 05:06:07' ) );
 		$this->assertStringStartsWith( '2026-03-04T', $this->run_it( 'get-listing', array( 'id' => $id ) )['created_at'] );
+	}
+
+	public function test_a_changed_title_does_not_publish_a_draft() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'draft' ) );
+		$this->run_it( 'update-listing', array( 'id' => $id, 'title' => 'New title', 'confirm' => true ) );
+		$this->assertSame( array( 'New title', 'draft' ), array( get_the_title( $id ), get_post_status( $id ) ) );
+		$this->run_it( 'update-listing', array( 'id' => $id, 'status' => 'publish', 'agree_terms' => true, 'confirm' => true ) );
+		$this->assertNotSame( 'draft', get_post_status( $id ) );
+	}
+
+	public function test_a_wrong_id_is_not_found() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		foreach ( array(
+			'update-listing' => array( 'id' => 999999, 'title' => 'x', 'confirm' => true ),
+			'create-service' => array( 'listing_id' => 999999, 'title' => 'x' ),
+			'delete-review'  => array( 'id' => 999999, 'confirm' => true ),
+		) as $name => $input ) {
+			$answer = wp_get_ability( 'listora/' . $name )->execute( $input );
+			$this->assertWPError( $answer, $name );
+			$this->assertSame( 404, $answer->get_error_data()['status'] ?? 0, $name );
+		}
+		// Somebody else's listing is still refused as before.
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
+		$this->assertNotTrue( wp_get_ability( 'listora/update-listing' )->check_permissions( array( 'id' => 999999, 'confirm' => true ) ) );
+		$this->assertNotTrue( wp_get_ability( 'listora/update-listing' )->check_permissions( array( 'id' => $id, 'confirm' => true ) ) );
 	}
 
 	public function test_the_contract_runs() {
