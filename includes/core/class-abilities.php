@@ -88,7 +88,7 @@ class Abilities {
 			'list-my-reviews'         => array( 'GET', '/dashboard/reviews', __( 'List reviews on and by the current user.', 'wb-listora' ), __( 'List my reviews', 'wb-listora' ), true, false, true, false, 'written:l received:l written_total:i received_total:i written_pages:i received_pages:i written_has_more:b received_has_more:b page:i per_page:i' ),
 			'list-my-claims'          => array( 'GET', '/dashboard/claims', __( 'List the current user\'s claims.', 'wb-listora' ), __( 'List my claims', 'wb-listora' ), true, false, true, false, 'claims:l total:i pages:i has_more:b page:i per_page:i' ),
 			'get-my-profile'          => array( 'GET', '/dashboard/profile', __( 'Get the current user\'s directory profile.', 'wb-listora' ), __( 'Get my profile', 'wb-listora' ), true, false, true, false, 'id:i display_name:s email:s first_name:s last_name:s phone:s website:s social_links:x avatar_url:x bio:s notification_preferences:o notification_events:l listing_count:i review_count:i favorite_count:i member_since:s' ),
-			'update-my-profile'       => array( 'PUT', '/dashboard/profile', __( 'Update the current user\'s directory profile.', 'wb-listora' ), __( 'Update my profile', 'wb-listora' ), false, true, true, false, 'updated:b' ),
+			'update-my-profile'       => array( 'PUT', '/dashboard/profile', __( 'Update the current user\'s directory profile. The email address is changed on the website.', 'wb-listora' ), __( 'Update my profile', 'wb-listora' ), false, true, true, false, 'updated:b' ),
 			'list-my-notifications'   => array( 'GET', '/dashboard/notifications', __( 'List the current user\'s notifications.', 'wb-listora' ), __( 'List my notifications', 'wb-listora' ), true, false, true, false, 'notifications:l unread_count:i total:i pages:i has_more:b' ),
 			'mark-notifications-read' => array( 'PUT', '/dashboard/notifications/read', __( 'Mark notifications as read.', 'wb-listora' ), __( 'Mark notifications read', 'wb-listora' ), false, false, true, false, 'success:b message:s' ),
 			'list-blocked-members'    => array( 'GET', '/me/blocks', __( 'List members the current user blocked.', 'wb-listora' ), __( 'List blocked members', 'wb-listora' ), true, false, true, false, 'items:l total:i' ),
@@ -280,6 +280,9 @@ class Abilities {
 			}
 		}
 
+		if ( 'update-my-profile' === $name ) {
+			unset( $properties['email'] ); // Changing it needs the account password, which must never go through an AI tool.
+		}
 		$properties += self::undeclared( $name, $ids );
 
 		preg_match_all( '/\{(\w+)\}/', $route, $path );
@@ -345,11 +348,7 @@ class Abilities {
 
 			case 'update-my-profile':
 				return array(
-					'current_password' => array(
-						'type'        => 'string',
-						'description' => __( 'Needed to change the email address.', 'wb-listora' ),
-					),
-					'social_links'     => array(
+					'social_links' => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'object' ),
 						'description' => __( 'List of { platform, url }.', 'wb-listora' ),
