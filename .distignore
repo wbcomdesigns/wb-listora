@@ -3,9 +3,7 @@
 # bin/build-release.sh carries its own --exclude list and never reads this file;
 # the only reference to .distignore in that script is the flag that keeps this
 # file itself out of the zip. So an entry here governs nothing.
-#
-# Verified 2026-08-08: CHANGELOG.md is listed below and ships in the dist zip
-# anyway, in both plugins.
+# The release gate reads it to know which missing files are left out on purpose.
 #
 # Kept because `wp dist-archive` and similar tooling DO read it, so it is the
 # right place to record intent — but the authoritative list for our own releases
@@ -46,11 +44,10 @@ webpack.config.js
 /src
 /bin
 /tests
-CLAUDE.md
-AGENTS.md
-CHANGELOG.md
+*.md
+/libs/edd-sl-sdk/composer.json
+/libs/wbcom-credits-sdk/composer.json
 /plan
 /audit
 .contract-audit-baseline.json
-languages/GLOSSARY-*.md
 .wbcom-i18n-glossary.json
