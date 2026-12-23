@@ -2,9 +2,9 @@
 /**
  * WordPress Abilities for every listing, member and owner outcome.
  *
- * Each ability is one REST route. Running it dispatches the route and its
- * permission is the route's own permission callback, so validation, ownership
- * and side effects have one home. Pro adds its rows through
+ * Each ability is one REST route. Only administrators may run one, and the
+ * route's own permission check still applies after that. Running it dispatches
+ * the route, so validation, ownership and side effects have one home. Pro adds its rows through
  * `wb_listora_abilities`; a row whose route is not registered (feature off) is
  * skipped.
  *
@@ -45,95 +45,97 @@ class Abilities {
 	}
 
 	/**
-	 * The ability rows: name => [ method, route, description, label, readonly, destructive, idempotent, open_world ].
+	 * The ability rows: name => [ method, route, description, label, readonly, destructive, idempotent, open_world, output ].
 	 *
 	 * The four flags say what running it does, whatever the method: readonly changes nothing,
 	 * destructive overwrites, removes or spends without an undo, idempotent has no more effect
 	 * when run twice, open_world reaches people or services outside this site.
 	 *
-	 * @return array<string, array{0:string,1:string,2:string,3:string,4:bool,5:bool,6:bool,7:bool}|array{0:string,1:string,2:string,3?:string}>
+	 * Output names what the route answers, see output_schema().
+	 *
+	 * @return array<string, array{0:string,1:string,2:string,3:string,4:bool,5:bool,6:bool,7:bool,8?:string}|array{0:string,1:string,2:string,3?:string}>
 	 */
 	public static function definitions(): array {
 		$rows = array(
 			// Discovery.
-			'search-listings'         => array( 'GET', '/search', __( 'Search published listings by keyword, type, category, location and filters.', 'wb-listora' ), __( 'Search listings', 'wb-listora' ), true, false, true, false ),
-			'list-listings'           => array( 'GET', '/listings', __( 'List listings. Asking for pending or other unpublished statuses needs the matching permission.', 'wb-listora' ), __( 'List listings', 'wb-listora' ), true, false, true, false ),
-			'get-listing'             => array( 'GET', '/listings/{id}/detail', __( 'Get one listing with its details.', 'wb-listora' ), __( 'Get listing', 'wb-listora' ), true, false, true, false ),
-			'get-related-listings'    => array( 'GET', '/listings/{id}/related', __( 'Get listings related to one listing.', 'wb-listora' ), __( 'Get related listings', 'wb-listora' ), true, false, true, false ),
-			'list-listing-types'      => array( 'GET', '/listing-types', __( 'List the listing types.', 'wb-listora' ), __( 'List listing types', 'wb-listora' ), true, false, true, false ),
-			'get-listing-type-fields' => array( 'GET', '/listing-types/{slug}/fields', __( 'Get the fields of a listing type.', 'wb-listora' ), __( 'Get listing type fields', 'wb-listora' ), true, false, true, false ),
-			'list-type-categories'    => array( 'GET', '/listing-types/{slug}/categories', __( 'List the categories of a listing type.', 'wb-listora' ), __( 'List type categories', 'wb-listora' ), true, false, true, false ),
-			'list-reviews'            => array( 'GET', '/listings/{listing_id}/reviews', __( 'List the reviews of a listing. Review text is written by members.', 'wb-listora' ), __( 'List reviews', 'wb-listora' ), true, false, true, false ),
-			'list-services'           => array( 'GET', '/listings/{listing_id}/services', __( 'List the services of a listing.', 'wb-listora' ), __( 'List services', 'wb-listora' ), true, false, true, false ),
+			'search-listings'         => array( 'GET', '/search', __( 'Search published listings by keyword, type, category, location and filters.', 'wb-listora' ), __( 'Search listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b' ),
+			'list-listings'           => array( 'GET', '/listings', __( 'List listings. Asking for pending or other unpublished statuses needs the matching permission.', 'wb-listora' ), __( 'List listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b cursor:x next_cursor:x' ),
+			'get-listing'             => array( 'GET', '/listings/{id}/detail', __( 'Get one listing with its details.', 'wb-listora' ), __( 'Get listing', 'wb-listora' ), true, false, true, false, 'id:i title:s excerpt:s status:s author_id:i date:s modified:s created_at:s updated_at:s featured_image:x url:x content:s listing_type:x categories:l locations:l features:l tags:l meta:x fields:x actions:x geo:x reviews_summary:x favorite_count:i is_favorited:b is_claimed:b claimed_by:x views:i services:l gallery:l business_hours:x related:l author:x is_featured:b featured_until:x is_verified:b schema:x badges:l' ),
+			'get-related-listings'    => array( 'GET', '/listings/{id}/related', __( 'Get listings related to one listing.', 'wb-listora' ), __( 'Get related listings', 'wb-listora' ), true, false, true, false, '[]' ),
+			'list-listing-types'      => array( 'GET', '/listing-types', __( 'List the listing types.', 'wb-listora' ), __( 'List listing types', 'wb-listora' ), true, false, true, false, '[]' ),
+			'get-listing-type-fields' => array( 'GET', '/listing-types/{slug}/fields', __( 'Get the fields of a listing type.', 'wb-listora' ), __( 'Get listing type fields', 'wb-listora' ), true, false, true, false, 'field_groups:l filters:l' ),
+			'list-type-categories'    => array( 'GET', '/listing-types/{slug}/categories', __( 'List the categories of a listing type.', 'wb-listora' ), __( 'List type categories', 'wb-listora' ), true, false, true, false, '[]' ),
+			'list-reviews'            => array( 'GET', '/listings/{listing_id}/reviews', __( 'List the reviews of a listing. Review text is written by members.', 'wb-listora' ), __( 'List reviews', 'wb-listora' ), true, false, true, false, 'reviews:l summary:o total:i pages:i has_more:b cursor:x next_cursor:x viewer_review:x' ),
+			'list-services'           => array( 'GET', '/listings/{listing_id}/services', __( 'List the services of a listing.', 'wb-listora' ), __( 'List services', 'wb-listora' ), true, false, true, false, 'services:l total:i has_more:b' ),
 
 			// Member.
-			'submit-listing'          => array( 'POST', '/submit', __( 'Submit a new listing as the current user.', 'wb-listora' ), __( 'Submit listing', 'wb-listora' ), false, false, false, false ),
-			'update-listing'          => array( 'PUT', '/submit/{id}', __( 'Update a listing the current user may edit.', 'wb-listora' ), __( 'Update listing', 'wb-listora' ), false, true, true, false ),
-			'check-duplicate-listing' => array( 'POST', '/submit/check-duplicate', __( 'Check whether a listing already exists before submitting.', 'wb-listora' ), __( 'Check duplicate listing', 'wb-listora' ), true, false, true, false ),
-			'claim-listing'           => array( 'POST', '/claims', __( 'Claim ownership of a listing.', 'wb-listora' ), __( 'Claim listing', 'wb-listora' ), false, false, false, false ),
-			'create-review'           => array( 'POST', '/listings/{listing_id}/reviews', __( 'Post a review on a listing.', 'wb-listora' ), __( 'Create review', 'wb-listora' ), false, false, false, false ),
-			'update-review'           => array( 'PUT', '/reviews/{id}', __( 'Edit a review; moderators can also approve or reject it.', 'wb-listora' ), __( 'Update review', 'wb-listora' ), false, true, true, false ),
-			'delete-review'           => array( 'DELETE', '/reviews/{id}', __( 'Delete a review.', 'wb-listora' ), __( 'Delete review', 'wb-listora' ), false, true, true, false ),
-			'vote-review-helpful'     => array( 'POST', '/reviews/{id}/helpful', __( 'Mark a review as helpful.', 'wb-listora' ), __( 'Vote review helpful', 'wb-listora' ), false, false, false, false ),
-			'report-review'           => array( 'POST', '/reviews/{id}/report', __( 'Report a review to the site owner.', 'wb-listora' ), __( 'Report review', 'wb-listora' ), false, false, false, false ),
-			'report-listing'          => array( 'POST', '/listings/{id}/report', __( 'Report a listing to the site owner.', 'wb-listora' ), __( 'Report listing', 'wb-listora' ), false, false, false, false ),
-			'list-favorites'          => array( 'GET', '/favorites', __( 'List the current user\'s saved listings.', 'wb-listora' ), __( 'List favorites', 'wb-listora' ), true, false, true, false ),
-			'add-favorite'            => array( 'POST', '/favorites', __( 'Save a listing.', 'wb-listora' ), __( 'Add favorite', 'wb-listora' ), false, false, true, false ),
-			'remove-favorite'         => array( 'DELETE', '/favorites/{listing_id}', __( 'Remove a saved listing.', 'wb-listora' ), __( 'Remove favorite', 'wb-listora' ), false, false, true, false ),
-			'contact-listing-owner'   => array( 'POST', '/listings/{id}/contact-form', __( 'Send a message to a listing owner. Sends an email.', 'wb-listora' ), __( 'Contact listing owner', 'wb-listora' ), false, false, false, true ),
-			'get-my-stats'            => array( 'GET', '/dashboard/stats', __( 'Get the current user\'s directory figures.', 'wb-listora' ), __( 'Get my stats', 'wb-listora' ), true, false, true, false ),
-			'list-my-listings'        => array( 'GET', '/dashboard/listings', __( 'List the current user\'s listings.', 'wb-listora' ), __( 'List my listings', 'wb-listora' ), true, false, true, false ),
-			'list-my-reviews'         => array( 'GET', '/dashboard/reviews', __( 'List reviews on and by the current user.', 'wb-listora' ), __( 'List my reviews', 'wb-listora' ), true, false, true, false ),
-			'list-my-claims'          => array( 'GET', '/dashboard/claims', __( 'List the current user\'s claims.', 'wb-listora' ), __( 'List my claims', 'wb-listora' ), true, false, true, false ),
-			'get-my-profile'          => array( 'GET', '/dashboard/profile', __( 'Get the current user\'s directory profile.', 'wb-listora' ), __( 'Get my profile', 'wb-listora' ), true, false, true, false ),
-			'update-my-profile'       => array( 'PUT', '/dashboard/profile', __( 'Update the current user\'s directory profile.', 'wb-listora' ), __( 'Update my profile', 'wb-listora' ), false, true, true, false ),
-			'list-my-notifications'   => array( 'GET', '/dashboard/notifications', __( 'List the current user\'s notifications.', 'wb-listora' ), __( 'List my notifications', 'wb-listora' ), true, false, true, false ),
-			'mark-notifications-read' => array( 'PUT', '/dashboard/notifications/read', __( 'Mark notifications as read.', 'wb-listora' ), __( 'Mark notifications read', 'wb-listora' ), false, false, true, false ),
-			'list-blocked-members'    => array( 'GET', '/me/blocks', __( 'List members the current user blocked.', 'wb-listora' ), __( 'List blocked members', 'wb-listora' ), true, false, true, false ),
-			'block-member'            => array( 'POST', '/me/blocks', __( 'Block a member.', 'wb-listora' ), __( 'Block member', 'wb-listora' ), false, false, true, false ),
-			'unblock-member'          => array( 'DELETE', '/me/blocks/{user_id}', __( 'Unblock a member.', 'wb-listora' ), __( 'Unblock member', 'wb-listora' ), false, false, true, false ),
+			'submit-listing'          => array( 'POST', '/submit', __( 'Submit a new listing as the current user.', 'wb-listora' ), __( 'Submit listing', 'wb-listora' ), false, false, false, false, 'id:i status:s url:s message:s submitted:b' ),
+			'update-listing'          => array( 'PUT', '/submit/{id}', __( 'Update a listing the current user may edit.', 'wb-listora' ), __( 'Update listing', 'wb-listora' ), false, true, true, false, 'id:i status:s url:s message:s submitted:b' ),
+			'check-duplicate-listing' => array( 'POST', '/submit/check-duplicate', __( 'Check whether a listing already exists before submitting.', 'wb-listora' ), __( 'Check duplicate listing', 'wb-listora' ), true, false, true, false, 'duplicates:l has_match:b' ),
+			'claim-listing'           => array( 'POST', '/claims', __( 'Claim ownership of a listing.', 'wb-listora' ), __( 'Claim listing', 'wb-listora' ), false, false, false, false, 'id:i status:s message:s' ),
+			'create-review'           => array( 'POST', '/listings/{listing_id}/reviews', __( 'Post a review on a listing.', 'wb-listora' ), __( 'Create review', 'wb-listora' ), false, false, false, false, 'id:i status:s message:s' ),
+			'update-review'           => array( 'PUT', '/reviews/{id}', __( 'Edit a review; moderators can also approve or reject it.', 'wb-listora' ), __( 'Update review', 'wb-listora' ), false, true, true, false, 'updated:b' ),
+			'delete-review'           => array( 'DELETE', '/reviews/{id}', __( 'Delete a review.', 'wb-listora' ), __( 'Delete review', 'wb-listora' ), false, true, true, false, 'deleted:b' ),
+			'vote-review-helpful'     => array( 'POST', '/reviews/{id}/helpful', __( 'Mark a review as helpful.', 'wb-listora' ), __( 'Vote review helpful', 'wb-listora' ), false, false, false, false, 'helpful_count:i' ),
+			'report-review'           => array( 'POST', '/reviews/{id}/report', __( 'Report a review to the site owner.', 'wb-listora' ), __( 'Report review', 'wb-listora' ), false, false, false, false, 'reported:b' ),
+			'report-listing'          => array( 'POST', '/listings/{id}/report', __( 'Report a listing to the site owner.', 'wb-listora' ), __( 'Report listing', 'wb-listora' ), false, false, false, false, 'reported:b' ),
+			'list-favorites'          => array( 'GET', '/favorites', __( 'List the current user\'s saved listings.', 'wb-listora' ), __( 'List favorites', 'wb-listora' ), true, false, true, false, 'favorites:l total:i pages:i has_more:b' ),
+			'add-favorite'            => array( 'POST', '/favorites', __( 'Save a listing.', 'wb-listora' ), __( 'Add favorite', 'wb-listora' ), false, false, true, false, 'favorited:b message:s' ),
+			'remove-favorite'         => array( 'DELETE', '/favorites/{listing_id}', __( 'Remove a saved listing.', 'wb-listora' ), __( 'Remove favorite', 'wb-listora' ), false, false, true, false, 'favorited:b' ),
+			'contact-listing-owner'   => array( 'POST', '/listings/{id}/contact-form', __( 'Send a message to a listing owner. Sends an email.', 'wb-listora' ), __( 'Contact listing owner', 'wb-listora' ), false, false, false, true, 'sent:b message:s' ),
+			'get-my-stats'            => array( 'GET', '/dashboard/stats', __( 'Get the current user\'s directory figures.', 'wb-listora' ), __( 'Get my stats', 'wb-listora' ), true, false, true, false, 'listings:o reviews:i reviews_written:i reviews_received:i favorites:i claims:o' ),
+			'list-my-listings'        => array( 'GET', '/dashboard/listings', __( 'List the current user\'s listings.', 'wb-listora' ), __( 'List my listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b cursor:x next_cursor:x' ),
+			'list-my-reviews'         => array( 'GET', '/dashboard/reviews', __( 'List reviews on and by the current user.', 'wb-listora' ), __( 'List my reviews', 'wb-listora' ), true, false, true, false, 'written:l received:l written_total:i received_total:i written_pages:i received_pages:i written_has_more:b received_has_more:b page:i per_page:i' ),
+			'list-my-claims'          => array( 'GET', '/dashboard/claims', __( 'List the current user\'s claims.', 'wb-listora' ), __( 'List my claims', 'wb-listora' ), true, false, true, false, 'claims:l total:i pages:i has_more:b page:i per_page:i' ),
+			'get-my-profile'          => array( 'GET', '/dashboard/profile', __( 'Get the current user\'s directory profile.', 'wb-listora' ), __( 'Get my profile', 'wb-listora' ), true, false, true, false, 'id:i display_name:s email:s first_name:s last_name:s phone:s website:s social_links:x avatar_url:x bio:s notification_preferences:o notification_events:l listing_count:i review_count:i favorite_count:i member_since:s' ),
+			'update-my-profile'       => array( 'PUT', '/dashboard/profile', __( 'Update the current user\'s directory profile.', 'wb-listora' ), __( 'Update my profile', 'wb-listora' ), false, true, true, false, 'updated:b' ),
+			'list-my-notifications'   => array( 'GET', '/dashboard/notifications', __( 'List the current user\'s notifications.', 'wb-listora' ), __( 'List my notifications', 'wb-listora' ), true, false, true, false, 'notifications:l unread_count:i total:i pages:i has_more:b' ),
+			'mark-notifications-read' => array( 'PUT', '/dashboard/notifications/read', __( 'Mark notifications as read.', 'wb-listora' ), __( 'Mark notifications read', 'wb-listora' ), false, false, true, false, 'success:b message:s' ),
+			'list-blocked-members'    => array( 'GET', '/me/blocks', __( 'List members the current user blocked.', 'wb-listora' ), __( 'List blocked members', 'wb-listora' ), true, false, true, false, 'items:l total:i' ),
+			'block-member'            => array( 'POST', '/me/blocks', __( 'Block a member.', 'wb-listora' ), __( 'Block member', 'wb-listora' ), false, false, true, false, 'blocked:b user_id:i message:s' ),
+			'unblock-member'          => array( 'DELETE', '/me/blocks/{user_id}', __( 'Unblock a member.', 'wb-listora' ), __( 'Unblock member', 'wb-listora' ), false, false, true, false, 'blocked:b user_id:i' ),
 
 			// Listing owner.
-			'deactivate-listing'      => array( 'POST', '/listings/{id}/deactivate', __( 'Take a listing offline.', 'wb-listora' ), __( 'Deactivate listing', 'wb-listora' ), false, false, true, false ),
-			'reactivate-listing'      => array( 'POST', '/listings/{id}/reactivate', __( 'Put a deactivated listing back online.', 'wb-listora' ), __( 'Reactivate listing', 'wb-listora' ), false, false, true, false ),
-			'get-renewal-quote'       => array( 'GET', '/listings/{id}/renewal-quote', __( 'Get what renewing a listing costs.', 'wb-listora' ), __( 'Get renewal quote', 'wb-listora' ), true, false, true, false ),
-			'renew-listing'           => array( 'POST', '/listings/{id}/renew', __( 'Renew a listing. Can spend credits.', 'wb-listora' ), __( 'Renew listing', 'wb-listora' ), false, true, false, false ),
-			'feature-listing'         => array( 'POST', '/listings/{id}/feature', __( 'Feature a listing. Can spend credits.', 'wb-listora' ), __( 'Feature listing', 'wb-listora' ), false, true, false, false ),
-			'delete-listing'          => array( 'DELETE', '/listings/{id}', __( 'Delete a listing.', 'wb-listora' ), __( 'Delete listing', 'wb-listora' ), false, true, true, false ),
-			'reply-to-review'         => array( 'POST', '/reviews/{id}/reply', __( 'Reply to a review of your listing.', 'wb-listora' ), __( 'Reply to review', 'wb-listora' ), false, false, false, false ),
-			'create-service'          => array( 'POST', '/listings/{listing_id}/services', __( 'Add a service to a listing.', 'wb-listora' ), __( 'Create service', 'wb-listora' ), false, false, false, false ),
-			'update-service'          => array( 'PUT', '/services/{id}', __( 'Update a service.', 'wb-listora' ), __( 'Update service', 'wb-listora' ), false, true, true, false ),
-			'delete-service'          => array( 'DELETE', '/services/{id}', __( 'Delete a service.', 'wb-listora' ), __( 'Delete service', 'wb-listora' ), false, true, true, false ),
-			'reorder-services'        => array( 'POST', '/listings/{listing_id}/services/reorder', __( 'Change the order of a listing\'s services.', 'wb-listora' ), __( 'Reorder services', 'wb-listora' ), false, false, true, false ),
-			'list-leads'              => array( 'GET', '/leads', __( 'List enquiries received. Message text is written by visitors.', 'wb-listora' ), __( 'List leads', 'wb-listora' ), true, false, true, false ),
-			'get-lead'                => array( 'GET', '/leads/{id}', __( 'Get one enquiry.', 'wb-listora' ), __( 'Get lead', 'wb-listora' ), true, false, true, false ),
-			'reply-to-lead'           => array( 'POST', '/leads/{id}/reply', __( 'Reply to an enquiry. Sends an email.', 'wb-listora' ), __( 'Reply to lead', 'wb-listora' ), false, false, false, true ),
-			'delete-lead'             => array( 'DELETE', '/leads/{id}', __( 'Delete an enquiry.', 'wb-listora' ), __( 'Delete lead', 'wb-listora' ), false, true, true, false ),
-			'submit-listing-to-space' => array( 'POST', '/listings/{id}/spaces', __( 'Offer a listing to a community space.', 'wb-listora' ), __( 'Submit listing to space', 'wb-listora' ), false, false, false, false ),
-			'list-space-listings'     => array( 'GET', '/spaces/{space_id}/listings', __( 'List the listings shown in a space.', 'wb-listora' ), __( 'List space listings', 'wb-listora' ), true, false, true, false ),
-			'list-space-pending'      => array( 'GET', '/spaces/{space_id}/listings/pending', __( 'List listings waiting for a space\'s approval.', 'wb-listora' ), __( 'List space pending', 'wb-listora' ), true, false, true, false ),
-			'approve-space-listing'   => array( 'POST', '/spaces/{space_id}/listings/{id}/approve', __( 'Approve a listing for a space.', 'wb-listora' ), __( 'Approve space listing', 'wb-listora' ), false, false, true, false ),
-			'remove-space-listing'    => array( 'DELETE', '/spaces/{space_id}/listings/{id}', __( 'Remove a listing from a space.', 'wb-listora' ), __( 'Remove space listing', 'wb-listora' ), false, false, true, false ),
+			'deactivate-listing'      => array( 'POST', '/listings/{id}/deactivate', __( 'Take a listing offline.', 'wb-listora' ), __( 'Deactivate listing', 'wb-listora' ), false, false, true, false, 'deactivated:b already_deactivated:b message:s' ),
+			'reactivate-listing'      => array( 'POST', '/listings/{id}/reactivate', __( 'Put a deactivated listing back online.', 'wb-listora' ), __( 'Reactivate listing', 'wb-listora' ), false, false, true, false, 'reactivated:b already_active:b message:s' ),
+			'get-renewal-quote'       => array( 'GET', '/listings/{id}/renewal-quote', __( 'Get what renewing a listing costs.', 'wb-listora' ), __( 'Get renewal quote', 'wb-listora' ), true, false, true, false, 'plan_id:i plan_name:s cost:n currency:s duration_days:i days_until_expiry:i? is_expired:b can_renew_now:b renewal_window_days:i reason:s reason_code:s balance:n? expiry:s?' ),
+			'renew-listing'           => array( 'POST', '/listings/{id}/renew', __( 'Renew a listing. Can spend credits.', 'wb-listora' ), __( 'Renew listing', 'wb-listora' ), false, true, false, false, 'renewed:b new_expiry:s new_expiry_human:s credits_deducted:n balance:n? renewal_count:i status:s message:s' ),
+			'feature-listing'         => array( 'POST', '/listings/{id}/feature', __( 'Feature a listing. Can spend credits.', 'wb-listora' ), __( 'Feature listing', 'wb-listora' ), false, true, false, false, 'featured:b permanent:b featured_until:i days:i message:s' ),
+			'delete-listing'          => array( 'DELETE', '/listings/{id}', __( 'Delete a listing.', 'wb-listora' ), __( 'Delete listing', 'wb-listora' ), false, true, true, false, 'deleted:b message:s' ),
+			'reply-to-review'         => array( 'POST', '/reviews/{id}/reply', __( 'Reply to a review of your listing.', 'wb-listora' ), __( 'Reply to review', 'wb-listora' ), false, false, false, false, 'replied:b' ),
+			'create-service'          => array( 'POST', '/listings/{listing_id}/services', __( 'Add a service to a listing.', 'wb-listora' ), __( 'Create service', 'wb-listora' ), false, false, false, false, 'id:i listing_id:i title:s description:s? price:n? price_type:s? duration_minutes:i? image_id:i? image_url:x sort_order:i status:s categories:l created_at:s? updated_at:s?' ),
+			'update-service'          => array( 'PUT', '/services/{id}', __( 'Update a service.', 'wb-listora' ), __( 'Update service', 'wb-listora' ), false, true, true, false, 'id:i listing_id:i title:s description:s? price:n? price_type:s? duration_minutes:i? image_id:i? image_url:x sort_order:i status:s categories:l created_at:s? updated_at:s?' ),
+			'delete-service'          => array( 'DELETE', '/services/{id}', __( 'Delete a service.', 'wb-listora' ), __( 'Delete service', 'wb-listora' ), false, true, true, false, 'deleted:b id:i' ),
+			'reorder-services'        => array( 'POST', '/listings/{listing_id}/services/reorder', __( 'Change the order of a listing\'s services.', 'wb-listora' ), __( 'Reorder services', 'wb-listora' ), false, false, true, false, 'reordered:b' ),
+			'list-leads'              => array( 'GET', '/leads', __( 'List enquiries received. Message text is written by visitors.', 'wb-listora' ), __( 'List leads', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'get-lead'                => array( 'GET', '/leads/{id}', __( 'Get one enquiry.', 'wb-listora' ), __( 'Get lead', 'wb-listora' ), true, false, true, false, '*' ),
+			'reply-to-lead'           => array( 'POST', '/leads/{id}/reply', __( 'Reply to an enquiry. Sends an email.', 'wb-listora' ), __( 'Reply to lead', 'wb-listora' ), false, false, false, true, '*' ),
+			'delete-lead'             => array( 'DELETE', '/leads/{id}', __( 'Delete an enquiry.', 'wb-listora' ), __( 'Delete lead', 'wb-listora' ), false, true, true, false, 'deleted:b previous:x' ),
+			'submit-listing-to-space' => array( 'POST', '/listings/{id}/spaces', __( 'Offer a listing to a community space.', 'wb-listora' ), __( 'Submit listing to space', 'wb-listora' ), false, false, false, false, 'status:s' ),
+			'list-space-listings'     => array( 'GET', '/spaces/{space_id}/listings', __( 'List the listings shown in a space.', 'wb-listora' ), __( 'List space listings', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'list-space-pending'      => array( 'GET', '/spaces/{space_id}/listings/pending', __( 'List listings waiting for a space\'s approval.', 'wb-listora' ), __( 'List space pending', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'approve-space-listing'   => array( 'POST', '/spaces/{space_id}/listings/{id}/approve', __( 'Approve a listing for a space.', 'wb-listora' ), __( 'Approve space listing', 'wb-listora' ), false, false, true, false, 'status:s' ),
+			'remove-space-listing'    => array( 'DELETE', '/spaces/{space_id}/listings/{id}', __( 'Remove a listing from a space.', 'wb-listora' ), __( 'Remove space listing', 'wb-listora' ), false, false, true, false, 'removed:b context:s' ),
 
 			// Site owner.
-			'list-review-queue'       => array( 'GET', '/reviews', __( 'List reviews across the site by status, reported, rating or reply. Review and report text is written by members.', 'wb-listora' ), __( 'List review queue', 'wb-listora' ), true, false, true, false ),
-			'list-listing-reports'    => array( 'GET', '/listings/reports', __( 'List reported listings and what was reported. Report text is written by members.', 'wb-listora' ), __( 'List listing reports', 'wb-listora' ), true, false, true, false ),
-			'clear-listing-reports'   => array( 'DELETE', '/listings/{id}/reports', __( 'Clear the reports on a listing.', 'wb-listora' ), __( 'Clear listing reports', 'wb-listora' ), false, true, true, false ),
-			'list-suspended-members'  => array( 'GET', '/members/suspended', __( 'List suspended members.', 'wb-listora' ), __( 'List suspended members', 'wb-listora' ), true, false, true, false ),
-			'suspend-member'          => array( 'POST', '/members/{user_id}/suspension', __( 'Suspend a member so they cannot post or edit.', 'wb-listora' ), __( 'Suspend member', 'wb-listora' ), false, true, false, false ),
-			'reinstate-member'        => array( 'DELETE', '/members/{user_id}/suspension', __( 'Lift a member\'s suspension.', 'wb-listora' ), __( 'Reinstate member', 'wb-listora' ), false, false, true, false ),
-			'moderate-listings'       => array( 'POST', '/listings/bulk-moderate', __( 'Approve, reject, feature or trash listings by id.', 'wb-listora' ), __( 'Moderate listings', 'wb-listora' ), false, true, false, false ),
-			'list-claims'             => array( 'GET', '/claims', __( 'List ownership claims.', 'wb-listora' ), __( 'List claims', 'wb-listora' ), true, false, true, false ),
-			'decide-claim'            => array( 'PUT', '/claims/{id}', __( 'Approve or reject a claim. Can transfer the listing and send email.', 'wb-listora' ), __( 'Decide claim', 'wb-listora' ), false, true, true, false ),
-			'delete-claim'            => array( 'DELETE', '/claims/{id}', __( 'Delete a claim.', 'wb-listora' ), __( 'Delete claim', 'wb-listora' ), false, true, true, false ),
-			'create-listing-type'     => array( 'POST', '/listing-types', __( 'Create a listing type.', 'wb-listora' ), __( 'Create listing type', 'wb-listora' ), false, false, false, false ),
-			'update-listing-type'     => array( 'PUT', '/listing-types/{slug}', __( 'Update a listing type and its fields.', 'wb-listora' ), __( 'Update listing type', 'wb-listora' ), false, true, true, false ),
-			'delete-listing-type'     => array( 'DELETE', '/listing-types/{slug}', __( 'Delete a listing type.', 'wb-listora' ), __( 'Delete listing type', 'wb-listora' ), false, true, true, false ),
-			'get-settings'            => array( 'GET', '/settings', __( 'Read the directory settings.', 'wb-listora' ), __( 'Get settings', 'wb-listora' ), true, false, true, false ),
-			'update-settings'         => array( 'PUT', '/settings', __( 'Change directory settings.', 'wb-listora' ), __( 'Update settings', 'wb-listora' ), false, true, true, false ),
-			'get-notification-log'    => array( 'GET', '/settings/notifications/log', __( 'See which emails were sent or failed.', 'wb-listora' ), __( 'Get notification log', 'wb-listora' ), true, false, true, false ),
-			'preview-notification'    => array( 'GET', '/settings/notifications/preview', __( 'Preview a notification email.', 'wb-listora' ), __( 'Preview notification', 'wb-listora' ), true, false, true, false ),
-			'send-test-notification'  => array( 'POST', '/settings/notifications/test', __( 'Send a test notification email.', 'wb-listora' ), __( 'Send test notification', 'wb-listora' ), false, false, false, true ),
+			'list-review-queue'       => array( 'GET', '/reviews', __( 'List reviews across the site by status, reported, rating or reply. Review and report text is written by members.', 'wb-listora' ), __( 'List review queue', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'list-listing-reports'    => array( 'GET', '/listings/reports', __( 'List reported listings and what was reported. Report text is written by members.', 'wb-listora' ), __( 'List listing reports', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'clear-listing-reports'   => array( 'DELETE', '/listings/{id}/reports', __( 'Clear the reports on a listing.', 'wb-listora' ), __( 'Clear listing reports', 'wb-listora' ), false, true, true, false, 'listing_id:i cleared:x' ),
+			'list-suspended-members'  => array( 'GET', '/members/suspended', __( 'List suspended members.', 'wb-listora' ), __( 'List suspended members', 'wb-listora' ), true, false, true, false, 'items:l total:i total_pages:i' ),
+			'suspend-member'          => array( 'POST', '/members/{user_id}/suspension', __( 'Suspend a member so they cannot post or edit.', 'wb-listora' ), __( 'Suspend member', 'wb-listora' ), false, true, false, false, 'user_id:i suspended:b' ),
+			'reinstate-member'        => array( 'DELETE', '/members/{user_id}/suspension', __( 'Lift a member\'s suspension.', 'wb-listora' ), __( 'Reinstate member', 'wb-listora' ), false, false, true, false, 'user_id:i suspended:b' ),
+			'moderate-listings'       => array( 'POST', '/listings/bulk-moderate', __( 'Approve, reject, feature or trash listings by id.', 'wb-listora' ), __( 'Moderate listings', 'wb-listora' ), false, true, false, false, 'action:s requested:i succeeded:l failed:x' ),
+			'list-claims'             => array( 'GET', '/claims', __( 'List ownership claims.', 'wb-listora' ), __( 'List claims', 'wb-listora' ), true, false, true, false, 'claims:l total:i pages:i has_more:b' ),
+			'decide-claim'            => array( 'PUT', '/claims/{id}', __( 'Approve or reject a claim. Can transfer the listing and send email.', 'wb-listora' ), __( 'Decide claim', 'wb-listora' ), false, true, true, false, 'id:i status:s message:s' ),
+			'delete-claim'            => array( 'DELETE', '/claims/{id}', __( 'Delete a claim.', 'wb-listora' ), __( 'Delete claim', 'wb-listora' ), false, true, true, false, 'deleted:b' ),
+			'create-listing-type'     => array( 'POST', '/listing-types', __( 'Create a listing type.', 'wb-listora' ), __( 'Create listing type', 'wb-listora' ), false, false, false, false, 'slug:s name:s status:s schema_type:s? icon:s? color:s? map_enabled:b review_enabled:b reviews:s services_enabled:b field_count:i is_builtin:b is_default:b listing_count:i submission_enabled:b moderation:s expiration_days:i field_groups:l' ),
+			'update-listing-type'     => array( 'PUT', '/listing-types/{slug}', __( 'Update a listing type and its fields.', 'wb-listora' ), __( 'Update listing type', 'wb-listora' ), false, true, true, false, 'slug:s name:s status:s schema_type:s? icon:s? color:s? map_enabled:b review_enabled:b reviews:s services_enabled:b field_count:i is_builtin:b is_default:b listing_count:i submission_enabled:b moderation:s expiration_days:i field_groups:l' ),
+			'delete-listing-type'     => array( 'DELETE', '/listing-types/{slug}', __( 'Delete a listing type.', 'wb-listora' ), __( 'Delete listing type', 'wb-listora' ), false, true, true, false, 'deleted:b listings_count:i moved:i message:s' ),
+			'get-settings'            => array( 'GET', '/settings', __( 'Read the directory settings.', 'wb-listora' ), __( 'Get settings', 'wb-listora' ), true, false, true, false, '*' ),
+			'update-settings'         => array( 'PUT', '/settings', __( 'Change directory settings.', 'wb-listora' ), __( 'Update settings', 'wb-listora' ), false, true, true, false, 'updated:b' ),
+			'get-notification-log'    => array( 'GET', '/settings/notifications/log', __( 'See which emails were sent or failed.', 'wb-listora' ), __( 'Get notification log', 'wb-listora' ), true, false, true, false, 'enabled:b retention_days:i entries:l total:i page:i per_page:i pages:i' ),
+			'preview-notification'    => array( 'GET', '/settings/notifications/preview', __( 'Preview a notification email.', 'wb-listora' ), __( 'Preview notification', 'wb-listora' ), true, false, true, false, 'subject:s body:s' ),
+			'send-test-notification'  => array( 'POST', '/settings/notifications/test', __( 'Send a test notification email.', 'wb-listora' ), __( 'Send test notification', 'wb-listora' ), false, false, false, true, 'sent:b error:s subject:s recipient:s' ),
 		);
 
 		/**
@@ -141,7 +143,7 @@ class Abilities {
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param array $rows name => [ method, route (under listora/v1), description, label, readonly, destructive, idempotent, open_world ].
+		 * @param array $rows name => [ method, route (under listora/v1), description, label, readonly, destructive, idempotent, open_world, output ].
 		 *                    The shape before 2.2.1, [ method, route, description, 'read' or 'destroy' ], still works.
 		 */
 		return (array) apply_filters( 'wb_listora_abilities', $rows );
@@ -165,56 +167,59 @@ class Abilities {
 			}
 			list( , , , $label, $readonly, $destructive, $idempotent, $open_world ) = $row;
 
-			wp_register_ability(
-				'listora/' . $name,
-				array(
-					'label'               => $label,
-					'description'         => $description,
-					'category'            => self::CATEGORY,
-					'input_schema'        => self::input_schema( $route, $handler ),
-					'execute_callback'    => static function ( $input = array() ) use ( $method, $route ) {
-						return self::run( $method, $route, (array) $input );
-					},
-					'permission_callback' => static function ( $input = array() ) use ( $method, $route ) {
-						return self::can( $method, $route, (array) $input );
-					},
-					'meta'                => array(
-						'show_in_rest' => true,
-						'mcp'          => array( 'public' => self::is_mcp_public( $name, $readonly ) ),
-						'annotations'  => array(
-							'readonly'    => $readonly,
-							'destructive' => $destructive,
-							'idempotent'  => $idempotent,
-							'open_world'  => $open_world,
-						),
+			$output = (string) ( $row[8] ?? '' );
+			$public = self::is_public( $name );
+
+			$args = array(
+				'label'               => $label,
+				'description'         => $description,
+				'category'            => self::CATEGORY,
+				'input_schema'        => self::input_schema( $name, $route, $handler, $destructive ),
+				'execute_callback'    => static function ( $input = array() ) use ( $method, $route, $output ) {
+					return self::run( $method, $route, (array) $input, str_starts_with( $output, '[]' ) );
+				},
+				'permission_callback' => static function ( $input = array() ) use ( $method, $route ) {
+					// One place for every row: AI access is for administrators.
+					return current_user_can( 'manage_options' ) && self::can( $method, $route, (array) $input );
+				},
+				'meta'                => array(
+					'show_in_rest' => true,
+					'public'       => $public,
+					'mcp'          => array( 'public' => $public ),
+					'annotations'  => array(
+						'readonly'    => $readonly,
+						'destructive' => $destructive,
+						'idempotent'  => $idempotent,
+						'open_world'  => $open_world,
 					),
-				)
+				),
 			);
+			if ( '' !== $output ) {
+				$args['output_schema'] = self::output_schema( $output );
+			}
+			wp_register_ability( 'listora/' . $name, $args );
 		}
 	}
 
 	/**
-	 * Whether an MCP connector is offered this ability: reading and moderation.
+	 * Whether AI tools (an MCP connector, an AI chat) are offered this ability.
 	 *
-	 * Member writes and anything that moves money stay off, and so do reads that
-	 * return keys, addresses of outgoing hooks, tax details or visitor IPs.
+	 * All are, except those that answer with a signing secret or a private link.
 	 *
 	 * @param string $name Ability name without the namespace.
-	 * @param bool   $read Whether it changes nothing.
 	 * @return bool
 	 */
-	private static function is_mcp_public( string $name, bool $read ): bool {
-		$private    = array( 'get-settings', 'get-notification-log', 'get-billing-details', 'list-webhooks', 'list-webhook-deliveries', 'get-audit-log', 'get-receipt', 'get-coupon-usage', 'list-moderators', 'list-leads', 'get-lead' ); // The last four return people's emails.
-		$moderation = array( 'moderate-listings', 'decide-claim', 'update-review', 'delete-review', 'clear-listing-reports', 'suspend-member', 'reinstate-member' );
-		$public     = $read ? ! in_array( $name, $private, true ) : in_array( $name, $moderation, true );
+	private static function is_public( string $name ): bool {
+		// A new webhook answers with its signing secret; the others answer with a receipt link that opens without a login.
+		$public = ! in_array( $name, array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' ), true );
 
 		/**
-		 * Filters whether an MCP connector is offered a Listora ability. The
-		 * ability's own permission check applies either way.
+		 * Filters whether AI tools are offered a Listora ability. Only
+		 * administrators can run one either way.
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param bool   $public Default: reads without sensitive data, and moderation.
+		 * @param bool   $public Default true, except abilities that answer with a secret or a private link.
 		 * @param string $name   Ability name without the namespace.
 		 */
 		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );
@@ -244,21 +249,30 @@ class Abilities {
 	}
 
 	/**
-	 * Input schema from the route's declared arguments plus its path parameters.
+	 * Input schema: the route's declared arguments, its path parameters and what it reads without
+	 * declaring. Anything else is refused.
 	 *
-	 * @param string               $route   Route template.
-	 * @param array<string, mixed> $handler REST handler.
+	 * @param string               $name        Ability name without the namespace.
+	 * @param string               $route       Route template.
+	 * @param array<string, mixed> $handler     REST handler.
+	 * @param bool                 $destructive Whether it must be confirmed.
 	 * @return array<string, mixed>
 	 */
-	private static function input_schema( string $route, array $handler ): array {
+	private static function input_schema( string $name, string $route, array $handler, bool $destructive ): array {
 		$properties = array();
 		$required   = array();
 		$keep       = array_flip( array( 'type', 'description', 'enum', 'default', 'items', 'properties', 'format', 'minimum', 'maximum', 'minLength', 'maxLength' ) );
+		$ids        = array(
+			'type'  => 'array',
+			'items' => array( 'type' => 'integer' ),
+		);
+		// Form plumbing: browser tokens and spam traps mean nothing here.
+		$args = array_diff_key( (array) ( $handler['args'] ?? array() ), array_flip( array( 'listora_nonce', 'listora_hp_field', 'hp', 'listora_captcha_token', 'listora_captcha_provider' ) ) );
 
-		foreach ( (array) ( $handler['args'] ?? array() ) as $key => $arg ) {
+		foreach ( $args as $key => $arg ) {
 			$property = array_intersect_key( (array) $arg, $keep );
 			if ( empty( $property['type'] ) ) {
-				$property['type'] = array( 'string', 'number', 'integer', 'boolean', 'array', 'object', 'null' );
+				$property += in_array( $key, array( 'features', 'categories' ), true ) ? $ids : array( 'type' => 'integer' );
 			}
 			$properties[ $key ] = $property;
 			if ( ! empty( $arg['required'] ) ) {
@@ -266,17 +280,27 @@ class Abilities {
 			}
 		}
 
+		$properties += self::undeclared( $name, $ids );
+
 		preg_match_all( '/\{(\w+)\}/', $route, $path );
 		foreach ( $path[1] as $key ) {
 			$properties[ $key ] = array( 'type' => 'slug' === $key ? 'string' : 'integer' );
 			$required[]         = $key;
 		}
 
+		if ( $destructive ) {
+			$properties['confirm'] = array(
+				'type'        => 'boolean',
+				'enum'        => array( true ),
+				'description' => __( 'Must be true. This removes, overwrites or spends something, so ask the site owner first.', 'wb-listora' ),
+			);
+			$required[]            = 'confirm';
+		}
+
 		$schema = array(
 			'type'                 => 'object',
 			'properties'           => $properties,
-			// Some routes read fields they cannot declare (per-type listing fields).
-			'additionalProperties' => true,
+			'additionalProperties' => false,
 		);
 		if ( $required ) {
 			$schema['required'] = array_values( array_unique( $required ) );
@@ -284,6 +308,95 @@ class Abilities {
 			$schema['default'] = array();
 		}
 		return $schema;
+	}
+
+	/**
+	 * What a route reads but does not declare.
+	 *
+	 * @param string               $name Ability name without the namespace.
+	 * @param array<string, mixed> $ids  Schema of a list of IDs.
+	 * @return array<string, array<string, mixed>>
+	 */
+	private static function undeclared( string $name, array $ids ): array {
+		switch ( $name ) {
+			case 'submit-listing':
+			case 'update-listing':
+				$properties = array( 'gallery' => $ids + array( 'description' => __( 'Media IDs of the gallery pictures.', 'wb-listora' ) ) );
+				foreach ( Listing_Type_Registry::instance()->get_all() as $type ) {
+					foreach ( $type->get_all_fields() as $field ) {
+						$key    = 'meta_' . $field->get_key();
+						$schema = $field->get_rest_schema();
+						if ( isset( $properties[ $key ] ) ) {
+							// Two types may use one key for different kinds of value.
+							if ( ( $properties[ $key ]['type'] ?? '' ) !== ( $schema['type'] ?? '' ) ) {
+								$properties[ $key ]['type'] = array_values( array_unique( array_merge( (array) $properties[ $key ]['type'], (array) $schema['type'] ) ) );
+							}
+							unset( $properties[ $key ]['enum'] );
+							$properties[ $key ]['description'] .= ', ' . $type->get_name();
+							continue;
+						}
+						$properties[ $key ] = array( 'description' => $field->get_label() . ': ' . $type->get_name() ) + $schema;
+					}
+				}
+				return $properties;
+
+			case 'create-review':
+				return array( 'review_photos' => $ids + array( 'description' => __( 'Media IDs of photos for the review.', 'wb-listora' ) ) );
+
+			case 'update-my-profile':
+				return array(
+					'current_password' => array(
+						'type'        => 'string',
+						'description' => __( 'Needed to change the email address.', 'wb-listora' ),
+					),
+					'social_links'     => array(
+						'type'        => 'array',
+						'items'       => array( 'type' => 'object' ),
+						'description' => __( 'List of { platform, url }.', 'wb-listora' ),
+					),
+				);
+		}
+		return array();
+	}
+
+	/**
+	 * Output schema from the short form in a row: "id:i title:s price:n?".
+	 *
+	 * Types: s string, i integer, n number, b boolean, l list, o object, x any; "?" may be null.
+	 * "[]" is a bare list, answered as { items, total }. "*" is an object whose keys depend on the site.
+	 *
+	 * @param string $output Short form.
+	 * @return array<string, mixed>
+	 */
+	private static function output_schema( string $output ): array {
+		if ( '*' === $output ) {
+			return array( 'type' => 'object' );
+		}
+		if ( '[]' === $output ) {
+			$output = 'items:l total:i total_pages:i';
+		}
+		$types      = array(
+			's' => 'string',
+			'i' => 'integer',
+			'n' => 'number',
+			'b' => 'boolean',
+			'l' => 'array',
+			'o' => 'object',
+		);
+		$properties = array();
+		foreach ( explode( ' ', $output ) as $part ) {
+			list( $key, $type ) = explode( ':', $part );
+			$code               = $type[0];
+			if ( 'x' === $code ) {
+				$properties[ $key ] = array( 'type' => array( 'object', 'array', 'string', 'number', 'boolean', 'null' ) );
+			} else {
+				$properties[ $key ] = array( 'type' => str_ends_with( $type, '?' ) ? array( $types[ $code ], 'null' ) : $types[ $code ] );
+			}
+		}
+		return array(
+			'type'       => 'object',
+			'properties' => $properties,
+		);
 	}
 
 	/**
@@ -295,6 +408,7 @@ class Abilities {
 	 * @return \WP_REST_Request
 	 */
 	private static function request( string $method, string $route, array $input ): \WP_REST_Request {
+		unset( $input['confirm'] );
 		$url_params = array();
 		$path       = preg_replace_callback(
 			'/\{(\w+)\}/',
@@ -345,19 +459,20 @@ class Abilities {
 	 * @param string               $method HTTP method.
 	 * @param string               $route  Route template.
 	 * @param array<string, mixed> $input  Ability input.
+	 * @param bool                 $is_list Whether the route answers a bare list.
 	 * @return mixed|\WP_Error
 	 */
-	public static function run( string $method, string $route, array $input ) {
+	public static function run( string $method, string $route, array $input, bool $is_list = false ) {
 		$response = rest_do_request( self::request( $method, $route, $input ) );
 		if ( $response->is_error() ) {
 			return $response->as_error();
 		}
 		$data    = rest_get_server()->response_to_data( $response, false );
 		$headers = $response->get_headers();
-		if ( isset( $headers['X-WP-Total'] ) && is_array( $data ) && wp_is_numeric_array( $data ) ) {
+		if ( $is_list || ( isset( $headers['X-WP-Total'] ) && is_array( $data ) && wp_is_numeric_array( $data ) ) ) {
 			return array(
-				'items'       => $data,
-				'total'       => (int) $headers['X-WP-Total'],
+				'items'       => array_values( (array) $data ),
+				'total'       => (int) ( $headers['X-WP-Total'] ?? count( (array) $data ) ),
 				'total_pages' => (int) ( $headers['X-WP-TotalPages'] ?? 1 ),
 			);
 		}
