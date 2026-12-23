@@ -463,7 +463,8 @@ class Settings_Page {
 
 		// Flush rewrites if slugs changed.
 		if ( ( $old['listing_slug'] ?? '' ) !== ( $sanitized['listing_slug'] ?? '' ) ) {
-			add_action( 'shutdown', 'flush_rewrite_rules' );
+			// On the next load: the post type still has the old address in this request.
+			set_transient( 'wb_listora_flush_rewrites_pending', 1, DAY_IN_SECONDS );
 		}
 
 		return $sanitized;
