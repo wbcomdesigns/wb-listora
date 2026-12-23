@@ -38,6 +38,14 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
+= 2.2.2 - December 2026 =
+
+* New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
+* Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
+* Fix      - Removing demo content gives each listing type its own features and categories back.
+* Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
+* Compat   - Released together with WB Listora Pro 2.2.2. Install both updates together.
+
 = 2.2.1 - December 2026 =
 
 A closed directory also closes the page-head API of Yoast and Rank Math.
