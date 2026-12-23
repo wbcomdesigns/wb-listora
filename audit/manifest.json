@@ -802,6 +802,145 @@
         "purpose": "Send the owner's reply to a lead by email and save it"
       },
       {
+        "route": "/listora/v1/manage/listings/{id}/verify-email",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: verify-listing-email"
+      },
+      {
+        "route": "/listora/v1/manage/listings/{id}/restore",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: restore-listing"
+      },
+      {
+        "route": "/listora/v1/manage/listings/{id}/author",
+        "methods": [
+          "PUT"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: set-listing-author"
+      },
+      {
+        "route": "/listora/v1/manage/renewal-reminders",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: send-renewal-reminder"
+      },
+      {
+        "route": "/listora/v1/manage/reindex",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: reindex-search"
+      },
+      {
+        "route": "/listora/v1/manage/terms",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: list-terms, create-term"
+      },
+      {
+        "route": "/listora/v1/manage/terms/{id}",
+        "methods": [
+          "PUT",
+          "DELETE"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: update-term, delete-term"
+      },
+      {
+        "route": "/listora/v1/manage/email-templates",
+        "methods": [
+          "GET"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: get-email-templates"
+      },
+      {
+        "route": "/listora/v1/manage/email-templates/{event}",
+        "methods": [
+          "PUT",
+          "DELETE"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: update-email-template, reset-email-template"
+      },
+      {
+        "route": "/listora/v1/manage/email-log/{id}/resend",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: resend-notification"
+      },
+      {
+        "route": "/listora/v1/manage/pages",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: create-page"
+      },
+      {
+        "route": "/listora/v1/manage/menu",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: add-pages-to-menu"
+      },
+      {
+        "route": "/listora/v1/manage/export/listings",
+        "methods": [
+          "GET"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: export-listings"
+      },
+      {
+        "route": "/listora/v1/manage/import/listings",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: import-listings"
+      },
+      {
+        "route": "/listora/v1/manage/migrations",
+        "methods": [
+          "GET",
+          "POST"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: list-migrations, run-migration"
+      },
+      {
         "route": "/listora/v1/manage/settings",
         "methods": [
           "GET",

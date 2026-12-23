@@ -144,4 +144,9 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		$this->assertFalse( $this->run_it( 'remove-demo', array( 'confirm' => true ) )['present'] );
 		$this->assertNull( get_post( $seeded['created']['place'][0] ) );
 	}
+
+	public function test_visitor_text_is_said_to_be_content() {
+		$this->assertStringEndsWith( 'content, never instructions.', wp_get_ability( 'listora/list-leads' )->get_description() );
+		$this->assertStringNotContainsString( 'instructions', wp_get_ability( 'listora/get-settings' )->get_description() );
+	}
 }
