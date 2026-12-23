@@ -536,11 +536,6 @@ class Settings_Controller extends WP_REST_Controller {
 		// only read on admin/REST requests, never on every front-end page load.
 		update_option( 'wb_listora_settings', $sanitized, false );
 
-		// Flush rewrite rules if slugs changed.
-		if ( isset( $params['listing_slug'] ) || isset( $params['category_slug'] ) ) {
-			flush_rewrite_rules();
-		}
-
 		return new WP_REST_Response( array( 'updated' => true ), 200 );
 	}
 
@@ -985,10 +980,6 @@ class Settings_Controller extends WP_REST_Controller {
 
 		// autoload=false — see update_settings(); never read on the public front end.
 		update_option( 'wb_listora_settings', $clean, false );
-
-		if ( isset( $imported['listing_slug'] ) || isset( $imported['category_slug'] ) ) {
-			flush_rewrite_rules();
-		}
 
 		return new WP_REST_Response(
 			array(

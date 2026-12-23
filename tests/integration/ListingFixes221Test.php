@@ -103,16 +103,16 @@ class ListingFixes221Test extends WP_UnitTestCase {
 		$old  = static fn( $rows ) => $rows + array( 'old-shape' => array( 'POST', '/search', 'Old', 'destroy' ) );
 		$rows = \WBListora\Core\Abilities::definitions();
 		foreach ( $rows as $name => $row ) {
-			$this->assertCount( 8, $row, $name );
+			$this->assertCount( 9, $row, $name );
 			$this->assertNotEmpty( $row[3], $name );
-			$this->assertSame( array(), array_filter( array_slice( $row, 4 ), static fn( $flag ) => ! is_bool( $flag ) ), $name );
+			$this->assertSame( array(), array_filter( array_slice( $row, 4, 4 ), static fn( $flag ) => ! is_bool( $flag ) ), $name );
 			$this->assertFalse( $row[4] && $row[5], $name );
 			$this->assertTrue( 'GET' !== $row[0] || $row[4], $name );
 		}
 		foreach ( array( 'unblock-member', 'remove-favorite', 'remove-space-listing', 'reinstate-member' ) as $name ) {
 			$this->assertFalse( $rows[ $name ][5], $name );
 		}
-		$this->assertTrue( $rows['update-review'][5] && $rows['update-settings'][5] && $rows['contact-listing-owner'][7] );
+		$this->assertTrue( $rows['update-review'][5] && ! $rows['update-settings'][5] && $rows['contact-listing-owner'][7] );
 		add_filter( 'wb_listora_abilities', $old );
 		$this->assertCount( 4, \WBListora\Core\Abilities::definitions()['old-shape'] );
 	}
