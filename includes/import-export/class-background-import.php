@@ -203,6 +203,8 @@ class Background_Import {
 	/**
 	 * Queue a competitor migration (Directorist, GeoDirectory, ...) one source batch per job.
 	 *
+	 * A source has one run: starting it again while it works returns that run, because two at once can copy a listing twice.
+	 *
 	 * @since 1.9.1
 	 *
 	 * @param string $source Migrator source slug (see wb_listora_get_migrators()).
@@ -215,8 +217,15 @@ class Background_Import {
 			return new \WP_Error( 'listora_unknown_migrator', __( 'No migrator is registered for that source.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 
-		$run_id = self::new_run(
+		$run_id = substr( md5( 'migration-' . $source ), 0, 20 );
+		$state  = self::get_state( $run_id );
+		if ( $state && ! in_array( $state['status'], array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			return $run_id;
+		}
+
+		self::new_run(
 			array(
+				'run_id' => $run_id,
 				'kind'   => 'migration',
 				'source' => $source,
 				'cursor' => 0,              // Source offset.
@@ -1187,7 +1196,7 @@ class Background_Import {
 	 * @return string The run_id.
 	 */
 	private static function new_run( array $seed ): string {
-		$run_id = self::generate_run_id();
+		$run_id = $seed['run_id'] ?? self::generate_run_id();
 
 		$state = wp_parse_args(
 			$seed,
@@ -1240,6 +1249,9 @@ class Background_Import {
 
 		if ( $use_async ) {
 			self::enqueue_batch( $run_id );
+			if ( class_exists( 'ActionScheduler_AsyncRequest_QueueRunner' ) && class_exists( 'ActionScheduler' ) ) {
+				( new \ActionScheduler_AsyncRequest_QueueRunner( \ActionScheduler::store() ) )->maybe_dispatch(); // Starts now, not at the next cron run.
+			}
 			return $run_id;
 		}
 

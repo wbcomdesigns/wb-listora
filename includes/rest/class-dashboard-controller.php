@@ -579,11 +579,11 @@ class Dashboard_Controller extends WP_REST_Controller {
 			$data[] = array(
 				'id'            => (int) $claim['id'],
 				'listing_id'    => (int) $claim['listing_id'],
-				'listing_title' => $claim['listing_title'] ?? '',
+				'listing_title' => wb_listora_decode_text( $claim['listing_title'] ?? '' ),
 				'listing_url'   => get_permalink( (int) $claim['listing_id'] ),
 				'status'        => $claim['status'],
-				'proof_text'    => $claim['proof_text'],
-				'admin_notes'   => $claim['admin_notes'] ?? '',
+				'proof_text'    => wb_listora_decode_text( $claim['proof_text'] ),
+				'admin_notes'   => wb_listora_decode_text( $claim['admin_notes'] ?? '' ),
 				'created_at'    => $claim['created_at'],
 				'updated_at'    => $claim['updated_at'],
 			);
@@ -1020,7 +1020,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 				// Stable per event: the same row keeps its id between requests.
 				'id'         => $row['type'] . '-' . $row['object_id'],
 				'type'       => $row['type'],
-				'message'    => $this->notification_message( $row['type'], $title, (int) $row['rating'] ),
+				'message'    => $this->notification_message( $row['type'], wb_listora_decode_text( $title ), (int) $row['rating'] ),
 				'listing_id' => (int) $row['listing_id'],
 				'date'       => $row['event_at'],
 				'read'       => $row['event_at'] <= $read_at,

@@ -229,12 +229,27 @@ class Moderation_Controller extends WP_REST_Controller {
 		foreach ( $result['rows'] as $row ) {
 			$items[] = Reviews_Controller::format_review_row( $row, $request ) + array(
 				'status'        => (string) $row['status'],
-				'listing_title' => (string) $row['listing_title'],
-				'reports'       => array_values( Reviews_Model::reports( (int) $row['id'] ) ),
+				'listing_title' => wb_listora_decode_text( $row['listing_title'] ),
+				'reports'       => self::plain_reports( Reviews_Model::reports( (int) $row['id'] ) ),
 			);
 		}
 
 		return $this->paged( $items, (int) $result['total'], $per_page );
+	}
+
+	/**
+	 * Reports with their text as the member typed it.
+	 *
+	 * @param array<mixed> $reports Saved reports.
+	 * @return array<int, mixed>
+	 */
+	private static function plain_reports( array $reports ): array {
+		foreach ( $reports as &$report ) {
+			if ( isset( $report['details'] ) ) {
+				$report['details'] = wb_listora_decode_text( $report['details'] );
+			}
+		}
+		return array_values( $reports );
 	}
 
 	/**
@@ -257,9 +272,9 @@ class Moderation_Controller extends WP_REST_Controller {
 		foreach ( $page as $id ) {
 			$items[] = array(
 				'listing_id' => $id,
-				'title'      => get_the_title( $id ),
+				'title'      => wb_listora_decode_text( get_the_title( $id ) ),
 				'status'     => (string) get_post_status( $id ),
-				'reports'    => array_values( Report_Metabox::get_reports( $id ) ),
+				'reports'    => self::plain_reports( Report_Metabox::get_reports( $id ) ),
 			);
 		}
 

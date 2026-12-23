@@ -86,6 +86,9 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 	 */
 	private function serve_pictures( callable $on_request ): callable {
 		$serve = static function ( $pre, $args, $url ) use ( $on_request ) {
+			if ( empty( $args['filename'] ) ) {
+				return new WP_Error( 'no_loopback' ); // The queue starting itself.
+			}
 			$on_request( $url, $args );
 			file_put_contents( $args['filename'], base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP4z8CAFWEXHbQSACj/P8Fu7N9hAAAAAElFTkSuQmCC' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			return array(

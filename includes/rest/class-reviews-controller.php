@@ -412,14 +412,14 @@ class Reviews_Controller extends WP_REST_Controller {
 			'user_id'          => $row_user_id,
 			// False for a deleted or erased account: it cannot be blocked. An empty picture does not say so.
 			'author_exists'    => (bool) $user,
-			'user_name'        => wb_listora_review_author_name( $row_user_id ),
+			'user_name'        => wb_listora_decode_text( wb_listora_review_author_name( $row_user_id ) ),
 			'user_avatar'      => $user ? get_avatar_url( $row_user_id, array( 'size' => 48 ) ) : '',
 			'user_profile_url' => $user_profile_url,
 			'overall_rating'   => (int) $row['overall_rating'],
-			'title'            => $row['title'],
-			'content'          => $row['content'],
+			'title'            => wb_listora_decode_text( $row['title'] ),
+			'content'          => wb_listora_decode_text( $row['content'] ),
 			'helpful_count'    => (int) $row['helpful_count'],
-			'owner_reply'      => $row['owner_reply'] ?: null,
+			'owner_reply'      => $row['owner_reply'] ? wb_listora_decode_text( $row['owner_reply'] ) : null,
 			'owner_reply_at'   => $row['owner_reply_at'] ?: null,
 			'created_at'       => $row['created_at'],
 		);

@@ -228,7 +228,7 @@ class Abilities {
 			'run-setup'               => array( 'POST', '/manage/setup', __( 'Add missing pages, role permissions and standard settings. Never changes what the owner chose or deleted. dry_run only lists it.', 'wb-listora' ), __( 'Run setup', 'wb-listora' ), false, false, true, false, 'dry_run:b changed:l complete:b steps:l can_fix:l' ),
 			'describe'                => array( 'GET', '/manage/describe', __( 'What this plugin is, what visitors can do with it, its settings sections and the demo content it can add.', 'wb-listora' ), __( 'Describe Listora', 'wb-listora' ), true, false, true, false, 'name:s summary:s version:s pro:o does:l demo_kinds:l settings_sections:l needs:l setup_complete:b' ),
 			'get-demo-state'          => array( 'GET', '/manage/demo', __( 'See whether the site has demo content, and how much.', 'wb-listora' ), __( 'Get demo state', 'wb-listora' ), true, false, true, false, 'present:b counts:o build_id:s?' ),
-			'seed-demo'               => array( 'POST', '/manage/demo', __( 'Add sample listings with photos and reviews, a few per call. Call again with next_step until it is null. Sends no mail. dry_run only shows the plan.', 'wb-listora' ), __( 'Add demo content', 'wb-listora' ), false, false, true, false, 'created:o counts:o next_step:s? notes:l' ),
+			'seed-demo'               => array( 'POST', '/manage/demo', __( 'Add sample listings with photos and reviews, a few per call. Call again with next_step, and the same people, profile and start_date, until it is null. Sends no mail. dry_run only shows the plan.', 'wb-listora' ), __( 'Add demo content', 'wb-listora' ), false, false, true, false, 'created:o counts:o next_step:s? notes:l' ),
 			'remove-demo'             => array( 'DELETE', '/manage/demo', __( 'Remove the demo content for good. Listings the owner made stay.', 'wb-listora' ), __( 'Remove demo content', 'wb-listora' ), false, true, true, false, 'removed:o present:b counts:o build_id:s?' ),
 			'get-notification-log'    => array( 'GET', '/settings/notifications/log', __( 'See which emails were sent or failed.', 'wb-listora' ), __( 'Get notification log', 'wb-listora' ), true, false, true, false, 'enabled:b retention_days:i entries:l total:i page:i per_page:i pages:i' ),
 			'preview-notification'    => array( 'GET', '/settings/notifications/preview', __( 'Preview a notification email.', 'wb-listora' ), __( 'Preview notification', 'wb-listora' ), true, false, true, false, 'subject:s body:s' ),
@@ -248,7 +248,8 @@ class Abilities {
 			'create-page'              => array( 'POST', '/manage/pages', __( 'Create a page of the directory that is missing.', 'wb-listora' ), __( 'Create page', 'wb-listora' ), false, false, false, false, 'id:i url:s' ),
 			'add-pages-to-menu'        => array( 'POST', '/manage/menu', __( 'Add the pages of the directory that are in no menu to the site menu.', 'wb-listora' ), __( 'Add pages to menu', 'wb-listora' ), false, false, true, false, 'added:i' ),
 			'list-migrations'          => array( 'GET', '/manage/migrations', __( 'List the directory plugins listings can be moved from, and which have data here.', 'wb-listora' ), __( 'List migrations', 'wb-listora' ), true, false, true, false, 'sources:l' ),
-			'run-migration'            => array( 'POST', '/manage/migrations', __( 'Copy the listings of another directory plugin into this one. Try dry_run first.', 'wb-listora' ), __( 'Run migration', 'wb-listora' ), false, true, false, false, 'imported:i skipped:i errors:i total:i dry_run:b' ),
+			'run-migration'           => array( 'POST', '/manage/migrations', __( 'Copy the listings of another directory plugin into this one, in the background. Try dry_run first. Then ask get-migration with the run_id until done is true.', 'wb-listora' ), __( 'Run migration', 'wb-listora' ), false, true, false, false, 'run_id:s kind:s status:s total:i processed:i imported:i skipped:i errors:i percent:i messages:l done:b dry_run:b' ),
+			'get-migration'           => array( 'GET', '/manage/migrations/{run_id}', __( 'See how far a migration is, by the run_id of run-migration.', 'wb-listora' ), __( 'Get migration progress', 'wb-listora' ), true, false, true, false, 'run_id:s kind:s status:s total:i processed:i imported:i skipped:i errors:i percent:i messages:l done:b' ),
 			'export-listings'          => array( 'GET', '/manage/export/listings', __( 'Export listings as rows, 500 on a page. The column names are on page 1.', 'wb-listora' ), __( 'Export listings', 'wb-listora' ), true, false, true, false, 'columns:l rows:l total:i total_pages:i' ),
 			'import-listings'          => array( 'POST', '/manage/import/listings', __( 'Import listings from CSV, JSON or GeoJSON text. Try dry_run first.', 'wb-listora' ), __( 'Import listings', 'wb-listora' ), false, true, false, false, 'imported:i errors:i skipped:i messages:l dry_run:b' ),
 			'export-settings'          => array( 'GET', '/settings/export', __( 'Export the settings as a backup. Saved keys are hidden, and importing a hidden key keeps the saved one.', 'wb-listora' ), __( 'Export settings', 'wb-listora' ), true, false, true, false, 'plugin:s version:s exported:s settings:o' ),
@@ -459,7 +460,7 @@ class Abilities {
 
 		preg_match_all( '/\{(\w+)\}/', $route, $path );
 		foreach ( $path[1] as $key ) {
-			$properties[ $key ] = array( 'type' => in_array( $key, array( 'slug', 'event' ), true ) ? 'string' : 'integer' );
+			$properties[ $key ] = array( 'type' => in_array( $key, array( 'slug', 'event', 'run_id' ), true ) ? 'string' : 'integer' );
 			$required[]         = $key;
 		}
 

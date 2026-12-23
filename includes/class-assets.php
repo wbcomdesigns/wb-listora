@@ -898,7 +898,6 @@ class Assets {
 				'endpoints' => array(
 					'exportCsv'          => rest_url( 'listora/v1/export/csv' ),
 					'restNonce'          => wp_create_nonce( 'wp_rest' ),
-					'migrationNonce'     => wp_create_nonce( 'listora_migration' ),
 					'demoImportNonce'    => wp_create_nonce( 'listora_demo_import' ),
 					'demoImportUrl'      => admin_url( 'admin-ajax.php' ),
 					'demoDeleteNonce'    => wp_create_nonce( 'listora_demo_delete' ),
@@ -940,19 +939,6 @@ class Assets {
 					'demoDeleteNone'         => __( 'No demo data found to delete.', 'wb-listora' ),
 					'demoDeleteDone'         => __( 'Demo data deleted.', 'wb-listora' ),
 					'demoDeleteFailed'       => __( 'Failed to delete demo data.', 'wb-listora' ),
-					'migrationStarting'      => __( 'Starting...', 'wb-listora' ),
-					'migrationMigrating'     => __( 'Migrating...', 'wb-listora' ),
-					'migrationImported'      => __( 'Imported:', 'wb-listora' ),
-					'migrationSkipped'       => __( 'Skipped:', 'wb-listora' ),
-					'migrationErrors'        => __( 'Errors:', 'wb-listora' ),
-					'migrationErroredMsg'    => __( 'Migration completed with errors. Check the logs for details.', 'wb-listora' ),
-					'migrationDryrunMsg'     => __( 'Dry run complete. No data was imported. Run again without dry run to import.', 'wb-listora' ),
-					'migrationDoneMsg'       => __( 'Migration completed successfully.', 'wb-listora' ),
-					'migrationFailed'        => __( 'Migration failed.', 'wb-listora' ),
-					'migrationComplete'      => __( 'Complete', 'wb-listora' ),
-					'migrationStart'         => __( 'Start Migration', 'wb-listora' ),
-					'migrationRequestFailed' => __( 'Request failed.', 'wb-listora' ),
-					'migrationNetworkErr'    => __( 'Network error. Please try again.', 'wb-listora' ),
 				),
 			)
 		);

@@ -50,14 +50,27 @@ class CSV_Exporter {
 	 * @return int[]
 	 */
 	public static function listing_ids( array $args = array() ): array {
+		return wp_parse_id_list( get_posts( self::query_args( $args ) ) );
+	}
+
+	/**
+	 * The query behind an export, for IDs only.
+	 *
+	 * @param array<string, mixed> $args Export arguments.
+	 * @return array<string, mixed>
+	 */
+	private static function query_args( array $args ): array {
 		$args = self::parse_args( $args );
 
 		$query_args = array(
 			'post_type'      => 'listora_listing',
 			'post_status'    => $args['status'],
 			'posts_per_page' => $args['per_page'],
-			'orderby'        => 'date',
-			'order'          => 'DESC',
+			// The ID too: listings with the same date must not change places between two pages.
+			'orderby'        => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
 		);
@@ -90,17 +103,16 @@ class CSV_Exporter {
 			$query_args['date_query'][] = array( 'before' => $args['date_to'] );
 		}
 
-		return array_map( 'intval', get_posts( $query_args ) );
+		return $query_args;
 	}
 
 	/**
 	 * The columns of an export.
 	 *
 	 * @param array<string, mixed> $args Export arguments.
-	 * @param int[]                $ids  Every listing in the export, from listing_ids().
 	 * @return array{0:string[],1:array<string,string>} Column names, and field key => label for the ones after the fixed columns.
 	 */
-	private static function columns( array $args, array $ids ): array {
+	private static function columns( array $args ): array {
 		$args = self::parse_args( $args );
 
 		// Build headers.
@@ -120,9 +132,24 @@ class CSV_Exporter {
 			if ( $args['type'] ) {
 				$type_slugs = array( $args['type'] => true );
 			} else {
-				// Every type slug in this export's set: one query for all IDs.
-				$present    = wp_get_object_terms( $ids, 'listora_listing_type', array( 'fields' => 'slugs' ) );
-				$type_slugs = is_array( $present ) ? array_fill_keys( $present, true ) : array();
+				// Every type in this export's set: one small question per type, so no page needs the IDs of the whole directory.
+				$slugs      = get_terms(
+					array(
+						'taxonomy'   => 'listora_listing_type',
+						'fields'     => 'slugs',
+						'hide_empty' => false, // Its count leaves out listings that are not published.
+					)
+				);
+				$type_slugs = array();
+				foreach ( is_array( $slugs ) ? $slugs : array() as $slug ) {
+					$first = array(
+						'type'     => $slug,
+						'per_page' => 1,
+					);
+					if ( self::listing_ids( $first + $args ) ) {
+						$type_slugs[ $slug ] = true;
+					}
+				}
 			}
 
 			foreach ( array_keys( $type_slugs ) as $slug ) {
@@ -211,7 +238,7 @@ class CSV_Exporter {
 	 * @return void
 	 */
 	private static function write( array $args, array $ids, $handle ): void {
-		list( $headers, $meta_fields ) = self::columns( $args, $ids );
+		list( $headers, $meta_fields ) = self::columns( $args );
 		fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $headers ), ',', '"', '\\' );
 		foreach ( self::rows( $ids, $meta_fields ) as $row ) {
 			fputcsv( $handle, array_map( array( __CLASS__, 'sanitize_csv_field' ), $row ), ',', '"', '\\' );
@@ -228,13 +255,20 @@ class CSV_Exporter {
 	 * @return array{columns?:string[],rows:array<int, array<int, mixed>>,total:int,total_pages:int} The column names are on page 1 only.
 	 */
 	public static function page( array $args, int $page ): array {
-		$ids                       = self::listing_ids( array( 'per_page' => -1 ) + $args );
-		list( $names, $fields )    = self::columns( $args, $ids );
-		$result                    = 1 === $page ? array( 'columns' => $names ) : array();
+		$query                  = new \WP_Query(
+			array(
+				'posts_per_page'   => self::PAGE,
+				'paged'            => max( 1, $page ),
+				'no_found_rows'    => false,
+				'suppress_filters' => true, // As get_posts() in listing_ids().
+			) + self::query_args( $args )
+		);
+		list( $names, $fields ) = self::columns( $args );
+		$result                 = 1 === $page ? array( 'columns' => $names ) : array();
 		return $result + array(
-			'rows'        => iterator_to_array( self::rows( array_slice( $ids, ( $page - 1 ) * self::PAGE, self::PAGE ), $fields ), false ),
-			'total'       => count( $ids ),
-			'total_pages' => (int) ceil( count( $ids ) / self::PAGE ),
+			'rows'        => iterator_to_array( self::rows( wp_parse_id_list( $query->posts ), $fields ), false ),
+			'total'       => (int) $query->found_posts,
+			'total_pages' => (int) $query->max_num_pages,
 		);
 	}
 

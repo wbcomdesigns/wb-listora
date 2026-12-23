@@ -584,104 +584,6 @@
 	}
 
 	/* ──────────────────────────────────────────────────────────────────
-	   4. Migration — start migration buttons
-	   ────────────────────────────────────────────────────────────────── */
-	function initMigration() {
-		var buttons = document.querySelectorAll( '.listora-migration-start' );
-		if ( ! buttons.length ) {
-			return;
-		}
-
-		buttons.forEach( function ( btn ) {
-			btn.addEventListener( 'click', function () {
-				var source = btn.dataset.source;
-				var dryRun = document.querySelector( '.listora-migration-dryrun[data-source="' + source + '"]' );
-				var isDry  = dryRun ? dryRun.checked : false;
-
-				buttons.forEach( function ( b ) { b.disabled = true; } );
-
-				var progress = document.getElementById( 'listora-progress-' + source );
-				var fill     = document.getElementById( 'listora-fill-' + source );
-				var stats    = document.getElementById( 'listora-stats-' + source );
-				var pctEl    = document.getElementById( 'listora-pct-' + source );
-				var resultEl = document.getElementById( 'listora-result-' + source );
-
-				if ( progress ) progress.classList.add( 'is-active' );
-				if ( resultEl ) resultEl.classList.remove( 'is-visible' );
-				if ( fill ) fill.style.setProperty( '--listora-progress', '0%' );
-				if ( stats ) stats.textContent = t( 'migrationStarting', 'Starting...' );
-
-				btn.textContent = t( 'migrationMigrating', 'Migrating...' );
-				btn.classList.add( 'listora-btn--migrating' );
-
-				var formData = new FormData();
-				formData.append( 'action', 'listora_run_migration' );
-				formData.append( '_nonce', endpoints.migrationNonce || '' );
-				formData.append( 'source', source );
-				formData.append( 'dry_run', isDry ? '1' : '0' );
-
-				abortableFetch( window.ajaxurl, { method: 'POST', body: formData }, 60000 )
-					.then( function ( r ) { return r.json(); } )
-					.then( function ( data ) {
-						if ( data.success ) {
-							var res = data.data;
-							if ( fill ) {
-								fill.style.setProperty( '--listora-progress', '100%' );
-								fill.classList.add( 'listora-migration-progress__fill--complete' );
-							}
-							if ( pctEl ) pctEl.textContent = '100%';
-
-							var msg = t( 'migrationImported', 'Imported:' ) + ' ' + res.imported;
-							msg    += ', ' + t( 'migrationSkipped', 'Skipped:' ) + ' ' + res.skipped;
-							msg    += ', ' + t( 'migrationErrors', 'Errors:' ) + ' ' + res.errors;
-							if ( stats ) stats.textContent = msg;
-
-							var resultClass = res.errors > 0
-								? 'listora-migration-result--error'
-								: ( isDry ? 'listora-migration-result--dryrun' : 'listora-migration-result--success' );
-							var resultMsg = res.errors > 0
-								? t( 'migrationErroredMsg', 'Migration completed with errors. Check the logs for details.' )
-								: ( isDry
-									? t( 'migrationDryrunMsg', 'Dry run complete. No data was imported. Run again without dry run to import.' )
-									: t( 'migrationDoneMsg', 'Migration completed successfully.' ) );
-
-							if ( resultEl ) {
-								resultEl.className   = 'listora-migration-result is-visible ' + resultClass;
-								resultEl.textContent = resultMsg;
-							}
-
-							btn.textContent = t( 'migrationComplete', 'Complete' );
-							btn.classList.remove( 'listora-btn--migrating' );
-						} else {
-							var failMsg = ( data.data && data.data.message ) || t( 'migrationFailed', 'Migration failed.' );
-							if ( stats ) stats.textContent = failMsg;
-							if ( resultEl ) {
-								resultEl.className   = 'listora-migration-result is-visible listora-migration-result--error';
-								resultEl.textContent = failMsg;
-							}
-							btn.textContent = t( 'migrationStart', 'Start Migration' );
-							btn.classList.remove( 'listora-btn--migrating' );
-						}
-						buttons.forEach( function ( b ) { b.disabled = false; } );
-					} )
-					.catch( function ( err ) {
-						var failMsg = isAbortError( err )
-							? ( i18n.networkSlow || 'Network is slow — please try again.' )
-							: ( ( err && err.message ) || t( 'migrationNetworkErr', 'Network error. Please try again.' ) );
-						if ( stats ) stats.textContent = t( 'migrationRequestFailed', 'Request failed.' );
-						if ( resultEl ) {
-							resultEl.className   = 'listora-migration-result is-visible listora-migration-result--error';
-							resultEl.textContent = failMsg;
-						}
-						btn.textContent = t( 'migrationStart', 'Start Migration' );
-						btn.classList.remove( 'listora-btn--migrating' );
-						buttons.forEach( function ( b ) { b.disabled = false; } );
-					} );
-			} );
-		} );
-	}
-
-	/* ──────────────────────────────────────────────────────────────────
 	   5. Demo import — Re-run Demo Import button (Settings → Advanced)
 	   ────────────────────────────────────────────────────────────────── */
 	function initDemoImport() {
@@ -872,7 +774,6 @@
 		initOnboardingDismiss();
 		initReviewReply();
 		initImportExport();
-		initMigration();
 		initDemoImport();
 		initDemoDelete();
 	}

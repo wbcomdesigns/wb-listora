@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	// Ids.
+	'run_id'                            => __( 'The run_id that run-migration answered with.', 'wb-listora' ),
 	'submit/id'                         => __( 'Listing id.', 'wb-listora' ),
 	'listings/id'                       => __( 'Listing id.', 'wb-listora' ),
 	'reviews/id'                        => __( 'Review id.', 'wb-listora' ),

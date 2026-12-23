@@ -1097,13 +1097,6 @@
 	opacity: 0.7;
 }
 
-/* The progress fill width is driven via the --listora-migration-progress
- * CSS custom property that JS sets on the element — no inline style. */
-.listora-migration-progress__fill {
-	width: var(--listora-migration-progress, 0%);
-	transition: width 0.25s ease;
-}
-
 /* ════════════════════════════════════════════════════════════════════
  * Email Log — standalone submenu page (was the Activity Log settings tab).
  * Reuses .listora-settings-block + .listora-notification-log table from

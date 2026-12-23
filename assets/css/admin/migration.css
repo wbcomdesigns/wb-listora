@@ -175,7 +175,7 @@
 
 .listora-migration-progress__fill {
 	height: 100%;
-	width: 0;
+	width: var(--listora-migration-progress, 0%); /* Set by settings-page.js. */
 	background: var(--listora-accent);
 	border-radius: 100px;
 	transition: width 0.3s ease;

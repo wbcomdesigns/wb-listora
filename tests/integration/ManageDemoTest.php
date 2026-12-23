@@ -186,4 +186,15 @@ class ManageDemoTest extends WP_UnitTestCase {
 			$this->assertSame( $row['count'], preg_match_all( "/^\t\t'title' +=>/m", (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "demo/$kind-pack.php" ) ), $kind );
 		}
 	}
+
+	public function test_a_pack_that_fails_says_so() {
+		$break = static function () {
+			throw new RuntimeException( 'broken pack' );
+		};
+		add_action( 'save_post_listora_listing', $break );
+		$answer = $this->demo( 'POST', array( 'kinds' => array( 'hotel' => 3 ) ) );
+		remove_action( 'save_post_listora_listing', $break );
+		$this->assertStringContainsString( 'stopped with an error', implode( ' ', $answer['notes'] ) );
+		$this->assertStringNotContainsString( 'already has', implode( ' ', $answer['notes'] ) );
+	}
 }

@@ -119,12 +119,16 @@ class Demo_Seeder {
 	 * @param int[]                $people  Members to own the listings and write the reviews; none for the demo accounts.
 	 * @param int                  $since   Earliest publish time, 0 for the last 60 days.
 	 * @param array<string, mixed> $profile business, audience, tone, language.
-	 * @return int[] IDs of the new listings.
+	 * @return array{ids:int[],failed:bool} IDs of the new listings, and whether the pack stopped with an error.
 	 */
 	public static function seed_part( string $pack, int $skip, int $take, array $people, int $since, array $profile ): array {
 		if ( ! in_array( $pack, wb_listora_get_demo_packs(), true ) ) {
-			return array();
+			return array(
+				'ids'    => array(),
+				'failed' => true,
+			);
 		}
+		$failed              = false;
 		self::$part          = array(
 			'at'      => 0,
 			'skip'    => $skip,
@@ -139,13 +143,17 @@ class Demo_Seeder {
 		try {
 			require __DIR__ . '/' . $pack . '-pack.php';
 		} catch ( \Throwable $e ) {
+			$failed = true;
 			wb_listora_log( 'Demo: ' . $pack . ' pack: ' . $e->getMessage() );
 		}
 		remove_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX );
 		$created             = self::$part['created'];
 		self::$part          = null;
 		self::$reviewer_pool = array();
-		return $created;
+		return array(
+			'ids'    => $created,
+			'failed' => $failed,
+		);
 	}
 
 	/**

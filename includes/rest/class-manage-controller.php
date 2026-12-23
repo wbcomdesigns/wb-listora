@@ -135,7 +135,7 @@ class Manage_Controller {
 								'tone'     => array( 'type' => 'string' ),
 								'language' => array( 'type' => 'string' ),
 							),
-							'description' => __( 'What the site is about: business, audience, tone, language.', 'wb-listora' ),
+							'description' => __( 'What the site is about: business, audience, tone, language. Send the same with every step.', 'wb-listora' ),
 						),
 						'people'     => array(
 							'type'        => 'array',
@@ -146,7 +146,7 @@ class Manage_Controller {
 							'type'        => 'string',
 							'format'      => 'date',
 							'pattern'     => '^\\d{4}-\\d{2}-\\d{2}$',
-							'description' => __( 'Earliest publish date of the listings, such as 2026-10-01. Empty: the last 60 days.', 'wb-listora' ),
+							'description' => __( 'Earliest publish date of the listings, such as 2026-10-01. Empty: the last 60 days. Send the same with every step.', 'wb-listora' ),
 						),
 						'dry_run'    => array(
 							'type'        => 'boolean',
@@ -155,7 +155,7 @@ class Manage_Controller {
 						),
 						'step'       => array(
 							'type'        => 'string',
-							'description' => __( 'The next_step of the answer before. Repeat until next_step is null.', 'wb-listora' ),
+							'description' => __( 'The next_step of the answer before. Send people, profile and start_date again with it. Repeat until next_step is null.', 'wb-listora' ),
 						),
 					),
 				),
