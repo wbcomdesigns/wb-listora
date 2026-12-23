@@ -38,6 +38,13 @@ final class Shortcode_Guard {
 	private static string $mark = '';
 
 	/**
+	 * Posts whose excerpts are being made, innermost last. The post in the loop can be another one.
+	 *
+	 * @var array<int, \WP_Post|null>
+	 */
+	private static array $excerpts = array();
+
+	/**
 	 * Hook the output and save filters.
 	 *
 	 * @return void
@@ -50,6 +57,24 @@ final class Shortcode_Guard {
 		add_action( 'wp_loaded', array( self::class, 'hook_content' ), PHP_INT_MAX );
 
 		add_filter( 'the_content', array( self::class, 'loop_content' ), 1 );
+		// Around wp_trim_excerpt() at 10.
+		add_filter(
+			'get_the_excerpt',
+			static function ( $text, $post = null ) {
+				self::$excerpts[] = get_post( $post );
+				return $text;
+			},
+			9,
+			2
+		);
+		add_filter(
+			'get_the_excerpt',
+			static function ( $text ) {
+				array_pop( self::$excerpts );
+				return $text;
+			},
+			11
+		);
 		add_filter( 'wp_insert_post_data', array( self::class, 'on_save' ), PHP_INT_MAX, 3 );
 		// WordPress moves the posts of a removed user with a direct query, past the filter above.
 		add_action( 'delete_user', array( self::class, 'on_user_removed' ), 10, 2 );
@@ -156,27 +181,35 @@ final class Shortcode_Guard {
 	 * @return mixed
 	 */
 	public static function loop_content( $content ) {
-		$post = get_post();
-		if ( ! is_string( $content ) || ! $post || ! in_array( $post->post_type, self::TYPES, true ) || self::trusted( (int) $post->post_author ) ) {
+		if ( ! is_string( $content ) ) {
 			return $content;
 		}
-		// Only the post's own text, never a page builder's template around it. WordPress splits it at
-		// "more" and "nextpage", and trims it for an excerpt, so then it no longer equals the stored text.
-		$own = $content === $post->post_content || doing_filter( 'get_the_excerpt' ) || preg_match( '~<!--(?:more|nextpage)~', $post->post_content );
-		return $own ? self::encode( $content ) : $content;
+		// The post an excerpt is made for and the post in the loop: either one is reason enough.
+		foreach ( array( end( self::$excerpts ), get_post() ) as $i => $post ) {
+			if ( ! $post instanceof \WP_Post || ! in_array( $post->post_type, self::TYPES, true ) || self::trusted( (int) $post->post_author ) ) {
+				continue;
+			}
+			// Only the post's own text, never a page builder's template around it. WordPress splits it at
+			// "more" and "nextpage", and trims it for an excerpt, so then it no longer equals the stored text.
+			if ( 0 === $i || $content === $post->post_content || preg_match( '~<!--(?:more|nextpage)~', $post->post_content ) ) {
+				return self::encode( $content );
+			}
+		}
+		return $content;
 	}
 
 	/**
-	 * Text in which nothing can run: block comments are removed and "[" is stored as "&#091;".
+	 * Text in which nothing can run: comments are removed and "[" is stored as "&#091;".
 	 *
-	 * Removing a comment can join the halves of another one around it, so any opener left is made text.
+	 * Removing a comment can join the halves of another one around it, and WordPress drops
+	 * backslashes when it saves, so whatever could still open a comment is made text.
 	 *
 	 * @param string $html Text or HTML.
 	 * @return string
 	 */
 	public static function encode( string $html ): string {
-		$html = preg_replace( '~<!--\s*+/?wp:.*?-->~s', '', $html ) ?? str_replace( '<!--', '&lt;!--', $html );
-		$html = preg_replace( '~<!--(?=\s*+/?wp:)~', '&lt;!--', $html ) ?? str_replace( '<!--', '&lt;!--', $html );
+		$html = preg_replace( '~<!--(?!(?:more|nextpage)-->).*?-->~s', '', $html ) ?? $html;
+		$html = preg_replace( '~<(?=\\\\*+!\\\\*+-\\\\*+-)(?!!--(?:more|nextpage)-->)~', '&lt;', $html ) ?? str_replace( '<', '&lt;', $html );
 		return str_replace( '[', '&#091;', $html );
 	}
 
