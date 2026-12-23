@@ -210,17 +210,17 @@ class Abilities {
 	/**
 	 * Whether AI tools (an MCP connector, an AI chat) are offered this ability.
 	 *
-	 * All are, except those that answer with a secret, a private link, tax details or members'
-	 * email addresses, hold messages from visitors or logs, or reach people outside the site: text a visitor wrote could steer an
-	 * assistant that can also send mail.
+	 * All are, also those that show messages, members' emails and logs: only administrators can
+	 * run them, and they see all of that already. Kept back: what answers with a secret or with a
+	 * link that works without a login, and what exists to reach people outside the site.
 	 *
 	 * @param string $name       Ability name without the namespace.
 	 * @param bool   $open_world Whether it reaches beyond the site.
 	 * @return bool
 	 */
 	private static function is_public( string $name, bool $open_world ): bool {
-		// A new webhook answers with its signing secret; the others answer with a receipt link that opens without a login.
-		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan', 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'list-webhooks', 'get-billing-details', 'update-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' );
+		// A new webhook answers with its signing secret. A webhook's address can be a key by itself (Slack, Zapier). The others answer with a receipt link that opens without a login.
+		$private = array( 'create-webhook', 'list-webhooks', 'get-my-credits', 'get-receipt', 'purchase-plan' );
 		$public  = ! $open_world && ! in_array( $name, $private, true );
 
 		/**
@@ -229,7 +229,7 @@ class Abilities {
 		 *
 		 * @since 2.1.3
 		 *
-		 * @param bool   $public Default true, except secrets, private links, tax details, members' emails, messages, logs and outgoing mail.
+		 * @param bool   $public Default true, except secrets, links that work without a login, and what sends something outside the site.
 		 * @param string $name   Ability name without the namespace.
 		 */
 		return (bool) apply_filters( 'wb_listora_ability_mcp_public', $public, $name );

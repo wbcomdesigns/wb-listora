@@ -22,15 +22,16 @@ class SecurityReview213Test extends WP_UnitTestCase {
 		remove_filter( 'get_user_metadata', $suspended, 10 );
 	}
 
-	public function test_reads_that_return_member_emails_are_not_offered_to_mcp() {
+	public function test_only_secrets_and_outgoing_actions_are_kept_from_mcp() {
 		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_public' );
 		$method->setAccessible( true );
-		foreach ( array( 'get-coupon-usage', 'get-billing-details', 'update-billing-details', 'list-need-responses', 'list-my-needs' ) as $name ) {
+		foreach ( array( 'create-webhook', 'list-webhooks', 'get-my-credits', 'get-receipt', 'purchase-plan' ) as $name ) {
 			$this->assertFalse( $method->invoke( null, $name, false ), $name );
 		}
-		$this->assertFalse( $method->invoke( null, 'list-moderators', false ) );
-		$this->assertFalse( $method->invoke( null, 'list-leads', false ) );
-		$this->assertFalse( $method->invoke( null, 'get-lead', false ) );
+		$this->assertFalse( $method->invoke( null, 'reply-to-lead', true ), 'It sends mail.' );
+		foreach ( array( 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' ) as $name ) {
+			$this->assertTrue( $method->invoke( null, $name, false ), $name );
+		}
 	}
 
 	public function test_the_visitor_answers_whoever_wrote_the_reply() {
