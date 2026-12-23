@@ -45,6 +45,7 @@ A closed directory also closes the page-head API of Yoast and Rank Math.
 * Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text shows as it was typed.
 * Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
 * Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
+* Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.
 * Dev      - The settings API hides saved keys. Sending a hidden key back changes nothing.
