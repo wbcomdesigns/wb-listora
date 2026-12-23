@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T05:04:30+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:58:37+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -154,7 +154,7 @@ msgstr "Je bekijkt dit als eigenaar."
 msgid "You're viewing this as a site manager."
 msgstr "Je bekijkt dit als sitebeheerder."
 
-#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:449
+#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:452
 #: includes/class-assets.php:401 includes/workflow/class-status-manager.php:636
 msgid "Published"
 msgstr "Gepubliceerd"
@@ -163,7 +163,7 @@ msgstr "Gepubliceerd"
 msgid "Pending review"
 msgstr "Wachtend op beoordeling"
 
-#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:457
+#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:460
 #: includes/admin/class-type-editor.php:389
 #: includes/workflow/class-status-manager.php:634
 msgid "Draft"
@@ -173,20 +173,20 @@ msgstr "Concept"
 msgid "Awaiting credits"
 msgstr "Wachten op credits"
 
-#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:461
+#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:464
 #: includes/admin/class-listing-columns.php:630 includes/helpers.php:668
 #: templates/blocks/user-dashboard/tab-listings.php:146
 msgid "Expired"
 msgstr "Verlopen"
 
-#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:465
+#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:468
 #: includes/admin/class-admin.php:1753 includes/admin/class-admin.php:1901
 #: includes/admin/class-admin.php:2166 includes/admin/class-admin.php:2275
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr "Afgewezen"
 
-#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:469
+#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:472
 #: includes/admin/class-listing-columns.php:632
 msgid "Deactivated"
 msgstr "Gedeactiveerd"
@@ -272,7 +272,7 @@ msgid "Save"
 msgstr "Opslaan"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1101
-#: blocks/user-dashboard/render.php:884
+#: blocks/user-dashboard/render.php:887
 #: includes/privacy/class-privacy-exporter.php:442
 msgid "Saved"
 msgstr "Opgeslagen"
@@ -615,33 +615,33 @@ msgstr "Mijn dashboard"
 msgid "Log in to see your listings, reviews and saved places."
 msgstr "Log in om je vermeldingen, beoordelingen en opgeslagen plekken te bekijken."
 
-#: blocks/user-dashboard/render.php:453
+#: blocks/user-dashboard/render.php:456
 #: includes/workflow/class-status-manager.php:635
 msgid "Pending Review"
 msgstr "Wachtend op beoordeling"
 
-#: blocks/user-dashboard/render.php:473
+#: blocks/user-dashboard/render.php:476
 msgid "Pending Verification"
 msgstr "Wachtend op verificatie"
 
-#: blocks/user-dashboard/render.php:477
+#: blocks/user-dashboard/render.php:480
 msgid "Awaiting Credits"
 msgstr "Wachten op credits"
 
-#: blocks/user-dashboard/render.php:538 includes/admin/class-admin-hubs.php:58
+#: blocks/user-dashboard/render.php:541 includes/admin/class-admin-hubs.php:58
 #: includes/admin/class-admin.php:381 includes/admin/class-admin.php:382
 #: includes/admin/class-admin.php:1431
 #: src/blocks/listing-submission/index.js:71
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: blocks/user-dashboard/render.php:552
+#: blocks/user-dashboard/render.php:555
 #. translators: %s: user display name
 #, php-format
 msgid "Hello, %s!"
 msgstr "Hallo, %s!"
 
-#: blocks/user-dashboard/render.php:588 blocks/user-dashboard/render.php:773
+#: blocks/user-dashboard/render.php:591 blocks/user-dashboard/render.php:776
 #: includes/admin/class-admin.php:1435
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -651,7 +651,7 @@ msgstr "Hallo, %s!"
 msgid "Add Listing"
 msgstr "Vermelding toevoegen"
 
-#: blocks/user-dashboard/render.php:627
+#: blocks/user-dashboard/render.php:630
 #. translators: %s: the section name from the link
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
@@ -659,7 +659,7 @@ msgstr ""
 "Er is geen \"%s\"-sectie in je dashboard. We tonen in plaats daarvan het "
 "overzicht."
 
-#: blocks/user-dashboard/render.php:666
+#: blocks/user-dashboard/render.php:669
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
@@ -667,7 +667,7 @@ msgid_plural "%d listings are paused and need credits to go live"
 msgstr[0] "%d vermelding is gepauzeerd en heeft credits nodig om live te gaan"
 msgstr[1] "%d vermeldingen zijn gepauzeerd en hebben credits nodig om live te gaan"
 
-#: blocks/user-dashboard/render.php:679
+#: blocks/user-dashboard/render.php:682
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
@@ -675,7 +675,7 @@ msgid_plural "%d listings are waiting for you to verify your email"
 msgstr[0] "%d vermelding wacht tot je je e-mailadres bevestigt"
 msgstr[1] "%d vermeldingen wachten tot je je e-mailadres bevestigt"
 
-#: blocks/user-dashboard/render.php:692
+#: blocks/user-dashboard/render.php:695
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is awaiting review by the site team"
@@ -683,7 +683,7 @@ msgid_plural "%d listings are awaiting review by the site team"
 msgstr[0] "%d vermelding wacht op beoordeling door het sitebeheer"
 msgstr[1] "%d vermeldingen wachten op beoordeling door het sitebeheer"
 
-#: blocks/user-dashboard/render.php:709
+#: blocks/user-dashboard/render.php:712
 #. translators: %d: number of messages
 #, php-format
 msgid "%d message is waiting for your reply"
@@ -691,7 +691,7 @@ msgid_plural "%d messages are waiting for your reply"
 msgstr[0] "%d bericht wacht op je antwoord"
 msgstr[1] "%d berichten wachten op je antwoord"
 
-#: blocks/user-dashboard/render.php:717
+#: blocks/user-dashboard/render.php:720
 #. translators: %d: number of reviews
 #, php-format
 msgid "%d review of your listings has no reply"
@@ -699,7 +699,7 @@ msgid_plural "%d reviews of your listings have no reply"
 msgstr[0] "%d beoordeling van je vermeldingen heeft nog geen reactie"
 msgstr[1] "%d beoordelingen van je vermeldingen hebben nog geen reactie"
 
-#: blocks/user-dashboard/render.php:725
+#: blocks/user-dashboard/render.php:728
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing expires soon"
@@ -707,7 +707,7 @@ msgid_plural "%d listings expire soon"
 msgstr[0] "%d vermelding verloopt binnenkort"
 msgstr[1] "%d vermeldingen verlopen binnenkort"
 
-#: blocks/user-dashboard/render.php:738
+#: blocks/user-dashboard/render.php:741
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing has expired and can be renewed"
@@ -715,7 +715,7 @@ msgid_plural "%d listings have expired and can be renewed"
 msgstr[0] "%d vermelding is verlopen en kan worden verlengd"
 msgstr[1] "%d vermeldingen zijn verlopen en kunnen worden verlengd"
 
-#: blocks/user-dashboard/render.php:751
+#: blocks/user-dashboard/render.php:754
 #. translators: %d: number of claims
 #, php-format
 msgid "%d claim is awaiting a decision"
@@ -723,7 +723,7 @@ msgid_plural "%d claims are awaiting a decision"
 msgstr[0] "%d opeising wacht op een beslissing"
 msgstr[1] "%d opeisingen wachten op een beslissing"
 
-#: blocks/user-dashboard/render.php:758
+#: blocks/user-dashboard/render.php:761
 #. translators: %s: credit balance
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
@@ -731,58 +731,58 @@ msgstr ""
 "Je creditsaldo is laag (%s). Vul je saldo aan zodat je vermeldingen actief "
 "blijven."
 
-#: blocks/user-dashboard/render.php:770
+#: blocks/user-dashboard/render.php:773
 msgid "Add your first listing"
 msgstr "Voeg je eerste vermelding toe"
 
-#: blocks/user-dashboard/render.php:771
+#: blocks/user-dashboard/render.php:774
 msgid "Your listings, reviews and messages will show here."
 msgstr "Je vermeldingen, beoordelingen en berichten verschijnen hier."
 
-#: blocks/user-dashboard/render.php:779
+#: blocks/user-dashboard/render.php:782
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr "Je bent helemaal bij. Er wacht niets op je."
 
-#: blocks/user-dashboard/render.php:784
+#: blocks/user-dashboard/render.php:787
 msgid "Next steps"
 msgstr "Volgende stappen"
 
-#: blocks/user-dashboard/render.php:798
+#: blocks/user-dashboard/render.php:801
 msgid "Dashboard summary - click a card to open its tab"
 msgstr "Dashboardoverzicht - klik op een kaart om het tabblad te openen"
 
-#: blocks/user-dashboard/render.php:820
+#: blocks/user-dashboard/render.php:823
 #. translators: %d: count of active listings
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr "Actieve vermeldingen: %d. Open Mijn vermeldingen."
 
-#: blocks/user-dashboard/render.php:828
+#: blocks/user-dashboard/render.php:831
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: templates/blocks/user-dashboard/tab-listings.php:144
 msgid "Active"
 msgstr "Actief"
 
-#: blocks/user-dashboard/render.php:840
+#: blocks/user-dashboard/render.php:843
 #. translators: %d: count of listings not live yet
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr "In afwachting: %d. Open Mijn vermeldingen."
 
-#: blocks/user-dashboard/render.php:848 includes/admin/class-admin.php:1751
+#: blocks/user-dashboard/render.php:851 includes/admin/class-admin.php:1751
 #: includes/admin/class-admin.php:1900 includes/admin/class-admin.php:2164
 #: includes/admin/class-admin.php:2274
 msgid "Pending"
 msgstr "In afwachting"
 
-#: blocks/user-dashboard/render.php:858
+#: blocks/user-dashboard/render.php:861
 #. translators: %d: count of reviews
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr "Beoordelingen: %d. Open het tabblad Beoordelingen."
 
-#: blocks/user-dashboard/render.php:866 includes/admin/class-admin.php:451
+#: blocks/user-dashboard/render.php:869 includes/admin/class-admin.php:451
 #: includes/admin/class-admin.php:452 includes/admin/class-admin.php:901
 #: includes/admin/class-admin.php:1462 includes/admin/class-admin.php:1736
 #: includes/admin/class-email-templates-page.php:348
@@ -800,13 +800,13 @@ msgstr "Beoordelingen: %d. Open het tabblad Beoordelingen."
 msgid "Reviews"
 msgstr "Beoordelingen"
 
-#: blocks/user-dashboard/render.php:876
+#: blocks/user-dashboard/render.php:879
 #. translators: %d: count of saved listings
 #, php-format
 msgid "Saved listings: %d. Open Favorites tab."
 msgstr "Opgeslagen vermeldingen: %d. Open het tabblad Favorieten."
 
-#: blocks/user-dashboard/render.php:901
+#: blocks/user-dashboard/render.php:904
 #. translators: 1: total claims, 2: claims awaiting review
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
@@ -814,13 +814,13 @@ msgstr ""
 "Opeisingen: %1$d, waarvan %2$d wachten op beoordeling. Open het tabblad "
 "Opeisingen."
 
-#: blocks/user-dashboard/render.php:914
+#: blocks/user-dashboard/render.php:917
 #. translators: %d: claims awaiting review
 #, php-format
 msgid "Claims (%d pending)"
 msgstr "Opeisingen (%d in behandeling)"
 
-#: blocks/user-dashboard/render.php:918 includes/admin/class-admin.php:461
+#: blocks/user-dashboard/render.php:921 includes/admin/class-admin.php:461
 #: includes/admin/class-admin.php:462 includes/admin/class-admin.php:2149
 #: includes/admin/class-email-templates-page.php:385
 #: includes/admin/class-email-templates-page.php:392
@@ -829,49 +829,49 @@ msgstr "Opeisingen (%d in behandeling)"
 msgid "Claims"
 msgstr "Opeisingen"
 
-#: blocks/user-dashboard/render.php:948
+#: blocks/user-dashboard/render.php:951
 msgid "Your listings this month"
 msgstr "Je vermeldingen deze maand"
 
-#: blocks/user-dashboard/render.php:950
+#: blocks/user-dashboard/render.php:953
 msgid "Your listings (last 30 days)"
 msgstr "Je vermeldingen (laatste 30 dagen)"
 
-#: blocks/user-dashboard/render.php:952
+#: blocks/user-dashboard/render.php:955
 msgid "Your Listings"
 msgstr "Mijn vermeldingen"
 
-#: blocks/user-dashboard/render.php:962
+#: blocks/user-dashboard/render.php:965
 msgid "Active + Pending"
 msgstr "Actief + in afwachting"
 
-#: blocks/user-dashboard/render.php:965
+#: blocks/user-dashboard/render.php:968
 #. translators: period label such as "this month" or "in last 30 days".
 #, php-format
 msgid "Used %s"
 msgstr "Gebruikt: %s"
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:975
 msgid "∞"
 msgstr "∞"
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:977
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr "Limiet"
 
-#: blocks/user-dashboard/render.php:978
+#: blocks/user-dashboard/render.php:981
 #: includes/admin/class-credits-settings-tab.php:417
 #: includes/admin/class-credits-settings-tab.php:459
 #: includes/admin/class-credits-settings-tab.php:506
 msgid "Unlimited"
 msgstr "Onbeperkt"
 
-#: blocks/user-dashboard/render.php:980
+#: blocks/user-dashboard/render.php:983
 msgid "Remaining"
 msgstr "Resterend"
 
-#: blocks/user-dashboard/render.php:993
+#: blocks/user-dashboard/render.php:996
 #. translators: %d: credits cost.
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
@@ -879,7 +879,7 @@ msgid_plural "You have reached your limit. Submit another listing for %d credits
 msgstr[0] "Je hebt je limiet bereikt. Dien nog een vermelding in voor %d credit."
 msgstr[1] "Je hebt je limiet bereikt. Dien nog een vermelding in voor %d credits."
 
-#: blocks/user-dashboard/render.php:999
+#: blocks/user-dashboard/render.php:1002
 #. translators: 1: period label, 2: credits cost.
 #, php-format
 msgid "You have reached your limit %1$s. Submit another listing for %2$d credit."
@@ -889,14 +889,14 @@ msgstr[1] ""
 "Je hebt je limiet %1$s bereikt. Dien nog een vermelding in voor %2$d "
 "credits."
 
-#: blocks/user-dashboard/render.php:1008
+#: blocks/user-dashboard/render.php:1011
 #: includes/class-template-helpers.php:702
 #: templates/blocks/user-dashboard/tab-credits.php:258
 #: templates/blocks/user-dashboard/tab-credits.php:311
 msgid "Buy Credits"
 msgstr "Credits kopen"
 
-#: blocks/user-dashboard/render.php:1015
+#: blocks/user-dashboard/render.php:1018
 #. translators: %d: credits cost.
 #, php-format
 msgid "Submit for %d credit"
@@ -904,7 +904,7 @@ msgid_plural "Submit for %d credits"
 msgstr[0] "Indienen voor %d credit"
 msgstr[1] "Indienen voor %d credits"
 
-#: blocks/user-dashboard/render.php:1026
+#: blocks/user-dashboard/render.php:1029
 msgid ""
 "You have reached your listing limit. Contact an administrator to request "
 "more."
@@ -912,7 +912,7 @@ msgstr ""
 "Je hebt je limiet voor vermeldingen bereikt. Neem contact op met een "
 "beheerder om meer te vragen."
 
-#: blocks/user-dashboard/render.php:1028
+#: blocks/user-dashboard/render.php:1031
 msgid ""
 "You have reached your listing limit for this month. It will reset on the "
 "1st."
@@ -920,7 +920,7 @@ msgstr ""
 "Je hebt je limiet voor vermeldingen voor deze maand bereikt. Die wordt op "
 "de 1e opnieuw ingesteld."
 
-#: blocks/user-dashboard/render.php:1030
+#: blocks/user-dashboard/render.php:1033
 msgid ""
 "You have reached your listing limit for the last 30 days. Older listings "
 "will roll off the window soon."
@@ -1484,7 +1484,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1750 includes/admin/class-admin.php:2163
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-leads-page.php:153
-#: templates/blocks/listing-search/filters.php:237
+#: templates/blocks/listing-search/filters.php:244
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:184
 #: src/shared/components/SpacingControl.js:51
@@ -1601,7 +1601,7 @@ msgstr "Status"
 #: includes/admin/class-admin.php:1820
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:329
+#: templates/blocks/listing-search/filters.php:336
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -3012,8 +3012,8 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1039
-#: includes/import-export/class-background-import.php:1046
+#: includes/import-export/class-background-import.php:1044
+#: includes/import-export/class-background-import.php:1051
 #: includes/rest/class-claims-controller.php:638
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
@@ -6417,7 +6417,7 @@ msgid "Emails"
 msgstr "E-mails"
 
 #: includes/admin/class-settings-page.php:1153
-#: includes/rest/class-dashboard-controller.php:976
+#: includes/rest/class-dashboard-controller.php:979
 #: includes/workflow/class-suite-notifications.php:72
 #. translators: %s: listing title
 #, php-format
@@ -7914,7 +7914,7 @@ msgstr ""
 "daarvan het WordPress-goedkeuringsscherm."
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:811
+#: includes/rest/class-dashboard-controller.php:814
 msgid "Please enter a valid email address."
 msgstr "Voer een geldig e-mailadres in."
 
@@ -7927,7 +7927,7 @@ msgstr "Dat e-mailadres is al in gebruik."
 #: includes/privacy/class-account-manager.php:110
 #: includes/privacy/class-account-manager.php:168
 #: includes/privacy/class-account-manager.php:367
-#: includes/rest/class-dashboard-controller.php:755
+#: includes/rest/class-dashboard-controller.php:758
 msgid "Account not found."
 msgstr "Account niet gevonden."
 
@@ -8318,7 +8318,7 @@ msgid "Please log in to continue."
 msgstr "Meld je aan om door te gaan."
 
 #: includes/class-assets.php:317
-#: templates/blocks/listing-search/filters.php:286
+#: templates/blocks/listing-search/filters.php:293
 msgid "Open Now"
 msgstr "Nu open"
 
@@ -9160,17 +9160,17 @@ msgstr ""
 #: includes/class-contact-form.php:210
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:241
-#: includes/rest/class-listings-controller.php:872
-#: includes/rest/class-listings-controller.php:889
-#: includes/rest/class-listings-controller.php:1203
-#: includes/rest/class-listings-controller.php:1272
-#: includes/rest/class-listings-controller.php:1357
-#: includes/rest/class-listings-controller.php:1447
-#: includes/rest/class-listings-controller.php:1577
-#: includes/rest/class-listings-controller.php:1663
-#: includes/rest/class-listings-controller.php:1770
-#: includes/rest/class-listings-controller.php:2073
-#: includes/rest/class-listings-controller.php:2094
+#: includes/rest/class-listings-controller.php:874
+#: includes/rest/class-listings-controller.php:891
+#: includes/rest/class-listings-controller.php:1205
+#: includes/rest/class-listings-controller.php:1274
+#: includes/rest/class-listings-controller.php:1359
+#: includes/rest/class-listings-controller.php:1449
+#: includes/rest/class-listings-controller.php:1579
+#: includes/rest/class-listings-controller.php:1665
+#: includes/rest/class-listings-controller.php:1773
+#: includes/rest/class-listings-controller.php:2076
+#: includes/rest/class-listings-controller.php:2097
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:481
 #: includes/rest/class-services-controller.php:228
@@ -13478,38 +13478,38 @@ msgstr "Demopakket \"%s\" niet gevonden, overgeslagen."
 msgid "Import source file is missing."
 msgstr "Het bronbestand voor de import ontbreekt."
 
-#: includes/import-export/class-background-import.php:570
+#: includes/import-export/class-background-import.php:575
 msgid "The migration source is no longer available."
 msgstr "De migratiebron is niet meer beschikbaar."
 
-#: includes/import-export/class-background-import.php:865
+#: includes/import-export/class-background-import.php:870
 msgid "Background import run identifier."
 msgstr "Identificatie van de achtergrondimportrun."
 
-#: includes/import-export/class-background-import.php:890
+#: includes/import-export/class-background-import.php:895
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "Slug van het vermeldingstype voor geïmporteerde vermeldingen."
 
-#: includes/import-export/class-background-import.php:898
+#: includes/import-export/class-background-import.php:903
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "Toewijzing van kolomindex naar veldsleutel, JSON-gecodeerd."
 
-#: includes/import-export/class-background-import.php:923
+#: includes/import-export/class-background-import.php:928
 #: includes/rest/class-import-export-controller.php:218
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "Geen CSV-bestand geüpload. Verstuur het bestand als \"file\" in "
 "multipart/form-data."
 
-#: includes/import-export/class-background-import.php:934
+#: includes/import-export/class-background-import.php:939
 #: includes/rest/class-import-export-controller.php:230
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Ongeldig bestandstype. Upload een CSV-bestand."
 
-#: includes/import-export/class-background-import.php:943
+#: includes/import-export/class-background-import.php:948
 #: includes/rest/class-claims-controller.php:316
 #: includes/rest/class-import-export-controller.php:240
 #: includes/rest/class-import-export-controller.php:319
@@ -13519,31 +13519,31 @@ msgstr "Ongeldig bestandstype. Upload een CSV-bestand."
 msgid "File upload error (code %d)."
 msgstr "Fout bij het uploaden van het bestand (code %d)."
 
-#: includes/import-export/class-background-import.php:958
+#: includes/import-export/class-background-import.php:963
 #: includes/rest/class-import-export-controller.php:260
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 "Ongeldige of lege kolomtoewijzing. Koppel minstens één kolom aan een veld "
 "van de vermelding."
 
-#: includes/import-export/class-background-import.php:1020
+#: includes/import-export/class-background-import.php:1025
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr "Importrun niet gevonden. Mogelijk is hij al voltooid en opgeruimd."
 
-#: includes/import-export/class-background-import.php:1323
+#: includes/import-export/class-background-import.php:1328
 msgid "The import source file could not be read."
 msgstr "Het bronbestand voor de import kon niet worden gelezen."
 
-#: includes/import-export/class-background-import.php:1337
+#: includes/import-export/class-background-import.php:1342
 msgid "Could not create the import staging directory."
 msgstr "Kan de tijdelijke map voor de import niet aanmaken."
 
-#: includes/import-export/class-background-import.php:1356
-#: includes/import-export/class-background-import.php:1424
+#: includes/import-export/class-background-import.php:1361
+#: includes/import-export/class-background-import.php:1429
 msgid "Could not stage the import file for background processing."
 msgstr "Kan het importbestand niet voorbereiden voor achtergrondverwerking."
 
-#: includes/import-export/class-background-import.php:1390
+#: includes/import-export/class-background-import.php:1395
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -13553,11 +13553,11 @@ msgstr ""
 "Dit JSON-bestand is te groot om veilig te importeren. Splits het op in "
 "kleinere bestanden of exporteer het als CSV (limiet: %s)."
 
-#: includes/import-export/class-background-import.php:1401
+#: includes/import-export/class-background-import.php:1406
 msgid "Could not read the uploaded JSON file."
 msgstr "Kan het geüploade JSON-bestand niet lezen."
 
-#: includes/import-export/class-background-import.php:1411
+#: includes/import-export/class-background-import.php:1416
 msgid "The uploaded file is not valid JSON."
 msgstr "Het geüploade bestand is geen geldige JSON."
 
@@ -14302,7 +14302,7 @@ msgid "Listora app"
 msgstr "Listora-app"
 
 #: includes/rest/class-claims-controller.php:167
-#: includes/rest/class-dashboard-controller.php:559
+#: includes/rest/class-dashboard-controller.php:562
 msgid "Claiming is not enabled."
 msgstr "Opeisen is niet ingeschakeld."
 
@@ -14436,19 +14436,19 @@ msgstr ""
 "E-mailkeuzes om te wijzigen, gebeurtenis => aan of uit. Weggelaten "
 "gebeurtenissen houden hun waarde."
 
-#: includes/rest/class-dashboard-controller.php:763
+#: includes/rest/class-dashboard-controller.php:766
 msgid "Please enter a display name."
 msgstr "Voer een weergavenaam in."
 
-#: includes/rest/class-dashboard-controller.php:823
+#: includes/rest/class-dashboard-controller.php:826
 msgid "Enter your current password to change your email address."
 msgstr "Voer je huidige wachtwoord in om je e-mailadres te wijzigen."
 
-#: includes/rest/class-dashboard-controller.php:830
+#: includes/rest/class-dashboard-controller.php:833
 msgid "That password is not correct."
 msgstr "Dat wachtwoord is niet juist."
 
-#: includes/rest/class-dashboard-controller.php:894
+#: includes/rest/class-dashboard-controller.php:897
 msgid ""
 "Check your new email address for a confirmation link. Your address will not "
 "change until you open it."
@@ -14456,63 +14456,63 @@ msgstr ""
 "Controleer je nieuwe e-mailadres op een bevestigingslink. Je adres "
 "verandert pas als je die opent."
 
-#: includes/rest/class-dashboard-controller.php:954
+#: includes/rest/class-dashboard-controller.php:957
 #. translators: 1: star rating, 2: listing title
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr "Nieuwe beoordeling van %1$d sterren op %2$s"
 
-#: includes/rest/class-dashboard-controller.php:956
+#: includes/rest/class-dashboard-controller.php:959
 msgid "your listing"
 msgstr "je vermelding"
 
-#: includes/rest/class-dashboard-controller.php:960
+#: includes/rest/class-dashboard-controller.php:963
 msgid "a listing"
 msgstr "een vermelding"
 
-#: includes/rest/class-dashboard-controller.php:964
+#: includes/rest/class-dashboard-controller.php:967
 #: includes/workflow/class-suite-notifications.php:141
 #. translators: %s: listing title
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr "De eigenaar heeft gereageerd op je beoordeling van \"%s\""
 
-#: includes/rest/class-dashboard-controller.php:967
+#: includes/rest/class-dashboard-controller.php:970
 #: includes/workflow/class-suite-notifications.php:182
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr "Je opeising voor \"%s\" is goedgekeurd"
 
-#: includes/rest/class-dashboard-controller.php:970
+#: includes/rest/class-dashboard-controller.php:973
 #: includes/workflow/class-suite-notifications.php:188
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr "Je opeising voor \"%s\" is afgewezen"
 
-#: includes/rest/class-dashboard-controller.php:973
+#: includes/rest/class-dashboard-controller.php:976
 #: includes/workflow/class-suite-notifications.php:159
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr "Je opeising voor \"%s\" wacht op beoordeling"
 
-#: includes/rest/class-dashboard-controller.php:979
+#: includes/rest/class-dashboard-controller.php:982
 #: includes/workflow/class-suite-notifications.php:78
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr "Je vermelding \"%s\" is afgewezen"
 
-#: includes/rest/class-dashboard-controller.php:982
+#: includes/rest/class-dashboard-controller.php:985
 #: includes/workflow/class-suite-notifications.php:84
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr "Je vermelding \"%s\" is verlopen"
 
-#: includes/rest/class-dashboard-controller.php:1059
+#: includes/rest/class-dashboard-controller.php:1062
 msgid "Notifications marked as read."
 msgstr "Meldingen gemarkeerd als gelezen."
 
@@ -14647,7 +14647,7 @@ msgstr ""
 "resultaten teruggegeven met id < cursor ORDER BY id DESC, in O(1), ongeacht "
 "de paginadiepte."
 
-#: includes/rest/class-listings-controller.php:285
+#: includes/rest/class-listings-controller.php:287
 msgid ""
 "Response detail level. \"card\" returns a minimal payload for list views; "
 "\"detail\" returns the full object (default)."
@@ -14656,7 +14656,7 @@ msgstr ""
 "voor lijstweergaven; \"detail\" geeft het volledige object terug "
 "(standaard)."
 
-#: includes/rest/class-listings-controller.php:290
+#: includes/rest/class-listings-controller.php:292
 msgid ""
 "Comma-separated list of image sizes to include "
 "(thumbnail,medium,large,full). Empty returns all four."
@@ -14664,31 +14664,31 @@ msgstr ""
 "Door komma's gescheiden lijst met afbeeldingsformaten om op te nemen "
 "(thumbnail,medium,large,full). Leeg geeft alle vier terug."
 
-#: includes/rest/class-listings-controller.php:295
+#: includes/rest/class-listings-controller.php:297
 msgid "Send 0 to leave out related listings."
 msgstr "Stuur 0 om gerelateerde vermeldingen weg te laten."
 
-#: includes/rest/class-listings-controller.php:485
+#: includes/rest/class-listings-controller.php:487
 msgid "Listing IDs to fetch (max 50)."
 msgstr "Vermeldings-ID's om op te halen (max. 50)."
 
-#: includes/rest/class-listings-controller.php:491
+#: includes/rest/class-listings-controller.php:493
 msgid "Response detail level per listing."
 msgstr "Detailniveau van het antwoord per vermelding."
 
-#: includes/rest/class-listings-controller.php:520
+#: includes/rest/class-listings-controller.php:522
 msgid "Listing IDs to act on (max 100)."
 msgstr "Vermeldings-ID's waarop actie moet worden ondernomen (max. 100)."
 
-#: includes/rest/class-listings-controller.php:526
+#: includes/rest/class-listings-controller.php:528
 msgid "Moderation action to apply uniformly to each ID."
 msgstr "Moderatieactie die op elke ID wordt toegepast."
 
-#: includes/rest/class-listings-controller.php:531
+#: includes/rest/class-listings-controller.php:533
 msgid "For action=feature: duration in days (0 = admin default)."
 msgstr "Voor action=feature: duur in dagen (0 = standaard van de beheerder)."
 
-#: includes/rest/class-listings-controller.php:537
+#: includes/rest/class-listings-controller.php:539
 msgid ""
 "For action=reject: optional reason shown to the listing owner in the "
 "rejection email."
@@ -14696,88 +14696,88 @@ msgstr ""
 "Voor action=reject: optionele reden die de eigenaar van de vermelding in de "
 "afwijzingsmail ziet."
 
-#: includes/rest/class-listings-controller.php:558
+#: includes/rest/class-listings-controller.php:560
 msgid "You do not have permission to moderate listings."
 msgstr "Je bent niet gemachtigd om vermeldingen te modereren."
 
-#: includes/rest/class-listings-controller.php:665
+#: includes/rest/class-listings-controller.php:667
 msgid "Could not feature this listing."
 msgstr "Kan deze vermelding niet uitlichten."
 
-#: includes/rest/class-listings-controller.php:674
+#: includes/rest/class-listings-controller.php:676
 msgid "Could not unfeature this listing."
 msgstr "Kan het uitlichten van deze vermelding niet ongedaan maken."
 
-#: includes/rest/class-listings-controller.php:678
-#: includes/rest/class-listings-controller.php:1255
+#: includes/rest/class-listings-controller.php:680
+#: includes/rest/class-listings-controller.php:1257
 msgid "You do not have permission to delete this listing."
 msgstr "Je bent niet gemachtigd om deze vermelding te verwijderen."
 
-#: includes/rest/class-listings-controller.php:681
+#: includes/rest/class-listings-controller.php:683
 msgid "Could not move listing to trash."
 msgstr "Kan vermelding niet naar de prullenbak verplaatsen."
 
-#: includes/rest/class-listings-controller.php:684
+#: includes/rest/class-listings-controller.php:686
 msgid "Unknown moderation action."
 msgstr "Onbekende moderatieactie."
 
-#: includes/rest/class-listings-controller.php:1254
+#: includes/rest/class-listings-controller.php:1256
 msgid "You must be logged in to delete a listing."
 msgstr "Je moet ingelogd zijn om een vermelding te verwijderen."
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1296
 msgid "Unable to delete listing. Please try again."
 msgstr "Kan vermelding niet verwijderen. Probeer het opnieuw."
 
-#: includes/rest/class-listings-controller.php:1322
+#: includes/rest/class-listings-controller.php:1324
 msgid "Listing deleted successfully."
 msgstr "Vermelding succesvol verwijderd."
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1340
 msgid "You must be logged in to deactivate a listing."
 msgstr "Je moet ingelogd zijn om een vermelding te deactiveren."
 
-#: includes/rest/class-listings-controller.php:1339
+#: includes/rest/class-listings-controller.php:1341
 msgid "You do not have permission to deactivate this listing."
 msgstr "Je hebt geen toestemming om deze vermelding te deactiveren."
 
-#: includes/rest/class-listings-controller.php:1369
+#: includes/rest/class-listings-controller.php:1371
 msgid "Listing is already deactivated."
 msgstr "Vermelding is al gedeactiveerd."
 
-#: includes/rest/class-listings-controller.php:1382
+#: includes/rest/class-listings-controller.php:1384
 msgid "Only a published listing can be deactivated."
 msgstr "Alleen een gepubliceerde vermelding kan worden gedeactiveerd."
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1413
 msgid "Listing deactivated successfully."
 msgstr "Vermelding succesvol gedeactiveerd."
 
-#: includes/rest/class-listings-controller.php:1432
+#: includes/rest/class-listings-controller.php:1434
 msgid "Listing reports are not enabled."
 msgstr "Meldingen voor vermeldingen zijn niet ingeschakeld."
 
-#: includes/rest/class-listings-controller.php:1455
+#: includes/rest/class-listings-controller.php:1457
 msgid "You cannot report your own listing."
 msgstr "Je kunt je eigen vermelding niet melden."
 
-#: includes/rest/class-listings-controller.php:1494
+#: includes/rest/class-listings-controller.php:1496
 msgid "You have already reported this listing."
 msgstr "Je hebt deze vermelding al gemeld."
 
-#: includes/rest/class-listings-controller.php:1555
+#: includes/rest/class-listings-controller.php:1557
 msgid "You must be logged in to reactivate a listing."
 msgstr "Je moet ingelogd zijn om een vermelding opnieuw te activeren."
 
-#: includes/rest/class-listings-controller.php:1556
+#: includes/rest/class-listings-controller.php:1558
 msgid "You do not have permission to reactivate this listing."
 msgstr "Je hebt geen toestemming om deze vermelding opnieuw te activeren."
 
-#: includes/rest/class-listings-controller.php:1588
+#: includes/rest/class-listings-controller.php:1590
 msgid "Listing is already active."
 msgstr "Vermelding is al actief."
 
-#: includes/rest/class-listings-controller.php:1597
+#: includes/rest/class-listings-controller.php:1599
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use "
 "Renew instead."
@@ -14785,66 +14785,66 @@ msgstr ""
 "Alleen gedeactiveerde vermeldingen kunnen opnieuw worden geactiveerd. "
 "Gebruik voor verlopen vermeldingen in plaats daarvan Vernieuwen."
 
-#: includes/rest/class-listings-controller.php:1626
+#: includes/rest/class-listings-controller.php:1628
 msgid "Listing reactivated successfully."
 msgstr "Vermelding succesvol opnieuw geactiveerd."
 
-#: includes/rest/class-listings-controller.php:1642
+#: includes/rest/class-listings-controller.php:1644
 msgid "You must be logged in to feature a listing."
 msgstr "Je moet ingelogd zijn om een vermelding uit te lichten."
 
-#: includes/rest/class-listings-controller.php:1643
+#: includes/rest/class-listings-controller.php:1645
 msgid "You do not have permission to feature this listing."
 msgstr "Je hebt geen toestemming om deze vermelding uit te lichten."
 
-#: includes/rest/class-listings-controller.php:1690
+#: includes/rest/class-listings-controller.php:1693
 msgid "This listing is already featured."
 msgstr "Deze vermelding is al uitgelicht."
 
-#: includes/rest/class-listings-controller.php:1703
+#: includes/rest/class-listings-controller.php:1706
 msgid "Featuring is not available for this listing."
 msgstr "Uitlichten is niet beschikbaar voor deze vermelding."
 
-#: includes/rest/class-listings-controller.php:1717
+#: includes/rest/class-listings-controller.php:1720
 #. translators: %s: listing title
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "Upgrade naar uitgelicht: %s"
 
-#: includes/rest/class-listings-controller.php:1726
+#: includes/rest/class-listings-controller.php:1729
 msgid "Unable to feature this listing. Please try again."
 msgstr "Kan deze vermelding niet uitlichten. Probeer het opnieuw."
 
-#: includes/rest/class-listings-controller.php:1743
+#: includes/rest/class-listings-controller.php:1746
 msgid "Your listing is now featured permanently."
 msgstr "Je vermelding is nu permanent uitgelicht."
 
-#: includes/rest/class-listings-controller.php:1746
+#: includes/rest/class-listings-controller.php:1749
 #. translators: %s: expiration date
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "Je vermelding is nu uitgelicht tot %s."
 
-#: includes/rest/class-listings-controller.php:1946
+#: includes/rest/class-listings-controller.php:1949
 msgid "You must be logged in to renew a listing."
 msgstr "Je moet ingelogd zijn om een vermelding te vernieuwen."
 
-#: includes/rest/class-listings-controller.php:1947
+#: includes/rest/class-listings-controller.php:1950
 msgid "You do not have permission to renew this listing."
 msgstr "Je hebt geen toestemming om deze vermelding te vernieuwen."
 
-#: includes/rest/class-listings-controller.php:2018
-#: includes/rest/class-listings-controller.php:2102
+#: includes/rest/class-listings-controller.php:2021
+#: includes/rest/class-listings-controller.php:2105
 msgid "Renewal is disabled on this site."
 msgstr "Vernieuwen is op deze site uitgeschakeld."
 
-#: includes/rest/class-listings-controller.php:2023
+#: includes/rest/class-listings-controller.php:2026
 msgid "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 "Deze vermelding verloopt niet na een bepaalde tijd, dus er valt niets te "
 "vernieuwen."
 
-#: includes/rest/class-listings-controller.php:2033
+#: includes/rest/class-listings-controller.php:2036
 #. translators: %d: number of days
 #, php-format
 msgid "You can renew within %d day of expiry."
@@ -14852,29 +14852,29 @@ msgid_plural "You can renew within %d days of expiry."
 msgstr[0] "Je kunt vernieuwen binnen %d dag na het verlopen."
 msgstr[1] "Je kunt vernieuwen binnen %d dagen na het verlopen."
 
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2139
 msgid "Listing not ready to renew yet."
 msgstr "Vermelding kan nog niet worden vernieuwd."
 
-#: includes/rest/class-listings-controller.php:2182
+#: includes/rest/class-listings-controller.php:2187
 #. translators: 1: listing title, 2: listing ID
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Vernieuwing: %1$s (#%2$d)"
 
-#: includes/rest/class-listings-controller.php:2186
+#: includes/rest/class-listings-controller.php:2191
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "We konden je vermelding niet vernieuwen. Er is niets in rekening gebracht. "
 "Probeer het opnieuw."
 
-#: includes/rest/class-listings-controller.php:2287
+#: includes/rest/class-listings-controller.php:2292
 #. translators: %s: new expiration date
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Vermelding vernieuwd tot %s."
 
-#: includes/rest/class-listings-controller.php:2290
+#: includes/rest/class-listings-controller.php:2295
 msgid "Listing renewed. It no longer expires."
 msgstr "Vermelding vernieuwd. Ze verloopt niet meer."
 
@@ -15347,7 +15347,7 @@ msgid "Near a location"
 msgstr "In de buurt van een locatie"
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:343
+#: templates/blocks/listing-search/filters.php:350
 msgid "Today"
 msgstr "Vandaag"
 
@@ -16117,13 +16117,13 @@ msgstr "Geplaatst door %s"
 msgid "Next: %s"
 msgstr "Volgende: %s"
 
-#: templates/blocks/listing-card/card-content.php:175
+#: templates/blocks/listing-card/card-content.php:176
 #. translators: %s: distance in miles
 #, php-format
 msgid "%s mi away"
 msgstr "%s mijl verderop"
 
-#: templates/blocks/listing-card/card-content.php:177
+#: templates/blocks/listing-card/card-content.php:178
 #. translators: %s: distance in kilometres
 #, php-format
 msgid "%s km away"
@@ -16364,7 +16364,7 @@ msgid "Add a listing"
 msgstr "Vermelding toevoegen"
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:397
+#: templates/blocks/listing-search/filters.php:404
 msgid "Clear All Filters"
 msgstr "Alle filters wissen"
 
@@ -16522,43 +16522,43 @@ msgstr "%s en hoger"
 msgid "Show all features (%s)"
 msgstr "Alle kenmerken tonen (%s)"
 
-#: templates/blocks/listing-search/filters.php:294
+#: templates/blocks/listing-search/filters.php:301
 msgid "Min"
 msgstr "Min"
 
-#: templates/blocks/listing-search/filters.php:296
+#: templates/blocks/listing-search/filters.php:303
 #. translators: %s: filter label
 #, php-format
 msgid "Minimum %s"
 msgstr "Minimum %s"
 
-#: templates/blocks/listing-search/filters.php:304
+#: templates/blocks/listing-search/filters.php:311
 msgid "Max"
 msgstr "Max"
 
-#: templates/blocks/listing-search/filters.php:306
+#: templates/blocks/listing-search/filters.php:313
 #. translators: %s: filter label
 #, php-format
 msgid "Maximum %s"
 msgstr "Maximum %s"
 
-#: templates/blocks/listing-search/filters.php:355
+#: templates/blocks/listing-search/filters.php:362
 msgid "This Weekend"
 msgstr "Dit weekend"
 
-#: templates/blocks/listing-search/filters.php:367
+#: templates/blocks/listing-search/filters.php:374
 msgid "Happening Now"
 msgstr "Nu bezig"
 
-#: templates/blocks/listing-search/filters.php:374
+#: templates/blocks/listing-search/filters.php:381
 msgid "From date"
 msgstr "Vanaf datum"
 
-#: templates/blocks/listing-search/filters.php:382
+#: templates/blocks/listing-search/filters.php:389
 msgid "To date"
 msgstr "Tot datum"
 
-#: templates/blocks/listing-search/filters.php:404
+#: templates/blocks/listing-search/filters.php:411
 msgid "Apply Filters"
 msgstr "Filters toepassen"
 

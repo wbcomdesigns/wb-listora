@@ -507,7 +507,12 @@ class Background_Import {
 				continue;
 			}
 
-			$post_id = self::create_listing( $data, $type_slug );
+			// One bad row must not stop the chunk: a retry would create the rows before it again.
+			try {
+				$post_id = self::create_listing( $data, $type_slug );
+			} catch ( \Throwable $e ) {
+				$post_id = new \WP_Error( 'listora_import_row_failed', $data['title'] . ': ' . $e->getMessage() );
+			}
 			if ( is_wp_error( $post_id ) ) {
 				++$errors;
 				self::append_message( $run_id, $post_id->get_error_message() );

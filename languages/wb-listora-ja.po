@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-23T05:04:30+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:58:37+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -153,7 +153,7 @@ msgstr "オーナーとして表示しています。"
 msgid "You're viewing this as a site manager."
 msgstr "サイト管理者として表示しています。"
 
-#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:449
+#: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:452
 #: includes/class-assets.php:401 includes/workflow/class-status-manager.php:636
 msgid "Published"
 msgstr "公開済み"
@@ -162,7 +162,7 @@ msgstr "公開済み"
 msgid "Pending review"
 msgstr "レビュー待ち"
 
-#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:457
+#: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:460
 #: includes/admin/class-type-editor.php:389
 #: includes/workflow/class-status-manager.php:634
 msgid "Draft"
@@ -172,20 +172,20 @@ msgstr "下書き"
 msgid "Awaiting credits"
 msgstr "クレジット待ち"
 
-#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:461
+#: blocks/listing-detail/render.php:371 blocks/user-dashboard/render.php:464
 #: includes/admin/class-listing-columns.php:630 includes/helpers.php:668
 #: templates/blocks/user-dashboard/tab-listings.php:146
 msgid "Expired"
 msgstr "期限切れ"
 
-#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:465
+#: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:468
 #: includes/admin/class-admin.php:1753 includes/admin/class-admin.php:1901
 #: includes/admin/class-admin.php:2166 includes/admin/class-admin.php:2275
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr "却下"
 
-#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:469
+#: blocks/listing-detail/render.php:379 blocks/user-dashboard/render.php:472
 #: includes/admin/class-listing-columns.php:632
 msgid "Deactivated"
 msgstr "無効化済み"
@@ -270,7 +270,7 @@ msgid "Save"
 msgstr "保存"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1101
-#: blocks/user-dashboard/render.php:884
+#: blocks/user-dashboard/render.php:887
 #: includes/privacy/class-privacy-exporter.php:442
 msgid "Saved"
 msgstr "保存済み"
@@ -597,33 +597,33 @@ msgstr "マイダッシュボード"
 msgid "Log in to see your listings, reviews and saved places."
 msgstr "リスティング、レビュー、保存した場所を確認するにはログインしてください。"
 
-#: blocks/user-dashboard/render.php:453
+#: blocks/user-dashboard/render.php:456
 #: includes/workflow/class-status-manager.php:635
 msgid "Pending Review"
 msgstr "レビュー待ち"
 
-#: blocks/user-dashboard/render.php:473
+#: blocks/user-dashboard/render.php:476
 msgid "Pending Verification"
 msgstr "認証待ち"
 
-#: blocks/user-dashboard/render.php:477
+#: blocks/user-dashboard/render.php:480
 msgid "Awaiting Credits"
 msgstr "クレジット待ち"
 
-#: blocks/user-dashboard/render.php:538 includes/admin/class-admin-hubs.php:58
+#: blocks/user-dashboard/render.php:541 includes/admin/class-admin-hubs.php:58
 #: includes/admin/class-admin.php:381 includes/admin/class-admin.php:382
 #: includes/admin/class-admin.php:1431
 #: src/blocks/listing-submission/index.js:71
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
-#: blocks/user-dashboard/render.php:552
+#: blocks/user-dashboard/render.php:555
 #. translators: %s: user display name
 #, php-format
 msgid "Hello, %s!"
 msgstr "%sさん、こんにちは！"
 
-#: blocks/user-dashboard/render.php:588 blocks/user-dashboard/render.php:773
+#: blocks/user-dashboard/render.php:591 blocks/user-dashboard/render.php:776
 #: includes/admin/class-admin.php:1435
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -633,126 +633,126 @@ msgstr "%sさん、こんにちは！"
 msgid "Add Listing"
 msgstr "リスティングを追加"
 
-#: blocks/user-dashboard/render.php:627
+#: blocks/user-dashboard/render.php:630
 #. translators: %s: the section name from the link
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
 msgstr "ダッシュボードに「%s」セクションはありません。代わりに概要を表示しています。"
 
-#: blocks/user-dashboard/render.php:666
+#: blocks/user-dashboard/render.php:669
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
 msgid_plural "%d listings are paused and need credits to go live"
 msgstr[0] "%d件のリスティングが一時停止中です。公開するにはクレジットが必要です"
 
-#: blocks/user-dashboard/render.php:679
+#: blocks/user-dashboard/render.php:682
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
 msgid_plural "%d listings are waiting for you to verify your email"
 msgstr[0] "%d件のリスティングがメールアドレスの確認を待っています"
 
-#: blocks/user-dashboard/render.php:692
+#: blocks/user-dashboard/render.php:695
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing is awaiting review by the site team"
 msgid_plural "%d listings are awaiting review by the site team"
 msgstr[0] "%d件のリスティングがサイト運営チームの審査を待っています"
 
-#: blocks/user-dashboard/render.php:709
+#: blocks/user-dashboard/render.php:712
 #. translators: %d: number of messages
 #, php-format
 msgid "%d message is waiting for your reply"
 msgid_plural "%d messages are waiting for your reply"
 msgstr[0] "%d件のメッセージがご返信をお待ちです"
 
-#: blocks/user-dashboard/render.php:717
+#: blocks/user-dashboard/render.php:720
 #. translators: %d: number of reviews
 #, php-format
 msgid "%d review of your listings has no reply"
 msgid_plural "%d reviews of your listings have no reply"
 msgstr[0] "リスティングへのレビュー%d件に返信がありません"
 
-#: blocks/user-dashboard/render.php:725
+#: blocks/user-dashboard/render.php:728
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing expires soon"
 msgid_plural "%d listings expire soon"
 msgstr[0] "%d件のリスティングがまもなく期限切れになります"
 
-#: blocks/user-dashboard/render.php:738
+#: blocks/user-dashboard/render.php:741
 #. translators: %d: number of listings
 #, php-format
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
 msgstr[0] "%d件のリスティングが期限切れです。更新できます"
 
-#: blocks/user-dashboard/render.php:751
+#: blocks/user-dashboard/render.php:754
 #. translators: %d: number of claims
 #, php-format
 msgid "%d claim is awaiting a decision"
 msgid_plural "%d claims are awaiting a decision"
 msgstr[0] "%d件の申請が決定待ちです"
 
-#: blocks/user-dashboard/render.php:758
+#: blocks/user-dashboard/render.php:761
 #. translators: %s: credit balance
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
 msgstr "クレジット残高が少なくなっています（%s）。リスティングを掲載し続けられるよう、チャージしてください。"
 
-#: blocks/user-dashboard/render.php:770
+#: blocks/user-dashboard/render.php:773
 msgid "Add your first listing"
 msgstr "最初のリスティングを追加"
 
-#: blocks/user-dashboard/render.php:771
+#: blocks/user-dashboard/render.php:774
 msgid "Your listings, reviews and messages will show here."
 msgstr "リスティング、レビュー、メッセージがここに表示されます。"
 
-#: blocks/user-dashboard/render.php:779
+#: blocks/user-dashboard/render.php:782
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr "確認が必要な項目はすべて完了しています。対応待ちの項目はありません。"
 
-#: blocks/user-dashboard/render.php:784
+#: blocks/user-dashboard/render.php:787
 msgid "Next steps"
 msgstr "次のステップ"
 
-#: blocks/user-dashboard/render.php:798
+#: blocks/user-dashboard/render.php:801
 msgid "Dashboard summary - click a card to open its tab"
 msgstr "ダッシュボードの概要です。カードをクリックすると該当タブが開きます。"
 
-#: blocks/user-dashboard/render.php:820
+#: blocks/user-dashboard/render.php:823
 #. translators: %d: count of active listings
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr "公開中のリスティング：%d件。マイリスティングを開きます。"
 
-#: blocks/user-dashboard/render.php:828
+#: blocks/user-dashboard/render.php:831
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: templates/blocks/user-dashboard/tab-listings.php:144
 msgid "Active"
 msgstr "公開中"
 
-#: blocks/user-dashboard/render.php:840
+#: blocks/user-dashboard/render.php:843
 #. translators: %d: count of listings not live yet
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr "保留中：%d件。マイリスティングを開きます。"
 
-#: blocks/user-dashboard/render.php:848 includes/admin/class-admin.php:1751
+#: blocks/user-dashboard/render.php:851 includes/admin/class-admin.php:1751
 #: includes/admin/class-admin.php:1900 includes/admin/class-admin.php:2164
 #: includes/admin/class-admin.php:2274
 msgid "Pending"
 msgstr "保留中"
 
-#: blocks/user-dashboard/render.php:858
+#: blocks/user-dashboard/render.php:861
 #. translators: %d: count of reviews
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr "レビュー：%d件。レビュータブを開きます。"
 
-#: blocks/user-dashboard/render.php:866 includes/admin/class-admin.php:451
+#: blocks/user-dashboard/render.php:869 includes/admin/class-admin.php:451
 #: includes/admin/class-admin.php:452 includes/admin/class-admin.php:901
 #: includes/admin/class-admin.php:1462 includes/admin/class-admin.php:1736
 #: includes/admin/class-email-templates-page.php:348
@@ -770,25 +770,25 @@ msgstr "レビュー：%d件。レビュータブを開きます。"
 msgid "Reviews"
 msgstr "レビュー"
 
-#: blocks/user-dashboard/render.php:876
+#: blocks/user-dashboard/render.php:879
 #. translators: %d: count of saved listings
 #, php-format
 msgid "Saved listings: %d. Open Favorites tab."
 msgstr "保存済みリスティング：%d件。お気に入りタブを開きます。"
 
-#: blocks/user-dashboard/render.php:901
+#: blocks/user-dashboard/render.php:904
 #. translators: 1: total claims, 2: claims awaiting review
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
 msgstr "申請：%1$d件、うち%2$d件が審査待ちです。申請タブを開いてください。"
 
-#: blocks/user-dashboard/render.php:914
+#: blocks/user-dashboard/render.php:917
 #. translators: %d: claims awaiting review
 #, php-format
 msgid "Claims (%d pending)"
 msgstr "申請（%d件保留中）"
 
-#: blocks/user-dashboard/render.php:918 includes/admin/class-admin.php:461
+#: blocks/user-dashboard/render.php:921 includes/admin/class-admin.php:461
 #: includes/admin/class-admin.php:462 includes/admin/class-admin.php:2149
 #: includes/admin/class-email-templates-page.php:385
 #: includes/admin/class-email-templates-page.php:392
@@ -797,89 +797,89 @@ msgstr "申請（%d件保留中）"
 msgid "Claims"
 msgstr "申請"
 
-#: blocks/user-dashboard/render.php:948
+#: blocks/user-dashboard/render.php:951
 msgid "Your listings this month"
 msgstr "今月のリスティング"
 
-#: blocks/user-dashboard/render.php:950
+#: blocks/user-dashboard/render.php:953
 msgid "Your listings (last 30 days)"
 msgstr "リスティング（過去30日間）"
 
-#: blocks/user-dashboard/render.php:952
+#: blocks/user-dashboard/render.php:955
 msgid "Your Listings"
 msgstr "マイリスティング"
 
-#: blocks/user-dashboard/render.php:962
+#: blocks/user-dashboard/render.php:965
 msgid "Active + Pending"
 msgstr "公開中＋保留中"
 
-#: blocks/user-dashboard/render.php:965
+#: blocks/user-dashboard/render.php:968
 #. translators: period label such as "this month" or "in last 30 days".
 #, php-format
 msgid "Used %s"
 msgstr "%s 使用済み"
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:975
 msgid "∞"
 msgstr "∞"
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:977
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr "上限"
 
-#: blocks/user-dashboard/render.php:978
+#: blocks/user-dashboard/render.php:981
 #: includes/admin/class-credits-settings-tab.php:417
 #: includes/admin/class-credits-settings-tab.php:459
 #: includes/admin/class-credits-settings-tab.php:506
 msgid "Unlimited"
 msgstr "無制限"
 
-#: blocks/user-dashboard/render.php:980
+#: blocks/user-dashboard/render.php:983
 msgid "Remaining"
 msgstr "残り"
 
-#: blocks/user-dashboard/render.php:993
+#: blocks/user-dashboard/render.php:996
 #. translators: %d: credits cost.
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural "You have reached your limit. Submit another listing for %d credits."
 msgstr[0] "上限に達しました。%d クレジットで別のリスティングを投稿してください。"
 
-#: blocks/user-dashboard/render.php:999
+#: blocks/user-dashboard/render.php:1002
 #. translators: 1: period label, 2: credits cost.
 #, php-format
 msgid "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural "You have reached your limit %1$s. Submit another listing for %2$d credits."
 msgstr[0] "%1$s の上限に達しました。%2$d クレジットで別のリスティングを投稿してください。"
 
-#: blocks/user-dashboard/render.php:1008
+#: blocks/user-dashboard/render.php:1011
 #: includes/class-template-helpers.php:702
 #: templates/blocks/user-dashboard/tab-credits.php:258
 #: templates/blocks/user-dashboard/tab-credits.php:311
 msgid "Buy Credits"
 msgstr "クレジットを購入"
 
-#: blocks/user-dashboard/render.php:1015
+#: blocks/user-dashboard/render.php:1018
 #. translators: %d: credits cost.
 #, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
 msgstr[0] "%d クレジットで投稿"
 
-#: blocks/user-dashboard/render.php:1026
+#: blocks/user-dashboard/render.php:1029
 msgid ""
 "You have reached your listing limit. Contact an administrator to request "
 "more."
 msgstr "リスティングの上限に達しました。追加をご希望の場合は管理者にお問い合わせください。"
 
-#: blocks/user-dashboard/render.php:1028
+#: blocks/user-dashboard/render.php:1031
 msgid ""
 "You have reached your listing limit for this month. It will reset on the "
 "1st."
 msgstr "今月のリスティング上限に達しました。翌月1日にリセットされます。"
 
-#: blocks/user-dashboard/render.php:1030
+#: blocks/user-dashboard/render.php:1033
 msgid ""
 "You have reached your listing limit for the last 30 days. Older listings "
 "will roll off the window soon."
@@ -1427,7 +1427,7 @@ msgstr "リスティングに表示する前にレビューを承認し、訪問
 #: includes/admin/class-admin.php:1750 includes/admin/class-admin.php:2163
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-leads-page.php:153
-#: templates/blocks/listing-search/filters.php:237
+#: templates/blocks/listing-search/filters.php:244
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:184
 #: src/shared/components/SpacingControl.js:51
@@ -1542,7 +1542,7 @@ msgstr "ステータス"
 #: includes/admin/class-admin.php:1820
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:329
+#: templates/blocks/listing-search/filters.php:336
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -2818,8 +2818,8 @@ msgstr "現在デモデータはありません。デモコンテンツがイン
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1039
-#: includes/import-export/class-background-import.php:1046
+#: includes/import-export/class-background-import.php:1044
+#: includes/import-export/class-background-import.php:1051
 #: includes/rest/class-claims-controller.php:638
 #: includes/rest/class-claims-controller.php:646
 #: includes/rest/class-import-export-controller.php:413
@@ -5938,7 +5938,7 @@ msgid "Emails"
 msgstr "メール"
 
 #: includes/admin/class-settings-page.php:1153
-#: includes/rest/class-dashboard-controller.php:976
+#: includes/rest/class-dashboard-controller.php:979
 #: includes/workflow/class-suite-notifications.php:72
 #. translators: %s: listing title
 #, php-format
@@ -7294,7 +7294,7 @@ msgid ""
 msgstr "このサイトではサインインにもう1つの手順が必要です。代わりにWordPressの承認画面をご利用ください。"
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:811
+#: includes/rest/class-dashboard-controller.php:814
 msgid "Please enter a valid email address."
 msgstr "有効なメールアドレスを入力してください。"
 
@@ -7307,7 +7307,7 @@ msgstr "そのメールアドレスはすでに使用されています。"
 #: includes/privacy/class-account-manager.php:110
 #: includes/privacy/class-account-manager.php:168
 #: includes/privacy/class-account-manager.php:367
-#: includes/rest/class-dashboard-controller.php:755
+#: includes/rest/class-dashboard-controller.php:758
 msgid "Account not found."
 msgstr "アカウントが見つかりません。"
 
@@ -7678,7 +7678,7 @@ msgid "Please log in to continue."
 msgstr "続行するにはログインしてください。"
 
 #: includes/class-assets.php:317
-#: templates/blocks/listing-search/filters.php:286
+#: templates/blocks/listing-search/filters.php:293
 msgid "Open Now"
 msgstr "営業中"
 
@@ -8470,17 +8470,17 @@ msgstr "このサイトではリスティングのオーナーへの問い合わ
 #: includes/class-contact-form.php:210
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:241
-#: includes/rest/class-listings-controller.php:872
-#: includes/rest/class-listings-controller.php:889
-#: includes/rest/class-listings-controller.php:1203
-#: includes/rest/class-listings-controller.php:1272
-#: includes/rest/class-listings-controller.php:1357
-#: includes/rest/class-listings-controller.php:1447
-#: includes/rest/class-listings-controller.php:1577
-#: includes/rest/class-listings-controller.php:1663
-#: includes/rest/class-listings-controller.php:1770
-#: includes/rest/class-listings-controller.php:2073
-#: includes/rest/class-listings-controller.php:2094
+#: includes/rest/class-listings-controller.php:874
+#: includes/rest/class-listings-controller.php:891
+#: includes/rest/class-listings-controller.php:1205
+#: includes/rest/class-listings-controller.php:1274
+#: includes/rest/class-listings-controller.php:1359
+#: includes/rest/class-listings-controller.php:1449
+#: includes/rest/class-listings-controller.php:1579
+#: includes/rest/class-listings-controller.php:1665
+#: includes/rest/class-listings-controller.php:1773
+#: includes/rest/class-listings-controller.php:2076
+#: includes/rest/class-listings-controller.php:2097
 #: includes/rest/class-reviews-controller.php:236
 #: includes/rest/class-reviews-controller.php:481
 #: includes/rest/class-services-controller.php:228
@@ -12662,36 +12662,36 @@ msgstr "デモパック「%s」が見つからないため、スキップしま�
 msgid "Import source file is missing."
 msgstr "インポート元のファイルが見つかりません。"
 
-#: includes/import-export/class-background-import.php:570
+#: includes/import-export/class-background-import.php:575
 msgid "The migration source is no longer available."
 msgstr "その移行元はもう利用できません。"
 
-#: includes/import-export/class-background-import.php:865
+#: includes/import-export/class-background-import.php:870
 msgid "Background import run identifier."
 msgstr "バックグラウンドインポートの実行IDです。"
 
-#: includes/import-export/class-background-import.php:890
+#: includes/import-export/class-background-import.php:895
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "インポートするリスティングのリスティングタイプのスラッグです。"
 
-#: includes/import-export/class-background-import.php:898
+#: includes/import-export/class-background-import.php:903
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "列インデックスとフィールドキーの対応関係（JSON形式）です。"
 
-#: includes/import-export/class-background-import.php:923
+#: includes/import-export/class-background-import.php:928
 #: includes/rest/class-import-export-controller.php:218
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr "CSVファイルがアップロードされていません。multipart/form-dataで「file」としてファイルを送信してください。"
 
-#: includes/import-export/class-background-import.php:934
+#: includes/import-export/class-background-import.php:939
 #: includes/rest/class-import-export-controller.php:230
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "ファイル形式が無効です。CSVファイルをアップロードしてください。"
 
-#: includes/import-export/class-background-import.php:943
+#: includes/import-export/class-background-import.php:948
 #: includes/rest/class-claims-controller.php:316
 #: includes/rest/class-import-export-controller.php:240
 #: includes/rest/class-import-export-controller.php:319
@@ -12701,29 +12701,29 @@ msgstr "ファイル形式が無効です。CSVファイルをアップロード
 msgid "File upload error (code %d)."
 msgstr "ファイルのアップロードでエラーが発生しました（コード%d）。"
 
-#: includes/import-export/class-background-import.php:958
+#: includes/import-export/class-background-import.php:963
 #: includes/rest/class-import-export-controller.php:260
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr "列の対応付けが無効か空です。少なくとも1つの列をリスティングのフィールドに対応付けてください。"
 
-#: includes/import-export/class-background-import.php:1020
+#: includes/import-export/class-background-import.php:1025
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr "インポートの実行が見つかりません。完了して削除された可能性があります。"
 
-#: includes/import-export/class-background-import.php:1323
+#: includes/import-export/class-background-import.php:1328
 msgid "The import source file could not be read."
 msgstr "インポート元のファイルを読み込めませんでした。"
 
-#: includes/import-export/class-background-import.php:1337
+#: includes/import-export/class-background-import.php:1342
 msgid "Could not create the import staging directory."
 msgstr "インポート用の一時ディレクトリを作成できませんでした。"
 
-#: includes/import-export/class-background-import.php:1356
-#: includes/import-export/class-background-import.php:1424
+#: includes/import-export/class-background-import.php:1361
+#: includes/import-export/class-background-import.php:1429
 msgid "Could not stage the import file for background processing."
 msgstr "バックグラウンド処理用にインポートファイルを準備できませんでした。"
 
-#: includes/import-export/class-background-import.php:1390
+#: includes/import-export/class-background-import.php:1395
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -12731,11 +12731,11 @@ msgid ""
 "or export as CSV (limit: %s)."
 msgstr "このJSONファイルは大きすぎるため、安全にインポートできません。小さいファイルに分割するか、CSVとしてエクスポートしてください（上限: %s）。"
 
-#: includes/import-export/class-background-import.php:1401
+#: includes/import-export/class-background-import.php:1406
 msgid "Could not read the uploaded JSON file."
 msgstr "アップロードされたJSONファイルを読み込めませんでした。"
 
-#: includes/import-export/class-background-import.php:1411
+#: includes/import-export/class-background-import.php:1416
 msgid "The uploaded file is not valid JSON."
 msgstr "アップロードされたファイルは有効なJSONではありません。"
 
@@ -13428,7 +13428,7 @@ msgid "Listora app"
 msgstr "Listoraアプリ"
 
 #: includes/rest/class-claims-controller.php:167
-#: includes/rest/class-dashboard-controller.php:559
+#: includes/rest/class-dashboard-controller.php:562
 msgid "Claiming is not enabled."
 msgstr "申請機能は有効になっていません。"
 
@@ -13550,81 +13550,81 @@ msgid ""
 "value."
 msgstr "変更するメール設定（イベント => オンまたはオフ）。省略したイベントは現在の値のままです。"
 
-#: includes/rest/class-dashboard-controller.php:763
+#: includes/rest/class-dashboard-controller.php:766
 msgid "Please enter a display name."
 msgstr "表示名を入力してください。"
 
-#: includes/rest/class-dashboard-controller.php:823
+#: includes/rest/class-dashboard-controller.php:826
 msgid "Enter your current password to change your email address."
 msgstr "メールアドレスを変更するには、現在のパスワードを入力してください。"
 
-#: includes/rest/class-dashboard-controller.php:830
+#: includes/rest/class-dashboard-controller.php:833
 msgid "That password is not correct."
 msgstr "パスワードが正しくありません。"
 
-#: includes/rest/class-dashboard-controller.php:894
+#: includes/rest/class-dashboard-controller.php:897
 msgid ""
 "Check your new email address for a confirmation link. Your address will not "
 "change until you open it."
 msgstr "新しいメールアドレスに届く確認リンクをご確認ください。リンクを開くまでアドレスは変更されません。"
 
-#: includes/rest/class-dashboard-controller.php:954
+#: includes/rest/class-dashboard-controller.php:957
 #. translators: 1: star rating, 2: listing title
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr "%2$sに%1$d つ星の新しいレビューが投稿されました"
 
-#: includes/rest/class-dashboard-controller.php:956
+#: includes/rest/class-dashboard-controller.php:959
 msgid "your listing"
 msgstr "あなたのリスティング"
 
-#: includes/rest/class-dashboard-controller.php:960
+#: includes/rest/class-dashboard-controller.php:963
 msgid "a listing"
 msgstr "リスティング"
 
-#: includes/rest/class-dashboard-controller.php:964
+#: includes/rest/class-dashboard-controller.php:967
 #: includes/workflow/class-suite-notifications.php:141
 #. translators: %s: listing title
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr "「%s」へのレビューにオーナーが返信しました"
 
-#: includes/rest/class-dashboard-controller.php:967
+#: includes/rest/class-dashboard-controller.php:970
 #: includes/workflow/class-suite-notifications.php:182
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr "「%s」への申請が承認されました"
 
-#: includes/rest/class-dashboard-controller.php:970
+#: includes/rest/class-dashboard-controller.php:973
 #: includes/workflow/class-suite-notifications.php:188
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr "「%s」への申請が却下されました"
 
-#: includes/rest/class-dashboard-controller.php:973
+#: includes/rest/class-dashboard-controller.php:976
 #: includes/workflow/class-suite-notifications.php:159
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr "「%s」への申請は審査待ちです"
 
-#: includes/rest/class-dashboard-controller.php:979
+#: includes/rest/class-dashboard-controller.php:982
 #: includes/workflow/class-suite-notifications.php:78
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr "リスティング「%s」が却下されました"
 
-#: includes/rest/class-dashboard-controller.php:982
+#: includes/rest/class-dashboard-controller.php:985
 #: includes/workflow/class-suite-notifications.php:84
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr "リスティング「%s」の掲載期限が切れました"
 
-#: includes/rest/class-dashboard-controller.php:1059
+#: includes/rest/class-dashboard-controller.php:1062
 msgid "Notifications marked as read."
 msgstr "通知を既読にしました。"
 
@@ -13745,220 +13745,220 @@ msgstr ""
 "カーソルページネーション - 最後に取得したリスティングIDです。指定された場合、結果は id < cursor かつ ORDER BY id "
 "DESC で返され、ページの深さに関係なく O(1) で処理されます。"
 
-#: includes/rest/class-listings-controller.php:285
+#: includes/rest/class-listings-controller.php:287
 msgid ""
 "Response detail level. \"card\" returns a minimal payload for list views; "
 "\"detail\" returns the full object (default)."
 msgstr "レスポンスの詳細レベルです。「card」は一覧表示向けの最小限のデータを返し、「detail」は完全なオブジェクトを返します（既定値）。"
 
-#: includes/rest/class-listings-controller.php:290
+#: includes/rest/class-listings-controller.php:292
 msgid ""
 "Comma-separated list of image sizes to include "
 "(thumbnail,medium,large,full). Empty returns all four."
 msgstr "含める画像サイズのカンマ区切りリスト（thumbnail,medium,large,full）。空の場合は4つすべてを返します。"
 
-#: includes/rest/class-listings-controller.php:295
+#: includes/rest/class-listings-controller.php:297
 msgid "Send 0 to leave out related listings."
 msgstr "関連リスティングを除外するには 0 を送信してください。"
 
-#: includes/rest/class-listings-controller.php:485
+#: includes/rest/class-listings-controller.php:487
 msgid "Listing IDs to fetch (max 50)."
 msgstr "取得するリスティングIDです（最大50件）。"
 
-#: includes/rest/class-listings-controller.php:491
+#: includes/rest/class-listings-controller.php:493
 msgid "Response detail level per listing."
 msgstr "リスティングごとのレスポンスの詳細度。"
 
-#: includes/rest/class-listings-controller.php:520
+#: includes/rest/class-listings-controller.php:522
 msgid "Listing IDs to act on (max 100)."
 msgstr "操作対象のリスティングIDです（最大100件）。"
 
-#: includes/rest/class-listings-controller.php:526
+#: includes/rest/class-listings-controller.php:528
 msgid "Moderation action to apply uniformly to each ID."
 msgstr "各IDに一律で適用するモデレーション操作。"
 
-#: includes/rest/class-listings-controller.php:531
+#: includes/rest/class-listings-controller.php:533
 msgid "For action=feature: duration in days (0 = admin default)."
 msgstr "action=feature の場合: 日数（0 = 管理者の初期設定）。"
 
-#: includes/rest/class-listings-controller.php:537
+#: includes/rest/class-listings-controller.php:539
 msgid ""
 "For action=reject: optional reason shown to the listing owner in the "
 "rejection email."
 msgstr "action=reject の場合: 却下メールでリスティングのオーナーに表示される任意の理由。"
 
-#: includes/rest/class-listings-controller.php:558
+#: includes/rest/class-listings-controller.php:560
 msgid "You do not have permission to moderate listings."
 msgstr "リスティングをモデレートする権限がありません。"
 
-#: includes/rest/class-listings-controller.php:665
+#: includes/rest/class-listings-controller.php:667
 msgid "Could not feature this listing."
 msgstr "このリスティングを注目表示にできませんでした。"
 
-#: includes/rest/class-listings-controller.php:674
+#: includes/rest/class-listings-controller.php:676
 msgid "Could not unfeature this listing."
 msgstr "このリスティングの注目表示を解除できませんでした。"
 
-#: includes/rest/class-listings-controller.php:678
-#: includes/rest/class-listings-controller.php:1255
+#: includes/rest/class-listings-controller.php:680
+#: includes/rest/class-listings-controller.php:1257
 msgid "You do not have permission to delete this listing."
 msgstr "このリスティングを削除する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:681
+#: includes/rest/class-listings-controller.php:683
 msgid "Could not move listing to trash."
 msgstr "リスティングをゴミ箱に移動できませんでした。"
 
-#: includes/rest/class-listings-controller.php:684
+#: includes/rest/class-listings-controller.php:686
 msgid "Unknown moderation action."
 msgstr "不明なモデレーションアクションです。"
 
-#: includes/rest/class-listings-controller.php:1254
+#: includes/rest/class-listings-controller.php:1256
 msgid "You must be logged in to delete a listing."
 msgstr "リスティングを削除するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1294
+#: includes/rest/class-listings-controller.php:1296
 msgid "Unable to delete listing. Please try again."
 msgstr "リスティングを削除できませんでした。もう一度お試しください。"
 
-#: includes/rest/class-listings-controller.php:1322
+#: includes/rest/class-listings-controller.php:1324
 msgid "Listing deleted successfully."
 msgstr "リスティングを正常に削除しました。"
 
-#: includes/rest/class-listings-controller.php:1338
+#: includes/rest/class-listings-controller.php:1340
 msgid "You must be logged in to deactivate a listing."
 msgstr "リスティングを無効にするにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1339
+#: includes/rest/class-listings-controller.php:1341
 msgid "You do not have permission to deactivate this listing."
 msgstr "このリスティングを無効化する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1369
+#: includes/rest/class-listings-controller.php:1371
 msgid "Listing is already deactivated."
 msgstr "リスティングはすでに無効化されています。"
 
-#: includes/rest/class-listings-controller.php:1382
+#: includes/rest/class-listings-controller.php:1384
 msgid "Only a published listing can be deactivated."
 msgstr "無効化できるのは公開中のリスティングのみです。"
 
-#: includes/rest/class-listings-controller.php:1411
+#: includes/rest/class-listings-controller.php:1413
 msgid "Listing deactivated successfully."
 msgstr "リスティングを無効にしました。"
 
-#: includes/rest/class-listings-controller.php:1432
+#: includes/rest/class-listings-controller.php:1434
 msgid "Listing reports are not enabled."
 msgstr "リスティングの報告機能は有効になっていません。"
 
-#: includes/rest/class-listings-controller.php:1455
+#: includes/rest/class-listings-controller.php:1457
 msgid "You cannot report your own listing."
 msgstr "自分のリスティングを報告することはできません。"
 
-#: includes/rest/class-listings-controller.php:1494
+#: includes/rest/class-listings-controller.php:1496
 msgid "You have already reported this listing."
 msgstr "このリスティングはすでに報告済みです。"
 
-#: includes/rest/class-listings-controller.php:1555
+#: includes/rest/class-listings-controller.php:1557
 msgid "You must be logged in to reactivate a listing."
 msgstr "リスティングを再度有効にするにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1556
+#: includes/rest/class-listings-controller.php:1558
 msgid "You do not have permission to reactivate this listing."
 msgstr "このリスティングを再有効化する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1588
+#: includes/rest/class-listings-controller.php:1590
 msgid "Listing is already active."
 msgstr "リスティングはすでに有効です。"
 
-#: includes/rest/class-listings-controller.php:1597
+#: includes/rest/class-listings-controller.php:1599
 msgid ""
 "Only deactivated listings can be reactivated. For expired listings, use "
 "Renew instead."
 msgstr "再度有効にできるのは無効化されたリスティングのみです。期限切れのリスティングは、代わりに更新をご利用ください。"
 
-#: includes/rest/class-listings-controller.php:1626
+#: includes/rest/class-listings-controller.php:1628
 msgid "Listing reactivated successfully."
 msgstr "リスティングを再度有効にしました。"
 
-#: includes/rest/class-listings-controller.php:1642
+#: includes/rest/class-listings-controller.php:1644
 msgid "You must be logged in to feature a listing."
 msgstr "リスティングを注目に設定するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1643
+#: includes/rest/class-listings-controller.php:1645
 msgid "You do not have permission to feature this listing."
 msgstr "このリスティングを注目に設定する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:1690
+#: includes/rest/class-listings-controller.php:1693
 msgid "This listing is already featured."
 msgstr "このリスティングはすでに注目に設定されています。"
 
-#: includes/rest/class-listings-controller.php:1703
+#: includes/rest/class-listings-controller.php:1706
 msgid "Featuring is not available for this listing."
 msgstr "このリスティングは注目に設定できません。"
 
-#: includes/rest/class-listings-controller.php:1717
+#: includes/rest/class-listings-controller.php:1720
 #. translators: %s: listing title
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "注目へのアップグレード：%s"
 
-#: includes/rest/class-listings-controller.php:1726
+#: includes/rest/class-listings-controller.php:1729
 msgid "Unable to feature this listing. Please try again."
 msgstr "このリスティングを注目に設定できませんでした。もう一度お試しください。"
 
-#: includes/rest/class-listings-controller.php:1743
+#: includes/rest/class-listings-controller.php:1746
 msgid "Your listing is now featured permanently."
 msgstr "リスティングが無期限で注目に設定されました。"
 
-#: includes/rest/class-listings-controller.php:1746
+#: includes/rest/class-listings-controller.php:1749
 #. translators: %s: expiration date
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "リスティングが%sまで注目に設定されました。"
 
-#: includes/rest/class-listings-controller.php:1946
+#: includes/rest/class-listings-controller.php:1949
 msgid "You must be logged in to renew a listing."
 msgstr "リスティングを更新するにはログインが必要です。"
 
-#: includes/rest/class-listings-controller.php:1947
+#: includes/rest/class-listings-controller.php:1950
 msgid "You do not have permission to renew this listing."
 msgstr "このリスティングを更新する権限がありません。"
 
-#: includes/rest/class-listings-controller.php:2018
-#: includes/rest/class-listings-controller.php:2102
+#: includes/rest/class-listings-controller.php:2021
+#: includes/rest/class-listings-controller.php:2105
 msgid "Renewal is disabled on this site."
 msgstr "このサイトでは更新機能が無効になっています。"
 
-#: includes/rest/class-listings-controller.php:2023
+#: includes/rest/class-listings-controller.php:2026
 msgid "This listing does not expire after a set time, so there is nothing to renew."
 msgstr "このリスティングは一定期間後に期限切れになることがないため、更新の必要はありません。"
 
-#: includes/rest/class-listings-controller.php:2033
+#: includes/rest/class-listings-controller.php:2036
 #. translators: %d: number of days
 #, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
 msgstr[0] "期限切れから%d日以内であれば更新できます。"
 
-#: includes/rest/class-listings-controller.php:2134
+#: includes/rest/class-listings-controller.php:2139
 msgid "Listing not ready to renew yet."
 msgstr "リスティングはまだ更新できる状態ではありません。"
 
-#: includes/rest/class-listings-controller.php:2182
+#: includes/rest/class-listings-controller.php:2187
 #. translators: 1: listing title, 2: listing ID
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "更新：%1$s（#%2$d）"
 
-#: includes/rest/class-listings-controller.php:2186
+#: includes/rest/class-listings-controller.php:2191
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr "リスティングを更新できませんでした。料金は請求されていません。もう一度お試しください。"
 
-#: includes/rest/class-listings-controller.php:2287
+#: includes/rest/class-listings-controller.php:2292
 #. translators: %s: new expiration date
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "リスティングを%sまで更新しました。"
 
-#: includes/rest/class-listings-controller.php:2290
+#: includes/rest/class-listings-controller.php:2295
 msgid "Listing renewed. It no longer expires."
 msgstr "リスティングを更新しました。期限はなくなりました。"
 
@@ -14383,7 +14383,7 @@ msgid "Near a location"
 msgstr "エリア近くで"
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:343
+#: templates/blocks/listing-search/filters.php:350
 msgid "Today"
 msgstr "本日"
 
@@ -15119,13 +15119,13 @@ msgstr "掲載者：%s"
 msgid "Next: %s"
 msgstr "次：%s"
 
-#: templates/blocks/listing-card/card-content.php:175
+#: templates/blocks/listing-card/card-content.php:176
 #. translators: %s: distance in miles
 #, php-format
 msgid "%s mi away"
 msgstr "%sマイル"
 
-#: templates/blocks/listing-card/card-content.php:177
+#: templates/blocks/listing-card/card-content.php:178
 #. translators: %s: distance in kilometres
 #, php-format
 msgid "%s km away"
@@ -15358,7 +15358,7 @@ msgid "Add a listing"
 msgstr "リスティングを追加"
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:397
+#: templates/blocks/listing-search/filters.php:404
 msgid "Clear All Filters"
 msgstr "すべてのフィルターをクリア"
 
@@ -15513,43 +15513,43 @@ msgstr "%s以上"
 msgid "Show all features (%s)"
 msgstr "すべての機能を表示（%s）"
 
-#: templates/blocks/listing-search/filters.php:294
+#: templates/blocks/listing-search/filters.php:301
 msgid "Min"
 msgstr "最小"
 
-#: templates/blocks/listing-search/filters.php:296
+#: templates/blocks/listing-search/filters.php:303
 #. translators: %s: filter label
 #, php-format
 msgid "Minimum %s"
 msgstr "%sの最小値"
 
-#: templates/blocks/listing-search/filters.php:304
+#: templates/blocks/listing-search/filters.php:311
 msgid "Max"
 msgstr "最大"
 
-#: templates/blocks/listing-search/filters.php:306
+#: templates/blocks/listing-search/filters.php:313
 #. translators: %s: filter label
 #, php-format
 msgid "Maximum %s"
 msgstr "%sの最大値"
 
-#: templates/blocks/listing-search/filters.php:355
+#: templates/blocks/listing-search/filters.php:362
 msgid "This Weekend"
 msgstr "今週末"
 
-#: templates/blocks/listing-search/filters.php:367
+#: templates/blocks/listing-search/filters.php:374
 msgid "Happening Now"
 msgstr "開催中"
 
-#: templates/blocks/listing-search/filters.php:374
+#: templates/blocks/listing-search/filters.php:381
 msgid "From date"
 msgstr "開始日"
 
-#: templates/blocks/listing-search/filters.php:382
+#: templates/blocks/listing-search/filters.php:389
 msgid "To date"
 msgstr "終了日"
 
-#: templates/blocks/listing-search/filters.php:404
+#: templates/blocks/listing-search/filters.php:411
 msgid "Apply Filters"
 msgstr "フィルターを適用"
 

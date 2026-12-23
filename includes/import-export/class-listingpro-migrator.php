@@ -240,11 +240,8 @@ class Listingpro_Migrator extends Migration_Base {
 			// Unverified against a live install (ListingPro is premium).
 			if ( ! empty( $lp_options['business_hours'] ) ) {
 				$hours = Hours_Mapper::from_day_keyed( $lp_options['business_hours'] );
-				if ( ! empty( $hours ) ) {
-					$meta['business_hours'] = $hours;
-				} else {
-					$meta['_migrated_hours_raw'] = $lp_options['business_hours'];
-				}
+				// Unreadable hours go on as they are: store_migrated_hours() keeps them aside and reports them.
+				$meta['business_hours'] = $hours ? $hours : $lp_options['business_hours'];
 			}
 			if ( ! empty( $lp_options['social'] ) ) {
 				$meta['social_links'] = $lp_options['social'];

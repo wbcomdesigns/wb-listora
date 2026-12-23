@@ -37,4 +37,32 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 			$this->assertSame( $owner, (int) get_post_field( 'post_author', $id ) );
 		}
 	}
+
+	public function test_a_row_that_breaks_does_not_repeat_the_rows_before_it() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$file = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, "title\nQA Chunk One\nQA Chunk Two\nQA Chunk Broken\nQA Chunk Four\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$break = static function ( $data ) {
+			if ( 'QA Chunk Broken' === $data['post_title'] ) {
+				throw new \RuntimeException( 'broken row' );
+			}
+			return $data;
+		};
+		add_filter( 'wp_insert_post_data', $break );
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, '', array( 0 => 'title' ), 4 );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		for ( $i = 0; $i < 5 && ! wb_listora_get_import_progress( $run_id )['done']; $i++ ) {
+			try {
+				Background_Import::run_batch( $run_id );
+			} catch ( \RuntimeException $e ) {
+				continue; // What Action Scheduler does before the retry.
+			}
+		}
+		remove_filter( 'wp_insert_post_data', $break );
+
+		$titles = wp_list_pluck( get_posts( array( 'post_type' => 'listora_listing', 'post_status' => 'any', 's' => 'QA Chunk', 'numberposts' => -1 ) ), 'post_title' );
+		sort( $titles );
+		$this->assertSame( array( 'QA Chunk Four', 'QA Chunk One', 'QA Chunk Two' ), $titles );
+	}
 }

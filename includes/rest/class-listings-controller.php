@@ -1685,7 +1685,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	private function charge_and_feature( $post_id ) {
-		// Already featured? Refuse — don't double-charge.
+		// Already featured? Refuse, don't double-charge. Another request may have done it while we waited for the lock.
+		clean_post_cache( $post_id );
 		if ( \WBListora\Core\Featured::is_featured( $post_id ) ) {
 			return new \WP_Error(
 				'listora_already_featured',
@@ -2125,6 +2126,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	private function charge_and_renew( $post_id ) {
+		// Another request may have renewed it while we waited for the lock.
+		clean_post_cache( $post_id );
 		$post    = get_post( $post_id );
 		$user_id = get_current_user_id();
 		$quote   = $this->build_renewal_quote( $post_id );

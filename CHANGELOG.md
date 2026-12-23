@@ -28,6 +28,9 @@ All notable changes to WB Listora will be documented in this file.
 - Improve  - Search and listing lists in the API load pictures, authors, ratings and terms once per page, so a long page needs far fewer database queries.
 - Improve  - Reviews and the blocked members list load their members and photos in one go, also with Jetonomy active, so a long list no longer needs more database queries.
 - Improve  - Listings with a hidden address leave the map, "near me", distance sorting and street search, and the "similar listing nearby" check no longer uses their distance.
+- Fix      - Featured, renewal and listing charges are taken once when two requests arrive at the same moment.
+- Fix      - One broken row in a CSV or JSON import no longer brings in the rows before it again; the row is named and the import goes on.
+- Fix      - Moving from Directorist, GeoDirectory or ListingPro reports opening hours it cannot read and keeps the original, and Directorist prices come along.
 - Fix      - A directory whose listings share a date, as after an import, shows every listing once across the pages of My Dashboard, claims, favorites and reviews, and rebuilding the search index skips none.
 - Fix      - The Listora app's sign-in page names your site by its title, not by its address.
 - Fix      - A saved search for one member's listings no longer names a member whose name the site hides.

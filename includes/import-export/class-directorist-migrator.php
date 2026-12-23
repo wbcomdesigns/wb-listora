@@ -344,6 +344,7 @@ class Directorist_Migrator extends Migration_Base {
 
 		$field_map = array(
 			'_fm_price'    => 'price',
+			'_price'       => 'price',
 			'_price_range' => 'price_range',
 			'_email'       => 'email',
 			'_phone'       => 'phone',
@@ -370,11 +371,8 @@ class Directorist_Migrator extends Migration_Base {
 		}
 		if ( ! empty( $biz_hours ) ) {
 			$hours = Hours_Mapper::from_day_keyed( $biz_hours );
-			if ( ! empty( $hours ) ) {
-				$meta['business_hours'] = $hours;
-			} else {
-				$meta['_migrated_hours_raw'] = $biz_hours;
-			}
+			// Unreadable hours go on as they are: store_migrated_hours() keeps them aside and reports them.
+			$meta['business_hours'] = $hours ? $hours : $biz_hours;
 		}
 
 		// Social links.

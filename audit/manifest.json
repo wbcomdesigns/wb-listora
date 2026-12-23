@@ -2169,7 +2169,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:2257",
+      "where": "includes/rest/class-listings-controller.php:2262",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2988,7 +2988,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2163",
+      "where": "includes/rest/class-listings-controller.php:2168",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3125,7 +3125,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1169",
+      "where": "includes/import-export/class-background-import.php:1174",
       "purpose": "Action Scheduler single-action (group wb-listora) that the canonical Background_Import engine self-queues to process ONE chunk of an import run, then re-queues itself while rows/units remain. Re-fired from enqueue_batch via Cron_Scheduler::enqueue_async; handled by Background_Import::run_batch (bound on init, class-background-import.php:122). Resumable: reads the persisted cursor so an AS retry continues from the last committed offset rather than restarting.",
       "consumed_by": [
         {
@@ -3142,7 +3142,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1179",
+      "where": "includes/import-export/class-background-import.php:1184",
       "purpose": "Action Scheduler single-action (group wb-listora) queued once a Background_Import run's source is exhausted; rebuilds the search index for the run's newly created listings, drops the stashed source file, and marks the run done. Re-fired from enqueue_finalize via Cron_Scheduler::enqueue_async; handled by Background_Import::run_finalize (bound on init, class-background-import.php:123).",
       "consumed_by": [
         {
@@ -3160,7 +3160,7 @@
         "bool $use_async",
         "array $state"
       ],
-      "where": "includes/import-export/class-background-import.php:1109",
+      "where": "includes/import-export/class-background-import.php:1114",
       "purpose": "Filters whether a given Background_Import run executes asynchronously over Action Scheduler. Returning false forces the synchronous fallback (the canonical engine also runs inline when Action Scheduler is unavailable or the item count is at/below SYNC_THRESHOLD=10). Lets hosts opt tiny packs out of a cron round-trip or force inline draining for debugging.",
       "consumed_by": []
     },
@@ -4416,7 +4416,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1383",
+      "where": "includes/import-export/class-background-import.php:1388",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4769,7 +4769,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2270",
+      "where": "includes/rest/class-listings-controller.php:2275",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -5691,7 +5691,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1996",
+      "where": "includes/rest/class-listings-controller.php:1999",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5704,7 +5704,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2003",
+      "where": "includes/rest/class-listings-controller.php:2006",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
