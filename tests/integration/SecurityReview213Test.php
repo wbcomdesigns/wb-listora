@@ -25,11 +25,11 @@ class SecurityReview213Test extends WP_UnitTestCase {
 	public function test_only_secrets_and_outgoing_actions_are_kept_from_mcp() {
 		$method = new ReflectionMethod( \WBListora\Core\Abilities::class, 'is_public' );
 		$method->setAccessible( true );
-		foreach ( array( 'create-webhook', 'list-webhooks', 'get-my-credits', 'get-receipt', 'purchase-plan' ) as $name ) {
+		foreach ( array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' ) as $name ) {
 			$this->assertFalse( $method->invoke( null, $name, false ), $name );
 		}
 		$this->assertFalse( $method->invoke( null, 'reply-to-lead', true ), 'It sends mail.' );
-		foreach ( array( 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhook-deliveries', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' ) as $name ) {
+		foreach ( array( 'list-leads', 'get-lead', 'delete-lead', 'list-claims', 'get-audit-log', 'get-notification-log', 'list-webhooks', 'list-webhook-deliveries', 'get-billing-details', 'get-coupon-usage', 'list-moderators', 'list-need-responses', 'list-my-needs' ) as $name ) {
 			$this->assertTrue( $method->invoke( null, $name, false ), $name );
 		}
 	}

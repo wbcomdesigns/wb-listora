@@ -219,8 +219,8 @@ class Abilities {
 	 * @return bool
 	 */
 	private static function is_public( string $name, bool $open_world ): bool {
-		// A new webhook answers with its signing secret. A webhook's address can be a key by itself (Slack, Zapier). The others answer with a receipt link that opens without a login.
-		$private = array( 'create-webhook', 'list-webhooks', 'get-my-credits', 'get-receipt', 'purchase-plan' );
+		// A new webhook answers with its signing secret. The others answer with a receipt link that opens without a login.
+		$private = array( 'create-webhook', 'get-my-credits', 'get-receipt', 'purchase-plan' );
 		$public  = ! $open_world && ! in_array( $name, $private, true );
 
 		/**

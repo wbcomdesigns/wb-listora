@@ -65,10 +65,10 @@ The photos come with the plugin, so nothing is downloaded, and no email is sent.
 
 AI tools are offered every ability except those that:
 
-- answer with a secret, or with a link that works without a login: a new webhook's signing secret, webhook addresses and receipt links;
+- answer with a secret, or with a link that works without a login: a new webhook's signing secret and receipt links;
 - exist to send something outside the site: emails and webhooks.
 
-AI tools can read messages from visitors, claims, members' email addresses, billing details and the logs. Only administrators can run abilities, and they can see all of this already.
+AI tools can read messages from visitors, claims, members' email addresses, billing details, webhooks (with the secret masked) and the logs. Only administrators can run abilities, and they can see all of this already.
 
 Other abilities can still cause the site's normal notification emails, for example when a listing is submitted or a review is approved.
 
