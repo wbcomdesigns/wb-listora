@@ -1,7 +1,7 @@
 {
   "mode": "assembled from existing passes, not a new walk",
-  "release_version": "2.3.1",
-  "pro_version": "2.3.1",
+  "release_version": "2.3.0",
+  "pro_version": "2.3.0",
   "ran_at": "2026-12-24T03:00:31Z",
   "commits": {
     "free": "6c38a21e",
@@ -11,7 +11,7 @@
     "wb-listora-2.3.1.zip": "9b58bcb1804c8f911838ecd196339e3fc804cbba8cc1a7e46b553430f198f278",
     "wb-listora-pro-2.3.1.zip": "c5ccac83f778aef5dbac2f86b5904f269d9f58482184a7cf14d399f0eab404a8"
   },
-  "source": "BN QA's pass list of 2026-12-24. Base: the 2.3.0 combo walk (Free c95b05be, Pro b978012). A pass counts while the code behind it has not changed; what changed since was checked on the cards named here.",
+  "source": "The passes were made on zips numbered 2.3.1; the same code is now released as 2.3.0 (retag, number and changelog changed only). BN QA's pass list of 2026-12-24. Base: the combo walk of the first 2.3.0 build (Free c95b05be, Pro b978012). A pass counts while the code behind it has not changed; what changed since was checked on the cards named here.",
   "sections": {
     "A_fresh_install": {
       "pass": 4,
@@ -120,10 +120,10 @@
   },
   "failures": [],
   "hard_fails": [],
-  "how_rows_ran": "The 13 rows of 2.3.1 were run live on the cards named. The 92 older D rows counted are the ones whose named PHPUnit test class is in the full suites that passed on this code (Free 949, Pro 382); they were not walked in a browser. F is Chromium, which the runbook counts through sections A to E.",
-  "upgrade": "2.3.0 to 2.3.1 with both final zips and WordPress's own updater, 39 listings and one open import: the import went on to 60 of 60, nothing twice, settings, roles and database version unchanged.",
+  "how_rows_ran": "The 13 new rows were run live on the cards named. The 92 older D rows counted are the ones whose named PHPUnit test class is in the full suites that passed on this code (Free 949, Pro 382); they were not walked in a browser. F is Chromium, which the runbook counts through sections A to E.",
+  "upgrade": "First 2.3.0 build to the zips numbered 2.3.1, both plugins and WordPress's own updater, 39 listings and one open import: the import went on to 60 of 60, nothing twice, settings, roles and database version unchanged.",
   "untested": [
-    "Firefox, Safari on iPhone, right-to-left and accessibility were not run on 2.3.1",
+    "Firefox, Safari on iPhone, right-to-left and accessibility were not run on this build",
     "Every C, D and E row not named or counted here"
   ],
   "debug_log_issues": [],

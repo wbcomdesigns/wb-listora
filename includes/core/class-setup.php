@@ -69,7 +69,7 @@ class Setup {
 	 * A database lock, so nothing is stored and a request that dies lets go of it. The others wait, so the
 	 * work must look again at what exists: what this request had read before is dropped here.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @param callable $work    The work; it may call this again.
 	 * @param string[] $options Options the work reads.

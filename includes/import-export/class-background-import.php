@@ -315,7 +315,7 @@ class Background_Import {
 	/**
 	 * The newest file import that is still running or can be continued, so that the import screen finds it after a reload.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @return string Run identifier, or '' when there is none.
 	 */
@@ -476,7 +476,7 @@ class Background_Import {
 	 * Continue a failed file import. The row it gave up at is left out: it would stop there again. No finished row is
 	 * made twice, because the same run goes on.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @param string $run_id Run identifier.
 	 * @return true|\WP_Error
@@ -566,7 +566,7 @@ class Background_Import {
 	/**
 	 * Delete the source file of a failed import once it was kept for {@see self::KEEP_FAILED}.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @param string $run_id Run identifier.
 	 * @return void
@@ -649,7 +649,7 @@ class Background_Import {
 	/**
 	 * Continue a run whose process was killed (memory, time limit, a restart). Runs until the run is over.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @param string $run_id Run identifier.
 	 * @return void
@@ -1395,7 +1395,7 @@ class Background_Import {
 	/**
 	 * REST handler: continue a failed file import. Answers with the progress of the run, like the poll.
 	 *
-	 * @since 2.3.1
+	 * @since 2.3.0
 	 *
 	 * @param \WP_REST_Request $request Request object.
 	 * @return \WP_REST_Response|\WP_Error

@@ -1,6 +1,6 @@
 # WB Listora (Free) - Capability Catalog
 
-**Generated:** 2026-09-30, updated 2026-12-23 · **Version:** 2.3.1 · **Branch:** 2.3.1
+**Generated:** 2026-09-30, updated 2026-12-23 · **Version:** 2.3.0 · **Branch:** 2.3.0
 
 This is the plugin-owned master list of functionality, per **rule 7 of the `wbcom-mobile-app` skill**. It is the
 **spine** a mobile app's coverage matrix maps against: every row here is either claimed by an app module, explicitly
