@@ -57,6 +57,8 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text, titles included, shows as it was typed.
 * Improve  - Save is the one word for keeping a listing: cards, the listing page, the dashboard tab (Saved) and the messages.
 * Improve  - The file of a failed import is encrypted while it is kept for Continue import.
+* Improve  - The location map shows no pin until a spot is saved, and says so.
+* Improve  - The CSV import result says how many listings stayed drafts and which field each one is missing.
 * Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
 * Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
 * Fix      - An export in pages no longer repeats or skips listings that have the same date.

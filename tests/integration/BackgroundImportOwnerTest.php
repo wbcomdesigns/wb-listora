@@ -193,6 +193,25 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		$this->assertFileDoesNotExist( get_option( $option )['source'] );
 	}
 
+	public function test_the_progress_counts_the_listings_kept_as_drafts() {
+		\WBListora\Core\Listing_Type_Registry::instance()->register(
+			'import-required',
+			new \WBListora\Core\Listing_Type( 'import-required', array( 'name' => 'Import required' ), array( array( 'key' => 'main', 'label' => 'Main', 'fields' => array( array( 'key' => 'phone', 'type' => 'phone', 'label' => 'Phone', 'required' => true ) ) ) ) )
+		);
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$file = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, "title,phone\nQA Whole,555\nQA Gap One,\nQA Gap Two,\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, 'import-required', array( 'title', 'meta_phone' ), 3 );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$this->assertSame( 0, wb_listora_get_import_progress( $run_id )['drafts'] );
+		Background_Import::run_batch( $run_id );
+		Background_Import::run_finalize( $run_id );
+		$progress = wb_listora_get_import_progress( $run_id );
+		$this->assertSame( array( true, 3, 2 ), array( $progress['done'], $progress['imported'], $progress['drafts'] ) );
+		$this->assertStringContainsString( 'QA Gap One: imported as a draft, missing Phone', implode( ' ', $progress['messages'] ) );
+	}
+
 	public function test_a_kept_file_cannot_be_read_and_still_continues() {
 		$run_id = $this->queue_with_pictures( 1500, 'QA Sealed' ); // More than one 64 KB part.
 		$option = Background_Import::STATE_PREFIX . $run_id;

@@ -537,6 +537,9 @@
 		}
 
 		var msg = t( 'importImported', 'Imported:' ) + ' ' + ( p.imported || 0 );
+		if ( p.drafts ) {
+			msg += ', ' + t( 'importDrafts', 'Kept as drafts:' ) + ' ' + p.drafts;
+		}
 		if ( p.skipped ) {
 			msg += ', ' + t( 'importSkipped', 'Skipped:' ) + ' ' + p.skipped;
 		}
@@ -547,24 +550,22 @@
 			msg += '. ' + t( 'importLeftOut', 'Rows left out, add them by hand:' ) + ' ' + p.left_out.join( ', ' );
 		}
 
+		if ( p.can_continue && p.messages && p.messages.length ) {
+			msg += '. ' + p.messages.pop(); // Why it stopped and what Continue does: beside the button, not at the end of the log.
+		}
+		// Show messages[] from the server (last ~10 lines) inside the widget: why it failed, or what a draft misses.
+		if ( box && p.messages && p.messages.length && ! box.querySelector( '.listora-import-progress__log' ) ) {
+			var log = document.createElement( 'ul' );
+			log.className = 'listora-import-progress__log';
+			p.messages.forEach( function ( m ) {
+				var li = document.createElement( 'li' );
+				li.textContent = m;
+				log.appendChild( li );
+			} );
+			box.appendChild( log );
+		}
+
 		if ( failed ) {
-			if ( p.can_continue && p.messages && p.messages.length ) {
-				msg += '. ' + p.messages.pop(); // Why it stopped and what Continue does: beside the button, not at the end of the log.
-			}
-			// Show messages[] from the server (last ~10 lines) inside the widget.
-			if ( box && p.messages && p.messages.length ) {
-				var existingLog = box.querySelector( '.listora-import-progress__log' );
-				if ( ! existingLog ) {
-					var log = document.createElement( 'ul' );
-					log.className = 'listora-import-progress__log';
-					p.messages.forEach( function ( m ) {
-						var li = document.createElement( 'li' );
-						li.textContent = m;
-						log.appendChild( li );
-					} );
-					box.appendChild( log );
-				}
-			}
 			// Link to Action Scheduler so admins can inspect; a run that can go on gets a button instead.
 			var asUrl = ( endpoints.actionSchedulerUrl || '' );
 			if ( status && p.can_continue ) {

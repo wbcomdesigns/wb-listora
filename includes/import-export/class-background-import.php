@@ -295,6 +295,9 @@ class Background_Import {
 			$percent = 100;
 		}
 
+		$done    = in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true );
+		$created = array_filter( array_map( 'intval', (array) ( $state['created'] ?? array() ) ) );
+
 		return array(
 			'run_id'       => $run_id,
 			'kind'         => (string) ( $state['kind'] ?? '' ),
@@ -306,7 +309,19 @@ class Background_Import {
 			'errors'       => (int) ( $state['errors'] ?? 0 ),
 			'percent'      => $percent,
 			'messages'     => array_slice( (array) ( $state['messages'] ?? array() ), -10 ),
-			'done'         => in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true ),
+			'done'         => $done,
+			// A file import publishes every row, except one that misses a required field; the messages name the field.
+			'drafts'       => $done && $created && self::is_file_run( $state ) ? count(
+				get_posts(
+					array(
+						'post_type'   => 'listora_listing',
+						'post_status' => 'draft',
+						'post__in'    => $created,
+						'numberposts' => -1,
+						'fields'      => 'ids',
+					)
+				)
+			) : 0,
 			'can_continue' => '' !== self::kept_source( $state ),
 			'left_out'     => array_map( 'intval', (array) ( $state['left_out'] ?? array() ) ),
 		);
