@@ -4,12 +4,12 @@
   "pro_version": "2.3.0",
   "ran_at": "2026-12-24T03:00:31Z",
   "commits": {
-    "free": "6c38a21e",
-    "pro": "72b365e"
+    "free": "7af7b1c0",
+    "pro": "fe5b666"
   },
   "zips_sha256": {
-    "wb-listora-2.3.1.zip": "9b58bcb1804c8f911838ecd196339e3fc804cbba8cc1a7e46b553430f198f278",
-    "wb-listora-pro-2.3.1.zip": "c5ccac83f778aef5dbac2f86b5904f269d9f58482184a7cf14d399f0eab404a8"
+    "wb-listora-2.3.0.zip": "d45277551d711bf9c3316fddf5cf0df9d4ac52fdf71dcf3b64238c1c84262efb",
+    "wb-listora-pro-2.3.0.zip": "987a56d6a4c42dcebfd9a2318017cc9e6c659b792e159136e4ad9347ae956529"
   },
   "source": "The passes were made on zips numbered 2.3.1; the same code is now released as 2.3.0 (retag, number and changelog changed only). BN QA's pass list of 2026-12-24. Base: the combo walk of the first 2.3.0 build (Free c95b05be, Pro b978012). A pass counts while the code behind it has not changed; what changed since was checked on the cards named here.",
   "sections": {
