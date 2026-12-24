@@ -1512,6 +1512,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				if ( appended ) {
 					appended.classList.toggle( 'is-favorited', saved );
 					appended.setAttribute( 'aria-pressed', saved ? 'true' : 'false' );
+					appended.setAttribute( 'aria-label', saved ? window.listoraI18n?.removeFavorite || 'Remove from saved' : window.listoraI18n?.saveFavorite || 'Save' );
 				}
 			};
 
