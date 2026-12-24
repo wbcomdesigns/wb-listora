@@ -1783,6 +1783,13 @@ a.listora-stat-card:focus-visible {
 	}
 }
 
+@media (pointer: coarse), (max-width: 640px) {
+
+	.wp-admin #listora-csv-import-card :is(.listora-btn, .button) {
+		min-height: var(--listora-tap-target, 40px);
+	}
+}
+
 
 /* Claims screen: full proof disclosure.
  *

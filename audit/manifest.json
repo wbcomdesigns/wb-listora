@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -3316,12 +3316,12 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1341",
+      "where": "includes/import-export/class-background-import.php:1577",
       "purpose": "Action Scheduler single-action (group wb-listora) that the canonical Background_Import engine self-queues to process ONE chunk of an import run, then re-queues itself while rows/units remain. Re-fired from enqueue_batch via Cron_Scheduler::enqueue_async; handled by Background_Import::run_batch (bound on init, class-background-import.php:122). Resumable: reads the persisted cursor so an AS retry continues from the last committed offset rather than restarting.",
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "includes/import-export/class-background-import.php:133",
+          "where": "includes/import-export/class-background-import.php:154",
           "kind": "action_listener"
         }
       ]
@@ -3333,12 +3333,12 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1351",
+      "where": "includes/import-export/class-background-import.php:1587",
       "purpose": "Action Scheduler single-action (group wb-listora) queued once a Background_Import run's source is exhausted; rebuilds the search index for the run's newly created listings, drops the stashed source file, and marks the run done. Re-fired from enqueue_finalize via Cron_Scheduler::enqueue_async; handled by Background_Import::run_finalize (bound on init, class-background-import.php:123).",
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "includes/import-export/class-background-import.php:134",
+          "where": "includes/import-export/class-background-import.php:155",
           "kind": "action_listener"
         }
       ]
@@ -3351,7 +3351,7 @@
         "bool $use_async",
         "array $state"
       ],
-      "where": "includes/import-export/class-background-import.php:1277",
+      "where": "includes/import-export/class-background-import.php:1504",
       "purpose": "Filters whether a given Background_Import run executes asynchronously over Action Scheduler. Returning false forces the synchronous fallback (the canonical engine also runs inline when Action Scheduler is unavailable or the item count is at/below SYNC_THRESHOLD=10). Lets hosts opt tiny packs out of a cron round-trip or force inline draining for debugging.",
       "consumed_by": []
     },
@@ -3603,7 +3603,7 @@
         "array $headers",
         "WP_Post $post"
       ],
-      "where": "includes/workflow/class-notifications.php:1707",
+      "where": "includes/workflow/class-notifications.php:1711",
       "consumed_by": []
     },
     {
@@ -4206,7 +4206,7 @@
         "mixed $to",
         "mixed $headers"
       ],
-      "where": "includes/workflow/class-notifications.php:1655",
+      "where": "includes/workflow/class-notifications.php:1659",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4219,7 +4219,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1615",
+      "where": "includes/workflow/class-notifications.php:1619",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4232,7 +4232,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1679",
+      "where": "includes/workflow/class-notifications.php:1683",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4245,7 +4245,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1671",
+      "where": "includes/workflow/class-notifications.php:1675",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4258,7 +4258,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1713",
+      "where": "includes/workflow/class-notifications.php:1717",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4271,7 +4271,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1604",
+      "where": "includes/workflow/class-notifications.php:1608",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4295,7 +4295,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1625",
+      "where": "includes/workflow/class-notifications.php:1629",
       "purpose": "Email subject customization",
       "consumed_by": []
     },
@@ -4309,7 +4309,7 @@
         "mixed $vars",
         "mixed $body"
       ],
-      "where": "includes/workflow/class-notifications.php:1636",
+      "where": "includes/workflow/class-notifications.php:1640",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4607,7 +4607,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1605",
+      "where": "includes/import-export/class-background-import.php:1858",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5512,7 +5512,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/workflow/class-notifications.php:1740",
+      "where": "includes/workflow/class-notifications.php:1744",
       "purpose": "Notification logging control",
       "consumed_by": [
         {
@@ -5531,7 +5531,7 @@
         "array|null $preview",
         "string $event_key"
       ],
-      "where": "includes/workflow/class-notifications.php:1456",
+      "where": "includes/workflow/class-notifications.php:1460",
       "purpose": "Lets the plugin that added an email render its preview",
       "consumed_by": [
         {
@@ -5550,7 +5550,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1660",
+      "where": "includes/workflow/class-notifications.php:1664",
       "purpose": "Notification recipient filtering",
       "consumed_by": []
     },
@@ -5563,7 +5563,7 @@
         "string",
         "mixed($context) $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1215",
+      "where": "includes/workflow/class-notifications.php:1219",
       "purpose": "Notification skip conditions",
       "consumed_by": [
         {
@@ -5603,7 +5603,7 @@
         "int $page_id",
         "string $key"
       ],
-      "where": "includes/core/class-page-registry.php:665",
+      "where": "includes/core/class-page-registry.php:669",
       "purpose": "Fires after a registered page is created.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -6699,7 +6699,7 @@
         "mixed($vars) $vars",
         "string($to) $to"
       ],
-      "where": "includes/workflow/class-notifications.php:1490",
+      "where": "includes/workflow/class-notifications.php:1494",
       "purpose": "Notification dispatch control",
       "consumed_by": [
         {
@@ -7356,7 +7356,7 @@
         "int $review_id",
         "int $listing_id"
       ],
-      "where": "includes/workflow/class-notifications.php:490",
+      "where": "includes/workflow/class-notifications.php:494",
       "purpose": "Return true to email the listing owner about a review that is not yet approved; by default the owner is only told once the review is approved.",
       "consumed_by": []
     },
@@ -8264,14 +8264,14 @@
       "interval": "once, one day after a file import fails (Action Scheduler group wb-listora; wp-cron single-event fallback)",
       "handler": "WBListora\\ImportExport\\Background_Import::expire",
       "scheduled_by": "Background_Import::mark_failed per run_id",
-      "added": "2.3.0"
+      "added": "2.3.1"
     },
     {
       "hook": "wb_listora_bg_import_watch",
       "interval": "single event every 20 minutes while an import runs (Action Scheduler group wb-listora; wp-cron fallback)",
       "handler": "WBListora\\ImportExport\\Background_Import::watch",
       "scheduled_by": "Background_Import::dispatch per run_id, then itself until the run is over",
-      "added": "2.3.0"
+      "added": "2.3.1"
     }
   ],
   "wp_cli": [
@@ -8370,7 +8370,7 @@
   "generated": {
     "at": "2026-12-23",
     "from": "release gate D - 2.2.0",
-    "branch": "2.3.0",
+    "branch": "2.3.1",
     "schema_version": "v2.1",
     "scan_scope": "distignore+refined",
     "scan_path": ".",

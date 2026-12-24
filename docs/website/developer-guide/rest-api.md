@@ -481,7 +481,7 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/import/csv` | `manage_options_permissions` |
 | `POST` | `/listora/v1/import/geojson` | `manage_options_permissions` |
 | `POST` | `/listora/v1/import/json` | `manage_options_permissions` |
-| `GET, POST` | `/listora/v1/import/progress/{run_id}` (POST continues a failed CSV or JSON import) | `progress_permissions` |
+| `GET, POST` | `/listora/v1/import/progress/{run_id}` (POST continues a failed background import: CSV, or JSON started with `wb_listora_queue_file_import()`) | `progress_permissions` |
 | `POST` | `/listora/v1/import/queue/csv` | `progress_permissions` |
 | `GET` | `/listora/v1/leads` | `is_user_logged_in` |
 | `GET, DELETE` | `/listora/v1/leads/{id}` | `item_permission` |

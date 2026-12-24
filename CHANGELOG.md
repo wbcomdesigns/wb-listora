@@ -2,6 +2,28 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.3.1] - 2026-12-24
+
+- New      - A CSV import that failed can be continued for one day. Only the row it stopped at is left out.
+- Improve  - The import page shows an import that is still running, or can be continued, when you come back to it.
+- Improve  - A migration runs in the background, so you can close the page.
+- Improve  - An import that gives up names the row it stopped at.
+- Improve  - Adding demo content says when it stopped with an error, instead of ending with fewer listings.
+- Improve  - AI tools export a large directory page by page without loading all of it.
+- Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
+- Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
+- Fix      - An export in pages no longer repeats or skips listings that have the same date.
+- Fix      - A migration that was interrupted by deactivating the plugin continues when it is started again.
+- Fix      - Starting a migration starts it once. Before, one click sent two requests.
+- Fix      - A new site gets one Directory, Add Listing and My Dashboard page, and its default types and categories once.
+- Fix      - The email about a new listing says it is published when nothing waits for review.
+- Fix      - On a phone, the CSV import shows the column names of the file.
+- Fix      - The API gives reviews in the dashboard and other member text as typed.
+- Security - Uploaded import files are better protected on the server.
+- Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.
+- Dev      - POST on /import/progress/{run_id} continues a failed background import: CSV, or JSON started with wb_listora_queue_file_import().
+- Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
+
 ## [2.3.0] - 2026-12-23
 
 - New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.

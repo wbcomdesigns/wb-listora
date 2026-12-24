@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 An import that the server stops continues where it was, and a new site is set up exactly once.
 
-* New      - A CSV or JSON import that failed can be continued for one day. Only the row it stopped at is left out.
+* New      - A CSV import that failed can be continued for one day. Only the row it stopped at is left out.
 * Improve  - The import page shows an import that is still running, or can be continued, when you come back to it.
 * Improve  - A migration runs in the background, so you can close the page.
 * Improve  - An import that gives up names the row it stopped at.
@@ -59,7 +59,7 @@ An import that the server stops continues where it was, and a new site is set up
 * Fix      - The API gives reviews in the dashboard and other member text as typed.
 * Security - Uploaded import files are better protected on the server.
 * Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.
-* Dev      - POST on /import/progress/{run_id} continues a failed CSV or JSON import.
+* Dev      - POST on /import/progress/{run_id} continues a failed background import: CSV, or JSON started with wb_listora_queue_file_import().
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

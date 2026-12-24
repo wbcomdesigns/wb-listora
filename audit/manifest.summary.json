@@ -4,7 +4,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "namespace": "WBListora",
     "extends": null
   },
@@ -85,7 +85,7 @@
   "generated": {
     "at": "2026-12-23",
     "from": "release gate D reconciliation 2.2.0",
-    "branch": "2.3.0",
+    "branch": "2.3.1",
     "schema_version": "v2.1",
     "summary_size_budget_bytes": 3072,
     "previous_at": "2026-09-30T00:00:00Z"
