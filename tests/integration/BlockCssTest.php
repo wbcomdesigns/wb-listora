@@ -36,6 +36,18 @@ class BlockCssTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'rgba(0, 0, 0, 0.2);', $css );
 	}
 
+	public function test_the_editor_preview_says_where_the_map_shows() {
+		global $wp;
+		$block = '<!-- wp:listora/listing-map /-->';
+		$this->assertStringNotContainsString( 'listora-map__preview', do_blocks( $block ) );
+
+		$before                       = $wp->query_vars;
+		$wp->query_vars['rest_route'] = '/wp/v2/block-renderer/listora/listing-map';
+		$html                         = do_blocks( $block );
+		$wp->query_vars               = $before;
+		$this->assertStringContainsString( 'listora-map__preview', $html );
+	}
+
 	public function test_injected_rules_are_dropped() {
 		$css = Block_CSS::generate(
 			'x{} body{display:none} .y',

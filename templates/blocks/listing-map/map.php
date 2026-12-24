@@ -14,6 +14,7 @@
  * @var string $map_element_id  Unique DOM ID for the map container.
  * @var bool   $show_near_me    Whether to show the "Near Me" button.
  * @var bool   $search_on_drag  Whether to show the "Search this area" button.
+ * @var bool   $editor_preview  Whether this is the block editor's preview, which runs no script.
  * @var array  $view_data       Full view data array (all variables).
  */
 
@@ -59,7 +60,11 @@ defined( 'ABSPATH' ) || exit;
 		"
 		style="height: <?php echo esc_attr( $height ); ?>;"
 		data-wp-init="callbacks.onMapInit"
-	></div>
+	>
+	<?php if ( ! empty( $editor_preview ) ) : ?>
+		<p class="listora-map__preview"><?php esc_html_e( 'The map with your listings shows here on the published page.', 'wb-listora' ); ?></p>
+	<?php endif; ?>
+	</div>
 
 	<?php // --- Top-right control cluster — Near Me. --- ?>
 	<?php // Search-this-area is rendered OUTSIDE this cluster so its ?>

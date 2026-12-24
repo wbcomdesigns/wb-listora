@@ -59,6 +59,8 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Improve  - The file of a failed import is encrypted while it is kept for Continue import.
 * Improve  - The location map shows no pin until a spot is saved, and says so.
 * Improve  - The CSV import result says how many listings stayed drafts and which field each one is missing.
+* Improve  - The Listing Map block says in the editor that the map shows on the published page.
+* Improve  - Buttons on the Import/Export screen are easier to tap on phones.
 * Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
 * Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
 * Fix      - An export in pages no longer repeats or skips listings that have the same date.
