@@ -414,8 +414,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_delete_service` | filter | int $service_id | `includes/core/class-services.php:386` | - |
 | `wb_listora_before_remove_favorite` | filter | bool, int $listing_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:344` | - |
 | `wb_listora_before_update_service` | filter | array\|mixed $data, int $service_id | `includes/core/class-services.php:297` | `wb-listora-pro` |
-| `wb_listora_bg_import_batch` | action | string $run_id | `includes/import-export/class-background-import.php:1577` | `wb-listora` |
-| `wb_listora_bg_import_finalize` | action | string $run_id | `includes/import-export/class-background-import.php:1587` | `wb-listora` |
+| `wb_listora_bg_import_batch` | action | string $run_id | `includes/import-export/class-background-import.php:1669` | `wb-listora` |
+| `wb_listora_bg_import_finalize` | action | string $run_id | `includes/import-export/class-background-import.php:1679` | `wb-listora` |
 | `wb_listora_bg_import_use_async` | filter | bool $use_async, array $state | `includes/import-export/class-background-import.php:1596` | - |
 | `wb_listora_blocks_ignore_group_width` | filter | bool $ignore | `includes/class-plugin.php:789` | - |
 | `wb_listora_bot_signatures` | filter | string[] $signatures | `includes/class-bot-detection.php:135` | - |
@@ -759,10 +759,10 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_email_content_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:109` | - |
-| `wb_listora_email_footer_text` | filter | '', $event, $view_data | `includes/class-email-helpers.php:141` | - |
-| `wb_listora_email_logo_url` | filter | '', $event, $view_data | `includes/class-email-helpers.php:140` | - |
-| `wb_listora_email_subject_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:109` | - |
+| `wb_listora_email_content_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:115` | - |
+| `wb_listora_email_footer_text` | filter | '', $event, $view_data | `includes/class-email-helpers.php:143` | - |
+| `wb_listora_email_logo_url` | filter | '', $event, $view_data | `includes/class-email-helpers.php:142` | - |
+| `wb_listora_email_subject_{$event}` | filter | string $value, array $vars | `includes/class-email-helpers.php:113` | - |
 | `wb_listora_pro_after_email_digest` | action | $digest_vars | `templates/emails/digest.php:88` | - |
 | `wb_listora_pro_after_email_lead` | action | $lead_vars | `templates/emails/lead-notification.php:78` | - |
 | `wb_listora_pro_after_outgoing_webhook` | action | (int) $log_id, array( 'webhook_id' => $webhook_id, 'event' => (string) $lo | `includes/features/class-outgoing-webhooks.php:1069` | - |
