@@ -679,7 +679,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			return count;
 		},
 		get isEventType() {
-			return state.selectedType === 'event';
+			return ( state.selectedType || state.onlyType ) === 'event';
 		},
 		get isDateFilterToday() {
 			return state.dateFilter === 'today';
@@ -3660,9 +3660,10 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			// Restore field filter values from URL.
-			if ( state.selectedType && state.typeFilters[ state.selectedType ] ) {
+			const filterType = state.selectedType || state.onlyType;
+			if ( filterType && state.typeFilters[ filterType ] ) {
 				// Range filters ride the URL as <key>_min / <key>_max.
-				const typeFilterKeys = state.typeFilters[ state.selectedType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
+				const typeFilterKeys = state.typeFilters[ filterType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {

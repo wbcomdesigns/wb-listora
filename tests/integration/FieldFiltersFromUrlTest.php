@@ -68,6 +68,52 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		$this->assertSame( array( $key => array( 'a', 'b' ) ), $filters );
 	}
 
+	/** Publish one listing of a type. */
+	private function listing( string $type ): int {
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		wp_set_object_terms( $id, $type, 'listora_listing_type' );
+		return $id;
+	}
+
+	private function search_block(): string {
+		return render_block( array( 'blockName' => 'listora/listing-search', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
+	}
+
+	public function test_a_directory_with_one_type_filters_without_naming_it() {
+		$this->listing( self::TYPE );
+		$_GET = array( 'listora_field_type' => 'wanted' );
+		$args = wb_listora_search_args_from_url();
+		$html = $this->search_block();
+		$_GET = array();
+		$this->assertSame( array( '', array( 'type' => 'wanted' ) ), array( $args['type'], $args['field_filters'] ) );
+		$this->assertStringContainsString( 'data-listora-type-filters="' . self::TYPE . '">', $html, 'Its filters are not hidden.' );
+		$this->assertMatchesRegularExpression( '/<option value="wanted"\s+selected/', $html );
+
+		$other = \WBListora\Core\Listing_Type_Registry::instance();
+		$other->register( 'fieldfilter-other', new \WBListora\Core\Listing_Type( 'fieldfilter-other', array( 'name' => 'Other' ), array() ) );
+		$this->listing( 'fieldfilter-other' );
+		$this->assertSame( array(), wb_listora_field_filters( '', array( 'field_type' => 'wanted' ) ), 'With two types the visitor picks one.' );
+		$this->assertStringContainsString( 'data-listora-type-filters="' . self::TYPE . '" hidden>', $this->search_block() );
+	}
+
+	public function test_open_now_in_the_address_reaches_the_search_and_the_box() {
+		$types = \WBListora\Core\Listing_Type_Registry::instance();
+		$types->register( 'fieldfilter-hours', new \WBListora\Core\Listing_Type( 'fieldfilter-hours', array( 'name' => 'Hours' ), array( array( 'key' => 'main', 'label' => 'Main', 'fields' => array( array( 'key' => 'business_hours', 'type' => 'business_hours', 'label' => 'Hours', 'filterable' => true ) ) ) ) ) );
+		$this->listing( 'fieldfilter-hours' );
+		$ticked = '/checked=.checked.\s+data-wp-on--change="actions.setFilterToggle"\s+data-wp-context=\S*open_now/';
+
+		$this->assertFalse( wb_listora_search_args_from_url()['open_now'] );
+		$this->assertDoesNotMatchRegularExpression( $ticked, $this->search_block() );
+		$_GET = array( 'listora_open_now' => '1' );
+		$args = wb_listora_search_args_from_url();
+		$html = $this->search_block();
+		$_GET = array();
+		$this->assertTrue( $args['open_now'] );
+		$this->assertMatchesRegularExpression( $ticked, $html );
+		$this->assertSame( '1', wp_interactivity_state( 'listora/directory' )['filters']['open_now'] );
+		$this->assertSame( 0, ( new \WBListora\Search\Search_Engine() )->search( $args )['total'], 'A listing without hours is not open.' );
+	}
+
 	public function test_no_type_means_no_filters() {
 		$this->assertSame( array(), wb_listora_field_filters( '', array( 'cuisine' => 'x' ) ) );
 	}

@@ -70,7 +70,8 @@ $search_url_type       = $search_url_args['type'];
 
 // Every type's filters are rendered, and the panel shows the selected type's, so switching type in the
 // bar shows that type's own fields without a reload. Only the selected type carries the URL's values.
-$listora_selected_type = $search_url_type ?: $active_type_slug;
+$listora_only_type     = $search_url_type || $active_type_slug ? '' : wb_listora_only_listing_type();
+$listora_selected_type = $search_url_type ?: $active_type_slug ?: $listora_only_type;
 $type_filters_by_type  = array();
 $listora_filter_types  = $types;
 // A type named by the URL or the block has no tab when it has no listings yet; its filters still show.
@@ -175,10 +176,15 @@ if ( ! empty( $search_url_tags ) ) {
 if ( $search_url_args['author'] ) {
 	$search_url_filters['author'] = $search_url_args['author'];
 }
+if ( $search_url_args['open_now'] ) {
+	$search_url_filters['open_now'] = '1';
+}
 
 $listora_state_seed = array(
 	'searchQuery'      => $search_url_keyword,
 	'selectedType'     => $search_url_type ?: $active_type_slug,
+	// Its filters show although nobody selected it, so it is no choice to count, clear or put in the address.
+	'onlyType'         => $listora_only_type,
 	'selectedCategory' => $search_url_category,
 	'selectedLocation' => $search_url_location,
 	'sortBy'           => $search_url_sort ?: $default_sort,
@@ -234,6 +240,7 @@ $view_data = array(
 	'url_sort'         => $search_url_sort,
 	'url_min_rating'   => $search_url_min_rating,
 	'url_features'     => $search_url_features,
+	'url_open_now'     => $search_url_args['open_now'],
 );
 
 // Self-reference for sub-templates.

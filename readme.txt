@@ -86,6 +86,8 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - A listing with a location but no city in its address shows that location on its card, on the website and in the app.
 * Fix      - The app keeps offering Reactivate to a member who deactivated their account, also after it was closed.
 * Fix      - An import that is stopped again while it is being continued can still be continued.
+* Fix      - The Open Now filter works after Apply and on a shared link, and its box stays ticked.
+* Fix      - Filters such as cuisine or price work in a directory that has one listing type.
 * Security - Uploaded import files are better protected on the server.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.
