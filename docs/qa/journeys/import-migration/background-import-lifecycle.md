@@ -91,7 +91,7 @@ site_profile: required
 - **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message starts with `The import stopped several times at row` and names the row, `get_progress()['done']` true; no row created.
 
 ### 11b. Continue after a failure
-- **Action**: a CSV of 12 rows where row 7 kills the process every time. When the box says "Import failed.", press **Continue import**.
+- **Action**: a CSV of 12 rows where row 7 kills the process every time. When the box says "Import failed.", reload the page, then press **Continue import**.
 - **Expect**: status `done`, 11 listings, none twice, "Rows left out, add them by hand: 7". A second `POST /import/progress/<RUN>` answers 409; more than a day after the failure it answers 410 and the `failed-*` file is gone.
 
 ### 12. Success resets the failure counter (positive control for 10-11)

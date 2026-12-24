@@ -303,6 +303,13 @@
 				resetImportBtn( importBtn );
 			} );
 		} );
+
+		// An import that still runs, or can be continued, is shown again after a reload.
+		var progress = document.getElementById( 'listora-csv-import-progress' );
+		if ( progress && progress.dataset.runId && window.wp && window.wp.apiFetch ) {
+			importBtn.disabled = true;
+			pollImportProgress( progress.dataset.runId, importBtn, status );
+		}
 	}
 
 	/* ── CSV header parsing + mapping UI helpers ── */
@@ -455,7 +462,7 @@
 					// response, schedule a single 15s re-poll so an Action
 					// Scheduler retry (which resets the status to running/done)
 					// can be observed before we permanently render failure.
-					if ( p.status === 'failed' && ! failedOnce ) {
+					if ( p.status === 'failed' && ! p.can_continue && ! failedOnce ) {
 						failedOnce = true;
 						setStatus( status, t( 'importRetrying', 'Import failed — retrying…' ), 'is-progress' );
 						setTimeout( tick, 15000 );

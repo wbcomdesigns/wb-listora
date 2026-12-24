@@ -117,6 +117,27 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		$this->assertFileExists( $working );
 	}
 
+	public function test_the_screen_finds_the_newest_import_that_runs_or_can_be_continued() {
+		$set = static function ( $run_id, $change ) {
+			update_option( Background_Import::STATE_PREFIX . $run_id, $change + get_option( Background_Import::STATE_PREFIX . $run_id ) );
+		};
+		$this->assertSame( '', Background_Import::open_file_run() );
+		$failed = $this->queue_with_pictures( 2, 'QA Found' );
+		( new ReflectionMethod( Background_Import::class, 'mark_failed' ) )->invoke( null, $failed );
+		$running = $this->queue_with_pictures( 2, 'QA Runs' );
+		update_option( Background_Import::STATE_PREFIX . $running . Background_Import::ROWS_SUFFIX, array( 'cursor' => 0 ) );
+		$this->assertSame( $running, Background_Import::open_file_run() );
+
+		$set( $running, array( 'kind' => 'migration' ) );
+		$this->assertSame( $failed, Background_Import::open_file_run(), 'Only file imports.' );
+		$set( $running, array( 'kind' => 'csv', 'status' => 'done' ) );
+		$this->assertSame( $failed, Background_Import::open_file_run(), 'A finished one is not open.' );
+		$set( $running, array( 'status' => 'running', 'active_at' => time() - DAY_IN_SECONDS - 1 ) );
+		$this->assertSame( $failed, Background_Import::open_file_run(), 'Nothing moved in it for a day.' );
+		$this->a_day_later( $failed );
+		$this->assertSame( '', Background_Import::open_file_run(), 'Its file is no longer kept.' );
+	}
+
 	public function test_continue_leaves_out_one_row_and_makes_no_listing_twice() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$file = wp_tempnam( 'listora-import.csv' );
