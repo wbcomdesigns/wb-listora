@@ -32,7 +32,7 @@ registerBlockType( metadata.name, {
 							options={ [
 								{ label: __( 'Listings', 'wb-listora' ), value: 'listings' },
 								{ label: __( 'Reviews', 'wb-listora' ), value: 'reviews' },
-								{ label: __( 'Favorites', 'wb-listora' ), value: 'favorites' },
+								{ label: __( 'Saved', 'wb-listora' ), value: 'favorites' },
 								{ label: __( 'Profile', 'wb-listora' ), value: 'profile' },
 							] }
 							onChange={ ( defaultTab ) => setAttributes( { defaultTab } ) }
@@ -58,7 +58,7 @@ registerBlockType( metadata.name, {
 							onChange={ ( showReviews ) => setAttributes( { showReviews } ) }
 						/>
 						<ToggleControl
-							label={ __( 'Show Favorites', 'wb-listora' ) }
+							label={ __( 'Show Saved', 'wb-listora' ) }
 							checked={ attributes.showFavorites }
 							onChange={ ( showFavorites ) => setAttributes( { showFavorites } ) }
 						/>

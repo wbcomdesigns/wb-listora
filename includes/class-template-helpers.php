@@ -483,7 +483,7 @@ if ( ! function_exists( 'wb_listora_get_dashboard_tab_labels' ) ) {
 			'overview'  => __( 'Overview', 'wb-listora' ),
 			'listings'  => __( 'My Listings', 'wb-listora' ),
 			'reviews'   => __( 'Reviews', 'wb-listora' ),
-			'favorites' => __( 'Favorites', 'wb-listora' ),
+			'favorites' => __( 'Saved', 'wb-listora' ),
 			'claims'    => __( 'My Claims', 'wb-listora' ),
 			'credits'   => __( 'Credits', 'wb-listora' ),
 			'profile'   => __( 'Profile', 'wb-listora' ),

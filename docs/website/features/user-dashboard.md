@@ -1,6 +1,6 @@
 # User Dashboard
 
-> **Availability:** Free + Pro. Free tabs: **Overview**, **My Listings**, **Reviews**, **My Claims**, **Favorites**, **Profile**. The **Credits** tab shows when Pro is active and credits are on sale, or when the member already has a balance or history. Pro also adds [Saved Searches](saved-searches.md), **My Needs** and **My Responses** (see [Needs Marketplace](needs-marketplace.md)).
+> **Availability:** Free + Pro. Free tabs: **Overview**, **My Listings**, **Reviews**, **My Claims**, **Saved**, **Profile**. The **Credits** tab shows when Pro is active and credits are on sale, or when the member already has a balance or history. Pro also adds [Saved Searches](saved-searches.md), **My Needs** and **My Responses** (see [Needs Marketplace](needs-marketplace.md)).
 
 ## What it does
 
@@ -34,7 +34,7 @@ The groups are:
 | Group | Tabs |
 |---|---|
 | **Listings** | **Overview**, **My Listings**, **Reviews**, **My Claims**, **Leads** (see [Contact Form](contact-form.md)) |
-| **Marketplace** | **Favorites**, plus Pro tabs such as My Needs |
+| **Marketplace** | **Saved**, plus Pro tabs such as My Needs |
 | **Account** | **Credits** (when available), **Profile** |
 
 Each item is a real link, so a member can bookmark a tab or open it in a new tab. Counts sit beside the tab name.
@@ -87,7 +87,7 @@ Clicking a card opens the matching tab. Below the cards, **Your listings** shows
 - The count on the **Reviews** card and tab matches the reviews listed here, and the mobile app shows the same number.
 - Both lists are paged.
 
-#### Favorites tab
+#### Saved tab
 
 - See listings you've saved.
 - Click the listing title to visit it, or **Remove** to unsave. The card disappears and the count updates straight away.

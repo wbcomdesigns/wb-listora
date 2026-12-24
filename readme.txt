@@ -38,6 +38,12 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
+= 2.3.1 - January 2027 =
+
+One word for keeping a listing. Lockstep with WB Listora Pro 2.3.1.
+
+* Improve  - Save is the one word for keeping a listing: cards, the listing page, the dashboard tab (Saved) and the messages.
+
 = 2.3.0 - December 2026 =
 
 Administrators can set up and run the whole directory with their own AI tools, an import that the server stops continues where it was, and a closed directory also closes the page-head API of Yoast and Rank Math.

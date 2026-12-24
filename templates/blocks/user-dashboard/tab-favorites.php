@@ -67,7 +67,7 @@ do_action( 'wb_listora_before_dashboard_favorites', $view_data );
 				'page_arg'    => 'favorites_page',
 				'page'        => isset( $favorites_page ) ? (int) $favorites_page : 1,
 				'total_pages' => isset( $favorites_pages ) ? (int) $favorites_pages : 0,
-				'label'       => __( 'Favorites pagination', 'wb-listora' ),
+				'label'       => __( 'Saved listings pagination', 'wb-listora' ),
 			)
 		);
 	}

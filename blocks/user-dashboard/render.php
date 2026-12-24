@@ -876,7 +876,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 				aria-label="
 				<?php
 					/* translators: %d: count of saved listings */
-					printf( esc_attr__( 'Saved listings: %d. Open Favorites tab.', 'wb-listora' ), (int) $favorite_count );
+					printf( esc_attr__( 'Saved listings: %d. Open Saved tab.', 'wb-listora' ), (int) $favorite_count );
 				?>
 				">
 				<span class="listora-dashboard__stat-icon listora-dashboard__stat-icon--saved" aria-hidden="true">

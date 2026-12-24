@@ -54,8 +54,8 @@ function wb_listora_features_registry() {
 		'favorites'   => array(
 			'category' => 'core',
 			'store'    => 'free',
-			'label'    => __( 'Favorites', 'wb-listora' ),
-			'desc'     => __( 'Let logged-in users save listings to a personal favorites list.', 'wb-listora' ),
+			'label'    => __( 'Saved listings', 'wb-listora' ),
+			'desc'     => __( 'Let logged-in users save listings to a personal list.', 'wb-listora' ),
 			'default'  => true,
 			'icon'     => 'heart',
 		),

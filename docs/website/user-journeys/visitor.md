@@ -49,7 +49,7 @@ What you expect: **side-by-side comparison without opening 5 tabs.**
 
 What you experience (Pro):
 
-1. Heart any listing card to save to favorites.
+1. Heart any listing card to save it.
 2. Use the **Compare** checkbox on cards to add 2-4 to comparison.
 3. Hit **Compare now** in the floating bar → side-by-side table of every detail (price, rating, hours, services, amenities).
 4. Pick a winner.

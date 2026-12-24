@@ -58,7 +58,7 @@ registerBlockType( metadata.name, {
 							onChange={ ( showRating ) => setAttributes( { showRating } ) }
 						/>
 						<ToggleControl
-							label={ __( 'Show Favorite', 'wb-listora' ) }
+							label={ __( 'Show Save button', 'wb-listora' ) }
 							checked={ attributes.showFavorite }
 							onChange={ ( showFavorite ) => setAttributes( { showFavorite } ) }
 						/>

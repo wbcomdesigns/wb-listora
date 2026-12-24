@@ -728,8 +728,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const favorited = state.favorites.includes( ctx.listingId );
 			const i18n = ( typeof window !== 'undefined' && window.listoraI18n ) || {};
 			return favorited
-				? ( i18n.removeFavorite || 'Remove from favorites' )
-				: ( i18n.saveFavorite || 'Save to favorites' );
+				? ( i18n.removeFavorite || 'Remove from saved' )
+				: ( i18n.saveFavorite || 'Save' );
 		},
 		get isHighlightedCard() {
 			const ctx = getContext();

@@ -446,7 +446,7 @@ class Privacy_Exporter {
 
 			$items[] = array(
 				'group_id'    => 'wb-listora-favorites',
-				'group_label' => sprintf( /* translators: %s: product name */ __( '%s Favorites', 'wb-listora' ), wb_listora_brand_name() ),
+				'group_label' => sprintf( /* translators: %s: product name */ __( '%s saved listings', 'wb-listora' ), wb_listora_brand_name() ),
 				'item_id'     => 'wb-listora-favorite-' . $user_id . '-' . $listing_id,
 				'data'        => $item_data,
 			);

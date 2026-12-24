@@ -98,7 +98,7 @@ class Favorites_Controller extends WP_REST_Controller {
 		if ( function_exists( 'wb_listora_feature_enabled' ) && ! wb_listora_feature_enabled( 'favorites' ) ) {
 			return new WP_Error(
 				'listora_favorites_disabled',
-				__( 'Favorites are not enabled.', 'wb-listora' ),
+				__( 'Saving listings is turned off.', 'wb-listora' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -223,7 +223,7 @@ class Favorites_Controller extends WP_REST_Controller {
 		if ( function_exists( 'wb_listora_feature_enabled' ) && ! wb_listora_feature_enabled( 'favorites' ) ) {
 			return new WP_Error(
 				'listora_favorites_disabled',
-				__( 'Favorites are not enabled.', 'wb-listora' ),
+				__( 'Saving listings is turned off.', 'wb-listora' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -324,7 +324,7 @@ class Favorites_Controller extends WP_REST_Controller {
 		if ( function_exists( 'wb_listora_feature_enabled' ) && ! wb_listora_feature_enabled( 'favorites' ) ) {
 			return new WP_Error(
 				'listora_favorites_disabled',
-				__( 'Favorites are not enabled.', 'wb-listora' ),
+				__( 'Saving listings is turned off.', 'wb-listora' ),
 				array( 'status' => 403 )
 			);
 		}
