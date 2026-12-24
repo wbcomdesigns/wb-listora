@@ -30,18 +30,22 @@ Each importer:
 Files larger than a small threshold (or any demo-pack import) run as a background job on Action Scheduler instead of blocking the request. This means:
 
 - You can upload a 5,000-row CSV, start the import, and close the browser tab. Listora processes it in the background.
-- A progress widget on the Settings page shows the current run status (queued, running, done, or failed), how many rows have been processed, and how many remain.
-- If a batch fails, Listora retries it automatically. After three consecutive failures on the same chunk, the run is marked as failed - that is the terminal state (it will not silently continue or overwrite itself with a success status).
-- Every row is fingerprinted before writing, so retrying a partially completed import never creates duplicate listings.
+- A progress widget on the Import / Export page shows the current run status (queued, running, done, or failed), how many rows have been processed, and how many remain.
+- If a batch fails, Listora retries it automatically. After three consecutive failures on the same chunk, the run is marked as failed. It does not go on by itself. The message names the row it stopped at.
+- Every row is fingerprinted before writing, so an automatic retry never creates duplicate listings. A new upload of the same file is a new import: use **Continue import** instead, or remove the finished rows from the file first.
 - The search index rebuilds automatically once the final batch completes.
 
 **Checking import progress:**
 
-Go to **Listora → Settings → Tools** and look for the import progress widget. It updates while a run is active. For CLI access: `wp listora import:status {run_id}`.
+Go to **Listora → Settings → Import / Export** and look for the import progress widget. It updates while a run is active. For CLI access: `wp listora import:status {run_id}`.
 
 **What "failed" means:**
 
-If the progress widget shows "failed", the import stopped after too many consecutive errors on the same batch. The rows processed before the failure remain in your directory. Check your server's PHP error log for the specific error, then re-run the import for the unprocessed rows.
+If the progress widget shows "failed", the import stopped after too many consecutive errors on the same batch. The rows processed before the failure remain in your directory.
+
+Press **Continue import** above the progress widget. The import goes on in the same run: finished rows are not added again, and only the row it stopped at is left out. When the import is over, the message lists the rows that were left out, so you can add them by hand. To find out why a row fails, check your server's PHP error log.
+
+The uploaded file can hold contact details, so it is kept for one day after a failure and then deleted. After that the import can no longer be continued: upload the file again without the finished rows. You can leave the settings page in the meantime: when you come back, it shows an import that still runs, and a failed one with its button.
 
 ### 3. Competitor migrators (database-direct)
 

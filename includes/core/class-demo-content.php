@@ -218,9 +218,13 @@ class Demo_Content {
 			);
 		}
 		$take = min( self::PER_STEP, $before + $plan[ $kind ] - $from );
-		$ids  = Demo_Seeder::seed_part( (string) $kind, $from - $before, $take, $people, $since, (array) ( $args['profile'] ?? array() ) );
+		$part = Demo_Seeder::seed_part( (string) $kind, $from - $before, $take, $people, $since, (array) ( $args['profile'] ?? array() ) );
+		$ids  = $part['ids'];
 		$next = $from + $take;
-		if ( count( $ids ) < $take ) {
+		if ( $part['failed'] ) {
+			/* translators: %s: kind of demo content */
+			$notes[] = sprintf( __( 'The demo content "%s" stopped with an error, so listings are missing. The reason is in the error log of the site when debug logging is on.', 'wb-listora' ), $kind );
+		} elseif ( count( $ids ) < $take ) {
 			$notes[] = __( 'Listings with a title the site already has were left out.', 'wb-listora' );
 		}
 

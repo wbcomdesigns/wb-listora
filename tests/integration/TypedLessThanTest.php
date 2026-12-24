@@ -80,7 +80,8 @@ class TypedLessThanTest extends WP_UnitTestCase {
 
 		wp_set_current_user( $owner );
 		$wpdb->update( $table, array( 'status' => 'approved' ), array( 'id' => $row['id'] ) ); // phpcs:ignore WordPress.DB
-		$this->send( 'POST', '/listora/v1/reviews/' . $row['id'] . '/reply', array( 'content' => self::TYPED ) );
+		$reply = $this->send( 'POST', '/listora/v1/reviews/' . $row['id'] . '/reply', array( 'content' => self::TYPED ) );
+		$this->assertSame( 200, $reply->get_status(), wp_json_encode( $reply->get_data() ) );
 		$this->assertSame( self::TYPED, wb_listora_decode_text( $wpdb->get_var( $wpdb->prepare( "SELECT owner_reply FROM {$table} WHERE id = %d", $row['id'] ) ) ) ); // phpcs:ignore WordPress.DB
 	}
 

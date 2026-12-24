@@ -2527,13 +2527,21 @@ class Admin {
 	}
 
 	/**
-	 * AJAX handler for running a migration.
+	 * AJAX handler for running a migration, and for asking how far it is (run_id).
 	 */
 	public function ajax_run_migration() {
 		check_ajax_referer( 'listora_migration', '_nonce' );
 
 		if ( ! current_user_can( 'manage_listora_settings' ) ) {
 			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'wb-listora' ) ), 403 );
+		}
+
+		if ( ! empty( $_POST['run_id'] ) ) {
+			$run = \WBListora\ImportExport\Background_Import::get_progress( sanitize_key( wp_unslash( $_POST['run_id'] ) ) );
+			if ( ! $run ) {
+				wp_send_json_error( array( 'message' => __( 'Migration not found.', 'wb-listora' ) ), 404 );
+			}
+			wp_send_json_success( $run );
 		}
 
 		$source  = isset( $_POST['source'] ) ? sanitize_text_field( wp_unslash( $_POST['source'] ) ) : '';

@@ -64,6 +64,39 @@ class Setup {
 	}
 
 	/**
+	 * Run first-time setup work while no other request of this site does.
+	 *
+	 * A database lock, so nothing is stored and a request that dies lets go of it. The others wait, so the
+	 * work must look again at what exists: what this request had read before is dropped here.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param callable $work    The work; it may call this again.
+	 * @param string[] $options Options the work reads.
+	 * @return bool False when another request was still busy after 10 seconds; the work did not run.
+	 */
+	public static function one_at_a_time( callable $work, array $options ): bool {
+		global $wpdb;
+
+		$lock = 'wb_listora_' . md5( $wpdb->dbname . $wpdb->prefix );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- a lock has no WordPress API.
+		// '0' is a timeout. NULL: this database has no locks, go on without.
+		if ( '0' === $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 10 )', $lock ) ) ) {
+			return false;
+		}
+
+		try {
+			wp_cache_delete_multiple( array_merge( array( 'alloptions', 'notoptions' ), $options ), 'options' );
+			wp_cache_delete( 'last_changed', 'posts' ); // Or a search for a page answers from before the wait.
+			$work();
+		} finally {
+			$wpdb->query( $wpdb->prepare( 'DO RELEASE_LOCK( %s )', $lock ) );
+		}
+		// phpcs:enable
+		return true;
+	}
+
+	/**
 	 * The parts, in the order they run.
 	 *
 	 * @return array<string, array{missing: string[], run: callable}>

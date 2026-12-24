@@ -499,15 +499,15 @@ class Claims_Controller extends WP_REST_Controller {
 		$claim_data = array(
 			'id'            => (int) $row['id'],
 			'listing_id'    => (int) $row['listing_id'],
-			'listing_title' => $row['listing_title'] ?: '',
+			'listing_title' => wb_listora_decode_text( $row['listing_title'] ),
 			'listing_url'   => get_permalink( (int) $row['listing_id'] ),
 			'user_id'       => (int) $row['user_id'],
-			'user_name'     => $row['user_name'] ?: '',
+			'user_name'     => wb_listora_decode_text( $row['user_name'] ),
 			'user_email'    => $row['user_email'] ?: '',
 			'status'        => $row['status'],
-			'proof_text'    => $row['proof_text'],
+			'proof_text'    => wb_listora_decode_text( $row['proof_text'] ),
 			'proof_files'   => $proof_file_urls,
-			'admin_notes'   => $row['admin_notes'] ?: '',
+			'admin_notes'   => wb_listora_decode_text( $row['admin_notes'] ),
 			'created_at'    => $row['created_at'],
 		);
 

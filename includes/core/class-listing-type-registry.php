@@ -128,8 +128,7 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 
 		// On first activation, create default types.
 		if ( get_option( 'wb_listora_needs_defaults' ) ) {
-			$this->create_defaults();
-			delete_option( 'wb_listora_needs_defaults' );
+			$this->create_defaults_once();
 		}
 
 		// One-time migration: Dashicons → Lucide icon names.
@@ -182,7 +181,10 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 			$this->types[ $term->slug ] = new Listing_Type( $term->slug, $props, $field_groups_data );
 		}
 
-		wp_cache_set( 'wb_listora_type_registry', $this->types, 'wb_listora' );
+		// While another request is still creating the defaults, this list is not complete.
+		if ( ! get_option( 'wb_listora_needs_defaults' ) ) {
+			wp_cache_set( 'wb_listora_type_registry', $this->types, 'wb_listora' );
+		}
 	}
 
 	/**
@@ -217,6 +219,23 @@ class Listing_Type_Registry implements Listing_Type_Registry_Interface {
 			'moderation'         => self::choice_meta( $term->term_id, '_listora_moderation', array( 'manual', 'auto' ) ),
 			'expiration_days'    => (int) get_term_meta( $term->term_id, '_listora_expiration_days', true ),
 			'is_default'         => (bool) get_term_meta( $term->term_id, '_listora_is_default', true ),
+		);
+	}
+
+	/**
+	 * Create the defaults in one request only, however many arrive together after activation.
+	 *
+	 * The option goes last: after a half-finished run the next request creates what is missing.
+	 */
+	private function create_defaults_once(): void {
+		Setup::one_at_a_time(
+			function (): void {
+				if ( get_option( 'wb_listora_needs_defaults' ) ) {
+					$this->create_defaults();
+					delete_option( 'wb_listora_needs_defaults' );
+				}
+			},
+			array( 'wb_listora_needs_defaults' )
 		);
 	}
 

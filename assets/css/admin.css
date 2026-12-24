@@ -1631,12 +1631,6 @@ a.listora-stat-card:focus-visible {
 	opacity: 0.7;
 }
 
-/* Progress bar fill — width driven by --listora-progress CSS prop set
- * inline by admin-pages.js, so no inline `style="width:%"`. */
-.listora-migration-progress__fill {
-	width: var(--listora-progress, 0%);
-}
-
 /* ─── Import / Export page ───────────────────────────────────────── */
 .listora-import-export-grid {
 	display: grid;
@@ -1786,6 +1780,13 @@ a.listora-stat-card:focus-visible {
 	.wb-listora-services-metabox .wp-core-ui .button.button-small {
 		min-height: var(--listora-tap-target, 40px);
 		height: auto;
+	}
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+
+	.wp-admin #listora-csv-import-card :is(.listora-btn, .button) {
+		min-height: var(--listora-tap-target, 40px);
 	}
 }
 

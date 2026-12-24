@@ -489,7 +489,7 @@ abstract class Migration_Base {
 
 		update_post_meta( $post_id, '_listora_migrated_hours_raw', $value );
 
-		$this->unreadable_hours_count++;
+		++$this->unreadable_hours_count;
 
 		/**
 		 * Fires when migrated business hours could not be interpreted.
@@ -678,13 +678,13 @@ abstract class Migration_Base {
 	}
 
 	/**
-	 * Move the listings of another directory plugin. The screen and the API share it.
+	 * Move the listings of another directory plugin in the background, or only count them. The screen and the API share it.
 	 *
 	 * @since 2.3.0
 	 *
 	 * @param string $source  Source slug, see get_migrators().
 	 * @param bool   $dry_run Only count.
-	 * @return array{imported:int,skipped:int,errors:int,total:int,dry_run:bool}|\WP_Error
+	 * @return array<string, mixed>|\WP_Error imported, skipped, errors, total and dry_run; a real run also has run_id, status, processed, percent, messages and done.
 	 */
 	public static function run_source( string $source, bool $dry_run ) {
 		foreach ( self::get_migrators() as $migrator ) {
@@ -694,6 +694,10 @@ abstract class Migration_Base {
 			if ( ! $migrator->detect() ) {
 				/* translators: %s: source plugin name */
 				return new \WP_Error( 'listora_migration_no_data', sprintf( __( '%s data not found on this site.', 'wb-listora' ), $migrator->get_source_name() ), array( 'status' => 404 ) );
+			}
+			if ( ! $dry_run ) {
+				$run_id = Background_Import::queue_migration( $source, (int) $migrator->get_source_count() );
+				return is_wp_error( $run_id ) ? $run_id : (array) Background_Import::get_progress( $run_id ) + array( 'dry_run' => false );
 			}
 			if ( function_exists( 'set_time_limit' ) ) {
 				set_time_limit( 600 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- large migrations need more than the default time limit.

@@ -166,11 +166,11 @@ class Claim_Proofs {
 	}
 
 	/**
-	 * Write the server rules that deny direct access.
+	 * Write the server rules that deny direct access. The import folders of Free and Pro use them too.
 	 *
 	 * @param string $path Directory to protect.
 	 */
-	private static function protect( string $path ): void {
+	public static function protect( string $path ): void {
 		$files = array(
 			'.htaccess'  => "Require all denied\n<IfModule !mod_authz_core.c>\n\tOrder deny,allow\n\tDeny from all\n</IfModule>\n",
 			'index.html' => '',

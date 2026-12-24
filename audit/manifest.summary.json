@@ -15,7 +15,7 @@
     "render_helpers": "includes/class-render-helpers.php (render_empty_state, render_tabs)"
   },
   "counts": {
-    "rest_endpoints": 101,
+    "rest_endpoints": 102,
     "ajax_handlers": 6,
     "admin_pages": 15,
     "blocks": 11,

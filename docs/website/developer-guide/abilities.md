@@ -57,7 +57,7 @@ An add-on can add its own settings with the `wb_listora_settings_registry` filte
 
 ### Demo content
 
-Call `seed-demo` with the kinds and amounts you want, for example `{ "kinds": { "hotel": 6, "event": 4 } }`. `describe` lists the kinds. When the answer has a `next_step`, call again with `{ "step": "<next_step>" }` until it is `null`.
+Call `seed-demo` with the kinds and amounts you want, for example `{ "kinds": { "hotel": 6, "event": 4 } }`. `describe` lists the kinds. When the answer has a `next_step`, call again with `{ "step": "<next_step>" }` until it is `null`. If you sent `people`, `profile` or `start_date`, send the same values with every step: they are not kept between calls.
 
 The photos come with the plugin, so nothing is downloaded, and no email is sent. Calling it again on a site that has demo content adds nothing. `remove-demo` removes only what the demo added.
 
@@ -103,7 +103,8 @@ Each of these runs the same code as its admin screen.
 | `export-listings` | `GET /manage/export/listings` | Export listings as rows, 500 on a page. The column names are on page 1. |
 | `import-listings` | `POST /manage/import/listings` | Import listings from CSV, JSON or GeoJSON text. Try dry_run first. |
 | `list-migrations` | `GET /manage/migrations` | List the directory plugins listings can be moved from, and which have data here. |
-| `run-migration` | `POST /manage/migrations` | Copy the listings of another directory plugin into this one. Try dry_run first. |
+| `run-migration` | `POST /manage/migrations` | Copy the listings of another directory plugin into this one, in the background. Try dry_run first. The answer has a `run_id`. |
+| `get-migration` | `GET /manage/migrations/{run_id}` | See how far a migration is. Ask until `done` is true. |
 | `export-settings` | `GET /settings/export` | Export the settings as a backup. Saved keys are hidden, and importing a hidden key keeps the saved one. |
 | `import-settings` | `POST /settings/import` | Put back exported settings. Settings that are not sent stay. |
 | `reset-settings` | `DELETE /settings` | Take settings back to their defaults: the ones named, or all of them when none is named. |

@@ -729,11 +729,6 @@ class Activator {
 			return;
 		}
 
-		$settings = get_option( 'wb_listora_settings', array() );
-		if ( ! is_array( $settings ) ) {
-			$settings = array();
-		}
-
 		// Which wb_listora_settings key each page mirrors to, so legacy code
 		// that reads the settings map stays in sync. The dead maybe_create_pages()
 		// this replaced handled only submission/dashboard and left
@@ -744,23 +739,37 @@ class Activator {
 			'dashboard'  => 'dashboard_page',
 		);
 
-		// Whatever happens below, this request has had a real go at it - the
-		// registry is loaded and a permalink can be resolved, which is all the
-		// deferral was waiting for.
-		delete_option( self::PAGES_PENDING_OPTION );
+		$ran = \WBListora\Core\Setup::one_at_a_time(
+			static function () use ( $settings_mirror ): void {
+				// Whatever happens below, this request has had a real go at it - the
+				// registry is loaded and a permalink can be resolved, which is all the
+				// deferral was waiting for.
+				delete_option( self::PAGES_PENDING_OPTION );
 
-		foreach ( $settings_mirror as $key => $settings_key ) {
-			// ensure() resolves before it creates — healing a stale mapping and
-			// adopting an unmapped page that already carries the block — and
-			// creates only when the site has never had this page. Re-activating
-			// the plugin does not re-create a page the owner deleted.
-			$page_id = \WBListora\Core\Page_Registry::ensure( $key );
+				$settings = get_option( 'wb_listora_settings', array() );
+				if ( ! is_array( $settings ) ) {
+					$settings = array();
+				}
 
-			if ( $page_id > 0 ) {
-				$settings[ $settings_key ] = $page_id;
-			}
+				foreach ( $settings_mirror as $key => $settings_key ) {
+					// ensure() resolves before it creates — healing a stale mapping and
+					// adopting an unmapped page that already carries the block — and
+					// creates only when the site has never had this page. Re-activating
+					// the plugin does not re-create a page the owner deleted.
+					$page_id = \WBListora\Core\Page_Registry::ensure( $key );
+
+					if ( $page_id > 0 ) {
+						$settings[ $settings_key ] = $page_id;
+					}
+				}
+
+				update_option( 'wb_listora_settings', $settings, false ); // AUD-F6: not autoloaded.
+			},
+			array( 'wb_listora_settings' )
+		);
+
+		if ( ! $ran ) {
+			update_option( self::PAGES_PENDING_OPTION, '1', false ); // Another request is at it; the next one looks again.
 		}
-
-		update_option( 'wb_listora_settings', $settings, false ); // AUD-F6: not autoloaded.
 	}
 }

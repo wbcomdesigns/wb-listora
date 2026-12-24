@@ -19,6 +19,7 @@ use WBListora\ImportExport\CSV_Exporter;
 use WBListora\ImportExport\CSV_Importer;
 use WBListora\ImportExport\GeoJSON_Importer;
 use WBListora\ImportExport\JSON_Importer;
+use WBListora\ImportExport\Background_Import;
 use WBListora\ImportExport\Migration_Base;
 use WBListora\Search\Search_Indexer;
 use WBListora\Workflow\Email_Log;
@@ -131,6 +132,7 @@ class Admin_Actions_Controller {
 				'dry_run' => $dry_run,
 			)
 		);
+		$this->route( '/migrations/(?P<run_id>[A-Za-z0-9]+)', 'GET', 'get_migration' );
 		$this->route(
 			'/export/listings',
 			'GET',
@@ -489,6 +491,20 @@ class Admin_Actions_Controller {
 	 */
 	private function run_migration( WP_REST_Request $request ) {
 		return Migration_Base::run_source( (string) $request->get_param( 'source' ), (bool) $request->get_param( 'dry_run' ) );
+	}
+
+	/**
+	 * How far a migration is.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return array<string, mixed>|WP_Error
+	 */
+	private function get_migration( WP_REST_Request $request ) {
+		$run = Background_Import::get_progress( (string) $request->get_param( 'run_id' ) );
+		if ( ! $run || 'migration' !== $run['kind'] ) {
+			return new WP_Error( 'listora_migration_not_found', __( 'Migration not found.', 'wb-listora' ), array( 'status' => 404 ) );
+		}
+		return $run;
 	}
 
 	/**

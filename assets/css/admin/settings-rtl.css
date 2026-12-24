@@ -754,6 +754,7 @@
 	}
 
 	.listora-impex__mapping-col {
+		flex: none; /* In a column a basis of 0 is a height of 0. */
 		white-space: normal;
 	}
 }
@@ -1095,13 +1096,6 @@
 .listora-btn--migrating {
 	pointer-events: none;
 	opacity: 0.7;
-}
-
-/* The progress fill width is driven via the --listora-migration-progress
- * CSS custom property that JS sets on the element — no inline style. */
-.listora-migration-progress__fill {
-	width: var(--listora-migration-progress, 0%);
-	transition: width 0.25s ease;
 }
 
 /* ════════════════════════════════════════════════════════════════════

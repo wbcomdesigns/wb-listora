@@ -10,6 +10,13 @@
  */
 class ReviewReplyPermissionTest extends WP_UnitTestCase {
 
+	/** The settings are also kept in memory, which outlives the rollback. */
+	public function tear_down() {
+		parent::tear_down();
+		wp_cache_flush();
+		wb_listora_get_setting( null, null, true );
+	}
+
 	private function listing_by( int $author ): int {
 		return self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $author ) );
 	}

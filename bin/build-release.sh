@@ -260,7 +260,7 @@ echo "→ Zip-content assertion"
 ZIP_LIST="$(unzip -Z1 "${ZIP_PATH}")"
 
 # (a) No legacy submodule path may appear anywhere in the zip.
-if printf '%s\n' "${ZIP_LIST}" | grep -qE '(^|/)vendor/wbcom-credits-sdk(/|$)'; then
+if grep -qE '(^|/)vendor/wbcom-credits-sdk(/|$)' <<<"${ZIP_LIST}"; then
   echo "  FAIL: vendor/wbcom-credits-sdk leaked into the zip (1.1.0 regression)." >&2
   echo "        Remove the stray submodule path; the SDK lives at libs/wbcom-credits-sdk/." >&2
   rm -f "${ZIP_PATH}"
@@ -268,7 +268,7 @@ if printf '%s\n' "${ZIP_LIST}" | grep -qE '(^|/)vendor/wbcom-credits-sdk(/|$)'; 
 fi
 
 # (b) The live SDK dev artifacts must not ship.
-if printf '%s\n' "${ZIP_LIST}" | grep -qE 'libs/wbcom-credits-sdk/(CHANGELOG\.md|README\.md|ROADMAP\.md|CONSUMERS\.md|composer\.json|docs/.*)$'; then
+if grep -qE 'libs/wbcom-credits-sdk/(CHANGELOG\.md|README\.md|ROADMAP\.md|CONSUMERS\.md|composer\.json|docs/.*)$' <<<"${ZIP_LIST}"; then
   echo "  FAIL: bundled SDK dev artifacts (CHANGELOG/README/composer.json) leaked into the zip." >&2
   rm -f "${ZIP_PATH}"
   exit 31
@@ -285,7 +285,7 @@ for sdk_src_dir in "${STAGE_DIR}"/libs/*/src; do
   [ -d "${sdk_src_dir}" ] || continue
   lib_name="$(basename "$(dirname "${sdk_src_dir}")")"
   rel="libs/${lib_name}/src/"
-  if ! printf '%s\n' "${ZIP_LIST}" | grep -qE "${rel}.+\.php\$"; then
+  if ! grep -qE "${rel}.+\.php\$" <<<"${ZIP_LIST}"; then
     echo "  FAIL: bundled library source ${rel} is in the staged tree but missing from the zip." >&2
     echo "        A .distignore/exclude glob stripped it — the feature it powers would break (1.2.1 regression)." >&2
     rm -f "${ZIP_PATH}"

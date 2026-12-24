@@ -130,7 +130,7 @@ Then run: `wb-listora-pro/docs/qa/journeys/import-migration/_group.md`.
 No other step in this folder is marked `expected-fail` today.
 
 ## Not covered yet
-- The Free Migration tab UI (S4: badges, dry-run checkbox, Start button, result box, AJAX `listora_run_migration`, 60 s abort) has no browser step; `migrate-from-competitor-plugin.md` drives the CLI instead.
+- The Free Migration tab UI (S4: badges, dry-run checkbox, Start button, progress, result box, AJAX `listora_run_migration` which starts the background run and answers how far it is) has no browser step; `migrate-from-competitor-plugin.md` drives the CLI instead.
 - Delete Demo Data (S5: `#listora-demo-delete-btn`, AJAX `listora_delete_demo`, confirm, count refresh, ownership of imported attachments) is only used as cleanup, never asserted.
 - The wizard Done-step progress UI (S2: heading swap, failed state, link to directory/add listing) has no step.
 - CSV import behaviour on the Free card itself with Pro off: mapping step (`#listora-csv-import-mapping`), required type, empty file, and failed-run UI (`import-export-roundtrip.md` step 7, 8 are unrun); roundtrip steps 1-4 do not run at all while Pro is active.

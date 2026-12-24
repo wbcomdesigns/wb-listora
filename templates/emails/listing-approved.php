@@ -9,6 +9,7 @@
  *   $listing_url    (string) Listing permalink.
  *   $author_name    (string) Listing author's display name.
  *   $dashboard_url  (string) User dashboard URL.
+ *   $was_reviewed   (bool)   False when the listing went live without an approval.
  *   $colors         (array)  Palette.
  *   $variant        (string) 'success'.
  *   $is_marketing   (bool)
@@ -41,8 +42,11 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 		<p style="margin:0 0 1.5rem;font-size:0.95rem;color:<?php echo esc_attr( $colors['text_muted'] ); ?>;line-height:1.6;">
 			<?php
 			printf(
-				/* translators: %s: listing title */
-				esc_html__( 'Great news! Your listing "%s" has been approved and is now live in the directory.', 'wb-listora' ),
+				( $was_reviewed ?? true )
+					/* translators: %s: listing title */
+					? esc_html__( 'Great news! Your listing "%s" has been approved and is now live in the directory.', 'wb-listora' )
+					/* translators: %s: listing title */
+					: esc_html__( 'Great news! Your listing "%s" is now live in the directory.', 'wb-listora' ),
 				'<strong>' . esc_html( $listing_title ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			);
 			?>

@@ -641,11 +641,12 @@
       {
         "route": "/listora/v1/import/progress/{run_id}",
         "methods": [
-          "GET"
+          "GET",
+          "POST"
         ],
-        "handler": "Background_Import::rest_progress",
+        "handler": "Background_Import::rest_progress (GET), Background_Import::rest_continue (POST)",
         "permission": "Background_Import::progress_permissions",
-        "purpose": "Poll background demo/CSV import progress (1.2.0 wave-4; admin-gated)"
+        "purpose": "Poll background demo/CSV import progress (1.2.0 wave-4; admin-gated). POST continues a failed CSV/JSON run within one day: leaves out the row it gave up at, 409 when the run did not fail, 410 when its file is gone"
       },
       {
         "route": "/listora/v1/unsubscribe",
@@ -940,6 +941,15 @@
         "handler": "Admin_Actions_Controller",
         "permission": "manage_options",
         "purpose": "Abilities: list-migrations, run-migration"
+      },
+      {
+        "route": "/listora/v1/manage/migrations/(?P<run_id>[A-Za-z0-9]+)",
+        "methods": [
+          "GET"
+        ],
+        "handler": "Admin_Actions_Controller",
+        "permission": "manage_options",
+        "purpose": "Abilities: get-migration"
       },
       {
         "route": "/listora/v1/manage/settings",
@@ -1655,7 +1665,7 @@
       "args_signature": [
         "WP_Post|int $post->post_content"
       ],
-      "where": "includes/rest/class-listings-controller.php:930",
+      "where": "includes/class-plugin.php:1367",
       "purpose": "Hook for extension",
       "consumed_by": [
         {
@@ -1828,7 +1838,7 @@
         "array $ok",
         "array $failed"
       ],
-      "where": "includes/rest/class-listings-controller.php:623",
+      "where": "includes/rest/class-listings-controller.php:557",
       "consumed_by": []
     },
     {
@@ -1918,7 +1928,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1116",
+      "where": "includes/rest/class-submission-controller.php:1119",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2078,7 +2088,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1405",
+      "where": "includes/rest/class-listings-controller.php:1339",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2090,7 +2100,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1317",
+      "where": "includes/rest/class-listings-controller.php:1251",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2190,7 +2200,7 @@
         "int $post_id",
         "mixed($new_status) $new_status"
       ],
-      "where": "includes/admin/class-listing-columns.php:833",
+      "where": "includes/admin/class-listing-columns.php:848",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2290,7 +2300,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1620",
+      "where": "includes/rest/class-listings-controller.php:1554",
       "purpose": "Fires after a listing is reactivated via REST. Lets Pro re-run validations or reseed expiry/featured state.",
       "consumed_by": []
     },
@@ -2350,7 +2360,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:2262",
+      "where": "includes/rest/class-listings-controller.php:2194",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2367,7 +2377,7 @@
       "args_signature": [
         "array $option_keys"
       ],
-      "where": "includes/rest/class-settings-controller.php:878",
+      "where": "includes/rest/class-settings-controller.php:932",
       "purpose": "Fires after a settings reset. Pro re-seeds extension defaults so users see a clean Pro-aware default state.",
       "consumed_by": [
         {
@@ -2500,7 +2510,7 @@
         "mixed($new_status) $new_status",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-claims-controller.php:609",
+      "where": "includes/rest/class-claims-controller.php:605",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2523,7 +2533,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1469",
+      "where": "includes/rest/class-submission-controller.php:1472",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2679,7 +2689,7 @@
         "array $data",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-settings-controller.php:743",
+      "where": "includes/rest/class-settings-controller.php:791",
       "purpose": "Public app-config payload. Pro flips app_enabled from the licence, merges its 20 flags, and supplies white-label branding.",
       "consumed_by": [
         {
@@ -2880,7 +2890,7 @@
         "mixed($title) $title",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:925",
+      "where": "includes/rest/class-submission-controller.php:928",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3013,7 +3023,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1284",
+      "where": "includes/rest/class-listings-controller.php:1218",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3169,7 +3179,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2168",
+      "where": "includes/rest/class-listings-controller.php:2100",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3251,7 +3261,7 @@
         "int $claim_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-claims-controller.php:565",
+      "where": "includes/rest/class-claims-controller.php:561",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3264,7 +3274,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1259",
+      "where": "includes/rest/class-submission-controller.php:1262",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3306,12 +3316,12 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1174",
+      "where": "includes/import-export/class-background-import.php:1577",
       "purpose": "Action Scheduler single-action (group wb-listora) that the canonical Background_Import engine self-queues to process ONE chunk of an import run, then re-queues itself while rows/units remain. Re-fired from enqueue_batch via Cron_Scheduler::enqueue_async; handled by Background_Import::run_batch (bound on init, class-background-import.php:122). Resumable: reads the persisted cursor so an AS retry continues from the last committed offset rather than restarting.",
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "includes/import-export/class-background-import.php:105",
+          "where": "includes/import-export/class-background-import.php:154",
           "kind": "action_listener"
         }
       ]
@@ -3323,12 +3333,12 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1184",
+      "where": "includes/import-export/class-background-import.php:1587",
       "purpose": "Action Scheduler single-action (group wb-listora) queued once a Background_Import run's source is exhausted; rebuilds the search index for the run's newly created listings, drops the stashed source file, and marks the run done. Re-fired from enqueue_finalize via Cron_Scheduler::enqueue_async; handled by Background_Import::run_finalize (bound on init, class-background-import.php:123).",
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "includes/import-export/class-background-import.php:106",
+          "where": "includes/import-export/class-background-import.php:155",
           "kind": "action_listener"
         }
       ]
@@ -3341,7 +3351,7 @@
         "bool $use_async",
         "array $state"
       ],
-      "where": "includes/import-export/class-background-import.php:1114",
+      "where": "includes/import-export/class-background-import.php:1504",
       "purpose": "Filters whether a given Background_Import run executes asynchronously over Action Scheduler. Returning false forces the synchronous fallback (the canonical engine also runs inline when Action Scheduler is unavailable or the item count is at/below SYNC_THRESHOLD=10). Lets hosts opt tiny packs out of a cron round-trip or force inline draining for debugging.",
       "consumed_by": []
     },
@@ -3501,7 +3511,7 @@
         "int $listing_id",
         "mixed($claimant) $claimant"
       ],
-      "where": "includes/rest/class-claims-controller.php:868",
+      "where": "includes/rest/class-claims-controller.php:863",
       "purpose": "Admin approval workflow",
       "consumed_by": [
         {
@@ -3530,7 +3540,7 @@
         "int $claim_id",
         "int"
       ],
-      "where": "includes/rest/class-claims-controller.php:742",
+      "where": "includes/rest/class-claims-controller.php:737",
       "purpose": "Admin approval workflow",
       "consumed_by": [
         {
@@ -3593,7 +3603,7 @@
         "array $headers",
         "WP_Post $post"
       ],
-      "where": "includes/workflow/class-notifications.php:1707",
+      "where": "includes/workflow/class-notifications.php:1711",
       "consumed_by": []
     },
     {
@@ -4009,7 +4019,7 @@
         "int $max",
         "string $type"
       ],
-      "where": "demo/class-demo-seeder.php:739",
+      "where": "demo/class-demo-seeder.php:840",
       "purpose": "Filter the max gallery image count seeded per demo listing type.",
       "consumed_by": []
     },
@@ -4021,7 +4031,7 @@
         "int $timeout",
         "string $url"
       ],
-      "where": "demo/class-demo-seeder.php:617",
+      "where": "demo/class-demo-seeder.php:708",
       "purpose": "Filter the per-image download timeout used by the demo seeder (default 10s).",
       "consumed_by": []
     },
@@ -4111,7 +4121,7 @@
         "string $tab_id",
         "string $section"
       ],
-      "where": "includes/admin/class-settings-page.php:654",
+      "where": "includes/admin/class-settings-page.php:649",
       "purpose": "Filter the per-tab/per-section documentation URL surfaced by settings doc buttons.",
       "consumed_by": []
     },
@@ -4196,7 +4206,7 @@
         "mixed $to",
         "mixed $headers"
       ],
-      "where": "includes/workflow/class-notifications.php:1655",
+      "where": "includes/workflow/class-notifications.php:1659",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4209,7 +4219,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1615",
+      "where": "includes/workflow/class-notifications.php:1619",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4222,7 +4232,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1679",
+      "where": "includes/workflow/class-notifications.php:1683",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4235,7 +4245,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1671",
+      "where": "includes/workflow/class-notifications.php:1675",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4248,7 +4258,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1713",
+      "where": "includes/workflow/class-notifications.php:1717",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4261,7 +4271,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1604",
+      "where": "includes/workflow/class-notifications.php:1608",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4272,7 +4282,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/workflow/class-notifications.php:1830",
+      "where": "includes/workflow/class-notifications.php:1845",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4285,7 +4295,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1625",
+      "where": "includes/workflow/class-notifications.php:1629",
       "purpose": "Email subject customization",
       "consumed_by": []
     },
@@ -4299,7 +4309,7 @@
         "mixed $vars",
         "mixed $body"
       ],
-      "where": "includes/workflow/class-notifications.php:1636",
+      "where": "includes/workflow/class-notifications.php:1640",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4356,7 +4366,7 @@
         "mixed($message) $message",
         "mixed"
       ],
-      "where": "includes/class-plugin.php:1284",
+      "where": "includes/class-plugin.php:1323",
       "purpose": "Listing expiration handling",
       "consumed_by": []
     },
@@ -4597,7 +4607,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1392",
+      "where": "includes/import-export/class-background-import.php:1858",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4675,7 +4685,7 @@
       "name": "wb_listora_late_print_script_modules",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/class-plugin.php:967",
+      "where": "includes/class-plugin.php:1006",
       "purpose": "Opt out of the late script-module print workaround.",
       "consumed_by": []
     },
@@ -4740,7 +4750,7 @@
         "int $listing_id",
         "array $context"
       ],
-      "where": "includes/rest/class-claims-controller.php:855",
+      "where": "includes/rest/class-claims-controller.php:850",
       "purpose": "Post-action hook fired after Free writes _listora_is_claimed; Pro listens to sync search-index is_claimed column (INV-12.1).",
       "consumed_by": [
         {
@@ -4812,7 +4822,7 @@
         "int",
         "mixed($days) $days"
       ],
-      "where": "includes/admin/class-listing-columns.php:897",
+      "where": "includes/admin/class-listing-columns.php:927",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -4830,7 +4840,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/search/class-search-indexer.php:341",
+      "where": "includes/search/class-search-indexer.php:401",
       "purpose": "Search index updates",
       "consumed_by": []
     },
@@ -4904,7 +4914,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/admin/class-listing-columns.php:850",
+      "where": "includes/admin/class-listing-columns.php:865",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -4924,7 +4934,7 @@
         "int $space_id",
         "int $actor_id"
       ],
-      "where": "includes/rest/class-space-listings-controller.php:491",
+      "where": "includes/rest/class-space-listings-controller.php:494",
       "purpose": "Fires when a pending submission to a space is declined. Mirrors wb_listora_listing_approved_in_space.",
       "consumed_by": []
     },
@@ -4939,7 +4949,7 @@
         "string $prior_status",
         "string $context"
       ],
-      "where": "includes/rest/class-space-listings-controller.php:475",
+      "where": "includes/rest/class-space-listings-controller.php:478",
       "purpose": "Fires when a listing leaves a space. $context is reject | takedown | withdraw (card 10317739747).",
       "consumed_by": []
     },
@@ -4950,7 +4960,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2275",
+      "where": "includes/rest/class-listings-controller.php:2207",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -4992,7 +5002,7 @@
         "array $report",
         "int $count"
       ],
-      "where": "includes/rest/class-listings-controller.php:1537",
+      "where": "includes/rest/class-listings-controller.php:1471",
       "purpose": "Fires after a listing is reported. Free's Notifications listens and emails administrators + moderators (card 10317616906).",
       "consumed_by": [
         "wb-listora"
@@ -5018,7 +5028,7 @@
         "mixed($new) $new",
         "mixed($old) $old"
       ],
-      "where": "includes/search/class-search-indexer.php:832",
+      "where": "includes/search/class-search-indexer.php:892",
       "purpose": "Listing status change event",
       "consumed_by": [
         {
@@ -5133,7 +5143,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:1309",
+      "where": "includes/rest/class-listings-controller.php:1243",
       "purpose": "Listing trash action",
       "consumed_by": []
     },
@@ -5159,7 +5169,7 @@
         "mixed",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1461",
+      "where": "includes/rest/class-submission-controller.php:1464",
       "purpose": "Plugin extension hook",
       "consumed_by": []
     },
@@ -5299,7 +5309,7 @@
       "args_signature": [
         "int 3"
       ],
-      "where": "includes/search/class-search-indexer.php:807",
+      "where": "includes/search/class-search-indexer.php:867",
       "purpose": "Maximum time ranges one day of business_hours may hold (1.5.0, default 3). Every producer must cap with wb_listora_max_hours_slots() and every reader must normalise with wb_listora_normalize_hours(), or a producer writes ranges the index silently drops. Raising it also needs the submission builder to offer the extra rows — storage and readers have no other limit.",
       "consumed_by": []
     },
@@ -5310,7 +5320,7 @@
       "args_signature": [
         "int"
       ],
-      "where": "includes/rest/class-listings-controller.php:1522",
+      "where": "includes/rest/class-listings-controller.php:1456",
       "purpose": "Cap on reports stored per listing (default 200).",
       "consumed_by": []
     },
@@ -5428,7 +5438,7 @@
         "mixed $value",
         "string $source_slug"
       ],
-      "where": "includes/import-export/class-migration-base.php:502",
+      "where": "includes/import-export/class-migration-base.php:506",
       "purpose": "Fires when a competitor migrator cannot read the source plugin's business_hours value (1.5.0). No source documents its hours VALUE format, so rather than guess at customer data the migrator fails loudly: raw value preserved verbatim under _listora_migrated_hours_raw, real field left unset, count returned in migrate_all() stats. Previously the hours were dropped entirely while the import reported success. Do NOT drop the raw meta before the backfill ships — open on BC 10184420962.",
       "consumed_by": []
     },
@@ -5455,7 +5465,7 @@
         "string $object_type",
         "int $object_id"
       ],
-      "where": "includes/workflow/class-suite-notifications.php:328",
+      "where": "includes/workflow/class-suite-notifications.php:332",
       "purpose": "A listing, review or claim was permanently deleted, so a community inbox (BuddyNext) drops its rows. Fired by Suite_Notifications::announce_removed(), also for the reviews and claims that go with a deleted listing.",
       "consumed_by": []
     },
@@ -5468,7 +5478,7 @@
         "string $type",
         "array $data"
       ],
-      "where": "includes/workflow/class-suite-notifications.php:394",
+      "where": "includes/workflow/class-suite-notifications.php:399",
       "purpose": "Fires whenever Listora produces a user-facing notification (recipient + ready-to-display message + deep link) so external aggregators (BuddyNext) can mirror it without re-deriving Listora's display logic. Fired by Workflow\\Suite_Notifications on listing status change, review submitted, owner reply (review_reply), and claim submitted/updated. Data is the shared notification payload (recipient_id, type, message, url, actor_id, object_type, object_id; context (the listing as type, id, label); plus link and listing_id, 2.2.0), the message plain text in the recipient's language. The same class answers BuddyNext's wb_listora_community_notification_types and wb_listora_community_notification_visible filters. Card 9994191304.",
       "consumed_by": [
         {
@@ -5485,7 +5495,7 @@
       "args_signature": [
         "array $map"
       ],
-      "where": "includes/admin/class-email-templates-page.php:436",
+      "where": "includes/admin/class-email-templates-page.php:474",
       "purpose": "Emails listed in Settings > Notifications (Pro adds its 18)",
       "consumed_by": [
         {
@@ -5502,7 +5512,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/workflow/class-notifications.php:1740",
+      "where": "includes/workflow/class-notifications.php:1744",
       "purpose": "Notification logging control",
       "consumed_by": [
         {
@@ -5521,7 +5531,7 @@
         "array|null $preview",
         "string $event_key"
       ],
-      "where": "includes/workflow/class-notifications.php:1456",
+      "where": "includes/workflow/class-notifications.php:1460",
       "purpose": "Lets the plugin that added an email render its preview",
       "consumed_by": [
         {
@@ -5540,7 +5550,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1660",
+      "where": "includes/workflow/class-notifications.php:1664",
       "purpose": "Notification recipient filtering",
       "consumed_by": []
     },
@@ -5553,7 +5563,7 @@
         "string",
         "mixed($context) $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1215",
+      "where": "includes/workflow/class-notifications.php:1219",
       "purpose": "Notification skip conditions",
       "consumed_by": [
         {
@@ -5593,7 +5603,7 @@
         "int $page_id",
         "string $key"
       ],
-      "where": "includes/core/class-page-registry.php:665",
+      "where": "includes/core/class-page-registry.php:669",
       "purpose": "Fires after a registered page is created.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -5791,7 +5801,7 @@
         "int[] $disallowed",
         "string $type_slug"
       ],
-      "where": "includes/rest/class-submission-controller.php:516",
+      "where": "includes/rest/class-submission-controller.php:519",
       "purpose": "Return false to drop disallowed feature terms silently instead of returning 400.",
       "consumed_by": [],
       "since": "1.7.0"
@@ -5872,7 +5882,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1999",
+      "where": "includes/rest/class-listings-controller.php:1931",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5885,7 +5895,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2006",
+      "where": "includes/rest/class-listings-controller.php:1938",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5941,7 +5951,7 @@
       "args_signature": [
         "array<string,string> $messages"
       ],
-      "where": "includes/class-assets.php:338",
+      "where": "includes/class-assets.php:380",
       "purpose": "Per-field validation prompts for custom-required submission fields (featured_image, gallery) localized to the submission JS (1.2.0)",
       "consumed_by": []
     },
@@ -5952,7 +5962,7 @@
       "args_signature": [
         "array<string,string> $aliases"
       ],
-      "where": "includes/rest/class-settings-controller.php:854",
+      "where": "includes/rest/class-settings-controller.php:902",
       "purpose": "Maps a settings field that posts under its own name to its stored key for Reset this tab",
       "consumed_by": [
         {
@@ -5969,7 +5979,7 @@
       "args_signature": [
         "array $option_keys"
       ],
-      "where": "includes/rest/class-settings-controller.php:838",
+      "where": "includes/rest/class-settings-controller.php:886",
       "purpose": "Filters the list of option keys that the Reset Settings endpoint will purge. Pro adds Pro-specific option keys so Reset is comprehensive.",
       "consumed_by": [
         {
@@ -5984,7 +5994,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/class-plugin.php:838",
+      "where": "includes/class-plugin.php:877",
       "purpose": "REST API functionality",
       "consumed_by": [
         {
@@ -6153,7 +6163,7 @@
         "WP_Post|int $post",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1173",
+      "where": "includes/rest/class-listings-controller.php:1107",
       "purpose": "REST API response data",
       "consumed_by": [
         {
@@ -6251,7 +6261,7 @@
         "int",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-services-controller.php:475",
+      "where": "includes/rest/class-services-controller.php:479",
       "purpose": "Service CRUD operations",
       "consumed_by": [
         {
@@ -6265,7 +6275,7 @@
       "name": "wb_listora_restrict_media_to_own_uploads",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-plugin.php:164",
+      "where": "includes/class-plugin.php:202",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -6487,7 +6497,7 @@
       "args_signature": [
         "array $input"
       ],
-      "where": "includes/admin/class-features-settings-tab.php:301",
+      "where": "includes/admin/class-features-settings-tab.php:320",
       "purpose": "Fires after Free saves its Features screen so Pro can persist its own feature toggles merged into the same screen (BG-4).",
       "consumed_by": [
         {
@@ -6689,7 +6699,7 @@
         "mixed($vars) $vars",
         "string($to) $to"
       ],
-      "where": "includes/workflow/class-notifications.php:1490",
+      "where": "includes/workflow/class-notifications.php:1494",
       "purpose": "Notification dispatch control",
       "consumed_by": [
         {
@@ -6728,7 +6738,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/admin/class-settings-page.php:987",
+      "where": "includes/admin/class-settings-page.php:982",
       "purpose": "Extra rows under Settings > General > Basics (Pro adds Pagination style)",
       "consumed_by": [
         {
@@ -6745,7 +6755,7 @@
       "args_signature": [
         "mixed($groups) $groups"
       ],
-      "where": "includes/admin/class-settings-page.php:570",
+      "where": "includes/admin/class-settings-page.php:565",
       "purpose": "Settings and configuration",
       "consumed_by": [
         {
@@ -6767,7 +6777,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/admin/class-settings-page.php:688",
+      "where": "includes/admin/class-settings-page.php:683",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -6784,7 +6794,7 @@
       "args_signature": [
         "int $tab_id"
       ],
-      "where": "includes/admin/class-settings-page.php:871",
+      "where": "includes/admin/class-settings-page.php:866",
       "purpose": "Settings tab content",
       "consumed_by": [
         {
@@ -6826,7 +6836,7 @@
         "mixed $group",
         "mixed $tab"
       ],
-      "where": "includes/admin/class-settings-page.php:900",
+      "where": "includes/admin/class-settings-page.php:895",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -6843,7 +6853,7 @@
       "args_signature": [
         "mixed($tabs) $tabs"
       ],
-      "where": "includes/admin/class-settings-page.php:606",
+      "where": "includes/admin/class-settings-page.php:601",
       "purpose": "Tab navigation rendering",
       "consumed_by": [
         {
@@ -7075,7 +7085,7 @@
         "mixed $active_theme",
         "mixed $bridge_path"
       ],
-      "where": "includes/class-assets.php:175",
+      "where": "includes/class-assets.php:208",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -7346,7 +7356,7 @@
         "int $review_id",
         "int $listing_id"
       ],
-      "where": "includes/workflow/class-notifications.php:490",
+      "where": "includes/workflow/class-notifications.php:494",
       "purpose": "Return true to email the listing owner about a review that is not yet approved; by default the owner is only told once the review is approved.",
       "consumed_by": []
     },
@@ -7440,7 +7450,7 @@
       "args_signature": [
         "array $vars"
       ],
-      "where": "includes/class-assets.php:540",
+      "where": "includes/class-assets.php:581",
       "purpose": "Site values for --listora-* CSS variables, printed on :root (1.9.1)",
       "consumed_by": []
     },
@@ -7561,7 +7571,7 @@
       "args_signature": [
         "string $reason"
       ],
-      "where": "includes/admin/class-settings-page.php:1083",
+      "where": "includes/admin/class-settings-page.php:1078",
       "purpose": "Name of the feature that turned expiration on.",
       "consumed_by": [
         {
@@ -7823,7 +7833,7 @@
       "args_signature": [
         "array $rows"
       ],
-      "where": "includes/core/class-abilities.php:143",
+      "where": "includes/core/class-abilities.php:271",
       "purpose": "Filters the Listora ability rows. Pro adds its own here.",
       "consumed_by": []
     },
@@ -7834,7 +7844,7 @@
       "args_signature": [
         "array $texts"
       ],
-      "where": "includes/core/class-abilities.php:364",
+      "where": "includes/core/class-abilities.php:514",
       "purpose": "Filters the descriptions of ability inputs. Pro adds its own here.",
       "consumed_by": []
     },
@@ -7846,7 +7856,7 @@
         "bool $public",
         "string $name"
       ],
-      "where": "includes/core/class-abilities.php:211",
+      "where": "includes/core/class-abilities.php:360",
       "purpose": "Filters whether an MCP connector is offered a Listora ability. The ability's own permission check applies either way.",
       "consumed_by": []
     },
@@ -7953,7 +7963,7 @@
       "args_signature": [
         "bool $follow"
       ],
-      "where": "includes/class-assets.php:118",
+      "where": "includes/class-assets.php:151",
       "purpose": "Whether Listora takes borders, corner radius, button size and page edges from the active theme.",
       "consumed_by": []
     },
@@ -7976,7 +7986,7 @@
       "args_signature": [
         "bool $hide"
       ],
-      "where": "includes/class-plugin.php:272",
+      "where": "includes/class-plugin.php:303",
       "purpose": "Whether the Media Library leaves out photos added by members. Default true.",
       "consumed_by": []
     },
@@ -8248,6 +8258,20 @@
       "handler": "WBListora\\ImportExport\\Background_Import::finalize_run",
       "scheduled_by": "Background_Import batch chain tail",
       "added": "1.2.0"
+    },
+    {
+      "hook": "wb_listora_bg_import_expire",
+      "interval": "once, one day after a file import fails (Action Scheduler group wb-listora; wp-cron single-event fallback)",
+      "handler": "WBListora\\ImportExport\\Background_Import::expire",
+      "scheduled_by": "Background_Import::mark_failed per run_id",
+      "added": "2.3.0"
+    },
+    {
+      "hook": "wb_listora_bg_import_watch",
+      "interval": "single event every 20 minutes while an import runs (Action Scheduler group wb-listora; wp-cron fallback)",
+      "handler": "WBListora\\ImportExport\\Background_Import::watch",
+      "scheduled_by": "Background_Import::dispatch per run_id, then itself until the run is over",
+      "added": "2.3.0"
     }
   ],
   "wp_cli": [

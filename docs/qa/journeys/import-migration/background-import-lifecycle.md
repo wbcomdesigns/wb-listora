@@ -32,7 +32,7 @@ site_profile: required
 - Resolve placeholders from docs/qa/sites/<site>.json (see README).
 - Start paths (all share one engine): Setup Wizard demo step (`admin.php?page=listora-setup&rerun=1&step=demo`), Settings > Advanced > "Re-run Demo Import" (`#listora-demo-import-btn`, progress box `#listora-demo-import-progress`), `wp listora demo seed`, `Background_Import::queue_demo([...])`, or `Background_Import::queue_file(...)` for files.
 - Baselines: `LISTINGS_BEFORE` = `wp post list --post_type=listora_listing --post_status=any --format=count`; byte size of `debug.log`.
-- Constants: `SYNC_THRESHOLD` 10 rows (more uses the async path), `MAX_CHUNK_RETRIES` 3, state option `wb_listora_bg_import_{run_id}` (autoload off), AS hook `wb_listora_bg_import_batch`, group `wb-listora`.
+- Constants: `SYNC_THRESHOLD` 10 rows (more uses the async path), `MAX_CHUNK_RETRIES` 3, state option `wb_listora_bg_import_{run_id}` (autoload off), AS hook `wb_listora_bg_import_batch`, group `wb-listora`. A chunk also ends after `CHUNK_SECONDS` (20). Rows of the chunk at work are noted in `wb_listora_bg_import_{run_id}_rows`; `wb_listora_bg_import_watch` continues a run without progress for `WATCH_AFTER` (20 minutes).
 
 ## Steps
 
@@ -55,6 +55,7 @@ site_profile: required
 ### 5. Kill the Action Scheduler runner mid-import, then restart it
 - **Action**: at `percent` between 1 and 99 stop the runner, then `wp action-scheduler run --group=wb-listora`.
 - **Expect**: continues from the persisted cursor (never from row 0); `processed` only moves forward.
+- **Real kill**: `kill -9` the PHP process of a CSV import with galleries. Set `active_at` to `1` in the run's options (or wait 20 minutes) and fire `wb_listora_bg_import_watch` with the run id. The run continues at the next row, the message log says it was interrupted, and no title exists twice.
 
 ### 6. No duplicates or re-sideloaded images after the resume
 - **Action**: on `status=done` recount listings.
@@ -87,7 +88,11 @@ site_profile: required
 
 ### 11. A thrown chunk self-requeues, then fails at the retry cap
 - **Action**: register a listener that throws on the row-create path (`add_action( 'wp_insert_post', $thrower )`), queue a 30-row CSV with the source intact, call `run_batch()` three times swallowing each re-throw, reading state and `get_progress()` after each. Remove every listener you registered before step 12.
-- **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message `Import failed after 3 attempts at the same chunk.`, `get_progress()['done']` true; no row created.
+- **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message starts with `The import stopped several times at row` and names the row, `get_progress()['done']` true; no row created.
+
+### 11b. Continue after a failure
+- **Action**: a CSV of 12 rows where row 7 kills the process every time. When the box says "Import failed.", reload the page, then press **Continue import**.
+- **Expect**: status `done`, 11 listings, none twice, "Rows left out, add them by hand: 7". A second `POST /import/progress/<RUN>` answers 409; more than a day after the failure it answers 410 and the `failed-*` file is gone.
 
 ### 12. Success resets the failure counter (positive control for 10-11)
 - **Action**: no throwing listener; fresh small run; set `chunk_retries = 2` in its state; one clean `run_batch()`.
@@ -103,6 +108,7 @@ site_profile: required
 | {admin} | `GET /listora/v1/import/progress/<RUN>` | 200 |
 | {other} (Subscriber) | same | 403 `listora_forbidden` |
 | {guest} | same | 401 `listora_unauthorized` |
+| {other} / {guest} | `POST /listora/v1/import/progress/<RUN>` | 403 / 401 |
 | {other} | `POST admin-ajax.php?action=listora_run_demo_import` | 403 |
 
 ## Pass criteria
@@ -118,7 +124,7 @@ site_profile: required
 | Wizard hangs / request over 10 s | chunk ran inline | `includes/import-export/class-background-import.php` `enqueue_batch`, `wb_listora_bg_import_use_async` |
 | Progress 200 for non-admin | gate dropped | `progress_permissions` |
 | Run restarts from 0 | cursor not persisted before return | `process_file_chunk` / `process_demo_unit` `put_state` order |
-| Duplicates after resume | `$seen[$hash]` guard | `process_file_chunk` |
+| Duplicates after resume | row not noted before its pictures, or the `$seen[$hash]` guard | `process_file_chunk`, `note_rows`, `save_rows` |
 | Not searchable | finalize never enqueued | `run_finalize`, `HOOK_FINALIZE` |
 | Run stays `running` | catch block not terminal | `class-background-import.php` catch block (retry cap) |
 | `failed` becomes `done` | drain path lacks the failed check | both drain paths |

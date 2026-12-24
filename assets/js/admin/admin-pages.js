@@ -303,6 +303,13 @@
 				resetImportBtn( importBtn );
 			} );
 		} );
+
+		// An import that still runs, or can be continued, is shown again after a reload.
+		var progress = document.getElementById( 'listora-csv-import-progress' );
+		if ( progress && progress.dataset.runId && window.wp && window.wp.apiFetch ) {
+			importBtn.disabled = true;
+			pollImportProgress( progress.dataset.runId, importBtn, status );
+		}
 	}
 
 	/* ── CSV header parsing + mapping UI helpers ── */
@@ -434,7 +441,12 @@
 		if ( box ) {
 			box.hidden = false;
 			box.classList.remove( 'is-done', 'is-failed' );
+			setProgressLabel( box, t( 'importRunning', 'Importing listings in the background…' ) );
 		}
+		// What an earlier import on this page left.
+		document.querySelectorAll( '#listora-csv-import-card .listora-import-progress__log, #listora-csv-import-card .listora-import-progress__as-link, #listora-csv-import-card .listora-import-progress__continue, #listora-csv-import-card .listora-import-progress__view-link' ).forEach( function ( old ) {
+			old.remove();
+		} );
 
 		var path         = '/listora/v1/import/progress/' + encodeURIComponent( runId );
 		var tries        = 0;
@@ -450,13 +462,13 @@
 					// response, schedule a single 15s re-poll so an Action
 					// Scheduler retry (which resets the status to running/done)
 					// can be observed before we permanently render failure.
-					if ( p.status === 'failed' && ! failedOnce ) {
+					if ( p.status === 'failed' && ! p.can_continue && ! failedOnce ) {
 						failedOnce = true;
 						setStatus( status, t( 'importRetrying', 'Import failed — retrying…' ), 'is-progress' );
 						setTimeout( tick, 15000 );
 						return;
 					}
-					finishImport( box, p, importBtn, status );
+					finishImport( box, p, importBtn, status, runId );
 					return;
 				}
 				// Reset the one-shot flag if the run recovered from failed.
@@ -507,9 +519,17 @@
 		}
 	}
 
-	function finishImport( box, p, importBtn, status ) {
+	function setProgressLabel( box, text ) {
+		var label = box.querySelector( '.listora-import-progress__text' );
+		if ( label ) {
+			label.textContent = text;
+		}
+	}
+
+	function finishImport( box, p, importBtn, status, runId ) {
 		var failed = p.status === 'failed';
 		if ( box ) {
+			setProgressLabel( box, failed ? t( 'importFailed', 'Import failed.' ) : t( 'importFinished', 'Import finished.' ) );
 			box.classList.add( failed ? 'is-failed' : 'is-done' );
 			if ( ! failed ) {
 				updateProgressWidget( box, { percent: 100, imported: p.imported } );
@@ -523,8 +543,14 @@
 		if ( p.errors ) {
 			msg += ', ' + t( 'importErrors', 'Errors:' ) + ' ' + p.errors;
 		}
+		if ( p.left_out && p.left_out.length ) {
+			msg += '. ' + t( 'importLeftOut', 'Rows left out, add them by hand:' ) + ' ' + p.left_out.join( ', ' );
+		}
 
 		if ( failed ) {
+			if ( p.can_continue && p.messages && p.messages.length ) {
+				msg += '. ' + p.messages.pop(); // Why it stopped and what Continue does: beside the button, not at the end of the log.
+			}
 			// Show messages[] from the server (last ~10 lines) inside the widget.
 			if ( box && p.messages && p.messages.length ) {
 				var existingLog = box.querySelector( '.listora-import-progress__log' );
@@ -539,9 +565,11 @@
 					box.appendChild( log );
 				}
 			}
-			// Link to Action Scheduler so admins can inspect / retry.
+			// Link to Action Scheduler so admins can inspect; a run that can go on gets a button instead.
 			var asUrl = ( endpoints.actionSchedulerUrl || '' );
-			if ( status && asUrl ) {
+			if ( status && p.can_continue ) {
+				status.parentNode.insertBefore( continueButton( runId, box, importBtn, status ), status.nextSibling );
+			} else if ( status && asUrl ) {
 				var asLink = document.createElement( 'a' );
 				asLink.href      = asUrl;
 				asLink.textContent = t( 'importViewScheduler', 'View Action Scheduler' );
@@ -575,110 +603,42 @@
 		resetImportBtn( importBtn );
 	}
 
+	function continueButton( runId, box, importBtn, status ) {
+		var btn = document.createElement( 'button' );
+		btn.type        = 'button';
+		btn.className   = 'button listora-import-progress__continue';
+		btn.textContent = t( 'importContinue', 'Continue import' );
+		btn.addEventListener( 'click', function () {
+			btn.disabled       = true;
+			importBtn.disabled = true;
+			window.wp.apiFetch( {
+				path:   '/listora/v1/import/progress/' + encodeURIComponent( runId ),
+				method: 'POST',
+			} ).then( function () {
+				setStatus( status, t( 'importQueued', 'Import queued.' ), 'is-progress' );
+				if ( box ) { // The button goes away; keep the keyboard on the import.
+					box.tabIndex = -1;
+					box.focus();
+				}
+				pollImportProgress( runId, importBtn, status );
+			} ).catch( function ( err ) {
+				setStatus( status, ( err && err.message ) || t( 'importFailed', 'Import failed.' ), 'is-error' );
+				btn.disabled = false;
+				resetImportBtn( importBtn );
+				if ( err && err.code === 'listora_import_file_gone' ) {
+					btn.remove();
+				}
+			} );
+		} );
+		return btn;
+	}
+
 	function resetImportBtn( importBtn ) {
 		if ( ! importBtn ) {
 			return;
 		}
 		importBtn.textContent = t( 'importBtn', 'Import CSV' );
 		importBtn.disabled    = false;
-	}
-
-	/* ──────────────────────────────────────────────────────────────────
-	   4. Migration — start migration buttons
-	   ────────────────────────────────────────────────────────────────── */
-	function initMigration() {
-		var buttons = document.querySelectorAll( '.listora-migration-start' );
-		if ( ! buttons.length ) {
-			return;
-		}
-
-		buttons.forEach( function ( btn ) {
-			btn.addEventListener( 'click', function () {
-				var source = btn.dataset.source;
-				var dryRun = document.querySelector( '.listora-migration-dryrun[data-source="' + source + '"]' );
-				var isDry  = dryRun ? dryRun.checked : false;
-
-				buttons.forEach( function ( b ) { b.disabled = true; } );
-
-				var progress = document.getElementById( 'listora-progress-' + source );
-				var fill     = document.getElementById( 'listora-fill-' + source );
-				var stats    = document.getElementById( 'listora-stats-' + source );
-				var pctEl    = document.getElementById( 'listora-pct-' + source );
-				var resultEl = document.getElementById( 'listora-result-' + source );
-
-				if ( progress ) progress.classList.add( 'is-active' );
-				if ( resultEl ) resultEl.classList.remove( 'is-visible' );
-				if ( fill ) fill.style.setProperty( '--listora-progress', '0%' );
-				if ( stats ) stats.textContent = t( 'migrationStarting', 'Starting...' );
-
-				btn.textContent = t( 'migrationMigrating', 'Migrating...' );
-				btn.classList.add( 'listora-btn--migrating' );
-
-				var formData = new FormData();
-				formData.append( 'action', 'listora_run_migration' );
-				formData.append( '_nonce', endpoints.migrationNonce || '' );
-				formData.append( 'source', source );
-				formData.append( 'dry_run', isDry ? '1' : '0' );
-
-				abortableFetch( window.ajaxurl, { method: 'POST', body: formData }, 60000 )
-					.then( function ( r ) { return r.json(); } )
-					.then( function ( data ) {
-						if ( data.success ) {
-							var res = data.data;
-							if ( fill ) {
-								fill.style.setProperty( '--listora-progress', '100%' );
-								fill.classList.add( 'listora-migration-progress__fill--complete' );
-							}
-							if ( pctEl ) pctEl.textContent = '100%';
-
-							var msg = t( 'migrationImported', 'Imported:' ) + ' ' + res.imported;
-							msg    += ', ' + t( 'migrationSkipped', 'Skipped:' ) + ' ' + res.skipped;
-							msg    += ', ' + t( 'migrationErrors', 'Errors:' ) + ' ' + res.errors;
-							if ( stats ) stats.textContent = msg;
-
-							var resultClass = res.errors > 0
-								? 'listora-migration-result--error'
-								: ( isDry ? 'listora-migration-result--dryrun' : 'listora-migration-result--success' );
-							var resultMsg = res.errors > 0
-								? t( 'migrationErroredMsg', 'Migration completed with errors. Check the logs for details.' )
-								: ( isDry
-									? t( 'migrationDryrunMsg', 'Dry run complete. No data was imported. Run again without dry run to import.' )
-									: t( 'migrationDoneMsg', 'Migration completed successfully.' ) );
-
-							if ( resultEl ) {
-								resultEl.className   = 'listora-migration-result is-visible ' + resultClass;
-								resultEl.textContent = resultMsg;
-							}
-
-							btn.textContent = t( 'migrationComplete', 'Complete' );
-							btn.classList.remove( 'listora-btn--migrating' );
-						} else {
-							var failMsg = ( data.data && data.data.message ) || t( 'migrationFailed', 'Migration failed.' );
-							if ( stats ) stats.textContent = failMsg;
-							if ( resultEl ) {
-								resultEl.className   = 'listora-migration-result is-visible listora-migration-result--error';
-								resultEl.textContent = failMsg;
-							}
-							btn.textContent = t( 'migrationStart', 'Start Migration' );
-							btn.classList.remove( 'listora-btn--migrating' );
-						}
-						buttons.forEach( function ( b ) { b.disabled = false; } );
-					} )
-					.catch( function ( err ) {
-						var failMsg = isAbortError( err )
-							? ( i18n.networkSlow || 'Network is slow — please try again.' )
-							: ( ( err && err.message ) || t( 'migrationNetworkErr', 'Network error. Please try again.' ) );
-						if ( stats ) stats.textContent = t( 'migrationRequestFailed', 'Request failed.' );
-						if ( resultEl ) {
-							resultEl.className   = 'listora-migration-result is-visible listora-migration-result--error';
-							resultEl.textContent = failMsg;
-						}
-						btn.textContent = t( 'migrationStart', 'Start Migration' );
-						btn.classList.remove( 'listora-btn--migrating' );
-						buttons.forEach( function ( b ) { b.disabled = false; } );
-					} );
-			} );
-		} );
 	}
 
 	/* ──────────────────────────────────────────────────────────────────
@@ -872,7 +832,6 @@
 		initOnboardingDismiss();
 		initReviewReply();
 		initImportExport();
-		initMigration();
 		initDemoImport();
 		initDemoDelete();
 	}

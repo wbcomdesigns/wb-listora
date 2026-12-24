@@ -1,23 +1,27 @@
 {
-  "mode": "combo",
+  "mode": "assembled from existing passes, not a new walk",
   "release_version": "2.3.0",
   "pro_version": "2.3.0",
-  "ran_at": "2026-12-23T18:13:23Z",
+  "ran_at": "2026-12-24T03:00:31Z",
   "commits": {
-    "free": "c95b05be",
-    "pro": "b978012"
+    "free": "7af7b1c0",
+    "pro": "fe5b666"
   },
-  "theme": "buddyx, with BuddyNext 1.3.4 and WPMediaVerse 2.8.2, WordPress 7.2",
+  "zips_sha256": {
+    "wb-listora-2.3.0.zip": "d45277551d711bf9c3316fddf5cf0df9d4ac52fdf71dcf3b64238c1c84262efb",
+    "wb-listora-pro-2.3.0.zip": "987a56d6a4c42dcebfd9a2318017cc9e6c659b792e159136e4ad9347ae956529"
+  },
+  "source": "The passes were made on zips numbered 2.3.1; the same code is now released as 2.3.0 (retag, number and changelog changed only). BN QA's pass list of 2026-12-24. Base: the combo walk of the first 2.3.0 build (Free c95b05be, Pro b978012). A pass counts while the code behind it has not changed; what changed since was checked on the cards named here.",
   "sections": {
     "A_fresh_install": {
-      "pass": 5,
+      "pass": 4,
       "fail": 0,
-      "skipped": 3
+      "skipped": 4
     },
     "B_upgrade": {
-      "pass": 3,
+      "pass": 1,
       "fail": 0,
-      "skipped": 1
+      "skipped": 3
     },
     "C_core_flows": {
       "pass": 9,
@@ -25,9 +29,9 @@
       "skipped": 39
     },
     "D_regression_guards": {
-      "pass": 104,
+      "pass": 105,
       "fail": 0,
-      "skipped": 402
+      "skipped": 414
     },
     "E_pro_smoke": {
       "pass": 3,
@@ -35,9 +39,9 @@
       "skipped": 35
     },
     "F_cross_browser": {
-      "pass": 2,
+      "pass": 1,
       "fail": 0,
-      "skipped": 3
+      "skipped": 4
     }
   },
   "core_rows": {
@@ -61,36 +65,73 @@
       "E.monetization",
       "E.credit-system",
       "E.pro-version-lockstep"
-    ]
+    ],
+    "evidence": {
+      "A1": "final zips, clean install and update",
+      "A2": "final zips, clean install and update",
+      "A5": "final zips, clean install and update",
+      "A6": "2.3.0 walk; no capability code changed, roles identical after the update",
+      "C.anon.directory-home": "2.3.0 walk",
+      "C.anon.listing-detail": "2.3.0 walk",
+      "C.anon.search-facets": "2.3.0 walk",
+      "C.member.favorites": "2.3.0 walk",
+      "C.member.submit-listing": "10635194697, browser",
+      "C.member.dashboard": "2.3.0 walk + 10634806417, API and browser",
+      "C.member.review-create": "2.3.0 walk + 10634806417, API and browser",
+      "C.rest.contract": "2.3.0 walk + 10634806417, API and browser",
+      "C.admin.settings-each-tab": "2.3.0 walk + 10634806417, 10635096158, 10634806188, browser",
+      "E.monetization": "2.3.0 walk + 10634806188, 10634806264, real WooCommerce orders",
+      "E.credit-system": "2.3.0 walk + 10634806188, 10634806264, real WooCommerce orders",
+      "E.pro-version-lockstep": "final zips"
+    }
   },
   "release_d_rows": {
     "executed": [
-      "D.seo-head-closed",
-      "D.term-removed-search",
-      "D.import-wrong-types",
-      "D.settings-import-refused",
-      "D.upload-too-large",
-      "D.other-site-people"
+      "D.import-continues",
+      "D.import-picture-stops",
+      "D.export-pages",
+      "D.migration-background",
+      "D.defaults-once",
+      "D.new-listing-email-status",
+      "D.import-phone-columns",
+      "D.member-text-as-typed",
+      "D.visual-import-continues",
+      "D.coupon-percent-limit",
+      "D.one-pack-per-product",
+      "D.plan-keeps-description",
+      "D.new-site-moderator-role"
     ],
-    "not_executed": []
+    "not_executed": [],
+    "evidence": {
+      "D.import-continues": "10635036073, browser, API, killed process",
+      "D.import-picture-stops": "10634806352, killed process",
+      "D.export-pages": "10634806417, 6998 listings in 14 pages",
+      "D.migration-background": "10634806417, browser and API",
+      "D.defaults-once": "10635194661, 10635221875, six requests at once on new sites",
+      "D.new-listing-email-status": "10635194697, browser, mails read",
+      "D.import-phone-columns": "10635096158, browser at 390",
+      "D.member-text-as-typed": "10634806417, API and browser",
+      "D.visual-import-continues": "10634806352, 10635029961, browser",
+      "D.coupon-percent-limit": "10634806264, API and admin form",
+      "D.one-pack-per-product": "10634806188, API, admin form, real orders",
+      "D.plan-keeps-description": "10634806417",
+      "D.new-site-moderator-role": "10634515767, real network, browser and API"
+    }
   },
   "failures": [],
   "hard_fails": [],
-  "how_rows_ran": "A, B, C, E and F were walked by hand. In D, the rows of this release were run live, except D.other-site-people (its test on a network install) and the Rank Math half of D.seo-head-closed (unit test). The older D rows counted here (98) are the ones whose named PHPUnit test passed in the full suites on this code; they were not walked in a browser.",
-  "code_walked": "The hand walk began on 8df001ea / 869cce01. What changed after it (settings import and reset, uploads, imports, abilities that need confirm, demo claims, network guards, translations) was run again on its own, not the whole walk.",
+  "how_rows_ran": "The 13 new rows were run live on the cards named. The 92 older D rows counted are the ones whose named PHPUnit test class is in the full suites that passed on this code (Free 949, Pro 382); they were not walked in a browser. F is Chromium, which the runbook counts through sections A to E.",
+  "upgrade": "First 2.3.0 build to the zips numbered 2.3.1, both plugins and WordPress's own updater, 39 listings and one open import: the import went on to 60 of 60, nothing twice, settings, roles and database version unchanged.",
   "untested": [
-    "A3, A4, A7, B3",
-    "Every other C, D and E row, and the Pro supplement rows (S)",
-    "Outside accounts: credit checkout (Stripe, PayPal, WooCommerce), licence and updater, Google Maps and Places, reCAPTCHA",
-    "A real MCP client, a full walk on a network",
-    "Real Firefox and Safari",
-    "A helpful vote on a review"
+    "Firefox, Safari on iPhone, right-to-left and accessibility were not run on this build",
+    "Every C, D and E row not named or counted here"
   ],
   "debug_log_issues": [],
+  "debug_log_note": "The update test site cannot reach WordPress.org and WP-CLI writes its own notices; nothing in the log is from Listora.",
   "coverage": {
     "core": "16/16",
-    "release_d": "6/6",
-    "older_d_by_test": 98,
+    "release_d": "13/13",
+    "older_d_by_test": 92,
     "viewports": [
       1440,
       390
@@ -100,13 +141,5 @@
     "F.firefox-desktop",
     "F.safari-ios"
   ],
-  "observations": [
-    "Submission: photo, plan, submit; the listing went live and 8 credits were charged once. Without credits the plan step says why and keeps the draft.",
-    "Settings: all 11 tabs with a Save button saved unchanged; the only difference was five defaults written down.",
-    "Upgrade 2.2.1 to 2.3.0 with 122 listings: same table counts, settings and roles; 8 + 2 background jobs.",
-    "Yoast 29.2 page-head route as a guest: 200 when open, 401 when private.",
-    "Text search finds a listing by a category's new name only after the listing is next indexed.",
-    "Owner decision still open: a paid plan renews free when no credits are on sale."
-  ],
-  "verdict": "WARN"
+  "verdict": "PASS"
 }

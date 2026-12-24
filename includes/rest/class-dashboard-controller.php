@@ -579,11 +579,11 @@ class Dashboard_Controller extends WP_REST_Controller {
 			$data[] = array(
 				'id'            => (int) $claim['id'],
 				'listing_id'    => (int) $claim['listing_id'],
-				'listing_title' => $claim['listing_title'] ?? '',
+				'listing_title' => wb_listora_decode_text( $claim['listing_title'] ?? '' ),
 				'listing_url'   => get_permalink( (int) $claim['listing_id'] ),
 				'status'        => $claim['status'],
-				'proof_text'    => $claim['proof_text'],
-				'admin_notes'   => $claim['admin_notes'] ?? '',
+				'proof_text'    => wb_listora_decode_text( $claim['proof_text'] ),
+				'admin_notes'   => wb_listora_decode_text( $claim['admin_notes'] ?? '' ),
 				'created_at'    => $claim['created_at'],
 				'updated_at'    => $claim['updated_at'],
 			);
@@ -635,7 +635,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$cached     = wp_cache_get( $cache_key, Cache::GROUP_DASHBOARD );
 
 		if ( false !== $cached ) {
-			return new WP_REST_Response( self::with_photos( $cached ), 200 );
+			return new WP_REST_Response( self::review_rows( $cached ), 200 );
 		}
 
 		$written        = Dashboard_Data::list_reviews_written( $user_id, $per_page, $offset, $cursor );
@@ -661,22 +661,27 @@ class Dashboard_Controller extends WP_REST_Controller {
 
 		wp_cache_set( $cache_key, $data, Cache::GROUP_DASHBOARD );
 
-		return new WP_REST_Response( self::with_photos( $data ), 200 );
+		return new WP_REST_Response( self::review_rows( $data ), 200 );
 	}
 
 	/**
-	 * Swap each row's stored photo IDs for the photos this member may see.
+	 * Reviews ready for the API: text as typed, and stored photo IDs swapped for the photos this member may see.
 	 *
-	 * After the cache on purpose: blocking someone or switching review photos off counts at once.
+	 * Photos after the cache on purpose: blocking someone or switching review photos off counts at once.
 	 *
 	 * @param array<string, mixed> $data Reviews answer with raw rows.
 	 * @return array<string, mixed>
 	 */
-	private static function with_photos( array $data ): array {
+	private static function review_rows( array $data ): array {
 		$photos = \WBListora\Core\Reviews_Model::photos( array_merge( $data['written'], $data['received'] ) );
 		foreach ( array( 'written', 'received' ) as $list ) {
 			foreach ( $data[ $list ] as &$row ) {
 				$row['photos'] = $photos[ (int) $row['id'] ] ?? array();
+				foreach ( array( 'title', 'content', 'owner_reply', 'listing_title', 'user_name' ) as $field ) {
+					if ( isset( $row[ $field ] ) ) {
+						$row[ $field ] = wb_listora_decode_text( $row[ $field ] );
+					}
+				}
 			}
 			unset( $row );
 		}
@@ -1020,7 +1025,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 				// Stable per event: the same row keeps its id between requests.
 				'id'         => $row['type'] . '-' . $row['object_id'],
 				'type'       => $row['type'],
-				'message'    => $this->notification_message( $row['type'], $title, (int) $row['rating'] ),
+				'message'    => $this->notification_message( $row['type'], wb_listora_decode_text( $title ), (int) $row['rating'] ),
 				'listing_id' => (int) $row['listing_id'],
 				'date'       => $row['event_at'],
 				'read'       => $row['event_at'] <= $read_at,

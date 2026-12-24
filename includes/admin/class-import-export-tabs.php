@@ -164,6 +164,7 @@ class Import_Export_Tabs {
 					<div
 						id="listora-csv-import-progress"
 						class="listora-import-progress"
+						data-run-id="<?php echo esc_attr( \WBListora\ImportExport\Background_Import::open_file_run() ); ?>"
 						hidden
 					>
 						<p class="listora-import-progress__label">

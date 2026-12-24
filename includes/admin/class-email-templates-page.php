@@ -314,7 +314,7 @@ class Email_Templates_Page {
 				'group'        => __( 'Listings', 'wb-listora' ),
 				'to'           => __( 'Site admin', 'wb-listora' ),
 				'label'        => __( 'New listing submitted', 'wb-listora' ),
-				'desc'         => __( 'Sent to admin when a new listing is submitted for review.', 'wb-listora' ),
+				'desc'         => __( 'Sent to admin when a new listing is submitted for review, or published without one.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'author_name', 'admin_url', 'listing_type', 'status' ),
 			),
 			'listing_pending_admin' => array(

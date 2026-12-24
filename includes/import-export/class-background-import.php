@@ -51,11 +51,60 @@ class Background_Import {
 	const HOOK_FINALIZE = 'wb_listora_bg_import_finalize';
 
 	/**
+	 * Hook that looks after a run: a server that kills the process leaves no exception to catch.
+	 *
+	 * @var string
+	 */
+	const HOOK_WATCH = 'wb_listora_bg_import_watch';
+
+	/**
+	 * Hook that deletes the source file of a failed file import when nobody continued it.
+	 *
+	 * @var string
+	 */
+	const HOOK_EXPIRE = 'wb_listora_bg_import_expire';
+
+	/**
+	 * How long the source file of a failed import is kept, so that it can be continued. It may hold contact details.
+	 *
+	 * @var int
+	 */
+	const KEEP_FAILED = DAY_IN_SECONDS;
+
+	/**
+	 * Put before the file name while an import is failed, so that old ones can be found without their run.
+	 *
+	 * @var string
+	 */
+	const FAILED_PREFIX = 'failed-';
+
+	/**
+	 * Seconds without progress after which a run counts as killed. Longer than the slowest single row.
+	 *
+	 * @var int
+	 */
+	const WATCH_AFTER = 20 * MINUTE_IN_SECONDS;
+
+	/**
+	 * Seconds after which a chunk stops and lets the next job go on: rows with pictures are slow.
+	 *
+	 * @var int
+	 */
+	const CHUNK_SECONDS = 20;
+
+	/**
 	 * Option-name prefix for per-run state. The opaque run_id is appended.
 	 *
 	 * @var string
 	 */
 	const STATE_PREFIX = 'wb_listora_bg_import_';
+
+	/**
+	 * Added to a run's option name for the rows of the chunk at work; see note_rows().
+	 *
+	 * @var string
+	 */
+	const ROWS_SUFFIX = '_rows';
 
 	/**
 	 * Rows processed per chunk for file-based (CSV/JSON) imports.
@@ -104,6 +153,8 @@ class Background_Import {
 	public static function init(): void {
 		add_action( self::HOOK_BATCH, array( __CLASS__, 'run_batch' ), 10, 1 );
 		add_action( self::HOOK_FINALIZE, array( __CLASS__, 'run_finalize' ), 10, 1 );
+		add_action( self::HOOK_WATCH, array( __CLASS__, 'watch' ), 10, 1 );
+		add_action( self::HOOK_EXPIRE, array( __CLASS__, 'expire' ), 10, 1 );
 
 		// Self-register the progress endpoint inside the plugin's REST cycle.
 		add_action( 'wb_listora_rest_api_init', array( __CLASS__, 'register_rest_routes' ) );
@@ -174,6 +225,8 @@ class Background_Import {
 	/**
 	 * Queue a competitor migration (Directorist, GeoDirectory, ...) one source batch per job.
 	 *
+	 * A source has one run: starting it again while it works returns that run, because two at once can copy a listing twice.
+	 *
 	 * @since 1.9.1
 	 *
 	 * @param string $source Migrator source slug (see wb_listora_get_migrators()).
@@ -186,8 +239,16 @@ class Background_Import {
 			return new \WP_Error( 'listora_unknown_migrator', __( 'No migrator is registered for that source.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 
-		$run_id = self::new_run(
+		$run_id = substr( md5( 'migration-' . $source ), 0, 20 );
+		$state  = self::get_state( $run_id );
+		if ( $state && ! in_array( $state['status'], array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			self::watch( $run_id ); // Its jobs are gone when the plugin was deactivated; a working run is left alone.
+			return $run_id;
+		}
+
+		self::new_run(
 			array(
+				'run_id' => $run_id,
 				'kind'   => 'migration',
 				'source' => $source,
 				'cursor' => 0,              // Source offset.
@@ -235,18 +296,52 @@ class Background_Import {
 		}
 
 		return array(
-			'run_id'    => $run_id,
-			'kind'      => (string) ( $state['kind'] ?? '' ),
-			'status'    => (string) ( $state['status'] ?? self::STATUS_QUEUED ),
-			'total'     => $total,
-			'processed' => $processed,
-			'imported'  => (int) ( $state['imported'] ?? 0 ),
-			'skipped'   => (int) ( $state['skipped'] ?? 0 ),
-			'errors'    => (int) ( $state['errors'] ?? 0 ),
-			'percent'   => $percent,
-			'messages'  => array_slice( (array) ( $state['messages'] ?? array() ), -10 ),
-			'done'      => in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true ),
+			'run_id'       => $run_id,
+			'kind'         => (string) ( $state['kind'] ?? '' ),
+			'status'       => (string) ( $state['status'] ?? self::STATUS_QUEUED ),
+			'total'        => $total,
+			'processed'    => $processed,
+			'imported'     => (int) ( $state['imported'] ?? 0 ),
+			'skipped'      => (int) ( $state['skipped'] ?? 0 ),
+			'errors'       => (int) ( $state['errors'] ?? 0 ),
+			'percent'      => $percent,
+			'messages'     => array_slice( (array) ( $state['messages'] ?? array() ), -10 ),
+			'done'         => in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true ),
+			'can_continue' => '' !== self::kept_source( $state ),
+			'left_out'     => array_map( 'intval', (array) ( $state['left_out'] ?? array() ) ),
 		);
+	}
+
+	/**
+	 * The newest file import that is still running or can be continued, so that the import screen finds it after a reload.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @return string Run identifier, or '' when there is none.
+	 */
+	public static function open_file_run(): string {
+		global $wpdb;
+		// shortcut: looks at the 20 newest runs of any kind; raise it if a site starts more than that in a day.
+		$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- there is no core call for options by prefix.
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s AND option_name NOT LIKE %s ORDER BY option_id DESC LIMIT 20",
+				$wpdb->esc_like( self::STATE_PREFIX ) . '%',
+				'%' . $wpdb->esc_like( self::ROWS_SUFFIX )
+			)
+		);
+		foreach ( $names as $name ) {
+			$run_id = substr( $name, strlen( self::STATE_PREFIX ) );
+			$state  = self::get_state( $run_id );
+			if ( null === $state || ! self::is_file_run( $state ) ) {
+				continue;
+			}
+			$over = in_array( $state['status'], array( self::STATUS_DONE, self::STATUS_FAILED ), true );
+			// Nothing for a day: its jobs are gone, for example because the plugin was switched off.
+			if ( '' !== self::kept_source( $state ) || ( ! $over && (int) ( $state['active_at'] ?? 0 ) > time() - DAY_IN_SECONDS ) ) {
+				return $run_id;
+			}
+		}
+		return '';
 	}
 
 	// ─── Action Scheduler handlers ───
@@ -288,7 +383,7 @@ class Background_Import {
 	 * @return void
 	 */
 	private static function run_batch_as_owner( string $run_id ): void {
-		$state  = self::get_state( $run_id );
+		$state = self::get_state( $run_id );
 		if ( null === $state ) {
 			return;
 		}
@@ -299,7 +394,8 @@ class Background_Import {
 			return;
 		}
 
-		$state['status'] = self::STATUS_RUNNING;
+		$state['status']  = self::STATUS_RUNNING;
+		$state['working'] = true;
 		self::put_state( $run_id, $state );
 
 		try {
@@ -314,27 +410,7 @@ class Background_Import {
 			self::append_message( $run_id, $e->getMessage() );
 			self::bump( $run_id, 'errors', 1 );
 
-			$state = self::get_state( $run_id );
-			if ( null !== $state ) {
-				$retries                = (int) ( $state['chunk_retries'] ?? 0 ) + 1;
-				$state['chunk_retries'] = $retries;
-
-				if ( $retries >= self::MAX_CHUNK_RETRIES ) {
-					self::mark_failed( $run_id );
-					self::append_message(
-						$run_id,
-						sprintf(
-							/* translators: %d: number of failed attempts at the same import chunk. */
-							_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', (int) $retries, 'wb-listora' ),
-							$retries
-						)
-					);
-				} else {
-					$state['status'] = self::STATUS_QUEUED;
-					self::put_state( $run_id, $state );
-					self::enqueue_batch( $run_id ); // PENDING-only dedupe permits this self-requeue.
-				}
-			}
+			self::retry( $run_id );
 
 			throw $e; // Re-throw so AS records the failure on this action.
 		}
@@ -349,10 +425,9 @@ class Background_Import {
 
 		// A committed chunk clears the consecutive-failure counter so a long
 		// import with scattered transient errors is not cut short.
-		if ( ! empty( $state['chunk_retries'] ) ) {
-			$state['chunk_retries'] = 0;
-			self::put_state( $run_id, $state );
-		}
+		$state['chunk_retries'] = 0;
+		$state['working']       = false;
+		self::put_state( $run_id, $state );
 
 		if ( $has_more ) {
 			self::enqueue_batch( $run_id );
@@ -364,6 +439,245 @@ class Background_Import {
 		$state['status'] = self::STATUS_FINALIZE;
 		self::put_state( $run_id, $state );
 		self::enqueue_finalize( $run_id );
+	}
+
+	/**
+	 * Try the current chunk again, or mark the run failed after {@see self::MAX_CHUNK_RETRIES} tries without progress.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return void
+	 */
+	private static function retry( string $run_id ): void {
+		$state = self::save_rows( $run_id );
+		if ( null === $state ) {
+			return;
+		}
+
+		$retries                = (int) ( $state['chunk_retries'] ?? 0 ) + 1;
+		$state['chunk_retries'] = $retries;
+		$state['working']       = false;
+		$finalizing             = self::STATUS_FINALIZE === $state['status'];
+		if ( ! $finalizing ) {
+			$state['status'] = self::STATUS_QUEUED;
+		}
+		self::put_state( $run_id, $state );
+
+		if ( $retries >= self::MAX_CHUNK_RETRIES ) {
+			self::mark_failed( $run_id );
+			self::append_message( $run_id, self::gave_up_message( $state, $retries ) );
+		} elseif ( $finalizing ) {
+			self::enqueue_finalize( $run_id );
+		} else {
+			self::enqueue_batch( $run_id ); // PENDING-only dedupe permits a self-requeue.
+		}
+	}
+
+	/**
+	 * Continue a failed file import. The row it gave up at is left out: it would stop there again. No finished row is
+	 * made twice, because the same run goes on.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return true|\WP_Error
+	 */
+	public static function continue_run( string $run_id ) {
+		$run_id = self::sanitize_run_id( $run_id );
+		$result = new \WP_Error( 'listora_import_busy', __( 'The site is busy. Please try again.', 'wb-listora' ), array( 'status' => 503 ) );
+		$option = self::STATE_PREFIX . $run_id;
+		// Two presses at once: the second finds a run that is queued again.
+		\WBListora\Core\Setup::one_at_a_time(
+			static function () use ( $run_id, &$result ) {
+				$result = self::reopen( $run_id );
+			},
+			array( $option, $option . self::ROWS_SUFFIX )
+		);
+		if ( true === $result ) {
+			self::start_queue();
+		}
+		return $result;
+	}
+
+	/**
+	 * Queue a failed file import again; see continue_run().
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return true|\WP_Error
+	 */
+	private static function reopen( string $run_id ) {
+		$state = self::save_rows( $run_id );
+		if ( null === $state ) {
+			return self::run_not_found();
+		}
+		if ( self::STATUS_FAILED !== $state['status'] || ! self::is_file_run( $state ) ) {
+			return new \WP_Error( 'listora_import_not_failed', __( 'Only a file import that failed can be continued.', 'wb-listora' ), array( 'status' => 409 ) );
+		}
+		$source = self::kept_source( $state );
+		if ( '' === $source ) {
+			self::expire( $run_id );
+			return new \WP_Error(
+				'listora_import_file_gone',
+				trim( __( 'This import cannot be continued: its file was deleted. A file is kept for one day after an import fails.', 'wb-listora' ) . ' ' . self::finished_rows_message( (int) $state['cursor'] ) ),
+				array( 'status' => 410 )
+			);
+		}
+
+		$active = dirname( $source ) . '/' . substr( basename( $source ), strlen( self::FAILED_PREFIX ) );
+		if ( ! @rename( $source, $active ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- same folder; a failure is answered below.
+			return new \WP_Error( 'listora_import_file_locked', __( 'The import file could not be opened. Please try again.', 'wb-listora' ), array( 'status' => 500 ) );
+		}
+		$state['source'] = $active;
+
+		$finalizing = ! empty( $state['failed_finalizing'] );
+		$message    = '';
+		$retries    = 0;
+		if ( $finalizing ) {
+			$state['status'] = self::STATUS_FINALIZE;
+		} else {
+			$state['status'] = self::STATUS_QUEUED;
+			if ( (int) ( $state['chunk_retries'] ?? 0 ) < self::MAX_CHUNK_RETRIES ) {
+				$retries = 1; // It did not give up at a row. Note every row from here on, so that the next stop names one.
+			} elseif ( ! empty( $state['unfinished'] ) ) {
+				$state['unfinished'] = null;
+				/* translators: %d: row number. */
+				$message = sprintf( __( 'Row %d was added, but it may be incomplete. Check this listing.', 'wb-listora' ), $state['cursor'] );
+			} else {
+				++$state['cursor'];
+				$state['processed']  = (int) ( $state['processed'] ?? 0 ) + 1;
+				$state['errors']     = (int) ( $state['errors'] ?? 0 ) + 1;
+				$state['left_out'][] = $state['cursor'];
+				/* translators: %d: row number. */
+				$message = sprintf( __( 'Row %d was left out. Add it by hand.', 'wb-listora' ), $state['cursor'] );
+			}
+		}
+		$state['chunk_retries'] = $retries;
+		$state['working']       = false;
+		unset( $state['failed_at'], $state['failed_finalizing'] );
+		self::put_state( $run_id, $state );
+		if ( '' !== $message ) {
+			self::append_message( $run_id, $message );
+		}
+
+		Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
+		$finalizing ? self::enqueue_finalize( $run_id ) : self::enqueue_batch( $run_id );
+		return true;
+	}
+
+	/**
+	 * Delete the source file of a failed import once it was kept for {@see self::KEEP_FAILED}.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return void
+	 */
+	public static function expire( $run_id ): void {
+		$run_id = (string) $run_id;
+		$state  = self::get_state( $run_id );
+		if ( null === $state || self::STATUS_FAILED !== $state['status'] || ! self::is_file_run( $state ) || ! file_exists( (string) $state['source'] ) ) {
+			return;
+		}
+		$left = (int) ( $state['failed_at'] ?? 0 ) + self::KEEP_FAILED - time();
+		if ( $left > 0 ) {
+			Cron_Scheduler::schedule_single( self::HOOK_EXPIRE, array( $run_id ), $left, self::GROUP ); // Continued, and failed again later.
+			return;
+		}
+		wp_delete_file( $state['source'] );
+	}
+
+	/**
+	 * Whether a run reads an uploaded file. A migration's source is a name, not a file.
+	 *
+	 * @param array<string,mixed> $state Run state.
+	 * @return bool
+	 */
+	private static function is_file_run( array $state ): bool {
+		return in_array( $state['kind'] ?? '', array( 'csv', 'json' ), true ) && ! empty( $state['source'] );
+	}
+
+	/**
+	 * The file a failed import can continue with, or '' when it cannot.
+	 *
+	 * @param array<string,mixed> $state Run state.
+	 * @return string
+	 */
+	private static function kept_source( array $state ): string {
+		$kept = self::STATUS_FAILED === ( $state['status'] ?? '' ) && self::is_file_run( $state )
+			&& (int) ( $state['failed_at'] ?? 0 ) > time() - self::KEEP_FAILED && file_exists( $state['source'] );
+		return $kept ? (string) $state['source'] : '';
+	}
+
+	/**
+	 * How to import the rest of a file again without doubles.
+	 *
+	 * @param int $done Finished rows.
+	 * @return string Empty when no row is finished.
+	 */
+	private static function finished_rows_message( int $done ): string {
+		return $done < 1 ? '' : sprintf(
+			/* translators: %d: number of rows. */
+			_n( 'The first %d row is done: remove it from the file before you import the rest, or it is added again.', 'The first %d rows are done: remove them from the file before you import the rest, or they are added again.', $done, 'wb-listora' ),
+			$done
+		);
+	}
+
+	/**
+	 * Why a run gave up. For a file: the row it stopped at, and what Continue does.
+	 *
+	 * @param array<string,mixed> $state   Run state.
+	 * @param int                 $retries Tries without progress.
+	 * @return string
+	 */
+	private static function gave_up_message( array $state, int $retries ): string {
+		if ( self::STATUS_FINALIZE === $state['status'] || ! in_array( $state['kind'], array( 'csv', 'json' ), true ) ) {
+			return sprintf(
+				/* translators: %d: number of failed attempts at the same import chunk. */
+				_n( 'Import failed after %d attempt at the same chunk.', 'Import failed after %d attempts at the same chunk.', $retries, 'wb-listora' ),
+				$retries
+			);
+		}
+
+		$done = (int) $state['cursor'];
+		if ( ! empty( $state['unfinished'] ) ) { // Its listing exists, its pictures stopped the import.
+			/* translators: %d: row number. */
+			return sprintf( __( 'The import stopped several times at row %d. The first listing in the file is row 1. Continue goes on with the next row. The file is kept for one day.', 'wb-listora' ), $done );
+		}
+		/* translators: %d: row number. */
+		return sprintf( __( 'The import stopped several times at row %d. The first listing in the file is row 1. Continue leaves this row out and goes on with the next one. The file is kept for one day.', 'wb-listora' ), $done + 1 );
+	}
+
+	/**
+	 * Continue a run whose process was killed (memory, time limit, a restart). Runs until the run is over.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return void
+	 */
+	public static function watch( $run_id ): void {
+		$run_id = (string) $run_id;
+		$state  = self::get_state( $run_id );
+		if ( null === $state || in_array( $state['status'] ?? '', array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			return;
+		}
+
+		$rows   = get_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		$active = max( (int) ( $state['active_at'] ?? 0 ), (int) ( is_array( $rows ) ? $rows['active_at'] : 0 ) );
+		if ( $active <= time() - self::WATCH_AFTER ) {
+			if ( ! empty( $state['working'] ) ) {
+				self::append_message( $run_id, __( 'The import was interrupted and continues where it stopped.', 'wb-listora' ) );
+				self::retry( $run_id );
+			} elseif ( self::STATUS_FINALIZE === $state['status'] ) {
+				self::enqueue_finalize( $run_id ); // Nothing was cut off; only a lost job is queued again.
+			} else {
+				self::enqueue_batch( $run_id );
+			}
+		}
+
+		$state = self::get_state( $run_id );
+		if ( self::STATUS_FAILED !== ( $state['status'] ?? '' ) ) {
+			Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
+		}
 	}
 
 	/**
@@ -379,6 +693,12 @@ class Background_Import {
 		if ( null === $state ) {
 			return;
 		}
+
+		if ( in_array( $state['status'] ?? '', array( self::STATUS_FAILED, self::STATUS_DONE ), true ) ) {
+			return;
+		}
+		$state['working'] = true;
+		self::put_state( $run_id, $state );
 
 		$post_ids = array_values( array_unique( array_map( 'intval', (array) ( $state['created'] ?? array() ) ) ) );
 
@@ -398,6 +718,7 @@ class Background_Import {
 		}
 
 		$state['status']      = self::STATUS_DONE;
+		$state['working']     = false;
 		$state['finished_at'] = time();
 		self::put_state( $run_id, $state );
 	}
@@ -456,13 +777,16 @@ class Background_Import {
 	/**
 	 * Process one chunk of rows from a CSV/JSON source. Each row is
 	 * fingerprinted and skipped if its hash is already mapped for this run,
-	 * so a retried chunk never double-creates listings.
+	 * so a retried chunk never double-creates listings. Each new listing is
+	 * recorded before its pictures load, so a killed process continues at the
+	 * next row.
 	 *
 	 * @param string              $run_id Run identifier.
 	 * @param array<string,mixed> $state  Current run state.
 	 * @return bool True if more rows remain after this chunk.
 	 */
 	private static function process_file_chunk( string $run_id, array $state ): bool {
+		$state  = self::save_rows( $run_id ) ?? $state; // What a killed process left.
 		$kind   = (string) ( $state['kind'] ?? 'csv' );
 		$source = (string) ( $state['source'] ?? '' );
 		$offset = (int) ( $state['cursor'] ?? 0 );
@@ -474,35 +798,60 @@ class Background_Import {
 			return false;
 		}
 
+		$type_slug = (string) ( $state['type_slug'] ?? '' );
+		$mapping   = (array) ( $state['mapping'] ?? array() );
+		$until     = time() + self::CHUNK_SECONDS;
+
+		// The listing the last process was cut off at. Cut off a second time: go on without its pictures.
+		if ( ! empty( $state['unfinished'] ) ) {
+			$cut_off             = $state['unfinished'];
+			$data                = empty( $cut_off['again'] ) ? $cut_off['data'] : array( 'title' => $cut_off['data']['title'] );
+			$state['unfinished'] = array( 'again' => true ) + $cut_off;
+			self::put_state( $run_id, $state );
+			self::finish_listing( $run_id, (int) $cut_off['id'], $data, $type_slug );
+			$state               = self::get_state( $run_id ) ?? $state;
+			$state['unfinished'] = null;
+			self::put_state( $run_id, $state );
+		}
+
 		$rows = self::read_rows( $kind, $source, $offset, $limit );
 		if ( empty( $rows ) ) {
 			return false;
 		}
 
-		$type_slug = (string) ( $state['type_slug'] ?? '' );
-		$mapping   = (array) ( $state['mapping'] ?? array() );
-		$seen      = (array) ( $state['seen'] ?? array() ); // hash => post_id.
-		$created   = (array) ( $state['created'] ?? array() );
-
-		$imported = 0;
-		$skipped  = 0;
-		$errors   = 0;
+		$seen = (array) ( $state['seen'] ?? array() ); // hash => post_id.
+		$done = array(
+			'cursor'     => $offset,
+			'imported'   => 0,
+			'skipped'    => 0,
+			'errors'     => 0,
+			'seen'       => array(),
+			'unfinished' => null,
+		);
 
 		foreach ( $rows as $row ) {
+			if ( time() >= $until ) {
+				break;
+			}
+			if ( ! empty( $state['chunk_retries'] ) ) {
+				self::note_rows( $run_id, $done ); // A process died here: note skipped rows as well, so that the next stop is at an exact row.
+			}
+			++$done['cursor'];
+
 			$data = ( 'csv' === $kind )
 				? self::map_csv_row( $row, $mapping )
 				: self::map_json_row( $row );
 
 			if ( empty( $data['title'] ) ) {
-				++$skipped;
+				++$done['skipped'];
 				continue;
 			}
 
 			$hash = self::row_hash( $kind, $type_slug, $data );
 
 			// Idempotency: a hash already created this run is a retry — skip.
-			if ( isset( $seen[ $hash ] ) ) {
-				++$skipped;
+			if ( isset( $seen[ $hash ] ) || isset( $done['seen'][ $hash ] ) ) {
+				++$done['skipped'];
 				continue;
 			}
 
@@ -513,38 +862,55 @@ class Background_Import {
 				$post_id = new \WP_Error( 'listora_import_row_failed', $data['title'] . ': ' . $e->getMessage() );
 			}
 			if ( is_wp_error( $post_id ) ) {
-				++$errors;
+				++$done['errors'];
 				self::append_message( $run_id, $post_id->get_error_message() );
 				continue;
 			}
 
-			$seen[ $hash ] = (int) $post_id;
-			$created[]     = (int) $post_id;
-			++$imported;
+			$done['seen'][ $hash ] = $post_id;
+			++$done['imported'];
+			$done['unfinished'] = array(
+				'id'   => $post_id,
+				'data' => $data,
+			);
+			self::note_rows( $run_id, $done );
 
-			$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( (int) $post_id, $data['gallery'] );
-			if ( $failed ) {
-				self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
-			}
-			$missing = wb_listora_import_hold_incomplete( (int) $post_id, (string) $type_slug );
-			if ( $missing ) {
-				self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
+			self::finish_listing( $run_id, $post_id, $data, $type_slug );
+			$done['unfinished'] = null;
+			self::note_rows( $run_id, $done );
+		}
+
+		self::note_rows( $run_id, $done );
+		self::save_rows( $run_id );
+
+		return $done['cursor'] < $offset + count( $rows ) || count( $rows ) >= $limit;
+	}
+
+	/**
+	 * The slow part of a row: its pictures, then the check for missing required fields.
+	 *
+	 * @param string              $run_id    Run identifier.
+	 * @param int                 $post_id   The new listing.
+	 * @param array<string,mixed> $data      Mapped row data.
+	 * @param string              $type_slug Listing type slug.
+	 * @return void
+	 */
+	private static function finish_listing( string $run_id, int $post_id, array $data, string $type_slug ): void {
+		if ( ! empty( $data['image_url'] ) && ! has_post_thumbnail( $post_id ) ) {
+			$image_id = wb_listora_sideload_listing_image( (string) $data['image_url'], $post_id );
+			if ( $image_id && ! is_wp_error( $image_id ) ) {
+				set_post_thumbnail( $post_id, $image_id );
 			}
 		}
 
-		// Persist the advanced cursor + idempotency map BEFORE returning so a
-		// crash after this point resumes from the next chunk, not this one.
-		$state              = self::get_state( $run_id ) ?? $state;
-		$state['cursor']    = $offset + count( $rows );
-		$state['processed'] = (int) ( $state['processed'] ?? 0 ) + count( $rows );
-		$state['imported']  = (int) ( $state['imported'] ?? 0 ) + $imported;
-		$state['skipped']   = (int) ( $state['skipped'] ?? 0 ) + $skipped;
-		$state['errors']    = (int) ( $state['errors'] ?? 0 ) + $errors;
-		$state['seen']      = $seen;
-		$state['created']   = $created;
-		self::put_state( $run_id, $state );
-
-		return count( $rows ) >= $limit;
+		$failed = empty( $data['gallery'] ) ? array() : wb_listora_import_gallery( $post_id, $data['gallery'] );
+		if ( $failed ) {
+			self::append_message( $run_id, wb_listora_import_gallery_message( (string) $data['title'], $failed ) );
+		}
+		$missing = wb_listora_import_hold_incomplete( $post_id, $type_slug );
+		if ( $missing ) {
+			self::append_message( $run_id, wb_listora_import_incomplete_message( (string) $data['title'], $missing ) );
+		}
 	}
 
 	/**
@@ -795,9 +1161,8 @@ class Background_Import {
 	}
 
 	/**
-	 * Create a listing from mapped data. Delegates to the same logic the
-	 * synchronous importers use (term resolution, meta, image sideload),
-	 * reusing the 1.1.0 image dedupe/timeout work rather than duplicating it.
+	 * Create a listing from mapped data, with the term and meta helpers the
+	 * synchronous importers use. Its pictures follow in finish_listing().
 	 *
 	 * @param array<string,mixed> $data      Mapped listing data.
 	 * @param string              $type_slug Listing type slug.
@@ -839,13 +1204,6 @@ class Background_Import {
 			}
 		}
 
-		if ( ! empty( $data['image_url'] ) ) {
-			$image_id = wb_listora_sideload_listing_image( (string) $data['image_url'], (int) $post_id );
-			if ( $image_id && ! is_wp_error( $image_id ) ) {
-				set_post_thumbnail( $post_id, $image_id );
-			}
-		}
-
 		return (int) $post_id;
 	}
 
@@ -853,13 +1211,21 @@ class Background_Import {
 	// ─── REST progress endpoint ───
 
 	/**
-	 * Register the read-only progress route. Self-registered on the plugin's
+	 * Register the progress route: GET reads a run, POST continues a failed one. Self-registered on the plugin's
 	 * `wb_listora_rest_api_init` hook so the route lives inside the import
 	 * subsystem rather than the shared controller list.
 	 *
 	 * @return void
 	 */
 	public static function register_rest_routes(): void {
+		$run_id_arg = array(
+			'run_id' => array(
+				'type'              => 'string',
+				'required'          => true,
+				'sanitize_callback' => array( __CLASS__, 'sanitize_run_id' ),
+				'description'       => __( 'Background import run identifier.', 'wb-listora' ),
+			),
+		);
 		register_rest_route(
 			WB_LISTORA_REST_NAMESPACE,
 			'/import/progress/(?P<run_id>[A-Za-z0-9]+)',
@@ -868,14 +1234,13 @@ class Background_Import {
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( __CLASS__, 'rest_progress' ),
 					'permission_callback' => array( __CLASS__, 'progress_permissions' ),
-					'args'                => array(
-						'run_id' => array(
-							'type'              => 'string',
-							'required'          => true,
-							'sanitize_callback' => array( __CLASS__, 'sanitize_run_id' ),
-							'description'       => __( 'Background import run identifier.', 'wb-listora' ),
-						),
-					),
+					'args'                => $run_id_arg,
+				),
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'rest_continue' ),
+					'permission_callback' => array( __CLASS__, 'progress_permissions' ),
+					'args'                => $run_id_arg,
 				),
 			)
 		);
@@ -1021,14 +1386,36 @@ class Background_Import {
 		$progress = self::get_progress( $run_id );
 
 		if ( null === $progress ) {
-			return new \WP_Error(
-				'listora_import_run_not_found',
-				__( 'Import run not found. It may have completed and been cleaned up.', 'wb-listora' ),
-				array( 'status' => 404 )
-			);
+			return self::run_not_found();
 		}
 
 		return new \WP_REST_Response( $progress, 200 );
+	}
+
+	/**
+	 * REST handler: continue a failed file import. Answers with the progress of the run, like the poll.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param \WP_REST_Request $request Request object.
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public static function rest_continue( $request ) {
+		$result = self::continue_run( (string) $request->get_param( 'run_id' ) );
+		return is_wp_error( $result ) ? $result : self::rest_progress( $request );
+	}
+
+	/**
+	 * The answer for an unknown run.
+	 *
+	 * @return \WP_Error
+	 */
+	private static function run_not_found(): \WP_Error {
+		return new \WP_Error(
+			'listora_import_run_not_found',
+			__( 'Import run not found. It may have completed and been cleaned up.', 'wb-listora' ),
+			array( 'status' => 404 )
+		);
 	}
 
 	/**
@@ -1065,7 +1452,7 @@ class Background_Import {
 	 * @return string The run_id.
 	 */
 	private static function new_run( array $seed ): string {
-		$run_id = self::generate_run_id();
+		$run_id = $seed['run_id'] ?? self::generate_run_id();
 
 		$state = wp_parse_args(
 			$seed,
@@ -1102,6 +1489,8 @@ class Background_Import {
 			return $run_id;
 		}
 
+		Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
+
 		$total     = (int) ( $state['total'] ?? 0 );
 		$use_async = Cron_Scheduler::has_action_scheduler() && $total > self::SYNC_THRESHOLD;
 
@@ -1116,12 +1505,24 @@ class Background_Import {
 
 		if ( $use_async ) {
 			self::enqueue_batch( $run_id );
+			self::start_queue();
 			return $run_id;
 		}
 
 		// Synchronous fallback — drain the run inline, then finalize.
 		self::run_synchronously( $run_id );
 		return $run_id;
+	}
+
+	/**
+	 * Let the queue start now, not at the next cron run.
+	 *
+	 * @return void
+	 */
+	private static function start_queue(): void {
+		if ( class_exists( 'ActionScheduler_AsyncRequest_QueueRunner' ) && class_exists( 'ActionScheduler' ) ) {
+			( new \ActionScheduler_AsyncRequest_QueueRunner( \ActionScheduler::store() ) )->maybe_dispatch();
+		}
 	}
 
 	/**
@@ -1137,7 +1538,8 @@ class Background_Import {
 			if ( null === $state ) {
 				return;
 			}
-			$state['status'] = self::STATUS_RUNNING;
+			$state['status']  = self::STATUS_RUNNING;
+			$state['working'] = true;
 			self::put_state( $run_id, $state );
 
 			try {
@@ -1213,7 +1615,50 @@ class Background_Import {
 		if ( '' === $run_id ) {
 			return;
 		}
+		$state['active_at'] = time();
 		update_option( self::STATE_PREFIX . $run_id, $state, false );
+	}
+
+	/**
+	 * Note the rows done in this chunk. Apart from the run state, which holds every row of
+	 * the import and is too big to write once per row.
+	 *
+	 * @param string              $run_id Run identifier.
+	 * @param array<string,mixed> $done   Position, counters and new listings of this chunk.
+	 * @return void
+	 */
+	private static function note_rows( string $run_id, array $done ): void {
+		update_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX, $done + array( 'active_at' => time() ), false );
+	}
+
+	/**
+	 * Move the noted rows into the run state. Safe to repeat: rows already in it are not counted twice.
+	 *
+	 * @param string $run_id Run identifier.
+	 * @return array<string,mixed>|null The run state.
+	 */
+	private static function save_rows( string $run_id ): ?array {
+		$state = self::get_state( $run_id );
+		$done  = get_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		if ( null === $state || ! is_array( $done ) ) {
+			return $state;
+		}
+
+		$rows = $done['cursor'] - (int) ( $state['cursor'] ?? 0 );
+		if ( $rows > 0 ) {
+			$state['cursor']        = $done['cursor'];
+			$state['processed']     = (int) ( $state['processed'] ?? 0 ) + $rows;
+			$state['seen']          = (array) ( $state['seen'] ?? array() ) + $done['seen'];
+			$state['created']       = array_merge( (array) ( $state['created'] ?? array() ), array_values( $done['seen'] ) );
+			$state['unfinished']    = $done['unfinished'];
+			$state['chunk_retries'] = 0;
+			foreach ( array( 'imported', 'skipped', 'errors' ) as $counter ) {
+				$state[ $counter ] = (int) ( $state[ $counter ] ?? 0 ) + $done[ $counter ];
+			}
+			self::put_state( $run_id, $state );
+		}
+		delete_option( self::STATE_PREFIX . $run_id . self::ROWS_SUFFIX );
+		return $state;
 	}
 
 	/**
@@ -1252,7 +1697,7 @@ class Background_Import {
 	}
 
 	/**
-	 * Mark a run failed.
+	 * Mark a run failed. The file of a file import is kept for {@see self::KEEP_FAILED}, see continue_run().
 	 *
 	 * @param string $run_id Run identifier.
 	 * @return void
@@ -1262,12 +1707,23 @@ class Background_Import {
 		if ( null === $state ) {
 			return;
 		}
-		$state['status'] = self::STATUS_FAILED;
-		self::put_state( $run_id, $state );
+		$state['failed_finalizing'] = self::STATUS_FINALIZE === $state['status'];
+		$state['status']            = self::STATUS_FAILED;
+		$state['failed_at']         = time();
 
-		// A failed run never resumes, and the file may hold contact details. A migration's source is a name, not a file.
-		if ( ! empty( $state['source'] ) && file_exists( $state['source'] ) ) {
-			wp_delete_file( $state['source'] );
+		$keep = self::is_file_run( $state ) && file_exists( $state['source'] );
+		if ( $keep ) {
+			$kept = dirname( $state['source'] ) . '/' . self::FAILED_PREFIX . basename( $state['source'] );
+			$keep = @rename( $state['source'], $kept ) && touch( $kept ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions -- same folder; the time is what the next import goes by.
+			if ( $keep ) {
+				$state['source'] = $kept;
+			} else {
+				wp_delete_file( $state['source'] ); // Never leave a file nobody would find again.
+			}
+		}
+		self::put_state( $run_id, $state );
+		if ( $keep ) {
+			Cron_Scheduler::schedule_single( self::HOOK_EXPIRE, array( $run_id ), self::KEEP_FAILED, self::GROUP );
 		}
 	}
 
@@ -1348,6 +1804,14 @@ class Background_Import {
 				__( 'Could not create the import staging directory.', 'wb-listora' ),
 				array( 'status' => 500 )
 			);
+		}
+
+		\WBListora\Core\Claim_Proofs::protect( $dir ); // The files can hold contact details.
+		// Deactivating the plugin removes the job that deletes the file of a failed import.
+		foreach ( glob( trailingslashit( $dir ) . self::FAILED_PREFIX . '*' ) ?: array() as $old ) {
+			if ( filemtime( $old ) <= time() - self::KEEP_FAILED ) {
+				wp_delete_file( $old );
+			}
 		}
 
 		$ext  = ( 'json' === $kind ) ? 'jsonl' : 'csv';

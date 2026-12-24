@@ -142,7 +142,7 @@ class Leads_Controller extends WP_REST_Controller {
 			$args['owner_id'] = get_current_user_id();
 		}
 		$result   = Leads::query( $args );
-		$response = rest_ensure_response( $result['rows'] );
+		$response = rest_ensure_response( array_map( array( __CLASS__, 'plain' ), $result['rows'] ) );
 		$response->header( 'X-WP-Total', (string) $result['total'] );
 		$response->header( 'X-WP-TotalPages', (string) (int) ceil( $result['total'] / max( 1, $per_page ) ) );
 		return $response;
@@ -155,7 +155,7 @@ class Leads_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response
 	 */
 	public function get_item( $request ) {
-		return rest_ensure_response( Leads::get( (int) $request['id'] ) );
+		return rest_ensure_response( self::plain( (array) Leads::get( (int) $request['id'] ) ) );
 	}
 
 	/**
@@ -170,7 +170,7 @@ class Leads_Controller extends WP_REST_Controller {
 		return rest_ensure_response(
 			array(
 				'deleted'  => true,
-				'previous' => $lead,
+				'previous' => self::plain( (array) $lead ),
 			)
 		);
 	}
@@ -183,7 +183,20 @@ class Leads_Controller extends WP_REST_Controller {
 	 */
 	public function reply( $request ) {
 		$lead = Leads::reply( (int) $request['id'], (string) $request->get_param( 'reply' ), get_current_user_id() );
-		return is_wp_error( $lead ) ? $lead : rest_ensure_response( $lead );
+		return is_wp_error( $lead ) ? $lead : rest_ensure_response( self::plain( $lead ) );
+	}
+
+	/**
+	 * A lead with its texts as the visitor typed them: apps print them as they are.
+	 *
+	 * @param array<string, mixed> $lead Lead (Leads::get()).
+	 * @return array<string, mixed>
+	 */
+	private static function plain( array $lead ): array {
+		foreach ( array( 'name', 'phone', 'message', 'reply' ) as $key ) {
+			$lead[ $key ] = wb_listora_decode_text( $lead[ $key ] ?? '' );
+		}
+		return $lead;
 	}
 
 	/**

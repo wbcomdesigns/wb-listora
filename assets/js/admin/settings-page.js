@@ -454,6 +454,31 @@
 	   7. Migration — Import / Export tab
 	   Was: inline <script> at class-settings-page.php:2466
 	   ──────────────────────────────────────────────────────────────────── */
+	/**
+	 * Ask how far a migration is until it is over. A lost answer is asked again, because the copying goes on without this page.
+	 */
+	function followMigration( run, show ) {
+		if ( run.done || ! run.run_id ) {
+			return Promise.resolve( run );
+		}
+		show( run );
+		return new Promise( function ( resolve ) { setTimeout( resolve, 2500 ); } )
+			.then( function () {
+				var formData = new FormData();
+				formData.append( 'action', 'listora_run_migration' );
+				formData.append( '_nonce', settings.migrationNonce || '' );
+				formData.append( 'run_id', run.run_id );
+				return abortableFetch( settings.ajaxUrl || window.ajaxurl, { method: 'POST', body: formData }, 60000 );
+			} )
+			.then( function ( response ) {
+				if ( response.status >= 400 && response.status < 500 ) {
+					throw new Error( t( 'migRequestFailed', 'Request failed.' ) );
+				}
+				return response.json().then( function ( answer ) { return answer.data; } ).catch( function () { return run; } );
+			}, function () { return run; } )
+			.then( function ( next ) { return followMigration( next, show ); } );
+	}
+
 	function initMigration() {
 		var buttons = document.querySelectorAll( '.listora-migration-start' );
 		if ( ! buttons.length ) {
@@ -481,6 +506,7 @@
 					fill.style.setProperty( '--listora-migration-progress', '0%' );
 				}
 				if ( stats ) { stats.textContent = t( 'migStarting', 'Starting...' ); }
+				if ( pctEl ) { pctEl.textContent = '0%'; }
 
 				btn.textContent = t( 'migMigrating', 'Migrating...' );
 				btn.classList.add( 'listora-btn--migrating' );
@@ -493,6 +519,20 @@
 
 				abortableFetch( settings.ajaxUrl || window.ajaxurl, { method: 'POST', body: formData }, 60000 )
 					.then( function ( response ) { return response.json(); } )
+					.then( function ( data ) {
+						if ( ! data.success ) {
+							return data;
+						}
+						return followMigration( data.data, function ( run ) {
+							if ( fill ) { fill.style.setProperty( '--listora-migration-progress', run.percent + '%' ); }
+							if ( pctEl ) { pctEl.textContent = run.percent + '%'; }
+							if ( stats ) { stats.textContent = run.processed + ' / ' + run.total; }
+						} ).then( function ( run ) {
+							return 'failed' === run.status
+								? { success: false, data: { message: run.messages[ run.messages.length - 1 ] } }
+								: { success: true, data: run };
+						} );
+					} )
 					.then( function ( data ) {
 						if ( data.success ) {
 							var res = data.data;

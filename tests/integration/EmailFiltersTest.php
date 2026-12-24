@@ -314,7 +314,7 @@ class EmailFiltersTest extends WP_UnitTestCase {
 	 * Every variable a Free email template documents is offered in the editor legend.
 	 */
 	public function test_legend_lists_every_template_variable() {
-		$shell = array( 'colors', 'variant', 'is_marketing', 'logo_url', 'footer_text', 'unsubscribe_url', 'site_name', 'site_url' );
+		$shell = array( 'colors', 'variant', 'is_marketing', 'logo_url', 'footer_text', 'unsubscribe_url', 'site_name', 'site_url', 'was_reviewed' ); // The last one only picks the wording.
 		foreach ( \WBListora\Admin\Email_Templates_Page::get_event_map() as $event => $config ) {
 			$file = WB_LISTORA_PLUGIN_DIR . 'templates/emails/' . str_replace( '_', '-', $event ) . '.php';
 			if ( ! file_exists( $file ) ) {

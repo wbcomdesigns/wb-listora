@@ -24,6 +24,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$is_live = 'publish' === $status;
+
 $header_title = sprintf(
 	/* translators: %s: site name */
 	__( 'New listing on %s', 'wb-listora' ),
@@ -40,8 +42,11 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 		<p style="margin:0 0 1.5rem;font-size:0.95rem;color:<?php echo esc_attr( $colors['text_muted'] ); ?>;line-height:1.6;">
 			<?php
 			printf(
-				/* translators: 1: listing title, 2: author name */
-				esc_html__( 'A new listing "%1$s" has been submitted by %2$s and is awaiting your review.', 'wb-listora' ),
+				$is_live
+					/* translators: 1: listing title, 2: author name */
+					? esc_html__( 'A new listing "%1$s" by %2$s has been published.', 'wb-listora' )
+					/* translators: 1: listing title, 2: author name */
+					: esc_html__( 'A new listing "%1$s" has been submitted by %2$s and is awaiting your review.', 'wb-listora' ),
 				'<strong>' . esc_html( $listing_title ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				esc_html( $author_name )
 			);
@@ -62,9 +67,9 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 			</tr>
 		</table>
 		<p style="margin:0;">
-			<a href="<?php echo esc_url( $admin_url ); ?>"
+			<a href="<?php echo esc_url( $is_live ? $listing_url : $admin_url ); ?>"
 				style="display:inline-block;padding:0.7rem 1.5rem;background:<?php echo esc_attr( $colors['primary'] ); ?>;color:<?php echo esc_attr( $colors['white'] ); ?>;text-decoration:none;border-radius:4px;font-weight:600;font-size:0.9rem;">
-				<?php esc_html_e( 'Review Listing', 'wb-listora' ); ?>
+				<?php $is_live ? esc_html_e( 'View Listing', 'wb-listora' ) : esc_html_e( 'Review Listing', 'wb-listora' ); ?>
 			</a>
 		</p>
 	</td>

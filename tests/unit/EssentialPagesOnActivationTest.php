@@ -91,4 +91,39 @@ class EssentialPagesOnActivationTest extends WP_UnitTestCase {
 
 		$this->assertSame( $first, Page_Registry::get_id( 'dashboard' ), 'A second run must adopt the same page, not create another.' );
 	}
+
+	private function count_pages(): int {
+		global $wpdb;
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'page'" );
+	}
+
+	public function test_a_page_another_request_just_made_is_used_not_made_again(): void {
+		global $wpdb;
+		$this->forget_created_pages();
+		$this->assertSame( 0, Page_Registry::get_id( 'dashboard' ) ); // This request now remembers that there is none.
+		$other = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$wpdb->insert( $wpdb->options, array( 'option_name' => 'wb_listora_dashboard_page_id', 'option_value' => $other ) ); // Past the cache, as another request does.
+		$before = $this->count_pages();
+
+		$this->assertSame( $other, Page_Registry::ensure( 'dashboard' ) );
+		$this->assertSame( $before, $this->count_pages() );
+	}
+
+	public function test_a_request_that_cannot_get_the_lock_creates_nothing_and_leaves_the_work(): void {
+		global $wpdb;
+		$this->forget_created_pages();
+		$before = $this->count_pages();
+		$other  = new \wpdb( DB_USER, DB_PASSWORD, DB_NAME, DB_HOST );
+		$other->query( "DO GET_LOCK( 'wb_listora_" . md5( $wpdb->dbname . $wpdb->prefix ) . "', 0 )" );
+
+		Activator::ensure_essential_pages();
+
+		$this->assertSame( $before, $this->count_pages() );
+		$this->assertNotEmpty( get_option( Activator::PAGES_PENDING_OPTION ) );
+
+		$other->close(); // As when that request dies.
+		\WBListora\Plugin::instance()->maybe_ensure_pending_pages();
+		$this->assertSame( $before + 3, $this->count_pages() );
+		$this->assertFalse( get_option( Activator::PAGES_PENDING_OPTION ) );
+	}
 }

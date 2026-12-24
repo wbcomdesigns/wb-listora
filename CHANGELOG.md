@@ -2,15 +2,30 @@
 
 All notable changes to WB Listora will be documented in this file.
 
-## [2.3.0] - 2026-12-23
+## [2.3.0] - 2026-12-24
 
+- New      - A CSV import that failed can be continued for one day. Only the row it stopped at is left out.
 - New      - Administrators and their AI tools can set up a directory: read the setup state, run the setup, change any listed setting, and add or remove demo content.
+- Improve  - The import page shows an import that is still running, or can be continued, when you come back to it.
+- Improve  - A migration runs in the background, so you can close the page.
+- Improve  - An import that gives up names the row it stopped at.
+- Improve  - Adding demo content says when it stopped with an error, instead of ending with fewer listings.
+- Improve  - AI tools export a large directory page by page without loading all of it.
 - Improve  - An administrator's AI tools can do what the admin screens do, such as reading messages, replying to visitors and managing webhooks. What sends something needs confirm: true; secrets and private receipt links stay hidden.
 - Improve  - More admin work for AI tools: import, export and migrate listings, change an owner, restore a listing, send a renewal reminder, resend an email, and edit email texts, categories, tags, locations and features.
 - Improve  - A list asked for by an AI tool answers with 10 rows, or up to 100 when asked, and a link to the admin screen with the rest. The REST API answers as before.
 - Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 - Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
 - Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text, titles included, shows as it was typed.
+- Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
+- Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
+- Fix      - An export in pages no longer repeats or skips listings that have the same date.
+- Fix      - A migration that was interrupted by deactivating the plugin continues when it is started again.
+- Fix      - Starting a migration starts it once. Before, one click sent two requests.
+- Fix      - A new site gets one Directory, Add Listing and My Dashboard page, and its default types and categories once.
+- Fix      - The email about a new listing says it is published when nothing waits for review.
+- Fix      - On a phone, the CSV import shows the column names of the file.
+- Fix      - The API gives reviews in the dashboard and other member text as typed.
 - Fix      - Removing demo content gives each listing type its own features and categories back.
 - Fix      - Listora blocks look the same in the block editor as on the site.
 - Fix      - A new category, tag, location or feature address saved over the API or by import works at once.
@@ -28,7 +43,10 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
 - Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
 - Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
+- Security - Uploaded import files are better protected on the server.
 - Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
+- Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.
+- Dev      - POST on /import/progress/{run_id} continues a failed background import: CSV, or JSON started with wb_listora_queue_file_import().
 - Dev      - New REST routes under /manage (settings, setup, demo, describe) and the filters wb_listora_settings_registry, wb_listora_setup_fixes and wb_listora_describe.
 - Dev      - New REST routes under /manage for listings, terms, email texts, pages, menus, import and migration. Administrators only.
 - Dev      - Cursor pages of the /listings API follow the same filters and total as normal pages.

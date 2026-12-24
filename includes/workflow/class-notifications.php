@@ -338,6 +338,8 @@ class Notifications {
 				// /dashboard/ slug that may be a different plugin's page or 404.
 				// Matches the claim/expired emails in this class.
 				'dashboard_url' => wb_listora_get_dashboard_url( 'listings' ),
+				// A draft, a paid listing or a renewed one went live without anybody approving it.
+				'was_reviewed'  => in_array( $old_status, array( 'pending', 'listora_rejected' ), true ),
 			)
 		);
 	}
@@ -1942,10 +1944,16 @@ class Notifications {
 				str_replace( array( "\r", "\n" ), '', (string) ( $vars['sender_name'] ?? '' ) ),
 				$title
 			),
-			/* translators: %s: listing title */
-			'listing_submitted'     => sprintf( __( 'New listing submitted: %s', 'wb-listora' ), $title ),
-			/* translators: %s: listing title */
-			'listing_approved'      => sprintf( __( 'Your listing has been approved: %s', 'wb-listora' ), $title ),
+			'listing_submitted'     => 'publish' === ( $vars['status'] ?? '' )
+				/* translators: %s: listing title */
+				? sprintf( __( 'New listing published: %s', 'wb-listora' ), $title )
+				/* translators: %s: listing title */
+				: sprintf( __( 'New listing submitted: %s', 'wb-listora' ), $title ),
+			'listing_approved'      => ( $vars['was_reviewed'] ?? true )
+				/* translators: %s: listing title */
+				? sprintf( __( 'Your listing has been approved: %s', 'wb-listora' ), $title )
+				/* translators: %s: listing title */
+				: sprintf( __( 'Your listing is live: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
 			'listing_rejected'      => sprintf( __( 'Your listing needs changes: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
