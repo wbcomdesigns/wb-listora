@@ -1389,6 +1389,27 @@ function wb_listora_listing_location_text( $address ): string {
 
 
 /**
+ * The place line of a card: city and state, else the listing's first location term.
+ *
+ * A place in an address this reader may not see stays hidden: its location term would name it.
+ *
+ * @since 2.3.1
+ *
+ * @param int   $listing_id Listing post ID.
+ * @param mixed $address    The address this reader may see.
+ * @return string Empty when the listing has neither.
+ */
+function wb_listora_listing_place( int $listing_id, $address ): string {
+	$text = wb_listora_listing_location_text( $address );
+	if ( '' !== $text || '' !== wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) ) ) {
+		return $text;
+	}
+	$terms = get_the_terms( $listing_id, 'listora_listing_location' );
+	return is_array( $terms ) ? wb_listora_decode_text( $terms[0]->name ) : '';
+}
+
+
+/**
  * The card layout a grid draws its cards in: horizontal in list view, else the block's own layout.
  *
  * The one rule, used by the grid template and carried in each grid's context so Load More and
@@ -1468,7 +1489,7 @@ if ( ! function_exists( 'wb_listora_prepare_card_data' ) ) {
 			);
 		}
 
-		$location = wb_listora_listing_location_text( $meta['address'] ?? array() );
+		$location = wb_listora_listing_place( (int) $post_id, $meta['address'] ?? array() );
 
 		// Rating from search index. Read from the request-scoped cache primed
 		// by wb_listora_prime_card_index_rows() (listing-grid batches every
@@ -2162,7 +2183,7 @@ if ( ! function_exists( 'wb_listora_get_listing_cards' ) ) {
 				'listing_type'      => $type,
 				'listing_type_name' => $type_object ? $type_object->get_name() : '',
 				'is_featured'       => (bool) $index['is_featured'],
-				'location'          => wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::visible_address( $listing_id ) ),
+				'location'          => wb_listora_listing_place( $listing_id, \WBListora\Core\Meta_Handler::visible_address( $listing_id ) ),
 				'card_fields'       => wb_listora_api_card_fields( $listing_id ),
 				'price'             => $type_object ? wb_listora_card_price( $type_object, wb_listora_api_display_values( $listing_id ) ) : '',
 			);

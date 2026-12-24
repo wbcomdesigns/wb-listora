@@ -42,7 +42,7 @@ class Payload {
 		}
 
 		// The receiver is the site owner's own, so a place hidden from visitors stays here.
-		$cards[ $listing_id ]['location'] = wb_listora_listing_location_text( \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) );
+		$cards[ $listing_id ]['location'] = wb_listora_listing_place( $listing_id, \WBListora\Core\Meta_Handler::get_value( $listing_id, 'address', array() ) );
 
 		return $cards[ $listing_id ];
 	}

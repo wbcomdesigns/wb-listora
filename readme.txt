@@ -43,6 +43,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 One word for keeping a listing. Lockstep with WB Listora Pro 2.3.1.
 
 * Improve  - Save is the one word for keeping a listing: cards, the listing page, the dashboard tab (Saved) and the messages.
+* Fix      - A listing with a location but no city in its address shows that location on its card, on the website and in the app.
 
 = 2.3.0 - December 2026 =
 
