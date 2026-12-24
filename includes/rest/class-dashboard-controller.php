@@ -741,6 +741,8 @@ class Dashboard_Controller extends WP_REST_Controller {
 			'review_count'             => $review_count,
 			'favorite_count'           => $favorite_count,
 			'member_since'             => $user->user_registered,
+			// Undone only by POST /me/reactivate, so a client must know to offer it.
+			'deactivated'              => wb_listora_is_account_deactivated( $user_id ),
 		);
 
 		return new WP_REST_Response( $data, 200 );

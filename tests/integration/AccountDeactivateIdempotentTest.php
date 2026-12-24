@@ -66,6 +66,19 @@ class AccountDeactivateIdempotentTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * An app that restarts must know to offer Reactivate.
+	 */
+	public function test_the_profile_says_whether_the_account_is_deactivated(): void {
+		$says = static fn() => rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/dashboard/profile' ) )->get_data()['deactivated'];
+
+		$this->assertFalse( $says() );
+		$this->post( 'me/deactivate' );
+		$this->assertTrue( $says() );
+		$this->post( 'me/reactivate' );
+		$this->assertFalse( $says() );
+	}
+
+	/**
 	 * The guarantee the idempotent branch exists for: the saved prior statuses
 	 * must survive, or reactivating restores the wrong thing.
 	 */
