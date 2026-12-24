@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-24T02:26:27+00:00\n"
+"POT-Creation-Date: 2026-12-24T18:52:32+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -93,55 +93,55 @@ msgstr "Blader door de directory"
 msgid "More categories"
 msgstr "Meer categorieën"
 
-#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:39
 #: includes/submission-field-renderer.php:473
 msgid "Sunday"
 msgstr "Zondag"
 
-#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:40
 #: includes/submission-field-renderer.php:467
 msgid "Monday"
 msgstr "Maandag"
 
-#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:41
 #: includes/submission-field-renderer.php:468
 msgid "Tuesday"
 msgstr "Dinsdag"
 
-#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:42
 #: includes/submission-field-renderer.php:469
 msgid "Wednesday"
 msgstr "Woensdag"
 
-#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:43
 #: includes/submission-field-renderer.php:470
 msgid "Thursday"
 msgstr "Donderdag"
 
-#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:44
 #: includes/submission-field-renderer.php:471
 msgid "Friday"
 msgstr "Vrijdag"
 
-#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:45
 #: includes/submission-field-renderer.php:472
 msgid "Saturday"
 msgstr "Zaterdag"
 
 #: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:501
-#: includes/class-assets.php:359 includes/submission-field-renderer.php:515
+#: includes/class-assets.php:360 includes/submission-field-renderer.php:515
 #: includes/submission-field-renderer.php:573
 msgid "Closed"
 msgstr "Gesloten"
 
-#: blocks/listing-detail/render.php:76 includes/class-assets.php:363
+#: blocks/listing-detail/render.php:76 includes/class-assets.php:364
 #: includes/submission-field-renderer.php:515
 msgid "Open 24 Hours"
 msgstr "24 uur open"
@@ -155,7 +155,7 @@ msgid "You're viewing this as a site manager."
 msgstr "Je bekijkt dit als sitebeheerder."
 
 #: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:452
-#: includes/class-assets.php:442 includes/workflow/class-status-manager.php:636
+#: includes/class-assets.php:443 includes/workflow/class-status-manager.php:636
 msgid "Published"
 msgstr "Gepubliceerd"
 
@@ -218,7 +218,7 @@ msgstr "Broodkruimelpad"
 
 #: blocks/listing-detail/render.php:482 blocks/listing-grid/render.php:225
 #: includes/admin/class-featured-metabox.php:42
-#: includes/admin/class-listing-columns.php:180 includes/class-assets.php:364
+#: includes/admin/class-listing-columns.php:180 includes/class-assets.php:365
 #: includes/import-export/class-hivepress-migrator.php:274
 #: includes/search/search-url-helpers.php:237
 #: templates/blocks/listing-card/card-image.php:77
@@ -228,7 +228,7 @@ msgstr "Broodkruimelpad"
 msgid "Featured"
 msgstr "Uitgelicht"
 
-#: blocks/listing-detail/render.php:486 includes/class-assets.php:367
+#: blocks/listing-detail/render.php:486 includes/class-assets.php:368
 #: includes/import-export/class-hivepress-migrator.php:280
 #: includes/search/search-url-helpers.php:238
 msgid "Verified"
@@ -259,25 +259,23 @@ msgstr "Eigenaar contacteren"
 msgid "Directions"
 msgstr "Routebeschrijving"
 
-#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:1099
-#: includes/class-assets.php:345
-#: templates/blocks/listing-card/card-image.php:91
-msgid "Save to favorites"
-msgstr "Opslaan in favorieten"
-
-#: blocks/listing-detail/render.php:561 blocks/listing-detail/render.php:1100
+#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:561
+#: blocks/listing-detail/render.php:1099 blocks/listing-detail/render.php:1100
 #: includes/admin/class-email-log-page.php:124
-#: includes/admin/class-leads-page.php:135
+#: includes/admin/class-leads-page.php:135 includes/class-assets.php:346
+#: templates/blocks/listing-card/card-image.php:91
 msgid "Save"
 msgstr "Opslaan"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1101
-#: blocks/user-dashboard/render.php:887
+#: blocks/user-dashboard/render.php:887 includes/class-template-helpers.php:486
 #: includes/privacy/class-privacy-exporter.php:442
+#: templates/blocks/user-dashboard/nav.php:173
+#: src/blocks/user-dashboard/index.js:35
 msgid "Saved"
 msgstr "Opgeslagen"
 
-#: blocks/listing-detail/render.php:578 includes/class-assets.php:348
+#: blocks/listing-detail/render.php:578 includes/class-assets.php:349
 msgid "Share"
 msgstr "Delen"
 
@@ -333,7 +331,7 @@ msgstr "Gerelateerde vermeldingen"
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1602 includes/class-assets.php:366
+#: includes/admin/class-settings-page.php:1602 includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:579
 #: templates/blocks/user-dashboard/tab-listings.php:782
@@ -376,12 +374,12 @@ msgstr ""
 "Bedrijfsvergunning, energierekening of officieel document (JPEG, PNG, GIF, "
 "WebP of PDF, max. 5 MB)."
 
-#: blocks/listing-detail/render.php:1032 includes/class-assets.php:398
+#: blocks/listing-detail/render.php:1032 includes/class-assets.php:399
 msgid "Submit Claim"
 msgstr "Claim indienen"
 
 #: blocks/listing-detail/render.php:1033 blocks/listing-detail/render.php:1071
-#: includes/class-assets.php:439 includes/class-assets.php:554
+#: includes/class-assets.php:440 includes/class-assets.php:555
 #: templates/blocks/listing-reviews/review-form.php:124
 #: templates/blocks/reviews/reply-form.php:55
 #: templates/blocks/reviews/report-modal.php:43
@@ -413,7 +411,7 @@ msgstr "Details (optioneel)"
 msgid "Add anything that helps us review this listing."
 msgstr "Voeg alles toe wat ons helpt deze vermelding te controleren."
 
-#: blocks/listing-detail/render.php:1070 includes/class-assets.php:402
+#: blocks/listing-detail/render.php:1070 includes/class-assets.php:403
 #: templates/blocks/reviews/report-modal.php:42
 msgid "Submit Report"
 msgstr "Melding indienen"
@@ -468,11 +466,11 @@ msgstr "Dichtstbijzijnde"
 msgid "Listing #%d"
 msgstr "Vermelding #%d"
 
-#: blocks/listing-map/render.php:280
+#: blocks/listing-map/render.php:282
 msgid "Map not available"
 msgstr "Kaart niet beschikbaar"
 
-#: blocks/listing-map/render.php:281
+#: blocks/listing-map/render.php:283
 msgid ""
 "No map tile source is set, so there is nothing to draw. Choose one to "
 "switch the map on."
@@ -480,7 +478,7 @@ msgstr ""
 "Er is geen bron voor kaarttegels ingesteld, dus er valt niets te tekenen. "
 "Kies er een om de kaart in te schakelen."
 
-#: blocks/listing-map/render.php:283
+#: blocks/listing-map/render.php:285
 msgid "Open Map settings"
 msgstr "Kaartinstellingen openen"
 
@@ -490,7 +488,7 @@ msgstr "Kaartinstellingen openen"
 msgid "Search listings..."
 msgstr "Vermeldingen doorzoeken..."
 
-#: blocks/listing-search/render.php:203 includes/core/class-abilities.php:152
+#: blocks/listing-search/render.php:209 includes/core/class-abilities.php:152
 msgid "Search listings"
 msgstr "Vermeldingen doorzoeken"
 
@@ -804,8 +802,8 @@ msgstr "Beoordelingen"
 #: blocks/user-dashboard/render.php:879
 #. translators: %d: count of saved listings
 #, php-format
-msgid "Saved listings: %d. Open Favorites tab."
-msgstr "Opgeslagen vermeldingen: %d. Open het tabblad Favorieten."
+msgid "Saved listings: %d. Open Saved tab."
+msgstr "Opgeslagen vermeldingen: %d. Open het tabblad Opgeslagen."
 
 #: blocks/user-dashboard/render.php:904
 #. translators: 1: total claims, 2: claims awaiting review
@@ -1606,7 +1604,7 @@ msgstr "Status"
 #: includes/admin/class-admin.php:1820
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:336
+#: templates/blocks/listing-search/filters.php:337
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -1629,7 +1627,7 @@ msgstr "Afwijzen"
 #: includes/admin/class-admin.php:1829 includes/admin/class-admin.php:1945
 #: includes/admin/class-admin.php:2202 includes/admin/class-admin.php:2347
 #: includes/admin/class-leads-page.php:259
-#: includes/admin/class-services-metabox.php:151 includes/class-assets.php:499
+#: includes/admin/class-services-metabox.php:151 includes/class-assets.php:500
 #: templates/blocks/user-dashboard/tab-listings.php:535
 #: templates/blocks/user-dashboard/tab-listings.php:750
 msgid "Delete"
@@ -1708,7 +1706,7 @@ msgstr "Gast"
 msgid "Owner replied"
 msgstr "Eigenaar heeft gereageerd"
 
-#: includes/admin/class-admin.php:1913 includes/class-assets.php:407
+#: includes/admin/class-admin.php:1913 includes/class-assets.php:408
 #: templates/blocks/listing-detail/tabs.php:667
 #: templates/blocks/listing-reviews/review-card.php:86
 msgid "Reported"
@@ -2269,12 +2267,11 @@ msgstr "Alle %s-gegevens definitief verwijderen bij het verwijderen van de plugi
 
 #: includes/admin/class-advanced-settings-tab.php:275
 msgid ""
-"Warning: this removes every listing, review, favorite, claim, custom table, "
-"and setting. Cannot be undone."
+"Warning: this removes every listing, review, saved listing, claim, custom "
+"table, and setting. Cannot be undone."
 msgstr ""
-"Let op: dit verwijdert alle Vermeldingen, Beoordelingen, favorieten, "
-"opeisingen, aangepaste tabellen en instellingen. Dit kan niet ongedaan "
-"worden gemaakt."
+"Let op: dit verwijdert elke vermelding, recensie, opgeslagen vermelding, "
+"claim, aangepaste tabel en instelling. Dit kun je niet ongedaan maken."
 
 #: includes/admin/class-advanced-settings-tab.php:279
 msgid "Privacy"
@@ -2292,14 +2289,14 @@ msgstr "Persoonlijke gegevens wissen"
 #. translators: %s: product name
 #, php-format
 msgid ""
-"%s registers its listings, reviews, favorites, and claims with the "
+"%s registers its listings, reviews, saved listings, and claims with the "
 "WordPress privacy tools. Use the core Export / Erase Personal Data screens "
 "to fulfill GDPR data requests - plugin data is included automatically."
 msgstr ""
-"%s registreert zijn Vermeldingen, Beoordelingen, favorieten en opeisingen "
-"bij de privacytools van WordPress. Gebruik de standaardschermen "
-"Persoonlijke gegevens exporteren / wissen om GDPR-verzoeken af te handelen. "
-"Plugingegevens worden automatisch meegenomen."
+"%s registreert zijn vermeldingen, recensies, opgeslagen vermeldingen en "
+"claims bij de privacytools van WordPress. Gebruik de core-schermen "
+"Persoonsgegevens exporteren en Persoonsgegevens wissen om GDPR-verzoeken af "
+"te handelen - plugingegevens worden automatisch meegenomen."
 
 #: includes/admin/class-advanced-settings-tab.php:351
 #. translators: %s: list of links to the empty settings.
@@ -2967,7 +2964,7 @@ msgstr ""
 msgid "Demo import"
 msgstr "Demo-import"
 
-#: includes/admin/class-demo-import-admin.php:39 includes/class-assets.php:936
+#: includes/admin/class-demo-import-admin.php:39 includes/class-assets.php:938
 msgid "Re-run Demo Import"
 msgstr "Demo-import opnieuw uitvoeren"
 
@@ -2999,7 +2996,7 @@ msgstr "vermeldingen geïmporteerd"
 msgid "Delete demo data"
 msgstr "Demo-gegevens verwijderen"
 
-#: includes/admin/class-demo-import-admin.php:85 includes/class-assets.php:942
+#: includes/admin/class-demo-import-admin.php:85 includes/class-assets.php:944
 msgid "Delete Demo Data"
 msgstr "Demo-gegevens verwijderen"
 
@@ -3031,8 +3028,8 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1432
-#: includes/import-export/class-background-import.php:1439
+#: includes/import-export/class-background-import.php:1524
+#: includes/import-export/class-background-import.php:1531
 #: includes/rest/class-claims-controller.php:634
 #: includes/rest/class-claims-controller.php:642
 #: includes/rest/class-import-export-controller.php:395
@@ -3043,8 +3040,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1195
-#: includes/rest/class-reviews-controller.php:1276
+#: includes/rest/class-reviews-controller.php:1194
+#: includes/rest/class-reviews-controller.php:1275
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -3140,8 +3137,8 @@ msgstr[1] "%s e-mails"
 
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-email-log-page.php:180
-#: includes/admin/class-email-log-page.php:246 includes/class-assets.php:440
-#: includes/class-assets.php:839 includes/core/class-leads.php:496
+#: includes/admin/class-email-log-page.php:246 includes/class-assets.php:441
+#: includes/class-assets.php:840 includes/core/class-leads.php:496
 msgid "Sent"
 msgstr "Verzonden"
 
@@ -3166,7 +3163,7 @@ msgstr "E-mailadres ontvanger"
 #: includes/admin/class-leads-page.php:303
 #: includes/admin/class-settings-page.php:1566
 #: includes/class-template-helpers.php:603
-#: includes/class-template-helpers.php:1871
+#: includes/class-template-helpers.php:1892
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
 #: includes/core/class-listing-type-defaults.php:229
@@ -3187,7 +3184,7 @@ msgstr "E-mail"
 msgid "To"
 msgstr "Aan"
 
-#: includes/admin/class-email-log-page.php:185 includes/class-assets.php:846
+#: includes/admin/class-email-log-page.php:185 includes/class-assets.php:847
 msgid "Result"
 msgstr "Resultaat"
 
@@ -3219,7 +3216,7 @@ msgstr "Opnieuw verstuurd"
 
 #: includes/admin/class-email-log-page.php:263
 #: includes/admin/class-email-templates-page.php:556
-#: includes/class-assets.php:845
+#: includes/class-assets.php:846
 msgid "Subject"
 msgstr "Onderwerp"
 
@@ -3564,7 +3561,7 @@ msgid "Disabled"
 msgstr "Uitgeschakeld"
 
 #: includes/admin/class-features-settings-tab.php:189
-#: includes/admin/class-settings-page.php:870 includes/class-assets.php:852
+#: includes/admin/class-settings-page.php:870 includes/class-assets.php:853
 msgid "Reset this tab"
 msgstr "Dit tabblad herstellen"
 
@@ -3943,12 +3940,12 @@ msgid "CSV file"
 msgstr "CSV-bestand"
 
 #: includes/admin/class-import-export-tabs.php:159
-#: includes/class-assets.php:832 includes/class-assets.php:919
+#: includes/class-assets.php:833 includes/class-assets.php:920
 msgid "Import CSV"
 msgstr "CSV importeren"
 
 #: includes/admin/class-import-export-tabs.php:172
-#: includes/class-assets.php:931
+#: includes/class-assets.php:933
 msgid "Importing listings in the background…"
 msgstr "Vermeldingen worden op de achtergrond geïmporteerd…"
 
@@ -3999,7 +3996,7 @@ msgid "Dry run (validate without importing)"
 msgstr "Proefrun (valideren zonder importeren)"
 
 #: includes/admin/class-import-export-tabs.php:283
-#: includes/class-assets.php:875
+#: includes/class-assets.php:876
 msgid "Start Migration"
 msgstr "Migratie starten"
 
@@ -4098,7 +4095,7 @@ msgstr ""
 msgid "Message from %s"
 msgstr "Bericht van %s"
 
-#: includes/admin/class-leads-page.php:254 includes/class-assets.php:437
+#: includes/admin/class-leads-page.php:254 includes/class-assets.php:438
 #: templates/blocks/listing-detail/tabs.php:578
 #: templates/blocks/user-dashboard/overview-recent.php:124
 #: templates/blocks/user-dashboard/tab-leads.php:83
@@ -4107,7 +4104,7 @@ msgid "Reply"
 msgstr "Beantwoorden"
 
 #: includes/admin/class-leads-page.php:254
-#: includes/admin/class-setup-wizard.php:830 includes/class-assets.php:455
+#: includes/admin/class-setup-wizard.php:830 includes/class-assets.php:456
 #: templates/blocks/user-dashboard/overview-recent.php:83
 #: templates/blocks/user-dashboard/tab-listings.php:505
 msgid "View"
@@ -4510,7 +4507,7 @@ msgid "Use selection"
 msgstr "Selectie gebruiken"
 
 #: includes/admin/class-listing-fields-metabox.php:422
-#: includes/class-assets.php:532 includes/submission-field-renderer.php:653
+#: includes/class-assets.php:533 includes/submission-field-renderer.php:653
 #: templates/blocks/listing-submission/step-media.php:112
 msgid "Remove gallery image"
 msgstr "Galerieafbeelding verwijderen"
@@ -5022,7 +5019,7 @@ msgstr ""
 "Licentie kon niet worden gecontroleerd. Controleer de sleutel en probeer "
 "het opnieuw."
 
-#: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:877
+#: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:878
 #: assets/js/admin/type-editor.js:1025
 msgid "Network error. Please try again."
 msgstr "Netwerkfout. Probeer het opnieuw."
@@ -6028,15 +6025,15 @@ msgstr "Vanaf"
 msgid "Hourly"
 msgstr "Per uur"
 
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:477
-#: includes/class-template-helpers.php:2009
-#: includes/class-template-helpers.php:3569
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:478
+#: includes/class-template-helpers.php:2030
+#: includes/class-template-helpers.php:3590
 #: templates/blocks/user-dashboard/tab-listings.php:639
 msgid "Free"
 msgstr "Gratis"
 
 #: includes/admin/class-services-metabox.php:424
-#: includes/class-template-helpers.php:3572
+#: includes/class-template-helpers.php:3593
 msgid "Contact for price"
 msgstr "Neem contact op voor prijs"
 
@@ -6479,7 +6476,7 @@ msgid "Emails"
 msgstr "E-mails"
 
 #: includes/admin/class-settings-page.php:1148
-#: includes/rest/class-dashboard-controller.php:984
+#: includes/rest/class-dashboard-controller.php:986
 #: includes/workflow/class-suite-notifications.php:76
 #. translators: %s: listing title
 #, php-format
@@ -8010,7 +8007,7 @@ msgstr ""
 "daarvan het WordPress-goedkeuringsscherm."
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:819
+#: includes/rest/class-dashboard-controller.php:821
 msgid "Please enter a valid email address."
 msgstr "Voer een geldig e-mailadres in."
 
@@ -8023,7 +8020,7 @@ msgstr "Dat e-mailadres is al in gebruik."
 #: includes/privacy/class-account-manager.php:110
 #: includes/privacy/class-account-manager.php:168
 #: includes/privacy/class-account-manager.php:367
-#: includes/rest/class-dashboard-controller.php:763
+#: includes/rest/class-dashboard-controller.php:765
 msgid "Account not found."
 msgstr "Account niet gevonden."
 
@@ -8162,12 +8159,12 @@ msgid "Member Account Deleted"
 msgstr "Ledenaccount verwijderd"
 
 #: includes/automation/class-trigger-definitions.php:435
-msgid "Favorite Added"
-msgstr "Favoriet toegevoegd"
+msgid "Listing Saved"
+msgstr "Vermelding opgeslagen"
 
 #: includes/automation/class-trigger-definitions.php:447
-msgid "Favorite Removed"
-msgstr "Favoriet verwijderd"
+msgid "Listing Removed from Saved"
+msgstr "Vermelding verwijderd uit opgeslagen"
 
 #: includes/automation/class-trigger-definitions.php:472
 msgid "Service Created"
@@ -8276,7 +8273,7 @@ msgstr "Kosten"
 msgid "Coupon"
 msgstr "Coupon"
 
-#: includes/class-assets.php:324 includes/class-template-helpers.php:1701
+#: includes/class-assets.php:324 includes/class-template-helpers.php:1722
 #: includes/core/class-listing-type-defaults.php:360
 #: templates/blocks/listing-detail/tabs.php:197
 msgid "Yes"
@@ -8365,123 +8362,131 @@ msgstr ""
 "op de kaart."
 
 #: includes/class-assets.php:344
+msgid "No spot saved yet. Find the address, or click the map to drop the pin."
+msgstr ""
+"Nog geen locatie opgeslagen. Zoek het adres op, of klik op de kaart om de "
+"speld te plaatsen."
+
+#: includes/class-assets.php:345
 msgid "Location access denied. Use the location search instead."
 msgstr "Locatietoegang geweigerd. Gebruik in plaats daarvan de locatiezoekfunctie."
 
-#: includes/class-assets.php:346
-msgid "Remove from favorites"
-msgstr "Verwijderen uit favorieten"
-
 #: includes/class-assets.php:347
-msgid "Could not update your favorites. Please try again."
-msgstr "Kon je favorieten niet bijwerken. Probeer het opnieuw."
+msgid "Remove from saved"
+msgstr "Verwijderen uit opgeslagen"
 
-#: includes/class-assets.php:349
+#: includes/class-assets.php:348
+msgid "Could not update your saved listings. Please try again."
+msgstr ""
+"Je opgeslagen vermeldingen konden niet worden bijgewerkt. Probeer het "
+"opnieuw."
+
+#: includes/class-assets.php:350
 msgid "Claim this listing"
 msgstr "Deze vermelding opeisen"
 
-#: includes/class-assets.php:350
+#: includes/class-assets.php:351
 msgid "Listing featured."
 msgstr "Vermelding uitgelicht."
 
-#: includes/class-assets.php:351
+#: includes/class-assets.php:352
 msgid "Unable to feature this listing."
 msgstr "Kan deze vermelding niet uitlichten."
 
-#: includes/class-assets.php:352
+#: includes/class-assets.php:353
 msgid "Message sent successfully."
 msgstr "Bericht verzonden."
 
-#: includes/class-assets.php:353
+#: includes/class-assets.php:354
 msgid "Failed to send message. Please try again."
 msgstr "Bericht verzenden mislukt. Probeer het opnieuw."
 
-#: includes/class-assets.php:354
+#: includes/class-assets.php:355
 msgid "Please fill in all required fields."
 msgstr "Vul alle verplichte velden in."
 
-#: includes/class-assets.php:355 includes/class-assets.php:838
+#: includes/class-assets.php:356 includes/class-assets.php:839
 #: includes/workflow/class-email-verification.php:483
 msgid "Sending…"
 msgstr "Verzenden…"
 
-#: includes/class-assets.php:356
+#: includes/class-assets.php:357
 msgid "Send Message"
 msgstr "Bericht verzenden"
 
-#: includes/class-assets.php:357
+#: includes/class-assets.php:358
 msgid "Please log in to continue."
 msgstr "Meld je aan om door te gaan."
 
-#: includes/class-assets.php:358
-#: templates/blocks/listing-search/filters.php:293
+#: includes/class-assets.php:359
+#: templates/blocks/listing-search/filters.php:294
 msgid "Open Now"
 msgstr "Nu open"
 
-#: includes/class-assets.php:365
+#: includes/class-assets.php:366
 msgid "View Details"
 msgstr "Details bekijken"
 
-#: includes/class-assets.php:368 templates/blocks/listing-map/map.php:82
+#: includes/class-assets.php:369 templates/blocks/listing-map/map.php:87
 msgid "Near Me"
 msgstr "Bij mij in de buurt"
 
-#: includes/class-assets.php:369
+#: includes/class-assets.php:370
 msgid "Clear all"
 msgstr "Alles wissen"
 
-#: includes/class-assets.php:370
+#: includes/class-assets.php:371
 msgid "Show results"
 msgstr "Resultaten tonen"
 
-#: includes/class-assets.php:371
+#: includes/class-assets.php:372
 msgid "More Filters"
 msgstr "Meer filters"
 
-#: includes/class-assets.php:372
+#: includes/class-assets.php:373
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "Vorige"
 
-#: includes/class-assets.php:373
+#: includes/class-assets.php:374
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "Volgende"
 
-#: includes/class-assets.php:374
+#: includes/class-assets.php:375
 msgid "This field is required."
 msgstr "Dit veld is verplicht."
 
-#: includes/class-assets.php:382
+#: includes/class-assets.php:383
 msgid "Add a featured photo to continue."
 msgstr "Voeg een uitgelichte foto toe om door te gaan."
 
-#: includes/class-assets.php:383
+#: includes/class-assets.php:384
 msgid "Add at least one photo to continue."
 msgstr "Voeg minimaal één foto toe om door te gaan."
 
-#: includes/class-assets.php:384
+#: includes/class-assets.php:385
 #: includes/rest/class-submission-controller.php:676
 msgid "Please accept the Terms of Service to continue."
 msgstr "Accepteer de servicevoorwaarden om door te gaan."
 
-#: includes/class-assets.php:392
+#: includes/class-assets.php:393
 msgid "Could not save the service. Please try again."
 msgstr "Kon de service niet opslaan. Probeer het opnieuw."
 
-#: includes/class-assets.php:393
+#: includes/class-assets.php:394
 msgid "Could not load that service."
 msgstr "Kon die service niet laden."
 
-#: includes/class-assets.php:394
+#: includes/class-assets.php:395
 msgid "Could not delete the service."
 msgstr "Kon de service niet verwijderen."
 
-#: includes/class-assets.php:395
+#: includes/class-assets.php:396
 msgid "Delete this service? This cannot be undone."
 msgstr "Deze service verwijderen? Dit kan niet ongedaan worden gemaakt."
 
-#: includes/class-assets.php:396
+#: includes/class-assets.php:397
 msgid ""
 "Could not open the confirmation dialog. Please reload the page and try "
 "again."
@@ -8489,141 +8494,141 @@ msgstr ""
 "Kon het bevestigingsvenster niet openen. Laad de pagina opnieuw en probeer "
 "het nog eens."
 
-#: includes/class-assets.php:397 templates/blocks/reviews/reply-form.php:48
+#: includes/class-assets.php:398 templates/blocks/reviews/reply-form.php:48
 msgid "Submitting…"
 msgstr "Indienen…"
 
-#: includes/class-assets.php:399
+#: includes/class-assets.php:400
 msgid "Claim submitted - we'll email you when it's reviewed."
 msgstr "Opeisverzoek ingediend - we sturen je een e-mail zodra het is beoordeeld."
 
-#: includes/class-assets.php:400
+#: includes/class-assets.php:401
 msgid "Failed to submit claim. Please try again."
 msgstr "Indienen van opeising mislukt. Probeer het opnieuw."
 
-#: includes/class-assets.php:401
+#: includes/class-assets.php:402
 msgid "View my claims"
 msgstr "Bekijk mijn opeisingen"
 
-#: includes/class-assets.php:403
+#: includes/class-assets.php:404
 msgid "Failed to submit report. Please try again."
 msgstr "Melding indienen mislukt. Probeer het opnieuw."
 
-#: includes/class-assets.php:405
+#: includes/class-assets.php:406
 msgid "Link copied!"
 msgstr "Link gekopieerd!"
 
-#: includes/class-assets.php:406
+#: includes/class-assets.php:407
 msgid "Report submitted. Thank you."
 msgstr "Melding ingediend. Bedankt."
 
-#: includes/class-assets.php:408 templates/blocks/listing-detail/tabs.php:662
+#: includes/class-assets.php:409 templates/blocks/listing-detail/tabs.php:662
 msgid "You reported this review"
 msgstr "Je hebt deze beoordeling gemeld"
 
-#: includes/class-assets.php:409
+#: includes/class-assets.php:410
 msgid "You already reported this review."
 msgstr "Je hebt deze beoordeling al gemeld."
 
-#: includes/class-assets.php:413 templates/blocks/listing-detail/tabs.php:640
+#: includes/class-assets.php:414 templates/blocks/listing-detail/tabs.php:640
 #: templates/blocks/listing-reviews/review-card.php:117
 msgid "Block"
 msgstr "Blokkeren"
 
-#: includes/class-assets.php:414
+#: includes/class-assets.php:415
 msgid "Member blocked. You will no longer see their reviews or messages."
 msgstr ""
 "Lid geblokkeerd. Je ziet de beoordelingen en berichten van dit lid niet "
 "meer."
 
-#: includes/class-assets.php:415
+#: includes/class-assets.php:416
 msgid "Could not block this member. Please try again."
 msgstr "Dit lid kon niet worden geblokkeerd. Probeer het opnieuw."
 
-#: includes/class-assets.php:416
+#: includes/class-assets.php:417
 msgid "Member unblocked. Their reviews will be visible again."
 msgstr "Lid gedeblokkeerd. De beoordelingen van dit lid zijn weer zichtbaar."
 
-#: includes/class-assets.php:417
+#: includes/class-assets.php:418
 msgid "Could not unblock this member. Please try again."
 msgstr "Dit lid kon niet worden gedeblokkeerd. Probeer het opnieuw."
 
-#: includes/class-assets.php:432
+#: includes/class-assets.php:433
 msgid "Submitting..."
 msgstr "Bezig met indienen..."
 
-#: includes/class-assets.php:433
+#: includes/class-assets.php:434
 #: templates/blocks/listing-reviews/review-form.php:123
 msgid "Submit Review"
 msgstr "Beoordeling indienen"
 
-#: includes/class-assets.php:434
+#: includes/class-assets.php:435
 msgid "Review submitted!"
 msgstr "Beoordeling ingediend!"
 
-#: includes/class-assets.php:435
+#: includes/class-assets.php:436
 #: templates/blocks/user-dashboard/tab-reviews.php:32
 msgid "Awaiting approval"
 msgstr "Wacht op goedkeuring"
 
-#: includes/class-assets.php:436
+#: includes/class-assets.php:437
 msgid "Write your reply..."
 msgstr "Schrijf je antwoord..."
 
-#: includes/class-assets.php:438 includes/class-assets.php:910
+#: includes/class-assets.php:439 includes/class-assets.php:911
 msgid "Sending..."
 msgstr "Verzenden..."
 
-#: includes/class-assets.php:441
+#: includes/class-assets.php:442
 msgid "Renewing..."
 msgstr "Verlengen..."
 
-#: includes/class-assets.php:443
+#: includes/class-assets.php:444
 msgid "Redirecting..."
 msgstr "Doorverwijzen..."
 
-#: includes/class-assets.php:444 assets/js/admin/type-editor.js:974
+#: includes/class-assets.php:445 assets/js/admin/type-editor.js:974
 msgid "Saving..."
 msgstr "Opslaan..."
 
-#: includes/class-assets.php:445
+#: includes/class-assets.php:446
 #: templates/blocks/listing-submission/navigation.php:24
 msgid "Save Draft"
 msgstr "Concept opslaan"
 
-#: includes/class-assets.php:446
+#: includes/class-assets.php:447
 msgid "Subcategory"
 msgstr "Subcategorie"
 
-#: includes/class-assets.php:448
+#: includes/class-assets.php:449
 #. translators: %s: parent category name, e.g. Restaurants.
 #, php-format
 msgid "All of %s"
 msgstr "Alles in %s"
 
-#: includes/class-assets.php:449
+#: includes/class-assets.php:450
 msgid "Your draft could not be saved. Please try again."
 msgstr "Je concept kon niet worden opgeslagen. Probeer het opnieuw."
 
-#: includes/class-assets.php:450
+#: includes/class-assets.php:451
 msgid "Draft saved"
 msgstr "Concept opgeslagen"
 
-#: includes/class-assets.php:451
+#: includes/class-assets.php:452
 msgid "You have an unfinished listing draft. Resume it, or start a new one?"
 msgstr ""
 "Je hebt een onvoltooid conceptvermelding. Wil je deze hervatten of een "
 "nieuwe beginnen?"
 
-#: includes/class-assets.php:452
+#: includes/class-assets.php:453
 msgid "Resume draft"
 msgstr "Concept hervatten"
 
-#: includes/class-assets.php:453
+#: includes/class-assets.php:454
 msgid "Start new instead"
 msgstr "Liever een nieuw concept beginnen"
 
-#: includes/class-assets.php:454
+#: includes/class-assets.php:455
 msgid ""
 "We could not save your listing just now. Click Buy Credits again to "
 "continue anyway - your details on this page will be lost."
@@ -8631,17 +8636,17 @@ msgstr ""
 "We konden je vermelding nu niet opslaan. Klik opnieuw op Credits kopen om "
 "toch door te gaan. Je gegevens op deze pagina gaan dan verloren."
 
-#: includes/class-assets.php:456
+#: includes/class-assets.php:457
 #: templates/blocks/listing-submission/step-duplicate-review.php:21
 msgid "We found similar listings - is yours different?"
 msgstr "We hebben vergelijkbare vermeldingen gevonden. Wijkt die van jou af?"
 
-#: includes/class-assets.php:457
+#: includes/class-assets.php:458
 #: templates/blocks/listing-submission/step-duplicate-review.php:63
 msgid "Cancel - change my listing"
 msgstr "Annuleren - mijn vermelding wijzigen"
 
-#: includes/class-assets.php:458
+#: includes/class-assets.php:459
 msgid ""
 "If your listing is different from all listings above, you can submit it. "
 "We'll keep both."
@@ -8649,62 +8654,62 @@ msgstr ""
 "Als je vermelding afwijkt van alle vermeldingen hierboven, kun je die "
 "indienen. We bewaren ze allebei."
 
-#: includes/class-assets.php:459
+#: includes/class-assets.php:460
 msgid "Duplicate listing review"
 msgstr "Controle op dubbele vermelding"
 
-#: includes/class-assets.php:460
+#: includes/class-assets.php:461
 msgid "Untitled listing"
 msgstr "Vermelding zonder titel"
 
-#: includes/class-assets.php:461
+#: includes/class-assets.php:462
 msgid "Reply sent."
 msgstr "Antwoord verzonden."
 
-#: includes/class-assets.php:462
+#: includes/class-assets.php:463
 msgid "The reply could not be sent. Try again, or reply from your own email."
 msgstr ""
 "Het antwoord kon niet worden verzonden. Probeer het opnieuw of antwoord "
 "vanuit je eigen e-mail."
 
-#: includes/class-assets.php:463
+#: includes/class-assets.php:464
 #: templates/blocks/listing-submission/step-duplicate-review.php:66
 msgid "Submit anyway"
 msgstr "Toch indienen"
 
-#: includes/class-assets.php:464
+#: includes/class-assets.php:465
 #: templates/blocks/listing-submission/step-duplicate-review.php:44
 msgid "Briefly explain how it's different"
 msgstr "Leg kort uit hoe het afwijkt"
 
-#: includes/class-assets.php:465
+#: includes/class-assets.php:466
 msgid "Almost there - verify your email"
 msgstr "Bijna klaar - verifieer je e-mail"
 
-#: includes/class-assets.php:466
+#: includes/class-assets.php:467
 msgid "Didn't get the email? Check your spam folder or click below to resend."
 msgstr ""
 "Geen e-mail ontvangen? Controleer je spamfolder of klik hieronder om "
 "opnieuw te verzenden."
 
-#: includes/class-assets.php:467
+#: includes/class-assets.php:468
 msgid "Resend email"
 msgstr "E-mail opnieuw versturen"
 
-#: includes/class-assets.php:468
+#: includes/class-assets.php:469
 msgid "Wrong email? Edit submission"
 msgstr "Verkeerd e-mailadres? Bewerk je inzending"
 
-#: includes/class-assets.php:469
+#: includes/class-assets.php:470
 msgid "A fresh verification email is on its way."
 msgstr "Er is een nieuwe verificatie-e-mail onderweg."
 
-#: includes/class-assets.php:470
+#: includes/class-assets.php:471
 #: includes/workflow/class-email-verification.php:486
 msgid "Could not send the email. Please try again later."
 msgstr "De e-mail kon niet worden verstuurd. Probeer het later opnieuw."
 
-#: includes/class-assets.php:472
+#: includes/class-assets.php:473
 #. translators: %s: email address the verification link was sent to.
 #, php-format
 msgid ""
@@ -8714,7 +8719,7 @@ msgstr ""
 "We hebben een verificatielink naar %s gestuurd. Klik in de e-mail op de "
 "link om je vermelding te publiceren."
 
-#: includes/class-assets.php:474
+#: includes/class-assets.php:475
 #. translators: 1: credits required, 2: credits the member currently holds.
 #, php-format
 msgid "You need %1$s credit to renew (you have %2$s)."
@@ -8722,17 +8727,17 @@ msgid_plural "You need %1$s credits to renew (you have %2$s)."
 msgstr[0] "Je hebt %1$s credit nodig om te vernieuwen (je hebt er %2$s)."
 msgstr[1] "Je hebt %1$s credits nodig om te vernieuwen (je hebt er %2$s)."
 
-#: includes/class-assets.php:475
+#: includes/class-assets.php:476
 #: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Buy credits"
 msgstr "Credits kopen"
 
-#: includes/class-assets.php:476 src/blocks/listing-card/index.js:40
+#: includes/class-assets.php:477 src/blocks/listing-card/index.js:40
 #: src/blocks/listing-grid/index.js:70
 msgid "Standard"
 msgstr "Standaard"
 
-#: includes/class-assets.php:479
+#: includes/class-assets.php:480
 #: templates/blocks/user-dashboard/tab-credits.php:327
 #. translators: %s: number of credits
 #, php-format
@@ -8741,7 +8746,7 @@ msgid_plural "%s credits"
 msgstr[0] "%s credit"
 msgstr[1] "%s credits"
 
-#: includes/class-assets.php:481
+#: includes/class-assets.php:482
 #. translators: %s: number of days
 #, php-format
 msgid "%s day"
@@ -8749,25 +8754,25 @@ msgid_plural "%s days"
 msgstr[0] "%s dag"
 msgstr[1] "%s dagen"
 
-#: includes/class-assets.php:482
+#: includes/class-assets.php:483
 msgid "Could not load renewal pricing."
 msgstr "De verlengprijs kon niet worden geladen."
 
-#: includes/class-assets.php:483
+#: includes/class-assets.php:484
 msgid "Renewal failed. Try again."
 msgstr "Verlengen mislukt. Probeer het opnieuw."
 
-#: includes/class-assets.php:484
+#: includes/class-assets.php:485
 msgid "No expiry"
 msgstr "Verloopt niet"
 
-#: includes/class-assets.php:486
+#: includes/class-assets.php:487
 #. translators: %s: expiry date
 #, php-format
 msgid "Renewed until %s"
 msgstr "Verlengd tot %s"
 
-#: includes/class-assets.php:488
+#: includes/class-assets.php:489
 #. translators: %d: seconds the member must wait before requesting another email.
 #, php-format
 msgid "Please wait %d second before requesting another email."
@@ -8775,7 +8780,7 @@ msgid_plural "Please wait %d seconds before requesting another email."
 msgstr[0] "Wacht %d seconde voordat je opnieuw een e-mail aanvraagt."
 msgstr[1] "Wacht %d seconden voordat je opnieuw een e-mail aanvraagt."
 
-#: includes/class-assets.php:494
+#: includes/class-assets.php:495
 msgid ""
 "Deactivate this listing? It will be hidden from the public directory until "
 "you reactivate it."
@@ -8783,16 +8788,16 @@ msgstr ""
 "Deze vermelding deactiveren? Ze wordt verborgen in de openbare directory "
 "totdat je ze weer activeert."
 
-#: includes/class-assets.php:495
+#: includes/class-assets.php:496
 msgid "Deactivate listing?"
 msgstr "Vermelding deactiveren?"
 
-#: includes/class-assets.php:496
+#: includes/class-assets.php:497
 #: templates/blocks/user-dashboard/tab-listings.php:529
 msgid "Deactivate"
 msgstr "Deactiveren"
 
-#: includes/class-assets.php:497
+#: includes/class-assets.php:498
 msgid ""
 "Delete this listing? It is removed from the directory and moved to the "
 "trash. A site admin can restore it."
@@ -8800,74 +8805,74 @@ msgstr ""
 "Deze vermelding verwijderen? Ze wordt uit de directory gehaald en naar de "
 "prullenbak verplaatst. Een sitebeheerder kan ze herstellen."
 
-#: includes/class-assets.php:498
+#: includes/class-assets.php:499
 msgid "Delete listing?"
 msgstr "Vermelding verwijderen?"
 
-#: includes/class-assets.php:500
+#: includes/class-assets.php:501
 msgid "Listing deleted."
 msgstr "Vermelding verwijderd."
 
-#: includes/class-assets.php:501
+#: includes/class-assets.php:502
 msgid "Unable to delete listing."
 msgstr "Kan de vermelding niet verwijderen."
 
-#: includes/class-assets.php:502
+#: includes/class-assets.php:503
 msgid "Listing deactivated."
 msgstr "Vermelding gedeactiveerd."
 
-#: includes/class-assets.php:503
+#: includes/class-assets.php:504
 msgid "That listing is already deactivated."
 msgstr "Deze vermelding is al gedeactiveerd."
 
-#: includes/class-assets.php:504
+#: includes/class-assets.php:505
 msgid "Unable to deactivate listing."
 msgstr "Kan de vermelding niet deactiveren."
 
-#: includes/class-assets.php:506
+#: includes/class-assets.php:507
 msgid "Reactivate this listing? It will reappear in the public directory."
 msgstr ""
 "Deze vermelding opnieuw activeren? Ze verschijnt dan weer in de openbare "
 "directory."
 
-#: includes/class-assets.php:507
+#: includes/class-assets.php:508
 msgid "Reactivate listing?"
 msgstr "Vermelding opnieuw activeren?"
 
-#: includes/class-assets.php:508
+#: includes/class-assets.php:509
 #: templates/blocks/user-dashboard/tab-listings.php:523
 msgid "Reactivate"
 msgstr "Opnieuw activeren"
 
-#: includes/class-assets.php:509
+#: includes/class-assets.php:510
 msgid "Listing reactivated."
 msgstr "Vermelding opnieuw geactiveerd."
 
-#: includes/class-assets.php:510
+#: includes/class-assets.php:511
 msgid "That listing is already active."
 msgstr "Deze vermelding is al actief."
 
-#: includes/class-assets.php:511
+#: includes/class-assets.php:512
 msgid "Unable to reactivate listing."
 msgstr "Kan de vermelding niet opnieuw activeren."
 
-#: includes/class-assets.php:519
+#: includes/class-assets.php:520
 #. translators: 1: file name, 2: the server's upload limit, e.g. "64 MB"
 #, php-format
 msgid "%1$s is larger than the %2$s this site accepts."
 msgstr "%1$s is groter dan de %2$s die deze site accepteert."
 
-#: includes/class-assets.php:521
+#: includes/class-assets.php:522
 #. translators: 1: current photo number, 2: photos being uploaded
 #, php-format
 msgid "Uploading photo %1$d of %2$d…"
 msgstr "Foto %1$d van %2$d wordt geüpload…"
 
-#: includes/class-assets.php:527
+#: includes/class-assets.php:528
 msgid "Select a subcategory"
 msgstr "Selecteer een subcategorie"
 
-#: includes/class-assets.php:529
+#: includes/class-assets.php:530
 #. translators: %d: maximum number of gallery images
 #, php-format
 msgid "You can upload a maximum of %d gallery image."
@@ -8875,7 +8880,7 @@ msgid_plural "You can upload a maximum of %d gallery images."
 msgstr[0] "Je kunt maximaal %d galerijafbeelding uploaden."
 msgstr[1] "Je kunt maximaal %d galerijafbeeldingen uploaden."
 
-#: includes/class-assets.php:531
+#: includes/class-assets.php:532
 #. translators: 1: images that can still be added, 2: images selected
 #, php-format
 msgid "You can add %1$d more image. You selected %2$d."
@@ -8883,158 +8888,158 @@ msgid_plural "You can add %1$d more images. You selected %2$d."
 msgstr[0] "Je kunt nog %1$d afbeelding toevoegen. Je hebt %2$d geselecteerd."
 msgstr[1] "Je kunt nog %1$d afbeeldingen toevoegen. Je hebt %2$d geselecteerd."
 
-#: includes/class-assets.php:533
+#: includes/class-assets.php:534
 #: templates/blocks/listing-submission/step-media.php:55
 msgid "Click to upload or drag & drop"
 msgstr "Klik om te uploaden of sleep en zet neer"
 
-#: includes/class-assets.php:535
+#: includes/class-assets.php:536
 #: templates/blocks/listing-submission/step-media.php:58
 #. translators: %s: the server's upload limit, e.g. "64 MB"
 #, php-format
 msgid "Up to %s, JPG/PNG/WebP"
 msgstr "Tot %s, JPG/PNG/WebP"
 
-#: includes/class-assets.php:540
+#: includes/class-assets.php:541
 msgid "You have already marked this review as helpful."
 msgstr "Je hebt deze beoordeling al als nuttig gemarkeerd."
 
-#: includes/class-assets.php:541
+#: includes/class-assets.php:542
 msgid "You can't mark your own review as helpful."
 msgstr "Je kunt je eigen beoordeling niet als nuttig markeren."
 
-#: includes/class-assets.php:543
+#: includes/class-assets.php:544
 msgid "Please select a listing type to continue."
 msgstr "Selecteer een vermeldingstype om verder te gaan."
 
-#: includes/class-assets.php:544
+#: includes/class-assets.php:545
 msgid "Upload failed. Please try again."
 msgstr "Uploaden is mislukt. Probeer het opnieuw."
 
-#: includes/class-assets.php:545
+#: includes/class-assets.php:546
 msgid "That file is not an image. Use a JPG, PNG or WebP."
 msgstr "Dat bestand is geen afbeelding. Gebruik een JPG, PNG of WebP."
 
-#: includes/class-assets.php:546
+#: includes/class-assets.php:547
 #: templates/blocks/listing-submission/step-media.php:49
 msgid "Featured image preview"
 msgstr "Voorbeeld uitgelichte afbeelding"
 
-#: includes/class-assets.php:547
+#: includes/class-assets.php:548
 msgid "Could not upload the photo."
 msgstr "De foto kon niet worden geüpload."
 
-#: includes/class-assets.php:548 includes/core/class-field-registry.php:178
+#: includes/class-assets.php:549 includes/core/class-field-registry.php:178
 #: includes/core/class-listing-type-defaults.php:114
 #: includes/core/class-listing-type-defaults.php:342
 #: templates/blocks/listing-detail/sidebar.php:176
 msgid "Business Hours"
 msgstr "Openingstijden"
 
-#: includes/class-assets.php:549
+#: includes/class-assets.php:550
 msgid "Search took too long. Please try again."
 msgstr "Het zoeken duurde te lang. Probeer het opnieuw."
 
-#: includes/class-assets.php:550
+#: includes/class-assets.php:551
 msgid "Profile saved."
 msgstr "Profiel opgeslagen."
 
-#: includes/class-assets.php:551
+#: includes/class-assets.php:552
 msgid "Unable to save profile."
 msgstr "Het profiel kon niet worden opgeslagen."
 
-#: includes/class-assets.php:552
+#: includes/class-assets.php:553
 msgid "Please write a reply."
 msgstr "Schrijf een antwoord."
 
-#: includes/class-assets.php:553
+#: includes/class-assets.php:554
 msgid "Reply could not be saved. Please try again."
 msgstr "Het antwoord kon niet worden opgeslagen. Probeer het opnieuw."
 
-#: includes/class-assets.php:823 includes/class-assets.php:914
+#: includes/class-assets.php:824 includes/class-assets.php:915
 msgid "Generating export..."
 msgstr "Export wordt gegenereerd..."
 
-#: includes/class-assets.php:824 includes/class-assets.php:915
+#: includes/class-assets.php:825 includes/class-assets.php:916
 msgid "Download started."
 msgstr "Download gestart."
 
-#: includes/class-assets.php:825 includes/class-assets.php:916
+#: includes/class-assets.php:826 includes/class-assets.php:917
 msgid "Please select a listing type."
 msgstr "Selecteer een Vermeldingstype."
 
-#: includes/class-assets.php:826 includes/class-assets.php:917
+#: includes/class-assets.php:827 includes/class-assets.php:918
 msgid "Please select a CSV file."
 msgstr "Selecteer een CSV-bestand."
 
-#: includes/class-assets.php:827 includes/class-assets.php:857
-#: includes/class-assets.php:918
+#: includes/class-assets.php:828 includes/class-assets.php:858
+#: includes/class-assets.php:919
 msgid "Importing..."
 msgstr "Importeren..."
 
-#: includes/class-assets.php:828 includes/class-assets.php:867
-#: includes/class-assets.php:920
+#: includes/class-assets.php:829 includes/class-assets.php:868
+#: includes/class-assets.php:921
 msgid "Imported:"
 msgstr "Geïmporteerd:"
 
-#: includes/class-assets.php:829 includes/class-assets.php:868
-#: includes/class-assets.php:921
+#: includes/class-assets.php:830 includes/class-assets.php:869
+#: includes/class-assets.php:923
 msgid "Skipped:"
 msgstr "Overgeslagen:"
 
-#: includes/class-assets.php:830 includes/class-assets.php:869
-#: includes/class-assets.php:922
+#: includes/class-assets.php:831 includes/class-assets.php:870
+#: includes/class-assets.php:924
 msgid "Errors:"
 msgstr "Fouten:"
 
-#: includes/class-assets.php:831 includes/class-assets.php:923
+#: includes/class-assets.php:832 includes/class-assets.php:925
 msgid "dry run"
 msgstr "proefrun"
 
-#: includes/class-assets.php:833 includes/class-assets.php:924
+#: includes/class-assets.php:834 includes/class-assets.php:926
 msgid "Import failed."
 msgstr "Import mislukt."
 
-#: includes/class-assets.php:834
+#: includes/class-assets.php:835
 msgid "Map columns"
 msgstr "Kolommen toewijzen"
 
-#: includes/class-assets.php:835
+#: includes/class-assets.php:836
 msgid "Match each CSV column to a listing field. Unmatched columns are skipped."
 msgstr ""
 "Koppel elke CSV-kolom aan een veld van een Vermelding. Niet-gekoppelde "
 "kolommen worden overgeslagen."
 
-#: includes/class-assets.php:836
+#: includes/class-assets.php:837
 msgid "WordPress API helper is not loaded."
 msgstr "De WordPress API-helper is niet geladen."
 
-#: includes/class-assets.php:837
+#: includes/class-assets.php:838
 msgid "Copied!"
 msgstr "Gekopieerd!"
 
-#: includes/class-assets.php:840
+#: includes/class-assets.php:841
 msgid "Failed:"
 msgstr "Mislukt:"
 
-#: includes/class-assets.php:841
+#: includes/class-assets.php:842
 msgid "Error:"
 msgstr "Fout:"
 
-#: includes/class-assets.php:842
+#: includes/class-assets.php:843
 msgid "Sent At (UTC)"
 msgstr "Verzonden op (UTC)"
 
-#: includes/class-assets.php:843
+#: includes/class-assets.php:844
 #: includes/core/class-listing-type-defaults.php:743
 msgid "Event"
 msgstr "Evenement"
 
-#: includes/class-assets.php:844
+#: includes/class-assets.php:845
 msgid "Recipient"
 msgstr "Ontvanger"
 
-#: includes/class-assets.php:847
+#: includes/class-assets.php:848
 msgid ""
 "No activity yet. Use the Send Test panel in Settings → Notifications to "
 "record an entry."
@@ -9042,17 +9047,17 @@ msgstr ""
 "Nog geen activiteit. Gebruik het paneel Testbericht verzenden onder "
 "Instellingen → Meldingen om een logregel aan te maken."
 
-#: includes/class-assets.php:848
+#: includes/class-assets.php:849
 msgid "Failed to load log:"
 msgstr "Log laden mislukt:"
 
-#: includes/class-assets.php:850
+#: includes/class-assets.php:851
 #. translators: %s: settings tab name, e.g. "General".
 #, php-format
 msgid "Reset %s?"
 msgstr "%s resetten?"
 
-#: includes/class-assets.php:851
+#: includes/class-assets.php:852
 msgid ""
 "Everything on this tab goes back to its default. Your other tabs keep their "
 "settings. This cannot be undone."
@@ -9060,7 +9065,7 @@ msgstr ""
 "Alles op dit tabblad gaat terug naar de standaardwaarden. Je andere "
 "tabbladen behouden hun instellingen. Dit kan niet ongedaan worden gemaakt."
 
-#: includes/class-assets.php:853
+#: includes/class-assets.php:854
 msgid ""
 "Every feature goes back to its default: some that you turned off will "
 "switch on, and some you turned on will switch off. Your other tabs keep "
@@ -9070,39 +9075,39 @@ msgstr ""
 "uitgeschakeld gaan weer aan, en sommige die je hebt ingeschakeld gaan uit. "
 "Je andere tabbladen behouden hun instellingen."
 
-#: includes/class-assets.php:854
+#: includes/class-assets.php:855
 msgid "Reset failed:"
 msgstr "Opnieuw instellen mislukt:"
 
-#: includes/class-assets.php:855
+#: includes/class-assets.php:856
 msgid "Could not load the preview."
 msgstr "Het voorbeeld kon niet worden geladen."
 
-#: includes/class-assets.php:856
+#: includes/class-assets.php:857
 msgid "Export failed:"
 msgstr "Export mislukt:"
 
-#: includes/class-assets.php:858
+#: includes/class-assets.php:859
 msgid "Imported successfully!"
 msgstr "Succesvol geïmporteerd!"
 
-#: includes/class-assets.php:859
+#: includes/class-assets.php:860
 msgid "Import failed:"
 msgstr "Import mislukt:"
 
-#: includes/class-assets.php:860
+#: includes/class-assets.php:861
 msgid "Please select a JSON file first."
 msgstr "Selecteer eerst een JSON-bestand."
 
-#: includes/class-assets.php:861
+#: includes/class-assets.php:862
 msgid "Invalid JSON file."
 msgstr "Ongeldig JSON-bestand."
 
-#: includes/class-assets.php:862
+#: includes/class-assets.php:863
 msgid "Replace current settings?"
 msgstr "Huidige instellingen vervangen?"
 
-#: includes/class-assets.php:863
+#: includes/class-assets.php:864
 msgid ""
 "Settings in the file will replace your current ones. Anything the file does "
 "not include stays as it is."
@@ -9110,107 +9115,111 @@ msgstr ""
 "Instellingen in het bestand vervangen je huidige instellingen. Alles wat "
 "niet in het bestand staat, blijft zoals het is."
 
-#: includes/class-assets.php:864
+#: includes/class-assets.php:865
 msgid "Replace settings"
 msgstr "Instellingen vervangen"
 
-#: includes/class-assets.php:865
+#: includes/class-assets.php:866
 msgid "Starting..."
 msgstr "Starten..."
 
-#: includes/class-assets.php:866
+#: includes/class-assets.php:867
 msgid "Migrating..."
 msgstr "Migreren..."
 
-#: includes/class-assets.php:870
+#: includes/class-assets.php:871
 msgid "Migration completed with errors. Check the logs for details."
 msgstr "Migratie voltooid met fouten. Controleer de logs voor details."
 
-#: includes/class-assets.php:871
+#: includes/class-assets.php:872
 msgid "Dry run complete. No data was imported. Run again without dry run to import."
 msgstr ""
 "Proefrun voltooid. Er zijn geen gegevens geïmporteerd. Voer opnieuw uit "
 "zonder proefrun om te importeren."
 
-#: includes/class-assets.php:872
+#: includes/class-assets.php:873
 msgid "Migration completed successfully."
 msgstr "Migratie succesvol voltooid."
 
-#: includes/class-assets.php:873
+#: includes/class-assets.php:874
 msgid "Migration failed."
 msgstr "Migratie mislukt."
 
-#: includes/class-assets.php:874
+#: includes/class-assets.php:875
 msgid "Complete"
 msgstr "Voltooid"
 
-#: includes/class-assets.php:876
+#: includes/class-assets.php:877
 msgid "Request failed."
 msgstr "Aanvraag mislukt."
 
-#: includes/class-assets.php:909
+#: includes/class-assets.php:910
 msgid "Please enter a reply."
 msgstr "Voer een antwoord in."
 
-#: includes/class-assets.php:911
+#: includes/class-assets.php:912
 msgid "Send Reply"
 msgstr "Antwoord verzenden"
 
-#: includes/class-assets.php:912
+#: includes/class-assets.php:913
 msgid "Reply saved."
 msgstr "Antwoord opgeslagen."
 
-#: includes/class-assets.php:913
+#: includes/class-assets.php:914
 msgid "Failed to save reply."
 msgstr "Antwoord opslaan mislukt."
 
-#: includes/class-assets.php:925 includes/core/class-post-types.php:156
+#: includes/class-assets.php:922
+msgid "Kept as drafts:"
+msgstr "Bewaard als concept:"
+
+#: includes/class-assets.php:927 includes/core/class-post-types.php:156
 msgid "View Listings"
 msgstr "Vermeldingen bekijken"
 
-#: includes/class-assets.php:926
+#: includes/class-assets.php:928
 msgid "View Action Scheduler"
 msgstr "Action Scheduler bekijken"
 
-#: includes/class-assets.php:927
+#: includes/class-assets.php:929
 msgid "Import queued."
 msgstr "Import in de wachtrij gezet."
 
-#: includes/class-assets.php:928
+#: includes/class-assets.php:930
 msgid "Continue import"
 msgstr "Import voortzetten"
 
-#: includes/class-assets.php:929
+#: includes/class-assets.php:931
 msgid "Rows left out, add them by hand:"
 msgstr "Overgeslagen rijen, voeg ze handmatig toe:"
 
-#: includes/class-assets.php:930
+#: includes/class-assets.php:932
 msgid "Import failed - retrying…"
 msgstr "Import mislukt - opnieuw proberen…"
 
-#: includes/class-assets.php:932
+#: includes/class-assets.php:934
 msgid "Import finished."
 msgstr "Import voltooid."
 
-#: includes/class-assets.php:933
+#: includes/class-assets.php:935
 msgid "Import is still running in the background."
 msgstr "Import wordt nog steeds op de achtergrond uitgevoerd."
 
-#: includes/class-assets.php:934
+#: includes/class-assets.php:936
 msgid "Lost track of the import. Refresh to check its status."
 msgstr ""
 "De import is niet meer te volgen. Vernieuw de pagina om de status te "
 "controleren."
 
-#: includes/class-assets.php:935
+#: includes/class-assets.php:937
 msgid "Demo import queued. Importing in background…"
 msgstr "Demo-import in de wachtrij. Wordt op de achtergrond geïmporteerd…"
 
-#: includes/class-assets.php:937
+#: includes/class-assets.php:939
 msgid "Queueing…"
 msgstr "In de wachtrij plaatsen…"
 
-#: includes/class-assets.php:938
+#: includes/class-assets.php:940
 msgid ""
 "Demo listings already exist. Re-running will add duplicate demo content. "
 "Continue?"
@@ -9218,11 +9227,11 @@ msgstr ""
 "Demovermeldingen bestaan al. Opnieuw uitvoeren voegt dubbele demo-inhoud "
 "toe. Doorgaan?"
 
-#: includes/class-assets.php:939
+#: includes/class-assets.php:941
 msgid "Failed to queue demo import."
 msgstr "Demo-import in de wachtrij plaatsen mislukt."
 
-#: includes/class-assets.php:940
+#: includes/class-assets.php:942
 msgid ""
 "Permanently delete ALL demo listings and their demo images? This cannot be "
 "undone. Your own real listings are not affected."
@@ -9231,23 +9240,23 @@ msgstr ""
 "kan niet ongedaan worden gemaakt. Je eigen echte vermeldingen worden niet "
 "beïnvloed."
 
-#: includes/class-assets.php:941
+#: includes/class-assets.php:943
 msgid "Delete demo data?"
 msgstr "Demo-gegevens verwijderen?"
 
-#: includes/class-assets.php:943
+#: includes/class-assets.php:945
 msgid "Deleting…"
 msgstr "Verwijderen…"
 
-#: includes/class-assets.php:944
+#: includes/class-assets.php:946
 msgid "No demo data found to delete."
 msgstr "Geen demo-gegevens gevonden om te verwijderen."
 
-#: includes/class-assets.php:945
+#: includes/class-assets.php:947
 msgid "Demo data deleted."
 msgstr "Demo-gegevens verwijderd."
 
-#: includes/class-assets.php:946
+#: includes/class-assets.php:948
 msgid "Failed to delete demo data."
 msgstr "Demo-gegevens verwijderen mislukt."
 
@@ -9284,8 +9293,8 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:1705
 #: includes/rest/class-listings-controller.php:2008
 #: includes/rest/class-listings-controller.php:2029
-#: includes/rest/class-reviews-controller.php:236
-#: includes/rest/class-reviews-controller.php:481
+#: includes/rest/class-reviews-controller.php:235
+#: includes/rest/class-reviews-controller.php:480
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-services-controller.php:304
 #: includes/rest/class-space-listings-controller.php:159
@@ -9386,17 +9395,13 @@ msgstr ""
 "Sta bedrijfseigenaren toe het eigendom op te eisen van niet-geverifieerde "
 "vermeldingen."
 
-#: includes/class-features.php:57 includes/class-template-helpers.php:486
-#: templates/blocks/user-dashboard/nav.php:173
-#: src/blocks/user-dashboard/index.js:35
-msgid "Favorites"
-msgstr "Favorieten"
+#: includes/class-features.php:57
+msgid "Saved listings"
+msgstr "Opgeslagen vermeldingen"
 
 #: includes/class-features.php:58
-msgid "Let logged-in users save listings to a personal favorites list."
-msgstr ""
-"Laat ingelogde gebruikers vermeldingen opslaan in een persoonlijke "
-"favorietenlijst."
+msgid "Let logged-in users save listings to a personal list."
+msgstr "Laat ingelogde gebruikers vermeldingen opslaan in een persoonlijke lijst."
 
 #: includes/class-features.php:65
 msgid "Contact Owner Form"
@@ -9767,34 +9772,34 @@ msgstr "Je moet ingelogd zijn om deze actie uit te voeren."
 msgid "Unlock with WB Listora Pro"
 msgstr "Ontgrendel met WB Listora Pro"
 
-#: includes/class-template-helpers.php:1598
+#: includes/class-template-helpers.php:1619
 #: includes/workflow/class-notifications.php:1053
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s tot %2$s"
 
-#: includes/class-template-helpers.php:1848
+#: includes/class-template-helpers.php:1869
 msgid "Book"
 msgstr "Boeken"
 
-#: includes/class-template-helpers.php:1850
+#: includes/class-template-helpers.php:1871
 msgid "Get tickets"
 msgstr "Tickets kopen"
 
-#: includes/class-template-helpers.php:1855
+#: includes/class-template-helpers.php:1876
 msgid "Book appointment"
 msgstr "Afspraak maken"
 
-#: includes/class-template-helpers.php:1856
+#: includes/class-template-helpers.php:1877
 msgid "Enroll"
 msgstr "Inschrijven"
 
-#: includes/class-template-helpers.php:1867
+#: includes/class-template-helpers.php:1888
 msgid "Call"
 msgstr "Bellen"
 
-#: includes/class-template-helpers.php:1870
+#: includes/class-template-helpers.php:1891
 #: includes/core/class-listing-type-defaults.php:103
 #: includes/core/class-listing-type-defaults.php:230
 #: includes/core/class-listing-type-defaults.php:450
@@ -9809,23 +9814,23 @@ msgstr "Bellen"
 msgid "Website"
 msgstr "Website"
 
-#: includes/class-template-helpers.php:2534
+#: includes/class-template-helpers.php:2555
 msgid "Opening hours must be a list."
 msgstr "Openingstijden moeten een lijst zijn."
 
-#: includes/class-template-helpers.php:2562
+#: includes/class-template-helpers.php:2583
 #. translators: 1: day name, 2: maximum number of ranges.
 #, php-format
 msgid "%1$s has too many opening times. You can add up to %2$d per day."
 msgstr "%1$s heeft te veel openingstijden. Je kunt er tot %2$d per dag toevoegen."
 
-#: includes/class-template-helpers.php:2581
+#: includes/class-template-helpers.php:2602
 #. translators: %s: day name.
 #, php-format
 msgid "%s has an opening time that is not a valid time."
 msgstr "%s heeft een openingstijd die geen geldige tijd is."
 
-#: includes/class-template-helpers.php:2600
+#: includes/class-template-helpers.php:2621
 #. translators: %s: day name.
 #, php-format
 msgid ""
@@ -9835,7 +9840,7 @@ msgstr ""
 "%s heeft twee openingstijden die elkaar overlappen. Pas ze aan zodat ze "
 "niet in elkaar overlopen."
 
-#: includes/class-template-helpers.php:2738
+#: includes/class-template-helpers.php:2759
 msgid ""
 "You will not see each other's reviews, and you cannot contact each other. "
 "You can unblock them on your dashboard, under Profile, in Blocked Members."
@@ -9844,36 +9849,36 @@ msgstr ""
 "elkaar opnemen. Je kunt dit lid deblokkeren op je dashboard, onder Profiel, "
 "bij Geblokkeerde leden."
 
-#: includes/class-template-helpers.php:2745
+#: includes/class-template-helpers.php:2766
 #. translators: %s: member's display name.
 #, php-format
 msgid "Block %s?"
 msgstr "%s blokkeren?"
 
-#: includes/class-template-helpers.php:2901
+#: includes/class-template-helpers.php:2922
 msgid "Member"
 msgstr "Lid"
 
-#: includes/class-template-helpers.php:2903
+#: includes/class-template-helpers.php:2924
 msgid "Former member"
 msgstr "Voormalig lid"
 
-#: includes/class-template-helpers.php:2905
+#: includes/class-template-helpers.php:2926
 msgid "Anonymous"
 msgstr "Anoniem"
 
-#: includes/class-template-helpers.php:3080
-#: includes/class-template-helpers.php:3098
+#: includes/class-template-helpers.php:3101
+#: includes/class-template-helpers.php:3119
 msgid "Security check failed. Reload the page and try again."
 msgstr "Beveiligingscontrole mislukt. Laad de pagina opnieuw en probeer het opnieuw."
 
-#: includes/class-template-helpers.php:3581
+#: includes/class-template-helpers.php:3602
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "From %s"
 msgstr "Vanaf %s"
 
-#: includes/class-template-helpers.php:3585
+#: includes/class-template-helpers.php:3606
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "%s/hr"
@@ -10495,24 +10500,24 @@ msgid "List the current user's saved listings."
 msgstr "De opgeslagen vermeldingen van de huidige gebruiker weergeven."
 
 #: includes/core/class-abilities.php:173
-msgid "List favorites"
-msgstr "Favorieten weergeven"
+msgid "List saved listings"
+msgstr "Opgeslagen vermeldingen weergeven"
 
 #: includes/core/class-abilities.php:174
 msgid "Save a listing."
 msgstr "Een vermelding opslaan."
 
 #: includes/core/class-abilities.php:174
-msgid "Add favorite"
-msgstr "Favoriet toevoegen"
+msgid "Save a listing"
+msgstr "Een vermelding opslaan"
 
 #: includes/core/class-abilities.php:175
 msgid "Remove a saved listing."
 msgstr "Een opgeslagen vermelding verwijderen."
 
 #: includes/core/class-abilities.php:175
-msgid "Remove favorite"
-msgstr "Favoriet verwijderen"
+msgid "Remove a saved listing"
+msgstr "Een opgeslagen vermelding verwijderen"
 
 #: includes/core/class-abilities.php:176
 msgid "Send a message to a listing owner. Sends an email."
@@ -11267,11 +11272,11 @@ msgstr ""
 "Moet true zijn. Hiermee wordt iets verwijderd, overschreven, uitgegeven of "
 "verstuurd, dus vraag dat eerst aan de sitebeheerder."
 
-#: includes/core/class-abilities.php:546
+#: includes/core/class-abilities.php:547
 msgid "Media IDs of the gallery pictures."
 msgstr "Media-ID's van de afbeeldingen in de galerij."
 
-#: includes/core/class-abilities.php:569
+#: includes/core/class-abilities.php:570
 msgid ""
 "Profile address per platform. Replaces all saved links, so send the ones to "
 "keep too."
@@ -11279,7 +11284,7 @@ msgstr ""
 "Profieladres per platform. Vervangt alle opgeslagen links, dus stuur ook de "
 "links mee die je wilt behouden."
 
-#: includes/core/class-abilities.php:619
+#: includes/core/class-abilities.php:620
 msgid ""
 "Admin screen with the whole list. It can show more than was asked for: it "
 "does not have every filter."
@@ -15112,15 +15117,15 @@ msgstr "Fout bij het uploaden van het bestand (code %d)."
 msgid "No migrator is registered for that source."
 msgstr "Er is geen migrator geregistreerd voor die bron."
 
-#: includes/import-export/class-background-import.php:486
+#: includes/import-export/class-background-import.php:501
 msgid "The site is busy. Please try again."
 msgstr "De site is bezig. Probeer het opnieuw."
 
-#: includes/import-export/class-background-import.php:513
+#: includes/import-export/class-background-import.php:528
 msgid "Only a file import that failed can be continued."
 msgstr "Alleen een bestandsimport die is mislukt, kun je voortzetten."
 
-#: includes/import-export/class-background-import.php:520
+#: includes/import-export/class-background-import.php:535
 msgid ""
 "This import cannot be continued: its file was deleted. A file is kept for "
 "one day after an import fails."
@@ -15128,11 +15133,11 @@ msgstr ""
 "Deze import kun je niet voortzetten: het bestand is verwijderd. Een bestand "
 "wordt één dag bewaard nadat een import is mislukt."
 
-#: includes/import-export/class-background-import.php:527
+#: includes/import-export/class-background-import.php:543
 msgid "The import file could not be opened. Please try again."
 msgstr "Het importbestand kon niet worden geopend. Probeer het opnieuw."
 
-#: includes/import-export/class-background-import.php:543
+#: includes/import-export/class-background-import.php:559
 #. translators: %d: row number.
 #, php-format
 msgid "Row %d was added, but it may be incomplete. Check this listing."
@@ -15140,13 +15145,13 @@ msgstr ""
 "Rij %d is toegevoegd, maar is mogelijk onvolledig. Controleer deze "
 "vermelding."
 
-#: includes/import-export/class-background-import.php:550
+#: includes/import-export/class-background-import.php:566
 #. translators: %d: row number.
 #, php-format
 msgid "Row %d was left out. Add it by hand."
 msgstr "Rij %d is overgeslagen. Voeg deze handmatig toe."
 
-#: includes/import-export/class-background-import.php:619
+#: includes/import-export/class-background-import.php:711
 #. translators: %d: number of rows.
 #, php-format
 msgid ""
@@ -15162,7 +15167,7 @@ msgstr[1] ""
 "De eerste %d rijen zijn klaar: verwijder ze uit het bestand voordat je de "
 "rest importeert, anders worden ze opnieuw toegevoegd."
 
-#: includes/import-export/class-background-import.php:635
+#: includes/import-export/class-background-import.php:727
 #. translators: %d: number of failed attempts at the same import chunk.
 #, php-format
 msgid "Import failed after %d attempt at the same chunk."
@@ -15170,7 +15175,7 @@ msgid_plural "Import failed after %d attempts at the same chunk."
 msgstr[0] "Import mislukt na %d poging voor hetzelfde blok."
 msgstr[1] "Import mislukt na %d pogingen voor hetzelfde blok."
 
-#: includes/import-export/class-background-import.php:643
+#: includes/import-export/class-background-import.php:735
 #. translators: %d: row number.
 #, php-format
 msgid ""
@@ -15181,7 +15186,7 @@ msgstr ""
 "bestand is rij 1. Voortzetten gaat verder met de volgende rij. Het bestand "
 "wordt één dag bewaard."
 
-#: includes/import-export/class-background-import.php:646
+#: includes/import-export/class-background-import.php:738
 #. translators: %d: row number.
 #, php-format
 msgid ""
@@ -15193,76 +15198,76 @@ msgstr ""
 "bestand is rij 1. Voortzetten slaat deze rij over en gaat verder met de "
 "volgende. Het bestand wordt één dag bewaard."
 
-#: includes/import-export/class-background-import.php:668
+#: includes/import-export/class-background-import.php:760
 msgid "The import was interrupted and continues where it stopped."
 msgstr "De import is onderbroken en gaat verder waar hij is gestopt."
 
-#: includes/import-export/class-background-import.php:761
+#: includes/import-export/class-background-import.php:853
 #. translators: %s: demo pack slug
 #, php-format
 msgid "Demo pack \"%s\" not found, skipped."
 msgstr "Demopakket \"%s\" niet gevonden, overgeslagen."
 
-#: includes/import-export/class-background-import.php:796
+#: includes/import-export/class-background-import.php:888
 msgid "Import source file is missing."
 msgstr "Het bronbestand voor de import ontbreekt."
 
-#: includes/import-export/class-background-import.php:944
+#: includes/import-export/class-background-import.php:1036
 msgid "The migration source is no longer available."
 msgstr "De migratiebron is niet meer beschikbaar."
 
-#: includes/import-export/class-background-import.php:1226
+#: includes/import-export/class-background-import.php:1318
 msgid "Background import run identifier."
 msgstr "Identificatie van de achtergrondimportrun."
 
-#: includes/import-export/class-background-import.php:1266
+#: includes/import-export/class-background-import.php:1358
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "Slug van het vermeldingstype voor geïmporteerde vermeldingen."
 
-#: includes/import-export/class-background-import.php:1274
+#: includes/import-export/class-background-import.php:1366
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "Toewijzing van kolomindex naar veldsleutel, JSON-gecodeerd."
 
-#: includes/import-export/class-background-import.php:1303
+#: includes/import-export/class-background-import.php:1395
 #: includes/rest/class-import-export-controller.php:222
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 "Geen CSV-bestand geüpload. Verstuur het bestand als \"file\" in "
 "multipart/form-data."
 
-#: includes/import-export/class-background-import.php:1314
+#: includes/import-export/class-background-import.php:1406
 #: includes/rest/class-import-export-controller.php:234
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Ongeldig bestandstype. Upload een CSV-bestand."
 
-#: includes/import-export/class-background-import.php:1329
+#: includes/import-export/class-background-import.php:1421
 #: includes/rest/class-import-export-controller.php:254
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 "Ongeldige of lege kolomtoewijzing. Koppel minstens één kolom aan een veld "
 "van de vermelding."
 
-#: includes/import-export/class-background-import.php:1416
+#: includes/import-export/class-background-import.php:1508
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr "Importrun niet gevonden. Mogelijk is hij al voltooid en opgeruimd."
 
-#: includes/import-export/class-background-import.php:1790
+#: includes/import-export/class-background-import.php:1884
 msgid "The import source file could not be read."
 msgstr "Het bronbestand voor de import kon niet worden gelezen."
 
-#: includes/import-export/class-background-import.php:1804
+#: includes/import-export/class-background-import.php:1898
 msgid "Could not create the import staging directory."
 msgstr "Kan de tijdelijke map voor de import niet aanmaken."
 
-#: includes/import-export/class-background-import.php:1831
-#: includes/import-export/class-background-import.php:1899
+#: includes/import-export/class-background-import.php:1925
+#: includes/import-export/class-background-import.php:1993
 msgid "Could not stage the import file for background processing."
 msgstr "Kan het importbestand niet voorbereiden voor achtergrondverwerking."
 
-#: includes/import-export/class-background-import.php:1865
+#: includes/import-export/class-background-import.php:1959
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -15272,11 +15277,11 @@ msgstr ""
 "Dit JSON-bestand is te groot om veilig te importeren. Splits het op in "
 "kleinere bestanden of exporteer het als CSV (limiet: %s)."
 
-#: includes/import-export/class-background-import.php:1876
+#: includes/import-export/class-background-import.php:1970
 msgid "Could not read the uploaded JSON file."
 msgstr "Kan het geüploade JSON-bestand niet lezen."
 
-#: includes/import-export/class-background-import.php:1886
+#: includes/import-export/class-background-import.php:1980
 msgid "The uploaded file is not valid JSON."
 msgstr "Het geüploade bestand is geen geldige JSON."
 
@@ -15848,11 +15853,11 @@ msgstr "Frontend-wizard voor het indienen van vermeldingen door eindgebruikers."
 
 #: includes/page-registry-helpers.php:368
 msgid ""
-"Logged-in user dashboard - listings, reviews, favorites, credits, and "
+"Logged-in user dashboard - listings, reviews, saved listings, credits, and "
 "profile tabs."
 msgstr ""
-"Dashboard van ingelogde gebruikers - vermeldingen, beoordelingen, "
-"favorieten, credits en profieltabbladen."
+"Dashboard van ingelogde gebruikers - tabbladen voor vermeldingen, "
+"recensies, opgeslagen vermeldingen, credits en profiel."
 
 #: includes/page-registry-helpers.php:390
 msgid "Browse the directory by category."
@@ -15955,18 +15960,18 @@ msgstr "Verzameling"
 #: includes/privacy/class-privacy-exporter.php:449
 #. translators: %s: product name
 #, php-format
-msgid "%s Favorites"
-msgstr "%s Favorieten"
+msgid "%s saved listings"
+msgstr "%s opgeslagen vermeldingen"
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1187
-#: includes/rest/class-reviews-controller.php:1268
+#: includes/rest/class-reviews-controller.php:1186
+#: includes/rest/class-reviews-controller.php:1267
 msgid "Review not found."
 msgstr "Beoordeling niet gevonden."
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1115
-#: includes/rest/class-reviews-controller.php:1134
+#: includes/rest/class-reviews-controller.php:1114
+#: includes/rest/class-reviews-controller.php:1133
 msgid "Reviews are currently disabled on this site."
 msgstr "Beoordelingen zijn momenteel uitgeschakeld op deze site."
 
@@ -16396,19 +16401,19 @@ msgstr ""
 "E-mailkeuzes om te wijzigen, gebeurtenis => aan of uit. Weggelaten "
 "gebeurtenissen houden hun waarde."
 
-#: includes/rest/class-dashboard-controller.php:771
+#: includes/rest/class-dashboard-controller.php:773
 msgid "Please enter a display name."
 msgstr "Voer een weergavenaam in."
 
-#: includes/rest/class-dashboard-controller.php:831
+#: includes/rest/class-dashboard-controller.php:833
 msgid "Enter your current password to change your email address."
 msgstr "Voer je huidige wachtwoord in om je e-mailadres te wijzigen."
 
-#: includes/rest/class-dashboard-controller.php:838
+#: includes/rest/class-dashboard-controller.php:840
 msgid "That password is not correct."
 msgstr "Dat wachtwoord is niet juist."
 
-#: includes/rest/class-dashboard-controller.php:902
+#: includes/rest/class-dashboard-controller.php:904
 msgid ""
 "Check your new email address for a confirmation link. Your address will not "
 "change until you open it."
@@ -16416,71 +16421,71 @@ msgstr ""
 "Controleer je nieuwe e-mailadres op een bevestigingslink. Je adres "
 "verandert pas als je die opent."
 
-#: includes/rest/class-dashboard-controller.php:962
+#: includes/rest/class-dashboard-controller.php:964
 #. translators: 1: star rating, 2: listing title
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr "Nieuwe beoordeling van %1$d sterren op %2$s"
 
-#: includes/rest/class-dashboard-controller.php:964
+#: includes/rest/class-dashboard-controller.php:966
 msgid "your listing"
 msgstr "je vermelding"
 
-#: includes/rest/class-dashboard-controller.php:968
+#: includes/rest/class-dashboard-controller.php:970
 msgid "a listing"
 msgstr "een vermelding"
 
-#: includes/rest/class-dashboard-controller.php:972
+#: includes/rest/class-dashboard-controller.php:974
 #: includes/workflow/class-suite-notifications.php:145
 #. translators: %s: listing title
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr "De eigenaar heeft gereageerd op je beoordeling van \"%s\""
 
-#: includes/rest/class-dashboard-controller.php:975
+#: includes/rest/class-dashboard-controller.php:977
 #: includes/workflow/class-suite-notifications.php:186
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr "Je opeising voor \"%s\" is goedgekeurd"
 
-#: includes/rest/class-dashboard-controller.php:978
+#: includes/rest/class-dashboard-controller.php:980
 #: includes/workflow/class-suite-notifications.php:192
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr "Je opeising voor \"%s\" is afgewezen"
 
-#: includes/rest/class-dashboard-controller.php:981
+#: includes/rest/class-dashboard-controller.php:983
 #: includes/workflow/class-suite-notifications.php:163
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr "Je opeising voor \"%s\" wacht op beoordeling"
 
-#: includes/rest/class-dashboard-controller.php:987
+#: includes/rest/class-dashboard-controller.php:989
 #: includes/workflow/class-suite-notifications.php:82
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr "Je vermelding \"%s\" is afgewezen"
 
-#: includes/rest/class-dashboard-controller.php:990
+#: includes/rest/class-dashboard-controller.php:992
 #: includes/workflow/class-suite-notifications.php:88
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr "Je vermelding \"%s\" is verlopen"
 
-#: includes/rest/class-dashboard-controller.php:1067
+#: includes/rest/class-dashboard-controller.php:1069
 msgid "Notifications marked as read."
 msgstr "Meldingen gemarkeerd als gelezen."
 
 #: includes/rest/class-favorites-controller.php:101
 #: includes/rest/class-favorites-controller.php:226
 #: includes/rest/class-favorites-controller.php:327
-msgid "Favorites are not enabled."
-msgstr "Favorieten zijn niet ingeschakeld."
+msgid "Saving listings is turned off."
+msgstr "Het opslaan van vermeldingen is uitgeschakeld."
 
 #: includes/rest/class-favorites-controller.php:269
 msgid "Already saved."
@@ -16968,31 +16973,31 @@ msgstr ""
 "Sterbeoordelingen per criterium, met de criteriumslug als sleutel (waarden "
 "1-5)."
 
-#: includes/rest/class-reviews-controller.php:486
+#: includes/rest/class-reviews-controller.php:485
 msgid "You cannot review your own listing."
 msgstr "Je kunt je eigen vermelding niet beoordelen."
 
-#: includes/rest/class-reviews-controller.php:510
+#: includes/rest/class-reviews-controller.php:509
 msgid "You have already reviewed this listing."
 msgstr "Je hebt deze vermelding al beoordeeld."
 
-#: includes/rest/class-reviews-controller.php:595
+#: includes/rest/class-reviews-controller.php:594
 msgid "Failed to submit review."
 msgstr "Het indienen van de beoordeling is mislukt."
 
-#: includes/rest/class-reviews-controller.php:647
+#: includes/rest/class-reviews-controller.php:646
 msgid "Review published!"
 msgstr "Beoordeling gepubliceerd!"
 
-#: includes/rest/class-reviews-controller.php:648
+#: includes/rest/class-reviews-controller.php:647
 msgid "Review submitted and pending approval."
 msgstr "Beoordeling ingediend. Ze wacht op goedkeuring."
 
-#: includes/rest/class-reviews-controller.php:735
+#: includes/rest/class-reviews-controller.php:734
 msgid "You do not have permission to change review status."
 msgstr "Je hebt geen toestemming om de status van de beoordeling te wijzigen."
 
-#: includes/rest/class-reviews-controller.php:805
+#: includes/rest/class-reviews-controller.php:804
 msgid ""
 "Your changes were saved. This review is awaiting approval again before it "
 "shows publicly."
@@ -17000,23 +17005,23 @@ msgstr ""
 "Je wijzigingen zijn opgeslagen. Deze beoordeling wacht opnieuw op "
 "goedkeuring voordat ze openbaar wordt getoond."
 
-#: includes/rest/class-reviews-controller.php:856
+#: includes/rest/class-reviews-controller.php:855
 msgid "The review could not be deleted. Please try again."
 msgstr "De beoordeling kon niet worden verwijderd. Probeer het opnieuw."
 
-#: includes/rest/class-reviews-controller.php:911
+#: includes/rest/class-reviews-controller.php:910
 msgid "You have already voted on this review."
 msgstr "Je hebt al op deze beoordeling gestemd."
 
-#: includes/rest/class-reviews-controller.php:925
+#: includes/rest/class-reviews-controller.php:924
 msgid "You cannot vote on your own review."
 msgstr "Je kunt niet op je eigen beoordeling stemmen."
 
-#: includes/rest/class-reviews-controller.php:1044
+#: includes/rest/class-reviews-controller.php:1043
 msgid "You have already reported this review."
 msgstr "Je hebt deze beoordeling al gemeld."
 
-#: includes/rest/class-reviews-controller.php:1076
+#: includes/rest/class-reviews-controller.php:1075
 #. translators: %d: minimum number of characters required for a review.
 #, php-format
 msgid "Review must be at least %d character."
@@ -17024,7 +17029,7 @@ msgid_plural "Review must be at least %d characters."
 msgstr[0] "De beoordeling moet minstens %d teken bevatten."
 msgstr[1] "De beoordeling moet minstens %d tekens bevatten."
 
-#: includes/rest/class-reviews-controller.php:1244
+#: includes/rest/class-reviews-controller.php:1243
 msgid "Owner replies are currently disabled on this site."
 msgstr "Reacties van eigenaren zijn momenteel uitgeschakeld op deze site."
 
@@ -17410,7 +17415,7 @@ msgid "Near a location"
 msgstr "In de buurt van een locatie"
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:350
+#: templates/blocks/listing-search/filters.php:351
 msgid "Today"
 msgstr "Vandaag"
 
@@ -18439,7 +18444,7 @@ msgid "Add a listing"
 msgstr "Vermelding toevoegen"
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:404
+#: templates/blocks/listing-search/filters.php:405
 msgid "Clear All Filters"
 msgstr "Alle filters wissen"
 
@@ -18459,20 +18464,20 @@ msgstr "Lijstweergave"
 msgid "Sort by"
 msgstr "Sorteren op"
 
-#: templates/blocks/listing-map/map.php:30
-#: templates/blocks/listing-map/map.php:36
+#: templates/blocks/listing-map/map.php:31
+#: templates/blocks/listing-map/map.php:37
 msgid "Show map"
 msgstr "Kaart tonen"
 
-#: templates/blocks/listing-map/map.php:31
+#: templates/blocks/listing-map/map.php:32
 msgid "Hide map"
 msgstr "Kaart verbergen"
 
-#: templates/blocks/listing-map/map.php:42
+#: templates/blocks/listing-map/map.php:43
 msgid "Skip map, go to listing results"
 msgstr "Kaart overslaan, naar vermeldingsresultaten gaan"
 
-#: templates/blocks/listing-map/map.php:54
+#: templates/blocks/listing-map/map.php:55
 #. translators: %d: number of markers
 #, php-format
 msgid "Map showing %d listing location"
@@ -18480,16 +18485,20 @@ msgid_plural "Map showing %d listing locations"
 msgstr[0] "Kaart met %d Vermelding-locatie"
 msgstr[1] "Kaart met %d Vermelding-locaties"
 
-#: templates/blocks/listing-map/map.php:77
+#: templates/blocks/listing-map/map.php:65
+msgid "The map with your listings shows here on the published page."
+msgstr "De kaart met je vermeldingen wordt hier getoond op de gepubliceerde pagina."
+
+#: templates/blocks/listing-map/map.php:82
 #: templates/blocks/listing-search/search-bar.php:117
 msgid "Find listings near your location"
 msgstr "Zoek vermeldingen in je buurt"
 
-#: templates/blocks/listing-map/map.php:93
+#: templates/blocks/listing-map/map.php:98
 msgid "Search listings in this map area"
 msgstr "Zoek vermeldingen in dit kaartgebied"
 
-#: templates/blocks/listing-map/map.php:98
+#: templates/blocks/listing-map/map.php:103
 msgid "Search this area"
 msgstr "Zoek in dit gebied"
 
@@ -18597,43 +18606,43 @@ msgstr "%s en hoger"
 msgid "Show all features (%s)"
 msgstr "Alle kenmerken tonen (%s)"
 
-#: templates/blocks/listing-search/filters.php:301
+#: templates/blocks/listing-search/filters.php:302
 msgid "Min"
 msgstr "Min"
 
-#: templates/blocks/listing-search/filters.php:303
+#: templates/blocks/listing-search/filters.php:304
 #. translators: %s: filter label
 #, php-format
 msgid "Minimum %s"
 msgstr "Minimum %s"
 
-#: templates/blocks/listing-search/filters.php:311
+#: templates/blocks/listing-search/filters.php:312
 msgid "Max"
 msgstr "Max"
 
-#: templates/blocks/listing-search/filters.php:313
+#: templates/blocks/listing-search/filters.php:314
 #. translators: %s: filter label
 #, php-format
 msgid "Maximum %s"
 msgstr "Maximum %s"
 
-#: templates/blocks/listing-search/filters.php:362
+#: templates/blocks/listing-search/filters.php:363
 msgid "This Weekend"
 msgstr "Dit weekend"
 
-#: templates/blocks/listing-search/filters.php:374
+#: templates/blocks/listing-search/filters.php:375
 msgid "Happening Now"
 msgstr "Nu bezig"
 
-#: templates/blocks/listing-search/filters.php:381
+#: templates/blocks/listing-search/filters.php:382
 msgid "From date"
 msgstr "Vanaf datum"
 
-#: templates/blocks/listing-search/filters.php:389
+#: templates/blocks/listing-search/filters.php:390
 msgid "To date"
 msgstr "Tot datum"
 
-#: templates/blocks/listing-search/filters.php:411
+#: templates/blocks/listing-search/filters.php:412
 msgid "Apply Filters"
 msgstr "Filters toepassen"
 
@@ -19181,8 +19190,8 @@ msgid "Save listings you like by clicking the heart icon."
 msgstr "Sla vermeldingen die je leuk vindt op door op het hartpictogram te klikken."
 
 #: templates/blocks/user-dashboard/tab-favorites.php:70
-msgid "Favorites pagination"
-msgstr "Paginering favorieten"
+msgid "Saved listings pagination"
+msgstr "Paginering opgeslagen vermeldingen"
 
 #: templates/blocks/user-dashboard/tab-leads.php:26
 msgid "All listings"
@@ -20668,8 +20677,8 @@ msgid "Show Rating"
 msgstr "Toon waardering"
 
 #: src/blocks/listing-card/index.js:61
-msgid "Show Favorite"
-msgstr "Toon favoriet"
+msgid "Show Save button"
+msgstr "Opslaanknop tonen"
 
 #: src/blocks/listing-card/index.js:66
 msgid "Show Type"
@@ -21032,8 +21041,8 @@ msgid "Show Listings"
 msgstr "Vermeldingen tonen"
 
 #: src/blocks/user-dashboard/index.js:61
-msgid "Show Favorites"
-msgstr "Favorieten tonen"
+msgid "Show Saved"
+msgstr "Opgeslagen tonen"
 
 #: src/blocks/user-dashboard/index.js:66
 msgid "Show Profile"
@@ -21223,7 +21232,7 @@ msgctxt "plugin edition name"
 msgid "Free"
 msgstr "Gratis"
 
-#: includes/class-template-helpers.php:1853
+#: includes/class-template-helpers.php:1874
 msgctxt "job listing button"
 msgid "Apply"
 msgstr "Solliciteren"
@@ -21333,7 +21342,7 @@ msgctxt "post status"
 msgid "Pending Email Verification"
 msgstr "Wacht op e-mailverificatie"
 
-#: templates/blocks/listing-map/map.php:106
+#: templates/blocks/listing-map/map.php:111
 #. translators: 1: markers drawn, 2: listings found
 #, php-format
 msgctxt "map marker cap notice"
@@ -21639,6 +21648,84 @@ msgstr "account"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "Mijn vermeldingen"
+
+#~ msgid "Save to favorites"
+#~ msgstr "Opslaan in favorieten"
+
+#, php-format
+#~ msgid "Saved listings: %d. Open Favorites tab."
+#~ msgstr "Opgeslagen vermeldingen: %d. Open het tabblad Favorieten."
+
+#~ msgid ""
+#~ "Warning: this removes every listing, review, favorite, claim, custom table, "
+#~ "and setting. Cannot be undone."
+#~ msgstr ""
+#~ "Let op: dit verwijdert alle Vermeldingen, Beoordelingen, favorieten, "
+#~ "opeisingen, aangepaste tabellen en instellingen. Dit kan niet ongedaan "
+#~ "worden gemaakt."
+
+#, php-format
+#~ msgid ""
+#~ "%s registers its listings, reviews, favorites, and claims with the "
+#~ "WordPress privacy tools. Use the core Export / Erase Personal Data screens "
+#~ "to fulfill GDPR data requests - plugin data is included automatically."
+#~ msgstr ""
+#~ "%s registreert zijn Vermeldingen, Beoordelingen, favorieten en opeisingen "
+#~ "bij de privacytools van WordPress. Gebruik de standaardschermen "
+#~ "Persoonlijke gegevens exporteren / wissen om GDPR-verzoeken af te handelen. "
+#~ "Plugingegevens worden automatisch meegenomen."
+
+#~ msgid "Favorite Added"
+#~ msgstr "Favoriet toegevoegd"
+
+#~ msgid "Favorite Removed"
+#~ msgstr "Favoriet verwijderd"
+
+#~ msgid "Remove from favorites"
+#~ msgstr "Verwijderen uit favorieten"
+
+#~ msgid "Could not update your favorites. Please try again."
+#~ msgstr "Kon je favorieten niet bijwerken. Probeer het opnieuw."
+
+#~ msgid "Favorites"
+#~ msgstr "Favorieten"
+
+#~ msgid "Let logged-in users save listings to a personal favorites list."
+#~ msgstr ""
+#~ "Laat ingelogde gebruikers vermeldingen opslaan in een persoonlijke "
+#~ "favorietenlijst."
+
+#~ msgid "List favorites"
+#~ msgstr "Favorieten weergeven"
+
+#~ msgid "Add favorite"
+#~ msgstr "Favoriet toevoegen"
+
+#~ msgid "Remove favorite"
+#~ msgstr "Favoriet verwijderen"
+
+#~ msgid ""
+#~ "Logged-in user dashboard - listings, reviews, favorites, credits, and "
+#~ "profile tabs."
+#~ msgstr ""
+#~ "Dashboard van ingelogde gebruikers - vermeldingen, beoordelingen, "
+#~ "favorieten, credits en profieltabbladen."
+
+#, php-format
+#~ msgid "%s Favorites"
+#~ msgstr "%s Favorieten"
+
+#~ msgid "Favorites are not enabled."
+#~ msgstr "Favorieten zijn niet ingeschakeld."
+
+#~ msgid "Favorites pagination"
+#~ msgstr "Paginering favorieten"
+
+#~ msgid "Show Favorite"
+#~ msgstr "Toon favoriet"
+
+#~ msgid "Show Favorites"
+#~ msgstr "Favorieten tonen"
 
 #~ msgid "Sent to admin when a new listing is submitted for review."
 #~ msgstr ""

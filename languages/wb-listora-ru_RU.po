@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-24T02:26:27+00:00\n"
+"POT-Creation-Date: 2026-12-24T18:52:32+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -94,55 +94,55 @@ msgstr "Перейти в каталог"
 msgid "More categories"
 msgstr "Ещё категории"
 
-#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:56 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:39
 #: includes/submission-field-renderer.php:473
 msgid "Sunday"
 msgstr "Воскресенье"
 
-#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:57 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:40
 #: includes/submission-field-renderer.php:467
 msgid "Monday"
 msgstr "Понедельник"
 
-#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:58 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:41
 #: includes/submission-field-renderer.php:468
 msgid "Tuesday"
 msgstr "Вторник"
 
-#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:59 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:42
 #: includes/submission-field-renderer.php:469
 msgid "Wednesday"
 msgstr "Среда"
 
-#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:60 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:43
 #: includes/submission-field-renderer.php:470
 msgid "Thursday"
 msgstr "Четверг"
 
-#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:61 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:44
 #: includes/submission-field-renderer.php:471
 msgid "Friday"
 msgstr "Пятница"
 
-#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2539
+#: blocks/listing-detail/render.php:62 includes/class-template-helpers.php:2560
 #: includes/core/class-business-hours.php:45
 #: includes/submission-field-renderer.php:472
 msgid "Saturday"
 msgstr "Суббота"
 
 #: blocks/listing-detail/render.php:74 blocks/listing-detail/render.php:501
-#: includes/class-assets.php:359 includes/submission-field-renderer.php:515
+#: includes/class-assets.php:360 includes/submission-field-renderer.php:515
 #: includes/submission-field-renderer.php:573
 msgid "Closed"
 msgstr "Закрыто"
 
-#: blocks/listing-detail/render.php:76 includes/class-assets.php:363
+#: blocks/listing-detail/render.php:76 includes/class-assets.php:364
 #: includes/submission-field-renderer.php:515
 msgid "Open 24 Hours"
 msgstr "Открыто круглосуточно"
@@ -156,7 +156,7 @@ msgid "You're viewing this as a site manager."
 msgstr "Вы просматриваете это как менеджер сайта."
 
 #: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:452
-#: includes/class-assets.php:442 includes/workflow/class-status-manager.php:636
+#: includes/class-assets.php:443 includes/workflow/class-status-manager.php:636
 msgid "Published"
 msgstr "Опубликовано"
 
@@ -221,7 +221,7 @@ msgstr "Навигация"
 
 #: blocks/listing-detail/render.php:482 blocks/listing-grid/render.php:225
 #: includes/admin/class-featured-metabox.php:42
-#: includes/admin/class-listing-columns.php:180 includes/class-assets.php:364
+#: includes/admin/class-listing-columns.php:180 includes/class-assets.php:365
 #: includes/import-export/class-hivepress-migrator.php:274
 #: includes/search/search-url-helpers.php:237
 #: templates/blocks/listing-card/card-image.php:77
@@ -231,7 +231,7 @@ msgstr "Навигация"
 msgid "Featured"
 msgstr "Рекомендуемое"
 
-#: blocks/listing-detail/render.php:486 includes/class-assets.php:367
+#: blocks/listing-detail/render.php:486 includes/class-assets.php:368
 #: includes/import-export/class-hivepress-migrator.php:280
 #: includes/search/search-url-helpers.php:238
 msgid "Verified"
@@ -263,25 +263,23 @@ msgstr "Связаться с владельцем"
 msgid "Directions"
 msgstr "Маршрут"
 
-#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:1099
-#: includes/class-assets.php:345
-#: templates/blocks/listing-card/card-image.php:91
-msgid "Save to favorites"
-msgstr "Добавить в избранное"
-
-#: blocks/listing-detail/render.php:561 blocks/listing-detail/render.php:1100
+#: blocks/listing-detail/render.php:559 blocks/listing-detail/render.php:561
+#: blocks/listing-detail/render.php:1099 blocks/listing-detail/render.php:1100
 #: includes/admin/class-email-log-page.php:124
-#: includes/admin/class-leads-page.php:135
+#: includes/admin/class-leads-page.php:135 includes/class-assets.php:346
+#: templates/blocks/listing-card/card-image.php:91
 msgid "Save"
 msgstr "Сохранить"
 
 #: blocks/listing-detail/render.php:562 blocks/listing-detail/render.php:1101
-#: blocks/user-dashboard/render.php:887
+#: blocks/user-dashboard/render.php:887 includes/class-template-helpers.php:486
 #: includes/privacy/class-privacy-exporter.php:442
+#: templates/blocks/user-dashboard/nav.php:173
+#: src/blocks/user-dashboard/index.js:35
 msgid "Saved"
 msgstr "Сохранено"
 
-#: blocks/listing-detail/render.php:578 includes/class-assets.php:348
+#: blocks/listing-detail/render.php:578 includes/class-assets.php:349
 msgid "Share"
 msgstr "Поделиться"
 
@@ -339,7 +337,7 @@ msgstr "Похожие объявления"
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:212
 #: includes/admin/class-pro-promotion.php:870
-#: includes/admin/class-settings-page.php:1602 includes/class-assets.php:366
+#: includes/admin/class-settings-page.php:1602 includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:579
 #: templates/blocks/user-dashboard/tab-listings.php:782
@@ -382,12 +380,12 @@ msgstr ""
 "Лицензия на ведение бизнеса, счёт за коммунальные услуги или официальный "
 "документ (JPEG, PNG, GIF, WebP или PDF, не более 5 МБ)."
 
-#: blocks/listing-detail/render.php:1032 includes/class-assets.php:398
+#: blocks/listing-detail/render.php:1032 includes/class-assets.php:399
 msgid "Submit Claim"
 msgstr "Отправить заявку"
 
 #: blocks/listing-detail/render.php:1033 blocks/listing-detail/render.php:1071
-#: includes/class-assets.php:439 includes/class-assets.php:554
+#: includes/class-assets.php:440 includes/class-assets.php:555
 #: templates/blocks/listing-reviews/review-form.php:124
 #: templates/blocks/reviews/reply-form.php:55
 #: templates/blocks/reviews/report-modal.php:43
@@ -419,7 +417,7 @@ msgstr "Подробности (необязательно)"
 msgid "Add anything that helps us review this listing."
 msgstr "Добавьте любую информацию, которая поможет нам проверить это объявление."
 
-#: blocks/listing-detail/render.php:1070 includes/class-assets.php:402
+#: blocks/listing-detail/render.php:1070 includes/class-assets.php:403
 #: templates/blocks/reviews/report-modal.php:42
 msgid "Submit Report"
 msgstr "Отправить жалобу"
@@ -474,11 +472,11 @@ msgstr "Ближайшие"
 msgid "Listing #%d"
 msgstr "Объявление №%d"
 
-#: blocks/listing-map/render.php:280
+#: blocks/listing-map/render.php:282
 msgid "Map not available"
 msgstr "Карта недоступна"
 
-#: blocks/listing-map/render.php:281
+#: blocks/listing-map/render.php:283
 msgid ""
 "No map tile source is set, so there is nothing to draw. Choose one to "
 "switch the map on."
@@ -486,7 +484,7 @@ msgstr ""
 "Не задан источник тайлов карты, поэтому показывать нечего. Выберите "
 "источник, чтобы включить карту."
 
-#: blocks/listing-map/render.php:283
+#: blocks/listing-map/render.php:285
 msgid "Open Map settings"
 msgstr "Открыть настройки карты"
 
@@ -496,7 +494,7 @@ msgstr "Открыть настройки карты"
 msgid "Search listings..."
 msgstr "Поиск объявлений..."
 
-#: blocks/listing-search/render.php:203 includes/core/class-abilities.php:152
+#: blocks/listing-search/render.php:209 includes/core/class-abilities.php:152
 msgid "Search listings"
 msgstr "Поиск объявлений"
 
@@ -819,8 +817,8 @@ msgstr "Отзывы"
 #: blocks/user-dashboard/render.php:879
 #. translators: %d: count of saved listings
 #, php-format
-msgid "Saved listings: %d. Open Favorites tab."
-msgstr "Сохранённые объявления: %d. Открыть вкладку «Избранное»."
+msgid "Saved listings: %d. Open Saved tab."
+msgstr "Сохранённых объявлений: %d. Откройте вкладку «Сохранённые»."
 
 #: blocks/user-dashboard/render.php:904
 #. translators: 1: total claims, 2: claims awaiting review
@@ -1624,7 +1622,7 @@ msgstr "Статус"
 #: includes/admin/class-admin.php:1820
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:336
+#: templates/blocks/listing-search/filters.php:337
 #: templates/blocks/user-dashboard/tab-credits.php:423
 #: templates/blocks/user-dashboard/tab-credits.php:465
 msgid "Date"
@@ -1647,7 +1645,7 @@ msgstr "Отклонить"
 #: includes/admin/class-admin.php:1829 includes/admin/class-admin.php:1945
 #: includes/admin/class-admin.php:2202 includes/admin/class-admin.php:2347
 #: includes/admin/class-leads-page.php:259
-#: includes/admin/class-services-metabox.php:151 includes/class-assets.php:499
+#: includes/admin/class-services-metabox.php:151 includes/class-assets.php:500
 #: templates/blocks/user-dashboard/tab-listings.php:535
 #: templates/blocks/user-dashboard/tab-listings.php:750
 msgid "Delete"
@@ -1731,7 +1729,7 @@ msgstr "Гость"
 msgid "Owner replied"
 msgstr "Владелец ответил"
 
-#: includes/admin/class-admin.php:1913 includes/class-assets.php:407
+#: includes/admin/class-admin.php:1913 includes/class-assets.php:408
 #: templates/blocks/listing-detail/tabs.php:667
 #: templates/blocks/listing-reviews/review-card.php:86
 msgid "Reported"
@@ -2308,11 +2306,12 @@ msgstr "Безвозвратно удалять все данные %s при у
 
 #: includes/admin/class-advanced-settings-tab.php:275
 msgid ""
-"Warning: this removes every listing, review, favorite, claim, custom table, "
-"and setting. Cannot be undone."
+"Warning: this removes every listing, review, saved listing, claim, custom "
+"table, and setting. Cannot be undone."
 msgstr ""
-"Внимание: это приведёт к удалению всех объявлений, отзывов, избранного, "
-"заявок, пользовательских таблиц и настроек. Это действие нельзя отменить."
+"Внимание: это удалит все объявления, отзывы, сохранённые объявления, заявки "
+"на владение, пользовательские таблицы и настройки. Это действие нельзя "
+"отменить."
 
 #: includes/admin/class-advanced-settings-tab.php:279
 msgid "Privacy"
@@ -2330,14 +2329,14 @@ msgstr "Удалить персональные данные"
 #. translators: %s: product name
 #, php-format
 msgid ""
-"%s registers its listings, reviews, favorites, and claims with the "
+"%s registers its listings, reviews, saved listings, and claims with the "
 "WordPress privacy tools. Use the core Export / Erase Personal Data screens "
 "to fulfill GDPR data requests - plugin data is included automatically."
 msgstr ""
-"%s регистрирует свои объявления, отзывы, избранное и заявки в инструментах "
-"конфиденциальности WordPress. Чтобы выполнять запросы по GDPR, используйте "
-"стандартные экраны «Экспорт персональных данных» и «Удаление персональных "
-"данных»: данные плагина включаются автоматически."
+"%s регистрирует свои объявления, отзывы, сохранённые объявления и заявки в "
+"инструментах конфиденциальности WordPress. Для выполнения запросов GDPR "
+"используйте стандартные экраны экспорта и удаления персональных данных "
+"WordPress - данные плагина включаются автоматически."
 
 #: includes/admin/class-advanced-settings-tab.php:351
 #. translators: %s: list of links to the empty settings.
@@ -3002,7 +3001,7 @@ msgstr ""
 msgid "Demo import"
 msgstr "Импорт демоданных"
 
-#: includes/admin/class-demo-import-admin.php:39 includes/class-assets.php:936
+#: includes/admin/class-demo-import-admin.php:39 includes/class-assets.php:938
 msgid "Re-run Demo Import"
 msgstr "Повторить импорт демоданных"
 
@@ -3034,7 +3033,7 @@ msgstr "объявлений импортировано"
 msgid "Delete demo data"
 msgstr "Удалить демоданные"
 
-#: includes/admin/class-demo-import-admin.php:85 includes/class-assets.php:942
+#: includes/admin/class-demo-import-admin.php:85 includes/class-assets.php:944
 msgid "Delete Demo Data"
 msgstr "Удалить демоданные"
 
@@ -3070,8 +3069,8 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1432
-#: includes/import-export/class-background-import.php:1439
+#: includes/import-export/class-background-import.php:1524
+#: includes/import-export/class-background-import.php:1531
 #: includes/rest/class-claims-controller.php:634
 #: includes/rest/class-claims-controller.php:642
 #: includes/rest/class-import-export-controller.php:395
@@ -3082,8 +3081,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1195
-#: includes/rest/class-reviews-controller.php:1276
+#: includes/rest/class-reviews-controller.php:1194
+#: includes/rest/class-reviews-controller.php:1275
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -3179,8 +3178,8 @@ msgstr[2] "%s писем"
 
 #: includes/admin/class-email-log-page.php:160
 #: includes/admin/class-email-log-page.php:180
-#: includes/admin/class-email-log-page.php:246 includes/class-assets.php:440
-#: includes/class-assets.php:839 includes/core/class-leads.php:496
+#: includes/admin/class-email-log-page.php:246 includes/class-assets.php:441
+#: includes/class-assets.php:840 includes/core/class-leads.php:496
 msgid "Sent"
 msgstr "Отправлено"
 
@@ -3205,7 +3204,7 @@ msgstr "Эл. почта получателя"
 #: includes/admin/class-leads-page.php:303
 #: includes/admin/class-settings-page.php:1566
 #: includes/class-template-helpers.php:603
-#: includes/class-template-helpers.php:1871
+#: includes/class-template-helpers.php:1892
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:102
 #: includes/core/class-listing-type-defaults.php:229
@@ -3226,7 +3225,7 @@ msgstr "Эл. почта"
 msgid "To"
 msgstr "Кому"
 
-#: includes/admin/class-email-log-page.php:185 includes/class-assets.php:846
+#: includes/admin/class-email-log-page.php:185 includes/class-assets.php:847
 msgid "Result"
 msgstr "Результат"
 
@@ -3258,7 +3257,7 @@ msgstr "Отправлено повторно"
 
 #: includes/admin/class-email-log-page.php:263
 #: includes/admin/class-email-templates-page.php:556
-#: includes/class-assets.php:845
+#: includes/class-assets.php:846
 msgid "Subject"
 msgstr "Тема"
 
@@ -3593,7 +3592,7 @@ msgid "Disabled"
 msgstr "Отключено"
 
 #: includes/admin/class-features-settings-tab.php:189
-#: includes/admin/class-settings-page.php:870 includes/class-assets.php:852
+#: includes/admin/class-settings-page.php:870 includes/class-assets.php:853
 msgid "Reset this tab"
 msgstr "Сбросить эту вкладку"
 
@@ -3990,12 +3989,12 @@ msgid "CSV file"
 msgstr "Файл CSV"
 
 #: includes/admin/class-import-export-tabs.php:159
-#: includes/class-assets.php:832 includes/class-assets.php:919
+#: includes/class-assets.php:833 includes/class-assets.php:920
 msgid "Import CSV"
 msgstr "Импорт CSV"
 
 #: includes/admin/class-import-export-tabs.php:172
-#: includes/class-assets.php:931
+#: includes/class-assets.php:933
 msgid "Importing listings in the background…"
 msgstr "Импорт объявлений в фоновом режиме…"
 
@@ -4047,7 +4046,7 @@ msgid "Dry run (validate without importing)"
 msgstr "Тестовый запуск (проверка без импорта)"
 
 #: includes/admin/class-import-export-tabs.php:283
-#: includes/class-assets.php:875
+#: includes/class-assets.php:876
 msgid "Start Migration"
 msgstr "Начать миграцию"
 
@@ -4148,7 +4147,7 @@ msgstr ""
 msgid "Message from %s"
 msgstr "Сообщение от %s"
 
-#: includes/admin/class-leads-page.php:254 includes/class-assets.php:437
+#: includes/admin/class-leads-page.php:254 includes/class-assets.php:438
 #: templates/blocks/listing-detail/tabs.php:578
 #: templates/blocks/user-dashboard/overview-recent.php:124
 #: templates/blocks/user-dashboard/tab-leads.php:83
@@ -4157,7 +4156,7 @@ msgid "Reply"
 msgstr "Ответить"
 
 #: includes/admin/class-leads-page.php:254
-#: includes/admin/class-setup-wizard.php:830 includes/class-assets.php:455
+#: includes/admin/class-setup-wizard.php:830 includes/class-assets.php:456
 #: templates/blocks/user-dashboard/overview-recent.php:83
 #: templates/blocks/user-dashboard/tab-listings.php:505
 msgid "View"
@@ -4563,7 +4562,7 @@ msgid "Use selection"
 msgstr "Использовать выбранное"
 
 #: includes/admin/class-listing-fields-metabox.php:422
-#: includes/class-assets.php:532 includes/submission-field-renderer.php:653
+#: includes/class-assets.php:533 includes/submission-field-renderer.php:653
 #: templates/blocks/listing-submission/step-media.php:112
 msgid "Remove gallery image"
 msgstr "Удалить изображение из галереи"
@@ -5066,7 +5065,7 @@ msgstr "Лицензия действительна! Скачайте Pro из �
 msgid "License could not be validated. Check the key and try again."
 msgstr "Не удалось проверить лицензию. Проверьте ключ и попробуйте снова."
 
-#: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:877
+#: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:878
 #: assets/js/admin/type-editor.js:1025
 msgid "Network error. Please try again."
 msgstr "Ошибка сети. Попробуйте снова."
@@ -6078,15 +6077,15 @@ msgstr "От"
 msgid "Hourly"
 msgstr "Почасовая"
 
-#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:477
-#: includes/class-template-helpers.php:2009
-#: includes/class-template-helpers.php:3569
+#: includes/admin/class-services-metabox.php:423 includes/class-assets.php:478
+#: includes/class-template-helpers.php:2030
+#: includes/class-template-helpers.php:3590
 #: templates/blocks/user-dashboard/tab-listings.php:639
 msgid "Free"
 msgstr "Бесплатно"
 
 #: includes/admin/class-services-metabox.php:424
-#: includes/class-template-helpers.php:3572
+#: includes/class-template-helpers.php:3593
 msgid "Contact for price"
 msgstr "Цена по запросу"
 
@@ -6531,7 +6530,7 @@ msgid "Emails"
 msgstr "Письма"
 
 #: includes/admin/class-settings-page.php:1148
-#: includes/rest/class-dashboard-controller.php:984
+#: includes/rest/class-dashboard-controller.php:986
 #: includes/workflow/class-suite-notifications.php:76
 #. translators: %s: listing title
 #, php-format
@@ -8061,7 +8060,7 @@ msgstr ""
 "этого экраном подтверждения WordPress."
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:819
+#: includes/rest/class-dashboard-controller.php:821
 msgid "Please enter a valid email address."
 msgstr "Введите корректный адрес электронной почты."
 
@@ -8074,7 +8073,7 @@ msgstr "Этот адрес электронной почты уже испол�
 #: includes/privacy/class-account-manager.php:110
 #: includes/privacy/class-account-manager.php:168
 #: includes/privacy/class-account-manager.php:367
-#: includes/rest/class-dashboard-controller.php:763
+#: includes/rest/class-dashboard-controller.php:765
 msgid "Account not found."
 msgstr "Учётная запись не найдена."
 
@@ -8213,12 +8212,12 @@ msgid "Member Account Deleted"
 msgstr "Учётная запись участника удалена"
 
 #: includes/automation/class-trigger-definitions.php:435
-msgid "Favorite Added"
-msgstr "Добавлено в избранное"
+msgid "Listing Saved"
+msgstr "Объявление сохранено"
 
 #: includes/automation/class-trigger-definitions.php:447
-msgid "Favorite Removed"
-msgstr "Удалено из избранного"
+msgid "Listing Removed from Saved"
+msgstr "Объявление удалено из сохранённых"
 
 #: includes/automation/class-trigger-definitions.php:472
 msgid "Service Created"
@@ -8327,7 +8326,7 @@ msgstr "Стоимость"
 msgid "Coupon"
 msgstr "Купон"
 
-#: includes/class-assets.php:324 includes/class-template-helpers.php:1701
+#: includes/class-assets.php:324 includes/class-template-helpers.php:1722
 #: includes/core/class-listing-type-defaults.php:360
 #: templates/blocks/listing-detail/tabs.php:197
 msgid "Yes"
@@ -8420,123 +8419,129 @@ msgstr ""
 "место на карте."
 
 #: includes/class-assets.php:344
+msgid "No spot saved yet. Find the address, or click the map to drop the pin."
+msgstr ""
+"Место ещё не сохранено. Найдите адрес или щёлкните по карте, чтобы "
+"поставить метку."
+
+#: includes/class-assets.php:345
 msgid "Location access denied. Use the location search instead."
 msgstr "Доступ к геолокации запрещён. Воспользуйтесь поиском по местоположению."
 
-#: includes/class-assets.php:346
-msgid "Remove from favorites"
-msgstr "Удалить из избранного"
-
 #: includes/class-assets.php:347
-msgid "Could not update your favorites. Please try again."
-msgstr "Не удалось обновить избранное. Попробуйте снова."
+msgid "Remove from saved"
+msgstr "Удалить из сохранённых"
 
-#: includes/class-assets.php:349
+#: includes/class-assets.php:348
+msgid "Could not update your saved listings. Please try again."
+msgstr "Не удалось обновить ваши сохранённые объявления. Попробуйте ещё раз."
+
+#: includes/class-assets.php:350
 msgid "Claim this listing"
 msgstr "Подать заявку на это объявление"
 
-#: includes/class-assets.php:350
+#: includes/class-assets.php:351
 msgid "Listing featured."
 msgstr "Объявление добавлено в рекомендуемые."
 
-#: includes/class-assets.php:351
+#: includes/class-assets.php:352
 msgid "Unable to feature this listing."
 msgstr "Не удалось добавить объявление в рекомендуемые."
 
-#: includes/class-assets.php:352
+#: includes/class-assets.php:353
 msgid "Message sent successfully."
 msgstr "Сообщение успешно отправлено."
 
-#: includes/class-assets.php:353
+#: includes/class-assets.php:354
 msgid "Failed to send message. Please try again."
 msgstr "Не удалось отправить сообщение. Попробуйте снова."
 
-#: includes/class-assets.php:354
+#: includes/class-assets.php:355
 msgid "Please fill in all required fields."
 msgstr "Пожалуйста, заполните все обязательные поля."
 
-#: includes/class-assets.php:355 includes/class-assets.php:838
+#: includes/class-assets.php:356 includes/class-assets.php:839
 #: includes/workflow/class-email-verification.php:483
 msgid "Sending…"
 msgstr "Отправка…"
 
-#: includes/class-assets.php:356
+#: includes/class-assets.php:357
 msgid "Send Message"
 msgstr "Отправить сообщение"
 
-#: includes/class-assets.php:357
+#: includes/class-assets.php:358
 msgid "Please log in to continue."
 msgstr "Пожалуйста, войдите, чтобы продолжить."
 
-#: includes/class-assets.php:358
-#: templates/blocks/listing-search/filters.php:293
+#: includes/class-assets.php:359
+#: templates/blocks/listing-search/filters.php:294
 msgid "Open Now"
 msgstr "Открыто сейчас"
 
-#: includes/class-assets.php:365
+#: includes/class-assets.php:366
 msgid "View Details"
 msgstr "Подробнее"
 
-#: includes/class-assets.php:368 templates/blocks/listing-map/map.php:82
+#: includes/class-assets.php:369 templates/blocks/listing-map/map.php:87
 msgid "Near Me"
 msgstr "Рядом со мной"
 
-#: includes/class-assets.php:369
+#: includes/class-assets.php:370
 msgid "Clear all"
 msgstr "Очистить всё"
 
-#: includes/class-assets.php:370
+#: includes/class-assets.php:371
 msgid "Show results"
 msgstr "Показать результаты"
 
-#: includes/class-assets.php:371
+#: includes/class-assets.php:372
 msgid "More Filters"
 msgstr "Больше фильтров"
 
-#: includes/class-assets.php:372
+#: includes/class-assets.php:373
 #: templates/blocks/listing-featured/featured.php:56
 msgid "Previous"
 msgstr "Назад"
 
-#: includes/class-assets.php:373
+#: includes/class-assets.php:374
 #: templates/blocks/listing-featured/featured.php:66
 msgid "Next"
 msgstr "Далее"
 
-#: includes/class-assets.php:374
+#: includes/class-assets.php:375
 msgid "This field is required."
 msgstr "Это поле обязательно для заполнения."
 
-#: includes/class-assets.php:382
+#: includes/class-assets.php:383
 msgid "Add a featured photo to continue."
 msgstr "Добавьте главное фото, чтобы продолжить."
 
-#: includes/class-assets.php:383
+#: includes/class-assets.php:384
 msgid "Add at least one photo to continue."
 msgstr "Добавьте хотя бы одно фото, чтобы продолжить."
 
-#: includes/class-assets.php:384
+#: includes/class-assets.php:385
 #: includes/rest/class-submission-controller.php:676
 msgid "Please accept the Terms of Service to continue."
 msgstr "Примите условия обслуживания, чтобы продолжить."
 
-#: includes/class-assets.php:392
+#: includes/class-assets.php:393
 msgid "Could not save the service. Please try again."
 msgstr "Не удалось сохранить услугу. Попробуйте снова."
 
-#: includes/class-assets.php:393
+#: includes/class-assets.php:394
 msgid "Could not load that service."
 msgstr "Не удалось загрузить эту услугу."
 
-#: includes/class-assets.php:394
+#: includes/class-assets.php:395
 msgid "Could not delete the service."
 msgstr "Не удалось удалить услугу."
 
-#: includes/class-assets.php:395
+#: includes/class-assets.php:396
 msgid "Delete this service? This cannot be undone."
 msgstr "Удалить эту услугу? Это действие нельзя отменить."
 
-#: includes/class-assets.php:396
+#: includes/class-assets.php:397
 msgid ""
 "Could not open the confirmation dialog. Please reload the page and try "
 "again."
@@ -8544,139 +8549,139 @@ msgstr ""
 "Не удалось открыть окно подтверждения. Перезагрузите страницу и попробуйте "
 "снова."
 
-#: includes/class-assets.php:397 templates/blocks/reviews/reply-form.php:48
+#: includes/class-assets.php:398 templates/blocks/reviews/reply-form.php:48
 msgid "Submitting…"
 msgstr "Отправка…"
 
-#: includes/class-assets.php:399
+#: includes/class-assets.php:400
 msgid "Claim submitted - we'll email you when it's reviewed."
 msgstr "Заявка отправлена. Мы напишем вам на email, когда она будет рассмотрена."
 
-#: includes/class-assets.php:400
+#: includes/class-assets.php:401
 msgid "Failed to submit claim. Please try again."
 msgstr "Не удалось отправить заявку. Попробуйте ещё раз."
 
-#: includes/class-assets.php:401
+#: includes/class-assets.php:402
 msgid "View my claims"
 msgstr "Мои заявки"
 
-#: includes/class-assets.php:403
+#: includes/class-assets.php:404
 msgid "Failed to submit report. Please try again."
 msgstr "Не удалось отправить жалобу. Попробуйте ещё раз."
 
-#: includes/class-assets.php:405
+#: includes/class-assets.php:406
 msgid "Link copied!"
 msgstr "Ссылка скопирована!"
 
-#: includes/class-assets.php:406
+#: includes/class-assets.php:407
 msgid "Report submitted. Thank you."
 msgstr "Жалоба отправлена. Спасибо."
 
-#: includes/class-assets.php:408 templates/blocks/listing-detail/tabs.php:662
+#: includes/class-assets.php:409 templates/blocks/listing-detail/tabs.php:662
 msgid "You reported this review"
 msgstr "Вы пожаловались на этот отзыв"
 
-#: includes/class-assets.php:409
+#: includes/class-assets.php:410
 msgid "You already reported this review."
 msgstr "Вы уже жаловались на этот отзыв."
 
-#: includes/class-assets.php:413 templates/blocks/listing-detail/tabs.php:640
+#: includes/class-assets.php:414 templates/blocks/listing-detail/tabs.php:640
 #: templates/blocks/listing-reviews/review-card.php:117
 msgid "Block"
 msgstr "Заблокировать"
 
-#: includes/class-assets.php:414
+#: includes/class-assets.php:415
 msgid "Member blocked. You will no longer see their reviews or messages."
 msgstr "Участник заблокирован. Вы больше не будете видеть его отзывы и сообщения."
 
-#: includes/class-assets.php:415
+#: includes/class-assets.php:416
 msgid "Could not block this member. Please try again."
 msgstr "Не удалось заблокировать этого участника. Попробуйте ещё раз."
 
-#: includes/class-assets.php:416
+#: includes/class-assets.php:417
 msgid "Member unblocked. Their reviews will be visible again."
 msgstr "Участник разблокирован. Его отзывы снова будут видны."
 
-#: includes/class-assets.php:417
+#: includes/class-assets.php:418
 msgid "Could not unblock this member. Please try again."
 msgstr "Не удалось разблокировать этого участника. Попробуйте ещё раз."
 
-#: includes/class-assets.php:432
+#: includes/class-assets.php:433
 msgid "Submitting..."
 msgstr "Отправка..."
 
-#: includes/class-assets.php:433
+#: includes/class-assets.php:434
 #: templates/blocks/listing-reviews/review-form.php:123
 msgid "Submit Review"
 msgstr "Отправить отзыв"
 
-#: includes/class-assets.php:434
+#: includes/class-assets.php:435
 msgid "Review submitted!"
 msgstr "Отзыв отправлен!"
 
-#: includes/class-assets.php:435
+#: includes/class-assets.php:436
 #: templates/blocks/user-dashboard/tab-reviews.php:32
 msgid "Awaiting approval"
 msgstr "Ожидает одобрения"
 
-#: includes/class-assets.php:436
+#: includes/class-assets.php:437
 msgid "Write your reply..."
 msgstr "Напишите ответ..."
 
-#: includes/class-assets.php:438 includes/class-assets.php:910
+#: includes/class-assets.php:439 includes/class-assets.php:911
 msgid "Sending..."
 msgstr "Отправка..."
 
-#: includes/class-assets.php:441
+#: includes/class-assets.php:442
 msgid "Renewing..."
 msgstr "Продление..."
 
-#: includes/class-assets.php:443
+#: includes/class-assets.php:444
 msgid "Redirecting..."
 msgstr "Перенаправление..."
 
-#: includes/class-assets.php:444 assets/js/admin/type-editor.js:974
+#: includes/class-assets.php:445 assets/js/admin/type-editor.js:974
 msgid "Saving..."
 msgstr "Сохранение..."
 
-#: includes/class-assets.php:445
+#: includes/class-assets.php:446
 #: templates/blocks/listing-submission/navigation.php:24
 msgid "Save Draft"
 msgstr "Сохранить черновик"
 
-#: includes/class-assets.php:446
+#: includes/class-assets.php:447
 msgid "Subcategory"
 msgstr "Подкатегория"
 
-#: includes/class-assets.php:448
+#: includes/class-assets.php:449
 #. translators: %s: parent category name, e.g. Restaurants.
 #, php-format
 msgid "All of %s"
 msgstr "Все в разделе %s"
 
-#: includes/class-assets.php:449
+#: includes/class-assets.php:450
 msgid "Your draft could not be saved. Please try again."
 msgstr "Не удалось сохранить черновик. Попробуйте ещё раз."
 
-#: includes/class-assets.php:450
+#: includes/class-assets.php:451
 msgid "Draft saved"
 msgstr "Черновик сохранён"
 
-#: includes/class-assets.php:451
+#: includes/class-assets.php:452
 msgid "You have an unfinished listing draft. Resume it, or start a new one?"
 msgstr ""
 "У вас есть незавершённый черновик объявления. Продолжить его или начать "
 "новый?"
 
-#: includes/class-assets.php:452
+#: includes/class-assets.php:453
 msgid "Resume draft"
 msgstr "Продолжить черновик"
 
-#: includes/class-assets.php:453
+#: includes/class-assets.php:454
 msgid "Start new instead"
 msgstr "Начать новый"
 
-#: includes/class-assets.php:454
+#: includes/class-assets.php:455
 msgid ""
 "We could not save your listing just now. Click Buy Credits again to "
 "continue anyway - your details on this page will be lost."
@@ -8685,17 +8690,17 @@ msgstr ""
 "раз, чтобы всё равно продолжить. Введённые на этой странице данные будут "
 "потеряны."
 
-#: includes/class-assets.php:456
+#: includes/class-assets.php:457
 #: templates/blocks/listing-submission/step-duplicate-review.php:21
 msgid "We found similar listings - is yours different?"
 msgstr "Мы нашли похожие объявления. Ваше отличается от них?"
 
-#: includes/class-assets.php:457
+#: includes/class-assets.php:458
 #: templates/blocks/listing-submission/step-duplicate-review.php:63
 msgid "Cancel - change my listing"
 msgstr "Отмена - изменить объявление"
 
-#: includes/class-assets.php:458
+#: includes/class-assets.php:459
 msgid ""
 "If your listing is different from all listings above, you can submit it. "
 "We'll keep both."
@@ -8703,60 +8708,60 @@ msgstr ""
 "Если ваше объявление отличается от всех перечисленных выше, вы можете "
 "отправить его. Мы сохраним оба."
 
-#: includes/class-assets.php:459
+#: includes/class-assets.php:460
 msgid "Duplicate listing review"
 msgstr "Проверка дубликата объявления"
 
-#: includes/class-assets.php:460
+#: includes/class-assets.php:461
 msgid "Untitled listing"
 msgstr "Объявление без названия"
 
-#: includes/class-assets.php:461
+#: includes/class-assets.php:462
 msgid "Reply sent."
 msgstr "Ответ отправлен."
 
-#: includes/class-assets.php:462
+#: includes/class-assets.php:463
 msgid "The reply could not be sent. Try again, or reply from your own email."
 msgstr "Не удалось отправить ответ. Попробуйте ещё раз или ответьте со своей почты."
 
-#: includes/class-assets.php:463
+#: includes/class-assets.php:464
 #: templates/blocks/listing-submission/step-duplicate-review.php:66
 msgid "Submit anyway"
 msgstr "Всё равно отправить"
 
-#: includes/class-assets.php:464
+#: includes/class-assets.php:465
 #: templates/blocks/listing-submission/step-duplicate-review.php:44
 msgid "Briefly explain how it's different"
 msgstr "Кратко объясните, чем он отличается"
 
-#: includes/class-assets.php:465
+#: includes/class-assets.php:466
 msgid "Almost there - verify your email"
 msgstr "Почти готово - подтвердите вашу электронную почту"
 
-#: includes/class-assets.php:466
+#: includes/class-assets.php:467
 msgid "Didn't get the email? Check your spam folder or click below to resend."
 msgstr ""
 "Не получили письмо? Проверьте папку «Спам» или нажмите ниже, чтобы "
 "отправить письмо повторно."
 
-#: includes/class-assets.php:467
+#: includes/class-assets.php:468
 msgid "Resend email"
 msgstr "Отправить письмо повторно"
 
-#: includes/class-assets.php:468
+#: includes/class-assets.php:469
 msgid "Wrong email? Edit submission"
 msgstr "Неверная эл. почта? Изменить данные"
 
-#: includes/class-assets.php:469
+#: includes/class-assets.php:470
 msgid "A fresh verification email is on its way."
 msgstr "Новое письмо для подтверждения уже в пути."
 
-#: includes/class-assets.php:470
+#: includes/class-assets.php:471
 #: includes/workflow/class-email-verification.php:486
 msgid "Could not send the email. Please try again later."
 msgstr "Не удалось отправить письмо. Попробуйте позже."
 
-#: includes/class-assets.php:472
+#: includes/class-assets.php:473
 #. translators: %s: email address the verification link was sent to.
 #, php-format
 msgid ""
@@ -8766,7 +8771,7 @@ msgstr ""
 "Мы отправили ссылку для подтверждения на %s. Перейдите по ссылке из письма, "
 "чтобы опубликовать ваше объявление."
 
-#: includes/class-assets.php:474
+#: includes/class-assets.php:475
 #. translators: 1: credits required, 2: credits the member currently holds.
 #, php-format
 msgid "You need %1$s credit to renew (you have %2$s)."
@@ -8775,17 +8780,17 @@ msgstr[0] "Для продления нужен %1$s кредит (у вас %2$
 msgstr[1] "Для продления нужно %1$s кредита (у вас %2$s)."
 msgstr[2] "Для продления нужно %1$s кредитов (у вас %2$s)."
 
-#: includes/class-assets.php:475
+#: includes/class-assets.php:476
 #: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Buy credits"
 msgstr "Купить кредиты"
 
-#: includes/class-assets.php:476 src/blocks/listing-card/index.js:40
+#: includes/class-assets.php:477 src/blocks/listing-card/index.js:40
 #: src/blocks/listing-grid/index.js:70
 msgid "Standard"
 msgstr "Стандартный"
 
-#: includes/class-assets.php:479
+#: includes/class-assets.php:480
 #: templates/blocks/user-dashboard/tab-credits.php:327
 #. translators: %s: number of credits
 #, php-format
@@ -8795,7 +8800,7 @@ msgstr[0] "%s кредит"
 msgstr[1] "%s кредита"
 msgstr[2] "%s кредитов"
 
-#: includes/class-assets.php:481
+#: includes/class-assets.php:482
 #. translators: %s: number of days
 #, php-format
 msgid "%s day"
@@ -8804,25 +8809,25 @@ msgstr[0] "%s день"
 msgstr[1] "%s дня"
 msgstr[2] "%s дней"
 
-#: includes/class-assets.php:482
+#: includes/class-assets.php:483
 msgid "Could not load renewal pricing."
 msgstr "Не удалось загрузить стоимость продления."
 
-#: includes/class-assets.php:483
+#: includes/class-assets.php:484
 msgid "Renewal failed. Try again."
 msgstr "Не удалось продлить. Попробуйте снова."
 
-#: includes/class-assets.php:484
+#: includes/class-assets.php:485
 msgid "No expiry"
 msgstr "Без срока действия"
 
-#: includes/class-assets.php:486
+#: includes/class-assets.php:487
 #. translators: %s: expiry date
 #, php-format
 msgid "Renewed until %s"
 msgstr "Продлено до %s"
 
-#: includes/class-assets.php:488
+#: includes/class-assets.php:489
 #. translators: %d: seconds the member must wait before requesting another email.
 #, php-format
 msgid "Please wait %d second before requesting another email."
@@ -8831,7 +8836,7 @@ msgstr[0] "Подождите %d секунду перед повторным з
 msgstr[1] "Подождите %d секунды перед повторным запросом письма."
 msgstr[2] "Подождите %d секунд перед повторным запросом письма."
 
-#: includes/class-assets.php:494
+#: includes/class-assets.php:495
 msgid ""
 "Deactivate this listing? It will be hidden from the public directory until "
 "you reactivate it."
@@ -8839,16 +8844,16 @@ msgstr ""
 "Деактивировать это объявление? Оно будет скрыто из публичного каталога, "
 "пока вы не активируете его снова."
 
-#: includes/class-assets.php:495
+#: includes/class-assets.php:496
 msgid "Deactivate listing?"
 msgstr "Деактивировать объявление?"
 
-#: includes/class-assets.php:496
+#: includes/class-assets.php:497
 #: templates/blocks/user-dashboard/tab-listings.php:529
 msgid "Deactivate"
 msgstr "Деактивировать"
 
-#: includes/class-assets.php:497
+#: includes/class-assets.php:498
 msgid ""
 "Delete this listing? It is removed from the directory and moved to the "
 "trash. A site admin can restore it."
@@ -8856,72 +8861,72 @@ msgstr ""
 "Удалить это объявление? Оно будет убрано из каталога и перемещено в "
 "корзину. Администратор сайта может восстановить его."
 
-#: includes/class-assets.php:498
+#: includes/class-assets.php:499
 msgid "Delete listing?"
 msgstr "Удалить объявление?"
 
-#: includes/class-assets.php:500
+#: includes/class-assets.php:501
 msgid "Listing deleted."
 msgstr "Объявление удалено."
 
-#: includes/class-assets.php:501
+#: includes/class-assets.php:502
 msgid "Unable to delete listing."
 msgstr "Не удалось удалить объявление."
 
-#: includes/class-assets.php:502
+#: includes/class-assets.php:503
 msgid "Listing deactivated."
 msgstr "Объявление деактивировано."
 
-#: includes/class-assets.php:503
+#: includes/class-assets.php:504
 msgid "That listing is already deactivated."
 msgstr "Это объявление уже деактивировано."
 
-#: includes/class-assets.php:504
+#: includes/class-assets.php:505
 msgid "Unable to deactivate listing."
 msgstr "Не удалось деактивировать объявление."
 
-#: includes/class-assets.php:506
+#: includes/class-assets.php:507
 msgid "Reactivate this listing? It will reappear in the public directory."
 msgstr "Активировать это объявление снова? Оно снова появится в публичном каталоге."
 
-#: includes/class-assets.php:507
+#: includes/class-assets.php:508
 msgid "Reactivate listing?"
 msgstr "Активировать объявление снова?"
 
-#: includes/class-assets.php:508
+#: includes/class-assets.php:509
 #: templates/blocks/user-dashboard/tab-listings.php:523
 msgid "Reactivate"
 msgstr "Активировать снова"
 
-#: includes/class-assets.php:509
+#: includes/class-assets.php:510
 msgid "Listing reactivated."
 msgstr "Объявление снова активировано."
 
-#: includes/class-assets.php:510
+#: includes/class-assets.php:511
 msgid "That listing is already active."
 msgstr "Это объявление уже активно."
 
-#: includes/class-assets.php:511
+#: includes/class-assets.php:512
 msgid "Unable to reactivate listing."
 msgstr "Не удалось снова активировать объявление."
 
-#: includes/class-assets.php:519
+#: includes/class-assets.php:520
 #. translators: 1: file name, 2: the server's upload limit, e.g. "64 MB"
 #, php-format
 msgid "%1$s is larger than the %2$s this site accepts."
 msgstr "Файл %1$s больше допустимого на этом сайте размера (%2$s)."
 
-#: includes/class-assets.php:521
+#: includes/class-assets.php:522
 #. translators: 1: current photo number, 2: photos being uploaded
 #, php-format
 msgid "Uploading photo %1$d of %2$d…"
 msgstr "Загрузка фото %1$d из %2$d…"
 
-#: includes/class-assets.php:527
+#: includes/class-assets.php:528
 msgid "Select a subcategory"
 msgstr "Выберите подкатегорию"
 
-#: includes/class-assets.php:529
+#: includes/class-assets.php:530
 #. translators: %d: maximum number of gallery images
 #, php-format
 msgid "You can upload a maximum of %d gallery image."
@@ -8930,7 +8935,7 @@ msgstr[0] "Можно загрузить не более %d изображени
 msgstr[1] "Можно загрузить не более %d изображений в галерею."
 msgstr[2] "Можно загрузить не более %d изображений в галерею."
 
-#: includes/class-assets.php:531
+#: includes/class-assets.php:532
 #. translators: 1: images that can still be added, 2: images selected
 #, php-format
 msgid "You can add %1$d more image. You selected %2$d."
@@ -8939,158 +8944,158 @@ msgstr[0] "Можно добавить ещё %1$d изображение. Вы 
 msgstr[1] "Можно добавить ещё %1$d изображения. Вы выбрали %2$d."
 msgstr[2] "Можно добавить ещё %1$d изображений. Вы выбрали %2$d."
 
-#: includes/class-assets.php:533
+#: includes/class-assets.php:534
 #: templates/blocks/listing-submission/step-media.php:55
 msgid "Click to upload or drag & drop"
 msgstr "Нажмите, чтобы загрузить, или перетащите файл"
 
-#: includes/class-assets.php:535
+#: includes/class-assets.php:536
 #: templates/blocks/listing-submission/step-media.php:58
 #. translators: %s: the server's upload limit, e.g. "64 MB"
 #, php-format
 msgid "Up to %s, JPG/PNG/WebP"
 msgstr "До %s, JPG/PNG/WebP"
 
-#: includes/class-assets.php:540
+#: includes/class-assets.php:541
 msgid "You have already marked this review as helpful."
 msgstr "Вы уже отметили этот отзыв как полезный."
 
-#: includes/class-assets.php:541
+#: includes/class-assets.php:542
 msgid "You can't mark your own review as helpful."
 msgstr "Нельзя отметить свой собственный отзыв как полезный."
 
-#: includes/class-assets.php:543
+#: includes/class-assets.php:544
 msgid "Please select a listing type to continue."
 msgstr "Чтобы продолжить, выберите тип объявления."
 
-#: includes/class-assets.php:544
+#: includes/class-assets.php:545
 msgid "Upload failed. Please try again."
 msgstr "Не удалось загрузить файл. Попробуйте ещё раз."
 
-#: includes/class-assets.php:545
+#: includes/class-assets.php:546
 msgid "That file is not an image. Use a JPG, PNG or WebP."
 msgstr "Этот файл не является изображением. Используйте JPG, PNG или WebP."
 
-#: includes/class-assets.php:546
+#: includes/class-assets.php:547
 #: templates/blocks/listing-submission/step-media.php:49
 msgid "Featured image preview"
 msgstr "Предпросмотр рекомендуемого изображения"
 
-#: includes/class-assets.php:547
+#: includes/class-assets.php:548
 msgid "Could not upload the photo."
 msgstr "Не удалось загрузить фото."
 
-#: includes/class-assets.php:548 includes/core/class-field-registry.php:178
+#: includes/class-assets.php:549 includes/core/class-field-registry.php:178
 #: includes/core/class-listing-type-defaults.php:114
 #: includes/core/class-listing-type-defaults.php:342
 #: templates/blocks/listing-detail/sidebar.php:176
 msgid "Business Hours"
 msgstr "Часы работы"
 
-#: includes/class-assets.php:549
+#: includes/class-assets.php:550
 msgid "Search took too long. Please try again."
 msgstr "Поиск занял слишком много времени. Попробуйте ещё раз."
 
-#: includes/class-assets.php:550
+#: includes/class-assets.php:551
 msgid "Profile saved."
 msgstr "Профиль сохранён."
 
-#: includes/class-assets.php:551
+#: includes/class-assets.php:552
 msgid "Unable to save profile."
 msgstr "Не удалось сохранить профиль."
 
-#: includes/class-assets.php:552
+#: includes/class-assets.php:553
 msgid "Please write a reply."
 msgstr "Пожалуйста, напишите ответ."
 
-#: includes/class-assets.php:553
+#: includes/class-assets.php:554
 msgid "Reply could not be saved. Please try again."
 msgstr "Не удалось сохранить ответ. Попробуйте ещё раз."
 
-#: includes/class-assets.php:823 includes/class-assets.php:914
+#: includes/class-assets.php:824 includes/class-assets.php:915
 msgid "Generating export..."
 msgstr "Формирование экспорта..."
 
-#: includes/class-assets.php:824 includes/class-assets.php:915
+#: includes/class-assets.php:825 includes/class-assets.php:916
 msgid "Download started."
 msgstr "Загрузка началась."
 
-#: includes/class-assets.php:825 includes/class-assets.php:916
+#: includes/class-assets.php:826 includes/class-assets.php:917
 msgid "Please select a listing type."
 msgstr "Пожалуйста, выберите тип объявления."
 
-#: includes/class-assets.php:826 includes/class-assets.php:917
+#: includes/class-assets.php:827 includes/class-assets.php:918
 msgid "Please select a CSV file."
 msgstr "Пожалуйста, выберите файл CSV."
 
-#: includes/class-assets.php:827 includes/class-assets.php:857
-#: includes/class-assets.php:918
+#: includes/class-assets.php:828 includes/class-assets.php:858
+#: includes/class-assets.php:919
 msgid "Importing..."
 msgstr "Импорт..."
 
-#: includes/class-assets.php:828 includes/class-assets.php:867
-#: includes/class-assets.php:920
+#: includes/class-assets.php:829 includes/class-assets.php:868
+#: includes/class-assets.php:921
 msgid "Imported:"
 msgstr "Импортировано:"
 
-#: includes/class-assets.php:829 includes/class-assets.php:868
-#: includes/class-assets.php:921
+#: includes/class-assets.php:830 includes/class-assets.php:869
+#: includes/class-assets.php:923
 msgid "Skipped:"
 msgstr "Пропущено:"
 
-#: includes/class-assets.php:830 includes/class-assets.php:869
-#: includes/class-assets.php:922
+#: includes/class-assets.php:831 includes/class-assets.php:870
+#: includes/class-assets.php:924
 msgid "Errors:"
 msgstr "Ошибки:"
 
-#: includes/class-assets.php:831 includes/class-assets.php:923
+#: includes/class-assets.php:832 includes/class-assets.php:925
 msgid "dry run"
 msgstr "пробный запуск"
 
-#: includes/class-assets.php:833 includes/class-assets.php:924
+#: includes/class-assets.php:834 includes/class-assets.php:926
 msgid "Import failed."
 msgstr "Не удалось выполнить импорт."
 
-#: includes/class-assets.php:834
+#: includes/class-assets.php:835
 msgid "Map columns"
 msgstr "Сопоставление столбцов"
 
-#: includes/class-assets.php:835
+#: includes/class-assets.php:836
 msgid "Match each CSV column to a listing field. Unmatched columns are skipped."
 msgstr ""
 "Сопоставьте каждый столбец CSV с полем объявления. Несопоставленные столбцы "
 "будут пропущены."
 
-#: includes/class-assets.php:836
+#: includes/class-assets.php:837
 msgid "WordPress API helper is not loaded."
 msgstr "Вспомогательный модуль API WordPress не загружен."
 
-#: includes/class-assets.php:837
+#: includes/class-assets.php:838
 msgid "Copied!"
 msgstr "Скопировано!"
 
-#: includes/class-assets.php:840
+#: includes/class-assets.php:841
 msgid "Failed:"
 msgstr "Не удалось:"
 
-#: includes/class-assets.php:841
+#: includes/class-assets.php:842
 msgid "Error:"
 msgstr "Ошибка:"
 
-#: includes/class-assets.php:842
+#: includes/class-assets.php:843
 msgid "Sent At (UTC)"
 msgstr "Отправлено (UTC)"
 
-#: includes/class-assets.php:843
+#: includes/class-assets.php:844
 #: includes/core/class-listing-type-defaults.php:743
 msgid "Event"
 msgstr "Событие"
 
-#: includes/class-assets.php:844
+#: includes/class-assets.php:845
 msgid "Recipient"
 msgstr "Получатель"
 
-#: includes/class-assets.php:847
+#: includes/class-assets.php:848
 msgid ""
 "No activity yet. Use the Send Test panel in Settings → Notifications to "
 "record an entry."
@@ -9098,17 +9103,17 @@ msgstr ""
 "Пока нет активности. Используйте панель отправки тестового сообщения в "
 "разделе «Настройки» → «Уведомления», чтобы создать запись."
 
-#: includes/class-assets.php:848
+#: includes/class-assets.php:849
 msgid "Failed to load log:"
 msgstr "Не удалось загрузить журнал:"
 
-#: includes/class-assets.php:850
+#: includes/class-assets.php:851
 #. translators: %s: settings tab name, e.g. "General".
 #, php-format
 msgid "Reset %s?"
 msgstr "Сбросить «%s»?"
 
-#: includes/class-assets.php:851
+#: includes/class-assets.php:852
 msgid ""
 "Everything on this tab goes back to its default. Your other tabs keep their "
 "settings. This cannot be undone."
@@ -9116,7 +9121,7 @@ msgstr ""
 "Все параметры на этой вкладке вернутся к значениям по умолчанию. Настройки "
 "на других вкладках сохранятся. Это действие нельзя отменить."
 
-#: includes/class-assets.php:853
+#: includes/class-assets.php:854
 msgid ""
 "Every feature goes back to its default: some that you turned off will "
 "switch on, and some you turned on will switch off. Your other tabs keep "
@@ -9126,39 +9131,39 @@ msgstr ""
 "включатся, а некоторые включённые отключатся. Настройки на других вкладках "
 "сохранятся."
 
-#: includes/class-assets.php:854
+#: includes/class-assets.php:855
 msgid "Reset failed:"
 msgstr "Не удалось выполнить сброс:"
 
-#: includes/class-assets.php:855
+#: includes/class-assets.php:856
 msgid "Could not load the preview."
 msgstr "Не удалось загрузить предпросмотр."
 
-#: includes/class-assets.php:856
+#: includes/class-assets.php:857
 msgid "Export failed:"
 msgstr "Не удалось выполнить экспорт:"
 
-#: includes/class-assets.php:858
+#: includes/class-assets.php:859
 msgid "Imported successfully!"
 msgstr "Импорт успешно выполнен!"
 
-#: includes/class-assets.php:859
+#: includes/class-assets.php:860
 msgid "Import failed:"
 msgstr "Не удалось выполнить импорт:"
 
-#: includes/class-assets.php:860
+#: includes/class-assets.php:861
 msgid "Please select a JSON file first."
 msgstr "Сначала выберите файл JSON."
 
-#: includes/class-assets.php:861
+#: includes/class-assets.php:862
 msgid "Invalid JSON file."
 msgstr "Недопустимый файл JSON."
 
-#: includes/class-assets.php:862
+#: includes/class-assets.php:863
 msgid "Replace current settings?"
 msgstr "Заменить текущие настройки?"
 
-#: includes/class-assets.php:863
+#: includes/class-assets.php:864
 msgid ""
 "Settings in the file will replace your current ones. Anything the file does "
 "not include stays as it is."
@@ -9166,105 +9171,109 @@ msgstr ""
 "Настройки из файла заменят текущие. Всё, чего нет в файле, останется без "
 "изменений."
 
-#: includes/class-assets.php:864
+#: includes/class-assets.php:865
 msgid "Replace settings"
 msgstr "Заменить настройки"
 
-#: includes/class-assets.php:865
+#: includes/class-assets.php:866
 msgid "Starting..."
 msgstr "Запуск…"
 
-#: includes/class-assets.php:866
+#: includes/class-assets.php:867
 msgid "Migrating..."
 msgstr "Выполняется миграция…"
 
-#: includes/class-assets.php:870
+#: includes/class-assets.php:871
 msgid "Migration completed with errors. Check the logs for details."
 msgstr "Миграция завершена с ошибками. Подробности смотрите в журналах."
 
-#: includes/class-assets.php:871
+#: includes/class-assets.php:872
 msgid "Dry run complete. No data was imported. Run again without dry run to import."
 msgstr ""
 "Пробный запуск завершён. Данные не импортированы. Запустите импорт без "
 "пробного режима."
 
-#: includes/class-assets.php:872
+#: includes/class-assets.php:873
 msgid "Migration completed successfully."
 msgstr "Миграция успешно завершена."
 
-#: includes/class-assets.php:873
+#: includes/class-assets.php:874
 msgid "Migration failed."
 msgstr "Не удалось выполнить миграцию."
 
-#: includes/class-assets.php:874
+#: includes/class-assets.php:875
 msgid "Complete"
 msgstr "Готово"
 
-#: includes/class-assets.php:876
+#: includes/class-assets.php:877
 msgid "Request failed."
 msgstr "Не удалось выполнить запрос."
 
-#: includes/class-assets.php:909
+#: includes/class-assets.php:910
 msgid "Please enter a reply."
 msgstr "Введите ответ."
 
-#: includes/class-assets.php:911
+#: includes/class-assets.php:912
 msgid "Send Reply"
 msgstr "Отправить ответ"
 
-#: includes/class-assets.php:912
+#: includes/class-assets.php:913
 msgid "Reply saved."
 msgstr "Ответ сохранён."
 
-#: includes/class-assets.php:913
+#: includes/class-assets.php:914
 msgid "Failed to save reply."
 msgstr "Не удалось сохранить ответ."
 
-#: includes/class-assets.php:925 includes/core/class-post-types.php:156
+#: includes/class-assets.php:922
+msgid "Kept as drafts:"
+msgstr "Сохранены как черновики:"
+
+#: includes/class-assets.php:927 includes/core/class-post-types.php:156
 msgid "View Listings"
 msgstr "Посмотреть объявления"
 
-#: includes/class-assets.php:926
+#: includes/class-assets.php:928
 msgid "View Action Scheduler"
 msgstr "Открыть Action Scheduler"
 
-#: includes/class-assets.php:927
+#: includes/class-assets.php:929
 msgid "Import queued."
 msgstr "Импорт поставлен в очередь."
 
-#: includes/class-assets.php:928
+#: includes/class-assets.php:930
 msgid "Continue import"
 msgstr "Продолжить импорт"
 
-#: includes/class-assets.php:929
+#: includes/class-assets.php:931
 msgid "Rows left out, add them by hand:"
 msgstr "Строки, которые пропущены, добавьте вручную:"
 
-#: includes/class-assets.php:930
+#: includes/class-assets.php:932
 msgid "Import failed - retrying…"
 msgstr "Не удалось выполнить импорт — повторная попытка…"
 
-#: includes/class-assets.php:932
+#: includes/class-assets.php:934
 msgid "Import finished."
 msgstr "Импорт завершён."
 
-#: includes/class-assets.php:933
+#: includes/class-assets.php:935
 msgid "Import is still running in the background."
 msgstr "Импорт всё ещё выполняется в фоновом режиме."
 
-#: includes/class-assets.php:934
+#: includes/class-assets.php:936
 msgid "Lost track of the import. Refresh to check its status."
 msgstr "Не удалось отследить импорт. Обновите страницу, чтобы проверить его статус."
 
-#: includes/class-assets.php:935
+#: includes/class-assets.php:937
 msgid "Demo import queued. Importing in background…"
 msgstr "Демо-импорт поставлен в очередь. Выполняется импорт в фоновом режиме…"
 
-#: includes/class-assets.php:937
+#: includes/class-assets.php:939
 msgid "Queueing…"
 msgstr "Постановка в очередь…"
 
-#: includes/class-assets.php:938
+#: includes/class-assets.php:940
 msgid ""
 "Demo listings already exist. Re-running will add duplicate demo content. "
 "Continue?"
@@ -9272,11 +9281,11 @@ msgstr ""
 "Демонстрационные объявления уже существуют. Повторный запуск добавит "
 "дублирующиеся демо-материалы. Продолжить?"
 
-#: includes/class-assets.php:939
+#: includes/class-assets.php:941
 msgid "Failed to queue demo import."
 msgstr "Не удалось поставить демо-импорт в очередь."
 
-#: includes/class-assets.php:940
+#: includes/class-assets.php:942
 msgid ""
 "Permanently delete ALL demo listings and their demo images? This cannot be "
 "undone. Your own real listings are not affected."
@@ -9284,23 +9293,23 @@ msgstr ""
 "Безвозвратно удалить ВСЕ демонстрационные объявления и их изображения? Это "
 "действие нельзя отменить. Ваши реальные объявления не будут затронуты."
 
-#: includes/class-assets.php:941
+#: includes/class-assets.php:943
 msgid "Delete demo data?"
 msgstr "Удалить демонстрационные данные?"
 
-#: includes/class-assets.php:943
+#: includes/class-assets.php:945
 msgid "Deleting…"
 msgstr "Удаление…"
 
-#: includes/class-assets.php:944
+#: includes/class-assets.php:946
 msgid "No demo data found to delete."
 msgstr "Демонстрационные данные для удаления не найдены."
 
-#: includes/class-assets.php:945
+#: includes/class-assets.php:947
 msgid "Demo data deleted."
 msgstr "Демонстрационные данные удалены."
 
-#: includes/class-assets.php:946
+#: includes/class-assets.php:948
 msgid "Failed to delete demo data."
 msgstr "Не удалось удалить демонстрационные данные."
 
@@ -9335,8 +9344,8 @@ msgstr "Связь с владельцами объявлений на этом 
 #: includes/rest/class-listings-controller.php:1705
 #: includes/rest/class-listings-controller.php:2008
 #: includes/rest/class-listings-controller.php:2029
-#: includes/rest/class-reviews-controller.php:236
-#: includes/rest/class-reviews-controller.php:481
+#: includes/rest/class-reviews-controller.php:235
+#: includes/rest/class-reviews-controller.php:480
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-services-controller.php:304
 #: includes/rest/class-space-listings-controller.php:159
@@ -9433,17 +9442,13 @@ msgstr "Заявки на владение бизнесом"
 msgid "Allow business owners to claim ownership of unverified listings."
 msgstr "Разрешить владельцам бизнеса заявлять права на непроверенные объявления."
 
-#: includes/class-features.php:57 includes/class-template-helpers.php:486
-#: templates/blocks/user-dashboard/nav.php:173
-#: src/blocks/user-dashboard/index.js:35
-msgid "Favorites"
-msgstr "Избранное"
+#: includes/class-features.php:57
+msgid "Saved listings"
+msgstr "Сохранённые объявления"
 
 #: includes/class-features.php:58
-msgid "Let logged-in users save listings to a personal favorites list."
-msgstr ""
-"Позволить авторизованным пользователям сохранять объявления в личный список "
-"избранного."
+msgid "Let logged-in users save listings to a personal list."
+msgstr "Позволяет авторизованным пользователям сохранять объявления в личный список."
 
 #: includes/class-features.php:65
 msgid "Contact Owner Form"
@@ -9813,34 +9818,34 @@ msgstr "Для выполнения этого действия необходи
 msgid "Unlock with WB Listora Pro"
 msgstr "Откройте с WB Listora Pro"
 
-#: includes/class-template-helpers.php:1598
+#: includes/class-template-helpers.php:1619
 #: includes/workflow/class-notifications.php:1053
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "С %1$s по %2$s"
 
-#: includes/class-template-helpers.php:1848
+#: includes/class-template-helpers.php:1869
 msgid "Book"
 msgstr "Забронировать"
 
-#: includes/class-template-helpers.php:1850
+#: includes/class-template-helpers.php:1871
 msgid "Get tickets"
 msgstr "Купить билеты"
 
-#: includes/class-template-helpers.php:1855
+#: includes/class-template-helpers.php:1876
 msgid "Book appointment"
 msgstr "Записаться на приём"
 
-#: includes/class-template-helpers.php:1856
+#: includes/class-template-helpers.php:1877
 msgid "Enroll"
 msgstr "Записаться на курс"
 
-#: includes/class-template-helpers.php:1867
+#: includes/class-template-helpers.php:1888
 msgid "Call"
 msgstr "Позвонить"
 
-#: includes/class-template-helpers.php:1870
+#: includes/class-template-helpers.php:1891
 #: includes/core/class-listing-type-defaults.php:103
 #: includes/core/class-listing-type-defaults.php:230
 #: includes/core/class-listing-type-defaults.php:450
@@ -9855,11 +9860,11 @@ msgstr "Позвонить"
 msgid "Website"
 msgstr "Веб-сайт"
 
-#: includes/class-template-helpers.php:2534
+#: includes/class-template-helpers.php:2555
 msgid "Opening hours must be a list."
 msgstr "Часы работы должны быть списком."
 
-#: includes/class-template-helpers.php:2562
+#: includes/class-template-helpers.php:2583
 #. translators: 1: day name, 2: maximum number of ranges.
 #, php-format
 msgid "%1$s has too many opening times. You can add up to %2$d per day."
@@ -9867,13 +9872,13 @@ msgstr ""
 "Для %1$s указано слишком много интервалов работы. В день можно добавить до "
 "%2$d."
 
-#: includes/class-template-helpers.php:2581
+#: includes/class-template-helpers.php:2602
 #. translators: %s: day name.
 #, php-format
 msgid "%s has an opening time that is not a valid time."
 msgstr "Для %s указано некорректное время открытия."
 
-#: includes/class-template-helpers.php:2600
+#: includes/class-template-helpers.php:2621
 #. translators: %s: day name.
 #, php-format
 msgid ""
@@ -9883,7 +9888,7 @@ msgstr ""
 "Для %s два интервала работы пересекаются. Измените их так, чтобы они не "
 "накладывались друг на друга."
 
-#: includes/class-template-helpers.php:2738
+#: includes/class-template-helpers.php:2759
 msgid ""
 "You will not see each other's reviews, and you cannot contact each other. "
 "You can unblock them on your dashboard, under Profile, in Blocked Members."
@@ -9892,38 +9897,38 @@ msgstr ""
 "Разблокировать участника можно в панели управления: Профиль, "
 "Заблокированные участники."
 
-#: includes/class-template-helpers.php:2745
+#: includes/class-template-helpers.php:2766
 #. translators: %s: member's display name.
 #, php-format
 msgid "Block %s?"
 msgstr "Заблокировать пользователя %s?"
 
-#: includes/class-template-helpers.php:2901
+#: includes/class-template-helpers.php:2922
 msgid "Member"
 msgstr "Участник"
 
-#: includes/class-template-helpers.php:2903
+#: includes/class-template-helpers.php:2924
 msgid "Former member"
 msgstr "Бывший участник"
 
-#: includes/class-template-helpers.php:2905
+#: includes/class-template-helpers.php:2926
 msgid "Anonymous"
 msgstr "Аноним"
 
-#: includes/class-template-helpers.php:3080
-#: includes/class-template-helpers.php:3098
+#: includes/class-template-helpers.php:3101
+#: includes/class-template-helpers.php:3119
 msgid "Security check failed. Reload the page and try again."
 msgstr ""
 "Проверка безопасности не пройдена. Перезагрузите страницу и попробуйте "
 "снова."
 
-#: includes/class-template-helpers.php:3581
+#: includes/class-template-helpers.php:3602
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "From %s"
 msgstr "От %s"
 
-#: includes/class-template-helpers.php:3585
+#: includes/class-template-helpers.php:3606
 #. translators: %s: price with currency symbol, e.g. $35
 #, php-format
 msgid "%s/hr"
@@ -10539,24 +10544,24 @@ msgid "List the current user's saved listings."
 msgstr "Список сохранённых объявлений текущего пользователя."
 
 #: includes/core/class-abilities.php:173
-msgid "List favorites"
-msgstr "Показать избранное"
+msgid "List saved listings"
+msgstr "Список сохранённых объявлений"
 
 #: includes/core/class-abilities.php:174
 msgid "Save a listing."
 msgstr "Сохранить объявление."
 
 #: includes/core/class-abilities.php:174
-msgid "Add favorite"
-msgstr "Добавить в избранное"
+msgid "Save a listing"
+msgstr "Сохранить объявление"
 
 #: includes/core/class-abilities.php:175
 msgid "Remove a saved listing."
 msgstr "Удалить сохранённое объявление."
 
 #: includes/core/class-abilities.php:175
-msgid "Remove favorite"
-msgstr "Удалить из избранного"
+msgid "Remove a saved listing"
+msgstr "Удалить сохранённое объявление"
 
 #: includes/core/class-abilities.php:176
 msgid "Send a message to a listing owner. Sends an email."
@@ -11305,11 +11310,11 @@ msgstr ""
 "Должно быть true. Это действие может удалить, перезаписать, потратить или "
 "отправить что-то, поэтому сначала спросите владельца сайта."
 
-#: includes/core/class-abilities.php:546
+#: includes/core/class-abilities.php:547
 msgid "Media IDs of the gallery pictures."
 msgstr "ID медиафайлов изображений галереи."
 
-#: includes/core/class-abilities.php:569
+#: includes/core/class-abilities.php:570
 msgid ""
 "Profile address per platform. Replaces all saved links, so send the ones to "
 "keep too."
@@ -11317,7 +11322,7 @@ msgstr ""
 "Адрес профиля для каждой платформы. Заменяет все сохранённые ссылки, "
 "поэтому отправьте и те, которые нужно оставить."
 
-#: includes/core/class-abilities.php:619
+#: includes/core/class-abilities.php:620
 msgid ""
 "Admin screen with the whole list. It can show more than was asked for: it "
 "does not have every filter."
@@ -15164,15 +15169,15 @@ msgstr "Ошибка загрузки файла (код %d)."
 msgid "No migrator is registered for that source."
 msgstr "Для этого источника не зарегистрирован мигратор."
 
-#: includes/import-export/class-background-import.php:486
+#: includes/import-export/class-background-import.php:501
 msgid "The site is busy. Please try again."
 msgstr "Сайт сейчас занят. Пожалуйста, попробуйте ещё раз."
 
-#: includes/import-export/class-background-import.php:513
+#: includes/import-export/class-background-import.php:528
 msgid "Only a file import that failed can be continued."
 msgstr "Продолжить можно только импорт файла, который завершился ошибкой."
 
-#: includes/import-export/class-background-import.php:520
+#: includes/import-export/class-background-import.php:535
 msgid ""
 "This import cannot be continued: its file was deleted. A file is kept for "
 "one day after an import fails."
@@ -15180,23 +15185,23 @@ msgstr ""
 "Этот импорт нельзя продолжить: его файл удалён. Файл сохраняется один день "
 "после ошибки импорта."
 
-#: includes/import-export/class-background-import.php:527
+#: includes/import-export/class-background-import.php:543
 msgid "The import file could not be opened. Please try again."
 msgstr "Не удалось открыть файл импорта. Пожалуйста, попробуйте ещё раз."
 
-#: includes/import-export/class-background-import.php:543
+#: includes/import-export/class-background-import.php:559
 #. translators: %d: row number.
 #, php-format
 msgid "Row %d was added, but it may be incomplete. Check this listing."
 msgstr "Строка %d добавлена, но может быть неполной. Проверьте это объявление."
 
-#: includes/import-export/class-background-import.php:550
+#: includes/import-export/class-background-import.php:566
 #. translators: %d: row number.
 #, php-format
 msgid "Row %d was left out. Add it by hand."
 msgstr "Строка %d пропущена. Добавьте её вручную."
 
-#: includes/import-export/class-background-import.php:619
+#: includes/import-export/class-background-import.php:711
 #. translators: %d: number of rows.
 #, php-format
 msgid ""
@@ -15215,7 +15220,7 @@ msgstr[2] ""
 "Уже обработано: %d. Удалите их из файла перед импортом остальных, иначе они "
 "будут добавлены снова."
 
-#: includes/import-export/class-background-import.php:635
+#: includes/import-export/class-background-import.php:727
 #. translators: %d: number of failed attempts at the same import chunk.
 #, php-format
 msgid "Import failed after %d attempt at the same chunk."
@@ -15224,7 +15229,7 @@ msgstr[0] "Импорт не удался после %d попытки обра�
 msgstr[1] "Импорт не удался после %d попыток обработки одного фрагмента."
 msgstr[2] "Импорт не удался после %d попыток обработки одного фрагмента."
 
-#: includes/import-export/class-background-import.php:643
+#: includes/import-export/class-background-import.php:735
 #. translators: %d: row number.
 #, php-format
 msgid ""
@@ -15235,7 +15240,7 @@ msgstr ""
 "— строка 1. «Продолжить» перейдёт к следующей строке. Файл сохраняется один "
 "день."
 
-#: includes/import-export/class-background-import.php:646
+#: includes/import-export/class-background-import.php:738
 #. translators: %d: row number.
 #, php-format
 msgid ""
@@ -15247,74 +15252,74 @@ msgstr ""
 "— строка 1. «Продолжить» пропустит эту строку и перейдёт к следующей. Файл "
 "сохраняется один день."
 
-#: includes/import-export/class-background-import.php:668
+#: includes/import-export/class-background-import.php:760
 msgid "The import was interrupted and continues where it stopped."
 msgstr "Импорт был прерван и продолжится с того места, где остановился."
 
-#: includes/import-export/class-background-import.php:761
+#: includes/import-export/class-background-import.php:853
 #. translators: %s: demo pack slug
 #, php-format
 msgid "Demo pack \"%s\" not found, skipped."
 msgstr "Демо-набор \"%s\" не найден, пропущен."
 
-#: includes/import-export/class-background-import.php:796
+#: includes/import-export/class-background-import.php:888
 msgid "Import source file is missing."
 msgstr "Отсутствует исходный файл импорта."
 
-#: includes/import-export/class-background-import.php:944
+#: includes/import-export/class-background-import.php:1036
 msgid "The migration source is no longer available."
 msgstr "Источник миграции больше недоступен."
 
-#: includes/import-export/class-background-import.php:1226
+#: includes/import-export/class-background-import.php:1318
 msgid "Background import run identifier."
 msgstr "Идентификатор запуска фонового импорта."
 
-#: includes/import-export/class-background-import.php:1266
+#: includes/import-export/class-background-import.php:1358
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr "Ярлык типа объявления для импортированных объявлений."
 
-#: includes/import-export/class-background-import.php:1274
+#: includes/import-export/class-background-import.php:1366
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr "Сопоставление индекса столбца с ключом поля в формате JSON."
 
-#: includes/import-export/class-background-import.php:1303
+#: includes/import-export/class-background-import.php:1395
 #: includes/rest/class-import-export-controller.php:222
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr "Файл CSV не загружен. Отправьте файл как \"file\" в multipart/form-data."
 
-#: includes/import-export/class-background-import.php:1314
+#: includes/import-export/class-background-import.php:1406
 #: includes/rest/class-import-export-controller.php:234
 msgid "Invalid file type. Please upload a CSV file."
 msgstr "Неверный тип файла. Загрузите файл CSV."
 
-#: includes/import-export/class-background-import.php:1329
+#: includes/import-export/class-background-import.php:1421
 #: includes/rest/class-import-export-controller.php:254
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 "Сопоставление столбцов недействительно или пусто. Сопоставьте хотя бы один "
 "столбец с полем объявления."
 
-#: includes/import-export/class-background-import.php:1416
+#: includes/import-export/class-background-import.php:1508
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr "Запуск импорта не найден. Возможно, он завершился и был удалён."
 
-#: includes/import-export/class-background-import.php:1790
+#: includes/import-export/class-background-import.php:1884
 msgid "The import source file could not be read."
 msgstr "Не удалось прочитать исходный файл импорта."
 
-#: includes/import-export/class-background-import.php:1804
+#: includes/import-export/class-background-import.php:1898
 msgid "Could not create the import staging directory."
 msgstr "Не удалось создать временную папку для импорта."
 
-#: includes/import-export/class-background-import.php:1831
-#: includes/import-export/class-background-import.php:1899
+#: includes/import-export/class-background-import.php:1925
+#: includes/import-export/class-background-import.php:1993
 msgid "Could not stage the import file for background processing."
 msgstr "Не удалось подготовить файл импорта для фоновой обработки."
 
-#: includes/import-export/class-background-import.php:1865
+#: includes/import-export/class-background-import.php:1959
 #. translators: %s: human-readable size limit.
 #, php-format
 msgid ""
@@ -15324,11 +15329,11 @@ msgstr ""
 "Этот файл JSON слишком велик для безопасного импорта. Разделите его на "
 "файлы меньшего размера или экспортируйте в формате CSV (лимит: %s)."
 
-#: includes/import-export/class-background-import.php:1876
+#: includes/import-export/class-background-import.php:1970
 msgid "Could not read the uploaded JSON file."
 msgstr "Не удалось прочитать загруженный файл JSON."
 
-#: includes/import-export/class-background-import.php:1886
+#: includes/import-export/class-background-import.php:1980
 msgid "The uploaded file is not valid JSON."
 msgstr "Загруженный файл не является допустимым JSON."
 
@@ -15898,11 +15903,11 @@ msgstr "Мастер добавления объявлений на сайте �
 
 #: includes/page-registry-helpers.php:368
 msgid ""
-"Logged-in user dashboard - listings, reviews, favorites, credits, and "
+"Logged-in user dashboard - listings, reviews, saved listings, credits, and "
 "profile tabs."
 msgstr ""
-"Панель управления авторизованного пользователя - вкладки объявлений, "
-"отзывов, избранного, кредитов и профиля."
+"Панель авторизованного пользователя - вкладки объявлений, отзывов, "
+"сохранённых объявлений, кредитов и профиля."
 
 #: includes/page-registry-helpers.php:390
 msgid "Browse the directory by category."
@@ -16007,18 +16012,18 @@ msgstr "Коллекция"
 #: includes/privacy/class-privacy-exporter.php:449
 #. translators: %s: product name
 #, php-format
-msgid "%s Favorites"
-msgstr "Избранное %s"
+msgid "%s saved listings"
+msgstr "Сохранённых объявлений: %s"
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1187
-#: includes/rest/class-reviews-controller.php:1268
+#: includes/rest/class-reviews-controller.php:1186
+#: includes/rest/class-reviews-controller.php:1267
 msgid "Review not found."
 msgstr "Отзыв не найден."
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1115
-#: includes/rest/class-reviews-controller.php:1134
+#: includes/rest/class-reviews-controller.php:1114
+#: includes/rest/class-reviews-controller.php:1133
 msgid "Reviews are currently disabled on this site."
 msgstr "Отзывы сейчас отключены на этом сайте."
 
@@ -16444,19 +16449,19 @@ msgstr ""
 "Изменяемые настройки писем, событие => вкл. или выкл. Пропущенные события "
 "сохраняют своё значение."
 
-#: includes/rest/class-dashboard-controller.php:771
+#: includes/rest/class-dashboard-controller.php:773
 msgid "Please enter a display name."
 msgstr "Введите отображаемое имя."
 
-#: includes/rest/class-dashboard-controller.php:831
+#: includes/rest/class-dashboard-controller.php:833
 msgid "Enter your current password to change your email address."
 msgstr "Введите текущий пароль, чтобы изменить адрес электронной почты."
 
-#: includes/rest/class-dashboard-controller.php:838
+#: includes/rest/class-dashboard-controller.php:840
 msgid "That password is not correct."
 msgstr "Неверный пароль."
 
-#: includes/rest/class-dashboard-controller.php:902
+#: includes/rest/class-dashboard-controller.php:904
 msgid ""
 "Check your new email address for a confirmation link. Your address will not "
 "change until you open it."
@@ -16464,71 +16469,71 @@ msgstr ""
 "Проверьте новый адрес электронной почты: вам отправлена ссылка для "
 "подтверждения. Адрес не изменится, пока вы её не откроете."
 
-#: includes/rest/class-dashboard-controller.php:962
+#: includes/rest/class-dashboard-controller.php:964
 #. translators: 1: star rating, 2: listing title
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr "Новый %1$d-звёздочный отзыв на %2$s"
 
-#: includes/rest/class-dashboard-controller.php:964
+#: includes/rest/class-dashboard-controller.php:966
 msgid "your listing"
 msgstr "ваше объявление"
 
-#: includes/rest/class-dashboard-controller.php:968
+#: includes/rest/class-dashboard-controller.php:970
 msgid "a listing"
 msgstr "объявление"
 
-#: includes/rest/class-dashboard-controller.php:972
+#: includes/rest/class-dashboard-controller.php:974
 #: includes/workflow/class-suite-notifications.php:145
 #. translators: %s: listing title
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr "Владелец ответил на ваш отзыв об объявлении «%s»"
 
-#: includes/rest/class-dashboard-controller.php:975
+#: includes/rest/class-dashboard-controller.php:977
 #: includes/workflow/class-suite-notifications.php:186
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr "Ваша заявка на \"%s\" одобрена"
 
-#: includes/rest/class-dashboard-controller.php:978
+#: includes/rest/class-dashboard-controller.php:980
 #: includes/workflow/class-suite-notifications.php:192
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr "Ваша заявка на \"%s\" отклонена"
 
-#: includes/rest/class-dashboard-controller.php:981
+#: includes/rest/class-dashboard-controller.php:983
 #: includes/workflow/class-suite-notifications.php:163
 #. translators: %s: listing title
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr "Ваша заявка на \"%s\" на рассмотрении"
 
-#: includes/rest/class-dashboard-controller.php:987
+#: includes/rest/class-dashboard-controller.php:989
 #: includes/workflow/class-suite-notifications.php:82
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr "Ваше объявление \"%s\" отклонено"
 
-#: includes/rest/class-dashboard-controller.php:990
+#: includes/rest/class-dashboard-controller.php:992
 #: includes/workflow/class-suite-notifications.php:88
 #. translators: %s: listing title
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr "Срок действия вашего объявления \"%s\" истёк"
 
-#: includes/rest/class-dashboard-controller.php:1067
+#: includes/rest/class-dashboard-controller.php:1069
 msgid "Notifications marked as read."
 msgstr "Уведомления отмечены как прочитанные."
 
 #: includes/rest/class-favorites-controller.php:101
 #: includes/rest/class-favorites-controller.php:226
 #: includes/rest/class-favorites-controller.php:327
-msgid "Favorites are not enabled."
-msgstr "Функция «Избранное» отключена."
+msgid "Saving listings is turned off."
+msgstr "Сохранение объявлений отключено."
 
 #: includes/rest/class-favorites-controller.php:269
 msgid "Already saved."
@@ -17018,31 +17023,31 @@ msgstr ""
 msgid "Per-criterion star ratings keyed by criterion slug (values 1-5)."
 msgstr "Оценки по звёздам для каждого критерия; ключ — слаг критерия (значения 1–5)."
 
-#: includes/rest/class-reviews-controller.php:486
+#: includes/rest/class-reviews-controller.php:485
 msgid "You cannot review your own listing."
 msgstr "Вы не можете оставить отзыв на собственное объявление."
 
-#: includes/rest/class-reviews-controller.php:510
+#: includes/rest/class-reviews-controller.php:509
 msgid "You have already reviewed this listing."
 msgstr "Вы уже оставили отзыв об этом объявлении."
 
-#: includes/rest/class-reviews-controller.php:595
+#: includes/rest/class-reviews-controller.php:594
 msgid "Failed to submit review."
 msgstr "Не удалось отправить отзыв."
 
-#: includes/rest/class-reviews-controller.php:647
+#: includes/rest/class-reviews-controller.php:646
 msgid "Review published!"
 msgstr "Отзыв опубликован!"
 
-#: includes/rest/class-reviews-controller.php:648
+#: includes/rest/class-reviews-controller.php:647
 msgid "Review submitted and pending approval."
 msgstr "Отзыв отправлен и ожидает одобрения."
 
-#: includes/rest/class-reviews-controller.php:735
+#: includes/rest/class-reviews-controller.php:734
 msgid "You do not have permission to change review status."
 msgstr "У вас нет прав для изменения статуса отзыва."
 
-#: includes/rest/class-reviews-controller.php:805
+#: includes/rest/class-reviews-controller.php:804
 msgid ""
 "Your changes were saved. This review is awaiting approval again before it "
 "shows publicly."
@@ -17050,23 +17055,23 @@ msgstr ""
 "Ваши изменения сохранены. Отзыв снова ожидает одобрения, прежде чем будет "
 "показан публично."
 
-#: includes/rest/class-reviews-controller.php:856
+#: includes/rest/class-reviews-controller.php:855
 msgid "The review could not be deleted. Please try again."
 msgstr "Не удалось удалить отзыв. Попробуйте ещё раз."
 
-#: includes/rest/class-reviews-controller.php:911
+#: includes/rest/class-reviews-controller.php:910
 msgid "You have already voted on this review."
 msgstr "Вы уже проголосовали за этот отзыв."
 
-#: includes/rest/class-reviews-controller.php:925
+#: includes/rest/class-reviews-controller.php:924
 msgid "You cannot vote on your own review."
 msgstr "Вы не можете голосовать за собственный отзыв."
 
-#: includes/rest/class-reviews-controller.php:1044
+#: includes/rest/class-reviews-controller.php:1043
 msgid "You have already reported this review."
 msgstr "Вы уже пожаловались на этот отзыв."
 
-#: includes/rest/class-reviews-controller.php:1076
+#: includes/rest/class-reviews-controller.php:1075
 #. translators: %d: minimum number of characters required for a review.
 #, php-format
 msgid "Review must be at least %d character."
@@ -17075,7 +17080,7 @@ msgstr[0] "Отзыв должен содержать не менее %d сим�
 msgstr[1] "Отзыв должен содержать не менее %d символов."
 msgstr[2] "Отзыв должен содержать не менее %d символов."
 
-#: includes/rest/class-reviews-controller.php:1244
+#: includes/rest/class-reviews-controller.php:1243
 msgid "Owner replies are currently disabled on this site."
 msgstr "Ответы владельцев сейчас отключены на этом сайте."
 
@@ -17466,7 +17471,7 @@ msgid "Near a location"
 msgstr "Рядом с местоположением"
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:350
+#: templates/blocks/listing-search/filters.php:351
 msgid "Today"
 msgstr "Сегодня"
 
@@ -18510,7 +18515,7 @@ msgid "Add a listing"
 msgstr "Добавить объявление"
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:404
+#: templates/blocks/listing-search/filters.php:405
 msgid "Clear All Filters"
 msgstr "Сбросить все фильтры"
 
@@ -18530,20 +18535,20 @@ msgstr "Вид списком"
 msgid "Sort by"
 msgstr "Сортировать по"
 
-#: templates/blocks/listing-map/map.php:30
-#: templates/blocks/listing-map/map.php:36
+#: templates/blocks/listing-map/map.php:31
+#: templates/blocks/listing-map/map.php:37
 msgid "Show map"
 msgstr "Показать карту"
 
-#: templates/blocks/listing-map/map.php:31
+#: templates/blocks/listing-map/map.php:32
 msgid "Hide map"
 msgstr "Скрыть карту"
 
-#: templates/blocks/listing-map/map.php:42
+#: templates/blocks/listing-map/map.php:43
 msgid "Skip map, go to listing results"
 msgstr "Перейти к результатам объявлений, минуя карту"
 
-#: templates/blocks/listing-map/map.php:54
+#: templates/blocks/listing-map/map.php:55
 #. translators: %d: number of markers
 #, php-format
 msgid "Map showing %d listing location"
@@ -18552,16 +18557,20 @@ msgstr[0] "Карта с %d местоположением объявления"
 msgstr[1] "Карта с %d местоположениями объявлений"
 msgstr[2] "Карта с %d местоположениями объявлений"
 
-#: templates/blocks/listing-map/map.php:77
+#: templates/blocks/listing-map/map.php:65
+msgid "The map with your listings shows here on the published page."
+msgstr "Карта с вашими объявлениями отображается здесь на опубликованной странице."
+
+#: templates/blocks/listing-map/map.php:82
 #: templates/blocks/listing-search/search-bar.php:117
 msgid "Find listings near your location"
 msgstr "Найти объявления рядом с вами"
 
-#: templates/blocks/listing-map/map.php:93
+#: templates/blocks/listing-map/map.php:98
 msgid "Search listings in this map area"
 msgstr "Искать объявления в этой области карты"
 
-#: templates/blocks/listing-map/map.php:98
+#: templates/blocks/listing-map/map.php:103
 msgid "Search this area"
 msgstr "Искать в этой области"
 
@@ -18671,43 +18680,43 @@ msgstr "%s и выше"
 msgid "Show all features (%s)"
 msgstr "Показать все возможности (%s)"
 
-#: templates/blocks/listing-search/filters.php:301
+#: templates/blocks/listing-search/filters.php:302
 msgid "Min"
 msgstr "Мин."
 
-#: templates/blocks/listing-search/filters.php:303
+#: templates/blocks/listing-search/filters.php:304
 #. translators: %s: filter label
 #, php-format
 msgid "Minimum %s"
 msgstr "Минимум: %s"
 
-#: templates/blocks/listing-search/filters.php:311
+#: templates/blocks/listing-search/filters.php:312
 msgid "Max"
 msgstr "Макс."
 
-#: templates/blocks/listing-search/filters.php:313
+#: templates/blocks/listing-search/filters.php:314
 #. translators: %s: filter label
 #, php-format
 msgid "Maximum %s"
 msgstr "Максимум: %s"
 
-#: templates/blocks/listing-search/filters.php:362
+#: templates/blocks/listing-search/filters.php:363
 msgid "This Weekend"
 msgstr "В эти выходные"
 
-#: templates/blocks/listing-search/filters.php:374
+#: templates/blocks/listing-search/filters.php:375
 msgid "Happening Now"
 msgstr "Проходит сейчас"
 
-#: templates/blocks/listing-search/filters.php:381
+#: templates/blocks/listing-search/filters.php:382
 msgid "From date"
 msgstr "С даты"
 
-#: templates/blocks/listing-search/filters.php:389
+#: templates/blocks/listing-search/filters.php:390
 msgid "To date"
 msgstr "До даты"
 
-#: templates/blocks/listing-search/filters.php:411
+#: templates/blocks/listing-search/filters.php:412
 msgid "Apply Filters"
 msgstr "Применить фильтры"
 
@@ -19257,8 +19266,8 @@ msgid "Save listings you like by clicking the heart icon."
 msgstr "Сохраняйте понравившиеся объявления, нажимая на значок сердечка."
 
 #: templates/blocks/user-dashboard/tab-favorites.php:70
-msgid "Favorites pagination"
-msgstr "Постраничная навигация избранного"
+msgid "Saved listings pagination"
+msgstr "Постраничная навигация сохранённых объявлений"
 
 #: templates/blocks/user-dashboard/tab-leads.php:26
 msgid "All listings"
@@ -20766,8 +20775,8 @@ msgid "Show Rating"
 msgstr "Показывать рейтинг"
 
 #: src/blocks/listing-card/index.js:61
-msgid "Show Favorite"
-msgstr "Показывать «Избранное»"
+msgid "Show Save button"
+msgstr "Показывать кнопку «Сохранить»"
 
 #: src/blocks/listing-card/index.js:66
 msgid "Show Type"
@@ -21128,8 +21137,8 @@ msgid "Show Listings"
 msgstr "Показывать объявления"
 
 #: src/blocks/user-dashboard/index.js:61
-msgid "Show Favorites"
-msgstr "Показывать избранное"
+msgid "Show Saved"
+msgstr "Показывать «Сохранённые»"
 
 #: src/blocks/user-dashboard/index.js:66
 msgid "Show Profile"
@@ -21319,7 +21328,7 @@ msgctxt "plugin edition name"
 msgid "Free"
 msgstr "Free"
 
-#: includes/class-template-helpers.php:1853
+#: includes/class-template-helpers.php:1874
 msgctxt "job listing button"
 msgid "Apply"
 msgstr "Откликнуться"
@@ -21429,7 +21438,7 @@ msgctxt "post status"
 msgid "Pending Email Verification"
 msgstr "Ожидает подтверждения email"
 
-#: templates/blocks/listing-map/map.php:106
+#: templates/blocks/listing-map/map.php:111
 #. translators: 1: markers drawn, 2: listings found
 #, php-format
 msgctxt "map marker cap notice"
@@ -21732,6 +21741,83 @@ msgstr "аккаунт"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "мои объявления"
+
+#~ msgid "Save to favorites"
+#~ msgstr "Добавить в избранное"
+
+#, php-format
+#~ msgid "Saved listings: %d. Open Favorites tab."
+#~ msgstr "Сохранённые объявления: %d. Открыть вкладку «Избранное»."
+
+#~ msgid ""
+#~ "Warning: this removes every listing, review, favorite, claim, custom table, "
+#~ "and setting. Cannot be undone."
+#~ msgstr ""
+#~ "Внимание: это приведёт к удалению всех объявлений, отзывов, избранного, "
+#~ "заявок, пользовательских таблиц и настроек. Это действие нельзя отменить."
+
+#, php-format
+#~ msgid ""
+#~ "%s registers its listings, reviews, favorites, and claims with the "
+#~ "WordPress privacy tools. Use the core Export / Erase Personal Data screens "
+#~ "to fulfill GDPR data requests - plugin data is included automatically."
+#~ msgstr ""
+#~ "%s регистрирует свои объявления, отзывы, избранное и заявки в инструментах "
+#~ "конфиденциальности WordPress. Чтобы выполнять запросы по GDPR, используйте "
+#~ "стандартные экраны «Экспорт персональных данных» и «Удаление персональных "
+#~ "данных»: данные плагина включаются автоматически."
+
+#~ msgid "Favorite Added"
+#~ msgstr "Добавлено в избранное"
+
+#~ msgid "Favorite Removed"
+#~ msgstr "Удалено из избранного"
+
+#~ msgid "Remove from favorites"
+#~ msgstr "Удалить из избранного"
+
+#~ msgid "Could not update your favorites. Please try again."
+#~ msgstr "Не удалось обновить избранное. Попробуйте снова."
+
+#~ msgid "Favorites"
+#~ msgstr "Избранное"
+
+#~ msgid "Let logged-in users save listings to a personal favorites list."
+#~ msgstr ""
+#~ "Позволить авторизованным пользователям сохранять объявления в личный список "
+#~ "избранного."
+
+#~ msgid "List favorites"
+#~ msgstr "Показать избранное"
+
+#~ msgid "Add favorite"
+#~ msgstr "Добавить в избранное"
+
+#~ msgid "Remove favorite"
+#~ msgstr "Удалить из избранного"
+
+#~ msgid ""
+#~ "Logged-in user dashboard - listings, reviews, favorites, credits, and "
+#~ "profile tabs."
+#~ msgstr ""
+#~ "Панель управления авторизованного пользователя - вкладки объявлений, "
+#~ "отзывов, избранного, кредитов и профиля."
+
+#, php-format
+#~ msgid "%s Favorites"
+#~ msgstr "Избранное %s"
+
+#~ msgid "Favorites are not enabled."
+#~ msgstr "Функция «Избранное» отключена."
+
+#~ msgid "Favorites pagination"
+#~ msgstr "Постраничная навигация избранного"
+
+#~ msgid "Show Favorite"
+#~ msgstr "Показывать «Избранное»"
+
+#~ msgid "Show Favorites"
+#~ msgstr "Показывать избранное"
 
 #~ msgid "Sent to admin when a new listing is submitted for review."
 #~ msgstr "Отправляется администратору при отправке нового объявления на проверку."
