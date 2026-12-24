@@ -90,6 +90,10 @@ site_profile: required
 - **Action**: register a listener that throws on the row-create path (`add_action( 'wp_insert_post', $thrower )`), queue a 30-row CSV with the source intact, call `run_batch()` three times swallowing each re-throw, reading state and `get_progress()` after each. Remove every listener you registered before step 12.
 - **Expect**: after calls 1 and 2 `status=queued`, `chunk_retries` 1 then 2, `done` false, one PENDING `wb_listora_bg_import_batch` action for the run; after call 3 `status=failed`, `chunk_retries=3`, last message starts with `The import stopped several times at row` and names the row, `get_progress()['done']` true; no row created.
 
+### 11b. Continue after a failure
+- **Action**: a CSV of 12 rows where row 7 kills the process every time. When the box says "Import failed.", press **Continue import**.
+- **Expect**: status `done`, 11 listings, none twice, "Rows left out, add them by hand: 7". A second `POST /import/progress/<RUN>` answers 409; more than a day after the failure it answers 410 and the `failed-*` file is gone.
+
 ### 12. Success resets the failure counter (positive control for 10-11)
 - **Action**: no throwing listener; fresh small run; set `chunk_retries = 2` in its state; one clean `run_batch()`.
 - **Expect**: `chunk_retries` back to `0` and the run proceeds. This proves `failed` in 10-11 comes from the fault.
@@ -104,6 +108,7 @@ site_profile: required
 | {admin} | `GET /listora/v1/import/progress/<RUN>` | 200 |
 | {other} (Subscriber) | same | 403 `listora_forbidden` |
 | {guest} | same | 401 `listora_unauthorized` |
+| {other} / {guest} | `POST /listora/v1/import/progress/<RUN>` | 403 / 401 |
 | {other} | `POST admin-ajax.php?action=listora_run_demo_import` | 403 |
 
 ## Pass criteria

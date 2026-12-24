@@ -27,6 +27,7 @@ class Deactivator {
 				\WBListora\ImportExport\Background_Import::HOOK_BATCH,
 				\WBListora\ImportExport\Background_Import::HOOK_FINALIZE,
 				\WBListora\ImportExport\Background_Import::HOOK_WATCH,
+				\WBListora\ImportExport\Background_Import::HOOK_EXPIRE,
 			)
 		);
 

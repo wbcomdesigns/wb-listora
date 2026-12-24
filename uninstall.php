@@ -282,6 +282,7 @@ $cron_hooks = array(
 	'wb_listora_bg_import_batch',
 	'wb_listora_bg_import_finalize',
 	'wb_listora_bg_import_watch',
+	'wb_listora_bg_import_expire',
 );
 foreach ( $cron_hooks as $cron_hook ) {
 	wp_clear_scheduled_hook( $cron_hook );

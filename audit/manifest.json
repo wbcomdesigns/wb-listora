@@ -641,11 +641,12 @@
       {
         "route": "/listora/v1/import/progress/{run_id}",
         "methods": [
-          "GET"
+          "GET",
+          "POST"
         ],
-        "handler": "Background_Import::rest_progress",
+        "handler": "Background_Import::rest_progress (GET), Background_Import::rest_continue (POST)",
         "permission": "Background_Import::progress_permissions",
-        "purpose": "Poll background demo/CSV import progress (1.2.0 wave-4; admin-gated)"
+        "purpose": "Poll background demo/CSV import progress (1.2.0 wave-4; admin-gated). POST continues a failed CSV/JSON run within one day: leaves out the row it gave up at, 409 when the run did not fail, 410 when its file is gone"
       },
       {
         "route": "/listora/v1/unsubscribe",
@@ -8257,6 +8258,13 @@
       "handler": "WBListora\\ImportExport\\Background_Import::finalize_run",
       "scheduled_by": "Background_Import batch chain tail",
       "added": "1.2.0"
+    },
+    {
+      "hook": "wb_listora_bg_import_expire",
+      "interval": "once, one day after a file import fails (Action Scheduler group wb-listora; wp-cron single-event fallback)",
+      "handler": "WBListora\\ImportExport\\Background_Import::expire",
+      "scheduled_by": "Background_Import::mark_failed per run_id",
+      "added": "2.3.0"
     },
     {
       "hook": "wb_listora_bg_import_watch",

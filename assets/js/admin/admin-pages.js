@@ -437,7 +437,7 @@
 			setProgressLabel( box, t( 'importRunning', 'Importing listings in the background…' ) );
 		}
 		// What an earlier import on this page left.
-		document.querySelectorAll( '#listora-csv-import-card .listora-import-progress__log, #listora-csv-import-card .listora-import-progress__as-link, #listora-csv-import-card .listora-import-progress__view-link' ).forEach( function ( old ) {
+		document.querySelectorAll( '#listora-csv-import-card .listora-import-progress__log, #listora-csv-import-card .listora-import-progress__as-link, #listora-csv-import-card .listora-import-progress__continue, #listora-csv-import-card .listora-import-progress__view-link' ).forEach( function ( old ) {
 			old.remove();
 		} );
 
@@ -461,7 +461,7 @@
 						setTimeout( tick, 15000 );
 						return;
 					}
-					finishImport( box, p, importBtn, status );
+					finishImport( box, p, importBtn, status, runId );
 					return;
 				}
 				// Reset the one-shot flag if the run recovered from failed.
@@ -519,7 +519,7 @@
 		}
 	}
 
-	function finishImport( box, p, importBtn, status ) {
+	function finishImport( box, p, importBtn, status, runId ) {
 		var failed = p.status === 'failed';
 		if ( box ) {
 			setProgressLabel( box, failed ? t( 'importFailed', 'Import failed.' ) : t( 'importFinished', 'Import finished.' ) );
@@ -536,8 +536,14 @@
 		if ( p.errors ) {
 			msg += ', ' + t( 'importErrors', 'Errors:' ) + ' ' + p.errors;
 		}
+		if ( p.left_out && p.left_out.length ) {
+			msg += '. ' + t( 'importLeftOut', 'Rows left out, add them by hand:' ) + ' ' + p.left_out.join( ', ' );
+		}
 
 		if ( failed ) {
+			if ( p.can_continue && p.messages && p.messages.length ) {
+				msg += '. ' + p.messages.pop(); // Why it stopped and what Continue does: beside the button, not at the end of the log.
+			}
 			// Show messages[] from the server (last ~10 lines) inside the widget.
 			if ( box && p.messages && p.messages.length ) {
 				var existingLog = box.querySelector( '.listora-import-progress__log' );
@@ -552,9 +558,11 @@
 					box.appendChild( log );
 				}
 			}
-			// Link to Action Scheduler so admins can inspect / retry.
+			// Link to Action Scheduler so admins can inspect; a run that can go on gets a button instead.
 			var asUrl = ( endpoints.actionSchedulerUrl || '' );
-			if ( status && asUrl ) {
+			if ( status && p.can_continue ) {
+				status.parentNode.insertBefore( continueButton( runId, box, importBtn, status ), status.nextSibling );
+			} else if ( status && asUrl ) {
 				var asLink = document.createElement( 'a' );
 				asLink.href      = asUrl;
 				asLink.textContent = t( 'importViewScheduler', 'View Action Scheduler' );
@@ -586,6 +594,36 @@
 		}
 
 		resetImportBtn( importBtn );
+	}
+
+	function continueButton( runId, box, importBtn, status ) {
+		var btn = document.createElement( 'button' );
+		btn.type        = 'button';
+		btn.className   = 'button listora-import-progress__continue';
+		btn.textContent = t( 'importContinue', 'Continue import' );
+		btn.addEventListener( 'click', function () {
+			btn.disabled       = true;
+			importBtn.disabled = true;
+			window.wp.apiFetch( {
+				path:   '/listora/v1/import/progress/' + encodeURIComponent( runId ),
+				method: 'POST',
+			} ).then( function () {
+				setStatus( status, t( 'importQueued', 'Import queued.' ), 'is-progress' );
+				if ( box ) { // The button goes away; keep the keyboard on the import.
+					box.tabIndex = -1;
+					box.focus();
+				}
+				pollImportProgress( runId, importBtn, status );
+			} ).catch( function ( err ) {
+				setStatus( status, ( err && err.message ) || t( 'importFailed', 'Import failed.' ), 'is-error' );
+				btn.disabled = false;
+				resetImportBtn( importBtn );
+				if ( err && err.code === 'listora_import_file_gone' ) {
+					btn.remove();
+				}
+			} );
+		} );
+		return btn;
 	}
 
 	function resetImportBtn( importBtn ) {
