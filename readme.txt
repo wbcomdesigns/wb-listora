@@ -38,6 +38,30 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
+= 2.3.1 - December 2026 =
+
+An import that the server stops continues where it was, and a new site is set up exactly once.
+
+* New      - A CSV or JSON import that failed can be continued for one day. Only the row it stopped at is left out.
+* Improve  - The import page shows an import that is still running, or can be continued, when you come back to it.
+* Improve  - A migration runs in the background, so you can close the page.
+* Improve  - An import that gives up names the row it stopped at.
+* Improve  - Adding demo content says when it stopped with an error, instead of ending with fewer listings.
+* Improve  - AI tools export a large directory page by page without loading all of it.
+* Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
+* Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
+* Fix      - An export in pages no longer repeats or skips listings that have the same date.
+* Fix      - A migration that was interrupted by deactivating the plugin continues when it is started again.
+* Fix      - Starting a migration starts it once. Before, one click sent two requests.
+* Fix      - A new site gets one Directory, Add Listing and My Dashboard page, and its default types and categories once.
+* Fix      - The email about a new listing says it is published when nothing waits for review.
+* Fix      - On a phone, the CSV import shows the column names of the file.
+* Fix      - The API gives reviews in the dashboard and other member text as typed.
+* Security - Uploaded import files are better protected on the server.
+* Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.
+* Dev      - POST on /import/progress/{run_id} continues a failed CSV or JSON import.
+* Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
+
 = 2.3.0 - December 2026 =
 
 Administrators can set up and run the whole directory with their own AI tools, and a closed directory also closes the page-head API of Yoast and Rank Math.
