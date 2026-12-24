@@ -1686,7 +1686,7 @@
       "name": "wb_listora_abbreviate_price",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/class-template-helpers.php:2493",
+      "where": "includes/class-template-helpers.php:2514",
       "purpose": "Turn K/M price abbreviation off entirely — for directories where the exact figure is the product (1.5.0).",
       "consumed_by": []
     },
@@ -3316,7 +3316,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1577",
+      "where": "includes/import-export/class-background-import.php:1669",
       "purpose": "Action Scheduler single-action (group wb-listora) that the canonical Background_Import engine self-queues to process ONE chunk of an import run, then re-queues itself while rows/units remain. Re-fired from enqueue_batch via Cron_Scheduler::enqueue_async; handled by Background_Import::run_batch (bound on init, class-background-import.php:122). Resumable: reads the persisted cursor so an AS retry continues from the last committed offset rather than restarting.",
       "consumed_by": [
         {
@@ -3333,7 +3333,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1587",
+      "where": "includes/import-export/class-background-import.php:1679",
       "purpose": "Action Scheduler single-action (group wb-listora) queued once a Background_Import run's source is exhausted; rebuilds the search index for the run's newly created listings, drops the stashed source file, and marks the run done. Re-fired from enqueue_finalize via Cron_Scheduler::enqueue_async; handled by Background_Import::run_finalize (bound on init, class-background-import.php:123).",
       "consumed_by": [
         {
@@ -3351,7 +3351,7 @@
         "bool $use_async",
         "array $state"
       ],
-      "where": "includes/import-export/class-background-import.php:1504",
+      "where": "includes/import-export/class-background-import.php:1596",
       "purpose": "Filters whether a given Background_Import run executes asynchronously over Action Scheduler. Returning false forces the synchronous fallback (the canonical engine also runs inline when Action Scheduler is unavailable or the item count is at/below SYNC_THRESHOLD=10). Lets hosts opt tiny packs out of a cron round-trip or force inline draining for debugging.",
       "consumed_by": []
     },
@@ -3379,7 +3379,7 @@
         "$message",
         "$user_id"
       ],
-      "where": "includes/class-template-helpers.php:2737",
+      "where": "includes/class-template-helpers.php:2758",
       "purpose": "Plain text a member reads before they block someone (2.2.0). For a plugin that makes a block reach further than Listora.",
       "consumed_by": []
     },
@@ -3474,7 +3474,7 @@
         "int $post_id",
         "WP_Post|int $post"
       ],
-      "where": "includes/class-template-helpers.php:1567",
+      "where": "includes/class-template-helpers.php:1586",
       "purpose": "Card data transformation",
       "consumed_by": []
     },
@@ -3486,7 +3486,7 @@
         "array $actions",
         "int $post_id"
       ],
-      "where": "includes/class-template-helpers.php:1882",
+      "where": "includes/class-template-helpers.php:1903",
       "purpose": "What a visitor can do with a listing: website phone bar and /detail actions",
       "consumed_by": []
     },
@@ -3714,7 +3714,7 @@
       "args_signature": [
         "array<string,string> $currencies"
       ],
-      "where": "includes/class-template-helpers.php:2346",
+      "where": "includes/class-template-helpers.php:2367",
       "purpose": "Currencies Listora offers and can render (code => symbol); one list feeds both the admin dropdown and render-time symbols.",
       "since": "1.7.0",
       "consumed_by": []
@@ -3723,7 +3723,7 @@
       "name": "wb_listora_currency_format",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:2397",
+      "where": "includes/class-template-helpers.php:2418",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4607,7 +4607,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1858",
+      "where": "includes/import-export/class-background-import.php:1952",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4641,7 +4641,7 @@
         "mixed $is_listora",
         "mixed $screen"
       ],
-      "where": "includes/class-template-helpers.php:3032",
+      "where": "includes/class-template-helpers.php:3053",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5298,7 +5298,7 @@
       "name": "wb_listora_map_tiles",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:2279",
+      "where": "includes/class-template-helpers.php:2300",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -6076,7 +6076,7 @@
       "args_signature": [
         "int[] $ids"
       ],
-      "where": "includes/class-template-helpers.php:2208",
+      "where": "includes/class-template-helpers.php:2229",
       "purpose": "Fires when a list is about to show these listings (/search, /favorites, /listings, bulk, related, listing grid), so a listener loads for the whole page at once.",
       "since": "2.2.0",
       "consumed_by": [
@@ -6310,7 +6310,7 @@
         "$user_id",
         "$user"
       ],
-      "where": "includes/class-template-helpers.php:2917",
+      "where": "includes/class-template-helpers.php:2938",
       "purpose": "Display name shown as a review's author.",
       "consumed_by": []
     },
@@ -6322,7 +6322,7 @@
         "array",
         "mixed($listing_type_slug) $listing_type_slug"
       ],
-      "where": "includes/class-template-helpers.php:3203",
+      "where": "includes/class-template-helpers.php:3224",
       "purpose": "Review rating criteria configuration",
       "consumed_by": [
         {
@@ -6530,7 +6530,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:272",
+      "where": "blocks/listing-search/render.php:279",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6571,7 +6571,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:252",
+      "where": "blocks/listing-search/render.php:259",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -7940,7 +7940,7 @@
         "array{amount: float, currency: string} $display",
         "bool $exact"
       ],
-      "where": "includes/class-template-helpers.php:2458",
+      "where": "includes/class-template-helpers.php:2479",
       "purpose": "Filter the amount and currency shown, before formatting.",
       "consumed_by": []
     },

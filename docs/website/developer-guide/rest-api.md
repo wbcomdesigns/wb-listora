@@ -156,7 +156,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 |---|---|---|---|---|
 | `GET` | `/listora/v1/dashboard/notifications` | `logged_in_permissions` | `Dashboard_Controller::get_notifications` | In-app notifications, in pages (`page`, `per_page` up to 50, since 2.2.0) |
 | `PUT` | `/listora/v1/dashboard/notifications/read` | `logged_in_permissions` | `Dashboard_Controller::mark_notifications_read` | Mark notifications read |
-| `GET, PUT` | `/listora/v1/dashboard/profile` | `logged_in_permissions` | `Dashboard_Controller::get_profile / update_profile` | Dashboard profile (name, bio). `notification_events` lists the `key` and `name` of each email the member can switch off; a kind the site turned off is left out (since 2.2.0) |
+| `GET, PUT` | `/listora/v1/dashboard/profile` | `logged_in_permissions` | `Dashboard_Controller::get_profile / update_profile` | Dashboard profile (name, bio). `notification_events` lists the `key` and `name` of each email the member can switch off; a kind the site turned off is left out (since 2.2.0). `deactivated` says whether the member deactivated their account (since 2.3.0) |
 | `GET` | `/listora/v1/dashboard/stats` | `logged_in_permissions` | `Dashboard_Controller::get_stats` | User dashboard stats (60s transient) |
 
 ## Listing Types (4)

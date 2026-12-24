@@ -69,6 +69,19 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $wrong );
 	}
 
+	public function test_no_schema_sends_its_properties_as_a_list() {
+		$wrong = array();
+		foreach ( $this->abilities() as $name => $ability ) {
+			if ( str_contains( (string) wp_json_encode( array( $ability->get_input_schema(), $ability->get_output_schema() ) ), '"properties":[]' ) ) {
+				$wrong[] = $name;
+			}
+		}
+		$this->assertSame( array(), $wrong );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertSame( WB_LISTORA_VERSION, $this->run_it( 'describe', array() )['version'], 'Without input it still runs.' );
+		$this->assertWPError( wp_get_ability( 'listora/describe' )->execute( array( 'x' => 1 ) ), 'An unknown input is still refused.' );
+	}
+
 	public function test_nobody_but_an_administrator() {
 		$allowed = array();
 		foreach ( array( '', 'subscriber', 'author', 'editor' ) as $role ) {

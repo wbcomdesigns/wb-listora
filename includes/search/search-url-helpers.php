@@ -344,6 +344,28 @@ function wb_listora_field_filter_params( array $field_filters ) {
 }
 
 /**
+ * The listing type of a directory that has listings of one type only.
+ *
+ * Such a directory has no type tabs, so nothing names the type in the address or a request.
+ *
+ * @since 2.3.0
+ *
+ * @return string Type slug, or '' when listings of several types, or none, are published.
+ */
+function wb_listora_only_listing_type(): string {
+	$slugs = get_terms(
+		array(
+			'taxonomy'   => 'listora_listing_type',
+			'hide_empty' => true,
+			'fields'     => 'slugs',
+		)
+	);
+	$types = is_array( $slugs ) ? array_intersect_key( \WBListora\Core\Listing_Type_Registry::instance()->get_active(), array_flip( $slugs ) ) : array();
+
+	return 1 === count( $types ) ? (string) array_key_first( $types ) : '';
+}
+
+/**
  * Per-type field filters from a set of request params.
  *
  * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter; `<key>_min` / `<key>_max`
@@ -352,12 +374,13 @@ function wb_listora_field_filter_params( array $field_filters ) {
  *
  * @since 2.1.1
  *
- * @param string               $type   Listing type slug ('' returns no filters).
+ * @param string               $type   Listing type slug; '' means the directory's only type, or no filters when it has several.
  * @param array<string, mixed> $params Raw params. On a page URL the keys carry the `listora_` prefix;
  *                                     the bare key is read too.
  * @return array<string, mixed> Field key => value | list | {min, max}.
  */
 function wb_listora_field_filters( $type, array $params ) {
+	$type         = '' === $type ? wb_listora_only_listing_type() : $type;
 	$listing_type = '' === $type ? null : \WBListora\Core\Listing_Type_Registry::instance()->get( $type );
 	if ( ! $listing_type ) {
 		return array();
@@ -440,6 +463,7 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 			'date_filter'   => $key( 'date_filter' ),
 			'date_from'     => $text( 'date_from' ),
 			'date_to'       => $text( 'date_to' ),
+			'open_now'      => '1' === $text( 'open_now' ),
 			// "See all" on the Featured block links here with listora_featured=1.
 			'featured_only' => '1' === $text( 'featured' ),
 			// Prefixed name only: a bare `author` is WordPress's own archive query.

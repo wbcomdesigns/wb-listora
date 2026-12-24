@@ -432,7 +432,7 @@ class Trigger_Definitions {
 		$registry->register(
 			array(
 				'name'       => 'favorite_added',
-				'label'      => __( 'Favorite Added', 'wb-listora' ),
+				'label'      => __( 'Listing Saved', 'wb-listora' ),
 				'group'      => 'favourites',
 				'hook'       => 'wb_listora_favorite_added',
 				'capability' => 'manage_listora_settings',
@@ -444,7 +444,7 @@ class Trigger_Definitions {
 		$registry->register(
 			array(
 				'name'       => 'favorite_removed',
-				'label'      => __( 'Favorite Removed', 'wb-listora' ),
+				'label'      => __( 'Listing Removed from Saved', 'wb-listora' ),
 				'group'      => 'favourites',
 				'hook'       => 'wb_listora_favorite_removed',
 				'capability' => 'manage_listora_settings',

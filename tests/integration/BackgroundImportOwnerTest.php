@@ -193,6 +193,65 @@ class BackgroundImportOwnerTest extends WP_UnitTestCase {
 		$this->assertFileDoesNotExist( get_option( $option )['source'] );
 	}
 
+	public function test_the_progress_counts_the_listings_kept_as_drafts() {
+		\WBListora\Core\Listing_Type_Registry::instance()->register(
+			'import-required',
+			new \WBListora\Core\Listing_Type( 'import-required', array( 'name' => 'Import required' ), array( array( 'key' => 'main', 'label' => 'Main', 'fields' => array( array( 'key' => 'phone', 'type' => 'phone', 'label' => 'Phone', 'required' => true ) ) ) ) )
+		);
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$file = wp_tempnam( 'listora-import.csv' );
+		file_put_contents( $file, "title,phone\nQA Whole,555\nQA Gap One,\nQA Gap Two,\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		add_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$run_id = Background_Import::queue_file( 'csv', $file, 'import-required', array( 'title', 'meta_phone' ), 3 );
+		remove_filter( 'wb_listora_bg_import_use_async', '__return_true' );
+		$this->assertSame( 0, wb_listora_get_import_progress( $run_id )['drafts'] );
+		Background_Import::run_batch( $run_id );
+		Background_Import::run_finalize( $run_id );
+		$progress = wb_listora_get_import_progress( $run_id );
+		$this->assertSame( array( true, 3, 2 ), array( $progress['done'], $progress['imported'], $progress['drafts'] ) );
+		$this->assertStringContainsString( 'QA Gap One: imported as a draft, missing Phone', implode( ' ', $progress['messages'] ) );
+	}
+
+	public function test_a_kept_file_cannot_be_read_and_still_continues() {
+		$run_id = $this->queue_with_pictures( 1500, 'QA Sealed' ); // More than one 64 KB part.
+		$option = Background_Import::STATE_PREFIX . $run_id;
+		$active = get_option( $option )['source'];
+		$plain  = file_get_contents( $active ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		( new ReflectionMethod( Background_Import::class, 'mark_failed' ) )->invoke( null, $run_id );
+
+		$kept = get_option( $option )['source'];
+		$this->assertFalse( strpos( file_get_contents( $kept ), 'QA Sealed' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$this->assertFileDoesNotExist( $active );
+		$this->assertTrue( Background_Import::continue_run( $run_id ) );
+		$this->assertSame( $plain, file_get_contents( get_option( $option )['source'] ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$this->assertFileDoesNotExist( $kept );
+	}
+
+	public function test_an_import_cut_off_while_it_is_put_away_or_continued_can_still_be_continued() {
+		$run_id = $this->queue_with_pictures( 2, 'QA Cut' );
+		$option = Background_Import::STATE_PREFIX . $run_id;
+		$active = get_option( $option )['source'];
+		$fail   = new ReflectionMethod( Background_Import::class, 'mark_failed' );
+		$cut    = static function ( $value ) {
+			throw new \Error( 'killed ' . $value['status'] );
+		};
+		foreach ( array( array( $fail, 'invoke' ), array( Background_Import::class, 'continue_run' ) ) as $i => $step ) {
+			$args = $i ? array( $run_id ) : array( null, $run_id );
+			add_filter( 'pre_update_option_' . $option, $cut );
+			try {
+				$step( ...$args );
+				$this->fail( 'Not cut off.' );
+			} catch ( \Error $e ) {
+				$this->assertSame( $i ? 'killed queued' : 'killed failed', $e->getMessage() );
+			}
+			remove_filter( 'pre_update_option_' . $option, $cut );
+			$answer = $step( ...$args ); // The next try finds its file.
+			$this->assertFileExists( get_option( $option )['source'] );
+		}
+		$this->assertTrue( $answer );
+		$this->assertSame( array( 'queued', $active ), array( get_option( $option )['status'], get_option( $option )['source'] ) );
+	}
+
 	public function test_continue_leaves_nothing_out_when_no_row_was_named() {
 		foreach ( array( 'running' => 'queued', 'finalizing' => 'finalizing' ) as $before => $after ) {
 			$run_id = $this->queue_with_pictures( 2, 'QA Unnamed ' . $before );

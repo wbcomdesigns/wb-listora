@@ -295,6 +295,9 @@ class Background_Import {
 			$percent = 100;
 		}
 
+		$done    = in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true );
+		$created = array_filter( array_map( 'intval', (array) ( $state['created'] ?? array() ) ) );
+
 		return array(
 			'run_id'       => $run_id,
 			'kind'         => (string) ( $state['kind'] ?? '' ),
@@ -306,7 +309,19 @@ class Background_Import {
 			'errors'       => (int) ( $state['errors'] ?? 0 ),
 			'percent'      => $percent,
 			'messages'     => array_slice( (array) ( $state['messages'] ?? array() ), -10 ),
-			'done'         => in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true ),
+			'done'         => $done,
+			// A file import publishes every row, except one that misses a required field; the messages name the field.
+			'drafts'       => $done && $created && self::is_file_run( $state ) ? count(
+				get_posts(
+					array(
+						'post_type'   => 'listora_listing',
+						'post_status' => 'draft',
+						'post__in'    => $created,
+						'numberposts' => -1,
+						'fields'      => 'ids',
+					)
+				)
+			) : 0,
 			'can_continue' => '' !== self::kept_source( $state ),
 			'left_out'     => array_map( 'intval', (array) ( $state['left_out'] ?? array() ) ),
 		);
@@ -522,8 +537,9 @@ class Background_Import {
 			);
 		}
 
-		$active = dirname( $source ) . '/' . substr( basename( $source ), strlen( self::FAILED_PREFIX ) );
-		if ( ! @rename( $source, $active ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- same folder; a failure is answered below.
+		// The kept file goes only after the state is saved: a run cut off in between can be continued again.
+		$active = self::active_name( $source );
+		if ( ! self::copy_sealed( $source, $active, false ) ) {
 			return new \WP_Error( 'listora_import_file_locked', __( 'The import file could not be opened. Please try again.', 'wb-listora' ), array( 'status' => 500 ) );
 		}
 		$state['source'] = $active;
@@ -553,12 +569,13 @@ class Background_Import {
 		$state['chunk_retries'] = $retries;
 		$state['working']       = false;
 		unset( $state['failed_at'], $state['failed_finalizing'] );
+		Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
 		self::put_state( $run_id, $state );
+		wp_delete_file( $source );
 		if ( '' !== $message ) {
 			self::append_message( $run_id, $message );
 		}
 
-		Cron_Scheduler::schedule_single( self::HOOK_WATCH, array( $run_id ), self::WATCH_AFTER, self::GROUP );
 		$finalizing ? self::enqueue_finalize( $run_id ) : self::enqueue_batch( $run_id );
 		return true;
 	}
@@ -582,7 +599,82 @@ class Background_Import {
 			Cron_Scheduler::schedule_single( self::HOOK_EXPIRE, array( $run_id ), $left, self::GROUP ); // Continued, and failed again later.
 			return;
 		}
-		wp_delete_file( $state['source'] );
+		self::delete_kept( $state['source'] );
+	}
+
+	/**
+	 * The name a kept file has while its import runs.
+	 *
+	 * @param string $kept Path of the kept file.
+	 * @return string
+	 */
+	private static function active_name( string $kept ): string {
+		return dirname( $kept ) . '/' . substr( basename( $kept ), strlen( self::FAILED_PREFIX ) );
+	}
+
+	/**
+	 * Delete a kept file, and the readable copy left behind when the process stopped while it was put away.
+	 *
+	 * @param string $kept Path of the kept file.
+	 * @return void
+	 */
+	private static function delete_kept( string $kept ): void {
+		$active = self::active_name( $kept );
+		if ( file_exists( $active ) && filemtime( $active ) < filemtime( $kept ) ) { // A newer one is read by a continued run.
+			wp_delete_file( $active );
+		}
+		wp_delete_file( $kept );
+	}
+
+	/**
+	 * Copy an import file, encrypted or back to plain. A kept file is encrypted because not every web server obeys the
+	 * rule file of its folder.
+	 *
+	 * @param string $from Path to read.
+	 * @param string $to   Path to write.
+	 * @param bool   $seal True to encrypt, false to decrypt.
+	 * @return bool False when the copy could not be made; nothing is left at $to then.
+	 */
+	private static function copy_sealed( string $from, string $to, bool $seal ): bool {
+		// phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- streamed: an import file can be larger than the memory; a failure is returned.
+		$in  = @fopen( $from, 'rb' );
+		$out = $in ? @fopen( $to, 'wb' ) : false;
+		$ok  = false;
+		if ( $in && $out ) {
+			try {
+				$key   = sodium_crypto_generichash( wp_salt() . 'listora-import' );
+				$extra = $seal ? 0 : SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_ABYTES;
+				$last  = SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL;
+				if ( $seal ) {
+					[ $stream, $header ] = sodium_crypto_secretstream_xchacha20poly1305_init_push( $key );
+					$ok                  = strlen( $header ) === fwrite( $out, $header );
+				} else {
+					$stream = sodium_crypto_secretstream_xchacha20poly1305_init_pull( (string) stream_get_contents( $in, SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES ), $key );
+					$ok     = true;
+				}
+				do {
+					$part = (string) stream_get_contents( $in, 65536 + $extra );
+					$end  = strlen( $part ) < 65536 + $extra; // Always one short part at the end, so a cut file is noticed.
+					if ( $seal ) {
+						$part = sodium_crypto_secretstream_xchacha20poly1305_push( $stream, $part, '', $end ? $last : 0 );
+					} else {
+						$pulled = sodium_crypto_secretstream_xchacha20poly1305_pull( $stream, $part );
+						$ok     = $ok && $pulled && ( $last === $pulled[1] ) === $end;
+						$part   = $pulled ? $pulled[0] : '';
+					}
+					$ok = $ok && strlen( $part ) === fwrite( $out, $part );
+				} while ( $ok && ! $end );
+			} catch ( \SodiumException $e ) {
+				$ok = false;
+			}
+		}
+		$in && fclose( $in );
+		$ok = $out && fclose( $out ) && $ok;
+		if ( $out && ! $ok ) {
+			wp_delete_file( $to );
+		}
+		// phpcs:enable
+		return $ok;
 	}
 
 	/**
@@ -1713,15 +1805,17 @@ class Background_Import {
 
 		$keep = self::is_file_run( $state ) && file_exists( $state['source'] );
 		if ( $keep ) {
-			$kept = dirname( $state['source'] ) . '/' . self::FAILED_PREFIX . basename( $state['source'] );
-			$keep = @rename( $state['source'], $kept ) && touch( $kept ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions -- same folder; the time is what the next import goes by.
+			$active = $state['source'];
+			$kept   = dirname( $active ) . '/' . self::FAILED_PREFIX . basename( $active );
+			$keep   = self::copy_sealed( $active, $kept, true );
 			if ( $keep ) {
 				$state['source'] = $kept;
-			} else {
-				wp_delete_file( $state['source'] ); // Never leave a file nobody would find again.
 			}
 		}
 		self::put_state( $run_id, $state );
+		if ( isset( $active ) ) {
+			wp_delete_file( $active ); // Kept or not: never leave a file nobody would find again.
+		}
 		if ( $keep ) {
 			Cron_Scheduler::schedule_single( self::HOOK_EXPIRE, array( $run_id ), self::KEEP_FAILED, self::GROUP );
 		}
@@ -1810,7 +1904,7 @@ class Background_Import {
 		// Deactivating the plugin removes the job that deletes the file of a failed import.
 		foreach ( glob( trailingslashit( $dir ) . self::FAILED_PREFIX . '*' ) ?: array() as $old ) {
 			if ( filemtime( $old ) <= time() - self::KEEP_FAILED ) {
-				wp_delete_file( $old );
+				self::delete_kept( $old );
 			}
 		}
 

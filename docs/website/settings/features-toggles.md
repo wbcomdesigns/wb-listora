@@ -32,7 +32,7 @@ Toggling does NOT delete listings, reviews, or settings. It's a render-time gate
 | **Listing Submission** | The `listora/listing-submission` block + `/listora/v1/submit` REST + the Add Listing page wiring | On |
 | **Reviews & Ratings** | Star ratings, written reviews, helpful votes, owner replies, the Reviews tab on listing detail | On |
 | **Business Claims** | "Is this your business?" claim modal + `/listora/v1/claims` REST + admin Claims page | On |
-| **Favorites** | Heart icon on listing card / detail + `/listora/v1/favorites` REST + Favorites tab on user dashboard | On |
+| **Saved listings** | Heart icon on listing card / detail + `/listora/v1/favorites` REST + Saved tab on user dashboard | On |
 | **Contact Owner Form** | The form that lets a visitor message a listing owner, with each message saved as a lead | On |
 | **Listing Renewal** | Self-service renewal CTA on expired listings + the renewal REST endpoint + email reminders | On |
 | **Show Who Listed It** | The name of the member who listed the entry, shown on the listing | On |

@@ -240,6 +240,8 @@ $view_data = array(
 	'map_element_id' => $map_element_id,
 	'show_near_me'   => $show_near_me,
 	'search_on_drag' => $search_on_drag,
+	// The block editor's preview is drawn here and runs no script, so the map itself never appears in it.
+	'editor_preview' => 0 === strpos( (string) ( $GLOBALS['wp']->query_vars['rest_route'] ?? '' ), '/wp/v2/block-renderer/' ),
 );
 
 /*

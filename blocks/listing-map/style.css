@@ -248,6 +248,23 @@
 	display: none;
 }
 
+/* ─── Block editor preview: says that the map shows on the page ─── */
+
+.listora-map__preview {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 4rem 1rem 1rem;
+	text-align: center;
+	color: var(--listora-fg-default);
+	background: var(--listora-bg-elevated);
+	border: 1px dashed var(--listora-border);
+	border-radius: var(--listora-radius-md);
+}
+
 /* ─── Skip Link (a11y) ─── */
 
 .listora-sr-only--focusable:focus {

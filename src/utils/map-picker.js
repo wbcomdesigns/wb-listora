@@ -287,6 +287,7 @@ function coordField( parent, key ) {
 
 export function updateLatLngFields( pos, parent ) {
 	if ( ! parent ) return;
+	parent.querySelector( '.listora-map-picker__note' )?.remove();
 	const latInput = coordField( parent, 'lat' );
 	const lngInput = coordField( parent, 'lng' );
 	[ [ latInput, pos.lat ], [ lngInput, pos.lng ] ].forEach( ( [ input, value ] ) => {
@@ -392,9 +393,11 @@ function applyGeocodeResult( result, map, marker, parent ) {
 	const latlng = L.latLng( lat, lng );
 
 	if ( marker ) marker.setLatLng( latlng );
+	if ( marker && map ) marker.addTo( map );
 	if ( map ) map.setView( latlng, 15 );
 
 	if ( ! parent ) return;
+	parent.querySelector( '.listora-map-picker__note' )?.remove();
 
 	const latInput = coordField( parent, 'lat' );
 	const lngInput = coordField( parent, 'lng' );
@@ -566,6 +569,15 @@ export function initMapPickers( step ) {
 			startZoom = namedZoom;
 		}
 
+		// Any engine: say that the place on the map is not the listing's own yet.
+		if ( parent && ! preHasExisting ) {
+			const note = document.createElement( 'p' );
+			note.className = 'listora-map-picker__note listora-address-search__status';
+			note.setAttribute( 'role', 'status' );
+			note.textContent = ( window.listoraI18n || {} ).noMapSpot || 'No spot saved yet. Find the address, or click the map to drop the pin.';
+			el.after( note );
+		}
+
 		// Non-OSM provider with a registered initializer → delegate and skip Leaflet.
 		if (
 			'osm' !== provider &&
@@ -629,7 +641,9 @@ export function initMapPickers( step ) {
 			} ).addTo( map );
 		}
 
-		const marker = L.marker( [ initialLat, initialLng ], { draggable: true } ).addTo( map );
+		// No pin until there is a spot: one at the default place looks like the saved one.
+		const marker = L.marker( [ initialLat, initialLng ], { draggable: true } );
+		if ( hasExisting ) marker.addTo( map );
 
 		// On marker drag: update coords and reverse-geocode.
 		marker.on( 'dragend', () => {
@@ -640,7 +654,7 @@ export function initMapPickers( step ) {
 
 		// On map click: move marker, update coords, reverse-geocode.
 		map.on( 'click', ( e ) => {
-			marker.setLatLng( e.latlng );
+			marker.setLatLng( e.latlng ).addTo( map );
 			updateLatLngFields( e.latlng, parent );
 			reverseGeocode( e.latlng.lat, e.latlng.lng, parent );
 		} );
@@ -663,7 +677,7 @@ export function initMapPickers( step ) {
 					const lng = position.coords.longitude;
 					const latlng = L.latLng( lat, lng );
 
-					marker.setLatLng( latlng );
+					marker.setLatLng( latlng ).addTo( map );
 					map.setView( latlng, 14 );
 					updateLatLngFields( latlng, parent );
 				},

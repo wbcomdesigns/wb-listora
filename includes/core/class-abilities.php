@@ -170,15 +170,15 @@ class Abilities {
 			'vote-review-helpful'     => array( 'POST', '/reviews/{id}/helpful', __( 'Mark a review as helpful.', 'wb-listora' ), __( 'Vote review helpful', 'wb-listora' ), false, false, false, false, 'helpful_count:i' ),
 			'report-review'           => array( 'POST', '/reviews/{id}/report', __( 'Report a review to the site owner.', 'wb-listora' ), __( 'Report review', 'wb-listora' ), false, false, false, false, 'reported:b' ),
 			'report-listing'          => array( 'POST', '/listings/{id}/report', __( 'Report a listing to the site owner.', 'wb-listora' ), __( 'Report listing', 'wb-listora' ), false, false, false, true, 'reported:b' ),
-			'list-favorites'          => array( 'GET', '/favorites', __( 'List the current user\'s saved listings.', 'wb-listora' ), __( 'List favorites', 'wb-listora' ), true, false, true, false, 'favorites:l total:i pages:i has_more:b' ),
-			'add-favorite'            => array( 'POST', '/favorites', __( 'Save a listing.', 'wb-listora' ), __( 'Add favorite', 'wb-listora' ), false, false, true, false, 'favorited:b message:s' ),
-			'remove-favorite'         => array( 'DELETE', '/favorites/{listing_id}', __( 'Remove a saved listing.', 'wb-listora' ), __( 'Remove favorite', 'wb-listora' ), false, false, true, false, 'favorited:b' ),
+			'list-favorites'          => array( 'GET', '/favorites', __( 'List the current user\'s saved listings.', 'wb-listora' ), __( 'List saved listings', 'wb-listora' ), true, false, true, false, 'favorites:l total:i pages:i has_more:b' ),
+			'add-favorite'            => array( 'POST', '/favorites', __( 'Save a listing.', 'wb-listora' ), __( 'Save a listing', 'wb-listora' ), false, false, true, false, 'favorited:b message:s' ),
+			'remove-favorite'         => array( 'DELETE', '/favorites/{listing_id}', __( 'Remove a saved listing.', 'wb-listora' ), __( 'Remove a saved listing', 'wb-listora' ), false, false, true, false, 'favorited:b' ),
 			'contact-listing-owner'   => array( 'POST', '/listings/{id}/contact-form', __( 'Send a message to a listing owner. Sends an email.', 'wb-listora' ), __( 'Contact listing owner', 'wb-listora' ), false, false, false, true, 'sent:b message:s' ),
 			'get-my-stats'            => array( 'GET', '/dashboard/stats', __( 'Get the current user\'s directory figures.', 'wb-listora' ), __( 'Get my stats', 'wb-listora' ), true, false, true, false, 'listings:o reviews:i reviews_written:i reviews_received:i favorites:i claims:o' ),
 			'list-my-listings'        => array( 'GET', '/dashboard/listings', __( 'List the current user\'s listings.', 'wb-listora' ), __( 'List my listings', 'wb-listora' ), true, false, true, false, 'listings:l total:i pages:i has_more:b cursor:x next_cursor:x' ),
 			'list-my-reviews'         => array( 'GET', '/dashboard/reviews', __( 'List reviews on and by the current user.', 'wb-listora' ), __( 'List my reviews', 'wb-listora' ), true, false, true, false, 'written:l received:l written_total:i received_total:i written_pages:i received_pages:i written_has_more:b received_has_more:b page:i per_page:i' ),
 			'list-my-claims'          => array( 'GET', '/dashboard/claims', __( 'List the current user\'s claims.', 'wb-listora' ), __( 'List my claims', 'wb-listora' ), true, false, true, false, 'claims:l total:i pages:i has_more:b page:i per_page:i' ),
-			'get-my-profile'          => array( 'GET', '/dashboard/profile', __( 'Get the current user\'s directory profile.', 'wb-listora' ), __( 'Get my profile', 'wb-listora' ), true, false, true, false, 'id:i display_name:s email:s first_name:s last_name:s phone:s website:s social_links:x avatar_url:x bio:s notification_preferences:o notification_events:l listing_count:i review_count:i favorite_count:i member_since:s' ),
+			'get-my-profile'          => array( 'GET', '/dashboard/profile', __( 'Get the current user\'s directory profile.', 'wb-listora' ), __( 'Get my profile', 'wb-listora' ), true, false, true, false, 'id:i display_name:s email:s first_name:s last_name:s phone:s website:s social_links:x avatar_url:x bio:s notification_preferences:o notification_events:l listing_count:i review_count:i favorite_count:i member_since:s deactivated:b' ),
 			'update-my-profile'       => array( 'PUT', '/dashboard/profile', __( 'Update the current user\'s directory profile. The email address is changed on the website.', 'wb-listora' ), __( 'Update my profile', 'wb-listora' ), false, true, true, false, 'updated:b' ),
 			'list-my-notifications'   => array( 'GET', '/dashboard/notifications', __( 'List the current user\'s notifications.', 'wb-listora' ), __( 'List my notifications', 'wb-listora' ), true, false, true, false, 'notifications:l unread_count:i total:i pages:i has_more:b' ),
 			'mark-notifications-read' => array( 'PUT', '/dashboard/notifications/read', __( 'Mark notifications as read.', 'wb-listora' ), __( 'Mark notifications read', 'wb-listora' ), false, false, true, false, 'success:b message:s' ),
@@ -486,7 +486,8 @@ class Abilities {
 
 		$schema = array(
 			'type'                 => 'object',
-			'properties'           => $properties,
+			// An empty list would go out as [], which AI services refuse. Not stdClass: core reads this key as an array.
+			'properties'           => $properties ? $properties : new \ArrayObject(),
 			'additionalProperties' => false,
 		);
 		if ( $required ) {

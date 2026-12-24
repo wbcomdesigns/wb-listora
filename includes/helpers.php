@@ -1379,3 +1379,52 @@ function wb_listora_upload_error( $file, string $code ) {
 
 // Request, query and listing helpers live beside this file.
 require_once __DIR__ . '/query-helpers.php';
+
+/**
+ * Change stored options while no other request does, so two saves at the same moment are both kept.
+ *
+ * @since 2.3.0
+ *
+ * @param callable $work    The work. It must read the options again.
+ * @param string[] $options Options the work reads.
+ * @return bool False when the site stayed busy; the work did not run.
+ */
+function wb_listora_one_at_a_time( callable $work, array $options ): bool {
+	return \WBListora\Core\Setup::one_at_a_time( $work, $options );
+}
+
+/**
+ * Write the server rules that deny direct access to a folder of private files.
+ *
+ * @since 2.3.0
+ *
+ * @param string $path Folder.
+ * @return void
+ */
+function wb_listora_protect_folder( string $path ): void {
+	\WBListora\Core\Claim_Proofs::protect( $path );
+}
+
+/**
+ * Mark finished HTML of ours, so a shortcode typed by a member in it is printed and never run.
+ *
+ * @since 2.3.0
+ *
+ * @param string $html Finished HTML.
+ * @return string
+ */
+function wb_listora_mark_own_html( string $html ): string {
+	return \WBListora\Core\Shortcode_Guard::mark( $html );
+}
+
+/**
+ * A member's post text through the_content. Shortcodes run only for an author who may post unfiltered HTML.
+ *
+ * @since 2.3.0
+ *
+ * @param \WP_Post $post Post.
+ * @return string
+ */
+function wb_listora_member_content( \WP_Post $post ): string {
+	return \WBListora\Core\Shortcode_Guard::content( $post );
+}

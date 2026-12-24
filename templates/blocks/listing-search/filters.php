@@ -287,6 +287,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 				<label class="listora-search__filter-toggle">
 					<input
 						type="checkbox"
+						<?php checked( ! empty( $url_open_now ) ); ?>
 						data-wp-on--change="actions.setFilterToggle"
 						<?php echo wp_interactivity_data_wp_context( array( 'filterKey' => 'open_now' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core builds an escaped attribute. ?>
 					/>

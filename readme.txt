@@ -55,6 +55,12 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Improve  - Demo content has its photos in the plugin, so it also works on a site without internet access.
 * Improve  - Every input of an ability says what it means. Filter wb_listora_ability_input_texts adds or changes a text.
 * Improve  - Shortcodes in a listing's description run only when its author may post unfiltered HTML, as administrators can. Other text, titles included, shows as it was typed.
+* Improve  - Save is the one word for keeping a listing: cards, the listing page, the dashboard tab (Saved) and the messages.
+* Improve  - The file of a failed import is encrypted while it is kept for Continue import.
+* Improve  - The location map shows no pin until a spot is saved, and says so.
+* Improve  - The CSV import result says how many listings stayed drafts and which field each one is missing.
+* Improve  - The Listing Map block says in the editor that the map shows on the published page.
+* Improve  - Buttons on the Import/Export screen are easier to tap on phones.
 * Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
 * Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
 * Fix      - An export in pages no longer repeats or skips listings that have the same date.
@@ -81,6 +87,12 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - A "<" typed in a title, description, review, message or profile is kept and shown as typed.
 * Fix      - JSON and GeoJSON imports save the gallery and list the pictures that could not be added.
 * Fix      - Changing the listing address in Settings works at once. Listing pages no longer answer "not found" until permalinks are saved.
+* Fix      - A listing with a location but no city in its address shows that location on its card, on the website and in the app.
+* Fix      - The app keeps offering Reactivate to a member who deactivated their account, also after it was closed.
+* Fix      - An import that is stopped again while it is being continued can still be continued.
+* Fix      - The Open Now filter works after Apply and on a shared link, and its box stays ticked.
+* Fix      - Filters such as cuisine or price work in a directory that has one listing type.
+* Fix      - AI clients can read every ability: those without input or output fields no longer send an empty list.
 * Security - Uploaded import files are better protected on the server.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.

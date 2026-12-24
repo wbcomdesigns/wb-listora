@@ -679,7 +679,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			return count;
 		},
 		get isEventType() {
-			return state.selectedType === 'event';
+			return ( state.selectedType || state.onlyType ) === 'event';
 		},
 		get isDateFilterToday() {
 			return state.dateFilter === 'today';
@@ -728,8 +728,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const favorited = state.favorites.includes( ctx.listingId );
 			const i18n = ( typeof window !== 'undefined' && window.listoraI18n ) || {};
 			return favorited
-				? ( i18n.removeFavorite || 'Remove from favorites' )
-				: ( i18n.saveFavorite || 'Save to favorites' );
+				? ( i18n.removeFavorite || 'Remove from saved' )
+				: ( i18n.saveFavorite || 'Save' );
 		},
 		get isHighlightedCard() {
 			const ctx = getContext();
@@ -1512,6 +1512,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				if ( appended ) {
 					appended.classList.toggle( 'is-favorited', saved );
 					appended.setAttribute( 'aria-pressed', saved ? 'true' : 'false' );
+					appended.setAttribute( 'aria-label', saved ? window.listoraI18n?.removeFavorite || 'Remove from saved' : window.listoraI18n?.saveFavorite || 'Save' );
 				}
 			};
 
@@ -3659,9 +3660,10 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			}
 
 			// Restore field filter values from URL.
-			if ( state.selectedType && state.typeFilters[ state.selectedType ] ) {
+			const filterType = state.selectedType || state.onlyType;
+			if ( filterType && state.typeFilters[ filterType ] ) {
 				// Range filters ride the URL as <key>_min / <key>_max.
-				const typeFilterKeys = state.typeFilters[ state.selectedType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
+				const typeFilterKeys = state.typeFilters[ filterType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {

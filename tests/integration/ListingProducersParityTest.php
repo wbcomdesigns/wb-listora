@@ -111,4 +111,13 @@ class ListingProducersParityTest extends WP_UnitTestCase {
 		}
 		$this->assertCount( 1, array_unique( array_column( $producers, 'image' ) ), 'one image URL everywhere' );
 	}
+
+	public function test_a_listing_without_a_city_shows_its_location_term_everywhere() {
+		\WBListora\Core\Meta_Handler::set_value( $this->listing, 'address', array() );
+		$india = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_location', 'name' => 'India' ) );
+		wp_set_object_terms( $this->listing, array( $india ), 'listora_listing_location' );
+		$places = array_filter( array_column( $this->producers(), 'location' ), 'is_string' );
+		$this->assertCount( 3, $places );
+		$this->assertSame( array( 'India' ), array_values( array_unique( $places ) ) );
+	}
 }
