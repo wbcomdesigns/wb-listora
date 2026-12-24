@@ -1393,7 +1393,7 @@ function wb_listora_listing_location_text( $address ): string {
  *
  * A place in an address this reader may not see stays hidden: its location term would name it.
  *
- * @since 2.3.1
+ * @since 2.3.0
  *
  * @param int   $listing_id Listing post ID.
  * @param mixed $address    The address this reader may see.
