@@ -103,7 +103,6 @@ class Reviews_Controller extends WP_REST_Controller {
 							'type'        => 'object',
 							'required'    => false,
 							'description' => __( 'Per-criterion star ratings keyed by criterion slug (values 1-5).', 'wb-listora' ),
-							'properties'  => array(),
 						),
 					),
 				),

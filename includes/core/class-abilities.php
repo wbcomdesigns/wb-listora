@@ -486,7 +486,8 @@ class Abilities {
 
 		$schema = array(
 			'type'                 => 'object',
-			'properties'           => $properties,
+			// An empty list would go out as [], which AI services refuse. Not stdClass: core reads this key as an array.
+			'properties'           => $properties ? $properties : new \ArrayObject(),
 			'additionalProperties' => false,
 		);
 		if ( $required ) {
