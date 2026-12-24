@@ -21,3 +21,4 @@ pro includes/features/class-webhook-receiver.php 1
 pro includes/notifications/class-credit-notifier.php 2
 pro includes/rest/class-credits-controller.php 8
 pro templates/blocks/credit-purchase/credit-purchase.php 1
+pro includes/rest/class-admin-actions-controller.php 2
