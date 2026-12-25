@@ -562,7 +562,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 						</td>
 					</tr>
 
-					<tr class="listora-overflow-cost-row" style="<?php echo 'credits' === $behavior ? '' : 'display:none;'; ?>">
+					<tr class="listora-overflow-cost-row" <?php echo 'credits' === $behavior ? '' : 'hidden'; ?>>
 						<th scope="row">
 							<label for="listora_overflow_credit_cost"><?php esc_html_e( 'Overflow cost', 'wb-listora' ); ?></label>
 						</th>

@@ -18,7 +18,7 @@ hooks have proven wiring before you rely on one.
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
 | `wb_listora_loaded` | action | _(none)_ | `includes/class-plugin.php:60` | `wb-listora-pro` |
-| `wb_listora_rest_api_init` | action | _(none)_ | `includes/class-plugin.php:877` | `wb-listora-pro` |
+| `wb_listora_rest_api_init` | action | _(none)_ | `includes/class-plugin.php:882` | `wb-listora-pro` |
 
 ### Listings (84)
 
@@ -28,7 +28,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_account_deletion_listing_strategy` | filter | string $strategy, int $user_id | `includes/privacy/class-account-manager.php:835` | - |
 | `wb_listora_after_approve_listing` | action | WP_Post\|int $post->ID | `wb-listora.php:1540` | - |
 | `wb_listora_after_create_listing` | action | int $post_id, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1119` | `wb-listora-pro` |
-| `wb_listora_after_dashboard_listings` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-listings.php:851` | - |
+| `wb_listora_after_dashboard_listings` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-listings.php:852` | - |
 | `wb_listora_after_deactivate_listing` | action | int $post_id, WP_REST_Request $request | `includes/rest/class-listings-controller.php:1339` | - |
 | `wb_listora_after_delete_listing` | action | int $post_id, WP_REST_Request $request | `includes/rest/class-listings-controller.php:1251` | `wb-listora-pro` |
 | `wb_listora_after_feature_listing` | action | int $post_id, mixed($context) $context | `includes/core/class-featured.php:159` | - |
@@ -55,7 +55,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_unfeature_listing` | filter | bool, int $post_id, mixed($context) $context | `includes/core/class-featured.php:194` | - |
 | `wb_listora_before_update_listing` | filter | bool, int $post_id, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1262` | - |
 | `wb_listora_contact_form_per_listing_daily_cap` | filter | int $cap, int $listing_id | `includes/class-contact-form.php:296` | - |
-| `wb_listora_dashboard_listing_meta` | action | \WP_Post $listing | `templates/blocks/user-dashboard/tab-listings.php:329` | - |
+| `wb_listora_dashboard_listing_meta` | action | \WP_Post $listing | `templates/blocks/user-dashboard/tab-listings.php:330` | - |
 | `wb_listora_default_listing_type` | filter | string $slug | `wb-listora.php:672` | - |
 | `wb_listora_delete_listing_media` | filter | bool $delete, int $post_id | `includes/core/class-listing-data-eraser.php:260` | - |
 | `wb_listora_expired_listing_notice` | filter | mixed($message) $message, mixed | `blocks/listing-detail/render.php:435` | - |
@@ -70,8 +70,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_limit_counted_statuses` | filter | array | `includes/core/class-listing-limits.php:396` | - |
 | `wb_listora_listing_limit_overflow` | action | int $user_id, mixed($overflow_cost) $overflow_cost | `includes/core/class-listing-limits.php:254` | - |
 | `wb_listora_listing_media_deleted` | action | int $post_id, array $deleted, array $considered | `includes/core/class-listing-data-eraser.php:358` | - |
-| `wb_listora_listing_owner_name` | filter | string $name, int $post_id | `includes/helpers.php:550` | - |
-| `wb_listora_listing_owner_url` | filter | string $url, int $post_id, int $author | `includes/helpers.php:585` | - |
+| `wb_listora_listing_owner_name` | filter | string $name, int $post_id | `includes/helpers.php:583` | - |
+| `wb_listora_listing_owner_url` | filter | string $url, int $post_id, int $author | `includes/helpers.php:618` | - |
 | `wb_listora_listing_payment_due` | action | int $post_id, string $status, WP_REST_Request $request, array $context | `includes/admin/class-listing-columns.php:854` | - |
 | `wb_listora_listing_pending_admin` | action | int $post_id | `includes/admin/class-listing-columns.php:865` | - |
 | `wb_listora_listing_rejected_in_space` | action | int $listing, int $space_id, int $actor_id | `includes/rest/class-space-listings-controller.php:494` | - |
@@ -93,10 +93,10 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_type_changed` | action | int $post_id, string $slug, string $current_slug | `includes/admin/class-listing-type-metabox.php:281` | - |
 | `wb_listora_listing_updated` | action | int $post_id, mixed, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1464` | - |
 | `wb_listora_listing_verify_email` | action | int $post_id, mixed($token) $token | `includes/workflow/class-email-verification.php:216` | - |
-| `wb_listora_listing_{$new_status}` | action | mixed $new_status, mixed $old_status, mixed $post_id, mixed $registry, mixed $type | `includes/workflow/class-status-manager.php:397` | - |
+| `wb_listora_listing_{$new_status}` | action | mixed $new_status, mixed $old_status, mixed $post_id, mixed $registry, mixed $type | `includes/workflow/class-status-manager.php:418` | - |
 | `wb_listora_max_stored_listing_reports` | filter | int | `includes/rest/class-listings-controller.php:1456` | - |
 | `wb_listora_media_attached_to_listing` | action | int $listing_id, array $attachment_ids, int $attached | `includes/media-helpers.php:239` | - |
-| `wb_listora_member_listing_statuses` | filter | string[] $statuses | `includes/helpers.php:356` | - |
+| `wb_listora_member_listing_statuses` | filter | string[] $statuses | `includes/helpers.php:389` | - |
 | `wb_listora_payment_listing_abandoned` | action | _(none)_ | `includes/workflow/class-expiration-cron.php:273` | - |
 | `wb_listora_prime_listings` | action | int[] $ids | `includes/class-template-helpers.php:1273` | `wb-listora-pro` |
 | `wb_listora_purge_orphaned_listing_data` | action | _(none)_ | `includes/core/class-listing-data-eraser.php:224` | `wb-listora-pro` |
@@ -183,7 +183,7 @@ hooks have proven wiring before you rely on one.
 |---|---|---|---|---|
 | `wb_listora_after_dashboard_claims` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-claims.php:149` | - |
 | `wb_listora_after_delete_claim` | action | int $id, array<string, mixed>, \WP_REST_Request\|null $request | `includes/core/class-claims-model.php:107` | - |
-| `wb_listora_after_update_claim` | action | int $claim_id, mixed($new_status) $new_status, WP_REST_Request $request | `includes/admin/class-admin.php:2047` | `wb-listora-pro` |
+| `wb_listora_after_update_claim` | action | int $claim_id, mixed($new_status) $new_status, WP_REST_Request $request | `includes/admin/class-admin.php:2083` | `wb-listora-pro` |
 | `wb_listora_before_dashboard_claims` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-claims.php:43` | - |
 | `wb_listora_before_delete_claim` | filter | true\|\WP_Error $check, int $id, \WP_REST_Request\|null $request | `includes/core/class-claims-model.php:86` | - |
 | `wb_listora_before_update_claim` | filter | bool, int $claim_id, WP_REST_Request $request | `includes/rest/class-claims-controller.php:561` | - |
@@ -202,16 +202,16 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_grid_query_args` | filter | mixed($search_args) $search_args, mixed($attributes) $attributes | `blocks/listing-grid/render.php:68` | - |
 | `wb_listora_map_query_args` | filter | $map_search_args, $attributes | `blocks/listing-map/render.php:91` | - |
 | `wb_listora_rest_prepare_search_result` | filter | mixed($response_data) $response_data, WP_REST_Request $request | `includes/rest/class-search-controller.php:485` | `wb-listora-pro` |
-| `wb_listora_search_after_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:278` | - |
+| `wb_listora_search_after_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:264` | - |
 | `wb_listora_search_args` | filter | array $args, WP_REST_Request $request | `includes/rest/class-search-controller.php:418` | `wb-listora-pro` |
 | `wb_listora_search_author_filter_enabled` | filter | _(none)_ | `includes/search/search-url-helpers.php:151` | - |
-| `wb_listora_search_before_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:258` | - |
+| `wb_listora_search_before_form` | action | mixed $layout, mixed $listing_type, mixed $search_url_keyword, mixed $search_url_type, mixed $search_url_location | `blocks/listing-search/render.php:244` | - |
 | `wb_listora_search_features_visible` | filter | int $count | `templates/blocks/listing-search/filters.php:165` | - |
 | `wb_listora_search_orderby` | filter | string $order_by, array $args, array $order_params | `includes/search/class-search-engine.php:747` | - |
 | `wb_listora_search_parse_args` | filter | array $args | `includes/search/class-search-engine.php:239` | - |
 | `wb_listora_search_resolved` | action | array $args, int $total, array $context | `includes/search/class-search-engine.php:161` | `wb-listora-pro` |
 | `wb_listora_search_resolved_context` | filter | array $context, array $args, array $result | `includes/search/class-search-engine.php:132` | - |
-| `wb_listora_search_result` | filter | array $result, array $args | `includes/search/class-search-engine.php:1372` | - |
+| `wb_listora_search_result` | filter | array $result, array $args | `includes/search/class-search-engine.php:1397` | - |
 | `wb_listora_search_results` | filter | mixed($response_data) $response_data, array $args, WP_REST_Request $request | `includes/rest/class-search-controller.php:477` | - |
 | `wb_listora_search_short_term_like_fallback` | filter | _(none)_ | `includes/search/class-search-engine.php:344` | - |
 | `wb_listora_search_where_clauses` | filter | string[] $where, array $args | `includes/search/class-search-engine.php:519` | - |
@@ -224,11 +224,11 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_abbreviate_price` | filter | _(none)_ | `includes/class-template-helpers.php:2514` | - |
 | `wb_listora_after_dashboard_credits` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-credits.php:514` | - |
 | `wb_listora_before_dashboard_credits` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-credits.php:97` | `wb-listora-pro` |
-| `wb_listora_credit_entry_types` | filter | array $types | `includes/helpers.php:681` | - |
-| `wb_listora_credit_gateway_labels` | filter | array $labels | `includes/helpers.php:896` | - |
+| `wb_listora_credit_entry_types` | filter | array $types | `includes/helpers.php:714` | - |
+| `wb_listora_credit_gateway_labels` | filter | array $labels | `includes/helpers.php:929` | - |
 | `wb_listora_credit_pack_sizes` | filter | $sizes | `includes/class-cli-commands.php:1493` | - |
 | `wb_listora_credit_purchase_paths` | filter | array<string,bool> $paths | `wb-listora.php:392` | `wb-listora-pro` |
-| `wb_listora_credit_reason_label` | filter | string $label, string $reason, string $reference | `includes/helpers.php:954` | `wb-listora-pro` |
+| `wb_listora_credit_reason_label` | filter | string $label, string $reason, string $reference | `includes/helpers.php:987` | `wb-listora-pro` |
 | `wb_listora_credits_purchase_url` | filter | mixed($override) $override | `wb-listora.php:304` | - |
 | `wb_listora_credits_subtabs` | filter | array<string,string> $subtabs | `includes/admin/class-credits-settings-tab.php:318` | `wb-listora-pro` |
 | `wb_listora_dashboard_credit_row_actions` | action | array $entry | `templates/blocks/user-dashboard/tab-credits.php:492` | `wb-listora-pro` |
@@ -268,7 +268,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_user_can_moderate_space` | filter | bool $can, int $space_id, int $user_id | `includes/rest/class-space-listings-controller.php:208` | `BuddyNext Pro` |
 | `wb_listora_user_can_view_space` | filter | bool $can, int $space_id, int $user_id | `includes/rest/class-space-listings-controller.php:198` | `BuddyNext Pro` |
 | `wb_listora_user_is_space_member` | filter | bool, int, int | `includes/rest/class-space-listings-controller.php:182` | - |
-| `wb_listora_user_public_name` | filter | string $name, \WP_User $user | `includes/helpers.php:493` | - |
+| `wb_listora_user_public_name` | filter | string $name, \WP_User $user | `includes/helpers.php:526` | - |
 
 ### Notifications (23)
 
@@ -302,7 +302,7 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_admin_features_checkbox_grid` | filter | bool $enabled | `includes/admin/class-listing-fields-metabox.php:256` | - |
+| `wb_listora_admin_features_checkbox_grid` | filter | bool $enabled | `includes/admin/class-listing-fields-metabox.php:295` | - |
 | `wb_listora_after_reset_settings` | action | array $option_keys | `includes/rest/class-settings-controller.php:932` | `wb-listora-pro` |
 | `wb_listora_dashboard_per_page` | filter | 20, $context, $user_id | `blocks/user-dashboard/render.php:146` | - |
 | `wb_listora_hide_unavailable_pages` | filter | bool $enabled | `includes/core/class-page-availability.php:91` | - |
@@ -310,7 +310,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_is_admin_screen` | filter | mixed $is_listora, mixed $screen | `includes/class-template-helpers.php:3053` | - |
 | `wb_listora_is_directory_page` | filter | bool $is_directory | `includes/core/class-content-wall.php:174` | `WB Listora Pro BuddyPress_Integration`, `WB Listora Pro Coming_Soon`, `WB Listora Pro SEO_Pages` |
 | `wb_listora_label_notice_post_types` | filter | string[] $types | `includes/core/class-post-types.php:40` | - |
-| `wb_listora_list_page_slugs` | filter | mixed $list_pages | `includes/admin/class-admin.php:274` | - |
+| `wb_listora_list_page_slugs` | filter | mixed $list_pages | `includes/admin/class-admin.php:293` | - |
 | `wb_listora_page_created` | action | int $page_id, string $key | `includes/core/class-page-registry.php:669` | - |
 | `wb_listora_page_id` | filter | mixed $id, mixed $key, mixed $context | `includes/core/class-page-registry.php:154` | - |
 | `wb_listora_page_mapping_forgotten` | action | string $key, int $post_id | `includes/core/class-page-registry.php:286` | - |
@@ -349,7 +349,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_card_actions` | action | int\|string $id | `templates/blocks/listing-card/card-actions.php:33` | `wb-listora-pro` |
 | `wb_listora_card_view_data` | filter | mixed($card_data) $card_data, int $post_id, WP_Post\|int $post | `includes/class-template-helpers.php:1586` | - |
 | `wb_listora_category_card_data` | filter | array, mixed($cat) $cat | `templates/blocks/listing-categories/categories.php:78` | - |
-| `wb_listora_dashboard_period_cards` | filter | array $cards | `includes/admin/class-admin.php:1489` | `wb-listora-pro` |
+| `wb_listora_dashboard_period_cards` | filter | array $cards | `includes/admin/class-admin.php:1508` | `wb-listora-pro` |
 | `wb_listora_detail_actions` | action | int $post_id | `blocks/listing-detail/render.php:592` | `wb-listora-pro` |
 | `wb_listora_detail_main_end` | action | int $post_id, string $type_slug | `blocks/listing-detail/render.php:796` | - |
 | `wb_listora_detail_more_actions` | action | int $post_id | `blocks/listing-detail/render.php:637` | - |
@@ -389,7 +389,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_after_remove_favorite` | action | int $listing_id, int $user_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:370` | `wb-listora-pro` |
 | `wb_listora_after_unsubscribe` | action | int $user_id, string $event | `includes/rest/class-unsubscribe-controller.php:235` | - |
 | `wb_listora_after_update_service` | action | int $service_id, array\|mixed $data | `includes/core/class-services.php:359` | `wb-listora-pro` |
-| `wb_listora_allow_status_transition` | filter | _(none)_ | `includes/workflow/class-status-manager.php:237` | - |
+| `wb_listora_allow_status_transition` | filter | _(none)_ | `includes/workflow/class-status-manager.php:238` | - |
 | `wb_listora_analytics_is_bot` | filter | bool $is_bot, string $ua | `includes/features/class-analytics-lite.php:459` | - |
 | `wb_listora_analytics_retention_days` | filter | int | `includes/workflow/class-expiration-cron.php:407` | - |
 | `wb_listora_antispam_keyword_blacklist` | filter | mixed $patterns, mixed $default_patterns, mixed $haystack, mixed $context | `includes/class-anti-spam.php:148` | - |
@@ -417,9 +417,9 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_bg_import_batch` | action | string $run_id | `includes/import-export/class-background-import.php:1669` | `wb-listora` |
 | `wb_listora_bg_import_finalize` | action | string $run_id | `includes/import-export/class-background-import.php:1679` | `wb-listora` |
 | `wb_listora_bg_import_use_async` | filter | bool $use_async, array $state | `includes/import-export/class-background-import.php:1596` | - |
-| `wb_listora_blocks_ignore_group_width` | filter | bool $ignore | `includes/class-plugin.php:789` | - |
+| `wb_listora_blocks_ignore_group_width` | filter | bool $ignore | `includes/class-plugin.php:794` | - |
 | `wb_listora_bot_signatures` | filter | string[] $signatures | `includes/class-bot-detection.php:135` | - |
-| `wb_listora_brand_name` | filter | string $name | `includes/helpers.php:1198` | `wb-listora-pro` |
+| `wb_listora_brand_name` | filter | string $name | `includes/helpers.php:1231` | `wb-listora-pro` |
 | `wb_listora_calendar_events` | filter | mixed($events) $events, mixed($attributes) $attributes | `blocks/listing-calendar/render.php:137` | - |
 | `wb_listora_categories_hide_empty` | filter | bool $hide_empty, array $attributes | `blocks/listing-categories/render.php:31` | - |
 | `wb_listora_categories_show_type_label` | filter | bool $show, array $attributes | `blocks/listing-categories/render.php:162` | - |
@@ -430,13 +430,13 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_content_wall_message` | filter | string $message | `includes/core/class-content-wall.php:86` | `WB Listora Pro Coming_Soon` |
 | `wb_listora_content_wall_open_routes` | filter | string[] $open, string $route | `includes/core/class-content-wall.php:356` | `WB Listora Pro Coming_Soon` |
 | `wb_listora_cron_jobs` | filter | array<string,array> $jobs hook => {schedule, group, delay... | `includes/workflow/class-cron-scheduler.php:134` | `wb-listora-pro` |
-| `wb_listora_css_variables` | filter | array $vars | `includes/class-assets.php:582` | - |
+| `wb_listora_css_variables` | filter | array $vars | `includes/class-assets.php:587` | - |
 | `wb_listora_csv_import_max_rows` | filter | _(none)_ | `includes/import-export/class-csv-importer.php:120` | - |
 | `wb_listora_currencies` | filter | array<string,string> $currencies | `includes/class-template-helpers.php:2367` | - |
 | `wb_listora_currency_format` | filter | _(none)_ | `includes/class-template-helpers.php:2418` | - |
 | `wb_listora_daily_cleanup` | action | _(none)_ | `includes/class-cli-commands.php:292` | - |
-| `wb_listora_dashboard_activity` | filter | array $items, int $limit | `includes/admin/class-admin.php:1354` | `wb-listora-pro` |
-| `wb_listora_dashboard_attention` | filter | array $queues | `includes/admin/class-admin.php:1264` | `wb-listora-pro` |
+| `wb_listora_dashboard_activity` | filter | array $items, int $limit | `includes/admin/class-admin.php:1373` | `wb-listora-pro` |
+| `wb_listora_dashboard_attention` | filter | array $queues | `includes/admin/class-admin.php:1283` | `wb-listora-pro` |
 | `wb_listora_dashboard_header_actions` | action | mixed $user_id, mixed $user, mixed $default_tab | `blocks/user-dashboard/render.php:609` | `wb-listora-pro` |
 | `wb_listora_dashboard_nav_group` | action | string $group, int $user_id | `templates/blocks/user-dashboard/nav.php:86` | `wb-listora-pro` |
 | `wb_listora_dashboard_nav_items` | action | int $user_id | `templates/blocks/user-dashboard/nav.php:97` | `wb-listora-pro` |
@@ -449,13 +449,13 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_describe` | filter | _(none)_ | `includes/rest/class-manage-controller.php:333` | - |
 | `wb_listora_directory_url` | filter | mixed($default) $default | `includes/class-template-helpers.php:295` | - |
 | `wb_listora_display_amount` | filter | array{amount: float, currency: string} $display, bool $exact | `includes/class-template-helpers.php:2479` | - |
-| `wb_listora_display_timezone` | filter | \DateTimeZone $timezone, int $user_id | `includes/helpers.php:401` | - |
+| `wb_listora_display_timezone` | filter | \DateTimeZone $timezone, int $user_id | `includes/helpers.php:434` | - |
 | `wb_listora_docs_url` | filter | string $url, string $tab_id, string $section | `includes/admin/class-settings-page.php:649` | - |
 | `wb_listora_draft_reminder` | action | int $post_id | `includes/workflow/class-expiration-cron.php:312` | - |
 | `wb_listora_draft_reminder_max_per_run` | filter | int | `includes/workflow/class-expiration-cron.php:114 (name passed at :329)` | - |
 | `wb_listora_edit_auto_single_form` | filter | mixed $auto_single, mixed $edit_listing_id, mixed $layout_mode, mixed $visibility_classes, mixed $attributes | `blocks/listing-submission/render.php:421` | - |
-| `wb_listora_event_labels` | filter | array<string,string> $labels | `includes/helpers.php:1091` | `wb-listora-pro` |
-| `wb_listora_expiration_enabled` | filter | bool $enabled | `includes/helpers.php:1176` | `wb-listora-pro` |
+| `wb_listora_event_labels` | filter | array<string,string> $labels | `includes/helpers.php:1124` | `wb-listora-pro` |
+| `wb_listora_expiration_enabled` | filter | bool $enabled | `includes/helpers.php:1209` | `wb-listora-pro` |
 | `wb_listora_expiration_reason` | filter | string $reason | `includes/admin/class-settings-page.php:1078` | `wb-listora-pro` |
 | `wb_listora_expire_max_per_run` | filter | int | `includes/workflow/class-expiration-cron.php:114 (name passed at :224)` | - |
 | `wb_listora_expiry_warn_max_per_run` | filter | int | `includes/workflow/class-expiration-cron.php:114 (name passed at :89, :161)` | - |
@@ -476,7 +476,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_is_account_deactivated` | filter | _(none)_ | `includes/privacy/privacy-helpers.php:312` | - |
 | `wb_listora_is_bot_request` | filter | bool $is_bot=false, string $ua | `includes/class-bot-detection.php:91` | - |
 | `wb_listora_is_verified` | filter | bool $verified, int $post_id | `includes/class-features.php:283` | `wb-listora-pro` |
-| `wb_listora_late_print_script_modules` | filter | _(none)_ | `includes/class-plugin.php:1006` | - |
+| `wb_listora_late_print_script_modules` | filter | _(none)_ | `includes/class-plugin.php:1011` | - |
 | `wb_listora_layered_style_bases` | filter | string[] $bases | `includes/core/class-theme-defenses.php:231` | `wb-listora-pro` |
 | `wb_listora_lead_recorded` | action | int $listing_id | `includes/features/class-analytics-lite.php:132` | - |
 | `wb_listora_lead_replied` | action | int $id, string $reply, int $user_id | `includes/core/class-leads.php:344` | - |
@@ -485,9 +485,9 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_migrated_hours_unreadable` | action | int $post_id, mixed $value, string $source_slug | `includes/import-export/class-migration-base.php:506` | - |
 | `wb_listora_monetization_status` | filter | (, a, r, r, a, y, , $, s, t, a, t, u, s, ) | `includes/class-template-helpers.php:924` | `wb-listora-pro` |
 | `wb_listora_near_me_radius_options` | filter | int[] $options | `wb-listora.php:711` | - |
-| `wb_listora_onboarding_checklist` | filter | (, a, r, r, a, y, [, ], , $, i, t, e, m, s, ) | `includes/admin/class-admin.php:1085` | `wb-listora-pro` |
+| `wb_listora_onboarding_checklist` | filter | (, a, r, r, a, y, [, ], , $, i, t, e, m, s, ) | `includes/admin/class-admin.php:1104` | `wb-listora-pro` |
 | `wb_listora_owner_bar_label` | filter | string $label, bool $is_author, int $post_id | `blocks/listing-detail/render.php:352` | - |
-| `wb_listora_owner_name_use_real_name` | filter | bool $use_real_name, WP_User $user, int $post_id | `includes/helpers.php:536` | - |
+| `wb_listora_owner_name_use_real_name` | filter | bool $use_real_name, WP_User $user, int $post_id | `includes/helpers.php:569` | - |
 | `wb_listora_placeholder_url` | filter | mixed($url) $url | `includes/class-template-helpers.php:211` | - |
 | `wb_listora_pro_cta_should_show` | filter | bool, mixed($surface) $surface | `includes/admin/class-pro-promotion.php:139` | - |
 | `wb_listora_pro_owns_analytics` | filter | bool $pro_owns=false | `includes/features/class-analytics-lite.php:167` | `wb-listora-pro` |
@@ -522,8 +522,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_social_link_platforms` | filter | array<string,string> $platforms platform slug => display... | `includes/core/class-field.php:800` | - |
 | `wb_listora_space_showcase_enabled` | filter | bool, int | `includes/rest/class-space-listings-controller.php:183` | - |
 | `wb_listora_staff_action_is_free` | filter | bool $free, int $listing_id, int $actor_id, float $amount | `includes/core/class-charge.php:84` | - |
-| `wb_listora_term_archive_filters` | filter | array $filters | `includes/core/class-term-archives.php:80` | - |
-| `wb_listora_term_archive_intro` | filter | string $intro, WP_Term $term | `includes/core/class-term-archives.php:183` | - |
+| `wb_listora_term_archive_filters` | filter | array $filters | `includes/core/class-term-archives.php:95` | - |
+| `wb_listora_term_archive_intro` | filter | string $intro, WP_Term $term | `includes/core/class-term-archives.php:261` | - |
 | `wb_listora_theme_bridges` | filter | mixed $bridges, mixed $bridge_slug, mixed $child_theme, mixed $active_theme, mixed $bridge_path | `includes/class-assets.php:208` | - |
 | `wb_listora_theme_isolation` | filter | bool $enabled | `includes/core/class-theme-defenses.php:114` | - |
 | `wb_listora_trust_proxy_headers` | filter | bool | `includes/query-helpers.php:313` | - |
@@ -793,7 +793,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_badges_per_page` | filter | int $per_page | `includes/features/class-badges.php:1913` | - |
 | `wb_listora_pro_feature_page_map` | filter | array $map | `includes/functions.php:587` | - |
 | `wb_listora_pro_free_setting` | filter | $value, $key, $default | `includes/class-settings-helper.php:54` | - |
-| `wb_listora_pro_seo_page_use_theme_template` | filter | bool $use_theme, array $context | `includes/features/class-seo-pages.php:530` | - |
+| `wb_listora_pro_seo_page_use_theme_template` | filter | bool $use_theme, array $context | `includes/features/class-seo-pages.php:539` | - |
 | `wb_listora_pro_show_gateway_settings` | filter | mixed $views, mixed $descriptions | `includes/admin/class-credit-mappings.php:712` | - |
 
 ### Templates & Display (18)
@@ -849,7 +849,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_public_rest_rate_limit` | filter | int $limit, string $bucket | `includes/class-public-rate-limiter.php:81` | - |
 | `wb_listora_pro_public_rest_rate_limit_bypass` | filter | bool $bypass, string $bucket | `includes/class-public-rate-limiter.php:77` | - |
 | `wb_listora_pro_purchase_refund_settled` | action | int $user_id, float $amount, array $summary, array $context | `includes/features/class-pricing-plans.php:1884` | - |
-| `wb_listora_pro_seo_theme_provides_title` | filter | $decided, $seo_title, $header_html | `includes/features/class-seo-pages.php:712` | - |
+| `wb_listora_pro_seo_theme_provides_title` | filter | $decided, $seo_title, $header_html | `includes/features/class-seo-pages.php:721` | - |
 | `wb_listora_pro_service_book` | action | (int) $service_id, (int) $listing_id | `includes/features/class-services-pro.php:250` | - |
 | `wb_listora_pro_service_booking_url` | filter | '', $service_id, $listing_id | `includes/features/class-services-pro.php:275` | - |
 | `wb_listora_pro_trust_proxy_headers` | filter | bool $trust | `includes/class-pro-plugin.php:55` | - |

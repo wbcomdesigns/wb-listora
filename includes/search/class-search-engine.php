@@ -1034,11 +1034,10 @@ class Search_Engine implements Search_Engine_Interface {
 	}
 
 	/**
-	 * Add the event date filters to the candidate WHERE.
+	 * Add the event date filters to the candidate WHERE: every event taking place in the chosen time.
 	 *
-	 * A `date_filter` (today, weekend, happening_now) wins over a from/to
-	 * range. An event with no end date runs from its start date on, except for
-	 * "happening now", which needs both.
+	 * A `date_filter` (today, weekend, happening_now) wins over a from/to range. An event with no end date
+	 * takes place on its start day; "happening now" needs both. Every date of a repeating event counts.
 	 *
 	 * @param array<string,mixed> $args   Parsed search args.
 	 * @param string[]            $where  WHERE fragments, appended to.
@@ -1046,58 +1045,84 @@ class Search_Engine implements Search_Engine_Interface {
 	 * @return void
 	 */
 	private function add_date_where( array $args, array &$where, array &$params ) {
+		$today = current_time( 'Y-m-d' );
+		switch ( $args['date_filter'] ?? '' ) {
+			case 'today':
+				$from = $today;
+				$to   = $today;
+				break;
+			case 'weekend':
+				$day      = (int) current_time( 'w' ); // 0=Sun, 6=Sat.
+				$saturday = strtotime( ( 0 === $day ? -1 : 6 - $day ) . ' days', strtotime( $today ) );
+				$from     = gmdate( 'Y-m-d', $saturday );
+				$to       = gmdate( 'Y-m-d', $saturday + DAY_IN_SECONDS );
+				break;
+			case 'happening_now':
+				$from = current_time( 'Y-m-d H:i:s' );
+				$to   = $from;
+				break;
+			default:
+				$from = self::ymd( $args['date_from'] ?? '' );
+				$to   = self::ymd( $args['date_to'] ?? '' );
+				if ( '' === $from && '' === $to ) {
+					return;
+				}
+				$from = '' !== $from ? $from : '1000-01-01';
+				$to   = '' !== $to ? $to : '2999-12-31';
+		}
+
+		$where[] = self::event_overlaps_sql( 'happening_now' === ( $args['date_filter'] ?? '' ) );
+		array_push( $params, $to, $from );
+	}
+
+	/**
+	 * A Y-m-d day from a request value, or ''.
+	 *
+	 * @param mixed $value Value.
+	 * @return string
+	 */
+	private static function ymd( $value ): string {
+		return is_string( $value ) && preg_match( '/^(\d{4})-(\d{2})-(\d{2})/', $value, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ? $m[0] : '';
+	}
+
+	/**
+	 * SQL: the listing has a date that starts by %s and has not ended before %s (in that order).
+	 *
+	 * Dates are stored as Y-m-d or Y-m-d\TH:i, so they are compared as dates, not as text. For a
+	 * repeating event only its last date starting by the first %s (or by Repeat Until) has to be looked at.
+	 *
+	 * @param bool $to_the_minute True to compare times and need an end date; false to compare days.
+	 * @return string
+	 */
+	private static function event_overlaps_sql( bool $to_the_minute ): string {
 		global $wpdb;
-
-		$event = "EXISTS ( SELECT 1 FROM {$wpdb->postmeta} ps
-			LEFT JOIN {$wpdb->postmeta} pe ON pe.post_id = ps.post_id AND pe.meta_key = '_listora_end_date'
-			WHERE ps.post_id = s.listing_id AND ps.meta_key = '_listora_start_date' AND ps.meta_value != ''";
-
-		// The event overlaps [ $from, $to ]: it starts by $to and has not ended before $from.
-		$overlaps = static function ( string $from, string $to, bool $needs_end ) use ( $event, &$where, &$params ) {
-			$ends    = $needs_end
-				? "pe.meta_value != '' AND pe.meta_value >= %s"
-				: "( pe.meta_value IS NULL OR pe.meta_value = '' OR pe.meta_value >= %s )";
-			$where[] = "{$event} AND ps.meta_value <= %s AND {$ends} )";
-			array_push( $params, $to, $from );
-		};
-
-		if ( ! empty( $args['date_filter'] ) ) {
-			$today = current_time( 'Y-m-d' );
-			switch ( $args['date_filter'] ) {
-				case 'today':
-					$overlaps( $today, $today, false );
-					break;
-				case 'weekend':
-					$day_of_wk = (int) current_time( 'w' ); // 0=Sun, 6=Sat.
-					if ( 0 === $day_of_wk ) {
-						$saturday = gmdate( 'Y-m-d', strtotime( '-1 day', strtotime( $today ) ) );
-					} elseif ( 6 === $day_of_wk ) {
-						$saturday = $today;
-					} else {
-						$saturday = gmdate( 'Y-m-d', strtotime( '+' . ( 6 - $day_of_wk ) . ' days', strtotime( $today ) ) );
-					}
-					$overlaps( $saturday, gmdate( 'Y-m-d', strtotime( '+1 day', strtotime( $saturday ) ) ), false );
-					break;
-				case 'happening_now':
-					$now = current_time( 'Y-m-d H:i:s' );
-					$overlaps( $now, $now, true );
-					break;
-			}
-			return;
-		}
-
-		if ( ! empty( $args['date_from'] ) || ! empty( $args['date_to'] ) ) {
-			$range = '';
-			if ( ! empty( $args['date_from'] ) ) {
-				$range   .= ' AND ps.meta_value >= %s';
-				$params[] = sanitize_text_field( (string) $args['date_from'] );
-			}
-			if ( ! empty( $args['date_to'] ) ) {
-				$range   .= ' AND ps.meta_value <= %s';
-				$params[] = sanitize_text_field( (string) $args['date_to'] );
-			}
-			$where[] = "{$event}{$range} )";
-		}
+		$start = $to_the_minute ? "CAST( REPLACE( ps.meta_value, 'T', ' ' ) AS DATETIME )" : 'CAST( LEFT( ps.meta_value, 10 ) AS DATETIME )';
+		// An end without a time lasts the whole day.
+		$end = $to_the_minute
+			? "CAST( IF( CHAR_LENGTH( pe.meta_value ) = 10, CONCAT( pe.meta_value, ' 23:59:59' ), REPLACE( pe.meta_value, 'T', ' ' ) ) AS DATETIME )"
+			: "CAST( LEFT( NULLIF( pe.meta_value, '' ), 10 ) AS DATETIME )";
+		return "EXISTS ( SELECT 1 FROM (
+				SELECT d.*, CASE d.repeats
+					WHEN 'daily' THEN d.start_at + INTERVAL TIMESTAMPDIFF( DAY, d.start_at, d.until_at ) DAY
+					WHEN 'weekly' THEN d.start_at + INTERVAL 7 * FLOOR( TIMESTAMPDIFF( DAY, d.start_at, d.until_at ) / 7 ) DAY
+					WHEN 'monthly' THEN IF(
+						d.start_at + INTERVAL TIMESTAMPDIFF( MONTH, d.start_at, d.until_at ) + 1 MONTH <= d.until_at,
+						d.start_at + INTERVAL TIMESTAMPDIFF( MONTH, d.start_at, d.until_at ) + 1 MONTH,
+						d.start_at + INTERVAL TIMESTAMPDIFF( MONTH, d.start_at, d.until_at ) MONTH )
+					ELSE d.start_at END AS last_at
+				FROM (
+					SELECT ps.post_id, rt.meta_value AS repeats, {$start} AS start_at, {$end} AS end_at,
+						IF( rt.meta_value IN ( 'daily', 'weekly', 'monthly' ) AND ru.meta_value != '',
+							LEAST( w.to_at, CAST( CONCAT( LEFT( ru.meta_value, 10 ), ' 23:59:59' ) AS DATETIME ) ), w.to_at ) AS until_at
+					FROM {$wpdb->postmeta} ps
+					CROSS JOIN ( SELECT CAST( %s AS DATETIME ) AS to_at ) w
+					LEFT JOIN {$wpdb->postmeta} pe ON pe.post_id = ps.post_id AND pe.meta_key = '_listora_end_date'
+					LEFT JOIN {$wpdb->postmeta} rt ON rt.post_id = ps.post_id AND rt.meta_key = '_listora_recurrence_type'
+					LEFT JOIN {$wpdb->postmeta} ru ON ru.post_id = ps.post_id AND ru.meta_key = '_listora_recurrence_end'
+					WHERE ps.meta_key = '_listora_start_date' AND ps.meta_value != ''
+				) d WHERE d.start_at <= d.until_at" . ( $to_the_minute ? ' AND d.end_at IS NOT NULL' : '' ) . '
+			) e WHERE e.post_id = s.listing_id
+			AND e.last_at + INTERVAL GREATEST( 0, COALESCE( TIMESTAMPDIFF( SECOND, e.start_at, e.end_at ), 0 ) ) SECOND >= CAST( %s AS DATETIME ) )';
 	}
 
 	/**

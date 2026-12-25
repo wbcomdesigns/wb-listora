@@ -452,8 +452,8 @@ Generated from the running server (`rest_get_server()->get_routes()`), not from
 prose, so it cannot drift from what is actually registered. The curated sections
 above explain what the main endpoints are *for*; this is the exhaustive list.
 
-**155 endpoints** on a site with Free + Pro active: 81 registered by Free,
-74 by Pro. A Free-only site will not serve the Pro rows.
+**185 endpoints** on a site with Free + Pro active: 101 registered by Free,
+84 by Pro. A Free-only site will not serve the Pro rows.
 
 Regenerate with:
 
@@ -461,7 +461,7 @@ Regenerate with:
 wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === strpos( $r, "/listora/v1" ) ) { echo $r, "\n"; } }'
 ```
 
-### Free (81)
+### Free (101)
 
 | Method | Route | Permission |
 |---|---|---|
@@ -509,6 +509,26 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | `read_reviews_permissions` |
 | `GET, POST` | `/listora/v1/listings/{listing_id}/services` | Public |
 | `POST` | `/listora/v1/listings/{listing_id}/services/reorder` | `create_service_permissions` |
+| `GET, POST, DELETE` | `/listora/v1/manage/demo` | `permission` |
+| `GET` | `/listora/v1/manage/describe` | `permission` |
+| `POST` | `/listora/v1/manage/email-log/{id}/resend` | closure |
+| `GET` | `/listora/v1/manage/email-templates` | closure |
+| `POST, PUT, PATCH, DELETE` | `/listora/v1/manage/email-templates/{event}` | closure |
+| `GET` | `/listora/v1/manage/export/listings` | closure |
+| `POST` | `/listora/v1/manage/import/listings` | closure |
+| `POST, PUT, PATCH` | `/listora/v1/manage/listings/{id}/author` | closure |
+| `POST` | `/listora/v1/manage/listings/{id}/restore` | closure |
+| `POST` | `/listora/v1/manage/listings/{id}/verify-email` | closure |
+| `POST` | `/listora/v1/manage/menu` | closure |
+| `GET, POST` | `/listora/v1/manage/migrations` | closure |
+| `GET` | `/listora/v1/manage/migrations/{run_id}` | closure |
+| `POST` | `/listora/v1/manage/pages` | closure |
+| `POST` | `/listora/v1/manage/reindex` | closure |
+| `POST` | `/listora/v1/manage/renewal-reminders` | closure |
+| `GET, POST, PUT, PATCH` | `/listora/v1/manage/settings` | `permission` |
+| `GET, POST` | `/listora/v1/manage/setup` | `permission` |
+| `GET, POST` | `/listora/v1/manage/terms` | closure |
+| `POST, PUT, PATCH, DELETE` | `/listora/v1/manage/terms/{id}` | closure |
 | `DELETE` | `/listora/v1/me` | `logged_in_permissions` |
 | `GET, POST` | `/listora/v1/me/blocks` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me/blocks/{user_id}` | `logged_in_permissions` |
@@ -547,7 +567,7 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST, PUT, PATCH` | `/listora/v1/submit/{id}` | closure |
 | `GET` | `/listora/v1/unsubscribe` | Public |
 
-### Pro (74)
+### Pro (84)
 
 | Method | Route | Permission |
 |---|---|---|
@@ -592,6 +612,16 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `POST` | `/listora/v1/listings/{id}/contact` | `check_permission` |
 | `POST` | `/listora/v1/listings/{listing_id}/badges` | `admin_permission` |
 | `DELETE` | `/listora/v1/listings/{listing_id}/badges/{badge_id}` | `admin_permission` |
+| `GET, POST, PUT, PATCH, DELETE` | `/listora/v1/manage/credit-packs` | closure |
+| `POST` | `/listora/v1/manage/credit-packs/convert` | closure |
+| `POST, DELETE` | `/listora/v1/manage/license` | closure |
+| `PUT, PATCH` | `/listora/v1/manage/listings/{id}/verified` | closure |
+| `POST, DELETE` | `/listora/v1/manage/moderators/{user_id}` | closure |
+| `POST` | `/listora/v1/manage/needs/{id}/moderate` | closure |
+| `GET, PUT, PATCH` | `/listora/v1/manage/payments` | closure |
+| `GET, POST` | `/listora/v1/manage/plans` | closure |
+| `PUT, PATCH` | `/listora/v1/manage/plans/{id}` | closure |
+| `GET` | `/listora/v1/manage/transactions` | closure |
 | `POST, DELETE` | `/listora/v1/me/push-tokens` | `check_permission` |
 | `GET` | `/listora/v1/migration/detect` | `check_admin` |
 | `GET` | `/listora/v1/migration/fields` | `check_admin` |

@@ -3935,7 +3935,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	confirmInput.name = 'listora_dup_confirm';
 	confirmInput.required = true;
 	const confirmText = document.createElement( 'span' );
-	confirmText.textContent = ' I confirm this is a different business, not a duplicate of the above';
+	confirmText.textContent = ' ' + t( 'jsDuplicateConfirm', 'I confirm this is a different listing, not a duplicate of the above' );
 	confirmLabel.appendChild( confirmInput );
 	confirmLabel.appendChild( confirmText );
 	confirmField.appendChild( confirmLabel );
@@ -3949,7 +3949,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	explainLabel.textContent = t( 'jsExplainDifferent', 'Briefly explain how it\'s different' );
 	const explainHint = document.createElement( 'span' );
 	explainHint.className = 'listora-submission__field-hint';
-	explainHint.textContent = ' (helps our review team — at least 20 characters)';
+	explainHint.textContent = ' ' + t( 'jsDuplicateHint', '(helps our review team - at least 20 characters)' );
 	explainLabel.appendChild( explainHint );
 	const explainInput = document.createElement( 'textarea' );
 	explainInput.name = 'listora_dup_explanation';
@@ -3957,7 +3957,7 @@ function showDuplicateReviewStep( form, duplicates ) {
 	explainInput.required = true;
 	explainInput.minLength = 20;
 	explainInput.className = 'listora-input';
-	explainInput.placeholder = 'e.g. "We are a different restaurant in Brooklyn, not affiliated with the Manhattan location."';
+	explainInput.placeholder = t( 'jsDuplicateExample', 'e.g. Same name, but a separate location.' );
 	explainField.appendChild( explainLabel );
 	explainField.appendChild( explainInput );
 	panel.appendChild( explainField );
@@ -4176,7 +4176,7 @@ function submitAnywayImpl( form ) {
 	const explanation = explanationField ? explanationField.value.trim() : '';
 	if ( ! explanation || explanation.length < 20 ) {
 		valid = false;
-		messages.push( t( 'duplicateExplain', 'Please explain how your business is different (at least 20 characters).' ) );
+		messages.push( t( 'duplicateExplain', 'Please explain how your listing is different (at least 20 characters).' ) );
 		if ( explanationField ) {
 			explanationField.closest( '.listora-submission__field' )?.classList.add( 'listora-submission__field--error' );
 		}

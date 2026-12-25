@@ -61,6 +61,11 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Improve  - The CSV import result says how many listings stayed drafts and which field each one is missing.
 * Improve  - The Listing Map block says in the editor that the map shows on the published page.
 * Improve  - Buttons on the Import/Export screen are easier to tap on phones.
+* Improve  - The Reviews screen shows the photos of a review, so they can be checked before it is approved.
+* Improve  - The setup wizard shows which listing types already have a page, with links to edit and view it.
+* Improve  - A category or feature added while you look at one listing type belongs to that type.
+* Improve  - The Listing Search block shows your own listing types and texts in the block editor.
+* Improve  - The check for a listing sent twice no longer counts your own drafts.
 * Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
 * Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
 * Fix      - An export in pages no longer repeats or skips listings that have the same date.
@@ -93,6 +98,16 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - The Open Now filter works after Apply and on a shared link, and its box stays ticked.
 * Fix      - Filters such as cuisine or price work in a directory that has one listing type.
 * Fix      - AI clients can read every ability: those without input or output fields no longer send an empty list.
+* Fix      - Event date filters find events with a time, events over several days and repeating events, and no longer list events that are over.
+* Fix      - A repeating event expires after its Repeat Until date, not after its first date. Published events with the wrong date are corrected on update.
+* Fix      - A category link opens that category when the directory is the front page.
+* Fix      - Menus keep the name of the directory page while a visitor looks at a category.
+* Fix      - Expired listings no longer show in the site's own search.
+* Fix      - Directory pages with three or more filters are kept out of search engines with Yoast and Rank Math too.
+* Fix      - The Sitemap switch also works with Yoast and Rank Math.
+* Fix      - A listing published in wp-admin needs the required fields of its type. Without them it stays a draft that names the missing fields. Listings already live stay live.
+* Fix      - A renewed listing shows its new expiry date and the View button at once.
+* Fix      - Credit settings that do not apply are hidden when the page opens.
 * Security - Uploaded import files are better protected on the server.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.

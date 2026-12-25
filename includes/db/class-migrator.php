@@ -67,26 +67,26 @@ class Migrator {
 	 */
 	private static function get_migrations() {
 		return array(
-			'1.0.0' => array( __CLASS__, 'migrate_1_0_0' ),
-			'1.1.0' => array( __CLASS__, 'migrate_1_1_0' ),
-			'1.2.0' => array( __CLASS__, 'migrate_1_2_0' ),
-			'1.3.0' => array( __CLASS__, 'migrate_1_3_0' ),
-			'1.4.0' => array( __CLASS__, 'migrate_1_4_0' ),
-			'1.5.3' => array( __CLASS__, 'migrate_1_5_3' ),
-			'1.6.0' => array( __CLASS__, 'migrate_1_6_0' ),
-			'1.8.0' => array( __CLASS__, 'migrate_1_8_0' ),
-			'1.8.1' => array( __CLASS__, 'migrate_1_8_1' ),
-			'1.9.0' => array( __CLASS__, 'migrate_1_9_0' ),
-			'1.9.1' => array( __CLASS__, 'migrate_1_9_1' ),
-			'1.9.1.1' => array( __CLASS__, 'migrate_1_9_1_1' ),
-			'1.9.1.2' => array( __CLASS__, 'migrate_1_9_1_2' ),
-			'1.9.1.3' => array( __CLASS__, 'migrate_1_9_1_3' ),
-			'1.9.1.4' => array( __CLASS__, 'migrate_1_9_1_4' ),
-			'1.9.1.5' => array( __CLASS__, 'migrate_1_9_1_5' ),
-			'1.9.1.6' => array( __CLASS__, 'migrate_1_9_1_6' ),
-			'1.9.1.7' => array( __CLASS__, 'migrate_1_9_1_7' ),
-			'1.9.1.8' => array( __CLASS__, 'migrate_1_9_1_8' ),
-			'1.9.1.9' => array( __CLASS__, 'migrate_1_9_1_9' ),
+			'1.0.0'    => array( __CLASS__, 'migrate_1_0_0' ),
+			'1.1.0'    => array( __CLASS__, 'migrate_1_1_0' ),
+			'1.2.0'    => array( __CLASS__, 'migrate_1_2_0' ),
+			'1.3.0'    => array( __CLASS__, 'migrate_1_3_0' ),
+			'1.4.0'    => array( __CLASS__, 'migrate_1_4_0' ),
+			'1.5.3'    => array( __CLASS__, 'migrate_1_5_3' ),
+			'1.6.0'    => array( __CLASS__, 'migrate_1_6_0' ),
+			'1.8.0'    => array( __CLASS__, 'migrate_1_8_0' ),
+			'1.8.1'    => array( __CLASS__, 'migrate_1_8_1' ),
+			'1.9.0'    => array( __CLASS__, 'migrate_1_9_0' ),
+			'1.9.1'    => array( __CLASS__, 'migrate_1_9_1' ),
+			'1.9.1.1'  => array( __CLASS__, 'migrate_1_9_1_1' ),
+			'1.9.1.2'  => array( __CLASS__, 'migrate_1_9_1_2' ),
+			'1.9.1.3'  => array( __CLASS__, 'migrate_1_9_1_3' ),
+			'1.9.1.4'  => array( __CLASS__, 'migrate_1_9_1_4' ),
+			'1.9.1.5'  => array( __CLASS__, 'migrate_1_9_1_5' ),
+			'1.9.1.6'  => array( __CLASS__, 'migrate_1_9_1_6' ),
+			'1.9.1.7'  => array( __CLASS__, 'migrate_1_9_1_7' ),
+			'1.9.1.8'  => array( __CLASS__, 'migrate_1_9_1_8' ),
+			'1.9.1.9'  => array( __CLASS__, 'migrate_1_9_1_9' ),
 			'1.9.1.10' => array( __CLASS__, 'migrate_1_9_1_10' ),
 			'1.9.1.11' => array( __CLASS__, 'migrate_1_9_1_11' ),
 			'1.9.1.12' => array( __CLASS__, 'migrate_1_9_1_12' ),
@@ -103,6 +103,7 @@ class Migrator {
 			'1.9.1.23' => array( __CLASS__, 'migrate_1_9_1_8' ), // Leads: reply, replied_at, replied_by columns (dbDelta adds them).
 			'1.9.1.24' => array( __CLASS__, 'migrate_1_9_1_24' ),
 			'1.9.1.25' => array( __CLASS__, 'migrate_1_9_1_25' ),
+			'1.9.1.26' => array( __CLASS__, 'migrate_1_9_1_26' ),
 		);
 	}
 
@@ -729,6 +730,20 @@ class Migrator {
 	}
 
 	/**
+	 * Migration 1.9.1.26 - repeating events stop expiring after their first date.
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_26(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade.
+		$ids = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} r ON r.post_id = p.ID AND r.meta_key = '_listora_recurrence_type' AND r.meta_value IN ( 'daily', 'weekly', 'monthly' ) JOIN {$wpdb->postmeta} x ON x.post_id = p.ID AND x.meta_key = '_listora_expiration_date' WHERE p.post_type = 'listora_listing' AND p.post_status = 'publish'" );
+		foreach ( $ids as $id ) {
+			\WBListora\Workflow\Status_Manager::correct_repeat_expiry( (int) $id );
+		}
+	}
+
+	/**
 	 * Migration 1.9.1.25 - hidden addresses leave search and the map.
 	 *
 	 * Before 2.2.0 the index kept the address and position of listings whose
@@ -1036,7 +1051,7 @@ class Migrator {
 			$old_gmt  = (int) strtotime( get_post( $id )->post_date_gmt . ' UTC' );
 			$date_gmt = gmdate( 'Y-m-d H:i:s', time() - ( crc32( $title ) % 60 ) * DAY_IN_SECONDS - ( crc32( strrev( $title ) ) % DAY_IN_SECONDS ) );
 			self::move_demo_dates_from_now( $id, $old_gmt );
-			$dates    = array(
+			$dates = array(
 				// time-ok: WordPress requires post_date in the site's zone beside post_date_gmt.
 				'post_date'     => get_date_from_gmt( $date_gmt ),
 				'post_date_gmt' => $date_gmt,

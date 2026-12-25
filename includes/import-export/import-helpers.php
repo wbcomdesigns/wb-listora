@@ -259,7 +259,28 @@ if ( ! function_exists( 'wb_listora_get_import_progress' ) ) {
 }
 
 /**
- * After an import or migration writes a listing: if a field its type requires is empty, keep the
+ * Labels of the fields a stored listing's type requires and it leaves empty. A field its plan hides is not
+ * asked for.
+ *
+ * @since 2.3.0
+ *
+ * @param int                                $post_id Listing.
+ * @param \WBListora\Core\Listing_Type|null $type    Its type.
+ * @return string[]
+ */
+function wb_listora_missing_required_labels( int $post_id, $type ): array {
+	if ( $post_id <= 0 || ! $type ) {
+		return array();
+	}
+	$values = \WBListora\Core\Meta_Handler::get_all_values( $post_id );
+	$values[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( $post_id );
+	$missing = $type->missing_required_fields( $values );
+	$locked  = \WBListora\Core\Entitlements::locked( \WBListora\Core\Entitlements::for_listing( $post_id ), array_keys( $missing ) );
+	return array_values( array_diff_key( $missing, array_flip( $locked ) ) );
+}
+
+/**
+ * After an import, a migration or wp-admin writes a listing: if a field its type requires is empty, keep the
  * listing as a draft instead of publishing it, and say which fields are missing. The row is kept,
  * not dropped, so nothing from the source is lost; the owner fills the gaps and publishes.
  *
@@ -270,14 +291,8 @@ if ( ! function_exists( 'wb_listora_get_import_progress' ) ) {
  * @return string[] Labels of the missing fields; empty when the listing is complete.
  */
 function wb_listora_import_hold_incomplete( int $post_id, string $type_slug ): array {
-	$type = $post_id > 0 && '' !== $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null;
-	if ( ! $type ) {
-		return array();
-	}
-
-	$values = \WBListora\Core\Meta_Handler::get_all_values( $post_id );
-	$values[ \WBListora\Core\Field::CATEGORY_SOURCE ] = \WBListora\Core\Field::category_condition_values_for( $post_id );
-	$missing = $type->missing_required_fields( $values );
+	$type    = $post_id > 0 && '' !== $type_slug ? \WBListora\Core\Listing_Type_Registry::instance()->get( $type_slug ) : null;
+	$missing = wb_listora_missing_required_labels( $post_id, $type );
 	if ( ! $missing ) {
 		return array();
 	}
@@ -291,7 +306,7 @@ function wb_listora_import_hold_incomplete( int $post_id, string $type_slug ): a
 		);
 	}
 
-	return array_values( $missing );
+	return $missing;
 }
 
 /**

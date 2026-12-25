@@ -900,7 +900,7 @@ class Submission_Controller extends WP_REST_Controller {
 			if ( strlen( $explanation_check ) < 20 ) {
 				return new WP_Error(
 					'listora_duplicate_explanation_required',
-					__( 'Please explain how your business is different from the listed duplicates (at least 20 characters).', 'wb-listora' ),
+					__( 'Please explain how your listing is different from the listed duplicates (at least 20 characters).', 'wb-listora' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -1548,8 +1548,8 @@ class Submission_Controller extends WP_REST_Controller {
 			return $duplicates;
 		}
 
-		// Unpublished listings count only when they are the submitter's own, so
-		// the check cannot be used to read other members' drafts and pending titles.
+		// A listing waiting for review counts only when it is the submitter's own, so the check cannot be
+		// used to read other members' titles. An own draft never counts: it is the listing being written.
 		$author = get_current_user_id();
 
 		// Phase 1: Title similarity — use SQL LIKE for initial filtering, then refine with similar_text.
@@ -1564,7 +1564,7 @@ class Submission_Controller extends WP_REST_Controller {
 					INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
 					INNER JOIN {$wpdb->terms} t ON tt.term_id = t.term_id
 					WHERE p.post_type = 'listora_listing'
-					AND ( p.post_status = 'publish' OR ( p.post_status IN ('pending', 'draft') AND p.post_author = %d ) )
+					AND ( p.post_status = 'publish' OR ( p.post_status = 'pending' AND p.post_author = %d ) )
 					AND tt.taxonomy = 'listora_listing_type'
 					AND t.slug = %s
 					AND p.post_title LIKE %s
@@ -1579,7 +1579,7 @@ class Submission_Controller extends WP_REST_Controller {
 				$wpdb->prepare(
 					"SELECT p.ID, p.post_title FROM {$wpdb->posts} p
 					WHERE p.post_type = 'listora_listing'
-					AND ( p.post_status = 'publish' OR ( p.post_status IN ('pending', 'draft') AND p.post_author = %d ) )
+					AND ( p.post_status = 'publish' OR ( p.post_status = 'pending' AND p.post_author = %d ) )
 					AND p.post_title LIKE %s
 					LIMIT 20",
 					$author,

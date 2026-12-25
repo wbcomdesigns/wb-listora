@@ -138,6 +138,7 @@ class Status_Manager {
 	 */
 	public function __construct() {
 		add_action( 'transition_post_status', array( $this, 'on_transition' ), 10, 3 );
+		add_filter( 'posts_where', array( $this, 'keep_expired_out_of_lists' ), 10, 2 );
 
 		// Re-run expiration write after the submission action chain so Pro plugins
 		// that attach `_listora_plan_id` on `wb_listora_listing_submitted` get a
@@ -339,6 +340,26 @@ class Status_Manager {
 	}
 
 	/**
+	 * Leave expired listings out of the site search and the archives.
+	 *
+	 * The status is public so an expired listing's own page still opens, and WordPress puts every public
+	 * status in a query that names none; it does not read exclude_from_search there.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string    $where SQL.
+	 * @param \WP_Query $query Query.
+	 * @return string
+	 */
+	public function keep_expired_out_of_lists( $where, $query ) {
+		if ( is_admin() || $query->is_singular() || ! empty( $query->get( 'post_status' ) ) || ! ( $query->is_search() || $query->is_main_query() ) ) {
+			return $where;
+		}
+		global $wpdb;
+		return $where . " AND {$wpdb->posts}.post_status <> 'listora_expired'";
+	}
+
+	/**
 	 * Handle status transitions.
 	 *
 	 * @param string   $new_status New status.
@@ -510,6 +531,7 @@ class Status_Manager {
 
 	/**
 	 * Expire a listing 24 hours after its end date (events) or deadline (jobs).
+	 * A repeating event ends with its last repeat, not with its first date.
 	 *
 	 * Reads the dates straight from meta, so it also works before taxonomies
 	 * are registered (upgrade steps run at init priority 0).
@@ -524,6 +546,9 @@ class Status_Manager {
 		if ( ! $end_date ) {
 			$end_date = \WBListora\Core\Meta_Handler::get_value( $post_id, 'deadline' );
 		}
+		if ( self::repeats( $post_id ) ) {
+			$end_date = self::last_repeat_end( $post_id, (string) $end_date );
+		}
 		$end_ts = $end_date ? self::local_datetime_to_timestamp( $end_date ) : 0;
 		if ( $end_ts <= 0 ) {
 			return false;
@@ -534,6 +559,56 @@ class Status_Manager {
 		update_post_meta( $post_id, '_listora_expiration_date', $expiry );
 		self::clear_expiry_reminders( $post_id );
 		return true;
+	}
+
+	/**
+	 * Whether an event listing repeats.
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return bool
+	 */
+	private static function repeats( $post_id ): bool {
+		return in_array( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'recurrence_type', '' ), array( 'daily', 'weekly', 'monthly' ), true );
+	}
+
+	/**
+	 * When the last repeat ends: the Repeat Until day, at the end time of the first date and as many days
+	 * later as one date lasts.
+	 *
+	 * @param int    $post_id  Listing ID.
+	 * @param string $end_date End of the first date, or ''.
+	 * @return string Site-local date or datetime; '' when it repeats without an end.
+	 */
+	private static function last_repeat_end( $post_id, string $end_date ): string {
+		$until = substr( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'recurrence_end', '' ), 0, 10 );
+		$start = substr( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'start_date', '' ), 0, 10 );
+		if ( '' === $until || '' === $end_date || '' === $start ) {
+			return $until;
+		}
+		$days = max( 0, (int) round( ( self::local_datetime_to_timestamp( substr( $end_date, 0, 10 ) ) - self::local_datetime_to_timestamp( $start ) ) / DAY_IN_SECONDS ) );
+		$last = self::local_datetime_to_timestamp( $until . ' +' . $days . ' days' );
+		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until;
+	}
+
+	/**
+	 * Correct a repeating event that was set to expire after its first date. Any other expiry (a plan, a
+	 * renewal) is left alone.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function correct_repeat_expiry( int $post_id ): void {
+		$end_ts = self::local_datetime_to_timestamp( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'end_date', '' ) );
+		$stored = (string) get_post_meta( $post_id, '_listora_expiration_date', true );
+		if ( $end_ts <= 0 || ! self::repeats( $post_id ) || gmdate( 'Y-m-d H:i:s', $end_ts + DAY_IN_SECONDS ) !== $stored ) {
+			return;
+		}
+		if ( ! self::apply_end_date_expiry( $post_id ) ) {
+			delete_post_meta( $post_id, '_listora_expiration_date' );
+			self::clear_expiry_reminders( $post_id );
+		}
 	}
 
 	/**

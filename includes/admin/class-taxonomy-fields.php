@@ -407,6 +407,7 @@ class Taxonomy_Fields {
 	 */
 	public function category_add_fields() {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME );
+		self::viewed_type_field();
 		?>
 		<div class="form-field">
 			<label><?php esc_html_e( 'Icon', 'wb-listora' ); ?></label>
@@ -531,6 +532,48 @@ class Taxonomy_Fields {
 		}
 
 		self::save_posted_look( (int) $term_id );
+		self::add_to_viewed_type( (int) $term_id, 'listora_listing_cat' );
+	}
+
+	/**
+	 * A category or feature added while the list shows one listing type belongs to that type.
+	 *
+	 * @param int    $term_id  New term.
+	 * @param string $taxonomy Taxonomy.
+	 * @return void
+	 */
+	private static function add_to_viewed_type( int $term_id, string $taxonomy ): void {
+		if ( empty( $_POST['listora_add_to_type'] ) || ! doing_action( 'created_' . $taxonomy ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- both callers verify it.
+			return;
+		}
+		$slug = sanitize_key( wp_unslash( $_POST['listora_add_to_type'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- both callers verify it.
+		$type = \WBListora\Core\Listing_Type_Registry::instance()->get( $slug );
+		$row  = get_term_by( 'slug', $slug, 'listora_listing_type' );
+		if ( ! $type || ! $row || in_array( $term_id, self::allowed( $type, $taxonomy ), true ) ) {
+			return; // A child of an allowed parent already belongs to the type.
+		}
+		$is_cat = 'listora_listing_cat' === $taxonomy;
+		$stored = $is_cat ? $type->get_allowed_categories() : $type->get_allowed_features();
+		if ( ! $is_cat && ! $stored ) {
+			return; // No list of features means the type offers them all.
+		}
+		update_term_meta( $row->term_id, $is_cat ? '_listora_allowed_categories' : '_listora_allowed_features', array_values( array_unique( array_map( 'intval', array_merge( $stored, array( $term_id ) ) ) ) ) );
+		\WBListora\Core\Listing_Type_Registry::instance()->flush();
+	}
+
+	/**
+	 * On the Add form of one type's list: say, and send, which type the new row goes to.
+	 *
+	 * @return void
+	 */
+	private static function viewed_type_field(): void {
+		$type = \WBListora\Core\Listing_Type_Registry::instance()->get( self::current_type() );
+		if ( ! $type ) {
+			return;
+		}
+		echo '<input type="hidden" name="listora_add_to_type" value="' . esc_attr( $type->get_slug() ) . '" />';
+		/* translators: %s: listing type name. */
+		echo '<p class="description">' . esc_html( sprintf( __( 'It is added to %s, the listing type you are viewing.', 'wb-listora' ), $type->get_name() ) ) . '</p>';
 	}
 
 	/**
@@ -583,6 +626,7 @@ class Taxonomy_Fields {
 	 */
 	public function feature_add_fields() {
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_NAME );
+		self::viewed_type_field();
 		?>
 		<div class="form-field">
 			<label><?php esc_html_e( 'Icon', 'wb-listora' ); ?></label>
@@ -649,6 +693,7 @@ class Taxonomy_Fields {
 		}
 
 		self::save_posted_look( (int) $term_id );
+		self::add_to_viewed_type( (int) $term_id, 'listora_listing_feature' );
 	}
 
 	/**
