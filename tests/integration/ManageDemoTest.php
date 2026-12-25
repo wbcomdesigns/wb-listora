@@ -197,4 +197,15 @@ class ManageDemoTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'stopped with an error', implode( ' ', $answer['notes'] ) );
 		$this->assertStringNotContainsString( 'already has', implode( ' ', $answer['notes'] ) );
 	}
+
+	public function test_demo_members_have_a_picture_and_real_members_keep_theirs(): void {
+		$demo = self::factory()->user->create( array( 'user_email' => 'priya.raman@listora.test' ) );
+		$real = self::factory()->user->create( array( 'user_email' => 'priya.raman@example.org' ) );
+		$this->assertStringContainsString( 'demo-people/priya.raman.webp', get_avatar_url( $demo ) );
+		$this->assertStringNotContainsString( 'demo-people', get_avatar_url( $real ) );
+		$own = static fn( $args ) => array( 'url' => 'https://example.org/own.jpg' ) + $args;
+		add_filter( 'pre_get_avatar_data', $own, 5 );
+		$this->assertStringContainsString( 'own.jpg', get_avatar_url( $demo ) );
+		remove_filter( 'pre_get_avatar_data', $own, 5 );
+	}
 }
