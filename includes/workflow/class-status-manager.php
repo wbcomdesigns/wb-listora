@@ -439,6 +439,11 @@ class Status_Manager {
 		if ( 'publish' !== get_post_status( $post_id ) && ! get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
 			return;
 		}
+		// A plan's period runs from the day it was bought: editing a date must not start it again.
+		$plan_id = (int) get_post_meta( $post_id, '_listora_plan_id', true );
+		if ( $plan_id > 0 && ( (int) get_post_meta( $plan_id, '_listora_plan_duration_days', true ) > 0 || (int) get_post_meta( $post_id, '_listora_plan_trial_days', true ) > 0 ) ) {
+			return;
+		}
 		$type = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id );
 		if ( ! $type || ! $type->has_end_date_field() || self::apply_end_date_expiry( (int) $post_id ) || 'start_date' === $key ) {
 			return;

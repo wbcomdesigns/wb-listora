@@ -208,6 +208,15 @@ class SecondReview230Test extends WP_UnitTestCase {
 		Meta_Handler::set_value( $id, 'recurrence_end', "$year-06-25" );
 		$this->assertSame( "$year-06-26", $expiry() );
 		$this->assertSame( '', get_post_meta( $id, '_listora_expiry_reminded_7d', true ) );
+
+		// A paid period never restarts because its owner edits or clears a date.
+		$plan = self::factory()->post->create();
+		update_post_meta( $plan, '_listora_plan_duration_days', 30 );
+		update_post_meta( $id, '_listora_plan_id', $plan );
+		update_post_meta( $id, '_listora_expiration_date', "$year-02-01 00:00:00" );
+		update_post_meta( $id, '_listora_end_date', "$year-12-01T20:00" );
+		delete_post_meta( $id, '_listora_end_date' );
+		$this->assertSame( "$year-02-01", $expiry() );
 	}
 
 	public function test_a_category_added_in_a_types_view_belongs_to_the_type() {
