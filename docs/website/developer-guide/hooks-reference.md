@@ -90,10 +90,10 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_timezone` | filter | _(none)_ | `includes/core/class-business-hours.php:192` | - |
 | `wb_listora_listing_title_badges` | action | int $post_id, mixed($type ? $type->get_slug() : '') $type ? $type->get_... | `blocks/listing-detail/render.php:519` | `wb-listora-pro` |
 | `wb_listora_listing_trashed` | action | int $post_id, mixed | `includes/rest/class-listings-controller.php:1243` | - |
-| `wb_listora_listing_type_changed` | action | int $post_id, string $slug, string $current_slug | `includes/admin/class-listing-type-metabox.php:281` | - |
+| `wb_listora_listing_type_changed` | action | int $post_id, string $slug, string $current_slug | `includes/admin/class-listing-type-metabox.php:302` | - |
 | `wb_listora_listing_updated` | action | int $post_id, mixed, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1464` | - |
 | `wb_listora_listing_verify_email` | action | int $post_id, mixed($token) $token | `includes/workflow/class-email-verification.php:216` | - |
-| `wb_listora_listing_{$new_status}` | action | mixed $new_status, mixed $old_status, mixed $post_id, mixed $registry, mixed $type | `includes/workflow/class-status-manager.php:418` | - |
+| `wb_listora_listing_{$new_status}` | action | mixed $new_status, mixed $old_status, mixed $post_id, mixed $registry, mixed $type | `includes/workflow/class-status-manager.php:528` | - |
 | `wb_listora_max_stored_listing_reports` | filter | int | `includes/rest/class-listings-controller.php:1456` | - |
 | `wb_listora_media_attached_to_listing` | action | int $listing_id, array $attachment_ids, int $attached | `includes/media-helpers.php:239` | - |
 | `wb_listora_member_listing_statuses` | filter | string[] $statuses | `includes/helpers.php:389` | - |
@@ -302,7 +302,7 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_admin_features_checkbox_grid` | filter | bool $enabled | `includes/admin/class-listing-fields-metabox.php:295` | - |
+| `wb_listora_admin_features_checkbox_grid` | filter | bool $enabled | `includes/admin/class-listing-fields-metabox.php:302` | - |
 | `wb_listora_after_reset_settings` | action | array $option_keys | `includes/rest/class-settings-controller.php:932` | `wb-listora-pro` |
 | `wb_listora_dashboard_per_page` | filter | 20, $context, $user_id | `blocks/user-dashboard/render.php:146` | - |
 | `wb_listora_hide_unavailable_pages` | filter | bool $enabled | `includes/core/class-page-availability.php:91` | - |
@@ -389,7 +389,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_after_remove_favorite` | action | int $listing_id, int $user_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:370` | `wb-listora-pro` |
 | `wb_listora_after_unsubscribe` | action | int $user_id, string $event | `includes/rest/class-unsubscribe-controller.php:235` | - |
 | `wb_listora_after_update_service` | action | int $service_id, array\|mixed $data | `includes/core/class-services.php:359` | `wb-listora-pro` |
-| `wb_listora_allow_status_transition` | filter | _(none)_ | `includes/workflow/class-status-manager.php:238` | - |
+| `wb_listora_allow_status_transition` | filter | _(none)_ | `includes/workflow/class-status-manager.php:243` | - |
 | `wb_listora_analytics_is_bot` | filter | bool $is_bot, string $ua | `includes/features/class-analytics-lite.php:459` | - |
 | `wb_listora_analytics_retention_days` | filter | int | `includes/workflow/class-expiration-cron.php:407` | - |
 | `wb_listora_antispam_keyword_blacklist` | filter | mixed $patterns, mixed $default_patterns, mixed $haystack, mixed $context | `includes/class-anti-spam.php:148` | - |
@@ -522,8 +522,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_social_link_platforms` | filter | array<string,string> $platforms platform slug => display... | `includes/core/class-field.php:800` | - |
 | `wb_listora_space_showcase_enabled` | filter | bool, int | `includes/rest/class-space-listings-controller.php:183` | - |
 | `wb_listora_staff_action_is_free` | filter | bool $free, int $listing_id, int $actor_id, float $amount | `includes/core/class-charge.php:84` | - |
-| `wb_listora_term_archive_filters` | filter | array $filters | `includes/core/class-term-archives.php:95` | - |
-| `wb_listora_term_archive_intro` | filter | string $intro, WP_Term $term | `includes/core/class-term-archives.php:261` | - |
+| `wb_listora_term_archive_filters` | filter | array $filters | `includes/core/class-term-archives.php:98` | - |
+| `wb_listora_term_archive_intro` | filter | string $intro, WP_Term $term | `includes/core/class-term-archives.php:281` | - |
 | `wb_listora_theme_bridges` | filter | mixed $bridges, mixed $bridge_slug, mixed $child_theme, mixed $active_theme, mixed $bridge_path | `includes/class-assets.php:208` | - |
 | `wb_listora_theme_isolation` | filter | bool $enabled | `includes/core/class-theme-defenses.php:114` | - |
 | `wb_listora_trust_proxy_headers` | filter | bool | `includes/query-helpers.php:313` | - |

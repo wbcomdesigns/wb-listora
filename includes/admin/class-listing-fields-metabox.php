@@ -49,13 +49,15 @@ class Listing_Fields_Metabox {
 	 */
 	public static function register(): void {
 		add_action( 'add_meta_boxes_listora_listing', array( __CLASS__, 'register_metaboxes' ) );
-		add_action( 'save_post_listora_listing', array( __CLASS__, 'save_post' ), 15, 1 );
+		// Before WordPress saves the listing itself: publishing is refused when a required field is empty
+		// (Status_Manager), so the fields sent with it have to be stored by then.
+		add_action( 'admin_action_editpost', array( __CLASS__, 'save_posted' ), 15 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'incomplete_notice' ) );
 	}
 
 	/**
-	 * What a draft still needs before it can be published, or ''.
+	 * What a draft or pending listing still needs before it can be published, or ''.
 	 *
 	 * @since 2.3.0
 	 *
@@ -63,12 +65,10 @@ class Listing_Fields_Metabox {
 	 * @return string
 	 */
 	public static function incomplete_text( $post ): string {
-		if ( ! $post instanceof \WP_Post || 'listora_listing' !== $post->post_type || 'draft' !== $post->post_status ) {
+		if ( ! $post instanceof \WP_Post || 'listora_listing' !== $post->post_type || ! in_array( $post->post_status, array( 'draft', 'pending' ), true ) ) {
 			return '';
 		}
-		$missing = wb_listora_missing_required_labels( (int) $post->ID, Listing_Type_Registry::instance()->get_for_post( (int) $post->ID ) );
-		/* translators: %s: comma-separated field names. */
-		return $missing ? sprintf( __( 'This listing is a draft. To publish it, fill in: %s.', 'wb-listora' ), implode( ', ', $missing ) ) : '';
+		return \WBListora\Workflow\Status_Manager::incomplete_message( (int) $post->ID );
 	}
 
 	/**
@@ -150,8 +150,6 @@ class Listing_Fields_Metabox {
 
 		echo '<input type="hidden" name="' . esc_attr( self::GROUPS_FIELD ) . '[]" value="' . esc_attr( $group->get_key() ) . '" />';
 		echo '<div class="listora-admin-fields">';
-		// The block editor keeps this form for the whole visit, so it says how the listing was when it opened.
-		echo '<input type="hidden" name="listora_was_live" value="' . ( 'publish' === $post->post_status ? '1' : '0' ) . '" />';
 		foreach ( $group->get_fields() as $field ) {
 			// A field can opt out of this screen with Field::show_in_admin (default true).
 			if ( ! self::is_shown_in_admin( $field ) ) {
@@ -162,6 +160,21 @@ class Listing_Fields_Metabox {
 			wb_listora_render_submission_field( $field, $existing_value, $prefill_meta );
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Save the fields the edit form sent.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @return void
+	 */
+	public static function save_posted(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- save_post() checks the nonce and the capability.
+		$post_id = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : 0;
+		if ( 'listora_listing' === get_post_type( $post_id ) ) {
+			self::save_post( $post_id );
+		}
 	}
 
 	/**
@@ -250,12 +263,6 @@ class Listing_Fields_Metabox {
 				$value     = is_callable( $sanitize ) ? call_user_func( $sanitize, $raw_value ) : $raw_value;
 				Meta_Handler::set_value( $post_id, $key, $value );
 			}
-		}
-
-		// Publishing needs the fields the type requires, as on the member form. A listing that was live already
-		// stays live, so an older one can still be edited.
-		if ( empty( $_POST['listora_was_live'] ) && 'publish' === get_post_status( $post_id ) ) {
-			wb_listora_import_hold_incomplete( (int) $post_id, $type->get_slug() );
 		}
 	}
 

@@ -4593,8 +4593,8 @@ msgstr "Ogłoszenie odrzucono."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr "To ogłoszenie jest szkicem. Aby je opublikować, uzupełnij: %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Aby opublikować to ogłoszenie, uzupełnij: %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

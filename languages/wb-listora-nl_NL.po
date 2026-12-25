@@ -4524,8 +4524,8 @@ msgstr "Vermelding afgewezen."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr "Deze vermelding is een concept. Vul dit in om te publiceren: %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Vul dit in om deze vermelding te publiceren: %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

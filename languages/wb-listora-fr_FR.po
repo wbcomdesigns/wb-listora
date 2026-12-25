@@ -4566,8 +4566,8 @@ msgstr "Annonce rejetée."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr "Cette annonce est un brouillon. Pour la publier, renseignez : %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Pour publier cette annonce, renseignez : %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

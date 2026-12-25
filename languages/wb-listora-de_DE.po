@@ -4543,9 +4543,8 @@ msgstr "Eintrag abgelehnt."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr ""
-"Dieser Eintrag ist ein Entwurf. Fülle zum Veröffentlichen Folgendes aus: %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Um diesen Eintrag zu veröffentlichen, fülle aus: %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

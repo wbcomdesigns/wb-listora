@@ -4517,8 +4517,8 @@ msgstr "Annuncio rifiutato."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr "Questo annuncio è una bozza. Per pubblicarlo, compila: %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Per pubblicare questo annuncio, compila: %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

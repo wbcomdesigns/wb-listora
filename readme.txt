@@ -105,7 +105,9 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - Expired listings no longer show in the site's own search.
 * Fix      - Directory pages with three or more filters are kept out of search engines with Yoast and Rank Math too.
 * Fix      - The Sitemap switch also works with Yoast and Rank Math.
-* Fix      - A listing published in wp-admin needs the required fields of its type. Without them it stays a draft that names the missing fields. Listings already live stay live.
+* Fix      - Category pages show the category name as their title with Yoast and Rank Math too.
+* Fix      - A listing published in wp-admin (the editor, Quick Edit or Bulk Edit) needs the required fields of its type. Without them it is not published and the missing fields are named. Listings already live stay live.
+* Fix      - An event's expiry follows its dates each time they are saved, so an extended series stays listed until its new last date.
 * Fix      - A renewed listing shows its new expiry date and the View button at once.
 * Fix      - Credit settings that do not apply are hidden when the page opens.
 * Security - Uploaded import files are better protected on the server.

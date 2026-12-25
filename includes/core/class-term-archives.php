@@ -70,6 +70,9 @@ class Term_Archives {
 		add_filter( 'get_canonical_url', array( $this, 'canonical' ) );
 		add_filter( 'wpseo_canonical', array( $this, 'canonical' ) );
 		add_filter( 'rank_math/frontend/canonical', array( $this, 'canonical' ) );
+		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'rank_math/frontend/title' ) as $hook ) {
+			add_filter( $hook, array( $this, 'seo_title' ) );
+		}
 	}
 
 	/**
@@ -208,6 +211,23 @@ class Term_Archives {
 			$parts['title'] = $this->term->name;
 		}
 		return $parts;
+	}
+
+	/**
+	 * The same title for Yoast SEO and Rank Math, which write their own from the Directory page.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $title Their title.
+	 * @return string
+	 */
+	public function seo_title( $title ) {
+		if ( ! $this->term ) {
+			return $title;
+		}
+		/** This filter is documented in wp-includes/general-template.php */
+		$separator = (string) apply_filters( 'document_title_separator', '-' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
+		return $this->term->name . ' ' . $separator . ' ' . get_bloginfo( 'name', 'display' );
 	}
 
 	/**

@@ -1774,7 +1774,7 @@
       "args_signature": [
         "bool $enabled"
       ],
-      "where": "includes/admin/class-listing-fields-metabox.php:295",
+      "where": "includes/admin/class-listing-fields-metabox.php:302",
       "purpose": "Whether the listing editor shows the Features taxonomy as a checkbox grid (default true) or core's token panel.",
       "since": "1.8.0",
       "consumed_by": []
@@ -2611,7 +2611,7 @@
       "name": "wb_listora_allow_status_transition",
       "type": "filter",
       "args_count": 4,
-      "where": "includes/workflow/class-status-manager.php:237",
+      "where": "includes/workflow/class-status-manager.php:243",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5156,7 +5156,7 @@
         "string $slug",
         "string $current_slug"
       ],
-      "where": "includes/admin/class-listing-type-metabox.php:281",
+      "where": "includes/admin/class-listing-type-metabox.php:302",
       "purpose": "Fires after an admin reassigns a listing's type from the wp-admin edit screen (1.5.0). Extension point for consumers that cache or index per-type data. NOT required for search re-indexing: the metabox switches the term via wp_set_object_terms(), so Search_Indexer::on_terms_changed() (set_object_terms, priority 20) already re-indexes — verified empirically 2026-08-10, the index followed a business->restaurant switch and back. Nothing else in Free or Pro caches per-type data. Meta from the previous type is intentionally retained so a mistaken switch is reversible.",
       "consumed_by": []
     },
@@ -5203,7 +5203,7 @@
         "mixed $registry",
         "mixed $type"
       ],
-      "where": "includes/workflow/class-status-manager.php:418",
+      "where": "includes/workflow/class-status-manager.php:528",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -7498,7 +7498,7 @@
       "args_signature": [
         "array $filters"
       ],
-      "where": "includes/core/class-term-archives.php:95",
+      "where": "includes/core/class-term-archives.php:98",
       "purpose": "Which listing taxonomies render the Directory on their term URL, and the URL filter each maps to; empty array leaves archives to the theme (1.9.1, card 10370410858)",
       "consumed_by": []
     },
@@ -7510,7 +7510,7 @@
         "string $intro",
         "WP_Term $term"
       ],
-      "where": "includes/core/class-term-archives.php:260",
+      "where": "includes/core/class-term-archives.php:281",
       "purpose": "Breadcrumb + description markup above the Directory on a term archive (1.9.1)",
       "consumed_by": []
     },

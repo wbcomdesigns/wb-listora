@@ -4581,8 +4581,8 @@ msgstr "Объявление отклонено."
 #. translators: %s: comma-separated field names.
 #: includes/admin/class-listing-fields-metabox.php:71
 #, php-format
-msgid "This listing is a draft. To publish it, fill in: %s."
-msgstr "Это объявление — черновик. Чтобы опубликовать его, заполните: %s."
+msgid "To publish this listing, fill in: %s."
+msgstr "Чтобы опубликовать это объявление, заполните: %s."
 
 #: includes/admin/class-listing-fields-metabox.php:96
 #: includes/admin/class-listing-fields-metabox.php:363

@@ -7,11 +7,14 @@
  */
 
 use WBListora\Admin\Listing_Fields_Metabox;
+use WBListora\Admin\Listing_Type_Metabox;
 use WBListora\Admin\Taxonomy_Fields;
 use WBListora\Core\Listing_Type_Registry;
+use WBListora\Core\Meta_Handler;
 use WBListora\Core\Page_Registry;
 use WBListora\Core\Term_Archives;
 use WBListora\Schema\Schema_Generator;
+use WBListora\Workflow\Status_Manager;
 
 /**
  * @group listora
@@ -30,8 +33,10 @@ class SecondReview230Test extends WP_UnitTestCase {
 	}
 
 	public function tear_down() {
-		$_GET  = array();
-		$_POST = array();
+		$_GET     = array();
+		$_POST    = array();
+		$_REQUEST = array();
+		set_current_screen( 'front' );
 		parent::tear_down();
 	}
 
@@ -50,6 +55,13 @@ class SecondReview230Test extends WP_UnitTestCase {
 		$this->go_to( home_url( '/' ) );
 		$this->assertFalse( $archives->keep_term_url( home_url( '/' ) ) );
 		$this->assertSame( home_url( '/' ), ( new Term_Archives() )->keep_term_url( home_url( '/' ) ), 'Any other address of the front page still redirects.' );
+	}
+
+	public function test_seo_plugins_get_the_category_title() {
+		$this->on_the_category_page();
+		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'rank_math/frontend/title' ) as $hook ) {
+			$this->assertSame( 'Cafe Nine - ' . get_bloginfo( 'name' ), apply_filters( $hook, 'Directory - Site' ) );
+		}
 	}
 
 	public function test_a_menu_keeps_the_page_name_on_a_category_page() {
@@ -97,31 +109,105 @@ class SecondReview230Test extends WP_UnitTestCase {
 		return 'boats';
 	}
 
-	private function save_in_admin( int $id, string $price, string $was_live ): void {
-		$_POST = array(
+	/** Save as the classic edit screen does; the meta boxes of the block editor post the same form. */
+	private function save_in_admin( int $id, array $post ): void {
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		set_current_screen( 'post' );
+		$_POST = $post + array(
+			'action'                             => 'editpost',
+			'post_ID'                            => $id,
+			'post_type'                          => 'listora_listing',
 			Listing_Fields_Metabox::NONCE_NAME   => wp_create_nonce( Listing_Fields_Metabox::NONCE_ACTION ),
+			Listing_Type_Metabox::NONCE_NAME     => wp_create_nonce( Listing_Type_Metabox::NONCE_ACTION ),
 			Listing_Fields_Metabox::GROUPS_FIELD => array( 'main' ),
-			'listora_was_live'                   => $was_live,
-			'meta_price'                         => $price,
 		);
-		Listing_Fields_Metabox::save_post( $id );
+		$_REQUEST = $_POST;
+		Listing_Fields_Metabox::save_posted();
+		Listing_Type_Metabox::save_posted();
+		edit_post( $_POST );
+		$_POST    = array();
+		$_REQUEST = array();
+	}
+
+	private function publish_over_rest( int $id, array $body = array() ): WP_REST_Response {
+		$request = new WP_REST_Request( 'PUT', '/wp/v2/listings/' . $id );
+		$request->set_body_params( array( 'status' => 'publish' ) + $body );
+		return rest_do_request( $request );
 	}
 
 	public function test_publishing_in_wp_admin_needs_the_required_fields() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$slug = $this->type_with_required_price();
-		$id   = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
-		wp_set_object_terms( $id, $slug, 'listora_listing_type' );
+		$new  = fn() => self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'auto-draft' ) );
+		$live = 0;
+		add_action( 'wb_listora_listing_status_changed', function ( $id, $status ) use ( &$live ) { $live += 'publish' === $status ? 1 : 0; }, 1, 2 );
+		$publish = array( 'post_status' => 'publish', 'publish' => 'Publish', 'wb_listora_listing_type' => $slug );
 
-		$this->save_in_admin( $id, '', '1' );
-		$this->assertSame( 'publish', get_post_status( $id ), 'A listing that was live stays live.' );
-		$this->save_in_admin( $id, '', '0' );
-		$this->assertSame( 'draft', get_post_status( $id ) );
+		$id = $new();
+		$this->save_in_admin( $id, $publish );
+		$this->assertSame( 'draft', get_post_status( $id ), 'Type picked and published in one go.' );
 		$this->assertStringContainsString( 'Price', Listing_Fields_Metabox::incomplete_text( get_post( $id ) ) );
+		$this->assertSame( 400, $this->publish_over_rest( $id )->get_status() );
+		$this->assertWPError( Status_Manager::change_status( $id, 'publish' ), 'Approve.' );
+		$this->assertSame( 0, $live, 'It never went live, so nobody is told it did.' );
 
-		wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
-		$this->save_in_admin( $id, '900', '0' );
+		$this->save_in_admin( $id, array( 'meta_price' => '900' ) + $publish );
 		$this->assertSame( 'publish', get_post_status( $id ) );
+		$this->save_in_admin( $id, array( 'meta_price' => '' ) + $publish );
+		$this->assertSame( 'publish', get_post_status( $id ), 'A listing that was live stays live.' );
+
+		$id = $new();
+		wp_set_object_terms( $id, $slug, 'listora_listing_type' );
+		$this->assertSame( 200, $this->publish_over_rest( $id, array( 'meta' => array( '_listora_price' => '900' ) ) )->get_status(), 'The field sent with it counts.' );
+	}
+
+	public function test_bulk_edit_and_quick_edit_need_the_required_fields() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		require_once ABSPATH . 'wp-admin/includes/admin.php';
+		set_current_screen( 'edit-listora_listing' );
+		$slug = $this->type_with_required_price();
+		$ids  = self::factory()->post->create_many( 2, array( 'post_type' => 'listora_listing', 'post_status' => 'draft' ) );
+		foreach ( $ids as $id ) {
+			wp_set_object_terms( $id, $slug, 'listora_listing_type' );
+		}
+		update_post_meta( $ids[1], '_listora_price', '900' );
+
+		$_REQUEST = array( 'bulk_edit' => 'Update' );
+		bulk_edit_posts( array( 'post_type' => 'listora_listing', 'post' => $ids, '_status' => 'publish', 'post_author' => -1 ) );
+		$this->assertSame( array( 'draft', 'publish' ), array_map( 'get_post_status', $ids ) );
+		ob_start();
+		do_action( 'admin_notices' );
+		$this->assertStringContainsString( get_the_title( $ids[0] ) . ': To publish this listing, fill in: Price.', ob_get_clean() );
+
+		$_REQUEST = array( 'action' => 'inline-save' );
+		try {
+			wp_update_post( array( 'ID' => $ids[0], 'post_status' => 'publish' ) );
+			$this->fail( 'Quick Edit published it.' );
+		} catch ( WPDieException $e ) {
+			$this->assertStringContainsString( 'Price', $e->getMessage() );
+		} finally {
+			$_REQUEST = array();
+		}
+		$this->assertSame( 'draft', get_post_status( $ids[0] ) );
+	}
+
+	public function test_the_expiry_follows_the_event_dates() {
+		Listing_Type_Registry::instance()->save_type( 'gigs', array( 'props' => array( 'name' => 'Gigs' ), 'field_groups' => array( array( 'key' => 'main', 'label' => 'Main', 'fields' => array( array( 'key' => 'end_date', 'label' => 'End', 'type' => 'datetime' ) ) ) ) ) );
+		Listing_Type_Registry::instance()->flush();
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		wp_set_object_terms( $id, 'gigs', 'listora_listing_type' );
+		$year   = (int) gmdate( 'Y' ) + 1;
+		$expiry = static fn() => substr( (string) get_post_meta( $id, '_listora_expiration_date', true ), 0, 10 );
+		foreach ( array( 'start_date' => "$year-01-08T10:00", 'end_date' => "$year-01-08T12:00", 'recurrence_type' => 'weekly', 'recurrence_end' => "$year-03-26" ) as $key => $value ) {
+			Meta_Handler::set_value( $id, $key, $value );
+		}
+		$this->assertSame( "$year-03-27", $expiry(), 'Dates saved after it went live.' );
+		update_post_meta( $id, '_listora_expiry_reminded_7d', '1' );
+		Meta_Handler::set_value( $id, 'start_date', "$year-01-08T09:00" );
+		$this->assertSame( '1', get_post_meta( $id, '_listora_expiry_reminded_7d', true ), 'Same end, no second reminder.' );
+		Meta_Handler::set_value( $id, 'recurrence_end', "$year-06-25" );
+		$this->assertSame( "$year-06-26", $expiry() );
+		$this->assertSame( '', get_post_meta( $id, '_listora_expiry_reminded_7d', true ) );
 	}
 
 	public function test_a_category_added_in_a_types_view_belongs_to_the_type() {
