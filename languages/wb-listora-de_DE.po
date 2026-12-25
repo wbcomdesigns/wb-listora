@@ -17049,6 +17049,10 @@ msgstr ""
 "Nur deaktivierte Einträge können reaktiviert werden. Verwende für "
 "abgelaufene Einträge stattdessen „Verlängern“."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Dieser Eintrag ist abgelaufen, während er deaktiviert war. Verlängere ihn, um ihn wieder zu veröffentlichen."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Eintrag erfolgreich reaktiviert."

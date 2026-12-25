@@ -15026,6 +15026,10 @@ msgstr ""
 msgid "Only deactivated listings can be reactivated. For expired listings, use Renew instead."
 msgstr ""
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr ""
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr ""

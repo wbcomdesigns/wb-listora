@@ -16957,6 +16957,10 @@ msgstr ""
 "Alleen gedeactiveerde vermeldingen kunnen opnieuw worden geactiveerd. "
 "Gebruik voor verlopen vermeldingen in plaats daarvan Vernieuwen."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Deze vermelding is verlopen terwijl ze gedeactiveerd was. Verleng haar om haar weer te plaatsen."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Vermelding succesvol opnieuw geactiveerd."

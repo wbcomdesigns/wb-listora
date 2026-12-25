@@ -63,7 +63,7 @@ class Status_Manager {
 			),
 			'listora_deactivated'  => array(
 				'label'       => _x( 'Deactivated', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft' ),
+				'transitions' => array( 'publish', 'draft', 'listora_expired' ),
 				'register'    => array(
 					'public'                    => false,
 					// The owner and editors can open it (to see why and fix it); visitors get a 404.
@@ -263,6 +263,15 @@ class Status_Manager {
 			$data['post_status'] = $old;
 			self::remember_refusal( self::refused_move_message( $old, $new ) );
 			return $data;
+		}
+
+		// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
+		if ( 'listora_deactivated' === $old && 'publish' === $new && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			$expiry = self::expiry_timestamp( $post_id );
+			if ( $expiry > 0 && $expiry <= time() ) {
+				$data['post_status'] = 'listora_expired';
+				return $data;
+			}
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only which wp-admin screen is saving; core checked its nonce.

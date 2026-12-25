@@ -1545,6 +1545,14 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			return $result;
 		}
 
+		if ( 'listora_expired' === get_post_status( $post_id ) ) {
+			return new \WP_Error(
+				'listora_expired',
+				__( 'This listing expired while it was deactivated. Renew it to list it again.', 'wb-listora' ),
+				array( 'status' => 409 )
+			);
+		}
+
 		/**
 		 * Fires after a listing is reactivated by its owner via REST.
 		 *

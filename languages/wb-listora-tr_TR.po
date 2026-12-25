@@ -16817,6 +16817,10 @@ msgstr ""
 "Yalnızca devre dışı bırakılmış ilanlar yeniden etkinleştirilebilir. Süresi "
 "dolmuş ilanlar için bunun yerine Yenile seçeneğini kullanın."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Bu ilan devre dışıyken süresi doldu. Yeniden yayınlamak için yenileyin."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "İlan başarıyla yeniden etkinleştirildi."

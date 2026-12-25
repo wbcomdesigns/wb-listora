@@ -16947,6 +16947,10 @@ msgstr ""
 "Solo gli annunci disattivati possono essere riattivati. Per gli annunci "
 "scaduti, usa Rinnova."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Questo annuncio è scaduto mentre era disattivato. Rinnovalo per pubblicarlo di nuovo."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Annuncio riattivato con successo."

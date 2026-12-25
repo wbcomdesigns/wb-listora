@@ -17020,6 +17020,10 @@ msgstr ""
 "Повторно активировать можно только деактивированные объявления. Для "
 "объявлений с истёкшим сроком используйте действие «Продлить»."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Срок этого объявления истёк, пока оно было отключено. Продлите его, чтобы снова опубликовать."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Объявление успешно активировано повторно."

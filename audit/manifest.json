@@ -2300,7 +2300,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1554",
+      "where": "includes/rest/class-listings-controller.php:1562",
       "purpose": "Fires after a listing is reactivated via REST. Lets Pro re-run validations or reseed expiry/featured state.",
       "consumed_by": []
     },
@@ -3179,7 +3179,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2100",
+      "where": "includes/rest/class-listings-controller.php:2108",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -4960,7 +4960,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2207",
+      "where": "includes/rest/class-listings-controller.php:2215",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -5203,7 +5203,7 @@
         "mixed $registry",
         "mixed $type"
       ],
-      "where": "includes/workflow/class-status-manager.php:533",
+      "where": "includes/workflow/class-status-manager.php:542",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5882,7 +5882,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1931",
+      "where": "includes/rest/class-listings-controller.php:1939",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5895,7 +5895,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1938",
+      "where": "includes/rest/class-listings-controller.php:1946",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },

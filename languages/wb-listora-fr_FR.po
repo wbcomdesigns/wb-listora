@@ -17092,6 +17092,10 @@ msgstr ""
 "Seules les annonces désactivées peuvent être réactivées. Pour les annonces "
 "expirées, utilisez plutôt Renouveler."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "Cette annonce a expiré pendant qu’elle était désactivée. Renouvelez-la pour la publier à nouveau."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Annonce réactivée avec succès."

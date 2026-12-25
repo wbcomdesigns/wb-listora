@@ -109,6 +109,7 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - A listing published in wp-admin (the editor, Quick Edit or Bulk Edit) needs the required fields of its type. Without them it is not published and the missing fields are named. Listings already live stay live.
 * Fix      - An event's expiry follows its dates each time they are saved, so an extended series stays listed until its new last date.
 * Fix      - A renewed listing shows its new expiry date and the View button at once.
+* Fix      - A listing whose time ran out while it was deactivated comes back as expired, so its owner renews it. Its paid period no longer starts again.
 * Fix      - Credit settings that do not apply are hidden when the page opens.
 * Security - Uploaded import files are better protected on the server.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.

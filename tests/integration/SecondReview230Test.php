@@ -57,6 +57,24 @@ class SecondReview230Test extends WP_UnitTestCase {
 		$this->assertSame( home_url( '/' ), ( new Term_Archives() )->keep_term_url( home_url( '/' ) ), 'Any other address of the front page still redirects.' );
 	}
 
+	public function test_a_listing_that_ran_out_while_off_comes_back_expired() {
+		$owner = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		$id    = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'listora_deactivated', 'post_author' => $owner ) );
+		add_filter( 'wb_listora_expiration_enabled', '__return_true' );
+		wp_set_current_user( $owner );
+		update_post_meta( $id, '_listora_expiration_date', '2020-01-01 00:00:00' );
+		$answer = rest_do_request( new \WP_REST_Request( 'POST', "/listora/v1/listings/$id/reactivate" ) );
+		$this->assertSame( 409, $answer->get_status() );
+		$this->assertSame( 'listora_expired', get_post_status( $id ) );
+		$this->assertSame( '2020-01-01 00:00:00', get_post_meta( $id, '_listora_expiration_date', true ), 'No new period.' );
+
+		$ahead = gmdate( 'Y-m-d H:i:s', time() + WEEK_IN_SECONDS );
+		$id    = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'listora_deactivated', 'post_author' => $owner ) );
+		update_post_meta( $id, '_listora_expiration_date', $ahead );
+		$this->assertSame( 200, rest_do_request( new \WP_REST_Request( 'POST', "/listora/v1/listings/$id/reactivate" ) )->get_status() );
+		$this->assertSame( array( 'publish', $ahead ), array( get_post_status( $id ), get_post_meta( $id, '_listora_expiration_date', true ) ) );
+	}
+
 	public function test_seo_plugins_get_the_category_title() {
 		$this->on_the_category_page();
 		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'rank_math/frontend/title' ) as $hook ) {

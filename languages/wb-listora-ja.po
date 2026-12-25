@@ -16678,6 +16678,10 @@ msgstr ""
 "再度有効にできるのは無効化されたリスティングのみです。期限切れのリスティング"
 "は、代わりに更新をご利用ください。"
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "このリスティングは無効化されている間に期限が切れました。再び掲載するには更新してください。"
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "リスティングを再度有効にしました。"

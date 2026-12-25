@@ -17047,6 +17047,10 @@ msgstr ""
 "Reaktywować można tylko dezaktywowane ogłoszenia. W przypadku wygasłych "
 "ogłoszeń użyj opcji Odnów."
 
+#: includes/rest/class-listings-controller.php
+msgid "This listing expired while it was deactivated. Renew it to list it again."
+msgstr "To ogłoszenie wygasło, gdy było dezaktywowane. Odnów je, aby opublikować je ponownie."
+
 #: includes/rest/class-listings-controller.php:1560
 msgid "Listing reactivated successfully."
 msgstr "Ogłoszenie zostało pomyślnie reaktywowane."
