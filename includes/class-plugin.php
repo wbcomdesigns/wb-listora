@@ -365,6 +365,8 @@ final class Plugin {
 		( new Core\Theme_Defenses() )->register();
 		( new Core\Term_Archives() )->register();
 
+		add_filter( 'pre_get_avatar_data', array( Core\Demo_Content::class, 'picture' ), 10, 2 );
+
 		// Members only see their own uploads in the media picker; this is the
 		// server-side guard, the picker scoping in view.js is UX only.
 		add_filter( 'ajax_query_attachments_args', array( $this, 'restrict_media_to_own_uploads' ) );

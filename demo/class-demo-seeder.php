@@ -274,7 +274,9 @@ class Demo_Seeder {
 			return false;
 		}
 
-		$author_id = isset( $data['author_id'] ) ? (int) $data['author_id'] : ( get_current_user_id() ?: 1 );
+		// Listings belong to the people of the demo, never to the owner who loads it.
+		$owners    = isset( $data['author_id'] ) ? array( (int) $data['author_id'] ) : array_values( self::ensure_test_users() );
+		$author_id = $owners ? $owners[ crc32( $pack_title ) % count( $owners ) ] : ( get_current_user_id() ?: 1 );
 
 		$post_id = wp_insert_post(
 			array(
@@ -363,6 +365,18 @@ class Demo_Seeder {
 	}
 
 	/**
+	 * A UTC moment between the day a listing was published and now: nothing about a listing is older than it.
+	 *
+	 * @param int $listing_id Listing post ID.
+	 * @return string
+	 */
+	private static function date_after_listing( int $listing_id ): string {
+		$listed_at = (int) strtotime( (string) get_post_field( 'post_date_gmt', $listing_id ) . ' UTC' );
+		$listed_at = $listed_at > 0 ? min( $listed_at, time() ) : time() - 90 * DAY_IN_SECONDS;
+		return gmdate( 'Y-m-d H:i:s', wp_rand( $listed_at, time() ) );
+	}
+
+	/**
 	 * Seed a review for a listing.
 	 *
 	 * @param int    $listing_id Listing post ID.
@@ -380,10 +394,6 @@ class Demo_Seeder {
 			return false;
 		}
 
-		// A review is never older than its listing (listings are backdated up to 60 days).
-		$listed_at = (int) strtotime( (string) get_post_field( 'post_date_gmt', $listing_id ) . ' UTC' );
-		$listed_at = $listed_at > 0 ? min( $listed_at, time() ) : time() - 90 * DAY_IN_SECONDS;
-
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$wpdb->insert(
 			"{$prefix}reviews", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix
@@ -395,7 +405,7 @@ class Demo_Seeder {
 				'content'        => $content,
 				'status'         => 'approved',
 				'helpful_count'  => wp_rand( 0, 15 ),
-				'created_at'     => gmdate( 'Y-m-d H:i:s', wp_rand( $listed_at, time() ) ),
+				'created_at'     => self::date_after_listing( (int) $listing_id ),
 				'updated_at'     => current_time( 'mysql', true ),
 			)
 		);
@@ -927,6 +937,9 @@ class Demo_Seeder {
 			return false;
 		}
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$wpdb->update( $table, array( 'created_at' => self::date_after_listing( (int) $listing_id ) ), array( 'id' => (int) $service_id ), array( '%s' ), array( '%d' ) );
+
 		return (int) $service_id;
 	}
 
@@ -962,7 +975,7 @@ class Demo_Seeder {
 			return (int) $existing;
 		}
 
-		$now = current_time( 'mysql', true );
+		$now = self::date_after_listing( (int) $listing_id );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$inserted = $wpdb->insert(
@@ -1020,7 +1033,7 @@ class Demo_Seeder {
 				'user_id'    => (int) $user_id,
 				'listing_id' => (int) $listing_id,
 				'collection' => 'default',
-				'created_at' => current_time( 'mysql', true ),
+				'created_at' => self::date_after_listing( (int) $listing_id ),
 			),
 			array( '%d', '%d', '%s', '%s' )
 		);
@@ -1086,13 +1099,13 @@ class Demo_Seeder {
 			array(
 				'login'   => 'tom.okafor',
 				'role'    => 'subscriber',
-				'display' => 'Tom Okafor',
+				'display' => 'Tom Becker',
 				'email'   => 'tom.okafor@listora.test',
 			),
 			array(
 				'login'   => 'hana.sato',
 				'role'    => 'subscriber',
-				'display' => 'Hana Sato',
+				'display' => 'Hana Weber',
 				'email'   => 'hana.sato@listora.test',
 			),
 			array(

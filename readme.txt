@@ -112,6 +112,7 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Fix      - Changes to a listing that is already live or in review are saved only with Update Listing. Before, the form saved them by itself after 30 seconds.
 * Fix      - A listing whose time ran out while it was deactivated comes back as expired, so its owner renews it. Its paid period no longer starts again.
 * Fix      - Credit settings that do not apply are hidden when the page opens.
+* Fix      - Demo listings belong to demo members who have a picture, and their claims, saves and services carry believable dates.
 * Security - Uploaded import files are better protected on the server.
 * Security - While the directory is closed, the page-head API of Yoast and Rank Math is closed to guests too. Update soon if yours is closed and you use either plugin.
 * Dev      - New REST route GET /manage/migrations/{run_id} and ability get-migration: how far a migration is.

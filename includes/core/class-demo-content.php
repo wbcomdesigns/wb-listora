@@ -241,6 +241,35 @@ class Demo_Content {
 	}
 
 	/**
+	 * The bundled portrait of a demo member, named after the first part of their made-up address.
+	 *
+	 * Hooked to `pre_get_avatar_data`; a picture somebody already gave stays.
+	 *
+	 * @param array $args        Avatar arguments.
+	 * @param mixed $id_or_email User id, address, WP_User, WP_Post or WP_Comment.
+	 * @return array
+	 */
+	public static function picture( $args, $id_or_email ) {
+		if ( ! empty( $args['url'] ) ) {
+			return $args;
+		}
+		if ( $id_or_email instanceof \WP_Comment ) {
+			$id_or_email = $id_or_email->user_id ? $id_or_email->user_id : $id_or_email->comment_author_email;
+		} elseif ( $id_or_email instanceof \WP_Post ) {
+			$id_or_email = $id_or_email->post_author;
+		}
+		if ( is_numeric( $id_or_email ) ) {
+			$id_or_email = get_userdata( (int) $id_or_email );
+		}
+		$email = $id_or_email instanceof \WP_User ? $id_or_email->user_email : ( is_string( $id_or_email ) ? $id_or_email : '' );
+		if ( preg_match( '/^([a-z0-9.]+)@listora\.test$/D', $email, $m ) && is_readable( WB_LISTORA_PLUGIN_DIR . 'assets/images/demo-people/' . $m[1] . '.webp' ) ) {
+			$args['url']          = WB_LISTORA_PLUGIN_URL . 'assets/images/demo-people/' . $m[1] . '.webp';
+			$args['found_avatar'] = true;
+		}
+		return $args;
+	}
+
+	/**
 	 * A 400 answer.
 	 *
 	 * @param string $message Why.
