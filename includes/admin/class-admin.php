@@ -21,6 +21,7 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_location_help' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'search_block_preview' ) );
 		// Menu hubs: related screens share one menu item and a tab row.
 		Admin_Hubs::init();
 		List_Screen_Header::init();
@@ -154,11 +155,29 @@ class Admin {
 		wp_enqueue_script(
 			'listora-listing-type-required',
 			WB_LISTORA_PLUGIN_URL . 'assets/js/admin/listing-type-required.js',
-			array( 'wp-data', 'wp-editor', 'wp-notices', 'wp-dom-ready', 'wp-i18n' ),
+			array( 'wp-api-fetch', 'wp-data', 'wp-editor', 'wp-notices', 'wp-dom-ready', 'wp-i18n' ),
 			WB_LISTORA_VERSION,
 			true
 		);
 		wp_set_script_translations( 'listora-listing-type-required', 'wb-listora' );
+		wp_add_inline_script( 'listora-listing-type-required', 'window.wbListoraIncomplete = ' . wp_json_encode( Listing_Fields_Metabox::incomplete_text( get_post() ) ) . ';', 'before' );
+	}
+
+	/**
+	 * Give the Listing Search block's preview the types and the words the page will show.
+	 *
+	 * @return void
+	 */
+	public function search_block_preview() {
+		$types = array();
+		foreach ( wb_listora_types_with_listings() as $type ) {
+			$types[] = $type->get_name();
+		}
+		$data = array(
+			'types'       => $types,
+			'placeholder' => __( 'Search listings...', 'wb-listora' ),
+		);
+		wp_add_inline_script( 'listora-listing-search-editor-script', 'window.wbListoraSearchPreview = ' . wp_json_encode( $data ) . ';', 'before' );
 	}
 
 	/**
@@ -1741,9 +1760,10 @@ class Admin {
 
 		$this->render_review_notice();
 
-		$rows = array();
+		$rows   = array();
+		$photos = \WBListora\Core\Reviews_Model::photos( $reviews );
 		foreach ( $reviews as $rev ) {
-			$rows[] = $this->review_row( $rev, isset( $reported[ (int) $rev['id'] ] ), $base_url );
+			$rows[] = $this->review_row( $rev, isset( $reported[ (int) $rev['id'] ] ), $base_url, $photos[ (int) $rev['id'] ] ?? array() );
 		}
 
 		$labels = array(
@@ -1875,9 +1895,10 @@ class Admin {
 	 * @param array<mixed>  $rev      Review row.
 	 * @param bool   $reported Whether visitors reported it.
 	 * @param string $base_url Screen URL.
+	 * @param array<int, array<string, mixed>> $photos Its photos.
 	 * @return array<mixed> Admin_Table row.
 	 */
-	private function review_row( array $rev, $reported, $base_url ) {
+	private function review_row( array $rev, $reported, $base_url, array $photos = array() ) {
 		$id      = (int) $rev['id'];
 		$title   = $rev['listing_title'] ? (string) $rev['listing_title'] : '#' . $rev['listing_id'];
 		$user_id = (int) $rev['user_id'];
@@ -1906,6 +1927,10 @@ class Admin {
 		$review    = '' !== trim( (string) $rev['title'] ) ? '<span class="listora-row-title">' . esc_html( (string) $rev['title'] ) . '</span><br>' : '';
 		$review   .= '<span class="listora-clamp">' . esc_html( wp_trim_words( (string) $rev['content'], 18 ) ) . '</span>';
 		$tags      = '';
+		if ( $photos ) {
+			/* translators: %s: number of photos. */
+			$tags .= '<span class="listora-badge listora-badge--muted">' . esc_html( sprintf( _n( '%s photo', '%s photos', count( $photos ), 'wb-listora' ), number_format_i18n( count( $photos ) ) ) ) . '</span> ';
+		}
 		if ( $has_reply ) {
 			$tags .= '<span class="listora-badge listora-badge--muted">' . esc_html__( 'Owner replied', 'wb-listora' ) . '</span> ';
 		}
@@ -1961,7 +1986,7 @@ class Admin {
 				'date'    => esc_html( wb_listora_date_label( (string) $rev['created_at'], '' ) ),
 			),
 			'actions' => $actions,
-			'detail'  => $this->review_detail( $rev, $stars, $reported ),
+			'detail'  => $this->review_detail( $rev, $stars, $reported, $photos ),
 		);
 	}
 
@@ -1972,9 +1997,10 @@ class Admin {
 	 * @param array<mixed>  $rev      Review row.
 	 * @param string $stars    Rendered stars.
 	 * @param bool   $reported Whether visitors reported it.
+	 * @param array<int, array<string, mixed>> $photos Its photos.
 	 * @return string Escaped HTML.
 	 */
-	private function review_detail( array $rev, $stars, $reported ) {
+	private function review_detail( array $rev, $stars, $reported, array $photos ) {
 		$user  = (int) $rev['user_id'] ? get_userdata( (int) $rev['user_id'] ) : false;
 		$html  = '<p>' . $stars . ' &middot; ';
 		$html .= $user ? esc_html( $user->display_name ) . ' &middot; <a href="mailto:' . esc_attr( $user->user_email ) . '">' . esc_html( $user->user_email ) . '</a>' : esc_html( (int) $rev['user_id'] ? __( 'Deleted user', 'wb-listora' ) : __( 'Guest', 'wb-listora' ) );
@@ -1983,6 +2009,16 @@ class Admin {
 			$html .= '<h3>' . esc_html( (string) $rev['title'] ) . '</h3>';
 		}
 		$html .= wp_kses_post( wpautop( esc_html( (string) $rev['content'] ) ) );
+
+		if ( $photos ) {
+			$html .= '<h3>' . esc_html__( 'Photos', 'wb-listora' ) . '</h3><div class="listora-review-photo-row">';
+			foreach ( $photos as $i => $photo ) {
+				/* translators: 1: photo number, 2: number of photos. */
+				$name  = '' !== trim( (string) $photo['alt'] ) ? (string) $photo['alt'] : sprintf( __( 'Photo %1$s of %2$s', 'wb-listora' ), number_format_i18n( $i + 1 ), number_format_i18n( count( $photos ) ) );
+				$html .= '<a href="' . esc_url( $photo['large'] ? $photo['large'] : $photo['small'] ) . '" target="_blank" rel="noopener"><img src="' . esc_url( $photo['small'] ) . '" alt="' . esc_attr( $name ) . '" width="96" height="96" loading="lazy" /></a>';
+			}
+			$html .= '</div>';
+		}
 
 		ob_start();
 		wb_listora_render_review_criteria( $rev );

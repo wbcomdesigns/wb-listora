@@ -226,8 +226,9 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					// Expiration as muted text — secondary information, no pill needed
 					// unless expiring soon (which gets its own warning pill below).
 					?>
-					<?php if ( $listora_exp_ts > 0 && 'publish' === $listing->post_status && ! $listora_is_expiring ) : ?>
-					<span class="listora-dashboard__listing-expires">
+					<?php if ( $listora_can_renew || ( $listora_exp_ts > 0 && 'publish' === $listing->post_status ) ) : ?>
+						<?php // Hidden while the listing is expired or about to be: renewing shows it with the new date. ?>
+					<span class="listora-dashboard__listing-expires"<?php echo $listora_exp_ts > 0 && 'publish' === $listing->post_status && ! $listora_is_expiring ? '' : ' hidden'; ?>>
 						<?php
 						printf(
 							/* translators: %s: expiration date */
@@ -499,8 +500,8 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 				// stays, so owners can fix a deactivated listing before reactivating.
 				$listora_listing_is_viewable = in_array( $listing->post_status, array( 'publish' ), true );
 				?>
-				<?php if ( $listora_listing_is_viewable ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action">
+				<?php if ( $listora_listing_is_viewable || $listora_can_renew ) : ?>
+				<a href="<?php echo esc_url( get_permalink( $listing->ID ) ); ?>" class="listora-btn listora-btn--ghost listora-btn--sm listora-dashboard__row-action" data-listora-view-link<?php echo $listora_listing_is_viewable ? '' : ' hidden'; ?>>
 					<?php echo \WBListora\Core\Lucide_Icons::render( 'eye', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 					<?php esc_html_e( 'View', 'wb-listora' ); ?>
 				</a>

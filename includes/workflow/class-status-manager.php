@@ -63,7 +63,7 @@ class Status_Manager {
 			),
 			'listora_deactivated'  => array(
 				'label'       => _x( 'Deactivated', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft' ),
+				'transitions' => array( 'publish', 'draft', 'listora_expired' ),
 				'register'    => array(
 					'public'                    => false,
 					// The owner and editors can open it (to see why and fix it); visitors get a 404.
@@ -138,6 +138,7 @@ class Status_Manager {
 	 */
 	public function __construct() {
 		add_action( 'transition_post_status', array( $this, 'on_transition' ), 10, 3 );
+		add_filter( 'posts_where', array( $this, 'keep_expired_out_of_lists' ), 10, 2 );
 
 		// Re-run expiration write after the submission action chain so Pro plugins
 		// that attach `_listora_plan_id` on `wb_listora_listing_submitted` get a
@@ -146,6 +147,11 @@ class Status_Manager {
 		// any Pro listener attaches the plan ID — so without this catch-up call
 		// auto-published listings never get a plan-derived expiry.
 		add_action( 'wb_listora_listing_submitted', array( $this, 'on_after_submission' ), 20, 1 );
+
+		// An event ends when its dates say so, whichever screen, route or import changed them.
+		foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) as $listora_hook ) {
+			add_action( $listora_hook, array( $this, 'on_date_saved' ), 10, 3 );
+		}
 
 		// Every entry point follows the transition map, not only change_status():
 		// Quick Edit, Bulk Edit, the classic editor and WP-CLI save through
@@ -255,11 +261,89 @@ class Status_Manager {
 		$new = (string) ( $data['post_status'] ?? $old );
 		if ( ! self::transition_allowed( $old, $new, $post_id ) ) {
 			$data['post_status'] = $old;
-			if ( get_current_user_id() ) {
-				set_transient( 'wb_listora_refused_move_' . get_current_user_id(), array( $old, $new ), MINUTE_IN_SECONDS );
+			self::remember_refusal( self::refused_move_message( $old, $new ) );
+			return $data;
+		}
+
+		// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
+		if ( 'listora_deactivated' === $old && 'publish' === $new && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			$expiry = self::expiry_timestamp( $post_id );
+			if ( $expiry > 0 && $expiry <= time() ) {
+				$data['post_status'] = 'listora_expired';
+				return $data;
 			}
 		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only which wp-admin screen is saving; core checked its nonce.
+		$action = is_admin() ? sanitize_key( wp_unslash( $_REQUEST['action'] ?? '' ) ) : '';
+		$bulk   = is_admin() && isset( $_REQUEST['bulk_edit'] );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( ! $bulk && ! in_array( $action, array( 'editpost', 'inline-save' ), true ) ) {
+			return $data;
+		}
+		$categories = $postarr['tax_input']['listora_listing_cat'] ?? null;
+		$message    = self::incomplete_refusal( $post_id, $old, $new, null === $categories ? null : (array) $categories );
+		if ( '' === $message ) {
+			return $data;
+		}
+		if ( 'inline-save' === $action ) {
+			wp_die( esc_html( $message ) ); // Quick Edit shows it in the row and keeps what was typed.
+		}
+		$data['post_status'] = 'auto-draft' === $old ? 'draft' : $old;
+		if ( $bulk ) {
+			self::remember_refusal( $data['post_title'] . ': ' . $message );
+		}
 		return $data;
+	}
+
+	/**
+	 * Why a listing that is not live yet cannot be published: a field its type requires is empty. A listing
+	 * that was live already may stay live or come back, so an older one can still be edited.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int                  $post_id    Listing ID.
+	 * @param string               $old_status Current status.
+	 * @param string               $new_status Requested status.
+	 * @param int[]|null           $categories Categories this save sets, or null for the stored ones.
+	 * @param array<string, mixed> $values     Field values this save sets, by field key.
+	 * @return string '' when it may be published.
+	 */
+	private static function incomplete_refusal( $post_id, $old_status, $new_status, ?array $categories = null, array $values = array() ): string {
+		if ( ! in_array( $new_status, array( 'publish', 'future' ), true ) || ! in_array( $old_status, array( 'auto-draft', 'draft', 'pending' ), true ) ) {
+			return '';
+		}
+		return self::incomplete_message( (int) $post_id, $categories, $values );
+	}
+
+	/**
+	 * What a listing still needs before it can be published, or ''.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int                  $post_id    Listing ID.
+	 * @param int[]|null           $categories Categories this save sets, or null for the stored ones.
+	 * @param array<string, mixed> $values     Field values this save sets, by field key.
+	 * @return string
+	 */
+	public static function incomplete_message( int $post_id, ?array $categories = null, array $values = array() ): string {
+		$type    = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( $post_id );
+		$missing = $type ? wb_listora_missing_required_labels( $post_id, $type, $categories, $values ) : array( __( 'Listing Type', 'wb-listora' ) );
+		/* translators: %s: comma-separated field names. */
+		return $missing ? sprintf( __( 'To publish this listing, fill in: %s.', 'wb-listora' ), implode( ', ', $missing ) ) : '';
+	}
+
+	/**
+	 * Keep a refusal for the next admin page. Bulk Edit can refuse several.
+	 *
+	 * @param string $message Message.
+	 * @return void
+	 */
+	private static function remember_refusal( string $message ): void {
+		if ( get_current_user_id() ) {
+			$key = 'wb_listora_refused_move_' . get_current_user_id();
+			set_transient( $key, array_merge( (array) ( get_transient( $key ) ?: array() ), array( $message ) ), MINUTE_IN_SECONDS );
+		}
 	}
 
 	/**
@@ -277,7 +361,13 @@ class Status_Manager {
 		}
 		$old = (string) get_post_status( (int) $prepared->ID );
 		if ( self::transition_allowed( $old, (string) $prepared->post_status, (int) $prepared->ID ) ) {
-			return $prepared;
+			$values = array();
+			foreach ( (array) ( $request['meta'] ?? array() ) as $key => $value ) {
+				$values[ preg_replace( '/^' . WB_LISTORA_META_PREFIX . '/', '', (string) $key ) ] = $value;
+			}
+			$categories = $request['listing-categories'];
+			$message    = self::incomplete_refusal( (int) $prepared->ID, $old, (string) $prepared->post_status, is_array( $categories ) ? $categories : null, $values );
+			return '' === $message ? $prepared : new \WP_Error( 'listora_incomplete', $message, array( 'status' => 400 ) );
 		}
 		return new \WP_Error(
 			'listora_invalid_transition',
@@ -294,13 +384,13 @@ class Status_Manager {
 	 * @return void
 	 */
 	public function render_refused_move_notice() {
-		$key  = 'wb_listora_refused_move_' . get_current_user_id();
-		$move = get_transient( $key );
-		if ( ! is_array( $move ) ) {
+		$key      = 'wb_listora_refused_move_' . get_current_user_id();
+		$messages = get_transient( $key );
+		if ( ! is_array( $messages ) ) {
 			return;
 		}
 		delete_transient( $key );
-		echo '<div class="notice notice-warning is-dismissible listora-notice"><p>' . esc_html( self::refused_move_message( $move[0], $move[1] ) ) . '</p></div>';
+		echo '<div class="notice notice-warning is-dismissible listora-notice"><p>' . implode( '<br>', array_map( 'esc_html', $messages ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each line escaped.
 	}
 
 	/**
@@ -336,6 +426,61 @@ class Status_Manager {
 			return;
 		}
 		self::set_expiration( $post_id );
+	}
+
+	/**
+	 * Work out the expiry again when one of the dates it comes from changes.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int|int[] $meta_id  Meta row(s).
+	 * @param int       $post_id  Listing ID.
+	 * @param string    $meta_key Meta key.
+	 * @return void
+	 */
+	public function on_date_saved( $meta_id, $post_id, $meta_key ): void {
+		$dates = array( 'start_date', 'end_date', 'deadline', 'recurrence_type', 'recurrence_end' );
+		$key   = 0 === strpos( (string) $meta_key, WB_LISTORA_META_PREFIX ) ? substr( (string) $meta_key, strlen( WB_LISTORA_META_PREFIX ) ) : '';
+		if ( ! in_array( $key, $dates, true ) || 'listora_listing' !== get_post_type( $post_id ) ) {
+			return;
+		}
+		// A listing that never went live gets its expiry when it is published.
+		if ( 'publish' !== get_post_status( $post_id ) && ! get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
+			return;
+		}
+		// A plan's period runs from the day it was bought: editing a date must not start it again.
+		$plan_id = (int) get_post_meta( $post_id, '_listora_plan_id', true );
+		if ( $plan_id > 0 && ( (int) get_post_meta( $plan_id, '_listora_plan_duration_days', true ) > 0 || (int) get_post_meta( $post_id, '_listora_plan_trial_days', true ) > 0 ) ) {
+			return;
+		}
+		$type = \WBListora\Core\Listing_Type_Registry::instance()->get_for_post( (int) $post_id );
+		if ( ! $type || ! $type->has_end_date_field() || self::apply_end_date_expiry( (int) $post_id ) || 'start_date' === $key ) {
+			return;
+		}
+		// Its end is gone, so the old date no longer means anything.
+		delete_post_meta( $post_id, '_listora_expiration_date' );
+		self::clear_expiry_reminders( (int) $post_id );
+		self::set_expiration( (int) $post_id );
+	}
+
+	/**
+	 * Leave expired listings out of the site search and the archives.
+	 *
+	 * The status is public so an expired listing's own page still opens, and WordPress puts every public
+	 * status in a query that names none; it does not read exclude_from_search there.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string    $where SQL.
+	 * @param \WP_Query $query Query.
+	 * @return string
+	 */
+	public function keep_expired_out_of_lists( $where, $query ) {
+		if ( is_admin() || $query->is_singular() || ! empty( $query->get( 'post_status' ) ) || ! ( $query->is_search() || $query->is_main_query() ) ) {
+			return $where;
+		}
+		global $wpdb;
+		return $where . " AND {$wpdb->posts}.post_status <> 'listora_expired'";
 	}
 
 	/**
@@ -510,6 +655,7 @@ class Status_Manager {
 
 	/**
 	 * Expire a listing 24 hours after its end date (events) or deadline (jobs).
+	 * A repeating event ends with its last repeat, not with its first date.
 	 *
 	 * Reads the dates straight from meta, so it also works before taxonomies
 	 * are registered (upgrade steps run at init priority 0).
@@ -524,6 +670,9 @@ class Status_Manager {
 		if ( ! $end_date ) {
 			$end_date = \WBListora\Core\Meta_Handler::get_value( $post_id, 'deadline' );
 		}
+		if ( self::repeats( $post_id ) ) {
+			$end_date = self::last_repeat_end( $post_id, (string) $end_date );
+		}
 		$end_ts = $end_date ? self::local_datetime_to_timestamp( $end_date ) : 0;
 		if ( $end_ts <= 0 ) {
 			return false;
@@ -531,9 +680,61 @@ class Status_Manager {
 		$expiry = gmdate( 'Y-m-d H:i:s', $end_ts + DAY_IN_SECONDS ); // 24h after it ends.
 		/** Documented in this class docblock. */
 		$expiry = (string) apply_filters( 'wb_listora_listing_expiration_date', $expiry, $post_id, array( 'context' => 'status_manager' ) );
-		update_post_meta( $post_id, '_listora_expiration_date', $expiry );
-		self::clear_expiry_reminders( $post_id );
+		// The same date again must not send the reminders again.
+		if ( update_post_meta( $post_id, '_listora_expiration_date', $expiry ) ) {
+			self::clear_expiry_reminders( $post_id );
+		}
 		return true;
+	}
+
+	/**
+	 * Whether an event listing repeats.
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return bool
+	 */
+	private static function repeats( $post_id ): bool {
+		return in_array( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'recurrence_type', '' ), array( 'daily', 'weekly', 'monthly' ), true );
+	}
+
+	/**
+	 * When the last repeat ends: the Repeat Until day, at the end time of the first date and as many days
+	 * later as one date lasts.
+	 *
+	 * @param int    $post_id  Listing ID.
+	 * @param string $end_date End of the first date, or ''.
+	 * @return string Site-local date or datetime; '' when it repeats without an end.
+	 */
+	private static function last_repeat_end( $post_id, string $end_date ): string {
+		$until = substr( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'recurrence_end', '' ), 0, 10 );
+		$start = substr( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'start_date', '' ), 0, 10 );
+		if ( '' === $until || '' === $end_date || '' === $start ) {
+			return $until;
+		}
+		$days = max( 0, (int) round( ( self::local_datetime_to_timestamp( substr( $end_date, 0, 10 ) ) - self::local_datetime_to_timestamp( $start ) ) / DAY_IN_SECONDS ) );
+		$last = self::local_datetime_to_timestamp( $until . ' +' . $days . ' days' );
+		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until;
+	}
+
+	/**
+	 * Correct a repeating event that was set to expire after its first date. Any other expiry (a plan, a
+	 * renewal) is left alone.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function correct_repeat_expiry( int $post_id ): void {
+		$end_ts = self::local_datetime_to_timestamp( (string) \WBListora\Core\Meta_Handler::get_value( $post_id, 'end_date', '' ) );
+		$stored = (string) get_post_meta( $post_id, '_listora_expiration_date', true );
+		if ( $end_ts <= 0 || ! self::repeats( $post_id ) || gmdate( 'Y-m-d H:i:s', $end_ts + DAY_IN_SECONDS ) !== $stored ) {
+			return;
+		}
+		if ( ! self::apply_end_date_expiry( $post_id ) ) {
+			delete_post_meta( $post_id, '_listora_expiration_date' );
+			self::clear_expiry_reminders( $post_id );
+		}
 	}
 
 	/**
@@ -595,6 +796,11 @@ class Status_Manager {
 		$from = (string) get_post_status( $post_id );
 		if ( ! self::transition_allowed( $from, $to, (int) $post_id ) ) {
 			return new \WP_Error( 'listora_invalid_transition', self::refused_move_message( $from, $to ), array( 'status' => 409 ) );
+		}
+		// A pending one was checked when its owner sent it; Approve also takes drafts.
+		$incomplete = 'draft' === $from ? self::incomplete_refusal( $post_id, $from, $to ) : '';
+		if ( '' !== $incomplete ) {
+			return new \WP_Error( 'listora_incomplete', $incomplete, array( 'status' => 400 ) );
 		}
 
 		$res = wp_update_post(

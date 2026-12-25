@@ -1665,7 +1665,7 @@
       "args_signature": [
         "WP_Post|int $post->post_content"
       ],
-      "where": "includes/class-plugin.php:1367",
+      "where": "includes/class-plugin.php:1385",
       "purpose": "Hook for extension",
       "consumed_by": [
         {
@@ -1774,7 +1774,7 @@
       "args_signature": [
         "bool $enabled"
       ],
-      "where": "includes/admin/class-listing-fields-metabox.php:256",
+      "where": "includes/admin/class-listing-fields-metabox.php:302",
       "purpose": "Whether the listing editor shows the Features taxonomy as a checkbox grid (default true) or core's token panel.",
       "since": "1.8.0",
       "consumed_by": []
@@ -2300,7 +2300,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1554",
+      "where": "includes/rest/class-listings-controller.php:1562",
       "purpose": "Fires after a listing is reactivated via REST. Lets Pro re-run validations or reseed expiry/featured state.",
       "consumed_by": []
     },
@@ -2611,7 +2611,7 @@
       "name": "wb_listora_allow_status_transition",
       "type": "filter",
       "args_count": 4,
-      "where": "includes/workflow/class-status-manager.php:237",
+      "where": "includes/workflow/class-status-manager.php:243",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -3179,7 +3179,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2100",
+      "where": "includes/rest/class-listings-controller.php:2108",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -3636,7 +3636,7 @@
       "args_signature": [
         "array $types"
       ],
-      "where": "includes/helpers.php:680",
+      "where": "includes/helpers.php:714",
       "purpose": "Label and sign per credit ledger entry type (member history, Pro Transactions)",
       "consumed_by": [],
       "since": "1.9.0"
@@ -3744,7 +3744,7 @@
         "array $items",
         "int $limit"
       ],
-      "where": "includes/admin/class-admin.php:1354",
+      "where": "includes/admin/class-admin.php:1373",
       "purpose": "Items in the admin dashboard Recent activity feed",
       "consumed_by": [
         {
@@ -3761,7 +3761,7 @@
       "args_signature": [
         "array $queues"
       ],
-      "where": "includes/admin/class-admin.php:1264",
+      "where": "includes/admin/class-admin.php:1283",
       "purpose": "Queues listed under Needs attention on the admin dashboard",
       "consumed_by": [
         {
@@ -3887,7 +3887,7 @@
       "args_signature": [
         "array $cards"
       ],
-      "where": "includes/admin/class-admin.php:1490",
+      "where": "includes/admin/class-admin.php:1509",
       "purpose": "Cards in the admin dashboard Last 30 days row",
       "consumed_by": [
         {
@@ -4337,7 +4337,7 @@
       "args_signature": [
         "array<string,string> $labels"
       ],
-      "where": "includes/helpers.php:1090",
+      "where": "includes/helpers.php:1124",
       "purpose": "Readable label per event or action key (Email, Audit and Webhooks screens)",
       "consumed_by": [
         {
@@ -4366,7 +4366,7 @@
         "mixed($message) $message",
         "mixed"
       ],
-      "where": "includes/class-plugin.php:1323",
+      "where": "includes/class-plugin.php:1341",
       "purpose": "Listing expiration handling",
       "consumed_by": []
     },
@@ -4685,7 +4685,7 @@
       "name": "wb_listora_late_print_script_modules",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/class-plugin.php:1006",
+      "where": "includes/class-plugin.php:1011",
       "purpose": "Opt out of the late script-module print workaround.",
       "consumed_by": []
     },
@@ -4725,7 +4725,7 @@
       "args_signature": [
         "mixed $list_pages"
       ],
-      "where": "includes/admin/class-admin.php:270",
+      "where": "includes/admin/class-admin.php:294",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4888,7 +4888,7 @@
         "string $name",
         "int $post_id"
       ],
-      "where": "includes/helpers.php:549",
+      "where": "includes/helpers.php:583",
       "purpose": "Public owner name shown for a listing ('' hides it).",
       "since": "1.8.0",
       "consumed_by": []
@@ -4902,7 +4902,7 @@
         "int $post_id",
         "int $author"
       ],
-      "where": "includes/helpers.php:584",
+      "where": "includes/helpers.php:618",
       "purpose": "URL the public owner name links to (author archive by default, '' for no link).",
       "since": "1.8.0",
       "consumed_by": []
@@ -4960,7 +4960,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2207",
+      "where": "includes/rest/class-listings-controller.php:2215",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -5156,7 +5156,7 @@
         "string $slug",
         "string $current_slug"
       ],
-      "where": "includes/admin/class-listing-type-metabox.php:281",
+      "where": "includes/admin/class-listing-type-metabox.php:302",
       "purpose": "Fires after an admin reassigns a listing's type from the wp-admin edit screen (1.5.0). Extension point for consumers that cache or index per-type data. NOT required for search re-indexing: the metabox switches the term via wp_set_object_terms(), so Search_Indexer::on_terms_changed() (set_object_terms, priority 20) already re-indexes — verified empirically 2026-08-10, the index followed a business->restaurant switch and back. Nothing else in Free or Pro caches per-type data. Meta from the previous type is intentionally retained so a mistaken switch is reversible.",
       "consumed_by": []
     },
@@ -5203,7 +5203,7 @@
         "mixed $registry",
         "mixed $type"
       ],
-      "where": "includes/workflow/class-status-manager.php:395",
+      "where": "includes/workflow/class-status-manager.php:542",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5357,7 +5357,7 @@
       "args_signature": [
         "string[] $statuses"
       ],
-      "where": "includes/helpers.php:356",
+      "where": "includes/helpers.php:390",
       "purpose": "Post statuses a member sees on their own dashboard (web block and GET /dashboard/listings share this list).",
       "since": "1.8.0",
       "consumed_by": []
@@ -5585,7 +5585,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array[] $items)",
-      "where": "includes/admin/class-admin.php:1085",
+      "where": "includes/admin/class-admin.php:1104",
       "purpose": "Dashboard setup checklist. Returned items are shape-guarded, so a third-party entry missing a key cannot fatal the dashboard.",
       "consumed_by": [
         {
@@ -5882,7 +5882,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1931",
+      "where": "includes/rest/class-listings-controller.php:1939",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5895,7 +5895,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1938",
+      "where": "includes/rest/class-listings-controller.php:1946",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5994,7 +5994,7 @@
       "type": "action",
       "args_count": 0,
       "args_signature": [],
-      "where": "includes/class-plugin.php:877",
+      "where": "includes/class-plugin.php:882",
       "purpose": "REST API functionality",
       "consumed_by": [
         {
@@ -6530,7 +6530,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:279",
+      "where": "blocks/listing-search/render.php:265",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6571,7 +6571,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:259",
+      "where": "blocks/listing-search/render.php:245",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -7324,7 +7324,7 @@
       "args_signature": [
         "array $labels"
       ],
-      "where": "includes/helpers.php:895",
+      "where": "includes/helpers.php:929",
       "purpose": "Filters the credit gateway/adapter label map (gateway_id => translated label) used by the credit history and receipts; covers PayPal, WooCommerce, PMPro, MemberPress, WooCommerce Memberships and Subscriptions.",
       "consumed_by": []
     },
@@ -7337,7 +7337,7 @@
         "string $reason",
         "string $reference"
       ],
-      "where": "includes/helpers.php:953",
+      "where": "includes/helpers.php:987",
       "purpose": "Filters the translated line for a credit ledger reason this plugin does not recognize (for example one Pro adds); return an empty string to fall back to the row note.",
       "consumed_by": [
         {
@@ -7450,7 +7450,7 @@
       "args_signature": [
         "array $vars"
       ],
-      "where": "includes/class-assets.php:581",
+      "where": "includes/class-assets.php:587",
       "purpose": "Site values for --listora-* CSS variables, printed on :root (1.9.1)",
       "consumed_by": []
     },
@@ -7463,7 +7463,7 @@
         "WP_User $user",
         "int $post_id"
       ],
-      "where": "includes/helpers.php:535",
+      "where": "includes/helpers.php:569",
       "purpose": "Show first+last name when a member never chose a display name; default hides the Listed by row (1.9.1, card 10355779437)",
       "consumed_by": []
     },
@@ -7498,7 +7498,7 @@
       "args_signature": [
         "array $filters"
       ],
-      "where": "includes/core/class-term-archives.php:80",
+      "where": "includes/core/class-term-archives.php:98",
       "purpose": "Which listing taxonomies render the Directory on their term URL, and the URL filter each maps to; empty array leaves archives to the theme (1.9.1, card 10370410858)",
       "consumed_by": []
     },
@@ -7510,7 +7510,7 @@
         "string $intro",
         "WP_Term $term"
       ],
-      "where": "includes/core/class-term-archives.php:183",
+      "where": "includes/core/class-term-archives.php:281",
       "purpose": "Breadcrumb + description markup above the Directory on a term archive (1.9.1)",
       "consumed_by": []
     },
@@ -7521,7 +7521,7 @@
       "args_signature": [
         "string $name"
       ],
-      "where": "includes/helpers.php:1197",
+      "where": "includes/helpers.php:1231",
       "purpose": "Product name in admin notices; Pro White Label fills it (1.9.1, card 10360532091)",
       "consumed_by": [
         "wb-listora-pro"
@@ -7554,7 +7554,7 @@
       "args_signature": [
         "bool $enabled"
       ],
-      "where": "includes/helpers.php:1175",
+      "where": "includes/helpers.php:1209",
       "purpose": "Whether listings expire after their plan or type duration.",
       "consumed_by": [
         {
@@ -7952,7 +7952,7 @@
         "\\DateTimeZone $timezone",
         "int $user_id"
       ],
-      "where": "includes/helpers.php:401",
+      "where": "includes/helpers.php:434",
       "purpose": "The timezone Listora shows times in. Return a member's own timezone to show each member their local time.",
       "consumed_by": []
     },
@@ -8132,7 +8132,7 @@
         "string $name",
         "\\WP_User $user"
       ],
-      "where": "includes/helpers.php:493",
+      "where": "includes/helpers.php:526",
       "purpose": "Filter: the public name of a member.",
       "consumed_by": []
     },

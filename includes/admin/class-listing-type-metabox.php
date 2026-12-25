@@ -47,11 +47,12 @@ class Listing_Type_Metabox {
 		// Priority 5: registered before the field groups so it is listed first.
 		add_action( 'add_meta_boxes_listora_listing', array( __CLASS__, 'register_metabox' ), 5 );
 
-		// Priority 20 — AFTER Listing_Fields_Metabox::save_post() at 15.
+		// Priority 20 — AFTER Listing_Fields_Metabox::save_posted() at 15.
 		// The field inputs on screen belong to the type the listing had when
 		// the page rendered, so they must be saved against THAT type before
 		// the switch lands. Running earlier would have the field loop iterate
 		// the new type's groups against the old type's POST data.
+		add_action( 'admin_action_editpost', array( __CLASS__, 'save_posted' ), 20 );
 		add_action( 'save_post_listora_listing', array( __CLASS__, 'save_post' ), 20, 1 );
 		add_action( 'admin_notices', array( __CLASS__, 'type_required_notice' ) );
 	}
@@ -186,7 +187,27 @@ class Listing_Type_Metabox {
 	}
 
 	/**
-	 * Persist the selected type.
+	 * Save the type the edit form sent, before WordPress saves the listing: publishing is checked against it.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @return void
+	 */
+	public static function save_posted(): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified below.
+		$post_id = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : 0;
+		$nonce   = isset( $_POST[ self::NONCE_NAME ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ) : '';
+		if ( 'listora_listing' !== get_post_type( $post_id ) || ! isset( $_POST['wb_listora_listing_type'] )
+			|| ! wp_verify_nonce( $nonce, self::NONCE_ACTION )
+			|| ! current_user_can( 'edit_post', $post_id ) || ! current_user_can( self::CAP ) ) {
+			return;
+		}
+		self::assign_type( $post_id, sanitize_key( wp_unslash( $_POST['wb_listora_listing_type'] ) ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+	}
+
+	/**
+	 * Persist the selected type; a live listing left without one becomes a draft.
 	 *
 	 * @param int $post_id Post ID being saved.
 	 */

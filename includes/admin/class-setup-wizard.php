@@ -841,9 +841,20 @@ class Setup_Wizard {
 				}
 				?>
 			<li>
-				<span><?php echo esc_html( $type->get_name() ); ?></span>
+				<?php $type_page = get_page_by_path( $slug ); // The check create_pages() makes. ?>
+				<span>
+					<?php echo $type_page ? '<span class="listora-wizard-check" aria-hidden="true">✓</span>' : ''; ?>
+					<?php echo esc_html( $type->get_name() ); ?>
+				</span>
 				<code>/<?php echo esc_html( $slug ); ?></code>
-				<small style="margin-left:0.5rem;color:#64748b;"><?php esc_html_e( '(will be created when you continue)', 'wb-listora' ); ?></small>
+				<?php if ( $type_page ) : ?>
+					<span style="margin-inline-start:0.5rem;">
+						<a href="<?php echo esc_url( (string) get_edit_post_link( $type_page->ID ) ); ?>"><?php esc_html_e( 'Edit', 'wb-listora' ); ?></a>
+						&nbsp;·&nbsp;<a href="<?php echo esc_url( (string) get_permalink( $type_page->ID ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View', 'wb-listora' ); ?></a>
+					</span>
+				<?php else : ?>
+					<small style="margin-inline-start:0.5rem;color:#64748b;"><?php esc_html_e( '(will be created when you continue)', 'wb-listora' ); ?></small>
+				<?php endif; ?>
 			</li>
 			<?php endforeach; ?>
 		</ul>

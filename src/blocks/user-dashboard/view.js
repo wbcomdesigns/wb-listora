@@ -539,6 +539,14 @@ function initRenewalFlow() {
 						expiredPill.classList.add( 'listora-dashboard__status--publish' );
 						expiredPill.textContent = t( 'jsPublished', 'Published' );
 					}
+					// Printed hidden for a listing that can be renewed.
+					const expires = row.querySelector( '.listora-dashboard__listing-expires' );
+					if ( expires ) {
+						expires.hidden = ! res.new_expiry_human;
+						expires.textContent = tf( 'jsExpires', 'Expires %s', res.new_expiry_human );
+					}
+					const viewLink = row.querySelector( '[data-listora-view-link]' );
+					if ( viewLink ) viewLink.hidden = false;
 				}
 
 				closeModal();

@@ -1685,6 +1685,18 @@ a.listora-stat-card:focus-visible {
 .listora-reply-status.is-success  { color: var(--listora-success); }
 .listora-reply-status.is-progress { color: var(--listora-accent); }
 
+/* ─── Review photos in the moderation drawer ───────────────────────── */
+.listora-review-photo-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.listora-review-photo-row img {
+	display: block;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
 /* ─── Generic .is-hidden utility ──────────────────────────────────── */
 .listora-icon-picker .is-hidden,
 .listora-icon-picker__clear.is-hidden,

@@ -14,6 +14,39 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Active listing types with something published, for the search block and its editor preview. A chip for
+ * an empty type would lead to an empty page.
+ *
+ * @since 2.3.0
+ *
+ * @return array<string, \WBListora\Core\Listing_Type> Keyed by slug.
+ */
+function wb_listora_types_with_listings(): array {
+	$types     = \WBListora\Core\Listing_Type_Registry::instance()->get_active();
+	$populated = get_terms(
+		array(
+			'taxonomy'   => 'listora_listing_type',
+			'hide_empty' => true,
+			'fields'     => 'slugs',
+		)
+	);
+	return is_array( $populated ) ? array_intersect_key( $types, array_flip( $populated ) ) : $types;
+}
+
+/**
+ * Make Rank Math build its sitemaps again after a sitemap switch changed; it stores them until a post is
+ * saved. Yoast stores none.
+ *
+ * @since 2.3.0
+ */
+function wb_listora_refresh_seo_sitemaps(): void {
+	$watcher = array( '\RankMath\Sitemap\Cache_Watcher', 'clear' );
+	if ( is_callable( $watcher ) ) {
+		call_user_func( $watcher );
+	}
+}
+
 if ( ! function_exists( 'wb_listora_is_bot_request' ) ) {
 	/**
 	 * Whether the current request's User-Agent looks like a bot / crawler.

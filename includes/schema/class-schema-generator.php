@@ -306,7 +306,7 @@ class Schema_Generator {
 			// Reading WooCommerce's option meant a site set to JPY showed ¥ to
 			// visitors and told search engines USD — and it invented a currency
 			// on the many directories that have no WooCommerce at all.
-			$currency      = function_exists( 'wb_listora_get_currency_format' )
+			$currency = function_exists( 'wb_listora_get_currency_format' )
 				? wb_listora_get_currency_format()['code']
 				: (string) get_option( 'woocommerce_currency', 'USD' );
 
@@ -476,8 +476,8 @@ class Schema_Generator {
 		unset( $data['address'], $data['geo'], $data['telephone'], $data['aggregateRating'], $data['hasOfferCatalog'] );
 
 		if ( isset( $data['employmentType'] ) && is_string( $data['employmentType'] ) ) {
-			$key  = strtoupper( (string) preg_replace( '/[^a-z]+/i', '_', trim( $data['employmentType'] ) ) );
-			$map  = array(
+			$key                    = strtoupper( (string) preg_replace( '/[^a-z]+/i', '_', trim( $data['employmentType'] ) ) );
+			$map                    = array(
 				'CONTRACT'   => 'CONTRACTOR',
 				'FREELANCE'  => 'CONTRACTOR',
 				'INTERNSHIP' => 'INTERN',
@@ -862,19 +862,48 @@ class Schema_Generator {
 			5
 		);
 
-		// Noindex for filtered search pages.
-		add_action(
-			'wp_head',
-			function () {
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only SEO check, no form submission.
-				if ( ! is_singular() && ! empty( $_GET ) ) {
-					$filter_params = array_diff_key( $_GET, array_flip( array( 'page', 'sort', 'paged', 'listora_page', 'listora_sort' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only SEO check on query args, no form submission.
-					if ( count( $filter_params ) >= 3 ) {
-						echo '<meta name="robots" content="noindex, follow" />' . "\n";
-					}
-				}
-			},
-			1
+		// A mix of three or more filters is not for search engines. One tag, through whoever prints it.
+		add_filter( 'wp_robots', array( __CLASS__, 'noindex_filtered' ) );
+		add_filter( 'wpseo_robots_array', array( __CLASS__, 'noindex_filtered' ) );
+		add_filter( 'rank_math/frontend/robots', array( __CLASS__, 'noindex_filtered' ) );
+	}
+
+	/**
+	 * Ask search engines to skip a directory address with three or more filters.
+	 *
+	 * Only Listora's own filters count, so tracking codes in a link do not.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param array<string, mixed> $robots Directives: name => true (WordPress) or name => value (Yoast, Rank Math).
+	 * @return array<string, mixed>
+	 */
+	public static function noindex_filtered( $robots ) {
+		$filters = 0;
+		foreach ( $_GET as $name => $value ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only count of filters.
+			if ( 0 === strpos( (string) $name, 'listora_' ) && '' !== $value && array() !== $value && ! in_array( $name, array( 'listora_page', 'listora_sort' ), true ) ) {
+				++$filters;
+			}
+		}
+		if ( $filters < 3 || ! is_array( $robots ) ) {
+			return $robots;
+		}
+		if ( 'wp_robots' === current_filter() ) {
+			unset( $robots['index'], $robots['nofollow'] );
+			return array_merge(
+				$robots,
+				array(
+					'noindex' => true,
+					'follow'  => true,
+				)
+			);
+		}
+		return array_merge(
+			$robots,
+			array(
+				'index'  => 'noindex',
+				'follow' => 'follow',
+			)
 		);
 	}
 }

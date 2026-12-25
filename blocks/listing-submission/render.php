@@ -430,6 +430,10 @@ $layout_class       = 'single-form' === $layout_mode
 	: 'listora-submission--wizard';
 $block_classes      = 'listora-block ' . $layout_class . ( $unique_id ? ' listora-block-' . $unique_id : '' ) . ( $visibility_classes ? ' ' . $visibility_classes : '' );
 
+// Only a draft may be saved as one: on any other listing a save is an update,
+// and that waits for the member to press Update Listing.
+$can_save_draft = ! $is_edit_mode || in_array( $edit_listing_data->post_status, array( 'draft', 'auto-draft' ), true );
+
 $wrapper_attrs = get_block_wrapper_attributes(
 	array(
 		// Canonical page shell (Part 7.6.1 / F9). The submission flow is a
@@ -439,7 +443,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 		'class'               => 'listora-page ' . ( 'single-form' === $layout_mode ? 'listora-page--list' : 'listora-page--booking' ) . ' listora-submission ' . $block_classes,
 		'data-wp-interactive' => 'listora/directory',
 		'data-wp-context'     => $context,
-	)
+	) + ( $can_save_draft ? array() : array( 'data-listora-no-draft' => '1' ) )
 );
 
 // Build existing meta values for pre-fill in edit mode.
@@ -503,6 +507,7 @@ $view_data = array(
 	'show_type_step'           => $show_type_step,
 	'show_terms'               => $show_terms,
 	'is_edit_mode'             => $is_edit_mode,
+	'can_save_draft'           => $can_save_draft,
 	'edit_listing_id'          => $edit_listing_id,
 	'edit_listing_data'        => $edit_listing_data ?? null,
 	'edit_category_id'         => $edit_category_id ?? 0,

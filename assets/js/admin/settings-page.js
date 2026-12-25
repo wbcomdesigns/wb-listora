@@ -325,7 +325,7 @@
 		if ( radios.length && row ) {
 			var sync = function () {
 				var checked = document.querySelector( '.listora-beyond-limit-radio:checked' );
-				row.classList.toggle( 'is-hidden', ! ( checked && checked.value === 'credits' ) );
+				row.hidden = ! ( checked && checked.value === 'credits' );
 			};
 			radios.forEach( function ( r ) { r.addEventListener( 'change', sync ); } );
 			sync();

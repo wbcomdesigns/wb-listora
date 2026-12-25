@@ -40,6 +40,13 @@ class Term_Archives {
 	private $term = null;
 
 	/**
+	 * True while a menu or page list is printed: its labels stay the page's own.
+	 *
+	 * @var bool
+	 */
+	private $in_menu = false;
+
+	/**
 	 * Hook into WordPress.
 	 *
 	 * @return void
@@ -51,10 +58,21 @@ class Term_Archives {
 		add_filter( 'the_title', array( $this, 'page_title' ), 10, 2 );
 		add_filter( 'single_post_title', array( $this, 'page_title' ), 10, 2 );
 		add_filter( 'the_content', array( $this, 'intro' ), 5 );
+		add_filter( 'redirect_canonical', array( $this, 'keep_term_url' ) );
+		// Every way WordPress prints a page's name in a menu: a classic menu, the page list of a theme
+		// without one, and the Page List block (also inside Navigation).
+		add_filter( 'wp_setup_nav_menu_item', array( $this, 'menu_label' ) );
+		add_filter( 'wp_list_pages_excludes', array( $this, 'menu_starts' ) );
+		add_filter( 'wp_list_pages', array( $this, 'menu_ends' ) );
+		add_filter( 'pre_render_block', array( $this, 'page_list_starts' ), 10, 2 );
+		add_filter( 'render_block_core/page-list', array( $this, 'menu_ends' ) );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
 		add_filter( 'get_canonical_url', array( $this, 'canonical' ) );
 		add_filter( 'wpseo_canonical', array( $this, 'canonical' ) );
 		add_filter( 'rank_math/frontend/canonical', array( $this, 'canonical' ) );
+		foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title', 'rank_math/frontend/title' ) as $hook ) {
+			add_filter( $hook, array( $this, 'seo_title' ) );
+		}
 	}
 
 	/**
@@ -120,6 +138,69 @@ class Term_Archives {
 	}
 
 	/**
+	 * Stay on the term's address when the Directory is also the front page. WordPress would send any other
+	 * address of the front page to the home page, and the filter would be lost.
+	 *
+	 * @param string|false $url Where WordPress wants to redirect.
+	 * @return string|false
+	 */
+	public function keep_term_url( $url ) {
+		return $this->term && is_front_page() ? false : $url;
+	}
+
+	/**
+	 * Keep "Directory" on a menu item without its own label.
+	 *
+	 * @param \stdClass $item Menu item, set up: in fact a WP_Post with title, type and object_id.
+	 * @return \stdClass
+	 */
+	public function menu_label( $item ) {
+		$page_id = 'post_type' === ( $item->type ?? '' ) ? (int) ( $item->object_id ?? 0 ) : 0;
+		if ( $this->term && '' === ( $item->post_title ?? '' ) && $page_id && Page_Registry::get_id( 'directory' ) === $page_id ) {
+			$this->in_menu = true;
+			$item->title   = get_the_title( $page_id );
+			$this->in_menu = false;
+		}
+		return $item;
+	}
+
+	/**
+	 * A list of pages starts.
+	 *
+	 * @param mixed $value Filtered value, passed through.
+	 * @return mixed
+	 */
+	public function menu_starts( $value ) {
+		$this->in_menu = true;
+		return $value;
+	}
+
+	/**
+	 * The list of pages is printed.
+	 *
+	 * @param mixed $value Filtered value, passed through.
+	 * @return mixed
+	 */
+	public function menu_ends( $value ) {
+		$this->in_menu = false;
+		return $value;
+	}
+
+	/**
+	 * The Page List block starts.
+	 *
+	 * @param string|null          $html  Null unless another plugin prints the block.
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return string|null
+	 */
+	public function page_list_starts( $html, $block ) {
+		if ( null === $html && 'core/page-list' === ( $block['blockName'] ?? '' ) ) {
+			$this->in_menu = true;
+		}
+		return $html;
+	}
+
+	/**
 	 * Browser tab and SEO title: the term, not "Directory".
 	 *
 	 * @param array<string, string> $parts Title parts.
@@ -130,6 +211,23 @@ class Term_Archives {
 			$parts['title'] = $this->term->name;
 		}
 		return $parts;
+	}
+
+	/**
+	 * The same title for Yoast SEO and Rank Math, which write their own from the Directory page.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param string $title Their title.
+	 * @return string
+	 */
+	public function seo_title( $title ) {
+		if ( ! $this->term ) {
+			return $title;
+		}
+		/** This filter is documented in wp-includes/general-template.php */
+		$separator = (string) apply_filters( 'document_title_separator', '-' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
+		return $this->term->name . ' ' . $separator . ' ' . get_bloginfo( 'name', 'display' );
 	}
 
 	/**
@@ -144,7 +242,7 @@ class Term_Archives {
 	 */
 	public function page_title( $title, $post = 0 ) {
 		$post_id = $post instanceof \WP_Post ? $post->ID : (int) $post;
-		if ( $this->term && $post_id === Page_Registry::get_id( 'directory' ) && ( ! in_the_loop() || is_main_query() ) ) {
+		if ( $this->term && ! $this->in_menu && $post_id === Page_Registry::get_id( 'directory' ) && ( ! in_the_loop() || is_main_query() ) ) {
 			return $this->term->name;
 		}
 		return $title;

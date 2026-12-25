@@ -13,6 +13,9 @@ import { useUniqueId } from '../../shared/hooks';
 
 import metadata from '../../../blocks/listing-search/block.json';
 
+// The site's own types and words, from Admin::search_block_preview().
+const preview = window.wbListoraSearchPreview || { types: [], placeholder: __( 'Search listings...', 'wb-listora' ) };
+
 registerBlockType(
 	metadata.name,
 	{
@@ -142,7 +145,7 @@ registerBlockType(
 								< input
 									type        = "search"
 									className   = "listora-input listora-search__input"
-									placeholder = { attributes.placeholder || __( 'Search listings...', 'wb-listora' ) }
+									placeholder = { attributes.placeholder || preview.placeholder }
 									disabled
 									style       = { { paddingInlineStart: '2.2rem' } }
 								/ >
@@ -179,13 +182,12 @@ registerBlockType(
 							< / button >
 						< / div >
 					) }
-					{ attributes.showTypeFilter && ! attributes.listingType && (
-						< div className      = "listora-search__type-tabs" style = { { marginBlockStart: '0.75rem' } } >
-							< span className = "listora-search__type-tab is-active" > { __( 'All', 'wb-listora' ) } < / span >
-							< span className = "listora-search__type-tab" > { __( 'Business', 'wb-listora' ) } < / span >
-							< span className = "listora-search__type-tab" > { __( 'Restaurant', 'wb-listora' ) } < / span >
-							< span className = "listora-search__type-tab" > { __( 'Real Estate', 'wb-listora' ) } < / span >
-						< / div >
+					{ attributes.showTypeFilter && ! attributes.listingType && preview.types.length > 1 && (
+						<div className="listora-search__type-tabs" style={ { marginBlockStart: '0.75rem' } }>
+							{ [ __( 'All', 'wb-listora' ), ...preview.types ].map( ( name, i ) => (
+								<span key={ i } className={ 'listora-search__type-tab' + ( i ? '' : ' is-active' ) }>{ name }</span>
+							) ) }
+						</div>
 					) }
 					{ attributes.showMoreFilters && (
 						< div style = { { marginBlockStart: '0.5rem', fontSize: '0.85rem', color: '#666' } } >

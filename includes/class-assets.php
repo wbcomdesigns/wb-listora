@@ -330,7 +330,7 @@ class Assets {
 				'gridShowing'                => wb_listora_js_plural( _n_noop( 'Showing %1$s&ndash;%2$s of %3$s listing', 'Showing %1$s&ndash;%2$s of %3$s listings', 'wb-listora' ) ),
 				'duplicateNoDetails'         => __( 'This title looks like a listing that already exists. Change the title and try again.', 'wb-listora' ),
 				'duplicateConfirm'           => __( 'Please confirm this is not a duplicate.', 'wb-listora' ),
-				'duplicateExplain'           => __( 'Please explain how your business is different (at least 20 characters).', 'wb-listora' ),
+				'duplicateExplain'           => __( 'Please explain how your listing is different (at least 20 characters).', 'wb-listora' ),
 				'duplicateIntro'             => __( 'These existing listings look similar to what you entered. Please review them before submitting.', 'wb-listora' ),
 				'creditNoun'                 => wb_listora_js_plural( _n_noop( 'credit', 'credits', 'wb-listora' ) ),
 				/* translators: %s: number of similar listings not shown */
@@ -457,6 +457,9 @@ class Assets {
 				'jsDuplicateTitle'           => __( 'We found similar listings - is yours different?', 'wb-listora' ),
 				'jsDuplicateCancel'          => __( 'Cancel - change my listing', 'wb-listora' ),
 				'jsDuplicateNotice'          => __( 'If your listing is different from all listings above, you can submit it. We\'ll keep both.', 'wb-listora' ),
+				'jsDuplicateConfirm'         => __( 'I confirm this is a different listing, not a duplicate of the above', 'wb-listora' ),
+				'jsDuplicateHint'            => __( '(helps our review team - at least 20 characters)', 'wb-listora' ),
+				'jsDuplicateExample'         => __( 'e.g. Same name, but a separate location.', 'wb-listora' ),
 				'jsDuplicateLabel'           => __( 'Duplicate listing review', 'wb-listora' ),
 				'jsUntitledListing'          => __( 'Untitled listing', 'wb-listora' ),
 				'jsLeadReplySent'            => __( 'Reply sent.', 'wb-listora' ),
@@ -483,7 +486,9 @@ class Assets {
 				'jsRenewLoadFailed'          => __( 'Could not load renewal pricing.', 'wb-listora' ),
 				'jsRenewFailed'              => __( 'Renewal failed. Try again.', 'wb-listora' ),
 				'jsRenewNoExpiry'            => __( 'No expiry', 'wb-listora' ),
-				/* translators: %s: expiry date */
+				/* translators: %s: expiration date */
+				'jsExpires'                  => __( 'Expires %s', 'wb-listora' ),
+				/* translators: %s: new expiration date */
 				'jsRenewedUntil'             => __( 'Renewed until %s', 'wb-listora' ),
 				/* translators: %d: seconds the member must wait before requesting another email. */
 				'jsResendWait'               => wb_listora_js_plural( _n_noop( 'Please wait %d second before requesting another email.', 'Please wait %d seconds before requesting another email.', 'wb-listora' ) ),

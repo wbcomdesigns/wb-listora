@@ -492,6 +492,11 @@ async function runListingAction( event, ctx, spec ) {
 		if ( window.listoraToast ) {
 			window.listoraToast( message, 'error' );
 		}
+		// The listing did change: it is Expired now, and only a fresh row has Renew.
+		if ( error?.code === 'listora_expired' ) {
+			window.setTimeout( () => window.location.reload(), 3000 );
+			return;
+		}
 		if ( btn ) {
 			btn.removeAttribute( 'disabled' );
 			btn.dataset.listoraListingActionInflight = '0';

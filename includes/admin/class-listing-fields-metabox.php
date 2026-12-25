@@ -49,8 +49,39 @@ class Listing_Fields_Metabox {
 	 */
 	public static function register(): void {
 		add_action( 'add_meta_boxes_listora_listing', array( __CLASS__, 'register_metaboxes' ) );
-		add_action( 'save_post_listora_listing', array( __CLASS__, 'save_post' ), 15, 1 );
+		// Before WordPress saves the listing itself: publishing is refused when a required field is empty
+		// (Status_Manager), so the fields sent with it have to be stored by then.
+		add_action( 'admin_action_editpost', array( __CLASS__, 'save_posted' ), 15 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'incomplete_notice' ) );
+	}
+
+	/**
+	 * What a draft or pending listing still needs before it can be published, or ''.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param \WP_Post|null $post Listing on the edit screen.
+	 * @return string
+	 */
+	public static function incomplete_text( $post ): string {
+		if ( ! $post instanceof \WP_Post || 'listora_listing' !== $post->post_type || ! in_array( $post->post_status, array( 'draft', 'pending' ), true ) ) {
+			return '';
+		}
+		return \WBListora\Workflow\Status_Manager::incomplete_message( (int) $post->ID );
+	}
+
+	/**
+	 * Say it on the classic edit screen; the block editor shows it from listing-type-required.js.
+	 *
+	 * @return void
+	 */
+	public static function incomplete_notice(): void {
+		$screen = get_current_screen();
+		$text   = $screen && 'post' === $screen->base ? self::incomplete_text( get_post() ) : '';
+		if ( '' !== $text ) {
+			echo '<div class="notice listora-notice notice-warning"><p>' . esc_html( $text ) . '</p></div>';
+		}
 	}
 
 	/**
@@ -129,6 +160,21 @@ class Listing_Fields_Metabox {
 			wb_listora_render_submission_field( $field, $existing_value, $prefill_meta );
 		}
 		echo '</div>';
+	}
+
+	/**
+	 * Save the fields the edit form sent.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @return void
+	 */
+	public static function save_posted(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- save_post() checks the nonce and the capability.
+		$post_id = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : 0;
+		if ( 'listora_listing' === get_post_type( $post_id ) ) {
+			self::save_post( $post_id );
+		}
 	}
 
 	/**

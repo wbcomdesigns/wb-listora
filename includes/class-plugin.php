@@ -568,6 +568,11 @@ final class Plugin {
 		// A feature toggle must gate the sitemap as well as the UI.
 		add_filter( 'wp_sitemaps_post_types', array( $this, 'filter_sitemap_post_types' ) );
 		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'filter_sitemap_taxonomies' ) );
+		foreach ( array( 'wpseo_sitemap_exclude_post_type', 'wpseo_sitemap_exclude_taxonomy', 'rank_math/sitemap/exclude_post_type', 'rank_math/sitemap/exclude_taxonomy' ) as $listora_seo_filter ) {
+			add_filter( $listora_seo_filter, array( $this, 'filter_seo_sitemap' ), 10, 2 );
+		}
+		add_action( 'update_option_wb_listora_features', 'wb_listora_refresh_seo_sitemaps', 10, 0 );
+		add_action( 'add_option_wb_listora_features', 'wb_listora_refresh_seo_sitemaps', 10, 0 );
 
 		// OG tags, breadcrumbs, canonical URLs.
 		Schema\Schema_Generator::init_seo();
@@ -1179,6 +1184,19 @@ final class Plugin {
 			}
 		}
 		return $taxonomies;
+	}
+
+	/**
+	 * The 'sitemap' switch for the sitemaps of Yoast and Rank Math, which replace the core one.
+	 *
+	 * @since 2.3.0
+	 *
+	 * @param bool   $exclude Whether the type is left out.
+	 * @param string $type    Post type or taxonomy.
+	 * @return bool
+	 */
+	public function filter_seo_sitemap( $exclude, $type ) {
+		return $exclude || ( 0 === strpos( (string) $type, 'listora_' ) && ! wb_listora_feature_enabled( 'sitemap' ) );
 	}
 
 	/**

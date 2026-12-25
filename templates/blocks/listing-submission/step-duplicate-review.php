@@ -29,13 +29,13 @@ defined( 'ABSPATH' ) || exit;
 	</ul>
 
 	<p class="listora-submission__duplicate-review-notice">
-		<?php esc_html_e( 'If your business is different from all listings above, you can submit it. We\'ll keep both.', 'wb-listora' ); ?>
+		<?php esc_html_e( 'If your listing is different from all listings above, you can submit it. We\'ll keep both.', 'wb-listora' ); ?>
 	</p>
 
 	<div class="listora-submission__field listora-submission__field--checkbox">
 		<label class="listora-submission__checkbox-label">
 			<input type="checkbox" name="listora_dup_confirm" required />
-			<span><?php esc_html_e( 'I confirm this is a different business, not a duplicate of the above', 'wb-listora' ); ?></span>
+			<span><?php esc_html_e( 'I confirm this is a different listing, not a duplicate of the above', 'wb-listora' ); ?></span>
 		</label>
 	</div>
 
@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 			rows="4"
 			minlength="20"
 			class="listora-input"
-			placeholder="<?php esc_attr_e( 'e.g. We are a different business with a separate location.', 'wb-listora' ); ?>"
+			placeholder="<?php esc_attr_e( 'e.g. Same name, but a separate location.', 'wb-listora' ); ?>"
 			required
 		></textarea>
 	</div>
