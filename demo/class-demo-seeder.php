@@ -1166,13 +1166,14 @@ class Demo_Seeder {
 
 			$user_id = wp_insert_user(
 				array(
-					'user_login'   => $def['login'],
-					'user_pass'    => wp_generate_password( 24 ),
-					'user_email'   => $def['email'],
-					'display_name' => $def['display'],
-					'first_name'   => explode( ' ', $def['display'] )[0],
-					'last_name'    => explode( ' ', $def['display'] )[1] ?? '',
-					'role'         => $def['role'],
+					'user_login'      => $def['login'],
+					'user_pass'       => wp_generate_password( 24 ),
+					'user_email'      => $def['email'],
+					'display_name'    => $def['display'],
+					'first_name'      => explode( ' ', $def['display'] )[0],
+					'last_name'       => explode( ' ', $def['display'] )[1] ?? '',
+					'role'            => $def['role'],
+					'user_registered' => gmdate( 'Y-m-d H:i:s', time() - 100 * DAY_IN_SECONDS ), // Before the oldest demo listing.
 				)
 			);
 
