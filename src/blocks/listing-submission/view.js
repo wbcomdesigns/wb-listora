@@ -443,7 +443,8 @@ store( 'listora/directory', {
 			const el = getElement();
 			const form = el.ref.closest( '.listora-submission' );
 			const formEl = form?.querySelector( '.listora-submission__form' );
-			if ( ! formEl ) return;
+			// A theme's older copy of navigation.php may still show the button.
+			if ( ! formEl || form.dataset.listoraNoDraft === '1' ) return;
 
 			const btn = form.querySelector( '.listora-submission__save-draft' );
 			const errorDiv = form.querySelector( '.listora-submission__error' );
@@ -640,9 +641,8 @@ async function persistDraft( formEl ) {
 
 	// Always say "draft". Sending it only for a NEW listing meant a second
 	// Save Draft on the same draft arrived with no status, which /submit reads
-	// as "submit it" - the draft went live with no plan. The
-	// server never downgrades a listing that is already live, so an edit keeps
-	// its status either way.
+	// as "submit it" - the draft went live with no plan. On a listing that is
+	// not a draft the server ignores it and runs a normal, checked update.
 	formData.set( 'status', 'draft' );
 
 	const saved = await abortableApiFetch(
@@ -709,6 +709,13 @@ function getRememberedDraft() {
 function scheduleAutoSave( formEl ) {
 	const wizard = formEl.closest( '.listora-submission' );
 	const indicator = wizard?.querySelector( '.listora-submission__autosave' );
+
+	// Not a draft: saving would change the listing itself, so it waits for
+	// Update Listing. Leaving the page asks first (initUnsavedChangesGuard).
+	if ( wizard.dataset.listoraNoDraft === '1' ) {
+		wizard.dataset.listoraUnsaved = '1';
+		return;
+	}
 
 	if ( wizard._autoSaveTimeout ) clearTimeout( wizard._autoSaveTimeout );
 
@@ -3339,6 +3346,14 @@ function initUnsavedChangesGuard() {
 		if ( ! form || form.dataset.listoraSubmitted === '1' ) return;
 
 		const wizard = form.closest( '.listora-submission' );
+		if ( wizard?.dataset.listoraNoDraft === '1' ) {
+			if ( wizard.dataset.listoraUnsaved === '1' ) {
+				event.preventDefault();
+				event.returnValue = '';
+			}
+			return;
+		}
+
 		const steps = wizard ? wizard.querySelectorAll( '.listora-submission__step' ) : null;
 		if ( steps && steps.length ) {
 			const currentIdx = Array.from( steps ).findIndex( ( step ) => ! step.hidden );

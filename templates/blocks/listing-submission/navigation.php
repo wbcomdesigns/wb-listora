@@ -8,6 +8,7 @@
  * @package WBListora
  *
  * @var bool $is_edit_mode Whether we are editing an existing listing.
+ * @var bool $can_save_draft Whether the listing is new or still a draft.
  * @var array $view_data   Full view data array (all variables).
  */
 
@@ -20,11 +21,13 @@ defined( 'ABSPATH' ) || exit;
 	</button>
 
 	<div class="listora-submission__nav-right">
+		<?php if ( $can_save_draft ?? true ) : ?>
 		<button type="button" class="listora-btn listora-btn--text listora-submission__save-draft" data-wp-on--click="actions.saveDraft">
 			<?php esc_html_e( 'Save Draft', 'wb-listora' ); ?>
 		</button>
 
 		<span class="listora-submission__autosave" aria-live="polite"></span>
+		<?php endif; ?>
 
 		<button type="button" class="listora-btn listora-btn--primary listora-submission__next" data-wp-on--click="actions.nextSubmissionStep">
 			<?php esc_html_e( 'Continue', 'wb-listora' ); ?>

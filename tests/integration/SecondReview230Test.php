@@ -272,4 +272,41 @@ class SecondReview230Test extends WP_UnitTestCase {
 		$this->assertTrue( apply_filters( 'rank_math/sitemap/exclude_taxonomy', false, 'listora_listing_cat' ) );
 		$this->assertFalse( apply_filters( 'wpseo_sitemap_exclude_post_type', false, 'post' ) );
 	}
+
+	/** A live listing saved "as a draft" is a normal update: checked, still live. */
+	public function test_a_live_listing_is_not_saved_as_a_draft_without_the_checks() {
+		// The save commits; a savepoint keeps it inside the test's own transaction.
+		add_filter(
+			'query',
+			static fn( $sql ) => array(
+				'START TRANSACTION' => 'SAVEPOINT listora_live',
+				'COMMIT'            => 'RELEASE SAVEPOINT listora_live',
+				'ROLLBACK'          => 'ROLLBACK TO SAVEPOINT listora_live',
+			)[ $sql ] ?? $sql
+		);
+		$member = self::factory()->user->create();
+		wp_set_current_user( $member );
+		$slug = $this->type_with_required_price();
+		$make = static function ( string $status ) use ( $member, $slug ): int {
+			$id = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $member, 'post_title' => 'Old title', 'post_status' => $status ) );
+			wp_set_object_terms( $id, $slug, 'listora_listing_type' );
+			\WBListora\Core\Meta_Handler::set_value( $id, 'price', '10' );
+			return $id;
+		};
+		$save = static function ( int $id, string $price ): int {
+			$request = new WP_REST_Request( 'POST', '/listora/v1/submit' );
+			$request->set_body_params( array( 'listing_id' => $id, 'listing_type' => 'boats', 'title' => 'Half ty', 'description' => 'x', 'status' => 'draft', 'agree_terms' => true, 'meta_price' => $price, 'price' => $price ) );
+			return rest_do_request( $request )->get_status();
+		};
+
+		$live = $make( 'publish' );
+		$this->assertSame( 400, $save( $live, '' ) );
+		$this->assertSame( 'Old title', get_post( $live )->post_title );
+		$this->assertSame( 200, $save( $live, '12' ) );
+		$this->assertSame( 'publish', get_post_status( $live ) );
+
+		$draft = $make( 'draft' );
+		$this->assertSame( 200, $save( $draft, '' ), 'A draft may stay incomplete.' );
+		$this->assertSame( 'draft', get_post_status( $draft ) );
+	}
 }

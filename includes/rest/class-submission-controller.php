@@ -1359,7 +1359,9 @@ class Submission_Controller extends WP_REST_Controller {
 		// runs the monetization path below, so an already-live listing is never
 		// re-charged or downgraded through this endpoint.
 		$was_draft            = ( 'draft' === $post->post_status );
-		$saving_as_draft      = ( 'draft' === $request->get_param( 'status' ) );
+		// Only a draft can be saved as one. On any other listing "draft" is ignored,
+		// so it never skips the checks below.
+		$saving_as_draft      = $was_draft && 'draft' === $request->get_param( 'status' );
 		$is_submit_transition = $was_draft && ! $saving_as_draft;
 
 		// Taking a draft live is the request that proves a person: drafts skip
