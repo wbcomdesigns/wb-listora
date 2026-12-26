@@ -46,7 +46,7 @@ Submitting a listing from the frontend, the user dashboard, adding services, and
 ### For Visitors
 *"How do I find what I need and engage with listings?"*
 
-Search and filters, saving favorites, saved-search alerts (Pro), writing reviews (incl. multi-criteria and photo reviews on Pro), contacting owners through the contact form, comparing listings (Pro), posting needs to the reverse marketplace (Pro).
+Search and filters, saving listings, saved-search alerts (Pro), writing reviews (incl. multi-criteria and photo reviews on Pro), contacting owners through the contact form, comparing listings (Pro), posting needs to the reverse marketplace (Pro).
 
 → [For Visitors](#for-visitors)
 
@@ -116,7 +116,7 @@ Adding and managing your own listings.
 | What you do | Guide |
 |---|---|
 | Submit a listing from the frontend | [Submitting a Listing](features/frontend-submission.md) |
-| Manage your listings, reviews, favorites from one place | [User Dashboard](features/user-dashboard.md) |
+| Manage your listings, reviews and saved listings from one place | [User Dashboard](features/user-dashboard.md) |
 | Add a service catalog to your listing | [Services on Your Listing](features/services-per-listing.md) |
 | (Pro) Purchase credits and activate a listing plan | [Credits & Pricing Plans (Pro)](features/credits-and-plans.md) |
 
@@ -129,7 +129,7 @@ Finding what you need and engaging with listings.
 | What you do | Guide |
 |---|---|
 | Search, filter, narrow by geography | [Search & Filters](features/search-and-filters.md) |
-| Save listings to revisit | [Favorites](features/favorites.md) |
+| Save listings to revisit | [Saved listings](features/favorites.md) |
 | (Pro) Save a search and get daily email alerts when new matches arrive | [Saved Searches (Pro)](features/saved-searches.md) |
 | Write a review (star rating + text) | [Reviews & Ratings](features/reviews-system.md) |
 | (Pro) Rate per criterion (Food, Service, Ambiance for restaurants etc.) | [Multi-Criteria Reviews (Pro)](features/multi-criteria-reviews.md) |
