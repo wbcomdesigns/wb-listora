@@ -29,7 +29,7 @@
 	 *
 	 * Each keeps the brand hue and clamps its OKLCH lightness: light mode caps
 	 * it (brand text 6:1+ on white and on light brand tints, white label 4.8:1+ on the fill), dark mode
-	 * floors it (light text on dark, dark label on the fill). The bounds are
+	 * floors the text and keeps the fill deep (light text on dark, white label on the fill). The bounds are
 	 * the --listora-{text,fill}-l-{min,max} tokens; listora-base.css flips them
 	 * for dark. Owner bar 2026-09-25: every label 4.5:1 on any theme
 	 * (cards 10340592969, 10337175822).
@@ -38,17 +38,17 @@
 	 * white instead, which covers typical brand colours.
 	 */
 	--listora-primary-text: color-mix(in srgb, var(--listora-primary) var(--listora-primary-text-mix, 65%), var(--listora-primary-text-toward, #000000));
-	--listora-primary-fill: color-mix(in srgb, var(--listora-primary) 85%, var(--listora-primary-text-toward, #000000));
-	--listora-primary-fill-hover: color-mix(in srgb, var(--listora-primary) 75%, var(--listora-primary-text-toward, #000000));
-	--listora-button-fill: color-mix(in srgb, var(--listora-button-bg, var(--listora-primary)) 85%, var(--listora-primary-text-toward, #000000));
-	--listora-button-fill-hover: color-mix(in srgb, var(--listora-button-bg-hover, var(--listora-primary-hover)) 85%, var(--listora-primary-text-toward, #000000));
+	--listora-primary-fill: color-mix(in srgb, var(--listora-fill-source, var(--listora-primary)) 85%, #000000);
+	--listora-primary-fill-hover: color-mix(in srgb, var(--listora-fill-source, var(--listora-primary)) 75%, #000000);
+	--listora-button-fill: color-mix(in srgb, var(--listora-button-bg, var(--listora-primary)) 85%, #000000);
+	--listora-button-fill-hover: color-mix(in srgb, var(--listora-button-bg-hover, var(--listora-primary-hover)) 85%, #000000);
 }
 
 @supports (color: oklch(from red l c h)) {
 	:where(.listora-block) {
 		--listora-primary-text: oklch(from var(--listora-primary) clamp(var(--listora-text-l-min, 0), l, var(--listora-text-l-max, 0.48)) c h);
-		--listora-primary-fill: oklch(from var(--listora-primary) clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) c h);
-		--listora-primary-fill-hover: oklch(from var(--listora-primary) calc(clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) + var(--listora-fill-hover-shift, -0.06)) c h);
+		--listora-primary-fill: oklch(from var(--listora-fill-source, var(--listora-primary)) clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) c h);
+		--listora-primary-fill-hover: oklch(from var(--listora-fill-source, var(--listora-primary)) calc(clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) + var(--listora-fill-hover-shift, -0.06)) c h);
 		--listora-button-fill: oklch(from var(--listora-button-bg, var(--listora-primary)) clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) c h);
 		--listora-button-fill-hover: oklch(from var(--listora-button-bg, var(--listora-primary)) calc(clamp(var(--listora-fill-l-min, 0), l, var(--listora-fill-l-max, 0.55)) + var(--listora-fill-hover-shift, -0.06)) c h);
 	}
