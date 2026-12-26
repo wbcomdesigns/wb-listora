@@ -45,7 +45,7 @@ Click the heart icon again on any listing card or detail page to unsave it. Or c
 - The **Saved** stat card on the dashboard is clickable - it jumps directly to the Saved tab. Remind users about this in any onboarding email you send.
 - If you display listing cards on custom pages (using the **Listing Card** block), the heart icon is included automatically - users can save from any page that shows listing cards.
 - For directories with many listings, encourage users to save listings as a way to shortlist options before contacting businesses.
-- Saves are stored per user in the database and are not displayed publicly by default. If you want to show a "X users saved this" count, this requires a custom filter on the `wb_listora_rest_prepare_listing` hook.
+- Saves are stored per user. Once somebody saves a listing, its card shows the number of saves next to the heart. The card shows only the number, not who saved it.
 
 ## Common issues
 
