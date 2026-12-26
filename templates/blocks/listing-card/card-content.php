@@ -129,6 +129,17 @@ do_action( 'wb_listora_before_card_content', $view_data );
 			if ( '' === $value ) {
 				continue;
 			}
+			// A number alone says nothing: it takes the unit in its label ("Area (sqft)"), or the label. The app's cards do the same.
+			if ( 'phone' !== ( $field_data['key'] ?? '' ) && preg_match( '/^[\d.,]+$/', $value ) ) {
+				if ( '0' === $value ) {
+					continue;
+				}
+				$label = (string) ( $field_data['label'] ?? '' );
+				$value = preg_match( '/\(([^)]+)\)$/', $label, $unit )
+					? $value . ' ' . $unit[1]
+					/* translators: 1: field label, such as Bedrooms. 2: a number. */
+					: sprintf( __( '%1$s: %2$s', 'wb-listora' ), $label, $value );
+			}
 			?>
 			<span class="listora-card__meta-item <?php echo ! empty( $field_data['badge_class'] ) ? esc_attr( $field_data['badge_class'] ) : ''; ?>">
 				<?php if ( ! empty( $field_data['aria_label'] ) ) : ?>
