@@ -24,6 +24,12 @@ Turning it off does not break existing installs - credentials already issued kee
 
 Open the app, enter your site address, then your usual username and password. Signing in again from the same device **replaces that device's credential** rather than adding another, so the application-password list in your profile does not fill up with an entry per sign-in.
 
+### Minimum age: 16
+
+The app is for people aged 16 or older. The first time it opens, it asks the phone for an age range, or asks for a month and year of birth. Anyone younger cannot use the app. The rule is the same for every site, and there is no setting for it. The app does not send the date of birth to your site.
+
+Your website has no such limit, so younger members can keep using it in a browser.
+
 ### As a developer
 
 One route: `POST /listora/v1/auth/app-password`. It trades a login for an application password and answers `no-store`, so the response is never cached.
