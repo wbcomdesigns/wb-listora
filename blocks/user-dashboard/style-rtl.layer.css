@@ -2106,11 +2106,13 @@
 }
 
 .listora-dashboard__toast--success {
-	background: var(--listora-success, var(--listora-success));
+	background: var(--listora-success-fill);
+	color: #ffffff;
 }
 
 .listora-dashboard__toast--error {
-	background: var(--listora-danger, var(--listora-danger));
+	background: var(--listora-danger-fill, var(--listora-danger));
+	color: #ffffff;
 }
 
 .listora-dashboard__toast.is-fading {

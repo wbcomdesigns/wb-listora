@@ -779,10 +779,10 @@ a.listora-btn--text:hover {
 	transform: translateY(0);
 }
 
-.listora-toast--info { background: var(--listora-primary, var(--listora-wp-admin-link)); }
-.listora-toast--success { background: var(--listora-success, var(--listora-success)); }
-.listora-toast--error { background: var(--listora-danger, var(--listora-danger)); }
-.listora-toast--warning { background: var(--listora-warning, var(--listora-warning)); }
+.listora-toast--info { background: var(--listora-primary-fill, var(--listora-primary)); color: var(--listora-primary-fg, #ffffff); }
+.listora-toast--success { background: var(--listora-success-fill); color: #ffffff; }
+.listora-toast--error { background: var(--listora-danger-fill, var(--listora-danger)); color: #ffffff; }
+.listora-toast--warning { background: var(--listora-warning-fill); color: #ffffff; }
 
 /* Pro upgrade CTA — styles live in assets/css/shared/pro-cta.css (loaded by
  * both admin and frontend) so there's a single source of truth. */

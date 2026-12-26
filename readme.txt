@@ -49,6 +49,7 @@ The mobile app shows your logo without extra setup.
 * Improve  - A hotel's price on a listing card says "per night".
 * Improve  - Each listing in the sample packs has services that suit it.
 * Fix      - Dark mode: buttons, active tabs and other filled parts are a deep shade of your brand color with white text; they were pale with dark text.
+* Fix      - Messages, finished steps on the Add Listing form and empty rating stars are readable in dark mode.
 * Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
