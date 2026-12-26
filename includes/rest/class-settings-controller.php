@@ -702,9 +702,9 @@ class Settings_Controller extends WP_REST_Controller {
 
 			/*
 			 * Branding for the app shell. `app_name` is the site title, which
-			 * the app's sign-in names the site by. Free has no other branding
-			 * settings, so it leaves the rest empty — Pro's white label feature
-			 * fills them through the filter. Free never reads Pro's options
+			 * the app's sign-in names the site by, `logo_url` the theme's own
+			 * logo. Free has no other branding settings, so it leaves the rest
+			 * empty. Pro's white label feature fills them through the filter. Free never reads Pro's options
 			 * (INV-1: no runtime dependency on Pro).
 			 *
 			 * Every field is optional. Clients MUST provide their own fallback.
@@ -712,7 +712,7 @@ class Settings_Controller extends WP_REST_Controller {
 			'branding'          => array(
 				'app_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
 				'accent_color' => '',
-				'logo_url'     => '',
+				'logo_url'     => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
 				'login_bg_url' => '',
 			),
 

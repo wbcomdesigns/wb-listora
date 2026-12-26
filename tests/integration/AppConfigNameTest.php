@@ -24,4 +24,14 @@ class AppConfigNameTest extends WP_UnitTestCase {
 		update_option( 'blogname', '' );
 		$this->assertSame( '', $this->app_name() );
 	}
+
+	public function test_the_themes_logo_is_sent_until_the_owner_sets_one_for_the_app() {
+		$logo_url = static fn() => rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data()['branding']['logo_url'];
+		$this->assertSame( '', $logo_url() );
+
+		$logo = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/test-image.jpg' );
+		set_theme_mod( 'custom_logo', $logo );
+		$this->assertNotEmpty( $logo_url() );
+		$this->assertSame( wp_get_attachment_image_url( $logo, 'medium' ), $logo_url() );
+	}
 }
