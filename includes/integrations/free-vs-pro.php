@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 return array(
 	'pro'    => 'Listora Pro',
 	'intro'  => __( 'You have Listora Free, a complete directory. Pro adds paid listings, richer reviews, Google Maps and a place where buyers post what they need.', 'wb-listora' ),
-	'docs'   => 'https://docs.wbcomdesigns.com/products/wb-listora/',
+	'docs'   => 'https://docs.wbcomdesigns.com/products/listora/',
 	'uses'   => array(
 		array( 'money', __( 'Earn from your directory', 'wb-listora' ), __( 'Sell listing plans and featured places. Owners buy credits, and you decide what each plan costs.', 'wb-listora' ) ),
 		array( 'message', __( 'Let buyers ask first', 'wb-listora' ), __( 'Visitors post what they need, businesses reply with an offer, and the visitor picks one.', 'wb-listora' ) ),
