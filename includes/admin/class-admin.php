@@ -493,6 +493,7 @@ class Admin {
 			'listora-settings',
 			array( $this, 'render_settings_page' )
 		);
+		\WBListora\Integrations\Product_Pages::add_tab_to_menu( 'listora', 'manage_listora_settings', __( 'Add-ons', 'wb-listora' ), 'listora-settings', 'integrations' );
 
 		// Email Log — outbound notification activity (Rule 1: row-bearing
 		// data lives in submenus, not Settings tabs).

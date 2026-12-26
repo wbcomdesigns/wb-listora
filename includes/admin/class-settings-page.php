@@ -533,9 +533,9 @@ class Settings_Page {
 				'group_label' => __( 'Advanced', 'wb-listora' ),
 				'tabs'        => array(
 					'integrations'  => array(
-						'label' => __( 'Integrations', 'wb-listora' ),
+						'label' => __( 'Add-ons', 'wb-listora' ),
 						'icon'  => 'blocks',
-						'desc'  => __( 'Plugins Listora works with, and the ones connected now.', 'wb-listora' ),
+						'desc'  => __( 'Plugins and themes that work with Listora, and what each one adds.', 'wb-listora' ),
 					),
 					'import-export' => array(
 						'label' => __( 'Import / Export', 'wb-listora' ),
@@ -843,7 +843,7 @@ class Settings_Page {
 						<?php settings_fields( 'wb_listora_settings_group' ); ?>
 						<div class="listora-tab-header">
 							<div class="listora-tab-header__text">
-								<p class="listora-tab-header__title"><?php echo esc_html( strtoupper( $tab['label'] ) ); ?></p>
+								<p class="listora-tab-header__title"><?php echo esc_html( $tab['label'] ); ?></p>
 								<?php if ( ! empty( $tab['desc'] ) ) : ?>
 								<p class="listora-tab-header__desc"><?php echo esc_html( $tab['desc'] ); ?></p>
 								<?php endif; ?>
@@ -910,7 +910,7 @@ class Settings_Page {
 						<div class="<?php echo esc_attr( $_section_classes ); ?>" id="section-<?php echo esc_attr( $tab_id ); ?>">
 							<div class="listora-tab-header">
 								<div class="listora-tab-header__text">
-									<p class="listora-tab-header__title"><?php echo esc_html( strtoupper( $tab['label'] ) ); ?></p>
+									<p class="listora-tab-header__title"><?php echo esc_html( $tab['label'] ); ?></p>
 									<?php if ( ! empty( $tab['desc'] ) ) : ?>
 									<p class="listora-tab-header__desc"><?php echo esc_html( $tab['desc'] ); ?></p>
 									<?php endif; ?>
@@ -1229,7 +1229,7 @@ class Settings_Page {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="any" <?php checked( ! $submit_narrow ); ?> />
 											<strong><?php esc_html_e( 'Any logged-in member', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> - <?php esc_html_e( 'whatever their role, including roles added by other plugins.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'whatever their role, including roles added by other plugins.', 'wb-listora' ); ?></span>
 										</label>
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_who]" value="roles" <?php checked( $submit_narrow ); ?> />
@@ -1242,7 +1242,7 @@ class Settings_Page {
 											<label>
 												<input type="checkbox" name="<?php echo esc_attr( $opt ); ?>[submission_roles][]" value="<?php echo esc_attr( (string) $role_slug ); ?>" <?php checked( in_array( (string) $role_slug, $submit_roles, true ) ); ?> <?php disabled( 'administrator', $role_slug ); ?> />
 												<?php echo esc_html( translate_user_role( (string) $role_label ) ); ?>
-												<?php echo 'administrator' === $role_slug ? '<span class="listora-field-group__hint"> - ' . esc_html__( 'always', 'wb-listora' ) . '</span>' : ''; ?>
+												<?php echo 'administrator' === $role_slug ? '<span class="listora-field-group__hint">' . esc_html__( 'always', 'wb-listora' ) . '</span>' : ''; ?>
 											</label>
 										<?php endforeach; ?>
 									</div>
@@ -1259,12 +1259,12 @@ class Settings_Page {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[moderation]" value="manual" <?php checked( $s['moderation'] ?? $d['moderation'], 'manual' ); ?> />
 											<strong><?php esc_html_e( 'Require admin approval', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> - <?php esc_html_e( 'new submissions stay in Pending until reviewed.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'new submissions stay in Pending until reviewed.', 'wb-listora' ); ?></span>
 										</label>
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[moderation]" value="auto_approve" <?php checked( $s['moderation'] ?? $d['moderation'], 'auto_approve' ); ?> />
 											<strong><?php esc_html_e( 'Auto-approve', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> - <?php esc_html_e( 'listings publish immediately. Combine with CAPTCHA to reduce spam.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'listings publish immediately. Combine with CAPTCHA to reduce spam.', 'wb-listora' ); ?></span>
 										</label>
 									</div>
 								</fieldset>
@@ -1279,12 +1279,12 @@ class Settings_Page {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_form_style]" value="wizard" <?php checked( $s['submission_form_style'] ?? $d['submission_form_style'], 'wizard' ); ?> />
 											<strong><?php esc_html_e( 'Step-by-step wizard', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> - <?php esc_html_e( 'guided steps with a progress bar. Best when listing types have many fields.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'guided steps with a progress bar. Best when listing types have many fields.', 'wb-listora' ); ?></span>
 										</label>
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[submission_form_style]" value="single_form" <?php checked( $s['submission_form_style'] ?? $d['submission_form_style'], 'single_form' ); ?> />
 											<strong><?php esc_html_e( 'Single page form', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> - <?php esc_html_e( 'every field on one page. Fastest for short forms and returning submitters.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'every field on one page. Fastest for short forms and returning submitters.', 'wb-listora' ); ?></span>
 										</label>
 									</div>
 									<p class="description">

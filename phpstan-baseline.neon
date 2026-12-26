@@ -319,12 +319,6 @@ parameters:
 			path: includes/admin/class-pro-promotion.php
 
 		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:ajax_validate_license\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
 			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:enqueue_admin_assets\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -349,37 +343,7 @@ parameters:
 			path: includes/admin/class-pro-promotion.php
 
 		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_comparison_matrix\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
 			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_dashboard_widget\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_faq\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_feature_highlights\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_license_activation\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: includes/admin/class-pro-promotion.php
-
-		-
-			message: '#^Method WBListora\\Admin\\Pro_Promotion\:\:render_social_proof\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: includes/admin/class-pro-promotion.php

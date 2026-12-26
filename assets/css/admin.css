@@ -124,9 +124,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 16px 0 20px;
+	padding: 0;
 	margin-bottom: 20px;
-	border-bottom: 1px solid var(--listora-border);
 }
 
 .listora-page-header__left {
@@ -774,11 +773,8 @@ a.listora-stat-card:focus-visible {
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 1rem 1.25rem;
+	padding: 2px 0 0;
 	margin-bottom: 1.25rem;
-	background: var(--listora-bg-muted);
-	border: 1px solid var(--listora-border);
-	border-radius: 8px;
 }
 
 .listora-tab-header__text {
@@ -788,16 +784,14 @@ a.listora-stat-card:focus-visible {
 
 .listora-tab-header__title {
 	margin: 0 0 0.25rem;
-	font-size: 0.75rem;
+	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
 	color: var(--listora-fg-default);
 }
 
 .listora-tab-header__desc {
 	margin: 0;
-	font-size: 0.85rem;
+	font-size: 13px;
 	color: var(--listora-fg-muted);
 	line-height: 1.5;
 }
@@ -866,16 +860,14 @@ a.listora-stat-card:focus-visible {
 
 .listora-settings-block__head .listora-settings-block__title {
 	margin: 0 0 0.25rem;
-	font-size: 0.75rem;
+	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
 	color: var(--listora-fg-default);
 }
 
 .listora-settings-block__head .listora-settings-block__desc {
 	margin: 0;
-	font-size: 0.85rem;
+	font-size: 13px;
 	color: var(--listora-fg-muted);
 	line-height: 1.5;
 }
@@ -960,7 +952,7 @@ a.listora-stat-card:focus-visible {
 	 * wherever it is rendered — which is the entire point of scoping to the
 	 * block instead of to an ancestor.
 	 */
-	padding-block: 0.5rem 1rem;
+	padding-block: 0;
 	/*
 	 * Fixed layout, so ONE long label cannot widen the column for the whole
 	 * table and drag that row's field out of line with every other row.
@@ -969,11 +961,12 @@ a.listora-stat-card:focus-visible {
 	 */
 	table-layout: fixed;
 	width: 100%;
+	border-collapse: collapse;
 }
 
 .listora-settings-block .form-table th {
 	width: var(--listora-settings-label-col, 220px);
-	padding-block: 14px;
+	padding-block: 20px;
 	/*
 	 * The 24px leading inset lives on the CELL, not on the <table>.
 	 * Padding set on the table element did compute (24px) but did not move the
@@ -983,6 +976,34 @@ a.listora-stat-card:focus-visible {
 	 */
 	padding-inline: var(--listora-space-6, 24px) var(--listora-space-4, 16px);
 	font-weight: var(--listora-weight-semibold, 600);
+}
+
+/* A line between rows, as in every Wbcom settings card. */
+/* Counted from the first visible row: a hidden row at the end must not leave a line under the last one. */
+.listora-settings-block > .form-table tr:not([hidden]) ~ tr:not([hidden]) > :is(th, td) {
+	border-block-start: 1px solid var(--listora-border);
+}
+
+@media screen and (max-width: 782px) {
+	.listora-settings-block > .form-table tr:not([hidden]) ~ tr:not([hidden]) > th + td {
+		border-block-start: 0;
+	}
+
+	/* The option name on its line, what it does under it. */
+	.listora-settings-pane .listora-settings-block .listora-field-group:has(input[type="radio"]) label {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 0.5rem;
+		align-items: center;
+	}
+
+	.listora-settings-pane .listora-settings-block .listora-field-group:has(input[type="radio"]) .listora-field-group__hint {
+		grid-column: 2;
+	}
+
+	.wb-listora-admin .listora-settings-pane .listora-settings-block .listora-field-group:has(input[type="radio"]) .listora-field-group__hint::before {
+		content: none;
+	}
 }
 
 .listora-settings-block .form-table td {
@@ -1117,7 +1138,7 @@ a.listora-stat-card:focus-visible {
 .listora-settings-pane .listora-settings-block .form-table th {
 	width: 220px;
 	padding: 14px 10px 14px 0;
-	font-weight: 500;
+	font-weight: 600;
 	vertical-align: top;
 	color: var(--listora-fg-default);
 }
@@ -1143,10 +1164,10 @@ a.listora-stat-card:focus-visible {
 .listora-settings-pane .listora-settings-block .form-table select,
 .listora-settings-pane .listora-settings-block .form-table textarea {
 	max-width: 100%;
-	border: 1px solid var(--listora-border);
+	border: 1px solid color-mix(in srgb, var(--listora-fg-default) 45%, var(--listora-bg-elevated));
 	border-radius: 6px;
 	padding: 6px 12px;
-	background: var(--listora-bg-elevated);
+	background-color: var(--listora-bg-elevated); /* never the shorthand: it wipes core's select arrow */
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1174,9 +1195,26 @@ a.listora-stat-card:focus-visible {
 	gap: 0.5rem;
 }
 
+.listora-settings-pane .listora-settings-block .listora-field-group + .listora-field-group,
+.listora-settings-pane .listora-settings-block .listora-field-group + input[type="hidden"] + .listora-field-group {
+	margin-block-start: 0.75rem;
+}
+
+/* Tick lists read across, so a site with many roles does not fill the screen. */
+.listora-settings-pane .listora-settings-block .listora-field-group:has(input[type="checkbox"]) {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 0.25rem 1rem;
+}
+
+.listora-settings-pane .listora-settings-block .listora-field-group input:is([type="checkbox"], [type="radio"]) {
+	flex: none;
+	margin-block: 0;
+}
+
 .listora-settings-pane .listora-settings-block .listora-field-group label {
 	display: inline-flex;
-	align-items: baseline;
+	align-items: center;
 	gap: 0.35rem;
 	line-height: 1.5;
 }
@@ -1188,6 +1226,10 @@ a.listora-stat-card:focus-visible {
 .listora-settings-pane .listora-settings-block .listora-field-group__hint {
 	color: var(--listora-fg-muted);
 	font-size: 0.85rem;
+}
+
+.listora-settings-pane .listora-settings-block .listora-field-group__hint::before {
+	content: "- ";
 }
 
 .listora-settings-pane .listora-settings-block .listora-field-group__disabled {
@@ -1267,6 +1309,11 @@ a.listora-stat-card:focus-visible {
 	margin-top: 0.25rem;
 }
 
+.wb-listora-admin .listora-settings-pane .listora-settings-block .form-table .listora-role-limits-table :is(th, td) {
+	padding-inline: 16px;
+	vertical-align: middle;
+}
+
 .listora-settings-pane .listora-settings-block .listora-role-limits-table th:first-child,
 .listora-settings-pane .listora-settings-block .listora-role-limits-table td:first-child {
 	width: 45%;
@@ -1275,6 +1322,17 @@ a.listora-stat-card:focus-visible {
 .listora-settings-pane .listora-settings-block .listora-role-limits-table th:nth-child(2),
 .listora-settings-pane .listora-settings-block .listora-role-limits-table td:nth-child(2) {
 	width: 25%;
+}
+
+/* A button on the same line as a field is as tall as the field. */
+.wp-admin .wb-listora-admin .listora-settings-block input[type="text"] ~ .listora-btn,
+.wp-admin .wb-listora-admin .listora-settings-block input[type="search"] ~ .listora-btn {
+	min-height: 40px;
+}
+
+/* Buttons side by side in a row keep the same gap as everywhere else. */
+.listora-settings-block .form-table .button + .button {
+	margin-inline-start: 8px;
 }
 
 /* Currency select — slightly wider to fit "USD ($)" style options. */
@@ -1777,7 +1835,7 @@ a.listora-stat-card:focus-visible {
  */
 @media (pointer: coarse) {
 
-	.listora-settings-nav-item {
+	.listora-settings-sidebar .listora-settings-nav-item {
 		min-height: var(--listora-tap-target, 40px);
 	}
 
@@ -1931,4 +1989,283 @@ a.listora-stat-card:focus-visible {
 /* Cards stacked straight under the page wrapper keep one gap between them. */
 .wrap.wb-listora-admin > .listora-card + .listora-card {
 	margin-block-start: 1.25rem;
+}
+
+/* Wbcom Collection offer: the sale colours are the same in light and dark. */
+.listora-offer {
+	--listora-offer-bg: #06281d;
+	--listora-offer-gold: #f2c14e;
+	--listora-offer-red: #c8202f;
+	--listora-offer-text: #fff;
+	--listora-offer-muted: #c4d8cf;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	margin: 0 0 20px;
+	padding: 22px 24px;
+	border-block-end: 3px solid var(--listora-offer-gold);
+	border-radius: 12px;
+	background: var(--listora-offer-bg);
+	color: var(--listora-offer-text);
+}
+
+.listora-offer__body { flex: 1; min-width: 0; }
+
+.listora-offer .listora-offer__sale {
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--listora-offer-gold);
+}
+
+.listora-offer .listora-offer__body .listora-offer__title {
+	display: block;
+	margin: 0 0 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: normal;
+	line-height: 1.3;
+	text-transform: none;
+	color: var(--listora-offer-text);
+}
+
+.listora-offer .listora-offer__desc {
+	margin: 0;
+	max-width: 62ch;
+	line-height: 1.5;
+	color: var(--listora-offer-muted);
+}
+
+.listora-offer__logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-block-start: 12px;
+}
+
+.listora-offer__logos img {
+	box-sizing: border-box;
+	padding: 3px;
+	border-radius: 8px;
+	background: var(--listora-offer-text);
+}
+
+.listora-offer__action { flex: 0 0 auto; text-align: center; }
+
+.listora-offer .listora-offer__button,
+.listora-offer .listora-offer__button:visited {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 20px;
+	border-radius: 9px;
+	background: var(--listora-offer-red);
+	color: var(--listora-offer-text);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.listora-offer .listora-offer__button:hover,
+.listora-offer .listora-offer__button:focus,
+.listora-offer .listora-offer__button:active { color: var(--listora-offer-text); text-decoration: underline; }
+.listora-offer .listora-offer__button:focus-visible { outline: 2px solid var(--listora-offer-gold); outline-offset: 2px; }
+
+.listora-offer .listora-offer__code { margin: 10px 0 0; color: var(--listora-offer-muted); }
+
+.listora-offer code {
+	padding: 3px 8px;
+	border: 1px dashed var(--listora-offer-gold);
+	border-radius: 6px;
+	background: none;
+	color: var(--listora-offer-text);
+	font-weight: 700;
+}
+
+.listora-offer--line {
+	display: block;
+	padding: 12px 18px;
+	font-size: 14px;
+	line-height: 2;
+}
+
+@media (max-width: 782px) {
+	.listora-offer { flex-direction: column; align-items: stretch; gap: 18px; padding: 20px; }
+	.listora-offer--line { display: block; padding: 12px 16px; }
+}
+
+/* ── Free vs Pro and Add-ons pages: the same in every Wbcom plugin ── */
+.listora-pages {
+	--listora-pages-accent: var(--listora-primary, #2271b1);
+	--listora-pages-surface: #fff;
+	--listora-pages-soft: #f6f7f9;
+	--listora-pages-line: #e3e6ea;
+	--listora-pages-text: #1d2327;
+	--listora-pages-muted: #50575e;
+	--listora-pages-yes: #15803d;
+	color: var(--listora-pages-text);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.listora-pages p { margin: 0; font-size: 14px; }
+
+.listora-pages__intro {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	margin-block-end: 16px;
+}
+
+.listora-pages .listora-pages__intro p { max-width: 72ch; font-size: 15px; }
+
+.listora-pages .listora-pages__button,
+.listora-pages .listora-pages__button:visited {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 9px;
+	background: var(--listora-pages-accent);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.listora-pages .listora-pages__button:hover,
+.listora-pages .listora-pages__button:focus { color: #fff; filter: brightness(0.9); }
+.listora-pages .listora-pages__button:focus-visible { outline: 2px solid var(--listora-pages-accent); outline-offset: 2px; }
+
+.listora-pages__panel,
+.listora-pages__card {
+	border: 1px solid var(--listora-pages-line);
+	border-radius: 12px;
+	background: var(--listora-pages-surface);
+}
+
+.listora-pages__panel { overflow: hidden; }
+.listora-pages__table { width: 100%; border-collapse: collapse; }
+
+.listora-pages .listora-pages__table th,
+.listora-pages .listora-pages__table td {
+	width: auto;
+	padding: 12px 20px;
+	border: 0;
+	border-block-end: 1px solid var(--listora-pages-line);
+	background: none;
+	color: inherit;
+	font-size: 14px;
+	font-weight: 400;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.listora-pages .listora-pages__table tbody:last-child tr:last-child > * { border-block-end: 0; }
+
+.listora-pages .listora-pages__table thead th,
+.listora-pages .listora-pages__table .listora-pages__group-row {
+	background: var(--listora-pages-soft);
+	color: var(--listora-pages-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.listora-pages .listora-pages__table .listora-pages__group-row { background: none; padding-block-start: 22px; color: var(--listora-pages-text); }
+.listora-pages .listora-pages__table .listora-pages__mark { width: 90px; }
+.listora-pages__tick { display: block; color: var(--listora-pages-yes); }
+.listora-pages__table strong { font-weight: 600; }
+.listora-pages__desc { display: block; margin-block-start: 4px; color: var(--listora-pages-muted); font-size: 13px; }
+.listora-pages .listora-pages__foot { margin-block-start: 16px; color: var(--listora-pages-muted); }
+
+.listora-pages:not(:last-child) { margin-block-end: 28px; }
+
+.listora-pages h2.listora-pages__group {
+	display: block;
+	margin: 28px 0 12px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--listora-pages-text);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.listora-pages h2.listora-pages__group:first-child { margin-block-start: 0; }
+
+.listora-pages__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+	gap: 16px;
+}
+
+.listora-pages .listora-pages__card > h3 { margin: 0; padding: 0; color: var(--listora-pages-text); font-size: 15px; font-weight: 600; line-height: 1.35; }
+
+.listora-pages__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--listora-pages-accent) 12%, var(--listora-pages-surface));
+	color: var(--listora-pages-accent);
+}
+
+.listora-pages__card { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+.listora-pages__card p { color: var(--listora-pages-muted); }
+.listora-pages__head { display: flex; align-items: center; gap: 10px; }
+.listora-pages__head img { box-sizing: border-box; padding: 4px; border: 1px solid var(--listora-pages-line); border-radius: 10px; background: #fff; }
+
+.listora-pages .listora-pages__head h3 {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	color: var(--listora-pages-text);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.listora-pages__badge { flex-shrink: 0; white-space: nowrap; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.6; }
+.listora-pages__badge.is-active { background: #dcfce7; color: #166534; }
+.listora-pages__badge.is-installed_inactive { background: #fef3c7; color: #92400e; }
+.listora-pages__badge.is-not_installed { background: var(--listora-pages-soft); color: var(--listora-pages-muted); }
+.listora-pages .listora-pages__card .listora-pages__unlocks { margin-block-start: 6px; font-size: 13px; }
+.listora-pages .listora-pages__card .listora-pages__unlocks.is-active { color: var(--listora-pages-yes); }
+
+.listora-pages__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 44px; margin-block-start: auto; }
+.listora-pages__actions form { margin: 0; }
+
+.listora-pages__actions a,
+.listora-pages__foot a { color: var(--listora-pages-accent); font-weight: 600; text-decoration: none; }
+.listora-pages__actions a:hover,
+.listora-pages__foot a:hover { text-decoration: underline; }
+
+@media (max-width: 782px) {
+	.listora-pages__intro { flex-direction: column; align-items: stretch; gap: 14px; }
+	.listora-pages .listora-pages__table th,
+	.listora-pages .listora-pages__table td { padding: 12px; }
+	.listora-pages .listora-pages__table .listora-pages__mark { width: 48px; }
 }

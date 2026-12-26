@@ -66,6 +66,9 @@ Administrators can set up and run the whole directory with their own AI tools, a
 * Improve  - A category or feature added while you look at one listing type belongs to that type.
 * Improve  - The Listing Search block shows your own listing types and texts in the block editor.
 * Improve  - The check for a listing sent twice no longer counts your own drafts.
+* Improve  - The Add-ons page lists the plugins on your site, what you can add, our themes and the Wbcom Collection, and installs a free plugin in one click.
+* Improve  - A new Free vs Pro page shows what each edition does for you, and offers Activate when Pro is installed but not active.
+* Improve  - Every settings screen has the same clear layout, with larger fields and buttons and a menu that fits a phone.
 * Fix      - An import that the server stopped continues at the next row, and no listing is added twice.
 * Fix      - A gallery picture that does not answer no longer holds up an import, and a picture that stops it twice is left out.
 * Fix      - An export in pages no longer repeats or skips listings that have the same date.

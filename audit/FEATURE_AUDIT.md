@@ -105,8 +105,7 @@ All blocks register under namespace `listora/` and use the WordPress Interactivi
 |---|---|---|---|---|---|---|
 | 1 | `listora_dismiss_onboarding` | `Admin::ajax_dismiss_onboarding` | `includes/admin/class-admin.php` | `listora_admin_nonce` | `manage_listora_settings` | Dismiss onboarding banner |
 | 2 | `listora_run_migration` | `Admin::ajax_run_migration` | `includes/admin/class-admin.php` | `listora_admin_nonce` | `manage_listora_settings` | Run DB migration |
-| 3 | `wb_listora_validate_license` | `Pro_Promotion::ajax_validate_license` | `includes/admin/class-pro-promotion.php` | `wb_listora_promo_nonce` | `manage_listora_settings` | Validate Pro license from promo CTA |
-| 4 | `wb_listora_dismiss_promo` | `Pro_Promotion::ajax_dismiss_promo` | `includes/admin/class-pro-promotion.php` | `wb_listora_promo_nonce` | `manage_listora_settings` | Dismiss Pro promo (3-day cookie) |
+| 3 | `wb_listora_dismiss_promo` | `Pro_Promotion::ajax_dismiss_promo` | `includes/admin/class-pro-promotion.php` | `wb_listora_promo_nonce` | `manage_listora_settings` | Dismiss Pro promo (3-day cookie) |
 
 The frontend uses REST exclusively — no `wp-admin/admin-ajax.php` from blocks.
 

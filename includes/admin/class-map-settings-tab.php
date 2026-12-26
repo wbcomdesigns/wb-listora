@@ -73,7 +73,7 @@ class Map_Settings_Tab {
 										<label>
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[map_provider]" value="<?php echo esc_attr( $listora_provider->slug() ); ?>" <?php checked( $listora_current, $listora_provider->slug() ); ?> />
 											<strong><?php echo esc_html( $listora_provider->label() ); ?></strong>
-											<span class="listora-field-group__hint"> &mdash; <?php echo esc_html( '' === $listora_provider->key_setting() ? __( 'free, no API key required.', 'wb-listora' ) : __( 'enter your API key below to activate.', 'wb-listora' ) ); ?></span>
+											<span class="listora-field-group__hint"><?php echo esc_html( '' === $listora_provider->key_setting() ? __( 'free, no API key required.', 'wb-listora' ) : __( 'enter your API key below to activate.', 'wb-listora' ) ); ?></span>
 										</label>
 										<?php endforeach; ?>
 										<?php
@@ -84,7 +84,7 @@ class Map_Settings_Tab {
 										<label class="listora-field-group__disabled">
 											<input type="radio" name="<?php echo esc_attr( $opt ); ?>[map_provider]" value="google" disabled />
 											<strong><?php esc_html_e( 'Google Maps', 'wb-listora' ); ?></strong>
-											<span class="listora-field-group__hint"> &mdash; <?php esc_html_e( 'requires the Pro add-on.', 'wb-listora' ); ?></span>
+											<span class="listora-field-group__hint"><?php esc_html_e( 'requires the Pro add-on.', 'wb-listora' ); ?></span>
 										</label>
 										<?php endif; ?>
 									</div>
@@ -108,7 +108,7 @@ class Map_Settings_Tab {
 								<input
 									type="url"
 									id="wb_listora_map_tile_url"
-									class="regular-text code"
+									class="regular-text"
 									name="<?php echo esc_attr( $opt ); ?>[map_tile_url]"
 									value="<?php echo esc_attr( (string) ( $s['map_tile_url'] ?? '' ) ); ?>"
 									placeholder="https://tiles.example.com/{z}/{x}/{y}.png"

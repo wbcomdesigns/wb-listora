@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: wb-listora 2.1.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
-"POT-Creation-Date: 2026-12-25T04:03:53+00:00\n"
+"Report-Msgid-Bugs-To: https://wbcomdesigns.com/support/#submit-ticket-"
+"section\n"
+"POT-Creation-Date: 2026-12-26T09:06:59+00:00\n"
 "PO-Revision-Date: 2026-08-05T06:36:27+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -155,7 +156,7 @@ msgid "You're viewing this as a site manager."
 msgstr "Vous consultez cette page en tant que gestionnaire du site."
 
 #: blocks/listing-detail/render.php:355 blocks/user-dashboard/render.php:452
-#: includes/class-assets.php:443 includes/workflow/class-status-manager.php:711
+#: includes/class-assets.php:443 includes/workflow/class-status-manager.php:842
 msgid "Published"
 msgstr "Publié"
 
@@ -165,7 +166,7 @@ msgstr "En attente d'examen"
 
 #: blocks/listing-detail/render.php:363 blocks/user-dashboard/render.php:460
 #: includes/admin/class-type-editor.php:389
-#: includes/workflow/class-status-manager.php:709
+#: includes/workflow/class-status-manager.php:840
 msgid "Draft"
 msgstr "Brouillon"
 
@@ -180,8 +181,8 @@ msgid "Expired"
 msgstr "Expiré"
 
 #: blocks/listing-detail/render.php:375 blocks/user-dashboard/render.php:468
-#: includes/admin/class-admin.php:1773 includes/admin/class-admin.php:1922
-#: includes/admin/class-admin.php:2202 includes/admin/class-admin.php:2311
+#: includes/admin/class-admin.php:1774 includes/admin/class-admin.php:1923
+#: includes/admin/class-admin.php:2203 includes/admin/class-admin.php:2312
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr "Rejeté"
@@ -212,7 +213,7 @@ msgid "This listing has expired, so its details may be out of date."
 msgstr "Cette annonce a expiré : ses informations peuvent être obsolètes."
 
 #: blocks/listing-detail/render.php:446
-#: includes/core/class-term-archives.php:243
+#: includes/core/class-term-archives.php:264
 msgid "Breadcrumb"
 msgstr "Fil d'Ariane"
 
@@ -329,8 +330,8 @@ msgstr "Annonces similaires"
 
 #: blocks/listing-detail/render.php:1011 blocks/listing-detail/render.php:1047
 #: includes/admin/class-admin-table.php:229
-#: includes/admin/class-pro-promotion.php:212
-#: includes/admin/class-pro-promotion.php:870
+#: includes/admin/class-pro-promotion.php:211
+#: includes/admin/class-pro-promotion.php:404
 #: includes/admin/class-settings-page.php:1602 includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:580
@@ -621,7 +622,7 @@ msgstr ""
 "Connectez-vous pour voir vos annonces, vos avis et vos lieux enregistrés."
 
 #: blocks/user-dashboard/render.php:456
-#: includes/workflow/class-status-manager.php:710
+#: includes/workflow/class-status-manager.php:841
 msgid "Pending Review"
 msgstr "En attente d'examen"
 
@@ -635,7 +636,7 @@ msgstr "En attente de crédits"
 
 #: blocks/user-dashboard/render.php:541 includes/admin/class-admin-hubs.php:58
 #: includes/admin/class-admin.php:400 includes/admin/class-admin.php:401
-#: includes/admin/class-admin.php:1450
+#: includes/admin/class-admin.php:1451
 #: src/blocks/listing-submission/index.js:71
 msgid "Dashboard"
 msgstr "Tableau de bord"
@@ -647,7 +648,7 @@ msgid "Hello, %s!"
 msgstr "Bonjour, %s !"
 
 #: blocks/user-dashboard/render.php:591 blocks/user-dashboard/render.php:776
-#: includes/admin/class-admin.php:1454
+#: includes/admin/class-admin.php:1455
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-settings-page.php:1143
@@ -767,6 +768,8 @@ msgstr "Annonces actives : %d. Ouvrir Mes annonces."
 #: blocks/user-dashboard/render.php:831
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
+#: includes/integrations/class-product-pages.php:179
+#: includes/integrations/class-product-pages.php:239
 #: templates/blocks/user-dashboard/tab-listings.php:144
 msgid "Active"
 msgstr "Actif"
@@ -777,9 +780,9 @@ msgstr "Actif"
 msgid "Pending: %d. Open My Listings."
 msgstr "En attente : %d. Ouvrir Mes annonces."
 
-#: blocks/user-dashboard/render.php:851 includes/admin/class-admin.php:1771
-#: includes/admin/class-admin.php:1921 includes/admin/class-admin.php:2200
-#: includes/admin/class-admin.php:2310
+#: blocks/user-dashboard/render.php:851 includes/admin/class-admin.php:1772
+#: includes/admin/class-admin.php:1922 includes/admin/class-admin.php:2201
+#: includes/admin/class-admin.php:2311
 msgid "Pending"
 msgstr "En attente"
 
@@ -790,8 +793,8 @@ msgid "Reviews: %d. Open Reviews tab."
 msgstr "Avis : %d. Ouvrir l’onglet Avis."
 
 #: blocks/user-dashboard/render.php:869 includes/admin/class-admin.php:470
-#: includes/admin/class-admin.php:471 includes/admin/class-admin.php:920
-#: includes/admin/class-admin.php:1481 includes/admin/class-admin.php:1755
+#: includes/admin/class-admin.php:471 includes/admin/class-admin.php:921
+#: includes/admin/class-admin.php:1482 includes/admin/class-admin.php:1756
 #: includes/admin/class-email-templates-page.php:386
 #: includes/admin/class-email-templates-page.php:393
 #: includes/admin/class-email-templates-page.php:400
@@ -828,7 +831,7 @@ msgid "Claims (%d pending)"
 msgstr "Demandes de propriété (%d en attente)"
 
 #: blocks/user-dashboard/render.php:921 includes/admin/class-admin.php:480
-#: includes/admin/class-admin.php:481 includes/admin/class-admin.php:2185
+#: includes/admin/class-admin.php:481 includes/admin/class-admin.php:2186
 #: includes/admin/class-email-templates-page.php:423
 #: includes/admin/class-email-templates-page.php:430
 #: includes/admin/class-email-templates-page.php:437
@@ -868,9 +871,9 @@ msgid "Limit"
 msgstr "Limite"
 
 #: blocks/user-dashboard/render.php:981
-#: includes/admin/class-credits-settings-tab.php:417
-#: includes/admin/class-credits-settings-tab.php:459
-#: includes/admin/class-credits-settings-tab.php:506
+#: includes/admin/class-credits-settings-tab.php:413
+#: includes/admin/class-credits-settings-tab.php:455
+#: includes/admin/class-credits-settings-tab.php:502
 msgid "Unlimited"
 msgstr "Illimité"
 
@@ -943,7 +946,7 @@ msgstr ""
 "période."
 
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
-#: includes/admin/class-admin-hubs.php:59 includes/admin/class-admin.php:915
+#: includes/admin/class-admin-hubs.php:59 includes/admin/class-admin.php:916
 #: includes/admin/class-email-templates-page.php:314
 #: includes/admin/class-email-templates-page.php:321
 #: includes/admin/class-email-templates-page.php:328
@@ -985,12 +988,12 @@ msgid "Moderation"
 msgstr "Modération"
 
 #: includes/admin/class-admin-hubs.php:73
-#: includes/admin/class-pro-promotion.php:598
 #: includes/admin/class-settings-page.php:513
 msgid "Monetization"
 msgstr "Monétisation"
 
 #: includes/admin/class-admin-hubs.php:74
+#: includes/integrations/free-vs-pro.php:76
 msgid "Analytics"
 msgstr "Statistiques"
 
@@ -1002,7 +1005,7 @@ msgstr "Outils"
 #: includes/admin/class-admin-hubs.php:76 includes/admin/class-admin.php:490
 #: includes/admin/class-admin.php:491
 #: includes/admin/class-settings-page.php:725
-#: includes/admin/views/integrations.php:84
+#: includes/admin/views/integrations.php:77
 #: includes/rest/class-manage-controller.php:228
 #: src/editor/server-side-block.js:20
 msgid "Settings"
@@ -1166,12 +1169,17 @@ msgstr "Étiquettes"
 msgid "Service Categories"
 msgstr "Catégories de services"
 
-#: includes/admin/class-admin.php:501 includes/admin/class-admin.php:502
+#: includes/admin/class-admin.php:496
+#: includes/admin/class-settings-page.php:536
+msgid "Add-ons"
+msgstr "Extensions"
+
+#: includes/admin/class-admin.php:502 includes/admin/class-admin.php:503
 #: includes/admin/class-email-log-page.php:84
 msgid "Email Log"
 msgstr "Journal des e-mails"
 
-#: includes/admin/class-admin.php:511 includes/admin/class-admin.php:512
+#: includes/admin/class-admin.php:512 includes/admin/class-admin.php:513
 #: includes/admin/class-leads-page.php:106
 #: includes/core/class-leads-dashboard-tab.php:72
 #: includes/core/class-leads-dashboard-tab.php:94
@@ -1179,123 +1187,121 @@ msgstr "Journal des e-mails"
 msgid "Leads"
 msgstr "Prospects"
 
-#: includes/admin/class-admin.php:524 includes/admin/class-admin.php:525
-#: includes/admin/class-settings-page.php:536
-#: includes/admin/views/integrations.php:34
+#: includes/admin/class-admin.php:525 includes/admin/class-admin.php:526
+#: includes/admin/views/integrations.php:27
 msgid "Integrations"
 msgstr "Intégrations"
 
-#: includes/admin/class-admin.php:542 includes/admin/class-admin.php:543
+#: includes/admin/class-admin.php:543 includes/admin/class-admin.php:544
 #: includes/admin/class-health-check.php:52
 #: includes/admin/class-health-check.php:141
 msgid "Health Check"
 msgstr "Bilan de santé"
 
-#: includes/admin/class-admin.php:562 includes/admin/class-admin.php:563
-#: includes/admin/class-admin.php:572
+#: includes/admin/class-admin.php:563 includes/admin/class-admin.php:564
+#: includes/admin/class-admin.php:573
 msgid "Setup Wizard"
 msgstr "Assistant de configuration"
 
 #. translators: %s: product name
-#: includes/admin/class-admin.php:771
+#: includes/admin/class-admin.php:772
 #, php-format
 msgid "Welcome to %s! Complete the setup wizard to get started."
 msgstr ""
 "Bienvenue sur %s ! Terminez l’assistant de configuration pour commencer."
 
-#: includes/admin/class-admin.php:773
+#: includes/admin/class-admin.php:774
 msgid "Start Setup"
 msgstr "Démarrer la configuration"
 
-#: includes/admin/class-admin.php:775 includes/admin/class-admin.php:1156
-#: includes/admin/class-admin.php:1176
-#: includes/admin/class-pro-promotion.php:926
+#: includes/admin/class-admin.php:776 includes/admin/class-admin.php:1157
+#: includes/admin/class-admin.php:1177
+#: includes/admin/class-pro-promotion.php:460
 #: includes/page-registry-helpers.php:258
 msgid "Dismiss"
 msgstr "Ignorer"
 
 #. translators: %s: product name
-#: includes/admin/class-admin.php:883
+#: includes/admin/class-admin.php:884
 #, php-format
 msgid "%s Overview"
 msgstr "Vue d’ensemble de %s"
 
-#: includes/admin/class-admin.php:925
+#: includes/admin/class-admin.php:926
 msgid "Claims Pending"
 msgstr "Demandes de propriété en attente"
 
-#: includes/admin/class-admin.php:931
+#: includes/admin/class-admin.php:932
 msgid "Pending Total"
 msgstr "Total en attente"
 
-#: includes/admin/class-admin.php:939
+#: includes/admin/class-admin.php:940
 msgid "View Full Dashboard"
 msgstr "Afficher le tableau de bord complet"
 
-#: includes/admin/class-admin.php:964 includes/admin/class-admin.php:2572
+#: includes/admin/class-admin.php:965 includes/admin/class-admin.php:2573
 #: includes/admin/class-listing-columns.php:758
 #: includes/admin/class-listing-columns.php:819
-#: includes/admin/class-pro-promotion.php:1010
 msgid "Permission denied."
 msgstr "Autorisation refusée."
 
-#: includes/admin/class-admin.php:1016
+#: includes/admin/class-admin.php:1017
 msgid "Plugin activated"
 msgstr "Plugin activé"
 
-#: includes/admin/class-admin.php:1021
+#: includes/admin/class-admin.php:1022
 msgid "Setup wizard completed"
 msgstr "Assistant de configuration terminé"
 
-#: includes/admin/class-admin.php:1027
+#: includes/admin/class-admin.php:1028
 msgid "First listing created"
 msgstr "Première annonce créée"
 
-#: includes/admin/class-admin.php:1033
+#: includes/admin/class-admin.php:1034
 msgid "Directory page configured"
 msgstr "Page du répertoire configurée"
 
-#: includes/admin/class-admin.php:1040
+#: includes/admin/class-admin.php:1041
 msgid "Map tile source selected"
 msgstr "Source des tuiles de carte sélectionnée"
 
-#: includes/admin/class-admin.php:1041
+#: includes/admin/class-admin.php:1042
 msgid "Map settings configured"
 msgstr "Paramètres de la carte configurés"
 
-#: includes/admin/class-admin.php:1047
+#: includes/admin/class-admin.php:1048
 msgid "Email notifications configured"
 msgstr "Notifications par e-mail configurées"
 
-#: includes/admin/class-admin.php:1053
+#: includes/admin/class-admin.php:1054
 msgid "First review received"
 msgstr "Premier avis reçu"
 
-#: includes/admin/class-admin.php:1066
+#: includes/admin/class-admin.php:1067
 msgid "Directory pages in your menu"
 msgstr "Pages du répertoire dans votre menu"
 
-#: includes/admin/class-admin.php:1078
+#: includes/admin/class-admin.php:1079
 msgid "App: terms, community guidelines and abuse contact"
 msgstr ""
 "Application : conditions, règles de la communauté et contact pour les "
 "signalements"
 
-#: includes/admin/class-admin.php:1155
+#: includes/admin/class-admin.php:1156
 msgid "Setup complete: your directory is ready."
 msgstr "Configuration terminée : votre répertoire est prêt."
 
-#: includes/admin/class-admin.php:1155
+#: includes/admin/class-admin.php:1156
 #: includes/admin/class-advanced-settings-tab.php:43
 msgid "Re-run setup"
 msgstr "Relancer la configuration"
 
-#: includes/admin/class-admin.php:1165
+#: includes/admin/class-admin.php:1166
 msgid "Getting Started"
 msgstr "Mise en route"
 
 #. translators: 1: completed count, 2: total count
-#: includes/admin/class-admin.php:1169
+#: includes/admin/class-admin.php:1170
 #, php-format
 msgid "%1$d of %2$d step completed"
 msgid_plural "%1$d of %2$d steps completed"
@@ -1303,7 +1309,7 @@ msgstr[0] "%1$d étape sur %2$d terminée"
 msgstr[1] "%1$d étapes sur %2$d terminées"
 
 #. translators: %s: number of listings.
-#: includes/admin/class-admin.php:1246
+#: includes/admin/class-admin.php:1247
 #, php-format
 msgid "%s listing waiting for approval"
 msgid_plural "%s listings waiting for approval"
@@ -1311,7 +1317,7 @@ msgstr[0] "%s annonce en attente d’approbation"
 msgstr[1] "%s annonces en attente d’approbation"
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1253
+#: includes/admin/class-admin.php:1254
 #, php-format
 msgid "%s review to moderate"
 msgid_plural "%s reviews to moderate"
@@ -1319,7 +1325,7 @@ msgstr[0] "%s avis à modérer"
 msgstr[1] "%s avis à modérer"
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1260
+#: includes/admin/class-admin.php:1261
 #, php-format
 msgid "%s review reported by visitors"
 msgid_plural "%s reviews reported by visitors"
@@ -1327,7 +1333,7 @@ msgstr[0] "%s avis signalé par des visiteurs"
 msgstr[1] "%s avis signalés par des visiteurs"
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:1267
+#: includes/admin/class-admin.php:1268
 #, php-format
 msgid "%s ownership claim to decide"
 msgid_plural "%s ownership claims to decide"
@@ -1335,46 +1341,46 @@ msgstr[0] "%s demande de propriété à traiter"
 msgstr[1] "%s demandes de propriété à traiter"
 
 #. translators: 1: member name, 2: listing title.
-#: includes/admin/class-admin.php:1324
+#: includes/admin/class-admin.php:1325
 #, php-format
 msgid "%1$s submitted %2$s for approval"
 msgstr "%1$s a soumis %2$s pour approbation"
 
 #. translators: 1: member name, 2: listing title.
-#: includes/admin/class-admin.php:1324
+#: includes/admin/class-admin.php:1325
 #, php-format
 msgid "%1$s added %2$s"
 msgstr "%1$s a ajouté %2$s"
 
-#: includes/admin/class-admin.php:1325 includes/admin/class-admin.php:1357
+#: includes/admin/class-admin.php:1326 includes/admin/class-admin.php:1358
 msgid "A member"
 msgstr "Un membre"
 
 #. translators: 1: reviewer, 2: listing title, 3: star rating.
-#: includes/admin/class-admin.php:1342
+#: includes/admin/class-admin.php:1343
 #, php-format
 msgid "%1$s reviewed %2$s %3$s"
 msgstr "%1$s a évalué %2$s %3$s"
 
 #. translators: %d: rating.
-#: includes/admin/class-admin.php:1345
+#: includes/admin/class-admin.php:1346
 #, php-format
 msgid "%d out of 5 stars"
 msgstr "%d étoiles sur 5"
 
 #. translators: 1: member name, 2: listing title.
-#: includes/admin/class-admin.php:1356
+#: includes/admin/class-admin.php:1357
 #, php-format
 msgid "%1$s claimed %2$s"
 msgstr "%1$s a demandé la propriété de %2$s"
 
 #. translators: %s: user display name
-#: includes/admin/class-admin.php:1430
+#: includes/admin/class-admin.php:1431
 #, php-format
 msgid "Welcome, %s - your directory is live."
 msgstr "Bienvenue, %s : votre répertoire est en ligne."
 
-#: includes/admin/class-admin.php:1435
+#: includes/admin/class-admin.php:1436
 msgid ""
 "Next step: add your first listing or fine-tune your settings. The checklist "
 "below tracks your progress."
@@ -1382,119 +1388,120 @@ msgstr ""
 "Étape suivante : ajoutez votre première annonce ou affinez vos paramètres. "
 "La liste ci-dessous suit votre progression."
 
-#: includes/admin/class-admin.php:1440
+#: includes/admin/class-admin.php:1441
 msgid "Add first listing"
 msgstr "Ajouter une annonce"
 
-#: includes/admin/class-admin.php:1442
+#: includes/admin/class-admin.php:1443
 msgid "View directory"
 msgstr "Afficher le répertoire"
 
-#: includes/admin/class-admin.php:1452
+#: includes/admin/class-admin.php:1453
 msgid "What needs you today, and how the directory is doing."
 msgstr "Ce qui requiert votre attention aujourd’hui et l’état du répertoire."
 
-#: includes/admin/class-admin.php:1455
+#: includes/admin/class-admin.php:1456
 msgid "View Directory"
 msgstr "Afficher le répertoire"
 
-#: includes/admin/class-admin.php:1466 includes/admin/class-admin.php:1542
+#: includes/admin/class-admin.php:1467 includes/admin/class-admin.php:1543
 msgid "Needs attention"
 msgstr "À traiter"
 
-#: includes/admin/class-admin.php:1471
+#: includes/admin/class-admin.php:1472
 msgid "Waiting for your decision"
 msgstr "En attente de votre décision"
 
-#: includes/admin/class-admin.php:1471
+#: includes/admin/class-admin.php:1472
 msgid "Nothing waiting on you"
 msgstr "Rien ne demande votre attention"
 
-#: includes/admin/class-admin.php:1474
+#: includes/admin/class-admin.php:1475
 msgid "Published listings"
 msgstr "Annonces publiées"
 
-#: includes/admin/class-admin.php:1486
+#: includes/admin/class-admin.php:1487
 msgid "Approved and showing"
 msgstr "Approuvées et affichées"
 
-#: includes/admin/class-admin.php:1489
+#: includes/admin/class-admin.php:1490
 msgid "Members"
 msgstr "Membres"
 
 #. translators: %s: number of members.
-#: includes/admin/class-admin.php:1494
+#: includes/admin/class-admin.php:1495
 #, php-format
 msgid "%s saved a listing"
 msgid_plural "%s saved a listing"
 msgstr[0] "%s a enregistré une annonce"
 msgstr[1] "%s ont enregistré une annonce"
 
-#: includes/admin/class-admin.php:1512
+#: includes/admin/class-admin.php:1513
 msgid "New listings"
 msgstr "Nouvelles annonces"
 
-#: includes/admin/class-admin.php:1518 templates/emails/weekly-summary.php:57
+#: includes/admin/class-admin.php:1519 templates/emails/weekly-summary.php:57
 msgid "New reviews"
 msgstr "Nouveaux avis"
 
-#: includes/admin/class-admin.php:1524
+#: includes/admin/class-admin.php:1525
 msgid "New members"
 msgstr "Nouveaux membres"
 
-#: includes/admin/class-admin.php:1531 includes/admin/class-admin.php:1709
+#: includes/admin/class-admin.php:1532 includes/admin/class-admin.php:1710
 #: includes/admin/class-leads-page.php:154
 msgid "Last 30 days"
 msgstr "30 derniers jours"
 
-#: includes/admin/class-admin.php:1550
+#: includes/admin/class-admin.php:1551
+#: includes/integrations/class-product-pages.php:273
 msgid "Open"
 msgstr "Ouvrir"
 
-#: includes/admin/class-admin.php:1558
+#: includes/admin/class-admin.php:1559
 msgid "All caught up"
 msgstr "Tout est à jour"
 
-#: includes/admin/class-admin.php:1559
+#: includes/admin/class-admin.php:1560
 msgid "New submissions, reviews and claims that need a decision show up here."
 msgstr ""
 "Les nouvelles soumissions, avis et demandes de propriété nécessitant une "
 "décision apparaîtront ici."
 
-#: includes/admin/class-admin.php:1569
+#: includes/admin/class-admin.php:1570
 msgid "Recent activity"
 msgstr "Activité récente"
 
 #. translators: %s: human-readable time difference, e.g. "3 days".
-#: includes/admin/class-admin.php:1578
+#: includes/admin/class-admin.php:1579
 #: includes/admin/class-user-moderation.php:139
 #, php-format
 msgid "%s ago"
 msgstr "il y a %s"
 
-#: includes/admin/class-admin.php:1586
+#: includes/admin/class-admin.php:1587
 msgid "No activity yet"
 msgstr "Aucune activité pour le moment"
 
-#: includes/admin/class-admin.php:1587
+#: includes/admin/class-admin.php:1588
 msgid "New listings, reviews and claims appear here as they come in."
 msgstr ""
 "Les nouvelles annonces, avis et demandes de propriété apparaîtront ici au "
 "fur et à mesure."
 
-#: includes/admin/class-admin.php:1708 includes/admin/class-leads-page.php:153
+#: includes/admin/class-admin.php:1709 includes/admin/class-leads-page.php:153
 msgid "Last 7 days"
 msgstr "7 derniers jours"
 
-#: includes/admin/class-admin.php:1710 includes/admin/class-leads-page.php:155
+#: includes/admin/class-admin.php:1711 includes/admin/class-leads-page.php:155
 msgid "Last 90 days"
 msgstr "90 derniers jours"
 
-#: includes/admin/class-admin.php:1711
+#: includes/admin/class-admin.php:1712
 msgid "Last 12 months"
 msgstr "12 derniers mois"
 
-#: includes/admin/class-admin.php:1757
+#: includes/admin/class-admin.php:1758
 msgid ""
 "Approve reviews before they appear on listings, and see which ones visitors "
 "reported."
@@ -1502,7 +1509,7 @@ msgstr ""
 "Approuvez les avis avant leur affichage sur les annonces et consultez ceux "
 "signalés par les visiteurs."
 
-#: includes/admin/class-admin.php:1770 includes/admin/class-admin.php:2199
+#: includes/admin/class-admin.php:1771 includes/admin/class-admin.php:2200
 #: includes/admin/class-email-log-page.php:159
 #: includes/admin/class-leads-page.php:152
 #: templates/blocks/listing-search/filters.php:244
@@ -1512,14 +1519,14 @@ msgstr ""
 msgid "All"
 msgstr "Tous"
 
-#: includes/admin/class-admin.php:1772 includes/admin/class-admin.php:1920
-#: includes/admin/class-admin.php:2201 includes/admin/class-admin.php:2309
+#: includes/admin/class-admin.php:1773 includes/admin/class-admin.php:1921
+#: includes/admin/class-admin.php:2202 includes/admin/class-admin.php:2310
 #: templates/blocks/user-dashboard/tab-claims.php:34
 msgid "Approved"
 msgstr "Approuvés"
 
 #. translators: %d: number of stars.
-#: includes/admin/class-admin.php:1783
+#: includes/admin/class-admin.php:1784
 #, php-format
 msgid "%d star"
 msgid_plural "%d stars"
@@ -1527,7 +1534,7 @@ msgstr[0] "%d étoile"
 msgstr[1] "%d étoiles"
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1793
+#: includes/admin/class-admin.php:1794
 #: templates/blocks/listing-reviews/reviews.php:46
 #, php-format
 msgid "%s review"
@@ -1535,49 +1542,49 @@ msgid_plural "%s reviews"
 msgstr[0] "%s avis"
 msgstr[1] "%s avis"
 
-#: includes/admin/class-admin.php:1796
+#: includes/admin/class-admin.php:1797
 msgid "Search listing or review text"
 msgstr "Rechercher dans le texte d'une annonce ou d'un avis"
 
-#: includes/admin/class-admin.php:1800
+#: includes/admin/class-admin.php:1801
 msgid "Any rating"
 msgstr "Toutes les notes"
 
-#: includes/admin/class-admin.php:1805
+#: includes/admin/class-admin.php:1806
 msgid "Any listing type"
 msgstr "Tous les types d'annonces"
 
-#: includes/admin/class-admin.php:1810
+#: includes/admin/class-admin.php:1811
 msgid "Any time"
 msgstr "À tout moment"
 
-#: includes/admin/class-admin.php:1815
+#: includes/admin/class-admin.php:1816
 msgid "Owner reply: any"
 msgstr "Réponse du propriétaire : toutes"
 
-#: includes/admin/class-admin.php:1817
+#: includes/admin/class-admin.php:1818
 msgid "Has an owner reply"
 msgstr "Avec réponse du propriétaire"
 
-#: includes/admin/class-admin.php:1818
+#: includes/admin/class-admin.php:1819
 msgid "No owner reply"
 msgstr "Sans réponse du propriétaire"
 
-#: includes/admin/class-admin.php:1823
+#: includes/admin/class-admin.php:1824
 msgid "Reported or not"
 msgstr "Signalé ou non"
 
-#: includes/admin/class-admin.php:1824
+#: includes/admin/class-admin.php:1825
 msgid "Reported by visitors"
 msgstr "Signalé par des visiteurs"
 
-#: includes/admin/class-admin.php:1828
+#: includes/admin/class-admin.php:1829
 #: includes/privacy/class-privacy-exporter.php:338
 msgid "Review"
 msgstr "Avis"
 
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
-#: includes/admin/class-admin.php:1829 includes/admin/class-admin.php:2221
+#: includes/admin/class-admin.php:1830 includes/admin/class-admin.php:2222
 #: includes/admin/class-leads-page.php:174
 #: includes/admin/class-leads-page.php:305
 #: includes/admin/class-settings-page.php:1164
@@ -1592,11 +1599,11 @@ msgstr "Avis"
 msgid "Listing"
 msgstr "Annonce"
 
-#: includes/admin/class-admin.php:1831
+#: includes/admin/class-admin.php:1832
 msgid "Author"
 msgstr "Auteur"
 
-#: includes/admin/class-admin.php:1835
+#: includes/admin/class-admin.php:1836
 #: includes/admin/class-listing-columns.php:178
 #: includes/privacy/class-privacy-exporter.php:330
 #: templates/blocks/listing-reviews/review-form.php:47
@@ -1605,7 +1612,7 @@ msgstr "Auteur"
 msgid "Rating"
 msgstr "Évaluation"
 
-#: includes/admin/class-admin.php:1838 includes/admin/class-admin.php:2227
+#: includes/admin/class-admin.php:1839 includes/admin/class-admin.php:2228
 #: includes/admin/class-leads-page.php:181
 #: includes/admin/class-leads-page.php:307
 #: includes/admin/class-services-metabox.php:149
@@ -1619,7 +1626,7 @@ msgstr "Évaluation"
 msgid "Status"
 msgstr "Statut"
 
-#: includes/admin/class-admin.php:1840
+#: includes/admin/class-admin.php:1841
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
 #: templates/blocks/listing-search/filters.php:337
@@ -1628,22 +1635,22 @@ msgstr "Statut"
 msgid "Date"
 msgstr "Date"
 
-#: includes/admin/class-admin.php:1847 includes/admin/class-admin.php:1958
-#: includes/admin/class-admin.php:2236 includes/admin/class-admin.php:2344
+#: includes/admin/class-admin.php:1848 includes/admin/class-admin.php:1959
+#: includes/admin/class-admin.php:2237 includes/admin/class-admin.php:2345
 #: includes/admin/class-listing-bulk-actions.php:203
 #: includes/admin/class-listing-columns.php:721
 msgid "Approve"
 msgstr "Approuver"
 
-#: includes/admin/class-admin.php:1848 includes/admin/class-admin.php:1965
-#: includes/admin/class-admin.php:2237 includes/admin/class-admin.php:2357
+#: includes/admin/class-admin.php:1849 includes/admin/class-admin.php:1966
+#: includes/admin/class-admin.php:2238 includes/admin/class-admin.php:2358
 #: includes/admin/class-listing-bulk-actions.php:204
 #: includes/admin/class-listing-columns.php:726
 msgid "Reject"
 msgstr "Rejeter"
 
-#: includes/admin/class-admin.php:1849 includes/admin/class-admin.php:1970
-#: includes/admin/class-admin.php:2238 includes/admin/class-admin.php:2383
+#: includes/admin/class-admin.php:1850 includes/admin/class-admin.php:1971
+#: includes/admin/class-admin.php:2239 includes/admin/class-admin.php:2384
 #: includes/admin/class-leads-page.php:259
 #: includes/admin/class-services-metabox.php:151 includes/class-assets.php:505
 #: templates/blocks/user-dashboard/tab-listings.php:536
@@ -1651,25 +1658,25 @@ msgstr "Rejeter"
 msgid "Delete"
 msgstr "Supprimer"
 
-#: includes/admin/class-admin.php:1853
+#: includes/admin/class-admin.php:1854
 msgid "No reviews waiting"
 msgstr "Aucun avis en attente"
 
-#: includes/admin/class-admin.php:1853
+#: includes/admin/class-admin.php:1854
 #: templates/blocks/listing-detail/tabs.php:680
 #: templates/blocks/listing-reviews/reviews.php:104
 #: templates/blocks/user-dashboard/tab-reviews.php:200
 msgid "No reviews yet"
 msgstr "Aucun avis pour l'instant"
 
-#: includes/admin/class-admin.php:1854
+#: includes/admin/class-admin.php:1855
 msgid "Reviews appear here as visitors rate your listings."
 msgstr ""
 "Les avis apparaissent ici au fur et à mesure que les visiteurs notent vos "
 "annonces."
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1874
+#: includes/admin/class-admin.php:1875
 #, php-format
 msgid "%s review approved. It now shows on the listing."
 msgid_plural "%s reviews approved. They now show on their listings."
@@ -1677,7 +1684,7 @@ msgstr[0] "%s avis approuvé. Il s’affiche désormais sur l’annonce."
 msgstr[1] "%s avis approuvés. Ils s’affichent désormais sur leurs annonces."
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1876
+#: includes/admin/class-admin.php:1877
 #, php-format
 msgid "%s review rejected. It no longer shows on the listing."
 msgid_plural "%s reviews rejected. They no longer show on their listings."
@@ -1685,7 +1692,7 @@ msgstr[0] "%s avis rejeté. Il ne s’affiche plus sur l’annonce."
 msgstr[1] "%s avis rejetés. Ils ne s’affichent plus sur leurs annonces."
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1878
+#: includes/admin/class-admin.php:1879
 #, php-format
 msgid "%s review deleted."
 msgid_plural "%s reviews deleted."
@@ -1693,7 +1700,7 @@ msgstr[0] "%s avis supprimé."
 msgstr[1] "%s avis supprimés."
 
 #. translators: %s: number of reviews.
-#: includes/admin/class-admin.php:1888
+#: includes/admin/class-admin.php:1889
 #, php-format
 msgid ""
 "%s review was already in that state or no longer exists (perhaps changed in "
@@ -1710,34 +1717,34 @@ msgstr[1] ""
 "tels quels."
 
 #. translators: %d: former user ID.
-#: includes/admin/class-admin.php:1910
+#: includes/admin/class-admin.php:1911
 #, php-format
 msgid "Deleted user (#%d)"
 msgstr "Utilisateur supprimé (n° %d)"
 
-#: includes/admin/class-admin.php:1912 includes/admin/class-admin.php:2006
+#: includes/admin/class-admin.php:1913 includes/admin/class-admin.php:2007
 msgid "Guest"
 msgstr "Invité"
 
 #. translators: %s: number of photos.
-#: includes/admin/class-admin.php:1932
+#: includes/admin/class-admin.php:1933
 #, php-format
 msgid "%s photo"
 msgid_plural "%s photos"
 msgstr[0] "%s photo"
 msgstr[1] "%s photos"
 
-#: includes/admin/class-admin.php:1935
+#: includes/admin/class-admin.php:1936
 msgid "Owner replied"
 msgstr "Le propriétaire a répondu"
 
-#: includes/admin/class-admin.php:1938 includes/class-assets.php:408
+#: includes/admin/class-admin.php:1939 includes/class-assets.php:408
 #: templates/blocks/listing-detail/tabs.php:667
 #: templates/blocks/listing-reviews/review-card.php:86
 msgid "Reported"
 msgstr "Signalé"
 
-#: includes/admin/class-admin.php:1973
+#: includes/admin/class-admin.php:1974
 msgid ""
 "The review and its owner reply are removed for good. Rejecting hides a "
 "review and can be undone."
@@ -1746,60 +1753,60 @@ msgstr ""
 "Rejeter un avis le masque, et cette action peut être annulée."
 
 #. translators: %s: listing title.
-#: includes/admin/class-admin.php:1979
+#: includes/admin/class-admin.php:1980
 #, php-format
 msgid "Review of %s"
 msgstr "Avis sur %s"
 
-#: includes/admin/class-admin.php:2006 includes/admin/class-admin.php:2036
-#: includes/admin/class-admin.php:2297 includes/admin/class-admin.php:2415
+#: includes/admin/class-admin.php:2007 includes/admin/class-admin.php:2037
+#: includes/admin/class-admin.php:2298 includes/admin/class-admin.php:2416
 msgid "Deleted user"
 msgstr "Utilisateur supprimé"
 
-#: includes/admin/class-admin.php:2014
+#: includes/admin/class-admin.php:2015
 msgid "Photos"
 msgstr "Photos"
 
 #. translators: 1: photo number, 2: number of photos.
-#: includes/admin/class-admin.php:2017
+#: includes/admin/class-admin.php:2018
 #, php-format
 msgid "Photo %1$s of %2$s"
 msgstr "Photo %1$s sur %2$s"
 
-#: includes/admin/class-admin.php:2027
+#: includes/admin/class-admin.php:2028
 msgid "Ratings by criterion"
 msgstr "Notes par critère"
 
-#: includes/admin/class-admin.php:2031
+#: includes/admin/class-admin.php:2032
 msgid "Visitor reports"
 msgstr "Signalements de visiteurs"
 
-#: includes/admin/class-admin.php:2041 includes/admin/class-admin.php:2051
+#: includes/admin/class-admin.php:2042 includes/admin/class-admin.php:2052
 msgid "Owner reply"
 msgstr "Réponse du propriétaire"
 
-#: includes/admin/class-admin.php:2045
+#: includes/admin/class-admin.php:2046
 msgid "You can reply once the review is approved."
 msgstr "Vous pourrez répondre une fois l'avis approuvé."
 
-#: includes/admin/class-admin.php:2048
+#: includes/admin/class-admin.php:2049
 msgid "Owner replies are turned off in Settings > Reviews."
 msgstr "Les réponses des propriétaires sont désactivées dans Réglages > Avis."
 
-#: includes/admin/class-admin.php:2052
+#: includes/admin/class-admin.php:2053
 msgid "Write a reply the listing page will show under this review"
 msgstr ""
 "Rédigez une réponse qui s'affichera sous cet avis sur la page de l'annonce"
 
-#: includes/admin/class-admin.php:2053
+#: includes/admin/class-admin.php:2054
 msgid "Post reply"
 msgstr "Publier la réponse"
 
-#: includes/admin/class-admin.php:2053
+#: includes/admin/class-admin.php:2054
 msgid "Update reply"
 msgstr "Mettre à jour la réponse"
 
-#: includes/admin/class-admin.php:2187
+#: includes/admin/class-admin.php:2188
 msgid ""
 "Business owners asking to take over a listing. Approving gives them the "
 "listing."
@@ -1808,42 +1815,42 @@ msgstr ""
 "leur attribue l'annonce."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2216
+#: includes/admin/class-admin.php:2217
 #, php-format
 msgid "%s claim"
 msgid_plural "%s claims"
 msgstr[0] "%s demande de propriété"
 msgstr[1] "%s demandes de propriété"
 
-#: includes/admin/class-admin.php:2219
+#: includes/admin/class-admin.php:2220
 msgid "Search by listing, name or email"
 msgstr "Rechercher par annonce, nom ou e-mail"
 
-#: includes/admin/class-admin.php:2222 includes/admin/class-admin.php:2415
+#: includes/admin/class-admin.php:2223 includes/admin/class-admin.php:2416
 #: includes/admin/class-email-templates-page.php:431
 #: includes/admin/class-email-templates-page.php:438
 msgid "Claimant"
 msgstr "Demandeur"
 
-#: includes/admin/class-admin.php:2224
+#: includes/admin/class-admin.php:2225
 msgid "Proof"
 msgstr "Justificatif"
 
-#: includes/admin/class-admin.php:2229
+#: includes/admin/class-admin.php:2230
 #: includes/privacy/class-privacy-exporter.php:241
 #: includes/privacy/class-privacy-exporter.php:350
 msgid "Submitted"
 msgstr "Soumis"
 
-#: includes/admin/class-admin.php:2242
+#: includes/admin/class-admin.php:2243
 msgid "No claims waiting"
 msgstr "Aucune demande en attente"
 
-#: includes/admin/class-admin.php:2242
+#: includes/admin/class-admin.php:2243
 msgid "No claims yet"
 msgstr "Aucune demande pour l'instant"
 
-#: includes/admin/class-admin.php:2243
+#: includes/admin/class-admin.php:2244
 msgid ""
 "Business owners claim their listing from its page. New claims appear here."
 msgstr ""
@@ -1851,7 +1858,7 @@ msgstr ""
 "sa page. Les nouvelles demandes apparaissent ici."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2264
+#: includes/admin/class-admin.php:2265
 #, php-format
 msgid "%s claim approved. The listing now belongs to the claimant."
 msgid_plural "%s claims approved. Each listing now belongs to its claimant."
@@ -1863,7 +1870,7 @@ msgstr[1] ""
 "son demandeur."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2266
+#: includes/admin/class-admin.php:2267
 #, php-format
 msgid "%s claim rejected. The claimant has been told."
 msgid_plural "%s claims rejected. The claimants have been told."
@@ -1872,7 +1879,7 @@ msgstr[1] ""
 "%s demandes de propriété rejetées. Les demandeurs en ont été informés."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2268
+#: includes/admin/class-admin.php:2269
 #, php-format
 msgid "%s claim deleted."
 msgid_plural "%s claims deleted."
@@ -1880,7 +1887,7 @@ msgstr[0] "%s demande de propriété supprimée."
 msgstr[1] "%s demandes de propriété supprimées."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2278
+#: includes/admin/class-admin.php:2279
 #, php-format
 msgid ""
 "%s claim was already decided (perhaps in another tab or by another "
@@ -1896,7 +1903,7 @@ msgstr[1] ""
 "onglet ou par un autre modérateur) ; elles ont été laissées telles quelles."
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2282
+#: includes/admin/class-admin.php:2283
 #, php-format
 msgid ""
 "%s claim was skipped: that listing already has an approved claim. Reject or "
@@ -1912,7 +1919,7 @@ msgstr[1] ""
 "approuvée. Rejetez-les ou annulez-les d’abord."
 
 #. translators: %d: number of other claims by the same member.
-#: includes/admin/class-admin.php:2321
+#: includes/admin/class-admin.php:2322
 #, php-format
 msgid "%d other claim"
 msgid_plural "%d other claims"
@@ -1920,7 +1927,7 @@ msgstr[0] "%d autre demande de propriété"
 msgstr[1] "%d autres demandes de propriété"
 
 #. translators: 1: listing title, 2: claimant name.
-#: includes/admin/class-admin.php:2349
+#: includes/admin/class-admin.php:2350
 #, php-format
 msgid ""
 "\"%1$s\" will be handed to %2$s, and any other pending claims on it are "
@@ -1931,7 +1938,7 @@ msgstr ""
 "a été approuvée."
 
 #. translators: %s: claimant name.
-#: includes/admin/class-admin.php:2361
+#: includes/admin/class-admin.php:2362
 #, php-format
 msgid ""
 "%s is told the claim was rejected. You can add a reason below; it goes in "
@@ -1940,12 +1947,12 @@ msgstr ""
 "%s sera informé(e) que la demande a été rejetée. Vous pouvez ajouter un "
 "motif ci-dessous ; il figurera dans cet e-mail."
 
-#: includes/admin/class-admin.php:2369
+#: includes/admin/class-admin.php:2370
 msgid "Reverse approval"
 msgstr "Annuler l'approbation"
 
 #. translators: 1: listing title, 2: claimant name, 3: previous owner name.
-#: includes/admin/class-admin.php:2375
+#: includes/admin/class-admin.php:2376
 #, php-format
 msgid ""
 "\"%1$s\" will be taken back from %2$s and returned to %3$s. %2$s is told the "
@@ -1954,16 +1961,16 @@ msgstr ""
 "« %1$s » sera retirée à %2$s et rendue à %3$s. %2$s sera informé(e) que la "
 "demande a été rejetée."
 
-#: includes/admin/class-admin.php:2378
+#: includes/admin/class-admin.php:2379
 msgid "you"
 msgstr "vous"
 
-#: includes/admin/class-admin.php:2386
+#: includes/admin/class-admin.php:2387
 msgid "The claim record is removed. Who owns the listing does not change."
 msgstr "La demande est supprimée. Le propriétaire de l'annonce ne change pas."
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin.php:2395
+#: includes/admin/class-admin.php:2396
 #, php-format
 msgid "%d document"
 msgid_plural "%d documents"
@@ -1971,61 +1978,62 @@ msgstr[0] "%d document"
 msgstr[1] "%d documents"
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin.php:2395
+#: includes/admin/class-admin.php:2396
 msgid "None given"
 msgstr "Aucun fourni"
 
-#: includes/admin/class-admin.php:2419
+#: includes/admin/class-admin.php:2420
 msgid "Proof of ownership"
 msgstr "Justificatif de propriété"
 
-#: includes/admin/class-admin.php:2420
+#: includes/admin/class-admin.php:2421
 msgid "No statement given."
 msgstr "Aucune déclaration fournie."
 
-#: includes/admin/class-admin.php:2423
+#: includes/admin/class-admin.php:2424
 msgid "Documents"
 msgstr "Documents"
 
-#: includes/admin/class-admin.php:2433
+#: includes/admin/class-admin.php:2434
 msgid "Proof document"
 msgstr "Document justificatif"
 
-#: includes/admin/class-admin.php:2440
+#: includes/admin/class-admin.php:2441
 msgid "Other claims by this member"
 msgstr "Autres demandes de propriété de ce membre"
 
-#: includes/admin/class-admin.php:2442
+#: includes/admin/class-admin.php:2443
 msgid "None. This is their only claim."
 msgstr "Aucune. C'est sa seule demande."
 
 #. translators: %d: number of further claims.
-#: includes/admin/class-admin.php:2451
+#: includes/admin/class-admin.php:2452
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
 msgstr[0] "et %d autre"
 msgstr[1] "et %d autres"
 
-#: includes/admin/class-admin.php:2517
+#: includes/admin/class-admin.php:2518
 msgid "No integration specified."
 msgstr "Aucune intégration spécifiée."
 
-#: includes/admin/class-admin.php:2528
+#: includes/admin/class-admin.php:2529
 msgid "Security check failed. Please try again."
 msgstr "Échec de la vérification de sécurité. Veuillez réessayer."
 
-#: includes/admin/class-admin.php:2532
+#: includes/admin/class-admin.php:2533
 #: includes/integrations/class-companion-installer.php:43
 msgid "You do not have permission to install plugins."
 msgstr "Vous n'avez pas l'autorisation d'installer des extensions."
 
-#: includes/admin/class-admin.php:2578
+#: includes/admin/class-admin.php:2579
 #: includes/rest/class-admin-actions-controller.php:505
 msgid "Migration not found."
 msgstr "Migration introuvable."
 
 #: includes/admin/class-advanced-settings-tab.php:39
+#: includes/integrations/free-vs-pro.php:71
 msgid "Setup wizard"
 msgstr "Assistant de configuration"
 
@@ -2257,11 +2265,11 @@ msgstr "Reconstruire l'index de recherche"
 
 #: includes/admin/class-advanced-settings-tab.php:230
 msgid ""
-"Regenerates the denormalized search_index table. Run after bulk-editing "
-"listings or changing custom fields."
+"Rebuilds what search looks through. Run it after bulk-editing listings or "
+"changing custom fields."
 msgstr ""
-"Régénère la table search_index dénormalisée. Exécutez cette action après une "
-"modification en masse des annonces ou un changement des champs personnalisés."
+"Reconstruit l'index de recherche. À lancer après une modification groupée "
+"d'annonces ou un changement de champs personnalisés."
 
 #: includes/admin/class-advanced-settings-tab.php:240
 #: includes/core/class-settings-registry.php:686
@@ -2396,20 +2404,12 @@ msgstr "Adaptateurs WooCommerce, PMPro, MemberPress"
 msgid "Transaction log + refund tooling"
 msgstr "Journal des transactions + outils de remboursement"
 
-#: includes/admin/class-credits-settings-tab.php:64
-msgid ""
-"Credits work with Listora Pro. Once Pro is active, you set what listings and "
-"Featured upgrades cost here."
-msgstr ""
-"Les crédits fonctionnent avec Listora Pro. Une fois Pro activé, vous "
-"définissez ici le coût des annonces et des options En vedette."
-
-#: includes/admin/class-credits-settings-tab.php:68
+#: includes/admin/class-credits-settings-tab.php:66
 #: includes/core/class-settings-registry.php:649
 msgid "Credit Costs"
 msgstr "Coûts en crédits"
 
-#: includes/admin/class-credits-settings-tab.php:69
+#: includes/admin/class-credits-settings-tab.php:67
 msgid ""
 "Credits charged for submitting listings and upgrading them to Featured. Set "
 "any cost to 0 to make that action free."
@@ -2417,19 +2417,19 @@ msgstr ""
 "Crédits facturés pour la soumission d'annonces et leur mise en vedette. "
 "Réglez un coût sur 0 pour rendre l'action gratuite."
 
-#: includes/admin/class-credits-settings-tab.php:74
+#: includes/admin/class-credits-settings-tab.php:72
 #: includes/core/class-settings-registry.php:652
 msgid "Listing submission cost"
 msgstr "Coût de soumission d'une annonce"
 
-#: includes/admin/class-credits-settings-tab.php:85
-#: includes/admin/class-credits-settings-tab.php:101
-#: includes/admin/class-credits-settings-tab.php:139
+#: includes/admin/class-credits-settings-tab.php:83
+#: includes/admin/class-credits-settings-tab.php:99
+#: includes/admin/class-credits-settings-tab.php:137
 #: includes/admin/class-settings-page.php:1118
 msgid "credits"
 msgstr "Crédits"
 
-#: includes/admin/class-credits-settings-tab.php:86
+#: includes/admin/class-credits-settings-tab.php:84
 #: includes/core/class-settings-registry.php:652
 msgid ""
 "Charged when submitting a standard listing without a paid plan. Set to 0 for "
@@ -2438,12 +2438,12 @@ msgstr ""
 "Facturé lors de la soumission d'une annonce standard sans forfait payant. "
 "Réglez sur 0 pour les soumissions gratuites."
 
-#: includes/admin/class-credits-settings-tab.php:90
+#: includes/admin/class-credits-settings-tab.php:88
 #: includes/core/class-settings-registry.php:653
 msgid "Featured upgrade cost"
 msgstr "Coût de la mise en vedette"
 
-#: includes/admin/class-credits-settings-tab.php:102
+#: includes/admin/class-credits-settings-tab.php:100
 #: includes/core/class-settings-registry.php:653
 msgid ""
 "Charged when a user upgrades an existing listing to Featured. Set to 0 to "
@@ -2452,22 +2452,22 @@ msgstr ""
 "Facturé lorsqu'un utilisateur met une annonce existante en vedette. Réglez "
 "sur 0 pour une mise en vedette gratuite."
 
-#: includes/admin/class-credits-settings-tab.php:106
+#: includes/admin/class-credits-settings-tab.php:104
 #: includes/core/class-settings-registry.php:654
 msgid "Featured duration"
 msgstr "Durée de la mise en vedette"
 
-#: includes/admin/class-credits-settings-tab.php:108
+#: includes/admin/class-credits-settings-tab.php:106
 msgid "Permanent"
 msgstr "Permanente"
 
-#: includes/admin/class-credits-settings-tab.php:108
+#: includes/admin/class-credits-settings-tab.php:106
 #: includes/admin/class-settings-page.php:1093
 #: includes/admin/class-settings-page.php:1108
 msgid "days"
 msgstr "jours"
 
-#: includes/admin/class-credits-settings-tab.php:109
+#: includes/admin/class-credits-settings-tab.php:107
 msgid ""
 "How long a listing stays featured after upgrade. Tick Permanent to never "
 "expire."
@@ -2475,11 +2475,11 @@ msgstr ""
 "Durée pendant laquelle une annonce reste en vedette après sa mise en "
 "vedette. Cochez Permanente pour qu'elle n'expire jamais."
 
-#: includes/admin/class-credits-settings-tab.php:122
+#: includes/admin/class-credits-settings-tab.php:120
 msgid "Payment Webhook"
 msgstr "Webhook de paiement"
 
-#: includes/admin/class-credits-settings-tab.php:123
+#: includes/admin/class-credits-settings-tab.php:121
 msgid ""
 "Endpoint your payment provider POSTs to when a customer completes a "
 "purchase. Listora verifies the HMAC signature, credits the matching user, "
@@ -2490,12 +2490,12 @@ msgstr ""
 "signature HMAC, crédite l'utilisateur correspondant et enregistre une ligne "
 "dans le journal des transactions."
 
-#: includes/admin/class-credits-settings-tab.php:128
+#: includes/admin/class-credits-settings-tab.php:126
 #: includes/core/class-settings-registry.php:655
 msgid "Low Balance Alert"
 msgstr "Alerte de solde faible"
 
-#: includes/admin/class-credits-settings-tab.php:140
+#: includes/admin/class-credits-settings-tab.php:138
 #: includes/core/class-settings-registry.php:655
 msgid ""
 "Email the user when their credit balance drops below this amount. Set to 0 "
@@ -2504,16 +2504,16 @@ msgstr ""
 "Envoyer un e-mail à l'utilisateur lorsque son solde de crédits passe sous ce "
 "montant. Réglez sur 0 pour désactiver."
 
-#: includes/admin/class-credits-settings-tab.php:144
+#: includes/admin/class-credits-settings-tab.php:142
 msgid "Webhook URL"
 msgstr "URL du webhook"
 
-#: includes/admin/class-credits-settings-tab.php:150
-#: includes/admin/class-credits-settings-tab.php:165
+#: includes/admin/class-credits-settings-tab.php:148
+#: includes/admin/class-credits-settings-tab.php:163
 msgid "Copy"
 msgstr "Copier"
 
-#: includes/admin/class-credits-settings-tab.php:153
+#: includes/admin/class-credits-settings-tab.php:151
 msgid ""
 "Paste this URL into your payment provider as the webhook destination. See "
 "the integration guide below for per-provider setup steps."
@@ -2522,19 +2522,19 @@ msgstr ""
 "webhook. Consultez le guide d'intégration ci-dessous pour les étapes de "
 "configuration propres à chaque fournisseur."
 
-#: includes/admin/class-credits-settings-tab.php:158
+#: includes/admin/class-credits-settings-tab.php:156
 msgid "Webhook Secret"
 msgstr "Secret du webhook"
 
-#: includes/admin/class-credits-settings-tab.php:162
+#: includes/admin/class-credits-settings-tab.php:160
 msgid "Show"
 msgstr "Afficher"
 
-#: includes/admin/class-credits-settings-tab.php:162
+#: includes/admin/class-credits-settings-tab.php:160
 msgid "Hide"
 msgstr "Masquer"
 
-#: includes/admin/class-credits-settings-tab.php:168
+#: includes/admin/class-credits-settings-tab.php:166
 msgid ""
 "Shared secret used to verify incoming webhook requests. Keep this value "
 "private."
@@ -2542,15 +2542,15 @@ msgstr ""
 "Secret partagé utilisé pour vérifier les requêtes webhook entrantes. Gardez "
 "cette valeur confidentielle."
 
-#: includes/admin/class-credits-settings-tab.php:176
+#: includes/admin/class-credits-settings-tab.php:174
 msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
 msgstr "Comment configurer cela (Stripe, PayPal, WooCommerce, personnalisé)"
 
-#: includes/admin/class-credits-settings-tab.php:179
+#: includes/admin/class-credits-settings-tab.php:177
 msgid "Request contract"
 msgstr "Format de la requête"
 
-#: includes/admin/class-credits-settings-tab.php:180
+#: includes/admin/class-credits-settings-tab.php:178
 msgid ""
 "Your provider (or a small relay you control) sends a signed POST to the "
 "Webhook URL above. Listora rejects anything missing the headers below."
@@ -2559,15 +2559,15 @@ msgstr ""
 "POST signée à l'URL du webhook ci-dessus. Listora rejette toute requête dont "
 "les en-têtes ci-dessous sont absents."
 
-#: includes/admin/class-credits-settings-tab.php:184
+#: includes/admin/class-credits-settings-tab.php:182
 msgid "Header"
 msgstr "En-tête"
 
-#: includes/admin/class-credits-settings-tab.php:185
+#: includes/admin/class-credits-settings-tab.php:183
 msgid "Value"
 msgstr "Valeur"
 
-#: includes/admin/class-credits-settings-tab.php:190
+#: includes/admin/class-credits-settings-tab.php:188
 msgid ""
 "Unix seconds at time of request. Anything more than 5 minutes off the server "
 "clock is rejected (replay defence)."
@@ -2576,20 +2576,20 @@ msgstr ""
 "de plus de 5 minutes de celle du serveur est rejetée (protection contre le "
 "rejeu)."
 
-#: includes/admin/class-credits-settings-tab.php:195
+#: includes/admin/class-credits-settings-tab.php:193
 msgid "JSON body fields"
 msgstr "Champs du corps JSON"
 
-#: includes/admin/class-credits-settings-tab.php:199
+#: includes/admin/class-credits-settings-tab.php:197
 msgid "Field"
 msgstr "Champ"
 
-#: includes/admin/class-credits-settings-tab.php:200
+#: includes/admin/class-credits-settings-tab.php:198
 #: assets/js/admin/type-editor.js:397 assets/js/admin/type-editor.js:493
 msgid "Required"
 msgstr "Obligatoire"
 
-#: includes/admin/class-credits-settings-tab.php:201
+#: includes/admin/class-credits-settings-tab.php:199
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
@@ -2597,25 +2597,25 @@ msgstr "Obligatoire"
 msgid "Description"
 msgstr "Description"
 
-#: includes/admin/class-credits-settings-tab.php:205
+#: includes/admin/class-credits-settings-tab.php:203
 msgid "yes"
 msgstr "oui"
 
-#: includes/admin/class-credits-settings-tab.php:205
+#: includes/admin/class-credits-settings-tab.php:203
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
 "Utilisateur WordPress auquel les crédits sont ajoutés (correspondance par e-"
 "mail)."
 
-#: includes/admin/class-credits-settings-tab.php:206
+#: includes/admin/class-credits-settings-tab.php:204
 msgid "or"
 msgstr "ou"
 
-#: includes/admin/class-credits-settings-tab.php:206
+#: includes/admin/class-credits-settings-tab.php:204
 msgid "one of"
 msgstr "l'un des"
 
-#: includes/admin/class-credits-settings-tab.php:206
+#: includes/admin/class-credits-settings-tab.php:204
 msgid ""
 "`credits` = exact number to add. `amount` = currency value (multiplied by "
 "your Credit Rate setting). At least one must be > 0."
@@ -2624,29 +2624,29 @@ msgstr ""
 "(multiplié par votre paramètre Taux de crédit). Au moins l'un des deux doit "
 "être > 0."
 
-#: includes/admin/class-credits-settings-tab.php:207
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:205
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "recommended"
 msgstr "recommandé"
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:205
 msgid ""
 "Provider transaction reference, stored on the ledger row for reconciliation."
 msgstr ""
 "Référence de transaction du fournisseur, enregistrée dans la ligne du "
 "journal pour le rapprochement."
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:206
 msgid "or your own slug."
 msgstr "ou votre propre slug."
 
+#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:208
 #: includes/admin/class-credits-settings-tab.php:209
-#: includes/admin/class-credits-settings-tab.php:210
-#: includes/admin/class-credits-settings-tab.php:211
 msgid "optional"
 msgstr "facultatif"
 
-#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:207
 msgid ""
 "If set, also assigns the matching Pricing Plan + applies its featured/"
 "duration perks."
@@ -2654,13 +2654,13 @@ msgstr ""
 "Si défini, attribue également le forfait tarifaire correspondant et applique "
 "ses avantages de mise en vedette et de durée."
 
-#: includes/admin/class-credits-settings-tab.php:210
+#: includes/admin/class-credits-settings-tab.php:208
 msgid "Defaults to `payment.completed`. Used in audit-log entries."
 msgstr ""
 "Par défaut : `payment.completed`. Utilisé dans les entrées du journal "
 "d'audit."
 
-#: includes/admin/class-credits-settings-tab.php:211
+#: includes/admin/class-credits-settings-tab.php:209
 msgid ""
 "Unix seconds inside the payload (separate from the header). Lets you sign "
 "payloads without sending the header - handy for providers that strip custom "
@@ -2670,17 +2670,17 @@ msgstr ""
 "signer les charges utiles sans envoyer l'en-tête, pratique pour les "
 "fournisseurs qui suppriment les en-têtes personnalisés."
 
-#: includes/admin/class-credits-settings-tab.php:215 includes/helpers.php:913
+#: includes/admin/class-credits-settings-tab.php:213 includes/helpers.php:913
 msgid "Stripe"
 msgstr "Stripe"
 
-#: includes/admin/class-credits-settings-tab.php:217
+#: includes/admin/class-credits-settings-tab.php:215
 msgid "Stripe Dashboard → Developers → Webhooks → Add endpoint."
 msgstr ""
 "Tableau de bord Stripe → Développeurs → Webhooks → Ajouter un point de "
 "terminaison."
 
-#: includes/admin/class-credits-settings-tab.php:218
+#: includes/admin/class-credits-settings-tab.php:216
 msgid ""
 "Paste the Webhook URL above; subscribe to event `checkout.session.completed` "
 "(or `payment_intent.succeeded` if you use raw PaymentIntents)."
@@ -2689,7 +2689,7 @@ msgstr ""
 "`checkout.session.completed` (ou `payment_intent.succeeded` si vous utilisez "
 "des PaymentIntents bruts)."
 
-#: includes/admin/class-credits-settings-tab.php:219
+#: includes/admin/class-credits-settings-tab.php:217
 msgid ""
 "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read "
 "that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or "
@@ -2703,16 +2703,16 @@ msgstr ""
 "`<timestamp>.<body>` avec le secret Listora, puis l'envoie en POST ici. Un "
 "exemple de 20 lignes se trouve dans `docs/integrations/stripe-relay.md`."
 
-#: includes/admin/class-credits-settings-tab.php:220
+#: includes/admin/class-credits-settings-tab.php:218
 msgid "In the relay, map Stripe fields → Listora fields:"
 msgstr ""
 "Dans le relais, faites correspondre les champs Stripe → champs Listora :"
 
-#: includes/admin/class-credits-settings-tab.php:223 includes/helpers.php:914
+#: includes/admin/class-credits-settings-tab.php:221 includes/helpers.php:914
 msgid "PayPal"
 msgstr "PayPal"
 
-#: includes/admin/class-credits-settings-tab.php:225
+#: includes/admin/class-credits-settings-tab.php:223
 msgid ""
 "PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → "
 "Add webhook."
@@ -2720,7 +2720,7 @@ msgstr ""
 "Tableau de bord PayPal Developer → Mes applications et identifiants → votre "
 "application → Webhooks → Ajouter un webhook."
 
-#: includes/admin/class-credits-settings-tab.php:226
+#: includes/admin/class-credits-settings-tab.php:224
 msgid ""
 "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that "
 "need translating to the Listora payload shape)."
@@ -2729,7 +2729,7 @@ msgstr ""
 "notifications de type IPN qu'il faut convertir au format de charge utile "
 "Listora)."
 
-#: includes/admin/class-credits-settings-tab.php:227
+#: includes/admin/class-credits-settings-tab.php:225
 msgid ""
 "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with "
 "`txn_type=web_accept` / `payment_status=Completed`."
@@ -2737,15 +2737,15 @@ msgstr ""
 "Abonnez-vous à `PAYMENT.CAPTURE.COMPLETED` (API REST) ou utilisez IPN avec "
 "`txn_type=web_accept` / `payment_status=Completed`."
 
-#: includes/admin/class-credits-settings-tab.php:228
+#: includes/admin/class-credits-settings-tab.php:226
 msgid "Relay maps:"
 msgstr "Correspondances du relais :"
 
-#: includes/admin/class-credits-settings-tab.php:231
+#: includes/admin/class-credits-settings-tab.php:229
 msgid "WooCommerce (same site)"
 msgstr "WooCommerce (même site)"
 
-#: includes/admin/class-credits-settings-tab.php:233
+#: includes/admin/class-credits-settings-tab.php:231
 msgid ""
 "Easiest path: skip the webhook entirely. Install the matching credit adapter "
 "under Listora → Settings → Credits → Credit Mappings; the SDK reads "
@@ -2756,7 +2756,7 @@ msgstr ""
 "Correspondances de crédits ; le SDK lit directement la finalisation de la "
 "commande WooCommerce et recharge les crédits en interne."
 
-#: includes/admin/class-credits-settings-tab.php:234
+#: includes/admin/class-credits-settings-tab.php:232
 msgid ""
 "Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → "
 "Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora "
@@ -2770,11 +2770,11 @@ msgstr ""
 "`woocommerce_webhook_payload` qui émet la forme de charge utile Listora avec "
 "le `billing_email`, le `total`, l'`id` de la commande et `\"woocommerce\"`."
 
-#: includes/admin/class-credits-settings-tab.php:237
+#: includes/admin/class-credits-settings-tab.php:235
 msgid "Test it works (curl)"
 msgstr "Testez le bon fonctionnement (curl)"
 
-#: includes/admin/class-credits-settings-tab.php:238
+#: includes/admin/class-credits-settings-tab.php:236
 msgid ""
 "Run this from a terminal to confirm the endpoint accepts a signed request. "
 "Replace `<SECRET>` with the Webhook Secret above."
@@ -2783,7 +2783,7 @@ msgstr ""
 "accepte une requête signée. Remplacez `<SECRET>` par le secret du webhook ci-"
 "dessus."
 
-#: includes/admin/class-credits-settings-tab.php:247
+#: includes/admin/class-credits-settings-tab.php:245
 msgid ""
 "Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}"
 "`. Errors return a JSON body with `code` and `message` - check the Audit Log "
@@ -2794,11 +2794,11 @@ msgstr ""
 "le journal d'audit (Listora → Journal d'audit) pour connaître les motifs de "
 "rejet."
 
-#: includes/admin/class-credits-settings-tab.php:257
+#: includes/admin/class-credits-settings-tab.php:256
 msgid "Plans and transactions"
 msgstr "Forfaits et transactions"
 
-#: includes/admin/class-credits-settings-tab.php:258
+#: includes/admin/class-credits-settings-tab.php:257
 msgid ""
 "Where credits are bundled into plans, and where every credit movement is "
 "recorded."
@@ -2806,67 +2806,63 @@ msgstr ""
 "Crédits inclus dans les forfaits, et enregistrement de chaque mouvement de "
 "crédits."
 
-#: includes/admin/class-credits-settings-tab.php:263
+#: includes/admin/class-credits-settings-tab.php:262
 msgid "Transactions"
 msgstr "Transactions"
 
-#: includes/admin/class-credits-settings-tab.php:267
-#: includes/admin/class-credits-settings-tab.php:272
+#: includes/admin/class-credits-settings-tab.php:265
 msgid "View Transaction Log"
 msgstr "Afficher le journal des transactions"
 
-#: includes/admin/class-credits-settings-tab.php:269
+#: includes/admin/class-credits-settings-tab.php:267
 msgid "Per-user credit ledger with filters and CSV export."
 msgstr "Journal des crédits par utilisateur, avec filtres et export CSV."
 
-#: includes/admin/class-credits-settings-tab.php:274
-msgid "The transaction log appears here once monetization is turned on."
-msgstr ""
-"Le journal des transactions apparaît ici une fois la monétisation activée."
-
-#: includes/admin/class-credits-settings-tab.php:279
+#: includes/admin/class-credits-settings-tab.php:271
+#: includes/integrations/free-vs-pro.php:55
 msgid "Pricing plans"
 msgstr "Plans tarifaires"
 
-#: includes/admin/class-credits-settings-tab.php:283
-#: includes/admin/class-credits-settings-tab.php:288
+#: includes/admin/class-credits-settings-tab.php:275
+#: includes/admin/class-credits-settings-tab.php:280
 msgid "Manage Pricing Plans"
 msgstr "Gérer les plans tarifaires"
 
-#: includes/admin/class-credits-settings-tab.php:285
+#: includes/admin/class-credits-settings-tab.php:277
 msgid ""
 "Bundle credits + listing limits into named plans assigned at submission time."
 msgstr ""
 "Regroupez les crédits et les limites d'annonces dans des forfaits nommés, "
 "attribués au moment de la soumission."
 
-#: includes/admin/class-credits-settings-tab.php:290
+#: includes/admin/class-credits-settings-tab.php:282
 msgid "The plans manager appears here once monetization is turned on."
 msgstr ""
 "Le gestionnaire des forfaits apparaît ici une fois la monétisation activée."
 
-#: includes/admin/class-credits-settings-tab.php:321
+#: includes/admin/class-credits-settings-tab.php:314
 msgid "Pricing"
 msgstr "Tarification"
 
-#: includes/admin/class-credits-settings-tab.php:322
+#: includes/admin/class-credits-settings-tab.php:315
 msgid "Limits"
 msgstr "Limites"
 
-#: includes/admin/class-credits-settings-tab.php:323
+#: includes/admin/class-credits-settings-tab.php:316
+#: includes/integrations/free-vs-pro.php:50
 msgid "Payments"
 msgstr "Paiements"
 
-#: includes/admin/class-credits-settings-tab.php:330
+#: includes/admin/class-credits-settings-tab.php:326
 msgid "Credits settings"
 msgstr "Réglages des crédits"
 
-#: includes/admin/class-credits-settings-tab.php:378
+#: includes/admin/class-credits-settings-tab.php:374
 #: includes/core/class-settings-registry.php:650
 msgid "Listing Limits per Role"
 msgstr "Limites d'annonces par rôle"
 
-#: includes/admin/class-credits-settings-tab.php:379
+#: includes/admin/class-credits-settings-tab.php:375
 msgid ""
 "Configure how many listings each role can submit per period. Beyond the "
 "limit, block the submission or allow overflow in exchange for credits."
@@ -2875,65 +2871,65 @@ msgstr ""
 "Au-delà de la limite, bloquez la soumission ou autorisez le dépassement en "
 "échange de crédits."
 
-#: includes/admin/class-credits-settings-tab.php:385
+#: includes/admin/class-credits-settings-tab.php:381
 #: includes/core/class-settings-registry.php:656
 msgid "Limit period"
 msgstr "Période limite"
 
-#: includes/admin/class-credits-settings-tab.php:388
+#: includes/admin/class-credits-settings-tab.php:384
 msgid "Limit Period"
 msgstr "Période limite"
 
-#: includes/admin/class-credits-settings-tab.php:392
+#: includes/admin/class-credits-settings-tab.php:388
 msgid "Lifetime"
 msgstr "Durée de vie"
 
-#: includes/admin/class-credits-settings-tab.php:393
+#: includes/admin/class-credits-settings-tab.php:389
 msgid "count every listing a user has ever submitted."
 msgstr "compter chaque annonce qu'un utilisateur a soumise."
 
-#: includes/admin/class-credits-settings-tab.php:397
+#: includes/admin/class-credits-settings-tab.php:393
 msgid "Calendar month"
 msgstr "Mois calendaire"
 
-#: includes/admin/class-credits-settings-tab.php:398
+#: includes/admin/class-credits-settings-tab.php:394
 msgid "resets on the 1st of each month."
 msgstr "réinitialisé le 1er de chaque mois."
 
-#: includes/admin/class-credits-settings-tab.php:402
+#: includes/admin/class-credits-settings-tab.php:398
 msgid "Rolling 30 days"
 msgstr "30 jours glissants"
 
-#: includes/admin/class-credits-settings-tab.php:403
+#: includes/admin/class-credits-settings-tab.php:399
 msgid "counts submissions in the last 30 days from today."
 msgstr "compte les soumissions des 30 derniers jours à partir d'aujourd'hui."
 
-#: includes/admin/class-credits-settings-tab.php:411
+#: includes/admin/class-credits-settings-tab.php:407
 msgid "Per-role limits"
 msgstr "Limites par rôle"
 
-#: includes/admin/class-credits-settings-tab.php:416
+#: includes/admin/class-credits-settings-tab.php:412
 msgid "Role"
 msgstr "Rôle"
 
-#: includes/admin/class-credits-settings-tab.php:418
+#: includes/admin/class-credits-settings-tab.php:414
 msgid "Listings per period"
 msgstr "Annonces par période"
 
-#: includes/admin/class-credits-settings-tab.php:424
+#: includes/admin/class-credits-settings-tab.php:420
 msgid "No roles registered."
 msgstr "Aucun rôle enregistré."
 
-#: includes/admin/class-credits-settings-tab.php:444
+#: includes/admin/class-credits-settings-tab.php:440
 msgid "Always unlimited"
 msgstr "Toujours illimité"
 
-#: includes/admin/class-credits-settings-tab.php:474
-#: includes/admin/class-credits-settings-tab.php:519
+#: includes/admin/class-credits-settings-tab.php:470
+#: includes/admin/class-credits-settings-tab.php:515
 msgid "per period"
 msgstr "par période"
 
-#: includes/admin/class-credits-settings-tab.php:483
+#: includes/admin/class-credits-settings-tab.php:479
 msgid ""
 "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the "
 "number applies per period."
@@ -2941,13 +2937,13 @@ msgstr ""
 "Cochez « Illimité » pour supprimer la limite pour un rôle spécifique. Sinon, "
 "le nombre s'applique par période."
 
-#: includes/admin/class-credits-settings-tab.php:485
+#: includes/admin/class-credits-settings-tab.php:481
 msgid "When a member holds more than one role, the most generous limit wins."
 msgstr ""
 "Lorsqu'un membre possède plusieurs rôles, la limite la plus généreuse "
 "s'applique."
 
-#: includes/admin/class-credits-settings-tab.php:486
+#: includes/admin/class-credits-settings-tab.php:482
 msgid ""
 "A member who is both Subscriber (2) and Contributor (10) gets 10, and any "
 "role marked Unlimited makes them unlimited. For the same reason, setting a "
@@ -2959,12 +2955,12 @@ msgstr ""
 "n'empêche pas un membre qui possède un autre rôle listé ici. Les "
 "administrateurs sont toujours illimités."
 
-#: includes/admin/class-credits-settings-tab.php:493
+#: includes/admin/class-credits-settings-tab.php:489
 #: includes/core/class-settings-registry.php:657
 msgid "Default limit"
 msgstr "Limite par défaut"
 
-#: includes/admin/class-credits-settings-tab.php:520
+#: includes/admin/class-credits-settings-tab.php:516
 msgid ""
 "Applied to a member whose roles are all absent from the table above - for "
 "example roles added by another plugin. A member with one listed role and one "
@@ -2976,47 +2972,47 @@ msgstr ""
 "un rôle listé et un rôle non listé utilise le nombre du rôle listé, et non "
 "cette valeur par défaut. Cochez Illimité pour supprimer la limite."
 
-#: includes/admin/class-credits-settings-tab.php:531
+#: includes/admin/class-credits-settings-tab.php:527
 #: includes/core/class-settings-registry.php:658
 msgid "Beyond-limit behavior"
 msgstr "Comportement au-delà de la limite"
 
-#: includes/admin/class-credits-settings-tab.php:534
+#: includes/admin/class-credits-settings-tab.php:530
 msgid "Beyond Limit Behavior"
 msgstr "Comportement au-delà de la limite"
 
-#: includes/admin/class-credits-settings-tab.php:545
+#: includes/admin/class-credits-settings-tab.php:541
 msgid "Block submission"
 msgstr "Bloquer la soumission"
 
-#: includes/admin/class-credits-settings-tab.php:546
+#: includes/admin/class-credits-settings-tab.php:542
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr "affiche « Vous avez atteint votre limite » et arrête la soumission."
 
-#: includes/admin/class-credits-settings-tab.php:557
+#: includes/admin/class-credits-settings-tab.php:553
 msgid "Allow with credit cost"
 msgstr "Autoriser avec un coût en crédits"
 
-#: includes/admin/class-credits-settings-tab.php:558
+#: includes/admin/class-credits-settings-tab.php:554
 msgid "user pays the credit cost below for each additional listing."
 msgstr ""
 "l'utilisateur paie le coût en crédits ci-dessous pour chaque annonce "
 "supplémentaire."
 
-#: includes/admin/class-credits-settings-tab.php:567
+#: includes/admin/class-credits-settings-tab.php:563
 #: includes/core/class-settings-registry.php:659
 msgid "Overflow cost"
 msgstr "Coût du dépassement"
 
-#: includes/admin/class-credits-settings-tab.php:570
+#: includes/admin/class-credits-settings-tab.php:566
 msgid "Off"
 msgstr "Désactivé"
 
-#: includes/admin/class-credits-settings-tab.php:570
+#: includes/admin/class-credits-settings-tab.php:566
 msgid "credits per extra listing"
 msgstr "crédits par annonce supplémentaire"
 
-#: includes/admin/class-credits-settings-tab.php:571
+#: includes/admin/class-credits-settings-tab.php:567
 msgid ""
 "Charged when a user submits beyond their role limit. Tick Off to disable the "
 "overflow path (the limit becomes a hard stop)."
@@ -3610,12 +3606,12 @@ msgid "Settings saved."
 msgstr "Paramètres enregistrés."
 
 #: includes/admin/class-features-settings-tab.php:135
-#: includes/admin/class-pro-promotion.php:374
-#: includes/admin/class-pro-promotion.php:875
-#: includes/admin/class-pro-promotion.php:914
+#: includes/admin/class-pro-promotion.php:409
+#: includes/admin/class-pro-promotion.php:448
 #: includes/admin/class-settings-page.php:768
 #: includes/class-template-helpers.php:1197
 #: includes/class-template-helpers.php:1234
+#: includes/integrations/class-product-pages.php:78
 msgid "Pro"
 msgstr "Pro"
 
@@ -3701,11 +3697,10 @@ msgid "Listing expiration cron"
 msgstr "Cron d'expiration des annonces"
 
 #: includes/admin/class-health-check.php:197
-msgid ""
-"Runs twice daily to flip expired listings to the `listora_expired` status."
+msgid "Runs twice a day to mark listings past their end date as expired."
 msgstr ""
-"S'exécute deux fois par jour pour basculer les annonces expirées vers le "
-"statut « listora_expired »."
+"S'exécute deux fois par jour pour marquer comme expirées les annonces dont "
+"la date de fin est passée."
 
 #: includes/admin/class-health-check.php:201
 msgid "Unverified listings cron"
@@ -4320,8 +4315,9 @@ msgid "Add Service Category"
 msgstr "Ajouter une catégorie de service"
 
 #: includes/admin/class-listing-bulk-actions.php:114
-#: includes/admin/class-listing-type-metabox.php:93
-#: includes/admin/class-listing-type-metabox.php:150
+#: includes/admin/class-listing-type-metabox.php:94
+#: includes/admin/class-listing-type-metabox.php:151
+#: includes/workflow/class-status-manager.php:331
 #: src/shared/components/ListingTypeControl.js:24
 msgid "Listing Type"
 msgstr "Type d'annonce"
@@ -4337,7 +4333,7 @@ msgstr ""
 "non supprimées."
 
 #: includes/admin/class-listing-bulk-actions.php:205
-#: includes/admin/class-pro-promotion.php:372
+#: includes/integrations/class-product-pages.php:76
 msgid "Feature"
 msgstr "Mettre en avant"
 
@@ -4563,46 +4559,40 @@ msgstr "Annonce approuvée et publiée."
 msgid "Listing rejected."
 msgstr "Annonce rejetée."
 
-#. translators: %s: comma-separated field names.
-#: includes/admin/class-listing-fields-metabox.php:71
-#, php-format
-msgid "To publish this listing, fill in: %s."
-msgstr "Pour publier cette annonce, renseignez : %s."
-
 #: includes/admin/class-listing-fields-metabox.php:96
-#: includes/admin/class-listing-fields-metabox.php:363
+#: includes/admin/class-listing-fields-metabox.php:370
 #: templates/blocks/listing-detail/tabs.php:216
 #: templates/blocks/listing-submission/step-basic.php:99
 msgid "Features & Amenities"
 msgstr "Équipements et services"
 
-#: includes/admin/class-listing-fields-metabox.php:355
+#: includes/admin/class-listing-fields-metabox.php:362
 msgid "No features are available for this listing type yet."
 msgstr "Aucun équipement n'est encore disponible pour ce type d'annonce."
 
-#: includes/admin/class-listing-fields-metabox.php:357
+#: includes/admin/class-listing-fields-metabox.php:364
 msgid "Add features"
 msgstr "Ajouter des équipements"
 
-#: includes/admin/class-listing-fields-metabox.php:458
+#: includes/admin/class-listing-fields-metabox.php:465
 msgid "Select image"
 msgstr "Sélectionner une image"
 
-#: includes/admin/class-listing-fields-metabox.php:459
+#: includes/admin/class-listing-fields-metabox.php:466
 msgid "Add photos"
 msgstr "Ajouter des photos"
 
-#: includes/admin/class-listing-fields-metabox.php:460
+#: includes/admin/class-listing-fields-metabox.php:467
 msgid "Use selection"
 msgstr "Utiliser la sélection"
 
-#: includes/admin/class-listing-fields-metabox.php:461
+#: includes/admin/class-listing-fields-metabox.php:468
 #: includes/class-assets.php:538 includes/submission-field-renderer.php:653
 #: templates/blocks/listing-submission/step-media.php:112
 msgid "Remove gallery image"
 msgstr "Supprimer l'image de la galerie"
 
-#: includes/admin/class-listing-type-metabox.php:70
+#: includes/admin/class-listing-type-metabox.php:71
 msgid ""
 "Choose a listing type before publishing. The listing was saved as a draft."
 msgstr ""
@@ -4610,20 +4600,20 @@ msgstr ""
 "comme brouillon."
 
 #. translators: %s: listing type name
-#: includes/admin/class-listing-type-metabox.php:133
+#: includes/admin/class-listing-type-metabox.php:134
 #, php-format
 msgid "%s (Draft)"
 msgstr "%s (Brouillon)"
 
-#: includes/admin/class-listing-type-metabox.php:158
+#: includes/admin/class-listing-type-metabox.php:159
 msgid "- No type set -"
 msgstr "- Aucun type défini -"
 
-#: includes/admin/class-listing-type-metabox.php:180
+#: includes/admin/class-listing-type-metabox.php:181
 msgid "Start with a type to fill in its fields now:"
 msgstr "Commencez par choisir un type pour remplir dès maintenant ses champs :"
 
-#: includes/admin/class-listing-type-metabox.php:184
+#: includes/admin/class-listing-type-metabox.php:185
 msgid ""
 "Save the listing after changing the type to see that type's field groups "
 "here. Values already saved for the previous type are kept, so switching back "
@@ -4661,10 +4651,10 @@ msgid "enter your API key below to activate."
 msgstr "saisissez votre clé API ci-dessous pour l'activer."
 
 #: includes/admin/class-map-settings-tab.php:86
-#: includes/admin/class-pro-promotion.php:532
-#: includes/admin/class-pro-promotion.php:725
+#: includes/admin/class-pro-promotion.php:259
 #: includes/admin/class-setup-wizard.php:692
 #: includes/core/class-legacy-google-map-provider.php:35
+#: includes/integrations/free-vs-pro.php:30
 msgid "Google Maps"
 msgstr "Google Maps"
 
@@ -5075,497 +5065,42 @@ msgstr "La modifier"
 msgid "No page was specified."
 msgstr "Aucune page n'a été indiquée."
 
-#: includes/admin/class-pro-promotion.php:154
+#: includes/admin/class-pro-promotion.php:157
 #: includes/admin/class-pro-promotion.php:158
-#: includes/admin/class-pro-promotion.php:214
-#: includes/admin/class-pro-promotion.php:884
-#: includes/admin/class-pro-promotion.php:924
-#: includes/admin/views/integrations.php:172
+#: includes/admin/class-pro-promotion.php:234
+msgid "Free vs Pro"
+msgstr "Free et Pro comparés"
+
+#: includes/admin/class-pro-promotion.php:212
+#: includes/admin/class-pro-promotion.php:415
+#: includes/admin/class-pro-promotion.php:516
+#: includes/integrations/class-product-pages.php:197
+#: includes/integrations/class-product-pages.php:276
+msgid "Learn more"
+msgstr "En savoir plus"
+
+#: includes/admin/class-pro-promotion.php:213
+#: includes/admin/class-pro-promotion.php:418
+#: includes/admin/class-pro-promotion.php:458
 #: includes/class-template-helpers.php:1182
 msgid "Upgrade to Pro"
 msgstr "Passer à Pro"
 
-#: includes/admin/class-pro-promotion.php:213
-#: includes/admin/class-pro-promotion.php:345
-#: includes/admin/class-pro-promotion.php:881
-#: includes/admin/class-pro-promotion.php:982
-#: includes/admin/views/integrations.php:178
-msgid "Learn more"
-msgstr "En savoir plus"
-
-#: includes/admin/class-pro-promotion.php:215
+#: includes/admin/class-pro-promotion.php:214
 #: includes/class-template-helpers.php:1236
 msgid "Requires Pro"
 msgstr "Nécessite Pro"
 
-#: includes/admin/class-pro-promotion.php:216
-msgid "Validating license…"
-msgstr "Validation de la licence…"
-
-#: includes/admin/class-pro-promotion.php:217
-msgid "License valid! Download Pro from your account."
-msgstr "Licence valide ! Téléchargez Pro depuis votre compte."
-
-#: includes/admin/class-pro-promotion.php:218
-#: includes/admin/class-pro-promotion.php:1064
-msgid "License could not be validated. Check the key and try again."
-msgstr "La licence n'a pas pu être validée. Vérifiez la clé et réessayez."
-
-#: includes/admin/class-pro-promotion.php:219 includes/class-assets.php:883
+#: includes/admin/class-pro-promotion.php:215 includes/class-assets.php:883
 #: assets/js/admin/type-editor.js:1025
 msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
-#: includes/admin/class-pro-promotion.php:220
-#: includes/admin/class-pro-promotion.php:1018
-msgid "Please enter a license key."
-msgstr "Veuillez saisir une clé de licence."
-
-#: includes/admin/class-pro-promotion.php:221
-msgid "Open download page"
-msgstr "Ouvrir la page de téléchargement"
-
-#: includes/admin/class-pro-promotion.php:243
-msgid "WB Listora Pro"
-msgstr "WB Listora Pro"
-
-#: includes/admin/class-pro-promotion.php:246
-msgid "Unlock the full WB Listora experience"
-msgstr "Découvrez toute l'expérience WB Listora"
-
-#: includes/admin/class-pro-promotion.php:249
-msgid ""
-"Pro extends Free with two-sided marketplace, credit monetization, multi-"
-"criteria & photo reviews, Google Maps, Quick View, side-by-side comparison, "
-"BuddyPress integration, audit logs, outgoing webhooks, and more - all on top "
-"of the data you already have."
-msgstr ""
-"Pro étend Free avec une place de marché bilatérale, la monétisation par "
-"crédits, les avis multicritères et avec photos, Google Maps, l'Aperçu "
-"rapide, la comparaison côte à côte, l'intégration BuddyPress, les journaux "
-"d'audit, les webhooks sortants, et plus encore, le tout s'appuyant sur les "
-"données que vous avez déjà."
-
-#: includes/admin/class-pro-promotion.php:253
-msgid "Upgrade Now"
-msgstr "Passer à Pro maintenant"
-
-#: includes/admin/class-pro-promotion.php:256
-msgid "Already have a license? Activate it"
-msgstr "Vous avez déjà une licence ? Activez-la"
-
-#: includes/admin/class-pro-promotion.php:275
-msgid "Ready to ship a real marketplace?"
-msgstr "Prêt à lancer une vraie place de marché ?"
-
-#: includes/admin/class-pro-promotion.php:276
-msgid ""
-"14-day money-back guarantee. Per-site license. Lifetime updates available."
-msgstr ""
-"Garantie de remboursement de 14 jours. Licence par site. Mises à jour à vie "
-"disponibles."
-
-#: includes/admin/class-pro-promotion.php:278
-msgid "Get WB Listora Pro"
-msgstr "Obtenir WB Listora Pro"
-
-#: includes/admin/class-pro-promotion.php:293
-msgid "Reverse Listings Marketplace"
-msgstr "Place de marché inversée des annonces"
-
-#: includes/admin/class-pro-promotion.php:294
-msgid ""
-"Two-sided marketplace: buyers post needs, vendors quote, owners accept the "
-"best offer."
-msgstr ""
-"Place de marché bilatérale : les acheteurs publient leurs besoins, les "
-"vendeurs envoient des devis, les propriétaires acceptent la meilleure offre."
-
-#: includes/admin/class-pro-promotion.php:299
-msgid "Credit-based monetization"
-msgstr "Monétisation par crédits"
-
-#: includes/admin/class-pro-promotion.php:300
-msgid ""
-"Sell listings, featured slots, and pricing plans with built-in Stripe via "
-"the Wbcom Credits SDK."
-msgstr ""
-"Vendez des annonces, des emplacements en vedette et des plans tarifaires "
-"avec Stripe intégré via le SDK Wbcom Credits."
-
-#: includes/admin/class-pro-promotion.php:305
-#: includes/admin/class-pro-promotion.php:963
-msgid "Multi-criteria + photo reviews"
-msgstr "Avis multicritères + avec photos"
-
-#: includes/admin/class-pro-promotion.php:306
-msgid ""
-"Restaurant food/service/ambiance. Hotel rooms/cleanliness. Photo uploads on "
-"every review."
-msgstr ""
-"Restaurant : cuisine/service/ambiance. Chambres d'hôtel : propreté. "
-"Téléchargement de photos sur chaque avis."
-
-#: includes/admin/class-pro-promotion.php:311
-msgid "Google Maps + Quick View + Compare"
-msgstr "Google Maps + Aperçu rapide + Comparer"
-
-#: includes/admin/class-pro-promotion.php:312
-msgid ""
-"Premium discovery surfaces - Google Maps tiles, modal previews, side-by-side "
-"listing comparison."
-msgstr ""
-"Fonctionnalités de découverte premium : vignettes Google Maps, aperçus en "
-"modale, comparaison d'annonces côte à côte."
-
-#: includes/admin/class-pro-promotion.php:317
-msgid "Audit Log + Outgoing Webhooks"
-msgstr "Journal d'audit + Webhooks sortants"
-
-#: includes/admin/class-pro-promotion.php:318
-msgid ""
-"90-day audit log of every action. 11 outgoing webhook events - Zapier-ready "
-"out of the box."
-msgstr ""
-"Journal d'audit de 90 jours de toutes les actions. 11 événements de webhooks "
-"sortants, prêts pour Zapier dès l'installation."
-
-#: includes/admin/class-pro-promotion.php:323
-msgid "BuddyPress / BuddyBoss native"
-msgstr "BuddyPress / BuddyBoss natif"
-
-#: includes/admin/class-pro-promotion.php:324
-msgid ""
-"Activity stream entries, profile tabs, member notifications. Works with both "
-"BuddyPress and BuddyBoss."
-msgstr ""
-"Entrées du flux d'activité, onglets de profil, notifications des membres. "
-"Compatible avec BuddyPress et BuddyBoss."
-
-#: includes/admin/class-pro-promotion.php:331
-msgid "What Pro unlocks"
-msgstr "Ce que Pro débloque"
-
-#: includes/admin/class-pro-promotion.php:332
-msgid ""
-"Six headline upgrades - every one of them production-grade and shipping "
-"today."
-msgstr ""
-"Six améliorations majeures, toutes prêtes pour la production et disponibles "
-"aujourd'hui."
-
-#: includes/admin/class-pro-promotion.php:362
-msgid "Free vs Pro - feature by feature"
-msgstr "Free ou Pro : fonctionnalité par fonctionnalité"
-
-#: includes/admin/class-pro-promotion.php:363
-msgid "Everything in Free is in Pro. Pro adds the surfaces below."
-msgstr ""
-"Tout ce qui est dans Free est inclus dans Pro. Pro ajoute les "
-"fonctionnalités ci-dessous."
-
-#: includes/admin/class-pro-promotion.php:373
-msgctxt "plugin edition name"
-msgid "Free"
-msgstr "Gratuite"
-
-#: includes/admin/class-pro-promotion.php:385
-msgid "Included in Free"
-msgstr "Inclus dans Free"
-
-#: includes/admin/class-pro-promotion.php:387
-msgid "Not in Free"
-msgstr "Non inclus dans Free"
-
-#: includes/admin/class-pro-promotion.php:391
-msgid "Included in Pro"
-msgstr "Inclus dans Pro"
-
-#: includes/admin/class-pro-promotion.php:414
-msgid "Already purchased Pro?"
-msgstr "Vous avez déjà acheté Pro ?"
-
-#. translators: %s: link to wbcomdesigns.com account
-#: includes/admin/class-pro-promotion.php:419
-#, php-format
-msgid ""
-"Two steps: (1) download the Pro plugin .zip from %s, (2) upload it under "
-"Plugins → Add New → Upload, then activate. Activating Pro will walk you "
-"through entering your license key inside the plugin. The form below is only "
-"for checking that a license key is valid before you go through the download "
-"flow - it does not install anything."
-msgstr ""
-"Deux étapes : (1) téléchargez le fichier .zip du plugin Pro depuis %s, (2) "
-"importez-le via Extensions → Ajouter → Téléverser, puis activez-le. "
-"L'activation de Pro vous guidera pour saisir votre clé de licence dans le "
-"plugin. Le formulaire ci-dessous sert uniquement à vérifier qu'une clé de "
-"licence est valide avant le téléchargement : il n'installe rien."
-
-#: includes/admin/class-pro-promotion.php:429
-msgid "License key (optional pre-check)"
-msgstr "Clé de licence (vérification préalable facultative)"
-
-#: includes/admin/class-pro-promotion.php:442
-msgid "Check license"
-msgstr "Vérifier la licence"
-
-#: includes/admin/class-pro-promotion.php:446
-msgid ""
-"This only confirms your key is valid - it does not download or install "
-"anything. To get Pro, download the plugin zip from your account, then upload "
-"it under Plugins → Add New → Upload Plugin."
-msgstr ""
-"Cette action confirme uniquement que votre clé est valide : elle ne "
-"télécharge ni n'installe rien. Pour obtenir Pro, téléchargez le fichier zip "
-"du plugin depuis votre compte, puis importez-le via Extensions → Ajouter → "
-"Téléverser une extension."
-
-#: includes/admin/class-pro-promotion.php:452
-msgid "Download Pro from your account"
-msgstr "Télécharger Pro depuis votre compte"
-
-#: includes/admin/class-pro-promotion.php:455
-msgid "Go to Upload Plugin screen"
-msgstr "Aller à l'écran de téléversement d'extension"
-
-#: includes/admin/class-pro-promotion.php:469
-msgid "Do I keep my data when upgrading?"
-msgstr "Mes données sont-elles conservées lors de la mise à niveau ?"
-
-#: includes/admin/class-pro-promotion.php:470
-msgid ""
-"Yes. Pro extends Free - every listing, review, claim, and setting stays "
-"exactly where it is. Pro adds new tables and settings around the existing "
-"data."
-msgstr ""
-"Oui. Pro étend Free : chaque annonce, avis, demande de propriété et réglage "
-"reste exactement à sa place. Pro ajoute de nouvelles tables et de nouveaux "
-"réglages autour des données existantes."
-
-#: includes/admin/class-pro-promotion.php:473
-msgid "Can I try Pro before buying?"
-msgstr "Puis-je essayer Pro avant d'acheter ?"
-
-#: includes/admin/class-pro-promotion.php:474
-msgid ""
-"Pro ships with a 14-day money-back guarantee - no questions asked. If it is "
-"not the right fit, request a refund from your wbcomdesigns.com account."
-msgstr ""
-"Pro est assorti d'une garantie de remboursement de 14 jours, sans condition. "
-"Si Pro ne vous convient pas, demandez un remboursement depuis votre compte "
-"wbcomdesigns.com."
-
-#: includes/admin/class-pro-promotion.php:477
-msgid "What happens if my license expires?"
-msgstr "Que se passe-t-il si ma licence expire ?"
-
-#: includes/admin/class-pro-promotion.php:478
-msgid ""
-"Your existing Pro features continue to work. You stop receiving updates and "
-"support, and the Free plugin keeps every Free feature working. No data is "
-"lost."
-msgstr ""
-"Vos fonctionnalités Pro existantes continuent de fonctionner. Vous ne "
-"recevez plus les mises à jour ni le support, et le plugin Free conserve "
-"toutes ses fonctionnalités. Aucune donnée n'est perdue."
-
-#: includes/admin/class-pro-promotion.php:481
-msgid "How many sites can I use Pro on?"
-msgstr "Sur combien de sites puis-je utiliser Pro ?"
-
-#: includes/admin/class-pro-promotion.php:482
-msgid ""
-"Licenses are per-site. Multi-site bundles are available - see the pricing "
-"table on the upgrade page."
-msgstr ""
-"Les licences sont valables par site. Des offres multi-sites sont "
-"disponibles : consultez le tableau tarifaire sur la page de mise à niveau."
-
-#: includes/admin/class-pro-promotion.php:485
-msgid "How do I get support?"
-msgstr "Comment obtenir de l'aide ?"
-
-#: includes/admin/class-pro-promotion.php:486
-msgid ""
-"Pro customers get priority support at wbcomdesigns.com/support. Free users "
-"can ask in the WordPress.org support forum."
-msgstr ""
-"Les clients Pro bénéficient d'un support prioritaire sur wbcomdesigns.com/"
-"support. Les utilisateurs de Free peuvent poser leur question sur le forum "
-"d'assistance WordPress.org."
-
-#: includes/admin/class-pro-promotion.php:492
-msgid "Frequently asked questions"
-msgstr "Questions fréquentes"
-
-#: includes/admin/class-pro-promotion.php:518
-msgid "Discovery & UX"
-msgstr "Découverte et expérience utilisateur"
-
-#: includes/admin/class-pro-promotion.php:522
-msgid "Listing Grid + Search + Map"
-msgstr "Grille d'annonces + Recherche + Carte"
-
-#: includes/admin/class-pro-promotion.php:527
-#: includes/core/class-osm-map-provider.php:29
-msgid "OpenStreetMap"
-msgstr "OpenStreetMap"
-
-#: includes/admin/class-pro-promotion.php:537
-#: includes/admin/class-pro-promotion.php:800
-msgid "Quick View Modal"
-msgstr "Fenêtre d'aperçu rapide"
-
-#: includes/admin/class-pro-promotion.php:542
-#: includes/admin/class-pro-promotion.php:830
-msgid "Infinite Scroll"
-msgstr "Défilement infini"
-
-#: includes/admin/class-pro-promotion.php:547
-#: includes/admin/class-pro-promotion.php:810
-msgid "Saved Searches + Daily Alerts"
-msgstr "Recherches Enregistrées + Alertes quotidiennes"
-
-#: includes/admin/class-pro-promotion.php:552
-msgid "Side-by-side Comparison"
-msgstr "Comparaison côte à côte"
-
-#: includes/admin/class-pro-promotion.php:557
-msgid "Programmatic SEO Pages"
-msgstr "Pages SEO programmatiques"
-
-#: includes/admin/class-pro-promotion.php:563
-msgid "Trust, Reviews & Leads"
-msgstr "Confiance, avis et prospects"
-
-#: includes/admin/class-pro-promotion.php:567
-msgid "Star ratings + helpful votes"
-msgstr "Notes en étoiles + votes utiles"
-
-#: includes/admin/class-pro-promotion.php:572
-#: includes/admin/class-pro-promotion.php:730
-msgid "Multi-criteria reviews"
-msgstr "Avis multicritères"
-
-#: includes/admin/class-pro-promotion.php:577
-#: includes/admin/class-pro-promotion.php:735
-msgid "Photo reviews"
-msgstr "Avis avec photos"
-
-#: includes/admin/class-pro-promotion.php:582
-#: includes/admin/class-pro-promotion.php:740
-msgid "Verification + Custom Badges"
-msgstr "Vérification + badges personnalisés"
-
-#: includes/admin/class-pro-promotion.php:587
-#: includes/admin/class-pro-promotion.php:820
-msgid "Lead form (contact owner)"
-msgstr "Formulaire de prospects (contacter le propriétaire)"
-
-#: includes/admin/class-pro-promotion.php:592
-#: includes/admin/class-pro-promotion.php:825
-msgid "Notification Digest"
-msgstr "Récapitulatif des notifications"
-
-#: includes/admin/class-pro-promotion.php:602
-msgid "Listing submission"
-msgstr "Soumission d'annonces"
-
-#: includes/admin/class-pro-promotion.php:607
-msgid "Featured listings"
-msgstr "Annonces en vedette"
-
-#: includes/admin/class-pro-promotion.php:612
-#: includes/admin/class-pro-promotion.php:745
-msgid "Credit system + ledger"
-msgstr "Système de crédits + registre"
-
-#: includes/admin/class-pro-promotion.php:617
-#: includes/admin/class-pro-promotion.php:750
-msgid "Pricing Plans (CPT)"
-msgstr "Plans tarifaires (CPT)"
-
-#: includes/admin/class-pro-promotion.php:622
-#: includes/admin/class-pro-promotion.php:755
-msgid "Coupons"
-msgstr "Coupons"
-
-#: includes/admin/class-pro-promotion.php:627
-msgid "Inbound payment webhooks"
-msgstr "Webhooks de paiement entrants"
-
-#: includes/admin/class-pro-promotion.php:632
-msgid "License + auto-updates"
-msgstr "Licence + mises à jour automatiques"
-
-#: includes/admin/class-pro-promotion.php:638
-msgid "Community & Marketplace"
-msgstr "Communauté et marketplace"
-
-#: includes/admin/class-pro-promotion.php:642
-#: includes/admin/class-pro-promotion.php:795
-msgid "BuddyPress / BuddyBoss integration"
-msgstr "Intégration BuddyPress / BuddyBoss"
-
-#: includes/admin/class-pro-promotion.php:647
-#: includes/admin/class-pro-promotion.php:790
-msgid "Reverse Listings (Post-a-Need)"
-msgstr "Annonces inversées (publier un besoin)"
-
-#: includes/admin/class-pro-promotion.php:652
-msgid "Vendor responses + accept/reject"
-msgstr "Réponses des prestataires + accepter/refuser"
-
-#: includes/admin/class-pro-promotion.php:658
-msgid "Operations & Branding"
-msgstr "Opérations et image de marque"
-
-#: includes/admin/class-pro-promotion.php:662
-msgid "Settings + Setup Wizard"
-msgstr "Paramètres + assistant de configuration"
-
-#: includes/admin/class-pro-promotion.php:667
-msgid "Audit Log (90-day)"
-msgstr "Journal d'audit (90 jours)"
-
-#: includes/admin/class-pro-promotion.php:672
-msgid "Outgoing Webhooks (11 events)"
-msgstr "Webhooks sortants (11 événements)"
-
-#: includes/admin/class-pro-promotion.php:677
-#: includes/admin/class-pro-promotion.php:770
-msgid "Moderator Role + round-robin"
-msgstr "Rôle de modérateur + répartition circulaire"
-
-#: includes/admin/class-pro-promotion.php:682
-#: includes/admin/class-pro-promotion.php:775
-msgid "White Label"
-msgstr "Marque blanche"
-
-#: includes/admin/class-pro-promotion.php:687
-msgid "Visibility Modes (private/coming soon)"
-msgstr "Modes de visibilité (privé/bientôt disponible)"
-
-#: includes/admin/class-pro-promotion.php:692
-#: includes/admin/class-pro-promotion.php:785
-msgid "Analytics Dashboard"
-msgstr "Tableau de bord Analytics"
-
-#: includes/admin/class-pro-promotion.php:697
-#: includes/admin/class-pro-promotion.php:835
-msgid "Google Places Importer"
-msgstr "Importateur Google Places"
-
-#: includes/admin/class-pro-promotion.php:702
-#: includes/admin/class-pro-promotion.php:840
-msgid "Visual CSV Field Mapper"
-msgstr "Mappeur visuel de champs CSV"
-
-#: includes/admin/class-pro-promotion.php:707
-msgid "4 Competitor Migrators (visual)"
-msgstr "4 outils de migration depuis la concurrence (visuels)"
-
-#: includes/admin/class-pro-promotion.php:726
+#: includes/admin/class-pro-promotion.php:236
+msgid "What you have today, and what Pro adds."
+msgstr "Ce que vous avez aujourd'hui et ce que Pro ajoute."
+
+#: includes/admin/class-pro-promotion.php:260
 msgid ""
 "Switch your directory map from OpenStreetMap to Google Maps tiles, with "
 "Places autocomplete on submission, Street View previews on detail pages, and "
@@ -5580,7 +5115,11 @@ msgstr ""
 "s'adresse aux équipes qui veulent des images haut de gamme et l'interface "
 "Google familière."
 
-#: includes/admin/class-pro-promotion.php:731
+#: includes/admin/class-pro-promotion.php:264
+msgid "Multi-criteria reviews"
+msgstr "Avis multicritères"
+
+#: includes/admin/class-pro-promotion.php:265
 msgid ""
 "Replace the single 1-5 star rating with per-criterion ratings tailored to "
 "each listing type - restaurant food/service/ambiance, hotel rooms/"
@@ -5592,7 +5131,11 @@ msgstr ""
 "(chambres/propreté/personnel), etc. Scores agrégés, détail par critère sur "
 "les pages de détail et filtrage de la recherche par moyenne des critères."
 
-#: includes/admin/class-pro-promotion.php:736
+#: includes/admin/class-pro-promotion.php:269
+msgid "Photo reviews"
+msgstr "Avis avec photos"
+
+#: includes/admin/class-pro-promotion.php:270
 msgid ""
 "Let reviewers attach photos to their reviews. Lightbox gallery on detail "
 "pages, automatic thumbnail generation, EXIF stripping, and per-listing-type "
@@ -5603,7 +5146,11 @@ msgstr ""
 "suppression des données EXIF et limites de téléversement par type d'annonce. "
 "Renforce la confiance et la conversion."
 
-#: includes/admin/class-pro-promotion.php:741
+#: includes/admin/class-pro-promotion.php:274
+msgid "Verification + Custom Badges"
+msgstr "Vérification + badges personnalisés"
+
+#: includes/admin/class-pro-promotion.php:275
 msgid ""
 "Verified-owner badge + admin-defined custom badges (Eco-friendly, Family-"
 "owned, Editor's Pick) you can apply to any listing. Badges appear on cards, "
@@ -5615,7 +5162,11 @@ msgstr ""
 "sur les fiches, les pages de détail, les résultats de recherche et les "
 "marqueurs de carte."
 
-#: includes/admin/class-pro-promotion.php:746
+#: includes/admin/class-pro-promotion.php:279
+msgid "Credit system + ledger"
+msgstr "Système de crédits + registre"
+
+#: includes/admin/class-pro-promotion.php:280
 msgid ""
 "Charge users in credits for listing submission, featured upgrades, and "
 "renewal. Built on the shared Wbcom Credits SDK - Stripe-ready, hold-and-"
@@ -5626,7 +5177,11 @@ msgstr ""
 "partagé : compatible Stripe, registre de blocage puis règlement, prise en "
 "charge des remboursements et outils de correction par l'administrateur."
 
-#: includes/admin/class-pro-promotion.php:751
+#: includes/admin/class-pro-promotion.php:284
+msgid "Pricing Plans (CPT)"
+msgstr "Plans tarifaires (CPT)"
+
+#: includes/admin/class-pro-promotion.php:285
 msgid ""
 "Define paid plans (Bronze/Silver/Gold) with custom credit costs, listing "
 "limits, and featured-slot quotas. Plans show on the submission form; users "
@@ -5638,7 +5193,12 @@ msgstr ""
 "l'utilisateur choisit un forfait, les crédits sont bloqués et l'annonce est "
 "publiée."
 
-#: includes/admin/class-pro-promotion.php:756
+#: includes/admin/class-pro-promotion.php:289
+#: includes/integrations/free-vs-pro.php:56
+msgid "Coupons"
+msgstr "Coupons"
+
+#: includes/admin/class-pro-promotion.php:290
 msgid ""
 "Percentage and fixed-amount coupon codes that apply to plan checkout and "
 "credit-pack purchases. Per-coupon usage limits, expiration dates, and "
@@ -5648,11 +5208,11 @@ msgstr ""
 "de forfaits et de packs de crédits. Limites d'utilisation par coupon, dates "
 "d'expiration et règles de cumul."
 
-#: includes/admin/class-pro-promotion.php:760
+#: includes/admin/class-pro-promotion.php:294
 msgid "Audit Log"
 msgstr "Journal d'audit"
 
-#: includes/admin/class-pro-promotion.php:761
+#: includes/admin/class-pro-promotion.php:295
 msgid ""
 "Every listing/review/claim action - created, edited, deleted, status changed "
 "- written to a 90-day rolling audit log with user, IP, and before/after "
@@ -5663,11 +5223,11 @@ msgstr ""
 "journal d'audit glissant de 90 jours, avec l'utilisateur, l'adresse IP et "
 "l'état avant/après. Filtrage par élément, utilisateur ou période."
 
-#: includes/admin/class-pro-promotion.php:765
+#: includes/admin/class-pro-promotion.php:299
 msgid "Outgoing Webhooks"
 msgstr "Webhooks sortants"
 
-#: includes/admin/class-pro-promotion.php:766
+#: includes/admin/class-pro-promotion.php:300
 msgid ""
 "Fire HTTP POST webhooks on 11 events - listing.created, listing.updated, "
 "review.created, claim.submitted, etc. Includes signing secret, retry queue, "
@@ -5678,7 +5238,11 @@ msgstr ""
 "signature, une file de nouvelles tentatives et un journal des requêtes pour "
 "déboguer les envois."
 
-#: includes/admin/class-pro-promotion.php:771
+#: includes/admin/class-pro-promotion.php:304
+msgid "Moderator Role + round-robin"
+msgstr "Rôle de modérateur + répartition circulaire"
+
+#: includes/admin/class-pro-promotion.php:305
 msgid ""
 "Custom Moderator role that can approve listings/reviews/claims without full "
 "admin access. Round-robin assignment so a team of 3 moderators each get "
@@ -5689,7 +5253,11 @@ msgstr ""
 "tour de rôle : une équipe de 3 modérateurs reçoit chacun un tiers des "
 "éléments en attente."
 
-#: includes/admin/class-pro-promotion.php:776
+#: includes/admin/class-pro-promotion.php:309
+msgid "White Label"
+msgstr "Marque blanche"
+
+#: includes/admin/class-pro-promotion.php:310
 msgid ""
 "Replace \"WB Listora\" with your own brand name and logo across the admin "
 "UI, emails, and dashboard. Optionally hide the plugin from the plugins list "
@@ -5700,11 +5268,11 @@ msgstr ""
 "aussi masquer l'extension de la liste des extensions pour les installations "
 "client."
 
-#: includes/admin/class-pro-promotion.php:780
+#: includes/admin/class-pro-promotion.php:314
 msgid "Visibility Modes"
 msgstr "Modes de visibilité"
 
-#: includes/admin/class-pro-promotion.php:781
+#: includes/admin/class-pro-promotion.php:315
 msgid ""
 "Put the directory into Private (logged-in users only) or Coming Soon (admins "
 "only) mode in one click - useful for staging directories and pre-launch "
@@ -5714,7 +5282,11 @@ msgstr ""
 "Bientôt disponible (administrateurs uniquement) en un clic. Pratique pour "
 "les répertoires de test et les campagnes de pré-lancement."
 
-#: includes/admin/class-pro-promotion.php:786
+#: includes/admin/class-pro-promotion.php:319
+msgid "Analytics Dashboard"
+msgstr "Tableau de bord Analytics"
+
+#: includes/admin/class-pro-promotion.php:320
 msgid ""
 "Track listing views, search queries, lead-form submissions, and credit "
 "revenue over time. Per-listing analytics for owners on the user dashboard."
@@ -5723,7 +5295,11 @@ msgstr ""
 "envois de formulaires de contact et les revenus en crédits. Statistiques par "
 "annonce pour les propriétaires dans leur tableau de bord."
 
-#: includes/admin/class-pro-promotion.php:791
+#: includes/admin/class-pro-promotion.php:324
+msgid "Reverse Listings (Post-a-Need)"
+msgstr "Annonces inversées (publier un besoin)"
+
+#: includes/admin/class-pro-promotion.php:325
 msgid ""
 "Two-sided marketplace mode - buyers post what they need, vendors quote, the "
 "buyer accepts the best offer. Includes lead-form integration, vendor "
@@ -5734,7 +5310,11 @@ msgstr ""
 "l'intégration du formulaire de contact, la réputation des vendeurs et les "
 "réponses des vendeurs payées en crédits."
 
-#: includes/admin/class-pro-promotion.php:796
+#: includes/admin/class-pro-promotion.php:329
+msgid "BuddyPress / BuddyBoss integration"
+msgstr "Intégration BuddyPress / BuddyBoss"
+
+#: includes/admin/class-pro-promotion.php:330
 msgid ""
 "Native integration - listings appear in the activity stream, members get a "
 "\"My Listings\" profile tab, and follow/unfollow notifications fire when "
@@ -5745,7 +5325,11 @@ msgstr ""
 "notifications de suivi/désabonnement sont envoyées lorsque les annonces sont "
 "mises à jour. Compatible avec BuddyPress et BuddyBoss."
 
-#: includes/admin/class-pro-promotion.php:801
+#: includes/admin/class-pro-promotion.php:334
+msgid "Quick View Modal"
+msgstr "Fenêtre d'aperçu rapide"
+
+#: includes/admin/class-pro-promotion.php:335
 msgid ""
 "A \"Quick View\" button on every listing card opens a modal with the "
 "gallery, key fields, and CTAs without leaving the listing-grid page. Lifts "
@@ -5755,11 +5339,12 @@ msgstr ""
 "modale avec la galerie, les champs clés et les appels à l'action, sans "
 "quitter la grille des annonces. Améliore nettement l'engagement."
 
-#: includes/admin/class-pro-promotion.php:805
+#: includes/admin/class-pro-promotion.php:339
+#: includes/integrations/free-vs-pro.php:34
 msgid "Side-by-side comparison"
 msgstr "Comparaison côte à côte"
 
-#: includes/admin/class-pro-promotion.php:806
+#: includes/admin/class-pro-promotion.php:340
 msgid ""
 "Users add up to 4 listings to a comparison tray and view them side-by-side - "
 "fields, photos, ratings, and meta - on a dedicated comparison page."
@@ -5768,7 +5353,11 @@ msgstr ""
 "les consultent côte à côte (champs, photos, évaluations et métadonnées) sur "
 "une page de comparaison dédiée."
 
-#: includes/admin/class-pro-promotion.php:811
+#: includes/admin/class-pro-promotion.php:344
+msgid "Saved Searches + Daily Alerts"
+msgstr "Recherches Enregistrées + Alertes quotidiennes"
+
+#: includes/admin/class-pro-promotion.php:345
 msgid ""
 "Logged-in users save any search (filters + map bounds) and opt into daily-"
 "digest emails when new matching listings are published."
@@ -5777,11 +5366,11 @@ msgstr ""
 "la carte) et peuvent recevoir un e-mail quotidien récapitulatif lorsque de "
 "nouvelles annonces correspondantes sont publiées."
 
-#: includes/admin/class-pro-promotion.php:815
+#: includes/admin/class-pro-promotion.php:349
 msgid "Programmatic SEO pages"
 msgstr "Pages SEO programmatiques"
 
-#: includes/admin/class-pro-promotion.php:816
+#: includes/admin/class-pro-promotion.php:350
 msgid ""
 "Auto-generated landing pages for every category × location combination - "
 "\"Italian restaurants in Brooklyn\", \"Hotels in Lisbon\" - with proper "
@@ -5791,7 +5380,11 @@ msgstr ""
 "emplacement (« Restaurants italiens à Brooklyn », « Hôtels à Lisbonne »), "
 "avec balisage schema, fil d'Ariane et balises canoniques."
 
-#: includes/admin/class-pro-promotion.php:821
+#: includes/admin/class-pro-promotion.php:354
+msgid "Lead form (contact owner)"
+msgstr "Formulaire de prospects (contacter le propriétaire)"
+
+#: includes/admin/class-pro-promotion.php:355
 msgid ""
 "Add a configurable lead form to listing detail pages so visitors can message "
 "owners directly. Per-listing routing, spam protection, and an admin inbox."
@@ -5801,7 +5394,11 @@ msgstr ""
 "propriétaires. Acheminement par annonce, protection anti-spam et boîte de "
 "réception d'administration."
 
-#: includes/admin/class-pro-promotion.php:826
+#: includes/admin/class-pro-promotion.php:359
+msgid "Notification Digest"
+msgstr "Récapitulatif des notifications"
+
+#: includes/admin/class-pro-promotion.php:360
 msgid ""
 "Bundle listing notifications into a daily/weekly digest email instead of one-"
 "per-event - better for owners with many listings."
@@ -5810,7 +5407,11 @@ msgstr ""
 "quotidien ou hebdomadaire au lieu d'un e-mail par événement. Mieux adapté "
 "aux propriétaires qui gèrent de nombreuses annonces."
 
-#: includes/admin/class-pro-promotion.php:831
+#: includes/admin/class-pro-promotion.php:364
+msgid "Infinite Scroll"
+msgstr "Défilement infini"
+
+#: includes/admin/class-pro-promotion.php:365
 msgid ""
 "Replace the listing-grid pagination with smooth infinite scroll - listings "
 "auto-load as the user scrolls, with a back-to-top button and proper SEO "
@@ -5820,7 +5421,11 @@ msgstr ""
 "fluide : les annonces se chargent automatiquement au fil du défilement, avec "
 "un bouton de retour en haut de page et une solution de repli adaptée au SEO."
 
-#: includes/admin/class-pro-promotion.php:836
+#: includes/admin/class-pro-promotion.php:369
+msgid "Google Places Importer"
+msgstr "Importateur Google Places"
+
+#: includes/admin/class-pro-promotion.php:370
 msgid ""
 "Search Google Places by category and area, then bulk-import the results as "
 "listings - name, address, phone, hours, photos, and ratings all pre-filled."
@@ -5829,7 +5434,11 @@ msgstr ""
 "résultats en masse comme annonces. Le nom, l'adresse, le téléphone, les "
 "horaires, les photos et les évaluations sont pré-remplis."
 
-#: includes/admin/class-pro-promotion.php:841
+#: includes/admin/class-pro-promotion.php:374
+msgid "Visual CSV Field Mapper"
+msgstr "Mappeur visuel de champs CSV"
+
+#: includes/admin/class-pro-promotion.php:375
 msgid ""
 "Drag-and-drop UI for mapping CSV columns to Listora fields - preview rows, "
 "transform values, and validate before import."
@@ -5838,11 +5447,11 @@ msgstr ""
 "Listora. Aperçu des lignes, transformation des valeurs et validation avant "
 "l'importation."
 
-#: includes/admin/class-pro-promotion.php:845
+#: includes/admin/class-pro-promotion.php:379
 msgid "4 Competitor Migrators"
 msgstr "4 outils de migration depuis la concurrence"
 
-#: includes/admin/class-pro-promotion.php:846
+#: includes/admin/class-pro-promotion.php:380
 msgid ""
 "One-click visual migration from GeoDirectory, Business Directory Plugin, "
 "Listify, and HivePress - listings, taxonomies, reviews, and media."
@@ -5850,31 +5459,35 @@ msgstr ""
 "Migration visuelle en un clic depuis GeoDirectory, Business Directory "
 "Plugin, Listify et HivePress : annonces, taxonomies, avis et médias."
 
-#: includes/admin/class-pro-promotion.php:917
+#: includes/admin/class-pro-promotion.php:451
 msgid "Want to charge for listings?"
 msgstr "Vous voulez facturer les annonces ?"
 
-#: includes/admin/class-pro-promotion.php:919
+#: includes/admin/class-pro-promotion.php:453
 msgid ""
-"Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn "
-"submissions into recurring revenue."
+"Pro adds pricing plans, coupons and credits, so each submission can earn you "
+"money."
 msgstr ""
-"Pro ajoute les plans tarifaires, les coupons et le SDK Wbcom Credits. "
-"Transformez les soumissions en revenus récurrents."
+"Pro ajoute des plans tarifaires, des coupons et des crédits, pour que chaque "
+"soumission puisse vous rapporter de l'argent."
 
-#: includes/admin/class-pro-promotion.php:951
+#: includes/admin/class-pro-promotion.php:485
 msgid "Unlock more with WB Listora Pro"
 msgstr "Débloquez plus avec WB Listora Pro"
 
-#: includes/admin/class-pro-promotion.php:961
+#: includes/admin/class-pro-promotion.php:495
 msgid "Two-sided marketplace + reverse listings"
 msgstr "Place de marché bilatérale + annonces inversées"
 
-#: includes/admin/class-pro-promotion.php:962
+#: includes/admin/class-pro-promotion.php:496
 msgid "Credits, pricing plans, coupons + Stripe"
 msgstr "Crédits, plans tarifaires, coupons + Stripe"
 
-#: includes/admin/class-pro-promotion.php:970
+#: includes/admin/class-pro-promotion.php:497
+msgid "Multi-criteria + photo reviews"
+msgstr "Avis multicritères + avec photos"
+
+#: includes/admin/class-pro-promotion.php:504
 msgid ""
 "You are running the Free version. Pro adds production-grade marketplace, "
 "monetization, and reviews surfaces:"
@@ -5882,21 +5495,13 @@ msgstr ""
 "Vous utilisez la version gratuite. Pro ajoute des fonctionnalités de place "
 "de marché, de monétisation et d'avis de niveau professionnel :"
 
-#: includes/admin/class-pro-promotion.php:985
+#: includes/admin/class-pro-promotion.php:519
 msgid "Buy now"
 msgstr "Acheter maintenant"
 
-#: includes/admin/class-pro-promotion.php:988
+#: includes/admin/class-pro-promotion.php:522
 msgid "Hide for 3 days"
 msgstr "Masquer pendant 3 jours"
-
-#: includes/admin/class-pro-promotion.php:1049
-msgid "Could not reach the license server. Please try again."
-msgstr "Impossible de joindre le serveur de licences. Veuillez réessayer."
-
-#: includes/admin/class-pro-promotion.php:1073
-msgid "License valid! Download Pro from your wbcomdesigns.com account."
-msgstr "Licence valide ! Téléchargez Pro depuis votre compte wbcomdesigns.com."
 
 #: includes/admin/class-report-metabox.php:53
 msgid "Inaccurate information"
@@ -6136,6 +5741,7 @@ msgstr "À l'heure"
 #: includes/admin/class-services-metabox.php:423 includes/class-assets.php:481
 #: includes/class-template-helpers.php:2030
 #: includes/class-template-helpers.php:3590
+#: includes/integrations/class-product-pages.php:177
 #: templates/blocks/user-dashboard/tab-listings.php:640
 msgid "Free"
 msgstr "Gratuit"
@@ -6240,8 +5846,9 @@ msgid "Advanced"
 msgstr "Avancé"
 
 #: includes/admin/class-settings-page.php:538
-msgid "Plugins Listora works with, and the ones connected now."
-msgstr "Les plugins compatibles avec Listora et ceux actuellement connectés."
+msgid "Plugins and themes that work with Listora, and what each one adds."
+msgstr ""
+"Extensions et thèmes compatibles avec Listora, et ce que chacun apporte."
 
 #: includes/admin/class-settings-page.php:541
 msgid "Import / Export"
@@ -8044,7 +7651,7 @@ msgstr ""
 "Enregistré pour votre référence et affiché dans la liste des utilisateurs. "
 "Il n'est pas envoyé par e-mail au membre."
 
-#: includes/admin/views/integrations.php:36
+#: includes/admin/views/integrations.php:29
 msgid ""
 "Plugins Listora works with. Each one works on its own; Listora adds matching "
 "features while it is active."
@@ -8053,67 +7660,26 @@ msgstr ""
 "indépendante ; Listora ajoute les fonctionnalités correspondantes tant "
 "qu'elle est active."
 
-#: includes/admin/views/integrations.php:44
+#: includes/admin/views/integrations.php:37
 msgid "Integration installed and activated."
 msgstr "Intégration installée et activée."
 
-#: includes/admin/views/integrations.php:71
+#: includes/admin/views/integrations.php:64
 msgid "Active integrations"
 msgstr "Intégrations actives"
 
-#: includes/admin/views/integrations.php:81
-#: includes/admin/views/integrations.php:122
+#: includes/admin/views/integrations.php:74
+#: includes/integrations/class-product-pages.php:239
 msgid "Connected"
 msgstr "Connecté"
 
-#: includes/admin/views/integrations.php:81
+#: includes/admin/views/integrations.php:74
 msgid "Switched off"
 msgstr "Désactivée"
 
-#: includes/admin/views/integrations.php:84
+#: includes/admin/views/integrations.php:77
 msgid "Turn on"
 msgstr "Activer"
-
-#: includes/admin/views/integrations.php:95
-msgid "Wbcom"
-msgstr "Wbcom"
-
-#: includes/admin/views/integrations.php:97
-msgid "Part of the Wbcom family"
-msgstr "Fait partie de la famille Wbcom"
-
-#: includes/admin/views/integrations.php:99
-msgid ""
-"Listora is part of the Wbcom community stack: gamification, discussions, "
-"courses, messaging, jobs, and more. Every plugin works on its own, and you "
-"can add any of them below in one click. The family keeps growing, so check "
-"back for new releases."
-msgstr ""
-"Listora fait partie de la suite communautaire Wbcom : gamification, "
-"discussions, cours, messagerie, offres d'emploi et bien plus. Chaque "
-"extension fonctionne de manière indépendante, et vous pouvez en ajouter une "
-"ci-dessous en un clic. La famille ne cesse de s'agrandir : revenez consulter "
-"les nouvelles versions."
-
-#: includes/admin/views/integrations.php:102
-msgid "Explore the full Wbcom family"
-msgstr "Découvrez toute la famille Wbcom"
-
-#: includes/admin/views/integrations.php:125
-msgid "Installed, activate"
-msgstr "Installée, à activer"
-
-#: includes/admin/views/integrations.php:128
-msgid "Not installed"
-msgstr "Non installé"
-
-#: includes/admin/views/integrations.php:163
-msgid "Activate"
-msgstr "Activer"
-
-#: includes/admin/views/integrations.php:164
-msgid "Install free"
-msgstr "Installer gratuitement"
 
 #: includes/auth/class-app-credentials.php:92
 msgid "This site has turned off app sign-in. Ask the site owner to enable it."
@@ -8739,7 +8305,7 @@ msgid "Saving..."
 msgstr "Enregistrement en cours…"
 
 #: includes/class-assets.php:446
-#: templates/blocks/listing-submission/navigation.php:24
+#: templates/blocks/listing-submission/navigation.php:26
 msgid "Save Draft"
 msgstr "Enregistrer le brouillon"
 
@@ -9469,10 +9035,10 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:1291
 #: includes/rest/class-listings-controller.php:1381
 #: includes/rest/class-listings-controller.php:1511
-#: includes/rest/class-listings-controller.php:1597
-#: includes/rest/class-listings-controller.php:1705
-#: includes/rest/class-listings-controller.php:2008
-#: includes/rest/class-listings-controller.php:2029
+#: includes/rest/class-listings-controller.php:1605
+#: includes/rest/class-listings-controller.php:1713
+#: includes/rest/class-listings-controller.php:2016
+#: includes/rest/class-listings-controller.php:2037
 #: includes/rest/class-reviews-controller.php:235
 #: includes/rest/class-reviews-controller.php:480
 #: includes/rest/class-services-controller.php:228
@@ -9689,7 +9255,7 @@ msgstr ""
 msgid "Listing member media"
 msgstr "Médias des membres de l’annonce"
 
-#: includes/class-plugin.php:1333
+#: includes/class-plugin.php:1335
 msgid ""
 "This listing has expired and may no longer be accurate. Please contact the "
 "listing owner for current information."
@@ -9697,7 +9263,7 @@ msgstr ""
 "Cette annonce a expiré et peut ne plus être exacte. Veuillez contacter le "
 "propriétaire de l'annonce pour obtenir les informations actuelles."
 
-#: includes/class-plugin.php:1412
+#: includes/class-plugin.php:1414
 msgid "Listora Full Width"
 msgstr "Listora pleine largeur"
 
@@ -14279,6 +13845,11 @@ msgstr ""
 "contenu. Réactivez votre compte depuis votre profil pour recommencer à "
 "publier."
 
+#: includes/core/class-osm-map-provider.php:29
+#: includes/integrations/free-vs-pro.php:29
+msgid "OpenStreetMap"
+msgstr "OpenStreetMap"
+
 #: includes/core/class-photo-cleaner.php:44
 msgid ""
 "This photo could not be read. Save it again as a JPEG and upload the copy."
@@ -15968,34 +15539,74 @@ msgid "%1$s: these gallery pictures could not be added: %2$s."
 msgstr "%1$s : ces images de galerie n’ont pas pu être ajoutées : %2$s."
 
 #. translators: 1: row reference such as "Row 12", 2: comma-separated field names
-#: includes/import-export/import-helpers.php:323
+#: includes/import-export/import-helpers.php:327
 #, php-format
 msgid "%1$s: imported as a draft, missing %2$s. Fill them in and publish."
 msgstr ""
 "%1$s : importé comme brouillon, il manque %2$s. Complétez-les et publiez."
 
+#: includes/integrations/class-collection-offer.php:81
+msgid "Limited time: 25% off"
+msgstr "Offre limitée : 25 % de remise"
+
+#: includes/integrations/class-collection-offer.php:83
+msgid "The whole Wbcom Collection. One lifetime license."
+msgstr "Toute la Wbcom Collection. Une seule licence à vie."
+
+#. translators: %s: list of product names, e.g. BuddyNext Pro and Jetonomy Pro.
+#: includes/integrations/class-collection-offer.php:88
+#, php-format
+msgid ""
+"You already have %s. The Collection adds every other Pro plugin and our "
+"community themes. Pay once."
+msgstr ""
+"Vous avez déjà %s. La Collection ajoute toutes les autres extensions Pro et "
+"nos thèmes communautaires. Un seul paiement."
+
+#: includes/integrations/class-collection-offer.php:90
+msgid ""
+"BuddyNext Pro, forums, media, courses, events, listings, jobs and our "
+"community themes. Pay once."
+msgstr ""
+"BuddyNext Pro, forums, médias, cours, événements, annonces, emplois et nos "
+"thèmes communautaires. Un seul paiement."
+
+#: includes/integrations/class-collection-offer.php:101
+msgid "See the Wbcom Collection"
+msgstr "Voir la Wbcom Collection"
+
+#: includes/integrations/class-collection-offer.php:103
+msgid "Code"
+msgstr "Code"
+
+#. translators: %s: coupon code.
+#: includes/integrations/class-collection-offer.php:125
+#, php-format
+msgid "Limited time: 25%% off Pro with code %s"
+msgstr "Offre limitée : 25 %% de remise sur Pro avec le code %s"
+
 #: includes/integrations/class-companion-installer.php:48
 msgid "Unknown integration."
 msgstr "Intégration inconnue."
 
-#: includes/integrations/class-companion-installer.php:60
+#: includes/integrations/class-companion-installer.php:67
 msgid "This integration cannot be installed automatically. Visit the store."
 msgstr ""
 "Cette intégration ne peut pas être installée automatiquement. Visitez la "
 "boutique."
 
-#: includes/integrations/class-companion-installer.php:66
+#: includes/integrations/class-companion-installer.php:73
 msgid "A license key is required for this download."
 msgstr "Une clé de licence est requise pour ce téléchargement."
 
-#: includes/integrations/class-companion-installer.php:119
+#: includes/integrations/class-companion-installer.php:120
 msgid "Could not reach the store to activate the license. Please try again."
 msgstr ""
 "Impossible de joindre la boutique pour activer la licence. Veuillez "
 "réessayer."
 
 #. translators: %s: the store's activation error reason.
-#: includes/integrations/class-companion-installer.php:138
+#: includes/integrations/class-companion-installer.php:139
 #, php-format
 msgid ""
 "The store would not activate this free license for your site (reason: %s). "
@@ -16005,19 +15616,19 @@ msgstr ""
 "%s). Il s'agit d'un problème de configuration de licence côté boutique, et "
 "non d'une erreur de votre site."
 
-#: includes/integrations/class-companion-installer.php:161
+#: includes/integrations/class-companion-installer.php:162
 msgid "Could not reach the store. Please try again."
 msgstr "Impossible de joindre la boutique. Veuillez réessayer."
 
-#: includes/integrations/class-companion-installer.php:168
+#: includes/integrations/class-companion-installer.php:169
 msgid "That license is not valid for this product."
 msgstr "Cette licence n'est pas valide pour ce produit."
 
-#: includes/integrations/class-companion-installer.php:173
+#: includes/integrations/class-companion-installer.php:174
 msgid "The store did not return a download for this plugin."
 msgstr "La boutique n'a renvoyé aucun téléchargement pour ce plugin."
 
-#: includes/integrations/class-companion-installer.php:179
+#: includes/integrations/class-companion-installer.php:180
 msgid ""
 "The store returned a download from an unexpected location, so it was not "
 "installed."
@@ -16025,7 +15636,7 @@ msgstr ""
 "La boutique a renvoyé un téléchargement depuis un emplacement inattendu ; il "
 "n'a donc pas été installé."
 
-#: includes/integrations/class-companion-installer.php:266
+#: includes/integrations/class-companion-installer.php:267
 msgid ""
 "WordPress needs filesystem access to install plugins. Configure direct file "
 "access or install from the Plugins screen."
@@ -16035,7 +15646,7 @@ msgstr ""
 "l'écran Extensions."
 
 #. translators: 1: HTTP status, 2: store reason text.
-#: includes/integrations/class-companion-installer.php:286
+#: includes/integrations/class-companion-installer.php:287
 #, php-format
 msgid ""
 "The store rejected the download (HTTP %1$d: %2$s). This is a store-side "
@@ -16044,15 +15655,15 @@ msgstr ""
 "La boutique a refusé le téléchargement (HTTP %1$d : %2$s). Il s'agit d'un "
 "problème de licence ou de droits côté boutique."
 
-#: includes/integrations/class-companion-installer.php:288
+#: includes/integrations/class-companion-installer.php:289
 msgid "no reason given"
 msgstr "aucune raison indiquée"
 
-#: includes/integrations/class-companion-installer.php:300
+#: includes/integrations/class-companion-installer.php:301
 msgid "The plugin could not be installed."
 msgstr "Le plugin n'a pas pu être installé."
 
-#: includes/integrations/class-companion-installer.php:314
+#: includes/integrations/class-companion-installer.php:315
 msgid ""
 "Installed, but the plugin could not be activated automatically. Activate it "
 "from the Plugins screen."
@@ -16069,38 +15680,34 @@ msgid "Community engine - profiles, activity feeds, and member spaces."
 msgstr "Moteur communautaire : profils, fils d'activité et espaces membres."
 
 #: includes/integrations/class-companion-registry.php:53
-msgid "Enables member profiles linked to listings and activity feed events."
-msgstr ""
-"Active des profils de membres liés aux annonces et aux événements du fil "
-"d'activité."
+msgid "Listings appear in the feed and on member profiles."
+msgstr "Les annonces apparaissent dans le fil et sur les profils des membres."
 
-#: includes/integrations/class-companion-registry.php:56
+#: includes/integrations/class-companion-registry.php:54
+msgid "With BuddyNext Pro: listings appear in the feed and on member profiles."
+msgstr ""
+"Avec BuddyNext Pro : les annonces apparaissent dans le fil et sur les "
+"profils des membres."
+
+#: includes/integrations/class-companion-registry.php:57
 msgid "Jetonomy"
 msgstr "Jetonomy"
 
-#: includes/integrations/class-companion-registry.php:57
-msgid "Discussions and Q&A spaces around your listings."
-msgstr "Espaces de discussion et de questions-réponses autour de vos annonces."
-
-#: includes/integrations/class-companion-registry.php:65
-msgid "Adds discussion threads and Q&A directly on listing pages."
-msgstr ""
-"Ajoute des fils de discussion et des questions-réponses directement sur les "
-"pages d'annonces."
+#: includes/integrations/class-companion-registry.php:58
+msgid "Discussions and Q&A spaces for your members."
+msgstr "Des espaces de discussion et de questions-réponses pour vos membres."
 
 #: includes/integrations/class-companion-registry.php:68
 msgid "WB Gamification"
 msgstr "WB Gamification"
 
 #: includes/integrations/class-companion-registry.php:69
-msgid "Points and badges for submitting and reviewing listings."
-msgstr "Points et badges pour la soumission et l'évaluation des annonces."
+msgid "Points, badges and leaderboards for active members."
+msgstr "Points, badges et classements pour les membres actifs."
 
 #: includes/integrations/class-companion-registry.php:77
-msgid "Awards points when members submit, review, or interact with listings."
-msgstr ""
-"Attribue des points lorsque les membres soumettent, évaluent ou "
-"interagissent avec des annonces."
+msgid "Points for listings, reviews and claims."
+msgstr "Points pour les annonces, les avis et les demandes de propriété."
 
 #: includes/integrations/class-companion-registry.php:80
 msgid "Learnomy"
@@ -16110,33 +15717,487 @@ msgstr "Learnomy"
 msgid "Full LMS - courses, lessons, quizzes, and certificates."
 msgstr "LMS complet : cours, leçons, quiz et certificats."
 
-#: includes/integrations/class-companion-registry.php:89
-msgid "Courses and certifications for your listing owners."
-msgstr "Cours et certifications pour les propriétaires de vos annonces."
-
-#: includes/integrations/class-companion-registry.php:92
+#: includes/integrations/class-companion-registry.php:91
 msgid "WP Career Board"
 msgstr "WP Career Board"
 
-#: includes/integrations/class-companion-registry.php:93
+#: includes/integrations/class-companion-registry.php:92
 msgid "Job listings and applicant management with employer profiles."
 msgstr "Offres d'emploi et gestion des candidatures avec profils d'employeurs."
 
-#: includes/integrations/class-companion-registry.php:101
-msgid "A job board next to your business directory."
-msgstr "Un tableau d'offres d'emploi à côté de votre répertoire."
+#: includes/integrations/class-companion-registry.php:103
+msgid "Events, RSVPs and calendars."
+msgstr "Événements, RSVP et calendriers."
 
-#: includes/integrations/class-companion-registry.php:104
+#: includes/integrations/class-companion-registry.php:113
 msgid "MediaVerse"
 msgstr "MediaVerse"
 
-#: includes/integrations/class-companion-registry.php:105
+#: includes/integrations/class-companion-registry.php:114
 msgid "Direct messaging and media galleries for members."
 msgstr "Messagerie directe et galeries multimédias pour les membres."
 
-#: includes/integrations/class-companion-registry.php:113
-msgid "Media galleries and DMs around your listings."
-msgstr "Galeries multimédias et messages directs autour de vos annonces."
+#: includes/integrations/class-companion-registry.php:126
+msgid ""
+"Sets up your site and fills it with sample people and content, then removes "
+"the samples in one click."
+msgstr ""
+"Configure votre site, le remplit de personnes et de contenus d'exemple, puis "
+"supprime les exemples en un clic."
+
+#. translators: %s: Pro product name.
+#: includes/integrations/class-product-pages.php:43
+#, php-format
+msgid ""
+"%s is installed but not active. Activate it to use everything on this page."
+msgstr ""
+"%s est installé mais inactif. Activez-le pour utiliser tout ce qui figure "
+"sur cette page."
+
+#. translators: %s: Pro product name.
+#: includes/integrations/class-product-pages.php:48
+#, php-format
+msgid "Activate %s"
+msgstr "Activer %s"
+
+#. translators: %s: Pro product name.
+#: includes/integrations/class-product-pages.php:51
+#, php-format
+msgid "Upgrade to %s"
+msgstr "Passer à %s"
+
+#. translators: %s: Pro product name.
+#: includes/integrations/class-product-pages.php:60
+#, php-format
+msgid "What you can do with %s"
+msgstr "Ce que vous pouvez faire avec %s"
+
+#: includes/integrations/class-product-pages.php:71
+msgid "Every feature, and what it does for you"
+msgstr "Toutes les fonctionnalités et ce qu'elles vous apportent"
+
+#: includes/integrations/class-product-pages.php:77
+msgctxt "plugin edition, not a price"
+msgid "Free"
+msgstr "Free"
+
+#. translators: %s: link to the customer's account, "your account".
+#: includes/integrations/class-product-pages.php:100
+#, php-format
+msgid ""
+"Already bought it? Download it from %s and upload it under Plugins > Add "
+"Plugin."
+msgstr ""
+"Déjà acheté ? Téléchargez-le depuis %s et téléversez-le dans Extensions > "
+"Ajouter une extension."
+
+#: includes/integrations/class-product-pages.php:101
+msgid "your account"
+msgstr "votre compte"
+
+#: includes/integrations/class-product-pages.php:105
+msgid "Read the docs"
+msgstr "Lire la documentation"
+
+#: includes/integrations/class-product-pages.php:119
+msgid "Included"
+msgstr "Inclus"
+
+#: includes/integrations/class-product-pages.php:122
+msgid "Not included"
+msgstr "Non inclus"
+
+#: includes/integrations/class-product-pages.php:141
+msgid "On this site"
+msgstr "Sur ce site"
+
+#: includes/integrations/class-product-pages.php:142
+msgid "Add to your site"
+msgstr "Ajouter à votre site"
+
+#: includes/integrations/class-product-pages.php:169
+msgid "Free community theme. Our plugins follow its colors and its dark mode."
+msgstr ""
+"Thème communautaire gratuit. Nos extensions suivent ses couleurs et son mode "
+"sombre."
+
+#: includes/integrations/class-product-pages.php:170
+msgid "Everything in BuddyX, with more header, layout and color choices."
+msgstr ""
+"Tout ce qu'offre BuddyX, avec plus d'options d'en-tête, de mise en page et "
+"de couleurs."
+
+#: includes/integrations/class-product-pages.php:171
+msgid "Premium community theme with ready-made designs you can start from."
+msgstr "Thème communautaire premium avec des designs prêts à l'emploi."
+
+#: includes/integrations/class-product-pages.php:173
+msgid "Recommended themes"
+msgstr "Thèmes recommandés"
+
+#: includes/integrations/class-product-pages.php:177
+msgid "Premium"
+msgstr "Premium"
+
+#: includes/integrations/class-product-pages.php:179
+#: includes/integrations/class-product-pages.php:240
+msgid "Installed, not active"
+msgstr "Installé, inactif"
+
+#: includes/integrations/class-product-pages.php:191
+msgid "Customize"
+msgstr "Personnaliser"
+
+#: includes/integrations/class-product-pages.php:193
+msgid "Preview and activate"
+msgstr "Prévisualiser et activer"
+
+#: includes/integrations/class-product-pages.php:195
+#: includes/integrations/class-product-pages.php:269
+msgid "Install free"
+msgstr "Installer gratuitement"
+
+#: includes/integrations/class-product-pages.php:241
+msgid "Not installed"
+msgstr "Non installé"
+
+#: includes/integrations/class-product-pages.php:269
+msgid "Activate"
+msgstr "Activer"
+
+#: includes/integrations/class-product-pages.php:276
+msgid "Get it free"
+msgstr "Obtenir gratuitement"
+
+#: includes/integrations/free-vs-pro.php:14
+msgid ""
+"You have Listora Free, a complete directory. Pro adds paid listings, richer "
+"reviews, Google Maps and a place where buyers post what they need."
+msgstr ""
+"Vous avez Listora Free, un répertoire complet. Pro ajoute les annonces "
+"payantes, des avis plus riches, Google Maps et un endroit où les acheteurs "
+"publient leurs besoins."
+
+#: includes/integrations/free-vs-pro.php:17
+msgid "Earn from your directory"
+msgstr "Gagnez de l'argent avec votre répertoire"
+
+#: includes/integrations/free-vs-pro.php:17
+msgid ""
+"Sell listing plans and featured places. Owners buy credits, and you decide "
+"what each plan costs."
+msgstr ""
+"Vendez des forfaits d'annonce et des emplacements en vedette. Les "
+"propriétaires achètent des crédits et vous fixez le prix de chaque forfait."
+
+#: includes/integrations/free-vs-pro.php:18
+msgid "Let buyers ask first"
+msgstr "Laissez les acheteurs demander d'abord"
+
+#: includes/integrations/free-vs-pro.php:18
+msgid ""
+"Visitors post what they need, businesses reply with an offer, and the "
+"visitor picks one."
+msgstr ""
+"Les visiteurs publient leur besoin, les entreprises répondent par une offre "
+"et le visiteur en choisit une."
+
+#: includes/integrations/free-vs-pro.php:19
+msgid "Show reviews people trust"
+msgstr "Affichez des avis dignes de confiance"
+
+#: includes/integrations/free-vs-pro.php:19
+msgid ""
+"Rate what matters for each listing type, add photos to reviews and mark "
+"checked businesses."
+msgstr ""
+"Notez ce qui compte pour chaque type d'annonce, ajoutez des photos aux avis "
+"et signalez les entreprises vérifiées."
+
+#: includes/integrations/free-vs-pro.php:20
+msgid "Help visitors choose faster"
+msgstr "Aidez les visiteurs à choisir plus vite"
+
+#: includes/integrations/free-vs-pro.php:20
+msgid ""
+"Google Maps, a quick view from the list, and up to four listings side by "
+"side."
+msgstr ""
+"Google Maps, un aperçu rapide depuis la liste et jusqu'à quatre annonces "
+"côte à côte."
+
+#: includes/integrations/free-vs-pro.php:21
+msgid "Bring visitors back"
+msgstr "Faites revenir les visiteurs"
+
+#: includes/integrations/free-vs-pro.php:21
+msgid "Members save a search and get an email when a new listing matches."
+msgstr ""
+"Les membres enregistrent une recherche et reçoivent un e-mail quand une "
+"nouvelle annonce correspond."
+
+#: includes/integrations/free-vs-pro.php:22
+msgid "Run it with a team or a client"
+msgstr "Gérez-le en équipe ou pour un client"
+
+#: includes/integrations/free-vs-pro.php:22
+msgid ""
+"Give moderators their own role, see who did what, and show your own brand."
+msgstr ""
+"Donnez aux modérateurs leur propre rôle, voyez qui a fait quoi et affichez "
+"votre propre marque."
+
+#: includes/integrations/free-vs-pro.php:26
+msgid "Search and maps"
+msgstr "Recherche et cartes"
+
+#: includes/integrations/free-vs-pro.php:28
+msgid "Listing grid, search and map"
+msgstr "Grille d'annonces, recherche et carte"
+
+#: includes/integrations/free-vs-pro.php:28
+msgid "Visitors find a place by name, area or type."
+msgstr "Les visiteurs trouvent un lieu par nom, zone ou type."
+
+#: includes/integrations/free-vs-pro.php:29
+msgid "A map that needs no key."
+msgstr "Une carte qui ne nécessite aucune clé."
+
+#: includes/integrations/free-vs-pro.php:30
+msgid "Address suggestions and the map visitors know."
+msgstr "Suggestions d'adresses et la carte que les visiteurs connaissent."
+
+#: includes/integrations/free-vs-pro.php:31
+msgid "Quick view"
+msgstr "Aperçu rapide"
+
+#: includes/integrations/free-vs-pro.php:31
+msgid "Look inside a listing without leaving the list."
+msgstr "Consultez une annonce sans quitter la liste."
+
+#: includes/integrations/free-vs-pro.php:32
+msgid "Endless scrolling"
+msgstr "Défilement infini"
+
+#: includes/integrations/free-vs-pro.php:32
+msgid "More listings load as visitors scroll."
+msgstr "D'autres annonces se chargent au fil du défilement."
+
+#: includes/integrations/free-vs-pro.php:33
+msgid "Saved searches with email alerts"
+msgstr "Recherches enregistrées avec alertes e-mail"
+
+#: includes/integrations/free-vs-pro.php:33
+msgid "New matches bring members back."
+msgstr "Les nouvelles correspondances font revenir les membres."
+
+#: includes/integrations/free-vs-pro.php:34
+msgid "Compare 2 to 4 listings in one table."
+msgstr "Comparez 2 à 4 annonces dans un tableau."
+
+#: includes/integrations/free-vs-pro.php:35
+msgid "Search landing pages"
+msgstr "Pages d'atterrissage de recherche"
+
+#: includes/integrations/free-vs-pro.php:35
+msgid "A page for every type and place, ready for Google."
+msgstr "Une page pour chaque type et chaque lieu, prête pour Google."
+
+#: includes/integrations/free-vs-pro.php:39
+msgid "Reviews and contact"
+msgstr "Avis et contact"
+
+#: includes/integrations/free-vs-pro.php:41
+msgid "Star ratings, replies and helpful votes"
+msgstr "Notes en étoiles, réponses et votes « utile »"
+
+#: includes/integrations/free-vs-pro.php:41
+msgid "Honest feedback on every listing."
+msgstr "Des retours sincères sur chaque annonce."
+
+#: includes/integrations/free-vs-pro.php:42
+msgid "Contact form"
+msgstr "Formulaire de contact"
+
+#: includes/integrations/free-vs-pro.php:42
+msgid "Visitors write to the owner, and every message is saved."
+msgstr "Les visiteurs écrivent au propriétaire et chaque message est conservé."
+
+#: includes/integrations/free-vs-pro.php:43
+msgid "Ratings per topic"
+msgstr "Notes par critère"
+
+#: includes/integrations/free-vs-pro.php:43
+msgid "For example food, service and rooms."
+msgstr "Par exemple la cuisine, le service et les chambres."
+
+#: includes/integrations/free-vs-pro.php:44
+msgid "Photos in reviews"
+msgstr "Photos dans les avis"
+
+#: includes/integrations/free-vs-pro.php:44
+msgid "Show the place as guests saw it."
+msgstr "Montrez le lieu tel que les clients l'ont vu."
+
+#: includes/integrations/free-vs-pro.php:45
+msgid "Verified badges"
+msgstr "Badges Vérifié"
+
+#: includes/integrations/free-vs-pro.php:45
+msgid "Mark the businesses you have checked."
+msgstr "Signalez les entreprises que vous avez vérifiées."
+
+#: includes/integrations/free-vs-pro.php:46
+msgid "Notification digest"
+msgstr "Récapitulatif des notifications"
+
+#: includes/integrations/free-vs-pro.php:46
+msgid "One summary email in place of many."
+msgstr "Un seul e-mail récapitulatif au lieu de plusieurs."
+
+#: includes/integrations/free-vs-pro.php:52
+msgid "Member submissions"
+msgstr "Soumissions des membres"
+
+#: includes/integrations/free-vs-pro.php:52
+msgid "Owners add listings without wp-admin."
+msgstr "Les propriétaires ajoutent des annonces sans wp-admin."
+
+#: includes/integrations/free-vs-pro.php:53
+msgid "Featured listings"
+msgstr "Annonces en vedette"
+
+#: includes/integrations/free-vs-pro.php:53
+msgid "Put chosen listings first."
+msgstr "Placez les annonces choisies en premier."
+
+#: includes/integrations/free-vs-pro.php:54
+msgid "Credits with full history"
+msgstr "Crédits avec historique complet"
+
+#: includes/integrations/free-vs-pro.php:54
+msgid "Owners buy credits and spend them on listings."
+msgstr "Les propriétaires achètent des crédits et les dépensent en annonces."
+
+#: includes/integrations/free-vs-pro.php:55
+msgid "Set length, placement and extras per plan."
+msgstr "Définissez la durée, l'emplacement et les options de chaque forfait."
+
+#: includes/integrations/free-vs-pro.php:56
+msgid "Run a sale on your own listings."
+msgstr "Lancez une promotion sur vos propres annonces."
+
+#: includes/integrations/free-vs-pro.php:57
+msgid "Payment webhooks"
+msgstr "Webhooks de paiement"
+
+#: includes/integrations/free-vs-pro.php:57
+msgid "Connect a payment service you already use."
+msgstr "Connectez un service de paiement que vous utilisez déjà."
+
+#: includes/integrations/free-vs-pro.php:61
+msgid "Community"
+msgstr "Communauté"
+
+#: includes/integrations/free-vs-pro.php:63
+msgid "BuddyPress and BuddyBoss"
+msgstr "BuddyPress et BuddyBoss"
+
+#: includes/integrations/free-vs-pro.php:63
+msgid "Listings appear in activity and on profiles."
+msgstr "Les annonces apparaissent dans l'activité et sur les profils."
+
+#: includes/integrations/free-vs-pro.php:64
+msgid "Posted needs"
+msgstr "Besoins publiés"
+
+#: includes/integrations/free-vs-pro.php:64
+msgid "Visitors describe what they are looking for."
+msgstr "Les visiteurs décrivent ce qu'ils recherchent."
+
+#: includes/integrations/free-vs-pro.php:65
+msgid "Offers from businesses"
+msgstr "Offres des entreprises"
+
+#: includes/integrations/free-vs-pro.php:65
+msgid "Owners reply, and the visitor accepts or declines."
+msgstr "Les propriétaires répondent, et le visiteur accepte ou refuse."
+
+#: includes/integrations/free-vs-pro.php:69
+msgid "Running the site"
+msgstr "Gestion du site"
+
+#: includes/integrations/free-vs-pro.php:71
+msgid "Pages, map and types ready in minutes."
+msgstr "Pages, carte et types prêts en quelques minutes."
+
+#: includes/integrations/free-vs-pro.php:72
+msgid "Activity history"
+msgstr "Historique d'activité"
+
+#: includes/integrations/free-vs-pro.php:72
+msgid "See who changed what in the last 90 days."
+msgstr "Voyez qui a modifié quoi au cours des 90 derniers jours."
+
+#: includes/integrations/free-vs-pro.php:73
+msgid "Outgoing webhooks"
+msgstr "Webhooks sortants"
+
+#: includes/integrations/free-vs-pro.php:73
+msgid "Send events to Zapier and other services."
+msgstr "Envoyez des événements à Zapier et à d'autres services."
+
+#: includes/integrations/free-vs-pro.php:74
+msgid "Moderator role"
+msgstr "Rôle de modérateur"
+
+#: includes/integrations/free-vs-pro.php:74
+msgid "Share the review work fairly in a team."
+msgstr "Répartissez équitablement le travail de vérification dans l'équipe."
+
+#: includes/integrations/free-vs-pro.php:75
+msgid "Private and coming-soon mode"
+msgstr "Mode privé et « Bientôt disponible »"
+
+#: includes/integrations/free-vs-pro.php:75
+msgid "Build in private and open when ready."
+msgstr "Construisez en privé et ouvrez quand tout est prêt."
+
+#: includes/integrations/free-vs-pro.php:76
+msgid "See views, searches and leads."
+msgstr "Consultez les vues, les recherches et les prospects."
+
+#: includes/integrations/free-vs-pro.php:77
+msgid "Google Places import"
+msgstr "Import depuis Google Places"
+
+#: includes/integrations/free-vs-pro.php:77
+msgid "Start with real places, not an empty site."
+msgstr "Partez de lieux réels, pas d'un site vide."
+
+#: includes/integrations/free-vs-pro.php:78
+msgid "Importers from other directory plugins"
+msgstr "Importateurs depuis d'autres extensions d'annuaire"
+
+#: includes/integrations/free-vs-pro.php:78
+msgid "Move from GeoDirectory, HivePress or Directorist."
+msgstr "Migrez depuis GeoDirectory, HivePress ou Directorist."
+
+#: includes/integrations/free-vs-pro.php:79
+msgid "Visual CSV mapping"
+msgstr "Correspondance CSV visuelle"
+
+#: includes/integrations/free-vs-pro.php:79
+msgid "Match your spreadsheet columns by hand."
+msgstr "Associez à la main les colonnes de votre tableur."
+
+#: includes/integrations/free-vs-pro.php:80
+msgid "White label"
+msgstr "Marque blanche"
+
+#: includes/integrations/free-vs-pro.php:80
+msgid "Your name on every screen, not ours."
+msgstr "Ton nom sur chaque écran, pas le nôtre."
 
 #. translators: %s: product name (white-label aware).
 #: includes/page-registry-helpers.php:249
@@ -17092,100 +17153,103 @@ msgstr ""
 "Seules les annonces désactivées peuvent être réactivées. Pour les annonces "
 "expirées, utilisez plutôt Renouveler."
 
-#: includes/rest/class-listings-controller.php
-msgid "This listing expired while it was deactivated. Renew it to list it again."
-msgstr "Cette annonce a expiré pendant qu’elle était désactivée. Renouvelez-la pour la publier à nouveau."
+#: includes/rest/class-listings-controller.php:1551
+msgid ""
+"This listing expired while it was deactivated. Renew it to list it again."
+msgstr ""
+"Cette annonce a expiré pendant qu’elle était désactivée. Renouvelez-la pour "
+"la publier à nouveau."
 
-#: includes/rest/class-listings-controller.php:1560
+#: includes/rest/class-listings-controller.php:1568
 msgid "Listing reactivated successfully."
 msgstr "Annonce réactivée avec succès."
 
-#: includes/rest/class-listings-controller.php:1576
+#: includes/rest/class-listings-controller.php:1584
 msgid "You must be logged in to feature a listing."
 msgstr "Vous devez être connecté pour mettre une annonce en vedette."
 
-#: includes/rest/class-listings-controller.php:1577
+#: includes/rest/class-listings-controller.php:1585
 msgid "You do not have permission to feature this listing."
 msgstr "Vous n’avez pas l’autorisation de mettre cette annonce en vedette."
 
-#: includes/rest/class-listings-controller.php:1625
+#: includes/rest/class-listings-controller.php:1633
 msgid "This listing is already featured."
 msgstr "Cette annonce est déjà en vedette."
 
-#: includes/rest/class-listings-controller.php:1638
+#: includes/rest/class-listings-controller.php:1646
 msgid "Featuring is not available for this listing."
 msgstr "La mise en vedette n’est pas disponible pour cette annonce."
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1652
+#: includes/rest/class-listings-controller.php:1660
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr "Mise en vedette : %s"
 
-#: includes/rest/class-listings-controller.php:1661
+#: includes/rest/class-listings-controller.php:1669
 msgid "Unable to feature this listing. Please try again."
 msgstr "Impossible de mettre cette annonce en vedette. Veuillez réessayer."
 
-#: includes/rest/class-listings-controller.php:1678
+#: includes/rest/class-listings-controller.php:1686
 msgid "Your listing is now featured permanently."
 msgstr "Votre annonce est désormais en vedette de manière permanente."
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1681
+#: includes/rest/class-listings-controller.php:1689
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr "Votre annonce est désormais en vedette jusqu’au %s."
 
-#: includes/rest/class-listings-controller.php:1881
+#: includes/rest/class-listings-controller.php:1889
 msgid "You must be logged in to renew a listing."
 msgstr "Vous devez être connecté pour renouveler une annonce."
 
-#: includes/rest/class-listings-controller.php:1882
+#: includes/rest/class-listings-controller.php:1890
 msgid "You do not have permission to renew this listing."
 msgstr "Vous n’avez pas l’autorisation de renouveler cette annonce."
 
-#: includes/rest/class-listings-controller.php:1953
-#: includes/rest/class-listings-controller.php:2037
+#: includes/rest/class-listings-controller.php:1961
+#: includes/rest/class-listings-controller.php:2045
 msgid "Renewal is disabled on this site."
 msgstr "Le renouvellement est désactivé sur ce site."
 
-#: includes/rest/class-listings-controller.php:1958
+#: includes/rest/class-listings-controller.php:1966
 msgid ""
 "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 "Cette annonce n’expire pas à une date fixe : il n’y a donc rien à renouveler."
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1968
+#: includes/rest/class-listings-controller.php:1976
 #, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
 msgstr[0] "Vous pouvez renouveler dans les %d jour suivant l’expiration."
 msgstr[1] "Vous pouvez renouveler dans les %d jours suivant l’expiration."
 
-#: includes/rest/class-listings-controller.php:2071
+#: includes/rest/class-listings-controller.php:2079
 msgid "Listing not ready to renew yet."
 msgstr "L’annonce n’est pas encore prête à être renouvelée."
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2119
+#: includes/rest/class-listings-controller.php:2127
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr "Renouvellement : %1$s (n° %2$d)"
 
-#: includes/rest/class-listings-controller.php:2123
+#: includes/rest/class-listings-controller.php:2131
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 "Nous n’avons pas pu renouveler votre annonce. Aucun montant ne vous a été "
 "débité. Veuillez réessayer."
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2224
+#: includes/rest/class-listings-controller.php:2232
 #, php-format
 msgid "Listing renewed until %s."
 msgstr "Annonce renouvelée jusqu’au %s."
 
-#: includes/rest/class-listings-controller.php:2227
+#: includes/rest/class-listings-controller.php:2235
 msgid "Listing renewed. It no longer expires."
 msgstr "Annonce renouvelée. Elle n’expire plus."
 
@@ -17658,16 +17722,16 @@ msgstr ""
 "Votre annonce a été soumise et est en attente de validation. Nous vous "
 "enverrons un e-mail lorsqu'elle sera approuvée."
 
-#: includes/rest/class-submission-controller.php:1415
+#: includes/rest/class-submission-controller.php:1417
 msgid "Your listing could not be saved. Nothing was changed."
 msgstr "Votre annonce n'a pas pu être enregistrée. Rien n'a été modifié."
 
-#: includes/rest/class-submission-controller.php:1483
+#: includes/rest/class-submission-controller.php:1485
 msgid "Your listing has been updated."
 msgstr "Votre annonce a été mise à jour."
 
 #. translators: %s: comma-separated field labels.
-#: includes/rest/class-submission-controller.php:1778
+#: includes/rest/class-submission-controller.php:1780
 #, php-format
 msgid "Please fill in: %s."
 msgstr "Veuillez renseigner : %s."
@@ -18478,8 +18542,14 @@ msgstr[0] ""
 msgstr[1] ""
 "En attente de vérification de l'e-mail <span class=\"count\">(%s)</span>"
 
+#. translators: %s: comma-separated field names.
+#: includes/workflow/class-status-manager.php:333
+#, php-format
+msgid "To publish this listing, fill in: %s."
+msgstr "Pour publier cette annonce, renseignez : %s."
+
 #. translators: 1: current status label.
-#: includes/workflow/class-status-manager.php:320
+#: includes/workflow/class-status-manager.php:409
 #, php-format
 msgid ""
 "This listing is %1$s, so it was not published. Set it to Pending Review, "
@@ -18489,7 +18559,7 @@ msgstr ""
 "attente d'examen », puis approuvez-la."
 
 #. translators: 1: current status label, 2: requested status label.
-#: includes/workflow/class-status-manager.php:323
+#: includes/workflow/class-status-manager.php:412
 #, php-format
 msgid "A %1$s listing cannot be moved to %2$s, so its status was kept."
 msgstr ""
@@ -19099,19 +19169,19 @@ msgstr "mi"
 msgid "km"
 msgstr "km"
 
-#: templates/blocks/listing-submission/navigation.php:19
+#: templates/blocks/listing-submission/navigation.php:20
 msgid "Back"
 msgstr "Retour"
 
-#: templates/blocks/listing-submission/navigation.php:30
+#: templates/blocks/listing-submission/navigation.php:33
 msgid "Continue"
 msgstr "Continuer"
 
-#: templates/blocks/listing-submission/navigation.php:39
+#: templates/blocks/listing-submission/navigation.php:42
 msgid "Update Listing"
 msgstr "Mettre à jour l’annonce"
 
-#: templates/blocks/listing-submission/navigation.php:41
+#: templates/blocks/listing-submission/navigation.php:44
 msgid "Submit Listing"
 msgstr "Soumettre l’annonce"
 
@@ -20743,7 +20813,7 @@ msgstr ""
 "plugins Wbcom à jour vers leurs dernières versions pour rétablir les soldes "
 "de crédits, les blocages et les achats."
 
-#: assets/js/admin/listing-type-required.js:31
+#: assets/js/admin/listing-type-required.js:33
 msgid ""
 "Choose a listing type in the Listing Type box to save or publish this "
 "listing."
@@ -21946,3 +22016,391 @@ msgstr "compte"
 msgctxt "block keyword"
 msgid "my listings"
 msgstr "mes annonces"
+
+#~ msgid ""
+#~ "Regenerates the denormalized search_index table. Run after bulk-editing "
+#~ "listings or changing custom fields."
+#~ msgstr ""
+#~ "Régénère la table search_index dénormalisée. Exécutez cette action après "
+#~ "une modification en masse des annonces ou un changement des champs "
+#~ "personnalisés."
+
+#~ msgid ""
+#~ "Credits work with Listora Pro. Once Pro is active, you set what listings "
+#~ "and Featured upgrades cost here."
+#~ msgstr ""
+#~ "Les crédits fonctionnent avec Listora Pro. Une fois Pro activé, vous "
+#~ "définissez ici le coût des annonces et des options En vedette."
+
+#~ msgid "The transaction log appears here once monetization is turned on."
+#~ msgstr ""
+#~ "Le journal des transactions apparaît ici une fois la monétisation activée."
+
+#~ msgid ""
+#~ "Runs twice daily to flip expired listings to the `listora_expired` status."
+#~ msgstr ""
+#~ "S'exécute deux fois par jour pour basculer les annonces expirées vers le "
+#~ "statut « listora_expired »."
+
+#~ msgid "Validating license…"
+#~ msgstr "Validation de la licence…"
+
+#~ msgid "License valid! Download Pro from your account."
+#~ msgstr "Licence valide ! Téléchargez Pro depuis votre compte."
+
+#~ msgid "License could not be validated. Check the key and try again."
+#~ msgstr "La licence n'a pas pu être validée. Vérifiez la clé et réessayez."
+
+#~ msgid "Please enter a license key."
+#~ msgstr "Veuillez saisir une clé de licence."
+
+#~ msgid "Open download page"
+#~ msgstr "Ouvrir la page de téléchargement"
+
+#~ msgid "WB Listora Pro"
+#~ msgstr "WB Listora Pro"
+
+#~ msgid "Unlock the full WB Listora experience"
+#~ msgstr "Découvrez toute l'expérience WB Listora"
+
+#~ msgid ""
+#~ "Pro extends Free with two-sided marketplace, credit monetization, multi-"
+#~ "criteria & photo reviews, Google Maps, Quick View, side-by-side "
+#~ "comparison, BuddyPress integration, audit logs, outgoing webhooks, and "
+#~ "more - all on top of the data you already have."
+#~ msgstr ""
+#~ "Pro étend Free avec une place de marché bilatérale, la monétisation par "
+#~ "crédits, les avis multicritères et avec photos, Google Maps, l'Aperçu "
+#~ "rapide, la comparaison côte à côte, l'intégration BuddyPress, les "
+#~ "journaux d'audit, les webhooks sortants, et plus encore, le tout "
+#~ "s'appuyant sur les données que vous avez déjà."
+
+#~ msgid "Upgrade Now"
+#~ msgstr "Passer à Pro maintenant"
+
+#~ msgid "Already have a license? Activate it"
+#~ msgstr "Vous avez déjà une licence ? Activez-la"
+
+#~ msgid "Ready to ship a real marketplace?"
+#~ msgstr "Prêt à lancer une vraie place de marché ?"
+
+#~ msgid ""
+#~ "14-day money-back guarantee. Per-site license. Lifetime updates available."
+#~ msgstr ""
+#~ "Garantie de remboursement de 14 jours. Licence par site. Mises à jour à "
+#~ "vie disponibles."
+
+#~ msgid "Get WB Listora Pro"
+#~ msgstr "Obtenir WB Listora Pro"
+
+#~ msgid "Reverse Listings Marketplace"
+#~ msgstr "Place de marché inversée des annonces"
+
+#~ msgid ""
+#~ "Two-sided marketplace: buyers post needs, vendors quote, owners accept "
+#~ "the best offer."
+#~ msgstr ""
+#~ "Place de marché bilatérale : les acheteurs publient leurs besoins, les "
+#~ "vendeurs envoient des devis, les propriétaires acceptent la meilleure "
+#~ "offre."
+
+#~ msgid "Credit-based monetization"
+#~ msgstr "Monétisation par crédits"
+
+#~ msgid ""
+#~ "Sell listings, featured slots, and pricing plans with built-in Stripe via "
+#~ "the Wbcom Credits SDK."
+#~ msgstr ""
+#~ "Vendez des annonces, des emplacements en vedette et des plans tarifaires "
+#~ "avec Stripe intégré via le SDK Wbcom Credits."
+
+#~ msgid ""
+#~ "Restaurant food/service/ambiance. Hotel rooms/cleanliness. Photo uploads "
+#~ "on every review."
+#~ msgstr ""
+#~ "Restaurant : cuisine/service/ambiance. Chambres d'hôtel : propreté. "
+#~ "Téléchargement de photos sur chaque avis."
+
+#~ msgid "Google Maps + Quick View + Compare"
+#~ msgstr "Google Maps + Aperçu rapide + Comparer"
+
+#~ msgid ""
+#~ "Premium discovery surfaces - Google Maps tiles, modal previews, side-by-"
+#~ "side listing comparison."
+#~ msgstr ""
+#~ "Fonctionnalités de découverte premium : vignettes Google Maps, aperçus en "
+#~ "modale, comparaison d'annonces côte à côte."
+
+#~ msgid "Audit Log + Outgoing Webhooks"
+#~ msgstr "Journal d'audit + Webhooks sortants"
+
+#~ msgid ""
+#~ "90-day audit log of every action. 11 outgoing webhook events - Zapier-"
+#~ "ready out of the box."
+#~ msgstr ""
+#~ "Journal d'audit de 90 jours de toutes les actions. 11 événements de "
+#~ "webhooks sortants, prêts pour Zapier dès l'installation."
+
+#~ msgid "BuddyPress / BuddyBoss native"
+#~ msgstr "BuddyPress / BuddyBoss natif"
+
+#~ msgid ""
+#~ "Activity stream entries, profile tabs, member notifications. Works with "
+#~ "both BuddyPress and BuddyBoss."
+#~ msgstr ""
+#~ "Entrées du flux d'activité, onglets de profil, notifications des membres. "
+#~ "Compatible avec BuddyPress et BuddyBoss."
+
+#~ msgid "What Pro unlocks"
+#~ msgstr "Ce que Pro débloque"
+
+#~ msgid ""
+#~ "Six headline upgrades - every one of them production-grade and shipping "
+#~ "today."
+#~ msgstr ""
+#~ "Six améliorations majeures, toutes prêtes pour la production et "
+#~ "disponibles aujourd'hui."
+
+#~ msgid "Free vs Pro - feature by feature"
+#~ msgstr "Free ou Pro : fonctionnalité par fonctionnalité"
+
+#~ msgid "Everything in Free is in Pro. Pro adds the surfaces below."
+#~ msgstr ""
+#~ "Tout ce qui est dans Free est inclus dans Pro. Pro ajoute les "
+#~ "fonctionnalités ci-dessous."
+
+#~ msgctxt "plugin edition name"
+#~ msgid "Free"
+#~ msgstr "Gratuite"
+
+#~ msgid "Included in Free"
+#~ msgstr "Inclus dans Free"
+
+#~ msgid "Not in Free"
+#~ msgstr "Non inclus dans Free"
+
+#~ msgid "Included in Pro"
+#~ msgstr "Inclus dans Pro"
+
+#~ msgid "Already purchased Pro?"
+#~ msgstr "Vous avez déjà acheté Pro ?"
+
+#, php-format
+#~ msgid ""
+#~ "Two steps: (1) download the Pro plugin .zip from %s, (2) upload it under "
+#~ "Plugins → Add New → Upload, then activate. Activating Pro will walk you "
+#~ "through entering your license key inside the plugin. The form below is "
+#~ "only for checking that a license key is valid before you go through the "
+#~ "download flow - it does not install anything."
+#~ msgstr ""
+#~ "Deux étapes : (1) téléchargez le fichier .zip du plugin Pro depuis %s, "
+#~ "(2) importez-le via Extensions → Ajouter → Téléverser, puis activez-le. "
+#~ "L'activation de Pro vous guidera pour saisir votre clé de licence dans le "
+#~ "plugin. Le formulaire ci-dessous sert uniquement à vérifier qu'une clé de "
+#~ "licence est valide avant le téléchargement : il n'installe rien."
+
+#~ msgid "License key (optional pre-check)"
+#~ msgstr "Clé de licence (vérification préalable facultative)"
+
+#~ msgid "Check license"
+#~ msgstr "Vérifier la licence"
+
+#~ msgid ""
+#~ "This only confirms your key is valid - it does not download or install "
+#~ "anything. To get Pro, download the plugin zip from your account, then "
+#~ "upload it under Plugins → Add New → Upload Plugin."
+#~ msgstr ""
+#~ "Cette action confirme uniquement que votre clé est valide : elle ne "
+#~ "télécharge ni n'installe rien. Pour obtenir Pro, téléchargez le fichier "
+#~ "zip du plugin depuis votre compte, puis importez-le via Extensions → "
+#~ "Ajouter → Téléverser une extension."
+
+#~ msgid "Download Pro from your account"
+#~ msgstr "Télécharger Pro depuis votre compte"
+
+#~ msgid "Go to Upload Plugin screen"
+#~ msgstr "Aller à l'écran de téléversement d'extension"
+
+#~ msgid "Do I keep my data when upgrading?"
+#~ msgstr "Mes données sont-elles conservées lors de la mise à niveau ?"
+
+#~ msgid ""
+#~ "Yes. Pro extends Free - every listing, review, claim, and setting stays "
+#~ "exactly where it is. Pro adds new tables and settings around the existing "
+#~ "data."
+#~ msgstr ""
+#~ "Oui. Pro étend Free : chaque annonce, avis, demande de propriété et "
+#~ "réglage reste exactement à sa place. Pro ajoute de nouvelles tables et de "
+#~ "nouveaux réglages autour des données existantes."
+
+#~ msgid "Can I try Pro before buying?"
+#~ msgstr "Puis-je essayer Pro avant d'acheter ?"
+
+#~ msgid ""
+#~ "Pro ships with a 14-day money-back guarantee - no questions asked. If it "
+#~ "is not the right fit, request a refund from your wbcomdesigns.com account."
+#~ msgstr ""
+#~ "Pro est assorti d'une garantie de remboursement de 14 jours, sans "
+#~ "condition. Si Pro ne vous convient pas, demandez un remboursement depuis "
+#~ "votre compte wbcomdesigns.com."
+
+#~ msgid "What happens if my license expires?"
+#~ msgstr "Que se passe-t-il si ma licence expire ?"
+
+#~ msgid ""
+#~ "Your existing Pro features continue to work. You stop receiving updates "
+#~ "and support, and the Free plugin keeps every Free feature working. No "
+#~ "data is lost."
+#~ msgstr ""
+#~ "Vos fonctionnalités Pro existantes continuent de fonctionner. Vous ne "
+#~ "recevez plus les mises à jour ni le support, et le plugin Free conserve "
+#~ "toutes ses fonctionnalités. Aucune donnée n'est perdue."
+
+#~ msgid "How many sites can I use Pro on?"
+#~ msgstr "Sur combien de sites puis-je utiliser Pro ?"
+
+#~ msgid ""
+#~ "Licenses are per-site. Multi-site bundles are available - see the pricing "
+#~ "table on the upgrade page."
+#~ msgstr ""
+#~ "Les licences sont valables par site. Des offres multi-sites sont "
+#~ "disponibles : consultez le tableau tarifaire sur la page de mise à niveau."
+
+#~ msgid "How do I get support?"
+#~ msgstr "Comment obtenir de l'aide ?"
+
+#~ msgid ""
+#~ "Pro customers get priority support at wbcomdesigns.com/support. Free "
+#~ "users can ask in the WordPress.org support forum."
+#~ msgstr ""
+#~ "Les clients Pro bénéficient d'un support prioritaire sur wbcomdesigns.com/"
+#~ "support. Les utilisateurs de Free peuvent poser leur question sur le "
+#~ "forum d'assistance WordPress.org."
+
+#~ msgid "Frequently asked questions"
+#~ msgstr "Questions fréquentes"
+
+#~ msgid "Discovery & UX"
+#~ msgstr "Découverte et expérience utilisateur"
+
+#~ msgid "Listing Grid + Search + Map"
+#~ msgstr "Grille d'annonces + Recherche + Carte"
+
+#~ msgid "Side-by-side Comparison"
+#~ msgstr "Comparaison côte à côte"
+
+#~ msgid "Programmatic SEO Pages"
+#~ msgstr "Pages SEO programmatiques"
+
+#~ msgid "Trust, Reviews & Leads"
+#~ msgstr "Confiance, avis et prospects"
+
+#~ msgid "Star ratings + helpful votes"
+#~ msgstr "Notes en étoiles + votes utiles"
+
+#~ msgid "Listing submission"
+#~ msgstr "Soumission d'annonces"
+
+#~ msgid "Inbound payment webhooks"
+#~ msgstr "Webhooks de paiement entrants"
+
+#~ msgid "License + auto-updates"
+#~ msgstr "Licence + mises à jour automatiques"
+
+#~ msgid "Community & Marketplace"
+#~ msgstr "Communauté et marketplace"
+
+#~ msgid "Vendor responses + accept/reject"
+#~ msgstr "Réponses des prestataires + accepter/refuser"
+
+#~ msgid "Operations & Branding"
+#~ msgstr "Opérations et image de marque"
+
+#~ msgid "Settings + Setup Wizard"
+#~ msgstr "Paramètres + assistant de configuration"
+
+#~ msgid "Audit Log (90-day)"
+#~ msgstr "Journal d'audit (90 jours)"
+
+#~ msgid "Outgoing Webhooks (11 events)"
+#~ msgstr "Webhooks sortants (11 événements)"
+
+#~ msgid "Visibility Modes (private/coming soon)"
+#~ msgstr "Modes de visibilité (privé/bientôt disponible)"
+
+#~ msgid "4 Competitor Migrators (visual)"
+#~ msgstr "4 outils de migration depuis la concurrence (visuels)"
+
+#~ msgid ""
+#~ "Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn "
+#~ "submissions into recurring revenue."
+#~ msgstr ""
+#~ "Pro ajoute les plans tarifaires, les coupons et le SDK Wbcom Credits. "
+#~ "Transformez les soumissions en revenus récurrents."
+
+#~ msgid "Could not reach the license server. Please try again."
+#~ msgstr "Impossible de joindre le serveur de licences. Veuillez réessayer."
+
+#~ msgid "License valid! Download Pro from your wbcomdesigns.com account."
+#~ msgstr ""
+#~ "Licence valide ! Téléchargez Pro depuis votre compte wbcomdesigns.com."
+
+#~ msgid "Plugins Listora works with, and the ones connected now."
+#~ msgstr ""
+#~ "Les plugins compatibles avec Listora et ceux actuellement connectés."
+
+#~ msgid "Wbcom"
+#~ msgstr "Wbcom"
+
+#~ msgid "Part of the Wbcom family"
+#~ msgstr "Fait partie de la famille Wbcom"
+
+#~ msgid ""
+#~ "Listora is part of the Wbcom community stack: gamification, discussions, "
+#~ "courses, messaging, jobs, and more. Every plugin works on its own, and "
+#~ "you can add any of them below in one click. The family keeps growing, so "
+#~ "check back for new releases."
+#~ msgstr ""
+#~ "Listora fait partie de la suite communautaire Wbcom : gamification, "
+#~ "discussions, cours, messagerie, offres d'emploi et bien plus. Chaque "
+#~ "extension fonctionne de manière indépendante, et vous pouvez en ajouter "
+#~ "une ci-dessous en un clic. La famille ne cesse de s'agrandir : revenez "
+#~ "consulter les nouvelles versions."
+
+#~ msgid "Explore the full Wbcom family"
+#~ msgstr "Découvrez toute la famille Wbcom"
+
+#~ msgid "Installed, activate"
+#~ msgstr "Installée, à activer"
+
+#~ msgid "Enables member profiles linked to listings and activity feed events."
+#~ msgstr ""
+#~ "Active des profils de membres liés aux annonces et aux événements du fil "
+#~ "d'activité."
+
+#~ msgid "Discussions and Q&A spaces around your listings."
+#~ msgstr ""
+#~ "Espaces de discussion et de questions-réponses autour de vos annonces."
+
+#~ msgid "Adds discussion threads and Q&A directly on listing pages."
+#~ msgstr ""
+#~ "Ajoute des fils de discussion et des questions-réponses directement sur "
+#~ "les pages d'annonces."
+
+#~ msgid "Points and badges for submitting and reviewing listings."
+#~ msgstr "Points et badges pour la soumission et l'évaluation des annonces."
+
+#~ msgid ""
+#~ "Awards points when members submit, review, or interact with listings."
+#~ msgstr ""
+#~ "Attribue des points lorsque les membres soumettent, évaluent ou "
+#~ "interagissent avec des annonces."
+
+#~ msgid "Courses and certifications for your listing owners."
+#~ msgstr "Cours et certifications pour les propriétaires de vos annonces."
+
+#~ msgid "A job board next to your business directory."
+#~ msgstr "Un tableau d'offres d'emploi à côté de votre répertoire."
+
+#~ msgid "Media galleries and DMs around your listings."
+#~ msgstr "Galeries multimédias et messages directs autour de vos annonces."
