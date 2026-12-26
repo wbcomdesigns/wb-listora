@@ -45,8 +45,11 @@ The mobile app shows your logo without extra setup.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
+* New      - A property for rent can say what its price is for: per night, week, month or year.
 * Improve  - A hotel's price on a listing card says "per night".
 * Improve  - Each listing in the sample packs has services that suit it.
+* Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
+* Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
 
 = 2.3.0 - December 2026 =

@@ -37,6 +37,39 @@ class Listing_Type_Defaults {
 	}
 
 	/**
+	 * What a rental's price is for: a night, a week, a month or a year. Asked only when the property is for rent.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function rent_period_field(): array {
+		$options = array();
+		foreach ( array(
+			'night' => __( 'Per night', 'wb-listora' ),
+			'week'  => __( 'Per week', 'wb-listora' ),
+			'month' => __( 'Per month', 'wb-listora' ),
+			'year'  => __( 'Per year', 'wb-listora' ),
+		) as $value => $label ) {
+			$options[] = compact( 'value', 'label' );
+		}
+		return self::f(
+			'rent_period',
+			__( 'Rent Period', 'wb-listora' ),
+			'select',
+			array(
+				'description' => __( 'Shown with the price, for example "$1,200 per month".', 'wb-listora' ),
+				'options'     => $options,
+				'conditional' => array(
+					'field'    => 'listing_action',
+					'operator' => 'equals',
+					'value'    => 'rent',
+				),
+			)
+		);
+	}
+
+	/**
 	 * Helper: create a field definition array.
 	 */
 	private static function f( $key, $label, $type, $extra = array() ) {
@@ -487,6 +520,7 @@ class Listing_Type_Defaults {
 								'schema_prop'  => 'price',
 							)
 						),
+						self::rent_period_field(),
 						self::f(
 							'bedrooms',
 							__( 'Bedrooms', 'wb-listora' ),

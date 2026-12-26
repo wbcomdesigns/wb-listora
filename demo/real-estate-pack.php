@@ -62,6 +62,7 @@ $listings = array(
 				'postal_code' => '10012',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 6500,
 				'currency' => 'USD',
@@ -95,6 +96,7 @@ $listings = array(
 				'postal_code' => '10023',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 2350,
 				'currency' => 'USD',
@@ -125,6 +127,7 @@ $listings = array(
 				'postal_code' => '10027',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 3200,
 				'currency' => 'USD',
@@ -155,6 +158,7 @@ $listings = array(
 				'postal_code' => '10029',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 4100,
 				'currency' => 'USD',
@@ -448,6 +452,7 @@ $listings = array(
 				'postal_code' => '10017',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 45000,
 				'currency' => 'USD',
@@ -478,6 +483,7 @@ $listings = array(
 				'postal_code' => '11201',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 12500,
 				'currency' => 'USD',
@@ -508,6 +514,7 @@ $listings = array(
 				'postal_code' => '10014',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 15000,
 				'currency' => 'USD',
@@ -538,6 +545,7 @@ $listings = array(
 				'postal_code' => '10065',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 8500,
 				'currency' => 'USD',
@@ -660,6 +668,7 @@ $listings = array(
 				'postal_code' => '10009',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 2100,
 				'currency' => 'USD',

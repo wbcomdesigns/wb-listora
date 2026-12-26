@@ -346,6 +346,7 @@ $listings = array(
 				'postal_code' => '10012',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 6500,
 				'currency' => 'USD',
@@ -1028,6 +1029,7 @@ $listings = array(
 				'postal_code' => '10023',
 			),
 			'listing_action' => 'rent',
+			'rent_period'    => 'month',
 			'price'          => array(
 				'amount'   => 2350,
 				'currency' => 'USD',

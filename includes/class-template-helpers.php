@@ -1605,9 +1605,15 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 	if ( '' !== $start && '' !== (string) ( $meta[ $start ] ?? '' ) ) {
 		return null; // Shown with its start.
 	}
+	if ( 'rent_period' === $field->get_key() ) {
+		return null; // Shown with the price.
+	}
 
 	$label = $field->get_label();
 	$value = wb_listora_format_card_value( $field, $meta[ $field->get_key() ] ?? '', $full );
+	if ( 'price' === $field->get_key() && preg_match( '/\d/', $value ) ) {
+		$value = wb_listora_rent_price( $value, $meta, $type );
+	}
 	$aria  = '';
 	$end   = (string) $field->get( 'range_end' );
 	if ( '' !== $end && '' !== $value ) {
@@ -1626,6 +1632,36 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 		'value' => $value,
 		'aria'  => $aria,
 	);
+}
+
+/**
+ * A rental's price with the period it is for: "$6,500 per month".
+ *
+ * @since 2.3.1
+ *
+ * @param string                            $price The price as shown.
+ * @param array<string, mixed>              $meta  The listing's field values.
+ * @param \WBListora\Core\Listing_Type|null $type  The listing's type.
+ * @return string The price alone when the listing is not a rental or names no period.
+ */
+function wb_listora_rent_price( string $price, array $meta, $type ): string {
+	$field  = $type ? $type->get_field( 'rent_period' ) : null;
+	$period = $field && $field->check_conditional( $meta ) ? (string) ( $meta['rent_period'] ?? '' ) : '';
+	if ( '' === $period ) {
+		return $price;
+	}
+	$formats = array(
+		/* translators: %s: price, such as $750. */
+		'night' => __( '%s per night', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'week'  => __( '%s per week', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'month' => __( '%s per month', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'year'  => __( '%s per year', 'wb-listora' ),
+	);
+	// A period the owner added to the field shows by its own name.
+	return isset( $formats[ $period ] ) ? sprintf( $formats[ $period ], $price ) : $price . ' (' . wb_listora_format_card_value( $field, $period ) . ')';
 }
 
 /**

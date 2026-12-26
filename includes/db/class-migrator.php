@@ -104,6 +104,7 @@ class Migrator {
 			'1.9.1.24' => array( __CLASS__, 'migrate_1_9_1_24' ),
 			'1.9.1.25' => array( __CLASS__, 'migrate_1_9_1_25' ),
 			'1.9.1.26' => array( __CLASS__, 'migrate_1_9_1_26' ),
+			'1.9.1.27' => array( __CLASS__, 'migrate_1_9_1_27' ),
 		);
 	}
 
@@ -741,6 +742,40 @@ class Migrator {
 		foreach ( $ids as $id ) {
 			\WBListora\Workflow\Status_Manager::correct_repeat_expiry( (int) $id );
 		}
+	}
+
+	/**
+	 * Migration 1.9.1.27 - rentals can say what the price is for.
+	 *
+	 * Adds the optional Rent Period field after the price on saved types that offer "For Rent" and have
+	 * no such field. No listing changes: a rental without a period keeps showing its price alone.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_27(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade; taxonomy not registered yet.
+		$terms = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", 'listora_listing_type' ) );
+		foreach ( $terms as $term_id ) {
+			$groups = get_term_meta( (int) $term_id, '_listora_field_groups', true );
+			$fields = is_array( $groups ) ? array_column( array_merge( ...array_values( array_map( static fn( $group ) => array_values( (array) ( $group['fields'] ?? array() ) ), $groups ) ) ), null, 'key' ) : array();
+			$rent   = in_array( 'rent', array_column( (array) ( $fields['listing_action']['options'] ?? array() ), 'value' ), true );
+			if ( ! $rent || isset( $fields['rent_period'] ) || 'price' !== ( $fields['price']['type'] ?? '' ) ) {
+				continue;
+			}
+			foreach ( $groups as $g => $group ) {
+				$at = array_search( 'price', array_column( (array) ( $group['fields'] ?? array() ), 'key' ), true );
+				if ( false !== $at ) {
+					$list = array_values( $group['fields'] );
+					array_splice( $list, $at + 1, 0, array( \WBListora\Core\Listing_Type_Defaults::rent_period_field() ) );
+					$groups[ $g ]['fields'] = $list;
+				}
+			}
+			update_term_meta( (int) $term_id, '_listora_field_groups', $groups );
+		}
+		wp_cache_delete( 'wb_listora_type_registry', 'wb_listora' );
 	}
 
 	/**
