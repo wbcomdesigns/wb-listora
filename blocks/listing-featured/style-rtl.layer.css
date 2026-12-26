@@ -19,13 +19,9 @@
 	margin-block-end: var(--listora-space-4);
 }
 
+/* Font, size, weight and color come from the theme, like the page's other headings. */
 .listora-featured__title {
-	font-family: var(--listora-card-title-font);
-	font-size: 1.5rem;
-	font-weight: var(--listora-weight-bold);
-	letter-spacing: -0.01em;
 	margin: 0;
-	color: var(--listora-fg-default);
 	flex: 1;
 }
 

@@ -9,7 +9,7 @@
  *
  * @var string $wrapper_attrs          Block wrapper attributes string.
  * @var string $title                  Block heading text.
- * @var string $archive_link           "See all" URL for listing archive.
+ * @var string $archive_link           "See all" URL for listing archive; empty when the link is switched off.
  * @var array  $ids                    Array of listing post IDs.
  * @var int    $columns                Number of columns for the carousel.
  * @var int    $dot_count              Number of carousel dot indicators.
