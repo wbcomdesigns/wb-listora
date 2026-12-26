@@ -76,6 +76,7 @@ Listings are always moved first, so none is left without a type. See [Listing Ty
 - Use the **Event** type for time-limited listings (concerts, pop-up markets). The date fields power the **Listing Calendar** block.
 - Assign a unique color to each type - it appears on listing cards and map pins, helping visitors distinguish types at a glance.
 - If you remove a field from a type, the stored data for that field is not deleted from the database. If you re-add the same field later, existing data will reappear.
+- On a property for rent, choose a **Rent Period** (night, week, month or year) and the price reads "$1,200 per month" on the card, the listing page and in Compare. Leave it empty to show the price alone. The field appears only when **For Sale / Rent** is set to For Rent.
 - Custom types support the same search filters as built-in types. Price Range, Rating, and Feature filters are available on any type.
 
 ## Common issues

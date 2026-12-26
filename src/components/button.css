@@ -163,15 +163,15 @@ a.listora-btn.listora-btn--ghost:visited {
 .listora-btn.listora-btn--danger,
 a.listora-btn.listora-btn--danger,
 a.listora-btn.listora-btn--danger:visited {
-	background: var(--listora-danger);
-	color: var(--listora-fg-inverse);
+	background: var(--listora-danger-fill, var(--listora-danger));
+	color: #ffffff;
 }
 
 .listora-btn.listora-btn--danger:hover,
 .listora-btn.listora-btn--danger:focus,
 .listora-btn.listora-btn--danger:focus-visible {
-	background: var(--listora-danger-fg);
-	color: var(--listora-fg-inverse);
+	background: color-mix(in srgb, var(--listora-danger-fill, var(--listora-danger)) 85%, #000000);
+	color: #ffffff;
 }
 
 /* === Sizes === */

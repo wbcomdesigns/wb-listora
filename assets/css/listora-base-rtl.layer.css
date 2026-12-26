@@ -173,14 +173,15 @@ body.dark-mode {
 	   body classes count as dark too. */
 	--listora-primary-text-mix:    60%;
 	--listora-primary-text-toward: #ffffff;
-	/* Dark: brand text and fills are floored light, and a fill carries a
-	   dark label (baseline.css). */
+	/* Dark: brand text is floored light; a fill stays deep and carries a
+	   white label, as in light mode (baseline.css). */
 	--listora-text-l-min:          0.8;
 	--listora-text-l-max:          1;
-	--listora-fill-l-min:          0.72;
-	--listora-fill-l-max:          1;
-	--listora-fill-hover-shift:    0.06;
-	--listora-primary-fg:          #0f172a;
+	--listora-fill-l-min:          0.42;
+	--listora-fill-l-max:          0.55;
+	--listora-fill-hover-shift:    -0.05;
+	--listora-primary-fg:          #ffffff;
+	--listora-danger-fill:         #c5282b;
 	--listora-success-bg: color-mix(in srgb, #4ade80 16%, transparent);
 	--listora-success-fg: #86efac;
 	--listora-warning-bg: color-mix(in srgb, #fbbf24 16%, transparent);
@@ -226,14 +227,15 @@ body.dark-mode {
 		   body classes count as dark too. */
 		--listora-primary-text-mix:    60%;
 		--listora-primary-text-toward: #ffffff;
-		/* Dark: brand text and fills are floored light, and a fill carries a
-		   dark label (baseline.css). */
+		/* Dark: brand text is floored light; a fill stays deep and carries a
+		   white label, as in light mode (baseline.css). */
 		--listora-text-l-min:          0.8;
 		--listora-text-l-max:          1;
-		--listora-fill-l-min:          0.72;
-		--listora-fill-l-max:          1;
-		--listora-fill-hover-shift:    0.06;
-		--listora-primary-fg:          #0f172a;
+		--listora-fill-l-min:          0.42;
+		--listora-fill-l-max:          0.55;
+		--listora-fill-hover-shift:    -0.05;
+		--listora-primary-fg:          #ffffff;
+		--listora-danger-fill:         #c5282b;
 		--listora-success-bg: color-mix(in srgb, #4ade80 16%, transparent);
 		--listora-success-fg: #86efac;
 		--listora-warning-bg: color-mix(in srgb, #fbbf24 16%, transparent);
@@ -569,7 +571,7 @@ a.listora-btn--primary:focus {
 .listora-btn--primary:hover,
 a.listora-btn--primary:hover {
 	filter: brightness(1.05);
-	color: var(--listora-fg-inverse, var(--listora-bg-elevated));
+	color: var(--listora-primary-fg);
 }
 
 .listora-btn--secondary,

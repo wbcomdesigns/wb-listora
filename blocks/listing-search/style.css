@@ -444,9 +444,9 @@
 }
 
 .listora-search .listora-search__type-tab.is-active {
-	color: var(--listora-fg-inverse, #ffffff);
-	background-color: var(--listora-type-color, var(--listora-primary));
-	border-color: var(--listora-type-color, var(--listora-primary));
+	color: var(--listora-primary-fg);
+	background-color: var(--listora-type-color, var(--listora-primary-fill, var(--listora-primary)));
+	border-color: var(--listora-type-color, var(--listora-primary-fill, var(--listora-primary)));
 	box-shadow: var(--listora-shadow-sm);
 }
 
