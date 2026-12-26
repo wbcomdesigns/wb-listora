@@ -54,6 +54,10 @@ $listings = array(
 	// ── Restaurants ──
 	array(
 		'title'      => 'The Golden Fork',
+		'services'   => array(
+			array( 'Private Dining Room', 450, 180, 'A room for up to 14 guests with a set menu and your own server.', 'Private events' ),
+			array( 'Chef\'s Tasting Menu', 120, 150, 'Seven courses chosen by the chef, with a vegetarian version on request.', 'Dining' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Fine Dining' ),
 		'featured'   => true,
@@ -119,6 +123,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Sakura House',
+		'services'   => array(
+			array( 'Omakase at the Counter', 95, 90, 'Twelve pieces, made in front of you by the sushi chef.', 'Dining' ),
+			array( 'Party Platter to Go', 85, 0, 'Forty pieces of nigiri and rolls. Order a day ahead.', 'Catering' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Fine Dining' ),
 		'features'   => array( 'wifi', 'credit-cards' ),
@@ -182,6 +190,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Casa Miguel Cantina',
+		'services'   => array(
+			array( 'Taco Bar Catering', 18, 0, 'Per person, for 20 guests or more, with fillings, salsas and staff.', 'Catering' ),
+			array( 'Mezcal Tasting', 55, 75, 'Five pours with a guide, and snacks to go with them.', 'Dining' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Casual' ),
 		'features'   => array( 'parking', 'outdoor', 'live-music', 'credit-cards' ),
@@ -246,6 +258,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Spice Route Kitchen',
+		'services'   => array(
+			array( 'Weekend Cooking Class', 75, 120, 'Cook three dishes with our chef, then sit down and eat them.', 'Classes' ),
+			array( 'Office Lunch Boxes', 16, 0, 'Per person, delivered hot. Ten boxes or more.', 'Catering' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Casual' ),
 		'features'   => array( 'wifi', 'parking', 'credit-cards' ),
@@ -309,6 +325,10 @@ $listings = array(
 	// ── Real Estate ──
 	array(
 		'title'      => 'Sunny 2BR Loft in SoHo',
+		'services'   => array(
+			array( 'In-Person Viewing', 0, 30, 'See the flat with the agent, weekdays and Saturday mornings.', 'Viewings' ),
+			array( 'Live Video Tour', 0, 20, 'A walk through the flat on a video call, for renters who are away.', 'Viewings' ),
+		),
 		'type'       => 'real-estate',
 		'categories' => array( 'Apartment' ),
 		'featured'   => true,
@@ -339,6 +359,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Modern Family Townhouse — Park Slope',
+		'services'   => array(
+			array( 'Private Viewing', 0, 45, 'See every floor and the garden with the agent.', 'Viewings' ),
+			array( 'Mortgage Introduction', 0, 30, 'A call with a partner lender about what you can borrow.', 'Financing' ),
+		),
 		'type'       => 'real-estate',
 		'categories' => array( 'House' ),
 		'features'   => array( 'parking', 'ac' ),
@@ -368,6 +392,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Luxury Penthouse with Skyline Views',
+		'services'   => array(
+			array( 'Evening Viewing', 0, 45, 'See the skyline after sunset, by appointment.', 'Viewings' ),
+			array( 'Interior Design Consultation', 250, 90, 'Plan the rooms with the designer who did the show flat.', 'Design' ),
+		),
 		'type'       => 'real-estate',
 		'categories' => array( 'Condo' ),
 		'featured'   => true,
@@ -399,6 +427,10 @@ $listings = array(
 	// ── Hotels ──
 	array(
 		'title'      => 'The Greenwich Hotel',
+		'services'   => array(
+			array( 'Airport Transfer', 95, 60, 'A private car to or from JFK, LaGuardia or Newark.', 'Transport' ),
+			array( 'Spa Treatment', 180, 60, 'A massage or facial in the hotel spa.', 'Wellness' ),
+		),
 		'type'       => 'hotel',
 		'categories' => array( 'Luxury' ),
 		'featured'   => true,
@@ -432,6 +464,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Brooklyn Bridge Inn',
+		'services'   => array(
+			array( 'Breakfast in Bed', 24, 0, 'Brought to your room between 7 and 11.', 'Dining' ),
+			array( 'Late Checkout (until 3pm)', 30, 0, 'Keep the room for the afternoon, when it is free.', 'Stay' ),
+		),
 		'type'       => 'hotel',
 		'categories' => array( 'Boutique' ),
 		'features'   => array( 'wifi', 'credit-cards' ),
@@ -464,6 +500,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'The Williamsburg Hotel',
+		'services'   => array(
+			array( 'Rooftop Pool Day Pass', 60, 0, 'Pool, towel and sun lounger, May to September.', 'Leisure' ),
+			array( 'Bike Hire', 25, 240, 'A city bike and helmet for half a day.', 'Leisure' ),
+		),
 		'type'       => 'hotel',
 		'categories' => array( 'Boutique' ),
 		'features'   => array( 'wifi', 'pool', 'credit-cards' ),
@@ -496,6 +536,10 @@ $listings = array(
 	// ── Businesses ──
 	array(
 		'title'      => 'FitLab Performance Gym',
+		'services'   => array(
+			array( 'Personal Training Session', 85, 60, 'One to one with a certified trainer.', 'Training' ),
+			array( 'Free Trial Class', 0, 45, 'Try any group class before you join.', 'Classes' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Health & Wellness' ),
 		'features'   => array( 'wifi', 'parking', 'ac', 'wheelchair' ),
@@ -560,6 +604,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Pixel & Code Design Studio',
+		'services'   => array(
+			array( 'Brand Identity Package', 3500, 0, 'Logo, colours, type and a short guide to using them.', 'Design' ),
+			array( 'Website Review', 250, 60, 'A call through your site with a written list of what to fix.', 'Consulting' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Services' ),
 		'features'   => array( 'wifi', 'credit-cards' ),
@@ -622,6 +670,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Greenleaf Plant Shop',
+		'services'   => array(
+			array( 'Repotting Service', 20, 20, 'Fresh soil and a check for pests. Bring the plant and the pot.', 'Plant care' ),
+			array( 'Terrarium Workshop', 65, 90, 'Build a terrarium and take it home. Materials included.', 'Workshops' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Retail' ),
 		'features'   => array( 'wifi', 'wheelchair', 'credit-cards', 'pet-friendly' ),
@@ -685,6 +737,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Brooklyn Barber Club',
+		'services'   => array(
+			array( 'Classic Haircut', 40, 40, 'Cut, wash and style.', 'Hair' ),
+			array( 'Hot Towel Shave', 35, 30, 'A straight razor shave with hot towels and balm.', 'Shaves' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Services' ),
 		'features'   => array( 'wifi', 'ac', 'credit-cards' ),
@@ -748,6 +804,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Sunrise Yoga & Wellness',
+		'services'   => array(
+			array( 'Private Yoga Session', 90, 60, 'One to one, planned around your body and your goals.', 'Yoga' ),
+			array( 'First Class Free', 0, 60, 'Join any beginner class. Mats are provided.', 'Classes' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Health & Wellness' ),
 		'features'   => array( 'wifi', 'ac', 'wheelchair' ),
@@ -813,6 +873,10 @@ $listings = array(
 	// ── More restaurants ──
 	array(
 		'title'      => 'Le Petit Bistro',
+		'services'   => array(
+			array( 'Wine Pairing Dinner', 95, 120, 'Four courses, each with a glass chosen by our sommelier.', 'Dining' ),
+			array( 'Birthday Table', 40, 0, 'Flowers, candles and a cake for up to six guests.', 'Private events' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Fine Dining' ),
 		'features'   => array( 'wifi', 'outdoor', 'credit-cards' ),
@@ -876,6 +940,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Flames & Smoke BBQ',
+		'services'   => array(
+			array( 'Backyard Pitmaster', 750, 300, 'Our smoker and pitmaster at your place, for up to 30 guests.', 'Catering' ),
+			array( 'Whole Brisket to Go', 140, 0, 'Smoked overnight. Order two days ahead.', 'Catering' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Bar & Grill' ),
 		'features'   => array( 'parking', 'outdoor', 'pet-friendly', 'live-music' ),
@@ -940,6 +1008,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Cozy Studio Near Central Park',
+		'services'   => array(
+			array( 'In-Person Viewing', 0, 20, 'See the studio with the agent, any weekday.', 'Viewings' ),
+			array( 'Furniture Package', 150, 0, 'A bed, desk and sofa, for each month you rent them.', 'Move-in' ),
+		),
 		'type'       => 'real-estate',
 		'categories' => array( 'Apartment' ),
 		'features'   => array( 'ac' ),
@@ -969,6 +1041,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Quick Print & Ship',
+		'services'   => array(
+			array( '500 Business Cards', 45, 0, 'Printed on both sides, ready the next working day.', 'Printing' ),
+			array( 'Notary Service', 15, 15, 'Walk in with your papers and a photo ID.', 'Notary' ),
+		),
 		'type'       => 'business',
 		'categories' => array( 'Services' ),
 		'features'   => array( 'wifi', 'credit-cards', 'wheelchair' ),
@@ -1032,6 +1108,10 @@ $listings = array(
 	),
 	array(
 		'title'      => 'Blue Harbor Seafood',
+		'services'   => array(
+			array( 'Seafood Boil for Four', 160, 90, 'Lobster, shrimp, clams, corn and potatoes at your table.', 'Dining' ),
+			array( 'Sunset Window Table', 25, 0, 'A table by the water, held for you at sunset.', 'Dining' ),
+		),
 		'type'       => 'restaurant',
 		'categories' => array( 'Fine Dining' ),
 		'featured'   => true,
@@ -1100,8 +1180,9 @@ $listings = array(
 // ── Seed all listings ──
 
 foreach ( $listings as $idx => $listing_data ) {
-	$reviews = $listing_data['reviews'] ?? array();
-	unset( $listing_data['reviews'] );
+	$reviews  = $listing_data['reviews'] ?? array();
+	$services = $listing_data['services'];
+	unset( $listing_data['reviews'], $listing_data['services'] );
 
 	$post_id = Demo_Seeder::seed_listing( $listing_data );
 	if ( ! $post_id ) {
@@ -1113,12 +1194,6 @@ foreach ( $listings as $idx => $listing_data ) {
 			Demo_Seeder::seed_review( $post_id, $review[0], $review[1], $review[2] );
 		}
 	}
-
-	// Generic services applicable to any kind of business listing.
-	$services = array(
-		array( 'Free Initial Consultation', 0, 30, '30-minute introductory call to understand your needs and recommend next steps. No obligation.', 'Consulting' ),
-		array( 'Standard Service Package', 199, 60, 'Our most popular package — covers the essentials with a 30-day satisfaction guarantee.', 'Packages' ),
-	);
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

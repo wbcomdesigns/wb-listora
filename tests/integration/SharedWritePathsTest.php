@@ -16,7 +16,9 @@ use WBListora\Core\Claims_Model;
 class SharedWritePathsTest extends WP_UnitTestCase {
 
 	public function test_exact_currency_never_abbreviates() {
-		$this->assertStringContainsString( 'K', wb_listora_format_currency( 1500, 'USD' ), 'Cards still abbreviate.' );
+		$this->assertSame( '$6,500', wb_listora_format_currency( 6500, 'USD' ), 'A price shows in full.' );
+		add_filter( 'wb_listora_abbreviate_price', '__return_true' );
+		$this->assertSame( '$6.5K', wb_listora_format_currency( 6500, 'USD' ), 'A site can still shorten prices.' );
 		$this->assertSame( '$1,500.00', wb_listora_format_currency( 1500, 'USD', true ) );
 	}
 

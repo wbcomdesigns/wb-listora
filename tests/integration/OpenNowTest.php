@@ -45,6 +45,13 @@ class OpenNowTest extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_a_listing_without_hours_keeps_its_own_zone() {
+		$id = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );
+		$this->assertSame( wp_timezone_string(), Business_Hours::get_effective_timezone( $id ) );
+		update_post_meta( $id, '_listora_timezone', 'America/New_York' );
+		$this->assertSame( 'America/New_York', Business_Hours::get_effective_timezone( $id ) );
+	}
+
 	public function test_open_in_first_of_two_slots_and_closed_at_closing_time() {
 		// Put the site clock at about midday so the relative slots stay on today.
 		update_option( 'timezone_string', '' );

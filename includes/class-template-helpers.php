@@ -2452,7 +2452,7 @@ if ( ! function_exists( 'wb_listora_format_currency' ) ) {
 	 * @param float  $amount   Amount.
 	 * @param string $currency Currency code.
 	 * @param bool   $exact    True: never abbreviate and always show the currency's decimals.
-	 * @param bool   $compact  False: never abbreviate as K / M (plan prices, need budgets).
+	 * @param bool   $compact  False: never abbreviate as K / M, even when the filter below turns it on (plan prices, need budgets).
 	 * @return string
 	 */
 	function wb_listora_format_currency( $amount, $currency = '', $exact = false, $compact = true ) {
@@ -2500,18 +2500,17 @@ if ( ! function_exists( 'wb_listora_format_currency' ) ) {
 		/**
 		 * Whether to abbreviate large amounts as K / M at all.
 		 *
-		 * Abbreviation trades precision for width, which is the wrong trade in
-		 * a directory where the exact figure is the point — real estate, plant
-		 * hire, anything where two listings differ by less than the rounding
-		 * step. Return false to always print the full amount.
+		 * Off by default: a visitor comparing prices needs the exact figure.
+		 * Return true to save width with "$6.5K" and "$1.2M".
 		 *
 		 * @since 1.5.0
+		 * @since 2.3.1 Default is false.
 		 *
 		 * @param bool   $abbreviate Whether to abbreviate.
 		 * @param float  $amount     The amount being formatted.
 		 * @param string $currency   Currency code.
 		 */
-		$abbreviate = $compact && (bool) apply_filters( 'wb_listora_abbreviate_price', true, (float) $amount, (string) $currency );
+		$abbreviate = $compact && (bool) apply_filters( 'wb_listora_abbreviate_price', false, (float) $amount, (string) $currency );
 
 		/*
 		 * Truncate, never round: the abbreviated figure must never overstate the
