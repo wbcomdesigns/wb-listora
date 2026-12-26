@@ -4,7 +4,7 @@
 
 ## What it does
 
-The User Dashboard gives listing owners a self-service frontend panel to manage everything related to their presence in your directory - listings, reviews, favorites, claims, credits, and profile - without needing access to the WordPress admin.
+The User Dashboard gives listing owners a self-service frontend panel to manage everything related to their presence in your directory - listings, reviews, saved listings, claims, credits, and profile - without needing access to the WordPress admin.
 
 ![User Dashboard - screenshot from the modernized 1.0.5 site](../images/user-dashboard.webp)
 
@@ -61,7 +61,7 @@ Below it are clickable stat cards:
 | **Active** | Published listings |
 | **Pending** | Listings awaiting review |
 | **Reviews** | Reviews the member wrote and reviews left on their listings |
-| **Saved** | Favorited listings |
+| **Saved** | Listings you saved |
 | **Claims** | Claims made, with how many are pending |
 
 Clicking a card opens the matching tab. Below the cards, **Your listings** shows the member's latest listings with **Edit** and **View**, and **Latest reviews** shows the newest reviews on them with a **Reply** link that opens the reply box. Each has **View all**.
@@ -130,7 +130,7 @@ The tab appears when the site sells credits, and also stays for any member who h
 - Set the Dashboard page to **Wide** template or **Full Width** in your theme for the best layout.
 - If a user's listing is expired, the **My Listings** tab shows a **Renew** button - make sure your expiration settings are configured under **Listora → Settings → Submissions**.
 - The Credits tab only appears when Pro is active and credits are on sale, or when the member already has a balance or history. A Free-only site does not show it.
-- Stat card click-through only works when the matching tab has content. Empty states show a CTA to add a listing or save a favorite.
+- Stat card click-through only works when the matching tab has content. Empty states show a CTA to add a listing or to save one.
 
 ## Common issues
 
@@ -144,6 +144,6 @@ The tab appears when the site sells credits, and also stays for any member who h
 ## Related features
 
 - [Business Claims](business-claims.md)
-- [Favorites](favorites.md)
+- [Saved listings](favorites.md)
 - [Frontend Submission](frontend-submission.md)
 - [Services per Listing](services-per-listing.md)
