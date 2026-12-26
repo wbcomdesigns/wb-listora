@@ -1195,10 +1195,14 @@
 
 /* ─── Page Registry — page-mapping status badges (Pages section in General tab) ─── */
 
+/* The space is the label's: a badge that wraps starts at the edge. */
+.form-table th > label:has(+ .listora-page-status) {
+	margin-inline-end: 8px;
+}
+
 .listora-page-status {
 	display: inline-block;
 	padding: 2px 8px;
-	margin-inline-start: 8px;
 	border-radius: 999px;
 	font-size: 11px;
 	font-weight: 600;

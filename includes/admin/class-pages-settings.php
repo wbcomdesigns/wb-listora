@@ -139,7 +139,7 @@ class Pages_Settings {
 											'wb_listora_create_page_' . $key
 										);
 										?>
-										<a href="<?php echo esc_url( $create_url ); ?>" class="button button-secondary">
+										<a href="<?php echo esc_url( $create_url ); ?>" class="button button-secondary listora-page-create">
 											<?php esc_html_e( 'Create page', 'wb-listora' ); ?>
 										</a>
 									<?php endif; ?>

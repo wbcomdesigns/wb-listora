@@ -1047,6 +1047,29 @@ a.listora-stat-card:focus-visible {
 	line-height: normal;
 }
 
+/* As tall as the inputs on a phone too, where core makes a select 54px. */
+.listora-settings-block .form-table select:not([multiple], [size]) {
+	height: 40px;
+	line-height: normal;
+}
+
+/* "Create page" on its own line, at the same spot in every row. */
+.listora-settings-block .form-table a.listora-page-create.button {
+	display: flex;
+	width: fit-content;
+	margin-block-start: 8px;
+}
+
+/* A button beside a field is as tall as the field. */
+.listora-settings-block .form-table input.regular-text + .button {
+	min-height: 40px;
+}
+
+/* Also when a hidden field or script sits between two panes. */
+.listora-settings-pane ~ .listora-settings-pane {
+	margin-block-start: 1.25rem;
+}
+
 /* Numbers stay narrow — a 350px box for a 2-digit value reads as a mistake. */
 .listora-settings-block .form-table input.small-text:not([class*="listora-"]) {
 	width: 11ch; /* five digits plus the spinner, so "500" is never clipped */
