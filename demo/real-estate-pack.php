@@ -694,12 +694,19 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Real-estate services: showings, virtual tours, mortgage referral.
-	$services = array(
-		array( 'Private Showing', 0, 60, 'Schedule a 1:1 in-person showing with the listing agent. Free, by appointment.', 'Showings' ),
-		array( 'Live Virtual Tour', 0, 30, '30-minute live video walkthrough — get a feel for the space without leaving home.', 'Showings' ),
-		array( 'Mortgage Pre-Qualification', 0, 0, 'Connect with a partner lender for a no-obligation pre-qualification letter — usually within 24 hours.', 'Financing' ),
-	);
+	// A home for sale adds a lender, a rental does not, and land has no rooms to show.
+	$services = 'Land' === $listing_data['categories'][0]
+		? array(
+			array( 'Site Visit', 0, 45, 'Walk the lot with the listing agent and see the access, the borders, and the neighbors. Free, by appointment.', 'Showings' ),
+			array( 'Survey and Zoning Papers', 0, 0, 'Ask for the latest survey and the zoning summary for this lot. Sent by email.', 'Documents' ),
+		)
+		: array(
+			array( 'Private Showing', 0, 60, 'Schedule a 1:1 in-person showing with the listing agent. Free, by appointment.', 'Showings' ),
+			array( 'Live Virtual Tour', 0, 30, '30-minute live video walkthrough. Get a feel for the space before you visit.', 'Showings' ),
+		);
+	if ( 'sale' === $listing_data['meta']['listing_action'] && 'Land' !== $listing_data['categories'][0] ) {
+		$services[] = array( 'Mortgage Pre-Qualification', 0, 0, 'Connect with a partner lender for a no-obligation pre-qualification letter — usually within 24 hours.', 'Financing' );
+	}
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

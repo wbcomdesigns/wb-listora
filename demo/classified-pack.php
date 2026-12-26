@@ -263,11 +263,25 @@ foreach ( $listings as $idx => $listing_data ) {
 		continue;
 	}
 
-	// Classified-style "services" — pickup help, shipping upgrade, inspection.
-	$services = array(
-		array( 'Local Pickup Help', 0, 30, 'I can help you carry the item to your car or van — just bring an extra set of hands or ask in advance.', 'Pickup' ),
-		array( 'Shipping (US only)', 25, 0, 'Optional shipping anywhere in the lower 48 via USPS Priority. Tracking number provided.', 'Shipping' ),
-	);
+	// What a buyer can ask for: a car is driven, a handyman visits, big things are delivered, small ones are posted.
+	$services = match ( $listing_data['categories'][0] ) {
+		'Vehicles' => array(
+			array( 'Test Drive', 0, 30, 'Drive the car on local streets and the highway. Bring a valid license.', 'Viewing' ),
+			array( 'Inspection at Your Mechanic', 0, 60, 'I can bring the car to a mechanic you choose nearby. You pay the mechanic.', 'Viewing' ),
+		),
+		'Services' => array(
+			array( 'Free Estimate', 0, 20, 'Send photos or book a short visit and get a written price before any work starts.', 'Quotes' ),
+			array( 'Half-Day Booking', 240, 240, 'Four hours for a list of small jobs. Materials are extra.', 'Work' ),
+		),
+		'Furniture', 'Sports' => array(
+			array( 'Local Pickup Help', 0, 30, 'I can help you carry the item to your car or van — just bring an extra set of hands or ask in advance.', 'Pickup' ),
+			array( 'Local Delivery', 60, 0, 'Delivery to your door within 10 miles, on evenings and weekends.', 'Delivery' ),
+		),
+		default => array(
+			array( 'Local Pickup', 0, 15, 'Meet at a public place nearby and look at the item before you pay.', 'Pickup' ),
+			array( 'Shipping (US only)', 25, 0, 'Optional shipping anywhere in the lower 48 via USPS Priority. Tracking number provided.', 'Shipping' ),
+		),
+	};
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

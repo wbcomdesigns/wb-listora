@@ -1648,7 +1648,7 @@ function wb_listora_card_fields( $type, array $meta ): array {
 		$rows[] = array(
 			'key'           => $field->get_key(),
 			'label'         => $shown['label'],
-			'display_value' => $shown['value'],
+			'display_value' => wb_listora_price_with_period( $field, $shown['value'] ),
 			'aria_label'    => '' !== $shown['aria'] ? $shown['label'] . ' ' . $shown['aria'] : '',
 			'badge_class'   => in_array( $field->get_type(), array( 'checkbox', 'toggle' ), true ) ? 'listora-card__meta-item--badge' : '',
 		);
@@ -1674,11 +1674,27 @@ function wb_listora_card_price( $type, array $meta ): string {
 		if ( 'price' === $field->get_type() || $field->get( 'currency' ) || 'priceRange' === $field->get( 'schema_prop' ) ) {
 			$shown = wb_listora_field_display( $field, $meta, $type );
 			if ( $shown && '' !== $shown['value'] ) {
-				return $shown['value'];
+				return wb_listora_price_with_period( $field, $shown['value'] );
 			}
 		}
 	}
 	return '';
+}
+
+/**
+ * A card shows a price without its label, so a nightly price says so itself.
+ *
+ * @since 2.3.1
+ *
+ * @param \WBListora\Core\Field $field Field.
+ * @param string                $value The price as shown.
+ * @return string
+ */
+function wb_listora_price_with_period( $field, string $value ): string {
+	return 'price_per_night' === $field->get_key() && preg_match( '/\d/', $value )
+		/* translators: %s: price, such as $750. */
+		? sprintf( __( '%s per night', 'wb-listora' ), $value )
+		: $value;
 }
 
 /**

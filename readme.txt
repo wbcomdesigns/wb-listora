@@ -45,7 +45,8 @@ The mobile app shows your logo without extra setup.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
-* Improve  - Each listing in the general sample pack has services that suit it.
+* Improve  - A hotel's price on a listing card says "per night".
+* Improve  - Each listing in the sample packs has services that suit it.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
 
 = 2.3.0 - December 2026 =
