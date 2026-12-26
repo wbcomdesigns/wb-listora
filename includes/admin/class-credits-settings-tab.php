@@ -60,9 +60,7 @@ class Credits_Settings_Tab {
 		?>
 		<div class="listora-settings-pane">
 
-			<?php if ( ! wb_listora_is_pro_active() ) : // Without Pro members can neither see nor buy credits, so costs would charge nothing. ?>
-			<p class="description"><?php esc_html_e( 'Credits work with Listora Pro. Once Pro is active, you set what listings and Featured upgrades cost here.', 'wb-listora' ); ?></p>
-			<?php else : ?>
+			<?php if ( wb_listora_is_pro_active() ) : // Without Pro members can neither see nor buy credits, so costs would charge nothing. ?>
 			<section class="listora-settings-block" data-listora-subtab="pricing">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Credit Costs', 'wb-listora' ); ?></h3>
@@ -252,6 +250,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 			<input type="hidden" name="wb_listora_low_credit_threshold" value="<?php echo esc_attr( (string) $low_threshold ); ?>" />
 			<?php endif; ?>
 
+			<?php if ( wb_listora_is_pro_active() ) : ?>
 			<section class="listora-settings-block" data-listora-subtab="pricing">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Plans and transactions', 'wb-listora' ); ?></h3>
@@ -262,17 +261,10 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Transactions', 'wb-listora' ); ?></th>
 							<td>
-								<?php if ( wb_listora_is_pro_active() ) : // The transactions admin page is registered by Pro; a live button on Free-only is a dead link. Mirrors the Pricing plans row. ?>
-									<a href="<?php echo esc_url( admin_url( 'admin.php?page=listora-transactions' ) ); ?>" class="button">
-										<?php esc_html_e( 'View Transaction Log', 'wb-listora' ); ?>
-									</a>
-									<p class="description"><?php esc_html_e( 'Per-user credit ledger with filters and CSV export.', 'wb-listora' ); ?></p>
-								<?php else : ?>
-									<button type="button" class="button" disabled="disabled">
-										<?php esc_html_e( 'View Transaction Log', 'wb-listora' ); ?>
-									</button>
-									<p class="description"><?php esc_html_e( 'The transaction log appears here once monetization is turned on.', 'wb-listora' ); ?></p>
-								<?php endif; ?>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=listora-transactions' ) ); ?>" class="button">
+									<?php esc_html_e( 'View Transaction Log', 'wb-listora' ); ?>
+								</a>
+								<p class="description"><?php esc_html_e( 'Per-user credit ledger with filters and CSV export.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<tr>
@@ -294,6 +286,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 					</tbody>
 				</table>
 			</section>
+			<?php endif; ?>
 
 		</div>
 		<?php
@@ -325,6 +318,9 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 		);
 		if ( ! wb_listora_is_pro_active() ) {
 			unset( $subtabs['pricing'], $subtabs['payments'] );
+		}
+		if ( count( $subtabs ) < 2 ) {
+			return; // One tab is not a choice.
 		}
 		?>
 		<div class="listora-subtabs" data-listora-subtabs role="tablist" aria-label="<?php esc_attr_e( 'Credits settings', 'wb-listora' ); ?>">
@@ -390,17 +386,17 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="lifetime" <?php checked( 'lifetime', $period ); ?> />
 										<strong><?php esc_html_e( 'Lifetime', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> - <?php esc_html_e( 'count every listing a user has ever submitted.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"><?php esc_html_e( 'count every listing a user has ever submitted.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="calendar_month" <?php checked( 'calendar_month', $period ); ?> />
 										<strong><?php esc_html_e( 'Calendar month', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> - <?php esc_html_e( 'resets on the 1st of each month.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"><?php esc_html_e( 'resets on the 1st of each month.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input type="radio" name="<?php echo esc_attr( $opt ); ?>[listing_limits_period]" value="rolling_30d" <?php checked( 'rolling_30d', $period ); ?> />
 										<strong><?php esc_html_e( 'Rolling 30 days', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> - <?php esc_html_e( 'counts submissions in the last 30 days from today.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"><?php esc_html_e( 'counts submissions in the last 30 days from today.', 'wb-listora' ); ?></span>
 									</label>
 								</div>
 							</fieldset>
@@ -543,7 +539,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 											<?php checked( 'block', $behavior ); ?>
 										/>
 										<strong><?php esc_html_e( 'Block submission', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> - <?php esc_html_e( 'show "You have reached your limit" and stop the submission.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"><?php esc_html_e( 'show "You have reached your limit" and stop the submission.', 'wb-listora' ); ?></span>
 									</label>
 									<label>
 										<input
@@ -555,7 +551,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 											<?php checked( 'credits', $behavior ); ?>
 										/>
 										<strong><?php esc_html_e( 'Allow with credit cost', 'wb-listora' ); ?></strong>
-										<span class="listora-field-group__hint"> - <?php esc_html_e( 'user pays the credit cost below for each additional listing.', 'wb-listora' ); ?></span>
+										<span class="listora-field-group__hint"><?php esc_html_e( 'user pays the credit cost below for each additional listing.', 'wb-listora' ); ?></span>
 									</label>
 								</div>
 							</fieldset>

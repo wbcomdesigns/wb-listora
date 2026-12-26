@@ -1011,14 +1011,6 @@
       "purpose": "Run DB migration from admin"
     },
     {
-      "action": "wb_listora_validate_license",
-      "handler": "Pro_Promotion::ajax_validate_license",
-      "where": "includes/admin/class-pro-promotion.php",
-      "nonce": "wb_listora_promo",
-      "capability": "manage_options",
-      "purpose": "Validate Pro license key from promo CTA"
-    },
-    {
       "action": "wb_listora_dismiss_promo",
       "handler": "Pro_Promotion::ajax_dismiss_promo",
       "where": "includes/admin/class-pro-promotion.php",

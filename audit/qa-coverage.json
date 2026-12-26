@@ -420,10 +420,6 @@
           "stub_command": "bin/qa-stub-gen.php ajax listora_run_migration"
         },
         {
-          "action": "wb_listora_validate_license",
-          "stub_command": "bin/qa-stub-gen.php ajax wb_listora_validate_license"
-        },
-        {
           "action": "wb_listora_dismiss_promo",
           "stub_command": "bin/qa-stub-gen.php ajax wb_listora_dismiss_promo"
         },

@@ -82,11 +82,6 @@
             "severity": "error"
         },
         {
-            "id": "ajax-handler-unreferenced:wb_listora_validate_license",
-            "reason": "Admin-only handler in class-pro-promotion.php (free). Invoked from the Pro-promo/license admin screen JS; the poster is not detected statically. Low risk; confirm caller before any removal.",
-            "severity": "warning"
-        },
-        {
             "id": "ajax-handler-unreferenced:wb_listora_dismiss_promo",
             "reason": "Admin-only handler in class-pro-promotion.php (free). Invoked from the Pro-promo notice dismiss button JS; the poster is not detected statically. Low risk; confirm caller before any removal.",
             "severity": "warning"

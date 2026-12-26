@@ -24,7 +24,7 @@ class CreditsSettingsFreeOnlyTest extends WP_UnitTestCase {
 		Credits_Settings_Tab::render();
 		$html = (string) ob_get_clean();
 
-		$this->assertStringContainsString( 'Credits work with Listora Pro', $html );
+		$this->assertStringContainsString( 'listora-pro-cta', $html );
 		$this->assertStringNotContainsString( 'listora_default_listing_credit_cost', $html );
 		$this->assertStringNotContainsString( 'webhooks/payment', $html );
 		$this->assertStringContainsString( 'data-listora-subtab="limits"', $html ); // Listing limits per role are Free.

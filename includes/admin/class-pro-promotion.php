@@ -14,6 +14,8 @@
 
 namespace WBListora\Admin;
 
+use WBListora\Integrations\Product_Pages;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -30,15 +32,6 @@ class Pro_Promotion {
 	 * Cookie prefix used for dismissable CTAs.
 	 */
 	const COOKIE_PREFIX = 'wb_listora_promo_';
-
-	/**
-	 * EDD download ID for WB Listora Pro.
-	 *
-	 * Matches the id Pro registers with the EDD SL SDK, so a key that activates
-	 * Pro is a key that validates here. A mismatch would tell an owner with a
-	 * perfectly good licence that it is invalid.
-	 */
-	const PRO_ITEM_ID = 1662781;
 
 	/**
 	 * UTM-tagged upgrade URL builder.
@@ -95,7 +88,6 @@ class Pro_Promotion {
 		add_action( 'wp_dashboard_setup', array( $this, 'register_dashboard_widget' ), 20 );
 
 		// AJAX: license validation + dismissal tracking.
-		add_action( 'wp_ajax_wb_listora_validate_license', array( $this, 'ajax_validate_license' ) );
 		add_action( 'wp_ajax_wb_listora_dismiss_promo', array( $this, 'ajax_dismiss_promo' ) );
 
 		// Settings page: inline banner on Submissions tab + modal mount.
@@ -151,12 +143,10 @@ class Pro_Promotion {
 	 * without any extra CSS file.
 	 */
 	public function register_submenu() {
-		$menu_title = '<span style="color:#7c3aed;font-weight:600;">' . esc_html__( 'Upgrade to Pro', 'wb-listora' ) . '</span>';
-
 		add_submenu_page(
 			'listora',
-			__( 'Upgrade to Pro', 'wb-listora' ),
-			$menu_title,
+			__( 'Free vs Pro', 'wb-listora' ),
+			__( 'Free vs Pro', 'wb-listora' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_upgrade_page' )
@@ -213,12 +203,7 @@ class Pro_Promotion {
 					'learnMore'    => __( 'Learn more', 'wb-listora' ),
 					'upgrade'      => __( 'Upgrade to Pro', 'wb-listora' ),
 					'requiresPro'  => __( 'Requires Pro', 'wb-listora' ),
-					'validating'   => __( 'Validating license…', 'wb-listora' ),
-					'licenseValid' => __( 'License valid! Download Pro from your account.', 'wb-listora' ),
-					'licenseError' => __( 'License could not be validated. Check the key and try again.', 'wb-listora' ),
 					'networkError' => __( 'Network error. Please try again.', 'wb-listora' ),
-					'enterKey'     => __( 'Please enter a license key.', 'wb-listora' ),
-					'openDownload' => __( 'Open download page', 'wb-listora' ),
 				),
 			)
 		);
@@ -232,485 +217,25 @@ class Pro_Promotion {
 			return;
 		}
 
-		$upgrade_url = self::upgrade_url( 'upgrade-page', 'free-to-pro' );
 		?>
 		<div class="wrap wb-listora-admin listora-promo-page">
-
-			<?php // ── Hero ── ?>
-			<section class="listora-promo-hero" id="hero">
-				<div class="listora-promo-hero__pill">
-					<span aria-hidden="true">★</span>
-					<?php esc_html_e( 'WB Listora Pro', 'wb-listora' ); ?>
-				</div>
-				<h1 class="listora-promo-hero__title">
-					<?php esc_html_e( 'Unlock the full WB Listora experience', 'wb-listora' ); ?>
-				</h1>
-				<p class="listora-promo-hero__subtitle">
-					<?php esc_html_e( 'Pro extends Free with two-sided marketplace, credit monetization, multi-criteria & photo reviews, Google Maps, Quick View, side-by-side comparison, BuddyPress integration, audit logs, outgoing webhooks, and more - all on top of the data you already have.', 'wb-listora' ); ?>
-				</p>
-				<div class="listora-promo-hero__actions">
-					<a href="<?php echo esc_url( $upgrade_url ); ?>" target="_blank" rel="noopener" class="listora-btn wp-element-button listora-btn--primary listora-promo-hero__cta">
-						<?php esc_html_e( 'Upgrade Now', 'wb-listora' ); ?>
-					</a>
-					<a href="#license-activation" class="listora-promo-hero__secondary">
-						<?php esc_html_e( 'Already have a license? Activate it', 'wb-listora' ); ?> &rarr;
-					</a>
-				</div>
-			</section>
-
-			<?php // ── Feature highlights ── ?>
-			<?php $this->render_feature_highlights(); ?>
-
-			<?php // ── Comparison matrix ── ?>
-			<?php $this->render_comparison_matrix(); ?>
-
-			<?php // ── License activation ── ?>
-			<?php $this->render_license_activation(); ?>
-
-			<?php // ── FAQ ── ?>
-			<?php $this->render_faq(); ?>
-
-			<?php // ── Final CTA ── ?>
-			<section class="listora-promo-final-cta">
-				<h2><?php esc_html_e( 'Ready to ship a real marketplace?', 'wb-listora' ); ?></h2>
-				<p><?php esc_html_e( '14-day money-back guarantee. Per-site license. Lifetime updates available.', 'wb-listora' ); ?></p>
-				<a href="<?php echo esc_url( $upgrade_url ); ?>" target="_blank" rel="noopener" class="listora-btn wp-element-button listora-btn--primary">
-					<?php esc_html_e( 'Get WB Listora Pro', 'wb-listora' ); ?>
-				</a>
-			</section>
-
+			<?php
+			wb_listora_render_admin_header(
+				array(
+					'title'       => __( 'Free vs Pro', 'wb-listora' ),
+					'icon'        => 'sparkles',
+					'description' => __( 'What you have today, and what Pro adds.', 'wb-listora' ),
+				)
+			);
+			Product_Pages::render_free_vs_pro( self::upgrade_url( 'upgrade-page', 'free-to-pro' ) );
+			?>
 		</div>
-		<?php
-	}
-
-	/**
-	 * Render the 6-card feature highlights grid.
-	 */
-	private function render_feature_highlights() {
-		$cards = array(
-			array(
-				'icon'  => 'M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z',
-				'title' => __( 'Reverse Listings Marketplace', 'wb-listora' ),
-				'desc'  => __( 'Two-sided marketplace: buyers post needs, vendors quote, owners accept the best offer.', 'wb-listora' ),
-				'slug'  => 'reverse-listings',
-			),
-			array(
-				'icon'  => 'M12 2v20M2 12h20',
-				'title' => __( 'Credit-based monetization', 'wb-listora' ),
-				'desc'  => __( 'Sell listings, featured slots, and pricing plans with built-in Stripe via the Wbcom Credits SDK.', 'wb-listora' ),
-				'slug'  => 'monetization',
-			),
-			array(
-				'icon'  => 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
-				'title' => __( 'Multi-criteria + photo reviews', 'wb-listora' ),
-				'desc'  => __( 'Restaurant food/service/ambiance. Hotel rooms/cleanliness. Photo uploads on every review.', 'wb-listora' ),
-				'slug'  => 'reviews',
-			),
-			array(
-				'icon'  => 'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z M12 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
-				'title' => __( 'Google Maps + Quick View + Compare', 'wb-listora' ),
-				'desc'  => __( 'Premium discovery surfaces - Google Maps tiles, modal previews, side-by-side listing comparison.', 'wb-listora' ),
-				'slug'  => 'discovery',
-			),
-			array(
-				'icon'  => 'M9 12l2 2 4-4 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
-				'title' => __( 'Audit Log + Outgoing Webhooks', 'wb-listora' ),
-				'desc'  => __( '90-day audit log of every action. 11 outgoing webhook events - Zapier-ready out of the box.', 'wb-listora' ),
-				'slug'  => 'ops',
-			),
-			array(
-				'icon'  => 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
-				'title' => __( 'BuddyPress / BuddyBoss native', 'wb-listora' ),
-				'desc'  => __( 'Activity stream entries, profile tabs, member notifications. Works with both BuddyPress and BuddyBoss.', 'wb-listora' ),
-				'slug'  => 'community',
-			),
-		);
-		?>
-		<section class="listora-promo-section" id="highlights">
-			<div class="listora-promo-section__head">
-				<h2><?php esc_html_e( 'What Pro unlocks', 'wb-listora' ); ?></h2>
-				<p><?php esc_html_e( 'Six headline upgrades - every one of them production-grade and shipping today.', 'wb-listora' ); ?></p>
-			</div>
-			<div class="listora-promo-cards">
-				<?php foreach ( $cards as $card ) : ?>
-					<article class="listora-promo-card">
-						<div class="listora-promo-card__icon" aria-hidden="true">
-							<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<path d="<?php echo esc_attr( $card['icon'] ); ?>" />
-							</svg>
-						</div>
-						<h3><?php echo esc_html( $card['title'] ); ?></h3>
-						<p><?php echo esc_html( $card['desc'] ); ?></p>
-						<a href="#feature-<?php echo esc_attr( $card['slug'] ); ?>" class="listora-promo-card__link">
-							<?php esc_html_e( 'Learn more', 'wb-listora' ); ?> &rarr;
-						</a>
-					</article>
-				<?php endforeach; ?>
-			</div>
-		</section>
-		<?php
-	}
-
-	/**
-	 * Render the comparison matrix.
-	 */
-	private function render_comparison_matrix() {
-		$groups = $this->get_comparison_groups();
-		?>
-		<section class="listora-promo-section" id="comparison">
-			<div class="listora-promo-section__head">
-				<h2><?php esc_html_e( 'Free vs Pro - feature by feature', 'wb-listora' ); ?></h2>
-				<p><?php esc_html_e( 'Everything in Free is in Pro. Pro adds the surfaces below.', 'wb-listora' ); ?></p>
-			</div>
-
-			<?php foreach ( $groups as $group_id => $group ) : ?>
-				<div class="listora-promo-matrix" id="feature-<?php echo esc_attr( $group_id ); ?>">
-					<h3 class="listora-promo-matrix__title"><?php echo esc_html( $group['label'] ); ?></h3>
-					<table class="listora-promo-matrix__table">
-						<thead>
-							<tr>
-								<th scope="col"><?php esc_html_e( 'Feature', 'wb-listora' ); ?></th>
-								<th scope="col" class="listora-promo-matrix__col"><?php echo esc_html_x( 'Free', 'plugin edition name', 'wb-listora' ); ?></th>
-								<th scope="col" class="listora-promo-matrix__col listora-promo-matrix__col--pro"><?php esc_html_e( 'Pro', 'wb-listora' ); ?></th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php foreach ( $group['rows'] as $row ) : ?>
-								<tr id="feature-<?php echo esc_attr( $row['slug'] ); ?>">
-									<th scope="row" class="listora-promo-matrix__feature">
-										<?php echo esc_html( $row['label'] ); ?>
-									</th>
-									<td class="listora-promo-matrix__cell <?php echo $row['free'] ? 'is-yes' : 'is-no'; ?>">
-										<?php if ( $row['free'] ) : ?>
-											<span class="listora-promo-check" aria-label="<?php esc_attr_e( 'Included in Free', 'wb-listora' ); ?>">&#10003;</span>
-										<?php else : ?>
-											<span class="listora-promo-dash" aria-label="<?php esc_attr_e( 'Not in Free', 'wb-listora' ); ?>">&mdash;</span>
-										<?php endif; ?>
-									</td>
-									<td class="listora-promo-matrix__cell is-yes">
-										<span class="listora-promo-check" aria-label="<?php esc_attr_e( 'Included in Pro', 'wb-listora' ); ?>">&#10003;</span>
-									</td>
-								</tr>
-							<?php endforeach; ?>
-						</tbody>
-					</table>
-				</div>
-			<?php endforeach; ?>
-		</section>
-		<?php
-	}
-
-	/**
-	 * Render the license-activation form.
-	 */
-	private function render_license_activation() {
-		// /my-account/, not /account/ — the latter 404s on the store. Verified
-		// in a browser by QA; a request from here is answered 403 by the site's
-		// firewall, so this cannot be checked from code.
-		$account_url = 'https://wbcomdesigns.com/my-account/';
-		?>
-		<section class="listora-promo-section listora-promo-activation" id="license-activation">
-			<div class="listora-promo-section__head">
-				<h2><?php esc_html_e( 'Already purchased Pro?', 'wb-listora' ); ?></h2>
-				<p>
-					<?php
-					printf(
-						/* translators: %s: link to wbcomdesigns.com account */
-						esc_html__( 'Two steps: (1) download the Pro plugin .zip from %s, (2) upload it under Plugins → Add New → Upload, then activate. Activating Pro will walk you through entering your license key inside the plugin. The form below is only for checking that a license key is valid before you go through the download flow - it does not install anything.', 'wb-listora' ),
-						'<a href="' . esc_url( $account_url ) . '" target="_blank" rel="noopener">your wbcomdesigns.com account</a>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-					);
-					?>
-				</p>
-			</div>
-
-			<div class="listora-promo-activation__card">
-				<form id="listora-promo-license-form" novalidate>
-					<label for="listora-promo-license-key" class="listora-promo-activation__label">
-						<?php esc_html_e( 'License key (optional pre-check)', 'wb-listora' ); ?>
-					</label>
-					<div class="listora-promo-activation__row">
-						<input
-							type="text"
-							id="listora-promo-license-key"
-							name="license_key"
-							class="listora-promo-activation__input"
-							placeholder="XXXX-XXXX-XXXX-XXXX"
-							autocomplete="off"
-							spellcheck="false"
-						/>
-						<button type="submit" class="listora-btn wp-element-button listora-btn--secondary">
-							<?php esc_html_e( 'Check license', 'wb-listora' ); ?>
-						</button>
-					</div>
-					<p class="listora-promo-activation__help">
-						<?php esc_html_e( 'This only confirms your key is valid - it does not download or install anything. To get Pro, download the plugin zip from your account, then upload it under Plugins → Add New → Upload Plugin.', 'wb-listora' ); ?>
-					</p>
-					<div id="listora-promo-license-status" class="listora-promo-activation__status" role="status" aria-live="polite"></div>
-				</form>
-				<div class="listora-promo-activation__primary-cta">
-					<a href="<?php echo esc_url( $account_url ); ?>" target="_blank" rel="noopener" class="listora-btn wp-element-button listora-btn--primary">
-						<?php esc_html_e( 'Download Pro from your account', 'wb-listora' ); ?>
-					</a>
-					<a href="<?php echo esc_url( admin_url( 'plugin-install.php?tab=upload' ) ); ?>" class="listora-btn wp-element-button listora-btn--ghost">
-						<?php esc_html_e( 'Go to Upload Plugin screen', 'wb-listora' ); ?>
-					</a>
-				</div>
-			</div>
-		</section>
-		<?php
-	}
-
-	/**
-	 * Render FAQ section.
-	 */
-	private function render_faq() {
-		$faqs = array(
-			array(
-				'q' => __( 'Do I keep my data when upgrading?', 'wb-listora' ),
-				'a' => __( 'Yes. Pro extends Free - every listing, review, claim, and setting stays exactly where it is. Pro adds new tables and settings around the existing data.', 'wb-listora' ),
-			),
-			array(
-				'q' => __( 'Can I try Pro before buying?', 'wb-listora' ),
-				'a' => __( 'Pro ships with a 14-day money-back guarantee - no questions asked. If it is not the right fit, request a refund from your wbcomdesigns.com account.', 'wb-listora' ),
-			),
-			array(
-				'q' => __( 'What happens if my license expires?', 'wb-listora' ),
-				'a' => __( 'Your existing Pro features continue to work. You stop receiving updates and support, and the Free plugin keeps every Free feature working. No data is lost.', 'wb-listora' ),
-			),
-			array(
-				'q' => __( 'How many sites can I use Pro on?', 'wb-listora' ),
-				'a' => __( 'Licenses are per-site. Multi-site bundles are available - see the pricing table on the upgrade page.', 'wb-listora' ),
-			),
-			array(
-				'q' => __( 'How do I get support?', 'wb-listora' ),
-				'a' => __( 'Pro customers get priority support at wbcomdesigns.com/support. Free users can ask in the WordPress.org support forum.', 'wb-listora' ),
-			),
-		);
-		?>
-		<section class="listora-promo-section listora-promo-faq" id="faq">
-			<div class="listora-promo-section__head">
-				<h2><?php esc_html_e( 'Frequently asked questions', 'wb-listora' ); ?></h2>
-			</div>
-			<div class="listora-promo-faq__list">
-				<?php foreach ( $faqs as $i => $faq ) : ?>
-					<details class="listora-promo-faq__item" <?php echo 0 === $i ? 'open' : ''; ?>>
-						<summary><?php echo esc_html( $faq['q'] ); ?></summary>
-						<p><?php echo esc_html( $faq['a'] ); ?></p>
-					</details>
-				<?php endforeach; ?>
-			</div>
-		</section>
 		<?php
 	}
 
 	// ─────────────────────────────────────────────────────────────────────
 	// Comparison data + feature dictionary
 	// ─────────────────────────────────────────────────────────────────────
-
-	/**
-	 * The full Free-vs-Pro comparison matrix.
-	 *
-	 * @return array<string,array{label:string,rows:array<int,array{slug:string,label:string,free:bool}>}>
-	 */
-	private function get_comparison_groups() {
-		return array(
-			'discovery'    => array(
-				'label' => __( 'Discovery & UX', 'wb-listora' ),
-				'rows'  => array(
-					array(
-						'slug'  => 'grid',
-						'label' => __( 'Listing Grid + Search + Map', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'osm',
-						'label' => __( 'OpenStreetMap', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'google-maps',
-						'label' => __( 'Google Maps', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'quick-view',
-						'label' => __( 'Quick View Modal', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'infinite-scroll',
-						'label' => __( 'Infinite Scroll', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'saved-searches',
-						'label' => __( 'Saved Searches + Daily Alerts', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'compare',
-						'label' => __( 'Side-by-side Comparison', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'pseo',
-						'label' => __( 'Programmatic SEO Pages', 'wb-listora' ),
-						'free'  => false,
-					),
-				),
-			),
-			'reviews'      => array(
-				'label' => __( 'Trust, Reviews & Leads', 'wb-listora' ),
-				'rows'  => array(
-					array(
-						'slug'  => 'star-ratings',
-						'label' => __( 'Star ratings + helpful votes', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'multi-criteria',
-						'label' => __( 'Multi-criteria reviews', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'photo-reviews',
-						'label' => __( 'Photo reviews', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'verification',
-						'label' => __( 'Verification + Custom Badges', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'lead-form',
-						'label' => __( 'Lead form (contact owner)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'digest',
-						'label' => __( 'Notification Digest', 'wb-listora' ),
-						'free'  => false,
-					),
-				),
-			),
-			'monetization' => array(
-				'label' => __( 'Monetization', 'wb-listora' ),
-				'rows'  => array(
-					array(
-						'slug'  => 'submission',
-						'label' => __( 'Listing submission', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'featured',
-						'label' => __( 'Featured listings', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'credits',
-						'label' => __( 'Credit system + ledger', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'plans',
-						'label' => __( 'Pricing Plans (CPT)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'coupons',
-						'label' => __( 'Coupons', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'webhooks-in',
-						'label' => __( 'Inbound payment webhooks', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'license',
-						'label' => __( 'License + auto-updates', 'wb-listora' ),
-						'free'  => false,
-					),
-				),
-			),
-			'community'    => array(
-				'label' => __( 'Community & Marketplace', 'wb-listora' ),
-				'rows'  => array(
-					array(
-						'slug'  => 'buddypress',
-						'label' => __( 'BuddyPress / BuddyBoss integration', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'reverse-listings',
-						'label' => __( 'Reverse Listings (Post-a-Need)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'vendor-responses',
-						'label' => __( 'Vendor responses + accept/reject', 'wb-listora' ),
-						'free'  => false,
-					),
-				),
-			),
-			'ops'          => array(
-				'label' => __( 'Operations & Branding', 'wb-listora' ),
-				'rows'  => array(
-					array(
-						'slug'  => 'settings-wizard',
-						'label' => __( 'Settings + Setup Wizard', 'wb-listora' ),
-						'free'  => true,
-					),
-					array(
-						'slug'  => 'audit-log',
-						'label' => __( 'Audit Log (90-day)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'webhooks-out',
-						'label' => __( 'Outgoing Webhooks (11 events)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'moderators',
-						'label' => __( 'Moderator Role + round-robin', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'white-label',
-						'label' => __( 'White Label', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'visibility',
-						'label' => __( 'Visibility Modes (private/coming soon)', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'analytics',
-						'label' => __( 'Analytics Dashboard', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'google-places',
-						'label' => __( 'Google Places Importer', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'csv-mapper',
-						'label' => __( 'Visual CSV Field Mapper', 'wb-listora' ),
-						'free'  => false,
-					),
-					array(
-						'slug'  => 'migrators',
-						'label' => __( '4 Competitor Migrators (visual)', 'wb-listora' ),
-						'free'  => false,
-					),
-				),
-			),
-		);
-	}
 
 	/**
 	 * Feature dictionary used by the modal JS.
@@ -908,7 +433,7 @@ class Pro_Promotion {
 
 		$upgrade_url = self::upgrade_url( 'settings-submissions', 'free-to-pro' );
 		?>
-		<div class="listora-pro-cta listora-pro-cta--banner" data-promo-surface="settings_submissions" role="complementary" style="margin-top:0;margin-bottom:1rem;">
+		<div class="listora-pro-cta listora-pro-cta--banner" data-promo-surface="settings_submissions" role="complementary">
 			<div class="listora-pro-cta__badge" aria-hidden="true">
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
 				<?php esc_html_e( 'Pro', 'wb-listora' ); ?>
@@ -916,7 +441,7 @@ class Pro_Promotion {
 			<div class="listora-pro-cta__body">
 				<h3 class="listora-pro-cta__title"><?php esc_html_e( 'Want to charge for listings?', 'wb-listora' ); ?></h3>
 				<p class="listora-pro-cta__description">
-					<?php esc_html_e( 'Pro adds Pricing Plans, Coupons, and the Wbcom Credits SDK - turn submissions into recurring revenue.', 'wb-listora' ); ?>
+					<?php esc_html_e( 'Pro adds pricing plans, coupons and credits, so each submission can earn you money.', 'wb-listora' ); ?>
 				</p>
 			</div>
 			<div class="listora-pro-cta__actions">
@@ -995,86 +520,6 @@ class Pro_Promotion {
 	// ─────────────────────────────────────────────────────────────────────
 	// AJAX handlers
 	// ─────────────────────────────────────────────────────────────────────
-
-	/**
-	 * Validate a Pro license key against the Wbcom EDD store.
-	 *
-	 * Mirrors the Pro License class endpoint shape — returns a structured
-	 * response so the JS can show a download link or error.
-	 */
-	public function ajax_validate_license() {
-		check_ajax_referer( 'wb_listora_promo', 'nonce' );
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error(
-				array( 'message' => __( 'Permission denied.', 'wb-listora' ) ),
-				403
-			);
-		}
-
-		$key = isset( $_POST['license_key'] ) ? sanitize_text_field( wp_unslash( $_POST['license_key'] ) ) : '';
-		if ( '' === $key ) {
-			wp_send_json_error(
-				array( 'message' => __( 'Please enter a license key.', 'wb-listora' ) ),
-				400
-			);
-		}
-
-		/*
-		 * Checked against the EDD store, which is where the licence actually
-		 * lives.
-		 *
-		 * This used to GET a License Manager for WooCommerce route on a retired
-		 * domain — two moves behind. Licensing is Easy Digital Downloads
-		 * on wbcomdesigns.com, which is what the bundled EDD SL SDK registers
-		 * against and what the success message below has always linked to. So
-		 * this call could not succeed on any site: every key came back as
-		 * "could not be validated", which reads to an owner as a bad key rather
-		 * than a broken check.
-		 *
-		 * Same store, item and shape the rest of the plugin uses, through
-		 * wb_listora_licence_request(): same host and fallback as update checks.
-		 */
-		$data = wb_listora_licence_request(
-			array(
-				'edd_action' => 'check_license',
-				'license'    => $key,
-				'item_id'    => self::PRO_ITEM_ID,
-			)
-		);
-
-		if ( ! is_object( $data ) ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'Could not reach the license server. Please try again.', 'wb-listora' ),
-					'reason'  => 'network',
-				),
-				502
-			);
-		}
-
-		// EDD answers with a `license` verdict — valid / invalid / expired /
-		// site_inactive / disabled. A 200 with `license: expired` is a
-		// successful REQUEST and a failed CHECK, so the body decides.
-		$verdict = isset( $data->license ) ? (string) $data->license : '';
-
-		if ( 'valid' !== $verdict ) {
-			wp_send_json_error(
-				array(
-					'message' => __( 'License could not be validated. Check the key and try again.', 'wb-listora' ),
-					'reason'  => 'invalid',
-				),
-				400
-			);
-		}
-
-		wp_send_json_success(
-			array(
-				'message'     => __( 'License valid! Download Pro from your wbcomdesigns.com account.', 'wb-listora' ),
-				'downloadUrl' => 'https://wbcomdesigns.com/my-account/?tab=downloads&utm_source=plugin&utm_medium=upgrade-page&utm_campaign=free-to-pro',
-			)
-		);
-	}
 
 	/**
 	 * Record a CTA dismissal — server-side fallback when the JS cookie path

@@ -194,7 +194,7 @@ class Health_Check {
 		$checks[] = $this->check_cron_event(
 			'wb_listora_check_expirations',
 			__( 'Listing expiration cron', 'wb-listora' ),
-			__( 'Runs twice daily to flip expired listings to the `listora_expired` status.', 'wb-listora' )
+			__( 'Runs twice a day to mark listings past their end date as expired.', 'wb-listora' )
 		);
 		$checks[] = $this->check_cron_event(
 			'wb_listora_cleanup_unverified_listings',

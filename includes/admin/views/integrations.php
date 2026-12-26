@@ -2,21 +2,14 @@
 /**
  * Integrations admin page - Listora companion plugins.
  *
- * A branded family showcase header + one logo card per Companion_Registry
- * entry: status badge (Connected / Installed, activate / Not installed) and
- * the matching action (one-click free install, activate, or store link). No
- * data is created here - the screen reflects registry status and triggers
- * installs through Companion_Installer.
+ * The result of the last install, the third-party plugins connected now, then the shared Add-ons page.
  *
  * @package WBListora\Admin
  */
 
 defined( 'ABSPATH' ) || exit;
 
-use WBListora\Integrations\Companion_Registry;
-
-$listora_companions = Companion_Registry::all();
-$listora_logo_base  = WB_LISTORA_PLUGIN_URL . 'assets/img/companions/';
+use WBListora\Integrations\Product_Pages;
 
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only redirect-back status flags, no state change.
 $listora_install_state = isset( $_GET['listora_install'] ) ? sanitize_key( wp_unslash( $_GET['listora_install'] ) ) : '';
@@ -89,98 +82,6 @@ $listora_integrations_embedded = ! empty( $listora_integrations_embedded );
 	</section>
 	<?php endif; ?>
 
-	<div class="listora-fam-header">
-		<img class="listora-fam-header__mark"
-			src="<?php echo esc_url( $listora_logo_base . 'wbcom.svg' ); ?>"
-			alt="<?php esc_attr_e( 'Wbcom', 'wb-listora' ); ?>" />
-		<div class="listora-fam-header__body">
-			<h2 class="listora-fam-header__title"><?php esc_html_e( 'Part of the Wbcom family', 'wb-listora' ); ?></h2>
-			<p class="listora-fam-header__desc">
-				<?php esc_html_e( 'Listora is part of the Wbcom community stack: gamification, discussions, courses, messaging, jobs, and more. Every plugin works on its own, and you can add any of them below in one click. The family keeps growing, so check back for new releases.', 'wb-listora' ); ?>
-			</p>
-			<a class="listora-fam-header__link" href="https://wbcomdesigns.com/downloads/" target="_blank" rel="noopener noreferrer">
-				<?php esc_html_e( 'Explore the full Wbcom family', 'wb-listora' ); ?>
-				<i data-lucide="arrow-right" aria-hidden="true"></i>
-			</a>
-		</div>
-	</div>
-
-	<div class="listora-integrations-grid">
-		<?php
-		foreach ( $listora_companions as $listora_slug => $listora_c ) :
-			$listora_status  = Companion_Registry::status( $listora_slug );
-			$listora_label   = (string) ( $listora_c['label'] ?? $listora_slug );
-			$listora_why     = (string) ( $listora_c['why'] ?? '' );
-			$listora_unlocks = (string) ( $listora_c['unlocks'] ?? '' );
-			$listora_store   = (string) ( $listora_c['store_url'] ?? '' );
-			$listora_has_pro = ! empty( $listora_c['pro']['item_id'] );
-			$listora_logo    = $listora_logo_base . sanitize_file_name( $listora_slug ) . '.svg';
-
-			// Status badge variant + label.
-			if ( 'active' === $listora_status ) {
-				$listora_badge_class = 'listora-status-badge listora-status-badge--success';
-				$listora_badge_label = __( 'Connected', 'wb-listora' );
-			} elseif ( 'installed_inactive' === $listora_status ) {
-				$listora_badge_class = 'listora-status-badge listora-status-badge--warning';
-				$listora_badge_label = __( 'Installed, activate', 'wb-listora' );
-			} else {
-				$listora_badge_class = 'listora-status-badge listora-status-badge--muted';
-				$listora_badge_label = __( 'Not installed', 'wb-listora' );
-			}
-			?>
-			<div class="listora-integration-card">
-				<div class="listora-integration-card__head">
-					<img class="listora-integration-card__logo"
-						src="<?php echo esc_url( $listora_logo ); ?>"
-						alt="<?php echo esc_attr( $listora_label ); ?>"
-						loading="lazy" />
-					<h2 class="listora-integration-card__title"><?php echo esc_html( $listora_label ); ?></h2>
-					<span class="<?php echo esc_attr( $listora_badge_class ); ?>"><?php echo esc_html( $listora_badge_label ); ?></span>
-				</div>
-
-				<?php if ( '' !== $listora_why ) : ?>
-					<p class="listora-integration-card__why"><?php echo esc_html( $listora_why ); ?></p>
-				<?php endif; ?>
-
-				<?php if ( 'active' === $listora_status && '' !== $listora_unlocks ) : ?>
-					<p class="listora-integration-card__unlocks">
-						<i data-lucide="check-circle-2" aria-hidden="true"></i>
-						<?php echo esc_html( $listora_unlocks ); ?>
-					</p>
-				<?php endif; ?>
-
-				<div class="listora-integration-card__actions">
-					<?php // An active card already says Connected in its badge, so it gets no second, disabled button. ?>
-					<?php if ( 'active' !== $listora_status ) : ?>
-						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-							<input type="hidden" name="action" value="wb_listora_install_companion">
-							<input type="hidden" name="companion" value="<?php echo esc_attr( $listora_slug ); ?>">
-							<input type="hidden" name="tier" value="free">
-							<?php wp_nonce_field( 'wb_listora_install_companion_' . $listora_slug ); ?>
-							<button type="submit" class="listora-btn wp-element-button listora-btn--secondary">
-								<?php
-								echo 'installed_inactive' === $listora_status
-									? esc_html__( 'Activate', 'wb-listora' )
-									: esc_html__( 'Install free', 'wb-listora' );
-								?>
-							</button>
-						</form>
-					<?php endif; ?>
-
-					<?php if ( $listora_has_pro && '' !== $listora_store ) : ?>
-						<a href="<?php echo esc_url( $listora_store ); ?>" target="_blank" rel="noopener noreferrer" class="listora-btn listora-btn--ghost">
-							<?php esc_html_e( 'Upgrade to Pro', 'wb-listora' ); ?>
-						</a>
-					<?php endif; ?>
-
-					<?php if ( '' !== $listora_store ) : ?>
-						<a href="<?php echo esc_url( $listora_store ); ?>" target="_blank" rel="noopener noreferrer" class="listora-btn listora-btn--ghost">
-							<?php esc_html_e( 'Learn more', 'wb-listora' ); ?>
-						</a>
-					<?php endif; ?>
-				</div>
-			</div>
-		<?php endforeach; ?>
-	</div>
+	<?php Product_Pages::render_addons(); ?>
 
 </div>

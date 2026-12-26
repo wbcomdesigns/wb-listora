@@ -94,7 +94,7 @@ class Advanced_Settings_Tab {
 								$privacy_page_id = (int) get_option( 'wp_page_for_privacy_policy', 0 );
 								$privacy_status  = wb_listora_get_page_publish_status( $privacy_page_id );
 								?>
-								<input type="url" id="legal_privacy_policy_url" value="<?php echo esc_attr( $privacy_url ); ?>" class="regular-text code" readonly />
+								<input type="url" id="legal_privacy_policy_url" value="<?php echo esc_attr( $privacy_url ); ?>" class="regular-text" readonly />
 								<p class="description">
 									<?php if ( 'unpublished' === $privacy_status ) : ?>
 										<strong><?php esc_html_e( 'Page selected but not published.', 'wb-listora' ); ?></strong>
@@ -172,7 +172,7 @@ class Advanced_Settings_Tab {
 
 								<p style="margin-top:.75rem;">
 									<label for="legal_terms_url"><?php esc_html_e( 'Or an external URL', 'wb-listora' ); ?></label><br />
-									<input type="url" id="legal_terms_url" name="<?php echo esc_attr( $opt ); ?>[legal_terms_url]" value="<?php echo esc_attr( $s['legal_terms_url'] ?? $d['legal_terms_url'] ); ?>" class="regular-text code" placeholder="https://example.com/terms" />
+									<input type="url" id="legal_terms_url" name="<?php echo esc_attr( $opt ); ?>[legal_terms_url]" value="<?php echo esc_attr( $s['legal_terms_url'] ?? $d['legal_terms_url'] ); ?>" class="regular-text" placeholder="https://example.com/terms" />
 								</p>
 								<p class="description"><?php esc_html_e( 'Only needed if your terms live outside this site. The selected page wins when both are set.', 'wb-listora' ); ?></p>
 							</td>
@@ -180,7 +180,7 @@ class Advanced_Settings_Tab {
 						<tr id="app-guidelines">
 							<th scope="row"><label for="legal_community_guidelines_url"><?php esc_html_e( 'Community guidelines URL', 'wb-listora' ); ?></label></th>
 							<td>
-								<input type="url" id="legal_community_guidelines_url" name="<?php echo esc_attr( $opt ); ?>[legal_community_guidelines_url]" value="<?php echo esc_attr( $s['legal_community_guidelines_url'] ?? $d['legal_community_guidelines_url'] ); ?>" class="regular-text code" placeholder="https://example.com/guidelines" />
+								<input type="url" id="legal_community_guidelines_url" name="<?php echo esc_attr( $opt ); ?>[legal_community_guidelines_url]" value="<?php echo esc_attr( $s['legal_community_guidelines_url'] ?? $d['legal_community_guidelines_url'] ); ?>" class="regular-text" placeholder="https://example.com/guidelines" />
 								<p class="description"><?php esc_html_e( 'Optional. Rules for reviews and user submissions - strengthens the user-generated-content story at app review.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
@@ -227,7 +227,7 @@ class Advanced_Settings_Tab {
 								<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=listora-settings&action=reindex' ), 'listora_reindex' ) ); ?>" class="button">
 									<i data-lucide="refresh-cw"></i> <?php esc_html_e( 'Rebuild Search Index', 'wb-listora' ); ?>
 								</a>
-								<p class="description"><?php esc_html_e( 'Regenerates the denormalized search_index table. Run after bulk-editing listings or changing custom fields.', 'wb-listora' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Rebuilds what search looks through. Run it after bulk-editing listings or changing custom fields.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<?php Demo_Import_Admin::render_rows(); ?>

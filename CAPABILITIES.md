@@ -209,7 +209,7 @@ Integrations, Health Check (hidden), Setup Wizard, Upgrade to Pro. Caps: virtual
 | [admin] Run a health check and Site Health tests | admin | `listora-health` (hidden -> Settings -> Advanced), Tools -> Site Health | `Admin\Health_Check`, `includes/core/class-site-health.php` | always-on | Verifies the search index is usable; Site Health warns on a WooCommerce currency mismatch and on maps with no tile source. Journey `platform-lifecycle/health-check-and-reindex.md`, `platform-lifecycle/health-check-search-index-usable.md`. |
 | [admin] Install companion plugins | admin | `listora-integrations` | `includes/integrations/class-companion-installer.php` | always-on | Downloads only from the Wbcom store over HTTPS. |
 | [admin] See the setup checklist | admin | Listora -> Dashboard | `wb_listora_onboarding_checklist` | always-on | Pro adds the monetization path. |
-| [admin] See Pro promotion / validate a license | admin | Upgrade to Pro | AJAX `wb_listora_validate_license`, `wb_listora_dismiss_promo` | always-on | Only when Pro is inactive. |
+| [admin] Compare Free and Pro | admin | Listora -> Free vs Pro | AJAX `wb_listora_dismiss_promo` | always-on | Only when Pro is inactive. |
 | [admin] Verify role -> capability grants | admin | - | `includes/core/class-capabilities.php` | always-on | 15 stored custom caps + 1 virtual (`view_listora_dashboard`). Journey `access-security/role-cap-matrix.md`. |
 
 ## 12. Privacy / GDPR
