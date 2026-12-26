@@ -38,6 +38,12 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
+= 2.3.1 - January 2027 =
+
+The mobile app shows your logo without extra setup.
+
+* Improve  - The mobile app shows your theme's logo until you set one for the app.
+
 = 2.3.0 - December 2026 =
 
 Administrators can set up and run the whole directory with their own AI tools, an import that the server stops continues where it was, and a closed directory also closes the page-head API of Yoast and Rank Math.
