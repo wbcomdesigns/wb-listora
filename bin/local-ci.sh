@@ -224,6 +224,7 @@ fi
 # shipped past stages 1.x-2.5 because none of them follow a link.
 if [ -f bin/dead-end-crawl.mjs ] && [ "$MODE" != "quick" ]; then
   run_stage "2.6" "Dead-end crawl checks (self-test)" node --test bin/dead-end-crawl.test.mjs
+  run_stage "2.6" "JS tests" node --test tests/js/*.test.mjs
   if curl -fsS "$SITE_URL" > /dev/null 2>&1; then
     run_stage "2.6" "Dead-end crawl ($SITE_URL)" node bin/dead-end-crawl.mjs --site "$SITE_URL"
   else

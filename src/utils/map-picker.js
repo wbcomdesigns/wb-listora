@@ -35,6 +35,7 @@ import { abortableFetch } from './abortable-fetch.js';
  *         hasExisting,   // boolean — true in edit mode (coords pre-filled)
  *         updateLatLngFields, // fn( {lat,lng}, parent ) — writes hidden lat/lng inputs
  *         reverseGeocode,     // fn( lat, lng, parent ) — fills address fields from coords
+ *         fillPinAddress,     // fn( address, parent ) — street address after a pin move; keeps a typed or saved one
  *         forwardGeocode,     // fn( addressString, mapRef, markerRef, parent ) — Leaflet-only; pass own geocoder
  *     } )
  *
@@ -317,17 +318,26 @@ function reverseGeocode( lat, lng, parent ) {
 			if ( ! data || data.error ) return;
 
 			const addr = data.address || {};
-			const addressInput = parent.querySelector( '[name$="[address]"]' );
-			const formatted = formatStreetAddress( data );
-			if ( addressInput && formatted ) {
-				addressInput.value = formatted;
-			}
-
+			fillPinAddress( formatStreetAddress( data ), parent );
 			fillAddressParts( parent, addr );
 		} )
 		.catch( () => {
 			// Silently fail — user can still type the address manually.
 		} );
+}
+
+/**
+ * Fill the street address after the pin moved. A street the member typed, picked
+ * or saved stays; an empty box, or one an earlier pin move filled, is written.
+ *
+ * @param {string}           address Address of the place under the pin.
+ * @param {HTMLElement|null} parent  The .listora-submission__map-field container.
+ */
+export function fillPinAddress( address, parent ) {
+	const input = parent && parent.querySelector( '[name$="[address]"]' );
+	if ( ! input || ! address || ( input.value.trim() && input.value !== input.dataset.listoraPinAddress ) ) return;
+	input.value = address;
+	input.dataset.listoraPinAddress = address;
 }
 
 /**
@@ -591,6 +601,7 @@ export function initMapPickers( step ) {
 				hasExisting: preHasExisting,
 				updateLatLngFields,
 				reverseGeocode,
+				fillPinAddress,
 				forwardGeocode,
 			} );
 			if ( handled ) {

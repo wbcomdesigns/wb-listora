@@ -54,6 +54,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
+* Fix      - Moving the map pin keeps the street address you typed or saved. It fills the box only when that is empty.
 
 = 2.3.0 - December 2026 =
 
