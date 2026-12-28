@@ -98,6 +98,11 @@
 	outline-offset: 2px;
 }
 
+/* Google, Kakao, Naver and AMap draw their popup and controls light, whatever scheme the page is in. */
+[data-listora-sdk-map] {
+	color-scheme: light;
+}
+
 /* The hidden attribute always hides, whatever display a component sets
    (the "Save this search" form showed open). The one sanctioned
    !important: normalize.css and every UI kit ship the same rule, and an

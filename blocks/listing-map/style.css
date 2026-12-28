@@ -173,6 +173,27 @@
 	font-size: var(--listora-text-size-sm);
 }
 
+/* In a map provider's own popup, which stays white in dark mode: the light text colours again. */
+[data-listora-sdk-map] .listora-map__popup {
+	--listora-fg-default: #1a1a1a;
+	--listora-text: #1a1a1a;
+	--listora-text-l-min: 0;
+	--listora-text-l-max: 0.48;
+	--listora-primary-text: color-mix(in srgb, var(--listora-primary) 65%, #000000);
+	color: var(--listora-text);
+}
+
+/* Google's popup pads only the start edge. */
+[data-listora-sdk-map="google"] .listora-map__popup {
+	margin-inline-end: 12px;
+	margin-block-end: 12px;
+}
+
+/* The popup clips an outline drawn outside the link it focuses on opening. */
+[data-listora-sdk-map="google"] .listora-map__popup a:focus-visible {
+	outline-offset: -2px;
+}
+
 /* ─── Map Controls (Glass Effect) ─── */
 
 .listora-map__controls {

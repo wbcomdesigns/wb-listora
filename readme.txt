@@ -68,6 +68,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Credits: a coupon works until the end of its last day in the site's timezone, and receipts show the date in the site's timezone. PayPal checkout does not ask for a shipping address.
 * Fix      - A searched map area stays when a visitor picks a type or category, sorts, changes page, reloads or goes back. A new location, Near Me or Clear All Filters replaces it.
 * Fix      - Search this area stays in place when pressed, the Location field shows its full outline, and the open features list says "Show fewer".
+* Fix      - Google, Kakao, Naver and AMap popups and controls keep their own look on the directory map. Needs WB Listora Pro 2.3.1.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

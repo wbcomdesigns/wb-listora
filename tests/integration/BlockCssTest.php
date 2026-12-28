@@ -126,4 +126,19 @@ class BlockCssTest extends WP_UnitTestCase {
 	public function test_nothing_paints_the_near_me_button_solid() {
 		$this->assertStringNotContainsString( 'listora-search__near-me', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'assets/css/listora-components.css' ) );
 	}
+
+	/** Google, Kakao, Naver and AMap style what they draw; only the listing card inside it is ours. */
+	public function test_the_isolation_reset_skips_what_a_map_provider_draws() {
+		foreach ( array( 'listora-isolation', 'listora-isolation-rtl' ) as $file ) {
+			$css = (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "assets/css/{$file}.css" );
+			$this->assertSame( 3, substr_count( $css, ':not(:where([data-listora-sdk-map] *:not(.listora-map__popup, .listora-map__popup *)))' ) );
+		}
+	}
+
+	/** A map provider's popup stays white in dark mode, so our card inside it keeps dark text. */
+	public function test_a_provider_popup_keeps_dark_text_in_dark_mode() {
+		$css = (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'blocks/listing-map/style.css' );
+		$this->assertMatchesRegularExpression( '/\[data-listora-sdk-map\] \.listora-map__popup \{[^}]*--listora-text-l-max: 0\.48/', $css );
+		$this->assertMatchesRegularExpression( '/\[data-listora-sdk-map\] \{\s*color-scheme: light/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'assets/css/listora-components.css' ) );
+	}
 }
