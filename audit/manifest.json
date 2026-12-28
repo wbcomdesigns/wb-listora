@@ -3649,7 +3649,7 @@
       "args_signature": [
         "$sizes"
       ],
-      "where": "includes/class-cli-commands.php:1493",
+      "where": "includes/class-cli-commands.php:1288",
       "purpose": "Credit pack sizes offered by the WP-CLI credits seeder.",
       "consumed_by": []
     },

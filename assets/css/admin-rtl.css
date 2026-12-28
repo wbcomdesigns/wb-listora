@@ -2124,7 +2124,7 @@ a.listora-stat-card:focus-visible {
 
 /* ── Free vs Pro and Add-ons pages: the same in every Wbcom plugin ── */
 .listora-pages {
-	--listora-pages-accent: var(--listora-primary, #2271b1);
+	--listora-pages-accent: var(--listora-primary);
 	--listora-pages-surface: #fff;
 	--listora-pages-soft: #f6f7f9;
 	--listora-pages-line: #e3e6ea;

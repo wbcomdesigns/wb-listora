@@ -140,8 +140,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_attachment_in_use` | filter | bool $used, int $attachment_id, int $exclude_id | `includes/core/class-listing-data-eraser.php:437` | - |
 | `wb_listora_before_card_image` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card-image.php:47` | - |
 | `wb_listora_before_detail_gallery` | action | mixed($view_data) $view_data | `templates/blocks/listing-detail/gallery.php:53` | - |
-| `wb_listora_demo_gallery_max` | filter | int $max, string $type | `demo/class-demo-seeder.php:850` | - |
-| `wb_listora_demo_image_timeout` | filter | int $timeout, string $url | `demo/class-demo-seeder.php:718` | - |
+| `wb_listora_demo_gallery_max` | filter | int $max, string $type | `demo/class-demo-seeder.php:852` | - |
+| `wb_listora_demo_image_timeout` | filter | int $timeout, string $url | `demo/class-demo-seeder.php:720` | - |
 | `wb_listora_hide_member_media` | filter | bool $hide | `includes/class-plugin.php:303` | - |
 | `wb_listora_restrict_media_to_own_uploads` | filter | _(none)_ | `includes/class-plugin.php:201` | - |
 
@@ -226,7 +226,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_dashboard_credits` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-credits.php:97` | `wb-listora-pro` |
 | `wb_listora_credit_entry_types` | filter | array $types | `includes/helpers.php:714` | - |
 | `wb_listora_credit_gateway_labels` | filter | array $labels | `includes/helpers.php:929` | - |
-| `wb_listora_credit_pack_sizes` | filter | $sizes | `includes/class-cli-commands.php:1493` | - |
+| `wb_listora_credit_pack_sizes` | filter | $sizes | `includes/class-cli-commands.php:1288` | - |
 | `wb_listora_credit_purchase_paths` | filter | array<string,bool> $paths | `wb-listora.php:392` | `wb-listora-pro` |
 | `wb_listora_credit_reason_label` | filter | string $label, string $reason, string $reference | `includes/helpers.php:987` | `wb-listora-pro` |
 | `wb_listora_credits_purchase_url` | filter | mixed($override) $override | `wb-listora.php:304` | - |
