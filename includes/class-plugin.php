@@ -1042,8 +1042,8 @@ final class Plugin {
 	 * files alongside every hand-authored stylesheet, so this loop turns the swap
 	 * on for every Listora-owned handle in one place — no per-enqueue changes.
 	 *
-	 * Block stylesheets registered through block.json are handled by WP core
-	 * automatically (see wp-includes/blocks.php) and don't need this.
+	 * Block stylesheets registered through block.json need this too: core looks
+	 * for a `.min.css` name in them (see register_block_style_handle()).
 	 *
 	 * @return void
 	 */
@@ -1075,6 +1075,8 @@ final class Plugin {
 			}
 
 			wp_style_add_data( $handle, 'rtl', 'replace' );
+			// Core marks a block's stylesheet as `.min.css` unless SCRIPT_DEBUG is on; ours is not, so the swap found nothing to replace.
+			wp_style_add_data( $handle, 'suffix', '' );
 		}
 	}
 

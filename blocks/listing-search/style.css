@@ -102,6 +102,11 @@
 	background: var(--listora-border);
 }
 
+/* The divider would cut the start edge of the focused field's outline. */
+.listora-search__field:focus-within::before {
+	visibility: hidden;
+}
+
 /* ─── Inline utility buttons (Clear "X" + Near-Me location) ───
  *
  * Specificity boost: `.listora-search .listora-search__clear` lands at

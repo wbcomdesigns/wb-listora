@@ -742,7 +742,6 @@ a.listora-btn--text:hover {
 [dir="rtl"] .listora-card__badge-featured { inset-inline-start: 0.5rem; inset-inline-end: auto; }
 [dir="rtl"] .listora-card__favorite { inset-inline-end: 0.5rem; inset-inline-start: auto; }
 [dir="rtl"] .listora-card__rating { inset-inline-start: 0.5rem; inset-inline-end: auto; }
-[dir="rtl"] .listora-detail__breadcrumb li + li::before { content: '‹'; }
 [dir="rtl"] .listora-submission__nav { flex-direction: row-reverse; }
 
 /* ─── Toast Notification ─── */

@@ -141,4 +141,49 @@ class BlockCssTest extends WP_UnitTestCase {
 		$this->assertMatchesRegularExpression( '/\[data-listora-sdk-map\] \.listora-map__popup \{[^}]*--listora-text-l-max: 0\.48/', $css );
 		$this->assertMatchesRegularExpression( '/\[data-listora-sdk-map\] \{\s*color-scheme: light/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'assets/css/listora-components.css' ) );
 	}
+
+	/** Leaflet colours every link in its map a fixed blue with a class and a tag; ours needs more than that. */
+	public function test_the_popup_title_outranks_leaflets_link_colour() {
+		$css = (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'blocks/listing-map/style.css' );
+		$this->assertMatchesRegularExpression( '/\.listora-map__popup \.listora-map__popup-title a \{\s*color: var\(--listora-text/', $css );
+	}
+
+	/** The divider between two search fields sits on the second field's edge, over its outline. */
+	public function test_the_search_divider_hides_while_its_field_is_focused() {
+		$this->assertMatchesRegularExpression( '/\.listora-search__field:focus-within::before \{\s*visibility: hidden/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'blocks/listing-search/style.css' ) );
+	}
+
+	/** Core looks for `.min.css` in a block stylesheet's name, so ours stayed left-to-right. */
+	public function test_block_styles_load_their_right_to_left_twin() {
+		global $wp_locale;
+		$direction                 = $wp_locale->text_direction;
+		$wp_locale->text_direction = 'rtl';
+		$handle                    = 'listora-listing-map-style';
+		wp_deregister_style( $handle );
+		$metadata         = json_decode( (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'blocks/listing-map/block.json' ), true );
+		$metadata['file'] = WB_LISTORA_PLUGIN_DIR . 'blocks/listing-map/block.json';
+		// The test site has no such folder; a style on another host is taken to have its twin.
+		$elsewhere = static fn() => 'https://cdn.example/blocks/listing-map/style.css';
+		add_filter( 'plugins_url', $elsewhere );
+		$this->assertSame( $handle, register_block_style_handle( $metadata, 'style' ) );
+		remove_filter( 'plugins_url', $elsewhere );
+		\WBListora\Plugin::instance()->mark_styles_rtl();
+		wp_styles()->text_direction = 'rtl';
+		ob_start();
+		wp_styles()->do_item( $handle );
+		$tag                        = (string) ob_get_clean();
+		wp_styles()->text_direction = $direction;
+		$wp_locale->text_direction  = $direction;
+
+		$this->assertStringContainsString( 'blocks/listing-map/style-rtl.', $tag );
+	}
+
+	public function test_the_breadcrumb_has_one_separator_right_to_left() {
+		$this->assertStringNotContainsString( 'listora-detail__breadcrumb', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'assets/css/listora-base.css' ) );
+	}
+
+	/** The cluster bubble keeps its light colour in dark mode, so its number may not follow the page's text. */
+	public function test_the_cluster_number_has_a_fixed_dark_colour() {
+		$this->assertMatchesRegularExpression( '/\.marker-cluster \{\s*color: var\(--listora-on-rating\)/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'blocks/listing-map/style.css' ) );
+	}
 }
