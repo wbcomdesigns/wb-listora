@@ -513,7 +513,7 @@ class Account_Deletion {
 	 */
 	public static function wait_notice( int $after ): string {
 		$what = __( 'with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' )
-			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account.', 'wb-listora' );
+			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them.', 'wb-listora' );
 		if ( $after ) {
 			/* translators: 1: date, 2: what is deleted and what is kept. */
 			return sprintf( __( 'Your account will be deleted on %1$s, %2$s', 'wb-listora' ), wb_listora_date_label( $after ), $what )
