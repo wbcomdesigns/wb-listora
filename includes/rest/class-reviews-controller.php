@@ -984,6 +984,10 @@ class Reviews_Controller extends WP_REST_Controller {
 			return $rate_check;
 		}
 
+		if ( '' === trim( (string) $request->get_param( 'content' ) ) ) {
+			return new WP_Error( 'listora_reply_empty', __( 'Please write a reply.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
+
 		$spam = \WBListora\Anti_Spam::check_member_text( 'review_reply', '', (string) $request->get_param( 'content' ) );
 		if ( is_wp_error( $spam ) ) {
 			return $spam;

@@ -498,7 +498,7 @@ class Notifications {
 
 		$author   = get_user_by( 'id', $post->post_author );
 		$reviewer = get_user_by( 'id', $reviewer_id );
-		if ( ! $author || ! $reviewer ) {
+		if ( ! $author || ! $reviewer || wb_listora_members_blocked( $author->ID, $reviewer->ID ) ) {
 			return;
 		}
 

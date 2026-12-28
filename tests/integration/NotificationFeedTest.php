@@ -113,6 +113,59 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		$this->assertSame( array( 0, 0, 0, false ), array( $none['unread_count'], $none['total'], $none['pages'], $none['has_more'] ) );
 	}
 
+	public function test_a_review_is_news_when_it_is_approved_not_when_it_was_written() {
+		$this->listing( array( 'post_author' => $this->admin ) );
+		$review = $this->review( $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) ), $this->guest, array( 'status' => 'pending', 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 120 ) ) );
+		$this->read_a_minute_ago( $this->owner );
+		$this->assertSame( 0, $this->feed( $this->owner )['unread_count'] );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", array( 'status' => 'approved' ) )->get_status() );
+		$this->assertSame( 1, $this->feed( $this->owner )['unread_count'] );
+	}
+
+	public function test_a_blocked_reviewer_is_not_in_the_feed_and_sends_no_email() {
+		$listing = $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) );
+		$review  = $this->review( $listing, $this->guest );
+		$this->assertSame( 2, $this->feed( $this->owner )['total'] );
+		$mails = 0;
+		add_filter( 'pre_wp_mail', static function ( $sent ) use ( &$mails ) { $mails++; return $sent; } );
+		$emails = new \WBListora\Workflow\Notifications();
+		$emails->review_received( $review, $listing, $this->guest );
+		$this->assertSame( 1, $mails );
+
+		$this->assertSame( 201, $this->call( $this->owner, 'POST', '/me/blocks', array( 'user_id' => $this->guest ) )->get_status() );
+		$this->assertSame( array( 'listing_approved' ), array_column( $this->feed( $this->owner )['notifications'], 'type' ) );
+		$emails->review_received( $review, $listing, $this->guest );
+		$this->assertSame( 1, $mails );
+	}
+
+	public function test_a_blank_reply_keeps_the_one_that_is_there() {
+		global $wpdb;
+		$review = $this->review( $this->listing(), $this->guest );
+		$this->assertSame( 200, $this->call( $this->owner, 'POST', "/reviews/$review/reply", array( 'content' => 'Thank you.' ) )->get_status() );
+		$this->assertSame( 400, $this->call( $this->owner, 'POST', "/reviews/$review/reply", array( 'content' => "  \n " ) )->get_status() );
+		$this->assertSame( 'Thank you.', $wpdb->get_var( "SELECT owner_reply FROM {$wpdb->prefix}listora_reviews WHERE id = $review" ) );
+	}
+
+	public function test_erasing_covers_every_page_and_leaves_no_blank_pending_review() {
+		global $wpdb;
+		add_filter( 'wb_listora_privacy_erase_per_page', static fn() => 2 );
+		$first = $this->listing();
+		$this->review( $first, 0 );
+		$this->review( $first, $this->guest );
+		$this->review( $this->listing(), $this->guest, array( 'status' => 'pending' ) );
+		for ( $i = 0; $i < 3; $i++ ) {
+			$this->review( $this->listing(), $this->guest );
+		}
+		$email = get_userdata( $this->guest )->user_email;
+		$page  = 1;
+		do {
+			$done = \WBListora\Privacy\Privacy_Eraser::erase( $email, $page )['done'];
+		} while ( ! $done && ++$page < 9 );
+		$left = $wpdb->get_results( "SELECT user_id, status, COUNT(*) AS n FROM {$wpdb->prefix}listora_reviews GROUP BY user_id, status", ARRAY_A );
+		$this->assertEquals( array( array( 'user_id' => 0, 'status' => 'approved', 'n' => 4 ) ), $left );
+		$this->assertSame( '', $wpdb->last_error );
+	}
+
 	public function test_a_later_page_costs_no_more_queries() {
 		global $wpdb;
 		for ( $i = 0; $i < 6; $i++ ) {

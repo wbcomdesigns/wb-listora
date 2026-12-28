@@ -634,8 +634,9 @@ abstract class Migration_Base {
 			'content'        => sanitize_textarea_field( $review_data['content'] ?? '' ),
 			'status'         => sanitize_text_field( $review_data['status'] ?? 'approved' ),
 			'created_at'     => $review_data['created_at'] ?? current_time( 'mysql', true ), // UTC, like every reviews row.
-			'updated_at'     => current_time( 'mysql', true ),
 		);
+
+		$data['updated_at'] = $data['created_at']; // An imported review is not news to the owner.
 
 		if ( empty( $data['listing_id'] ) || empty( $data['content'] ) ) {
 			return false;

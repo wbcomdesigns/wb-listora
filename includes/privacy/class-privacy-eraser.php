@@ -79,11 +79,10 @@ class Privacy_Eraser {
 		$user_id = (int) $user->ID;
 		$limit   = (int) apply_filters( 'wb_listora_privacy_erase_per_page', self::PER_PAGE, $email_address, $page );
 		$limit   = max( 1, $limit );
-		$offset  = ( $page - 1 ) * $limit;
 
 		// Each domain reports whether more rows remain so `done` reflects all
 		// three. Reviews additionally report which listings need a recompute.
-		$reviews = self::anonymize_reviews( $user_id, $limit, $offset );
+		$reviews = self::anonymize_reviews( $user_id, $limit );
 		$favs    = self::delete_favorites( $user_id, $limit );
 		$claims  = self::delete_claims( $user_id, $limit );
 
@@ -91,7 +90,7 @@ class Privacy_Eraser {
 			$response['items_removed'] = true;
 			$response['messages'][] = sprintf(
 				/* translators: 1: number of reviews, 2: product name. */
-				_n( 'Anonymized %1$d %2$s review (rating retained).', 'Anonymized %1$d %2$s reviews (ratings retained).', $reviews['count'], 'wb-listora' ),
+				_n( 'Anonymized or removed %1$d %2$s review. A published rating stays without a name.', 'Anonymized or removed %1$d %2$s reviews. Published ratings stay without a name.', $reviews['count'], 'wb-listora' ),
 				$reviews['count'],
 				wb_listora_brand_name()
 			);
@@ -150,9 +149,8 @@ class Privacy_Eraser {
 			}
 		}
 
-		// More work remains in any domain → not done yet. Reviews paginate with
-		// an offset (rows are kept, so they don't drain); favorites + claims are
-		// deleted, so they drain from the front and never need an offset.
+		// More work remains in any domain → not done yet. Every domain drains:
+		// an anonymized review no longer carries the member's id.
 		$response['done'] = ! ( $reviews['has_more'] || self::favorites_remain( $user_id ) || self::claims_remain( $user_id ) );
 
 		return $response;
@@ -209,10 +207,9 @@ class Privacy_Eraser {
 	 *
 	 * @param int $user_id Resolved user ID.
 	 * @param int $limit   Max rows this page.
-	 * @param int $offset  Row offset for this page.
 	 * @return array{count: int, listing_ids: array<int, int>, has_more: bool}
 	 */
-	private static function anonymize_reviews( $user_id, $limit, $offset ) {
+	private static function anonymize_reviews( $user_id, $limit ) {
 		global $wpdb;
 
 		$table = self::reviews_table();
@@ -221,10 +218,9 @@ class Privacy_Eraser {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix + a fixed constant.
-				"SELECT id, listing_id, photos FROM {$table} WHERE user_id = %d ORDER BY id ASC LIMIT %d OFFSET %d",
+				"SELECT r.id, r.listing_id, r.photos, r.status, EXISTS ( SELECT 1 FROM {$table} g WHERE g.user_id = 0 AND g.listing_id = r.listing_id ) AS taken FROM {$table} r WHERE r.user_id = %d ORDER BY r.id ASC LIMIT %d",
 				$user_id,
-				$limit,
-				$offset
+				$limit
 			),
 			ARRAY_A
 		);
@@ -246,41 +242,40 @@ class Privacy_Eraser {
 			// The photos are the member's own uploads: erase them with the text.
 			\WBListora\Core\Listing_Data_Eraser::delete_review_photos( $row['photos'] ?? null, (int) $user_id );
 
-			// Strip identity + free-text PII; retain overall_rating + status so
-			// the row still counts toward the listing aggregate.
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-			$updated = $wpdb->update(
-				$table,
-				array(
-					'user_id'          => 0,
-					'title'            => '',
-					'content'          => '',
-					'photos'           => null,
-					'criteria_ratings' => null,
-					'ip_address'       => '',
-				),
-				array( 'id' => $review_id ),
-				array( '%d', '%s', '%s', '%s', '%s', '%s' ),
-				array( '%d' )
-			);
-
 			/*
-			 * The anonymise UPDATE can fail: UNIQUE(user_id, listing_id) makes a
-			 * second erased review on the same listing collide on user_id = 0.
-			 * The PII must go either way, so delete the row on collision; the
-			 * listing is still recomputed below.
+			 * Only a published rating is kept, without identity or text. A review nobody has
+			 * seen would be a blank row for the moderator. UNIQUE(user_id, listing_id) allows
+			 * one such row per listing, so a second one is deleted: the personal data goes either way.
 			 */
-			if ( false === $updated ) {
+			$kept = 'approved' === $row['status'] && ! $row['taken']
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+				&& false !== $wpdb->update(
+					$table,
+					array(
+						'user_id'          => 0,
+						'title'            => '',
+						'content'          => '',
+						'photos'           => null,
+						'criteria_ratings' => null,
+						'ip_address'       => '',
+					),
+					array( 'id' => $review_id ),
+					array( '%d', '%s', '%s', '%s', '%s', '%s' ),
+					array( '%d' )
+				);
+
+			if ( ! $kept ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 				$wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
-				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', (int) $review_id );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+				$wpdb->delete( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'review_votes', array( 'review_id' => $review_id ), array( '%d' ) );
+				delete_option( \WBListora\Core\Reviews_Model::REPORTS_OPTION_PREFIX . $review_id );
+				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', $review_id );
 			}
 
 			$listing_ids[] = (int) $row['listing_id'];
 		}
 
-		// Is there another page of this user's reviews after the one we just did?
-		// Rows are kept (anonymized), so the next page is offset + limit.
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$remaining = (int) $wpdb->get_var(
 			$wpdb->prepare(
@@ -294,7 +289,7 @@ class Privacy_Eraser {
 		return array(
 			'count'       => count( $rows ),
 			'listing_ids' => array_values( array_unique( array_filter( $listing_ids ) ) ),
-			'has_more'    => ( $offset + count( $rows ) ) < $remaining,
+			'has_more'    => $remaining > 0,
 		);
 	}
 

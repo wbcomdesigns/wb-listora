@@ -395,6 +395,7 @@ class Demo_Seeder {
 		if ( $reviewer_id <= 0 ) {
 			return false;
 		}
+		$date = self::date_after_listing( (int) $listing_id );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$wpdb->insert(
@@ -407,8 +408,8 @@ class Demo_Seeder {
 				'content'        => $content,
 				'status'         => 'approved',
 				'helpful_count'  => wp_rand( 0, 15 ),
-				'created_at'     => self::date_after_listing( (int) $listing_id ),
-				'updated_at'     => current_time( 'mysql', true ),
+				'created_at'     => $date,
+				'updated_at'     => $date,
 			)
 		);
 

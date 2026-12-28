@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:18:28+00:00\n"
+"POT-Creation-Date: 2026-12-28T07:27:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -2768,8 +2768,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1266
-#: includes/rest/class-reviews-controller.php:1347
+#: includes/rest/class-reviews-controller.php:1270
+#: includes/rest/class-reviews-controller.php:1351
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -5320,7 +5320,7 @@ msgstr ""
 
 #. translators: %s: listing title
 #: includes/admin/class-settings-page.php:1148
-#: includes/rest/class-dashboard-controller.php:993
+#: includes/rest/class-dashboard-controller.php:997
 #: includes/workflow/class-suite-notifications.php:76
 #, php-format
 msgid "Your listing \"%s\" was approved"
@@ -7474,6 +7474,7 @@ msgid "Unable to save profile."
 msgstr ""
 
 #: includes/class-assets.php:558
+#: includes/rest/class-reviews-controller.php:988
 msgid "Please write a reply."
 msgstr ""
 
@@ -13802,13 +13803,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: source plugin name
-#: includes/import-export/class-migration-base.php:696
+#: includes/import-export/class-migration-base.php:697
 #, php-format
 msgid "%s data not found on this site."
 msgstr ""
 
 #. translators: %s: source slug
-#: includes/import-export/class-migration-base.php:715
+#: includes/import-export/class-migration-base.php:716
 #, php-format
 msgid "Unknown migration source: %s"
 msgstr ""
@@ -14479,15 +14480,15 @@ msgid "Your account and personal data have been permanently deleted."
 msgstr ""
 
 #. translators: 1: number of reviews, 2: product name.
-#: includes/privacy/class-privacy-eraser.php:94
+#: includes/privacy/class-privacy-eraser.php:93
 #, php-format
-msgid "Anonymized %1$d %2$s review (rating retained)."
-msgid_plural "Anonymized %1$d %2$s reviews (ratings retained)."
+msgid "Anonymized or removed %1$d %2$s review. A published rating stays without a name."
+msgid_plural "Anonymized or removed %1$d %2$s reviews. Published ratings stay without a name."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: product name
-#: includes/privacy/class-privacy-eraser.php:149
+#: includes/privacy/class-privacy-eraser.php:148
 #, php-format
 msgid "Some %s records were retained: financial records (payments, credit ledger entries, and payment-gateway logs) are kept to meet accounting and tax obligations, which is a lawful basis for retention under GDPR Art. 17(3)(b). Personal identifiers on those records - billing name and billing email - have been removed."
 msgstr ""
@@ -14528,14 +14529,14 @@ msgid "%s saved listings"
 msgstr ""
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1258
-#: includes/rest/class-reviews-controller.php:1339
+#: includes/rest/class-reviews-controller.php:1262
+#: includes/rest/class-reviews-controller.php:1343
 msgid "Review not found."
 msgstr ""
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1186
-#: includes/rest/class-reviews-controller.php:1205
+#: includes/rest/class-reviews-controller.php:1190
+#: includes/rest/class-reviews-controller.php:1209
 msgid "Reviews are currently disabled on this site."
 msgstr ""
 
@@ -14934,62 +14935,62 @@ msgid "Check your new email address for a confirmation link. Your address will n
 msgstr ""
 
 #. translators: 1: star rating, 2: listing title
-#: includes/rest/class-dashboard-controller.php:971
+#: includes/rest/class-dashboard-controller.php:975
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:973
+#: includes/rest/class-dashboard-controller.php:977
 msgid "your listing"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:977
+#: includes/rest/class-dashboard-controller.php:981
 msgid "a listing"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:981
+#: includes/rest/class-dashboard-controller.php:985
 #: includes/workflow/class-suite-notifications.php:145
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:984
+#: includes/rest/class-dashboard-controller.php:988
 #: includes/workflow/class-suite-notifications.php:186
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:987
+#: includes/rest/class-dashboard-controller.php:991
 #: includes/workflow/class-suite-notifications.php:192
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:990
+#: includes/rest/class-dashboard-controller.php:994
 #: includes/workflow/class-suite-notifications.php:163
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:996
+#: includes/rest/class-dashboard-controller.php:1000
 #: includes/workflow/class-suite-notifications.php:82
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:999
+#: includes/rest/class-dashboard-controller.php:1003
 #: includes/workflow/class-suite-notifications.php:88
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:1076
+#: includes/rest/class-dashboard-controller.php:1080
 msgid "Notifications marked as read."
 msgstr ""
 
@@ -15445,28 +15446,28 @@ msgstr ""
 msgid "You cannot vote on your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1007
+#: includes/rest/class-reviews-controller.php:1011
 msgid "Your reply could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1043
+#: includes/rest/class-reviews-controller.php:1047
 msgid "You cannot report your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1055
+#: includes/rest/class-reviews-controller.php:1059
 msgid "You have already reported this review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1083
+#: includes/rest/class-reviews-controller.php:1087
 msgid "Please give your review a title."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1086
+#: includes/rest/class-reviews-controller.php:1090
 msgid "The review title is too long. Use 500 characters or fewer."
 msgstr ""
 
 #. translators: %d: minimum number of characters required for a review.
-#: includes/rest/class-reviews-controller.php:1123
+#: includes/rest/class-reviews-controller.php:1127
 #, php-format
 msgid "Review must be at least %d character."
 msgid_plural "Review must be at least %d characters."
@@ -15474,12 +15475,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: maximum number of characters.
-#: includes/rest/class-reviews-controller.php:1149
+#: includes/rest/class-reviews-controller.php:1153
 #, php-format
 msgid "This text is too long. Use %s characters or fewer."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1315
+#: includes/rest/class-reviews-controller.php:1319
 msgid "Owner replies are currently disabled on this site."
 msgstr ""
 

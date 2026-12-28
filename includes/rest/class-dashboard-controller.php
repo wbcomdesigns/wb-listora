@@ -918,7 +918,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 	 * Every event a member is told about, as one SQL source with one row per event, dates in UTC.
 	 *
 	 * The list and the unread count both read it, so they cannot disagree. A published listing
-	 * counts from its publish date: an edit is not a new approval.
+	 * counts from its publish date: an edit is not a new approval. A review counts from the moment
+	 * it became visible (`updated_at`, set on approval), not from when it was written. Reviews and
+	 * replies by a member blocked either way are left out, as in the reviews list.
 	 *
 	 * @param int $user_id Member.
 	 * @return string Prepared SQL: type, object_id, listing_id, rating, event_at.
@@ -926,16 +928,18 @@ class Dashboard_Controller extends WP_REST_Controller {
 	private function notification_events_sql( int $user_id ): string {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$hidden = implode( ',', array_map( 'intval', wb_listora_hidden_review_authors( $user_id ) ) );
+		$hidden = '' !== $hidden ? $hidden : '0';
 
 		return (string) $wpdb->prepare(
-			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix
-			"SELECT 'review_received' AS type, r.id AS object_id, r.listing_id, r.overall_rating AS rating, r.created_at AS event_at
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix, $hidden is a list of integers
+			"SELECT 'review_received' AS type, r.id AS object_id, r.listing_id, r.overall_rating AS rating, r.updated_at AS event_at
 				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
-				WHERE p.post_author = %d AND r.user_id <> %d AND r.status = 'approved'
+				WHERE p.post_author = %d AND r.user_id <> %d AND r.status = 'approved' AND ( r.user_id = 0 OR r.user_id NOT IN ( {$hidden} ) )
 			UNION ALL
 			SELECT 'review_reply', r.id, r.listing_id, 0, r.owner_reply_at
 				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
-				WHERE r.user_id = %d AND p.post_author <> %d AND r.status = 'approved' AND r.owner_reply_at IS NOT NULL AND r.owner_reply <> ''
+				WHERE r.user_id = %d AND p.post_author <> %d AND p.post_author NOT IN ( {$hidden} ) AND r.status = 'approved' AND r.owner_reply_at IS NOT NULL AND r.owner_reply <> ''
 			UNION ALL
 			SELECT CASE c.status WHEN 'approved' THEN 'claim_approved' WHEN 'rejected' THEN 'claim_rejected' ELSE 'claim_submitted' END,
 				c.id, c.listing_id, 0, CASE c.status WHEN 'pending' THEN c.created_at ELSE c.updated_at END
