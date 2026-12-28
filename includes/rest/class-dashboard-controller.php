@@ -788,8 +788,10 @@ class Dashboard_Controller extends WP_REST_Controller {
 
 		if ( $request->has_param( 'description' ) ) {
 			$data['description'] = $request->get_param( 'description' );
-			// A longer bio saved before 2.3.1 does not stop the member changing something else.
-			if ( mb_strlen( (string) $data['description'] ) > 2000 && $data['description'] !== $user->description ) {
+			// A longer bio saved before 2.3.1 does not stop the member changing something else. The stored
+			// one is cleaned like the sent one; wp-admin stores CR LF, browsers send LF.
+			$same = normalize_whitespace( wb_listora_clean_text( $user->description ) ) === normalize_whitespace( (string) $data['description'] );
+			if ( ! $same && mb_strlen( (string) $data['description'] ) > 2000 ) {
 				return new \WP_Error( 'listora_bio_too_long', __( 'The bio is too long. Use 2,000 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
 		}

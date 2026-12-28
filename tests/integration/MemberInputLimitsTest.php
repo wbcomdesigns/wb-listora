@@ -126,5 +126,14 @@ class MemberInputLimitsTest extends WP_UnitTestCase {
 			'first_name'  => 'Asha',
 		);
 		$this->assertSame( 200, $this->call( 'POST', '/dashboard/profile', $params )[0] );
+
+		// Saved in wp-admin: CR LF line breaks, a link, a blank last line. The browser sends LF.
+		$old = str_repeat( "Line one\r\n", 300 ) . "<a href=\"https://example.org\">me</a>\r\n";
+		update_user_meta( $this->member, 'description', $old );
+		clean_user_cache( $this->member );
+		$params['description'] = str_replace( "\r\n", "\n", $old );
+		$this->assertSame( 200, $this->call( 'POST', '/dashboard/profile', $params )[0], 'Line breaks only.' );
+		$params['description'] .= 'more';
+		$this->assertSame( 400, $this->call( 'POST', '/dashboard/profile', $params )[0], 'A longer new one is still refused.' );
 	}
 }
