@@ -69,6 +69,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Deleting an account or erasing personal data removes reviews that still wait for approval. They stayed in the queue as blank reviews.
 * Fix      - Deleting an account also removes the reports that member filed on listings and reviews, with the text they typed.
 * Fix      - The Blocked Members list and the emails about a review, a reply or a message no longer show a member's login name; they use the name shown on reviews.
+* Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 * Fix      - Erasing personal data covers every review of a member with more than 100 reviews.
 * Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
 * Fix      - When the only reviews are from a blocked member, the page no longer says "No reviews yet" under a rating.
