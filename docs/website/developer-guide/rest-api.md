@@ -111,7 +111,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. `hidden_total` counts reviews in the rating that a block hides from this member. A title is required, up to 500 characters. The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409. Each review sends `author_exists`: `false` when the author's account was deleted or erased, so there is nobody to block. It also sends `user_voted`: `true` when the signed-in member already marked that review helpful, `false` for a guest |
+| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. `hidden_total` counts reviews in the rating that a block hides from this member. A title is required, up to 500 characters. The text holds up to 5,000 characters (filter `wb_listora_review_max_length`). The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409. Each review sends `author_exists`: `false` when the author's account was deleted or erased, so there is nobody to block. It also sends `user_voted`: `true` when the signed-in member already marked that review helpful, `false` for a guest |
 
 ## Search (2)
 

@@ -60,10 +60,12 @@ The mobile app shows your logo without extra setup.
 * Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.
 * Fix      - The listings API gives a new draft a real `updated_at` date.
 * Fix      - A review title or display name that is too long, and an empty review title, are refused with the reason. A long one was reported as saved and then lost.
+* Fix      - A review and the owner's reply hold up to 5,000 characters and a member's bio up to 2,000, so one text cannot fill a page.
 * Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
 * Fix      - When the only reviews are from a blocked member, the page no longer says "No reviews yet" under a rating.
 * Fix      - Members can no longer report their own review.
 * Dev      - The listing detail API has `can_contact`, and the reviews API has `hidden_total`, for apps.
+* Dev      - Filter `wb_listora_review_max_length` changes the longest review.
 * Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.
 * Fix      - The Getting Started progress bar fills to the percentage beside it.
 * Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.

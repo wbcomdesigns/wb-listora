@@ -120,6 +120,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_submit_claim` | filter | bool, int $listing_id, WP_REST_Request $request | `includes/rest/class-claims-controller.php:208` | - |
 | `wb_listora_claim_submitted` | action | int $claim_id, int $listing_id, int $user_id | `includes/rest/class-claims-controller.php:260` | - |
 | `wb_listora_grant_upload_files_to_submitters` | filter | bool $grant, \WP_User $user | `includes/core/class-capabilities.php:350` | - |
+| `wb_listora_review_max_length` | filter | int $max (default 5000, at most 16000) | `wb-listora.php:477` | - |
 | `wb_listora_review_submitted` | action | int $review_id, int $listing_id, int $user_id, mixed($criteria_ratings) $criteria_ratings, mixed($review_photos) $review_photos, WP_REST_Request $request | `includes/rest/class-reviews-controller.php:631` | `wb-listora-pro` |
 | `wb_listora_space_pending_submission_limit` | filter | int $limit, int $space_id, int $user_id | `includes/rest/class-space-listings-controller.php:276` | - |
 | `wb_listora_submission_captcha` | action | int $form_id | `includes/class-captcha.php:132` | - |

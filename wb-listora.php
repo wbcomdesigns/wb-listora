@@ -460,6 +460,24 @@ function wb_listora_should_show_member_credits() {
 }
 
 /**
+ * The longest a review, or the owner's reply to it, may be, in characters.
+ *
+ * @since 2.3.1
+ *
+ * @return int
+ */
+function wb_listora_review_max_length(): int {
+	/**
+	 * Filter the longest review text. Above 16,000 it would not fit its column.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $max Characters.
+	 */
+	return min( 16000, max( 1, (int) apply_filters( 'wb_listora_review_max_length', 5000 ) ) );
+}
+
+/**
  * Whether listing owners may reply to reviews (Settings > Reviews > Enable replies).
  *
  * The one reading of reviews.allow_reply: the reply endpoint, the dashboard

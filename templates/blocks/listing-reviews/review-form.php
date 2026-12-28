@@ -72,7 +72,7 @@ $listora_review_required   = $listora_review_min_length > 0;
 				<span class="required">*</span>
 				<?php endif; ?>
 			</label>
-			<textarea id="<?php echo esc_attr( $form_id ); ?>-content" name="content" class="listora-input listora-submission__textarea" rows="5"
+			<textarea id="<?php echo esc_attr( $form_id ); ?>-content" name="content" class="listora-input listora-submission__textarea" rows="5" maxlength="<?php echo esc_attr( (string) wb_listora_review_max_length() ); ?>"
 				<?php if ( $listora_review_required ) : ?>
 				required minlength="<?php echo esc_attr( $listora_review_min_length ); ?>"
 				<?php endif; ?>

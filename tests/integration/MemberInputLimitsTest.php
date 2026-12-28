@@ -72,8 +72,8 @@ class MemberInputLimitsTest extends WP_UnitTestCase {
 
 		$this->assertSame( 400, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'title' => str_repeat( 'a', 501 ) ) )[0] );
 		$this->assertSame( 400, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'title' => ' ' ) )[0] );
-		$this->assertSame( 400, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'content' => str_repeat( 'a', 65536 ) ) )[0] );
-		$this->assertSame( 200, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'title' => 'Better' ) )[0] );
+		$this->assertSame( 400, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'content' => str_repeat( 'a', 5001 ) ) )[0] );
+		$this->assertSame( 200, $this->call( 'PUT', "/reviews/{$made['id']}", array( 'title' => 'Better', 'content' => str_repeat( 'é', 5000 ) ) )[0] ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing
 	}
 
 	public function test_display_name_is_limited() {
@@ -114,5 +114,17 @@ class MemberInputLimitsTest extends WP_UnitTestCase {
 		$this->assertFalse( Contact_Form::can_receive( $this->listing ), 'Not your own listing.' );
 		wp_set_current_user( 0 );
 		$this->assertTrue( Contact_Form::can_receive( $this->listing ), 'A guest can write.' );
+	}
+
+	public function test_bio_is_limited_but_an_older_long_one_does_not_block_other_changes() {
+		$this->assertSame( 400, $this->call( 'POST', '/dashboard/profile', array( 'description' => str_repeat( 'a', 2001 ) ) )[0] );
+		$old = str_repeat( 'b', 3000 );
+		update_user_meta( $this->member, 'description', $old );
+		clean_user_cache( $this->member );
+		$params = array(
+			'description' => $old,
+			'first_name'  => 'Asha',
+		);
+		$this->assertSame( 200, $this->call( 'POST', '/dashboard/profile', $params )[0] );
 	}
 }

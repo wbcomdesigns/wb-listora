@@ -989,6 +989,11 @@ class Reviews_Controller extends WP_REST_Controller {
 			return $spam;
 		}
 
+		$valid = $this->validate_length( (string) $request->get_param( 'content' ) );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
 		$saved = $wpdb->update(
 			"{$prefix}reviews",
@@ -999,7 +1004,7 @@ class Reviews_Controller extends WP_REST_Controller {
 			array( 'id' => $review_id )
 		);
 		if ( false === $saved ) {
-			return new WP_Error( 'listora_reply_failed', __( 'Your reply could not be saved. Please shorten it and try again.', 'wb-listora' ), array( 'status' => 400 ) );
+			return new WP_Error( 'listora_reply_failed', __( 'Your reply could not be saved. Please try again.', 'wb-listora' ), array( 'status' => 500 ) );
 		}
 
 		do_action( 'wb_listora_review_reply', $review_id );
@@ -1101,7 +1106,8 @@ class Reviews_Controller extends WP_REST_Controller {
 
 	/**
 	 * The review text rule, the same on create and edit: Settings > Reviews >
-	 * Minimum length, counted in characters. 0 allows rating-only reviews.
+	 * Minimum length, counted in characters. 0 allows rating-only reviews. The
+	 * maximum is wb_listora_review_max_length().
 	 *
 	 * @param string $content Review text, already sanitized.
 	 * @return true|WP_Error
@@ -1120,10 +1126,31 @@ class Reviews_Controller extends WP_REST_Controller {
 				array( 'status' => 400 )
 			);
 		}
-		if ( strlen( $content ) > 65535 ) { // The column's size, in bytes.
-			return new WP_Error( 'listora_review_too_long', __( 'This text is too long. Please shorten it.', 'wb-listora' ), array( 'status' => 400 ) );
+		return $this->validate_length( $content );
+	}
+
+	/**
+	 * The longest review or owner's reply.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param string $content Text, already sanitized.
+	 * @return true|WP_Error
+	 */
+	private function validate_length( string $content ) {
+		$max = wb_listora_review_max_length();
+		if ( mb_strlen( $content ) <= $max ) {
+			return true;
 		}
-		return true;
+		return new WP_Error(
+			'listora_review_too_long',
+			sprintf(
+				/* translators: %s: maximum number of characters. */
+				__( 'This text is too long. Use %s characters or fewer.', 'wb-listora' ),
+				number_format_i18n( $max )
+			),
+			array( 'status' => 400 )
+		);
 	}
 
 	/**
