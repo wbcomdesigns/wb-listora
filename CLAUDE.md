@@ -560,3 +560,5 @@ Authored journeys (count them with `ls docs/qa/journeys/*/`; Pro has its own set
 | `emails-alerts/email-log-and-test.md` | normal | `wp listora test-email` + `cleanup` subcommands (43ded68) |
 
 Run all: `composer journeys` · Critical only: `composer journeys:critical` · Dry-run: `composer journeys:dry-run`
+
+Handoff and resume point: in the private Pro repo, docs/plans/HANDOFF.md (app: docs/plans/app/HANDOFF.md).
