@@ -338,6 +338,23 @@ if ( ! function_exists( 'wb_listora_get_dashboard_url' ) ) {
 	}
 }
 
+/**
+ * Print a URL's query args as hidden fields, for a GET form that submits to it.
+ *
+ * A browser drops the query of a GET form's action, and on plain permalinks
+ * that query is the page itself (`?page_id=6`).
+ *
+ * @since 2.3.1
+ *
+ * @param string $url URL the form submits to.
+ */
+function wb_listora_url_query_fields( string $url ): void {
+	foreach ( array_filter( explode( '&', (string) wp_parse_url( $url, PHP_URL_QUERY ) ) ) as $pair ) {
+		list( $name, $value ) = array_map( 'urldecode', explode( '=', $pair, 2 ) + array( '', '' ) );
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
+	}
+}
+
 if ( ! function_exists( 'wb_listora_get_submission_return_url' ) ) {
 
 	/**

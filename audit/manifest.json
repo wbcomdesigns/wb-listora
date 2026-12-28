@@ -1666,7 +1666,7 @@
       "args_signature": [
         "WP_Post|int $post->post_content"
       ],
-      "where": "includes/class-plugin.php:1385",
+      "where": "includes/class-plugin.php:1389",
       "purpose": "Hook for extension",
       "consumed_by": [
         {
@@ -1687,7 +1687,7 @@
       "name": "wb_listora_abbreviate_price",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/class-template-helpers.php:2565",
+      "where": "includes/class-template-helpers.php:2582",
       "purpose": "Turn K/M price abbreviation off entirely — for directories where the exact figure is the product (1.5.0).",
       "consumed_by": []
     },
@@ -3380,7 +3380,7 @@
         "$message",
         "$user_id"
       ],
-      "where": "includes/class-template-helpers.php:2809",
+      "where": "includes/class-template-helpers.php:2826",
       "purpose": "Plain text a member reads before they block someone (2.2.0). For a plugin that makes a block reach further than Listora.",
       "consumed_by": []
     },
@@ -3475,7 +3475,7 @@
         "int $post_id",
         "WP_Post|int $post"
       ],
-      "where": "includes/class-template-helpers.php:1586",
+      "where": "includes/class-template-helpers.php:1603",
       "purpose": "Card data transformation",
       "consumed_by": []
     },
@@ -3487,7 +3487,7 @@
         "array $actions",
         "int $post_id"
       ],
-      "where": "includes/class-template-helpers.php:1955",
+      "where": "includes/class-template-helpers.php:1972",
       "purpose": "What a visitor can do with a listing: website phone bar and /detail actions",
       "consumed_by": []
     },
@@ -3715,7 +3715,7 @@
       "args_signature": [
         "array<string,string> $currencies"
       ],
-      "where": "includes/class-template-helpers.php:2419",
+      "where": "includes/class-template-helpers.php:2436",
       "purpose": "Currencies Listora offers and can render (code => symbol); one list feeds both the admin dropdown and render-time symbols.",
       "since": "1.7.0",
       "consumed_by": []
@@ -3724,7 +3724,7 @@
       "name": "wb_listora_currency_format",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:2470",
+      "where": "includes/class-template-helpers.php:2487",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -3930,7 +3930,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $labels)",
-      "where": "includes/class-template-helpers.php:502",
+      "where": "includes/class-template-helpers.php:519",
       "purpose": "Canonical member-dashboard tab labels. Drives BOTH the sidebar and the document title, so a renamed tab cannot be announced under its old name.",
       "consumed_by": [
         {
@@ -4367,7 +4367,7 @@
         "mixed($message) $message",
         "mixed"
       ],
-      "where": "includes/class-plugin.php:1341",
+      "where": "includes/class-plugin.php:1345",
       "purpose": "Listing expiration handling",
       "consumed_by": []
     },
@@ -4642,7 +4642,7 @@
         "mixed $is_listora",
         "mixed $screen"
       ],
-      "where": "includes/class-template-helpers.php:3104",
+      "where": "includes/class-template-helpers.php:3121",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5299,7 +5299,7 @@
       "name": "wb_listora_map_tiles",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/class-template-helpers.php:2352",
+      "where": "includes/class-template-helpers.php:2369",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5448,7 +5448,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $status)",
-      "where": "includes/class-template-helpers.php:924",
+      "where": "includes/class-template-helpers.php:941",
       "purpose": "The one answer to \"can a member buy credits right now?\" — disabled | no_packs | needs_gateway | ready, with owner and member copy kept separate. Free publishes the question; Pro answers it.",
       "consumed_by": [
         {
@@ -5735,7 +5735,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array[] $packs)",
-      "where": "includes/class-template-helpers.php:788",
+      "where": "includes/class-template-helpers.php:805",
       "purpose": "What a member can ACTUALLY buy. One catalogue for the Buy Credits block and the member dashboard, which previously listed different things.",
       "consumed_by": []
     },
@@ -6077,7 +6077,7 @@
       "args_signature": [
         "int[] $ids"
       ],
-      "where": "includes/class-template-helpers.php:2281",
+      "where": "includes/class-template-helpers.php:2298",
       "purpose": "Fires when a list is about to show these listings (/search, /favorites, /listings, bulk, related, listing grid), so a listener loads for the whole page at once.",
       "since": "2.2.0",
       "consumed_by": [
@@ -6311,7 +6311,7 @@
         "$user_id",
         "$user"
       ],
-      "where": "includes/class-template-helpers.php:2989",
+      "where": "includes/class-template-helpers.php:3006",
       "purpose": "Display name shown as a review's author.",
       "consumed_by": []
     },
@@ -6323,7 +6323,7 @@
         "array",
         "mixed($listing_type_slug) $listing_type_slug"
       ],
-      "where": "includes/class-template-helpers.php:3275",
+      "where": "includes/class-template-helpers.php:3292",
       "purpose": "Review rating criteria configuration",
       "consumed_by": [
         {
@@ -6421,7 +6421,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array $reasons)",
-      "where": "includes/class-template-helpers.php:882",
+      "where": "includes/class-template-helpers.php:899",
       "purpose": "Reasons a member may report a REVIEW. Applies to the REST enum AND the report form together, so the form cannot offer an option the endpoint rejects.",
       "consumed_by": []
     },
@@ -7157,7 +7157,7 @@
       "args_signature": [
         "mixed($default) $default"
       ],
-      "where": "includes/class-template-helpers.php:1061",
+      "where": "includes/class-template-helpers.php:1078",
       "purpose": "URL path/redirect customization",
       "consumed_by": []
     },
@@ -7737,7 +7737,7 @@
       "args_signature": [
         "bool $required"
       ],
-      "where": "includes/class-template-helpers.php:1120",
+      "where": "includes/class-template-helpers.php:1136",
       "purpose": "Whether listings need a login (private community, Pro Private / Coming Soon). Asked by wb_listora_content_walled().",
       "consumed_by": [
         "BuddyNext Core\\PrivateCommunity",
@@ -7752,7 +7752,7 @@
         "bool $allowed",
         "int $user_id"
       ],
-      "where": "includes/class-template-helpers.php:1132",
+      "where": "includes/class-template-helpers.php:1148",
       "purpose": "Whether this viewer gets through the login wall.",
       "consumed_by": [
         "BuddyNext Core\\PrivateCommunity",
@@ -7941,7 +7941,7 @@
         "array{amount: float, currency: string} $display",
         "bool $exact"
       ],
-      "where": "includes/class-template-helpers.php:2531",
+      "where": "includes/class-template-helpers.php:2548",
       "purpose": "Filter the amount and currency shown, before formatting.",
       "consumed_by": []
     },

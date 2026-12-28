@@ -69,6 +69,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - A searched map area stays when a visitor picks a type or category, sorts, changes page, reloads or goes back. A new location, Near Me or Clear All Filters replaces it.
 * Fix      - Search this area stays in place when pressed, the Location field shows its full outline, and the open features list says "Show fewer".
 * Fix      - Google, Kakao, Naver and AMap popups and controls keep their own look on the directory map. Needs WB Listora Pro 2.3.1.
+* Fix      - Search this area replaces a Near Me search instead of looking only within its radius.
+* Fix      - On plain permalinks, searching the directory or filtering the dashboard stays on the page. A search also keeps other parts of the address, such as a language or campaign tag.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

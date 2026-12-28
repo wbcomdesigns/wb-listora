@@ -25,7 +25,7 @@ registerHooks( {
 } );
 
 globalThis.window = globalThis;
-globalThis.location = { pathname: '/listings/', href: '' };
+globalThis.location = { pathname: '/listings/', href: '', search: '' };
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, documentElement: { lang: 'en' }, readyState: 'complete' };
 globalThis.addEventListener ??= () => {};
 globalThis.localStorage ??= { getItem: () => null, setItem() {} };
@@ -65,4 +65,24 @@ test( 'Search this area asks the engine that drew the map', () => {
 	assert.equal( area(), '40' );
 	assert.equal( ref.style.display, 'none' );
 	assert.equal( window.listoraMapState, state );
+} );
+
+test( 'Search this area replaces the circle around the visitor', () => {
+	start();
+	Object.assign( state, { userLat: 48.857, userLng: 2.352, sortBy: 'distance' } );
+	ref = { style: {}, closest: () => ( { querySelector: () => ( { listoraBounds: () => AREA } ) } ) };
+	actions.searchMapArea();
+	const query = new URLSearchParams( location.href.split( '?' )[ 1 ] );
+	assert.deepEqual( [ 'lat', 'lng', 'radius', 'sort' ].filter( ( name ) => query.has( 'listora_' + name ) ), [] );
+	assert.equal( area(), '51.6' );
+} );
+
+test( 'a search keeps the page and other plugins args, and drops our old ones', () => {
+	start();
+	Object.assign( state, { selectedType: '', searchQuery: 'cafe', typeFilters: { hotel: [ { key: 'stars' } ] } } );
+	location.search = '?page_id=4&lang=de&type=hotel&stars_min=3&bounds[ne_lat]=1&listora_page=3&listora_type=hotel';
+	actions.searchImmediate();
+	const names = [ ...new URLSearchParams( location.href.split( '?' )[ 1 ] ).keys() ].filter( ( name ) => ! name.startsWith( 'listora_bounds' ) );
+	assert.deepEqual( names, [ 'page_id', 'lang', 'listora_keyword' ] );
+	location.search = '';
 } );

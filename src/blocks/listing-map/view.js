@@ -39,6 +39,7 @@ const { state, actions } = store( 'listora/directory', {
 			if ( ! area ) return;
 
 			state.mapBounds = area;
+			actions.clearUserLocation(); // The area replaces the circle around the visitor.
 			state.currentPage = 1;
 			actions.searchImmediate();
 			btn.style.display = 'none';

@@ -20,6 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php if ( count( $listings ) > 1 ) : ?>
 	<form class="listora-dashboard__filters" method="get" action="<?php echo esc_url( wb_listora_get_dashboard_url() ); ?>" role="search">
+		<?php wb_listora_url_query_fields( wb_listora_get_dashboard_url() ); ?>
 		<input type="hidden" name="tab" value="<?php echo esc_attr( $tab_id ); ?>" />
 		<label for="listora-lead-listing" class="listora-sr-only"><?php esc_html_e( 'Listing', 'wb-listora' ); ?></label>
 		<select id="listora-lead-listing" name="lead_listing" class="listora-input listora-dashboard__filter-select">

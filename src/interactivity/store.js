@@ -372,6 +372,26 @@ function readUrlParam( params, name ) {
 	return null !== value ? value : params.get( name );
 }
 
+// The old bare names, all of which the address above replaces. `bounds` arrives as `bounds[...]`.
+const BARE_NAMES = [ 'keyword', 'type', 'category', 'location', 'features', 'tags', 'min_rating', 'open_now', 'featured', 'sort', 'page', 'date_filter', 'date_from', 'date_to', 'lat', 'lng', 'radius', 'bounds' ];
+
+/**
+ * What the page address holds besides our filters: `page_id` on plain permalinks, a language, a campaign tag.
+ *
+ * @return {URLSearchParams} A new set to add the filters to.
+ */
+function otherPageParams() {
+	const bare = new Set( BARE_NAMES );
+	for ( const { key } of Object.values( state.typeFilters ).flat() ) {
+		bare.add( key ).add( key + '_min' ).add( key + '_max' );
+	}
+	const params = new URLSearchParams( window.location.search );
+	for ( const name of [ ...params.keys() ] ) {
+		if ( name.startsWith( URL_PREFIX ) || bare.has( name.split( '[' )[ 0 ] ) ) params.delete( name );
+	}
+	return params;
+}
+
 const VIEW_MODE_KEY = 'listora_view_mode';
 
 /**
@@ -945,7 +965,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Progressive enhancement: navigate via URL so the server re-renders
 			// with filtered results. This ensures server-rendered cards match the query.
-			const params = new URLSearchParams();
+			const params = otherPageParams();
 			const set = ( name, value ) => params.set( URL_PREFIX + name, value );
 			if ( state.searchQuery ) set( 'keyword', state.searchQuery );
 			if ( state.selectedType ) set( 'type', state.selectedType );
@@ -1233,6 +1253,13 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			actions.searchImmediate();
 		},
 
+		clearUserLocation() {
+			state.userLat = null;
+			state.userLng = null;
+			// "Nearest" means nothing without a centre.
+			if ( state.sortBy === 'distance' ) state.sortBy = '';
+		},
+
 		clearAllFilters() {
 			state.searchQuery = '';
 			state.selectedCategory = '';
@@ -1241,12 +1268,9 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			state.dateFilter = '';
 			state.dateFrom = '';
 			state.dateTo = '';
-			state.userLat = null;
-			state.userLng = null;
+			actions.clearUserLocation();
 			state.mapBounds = null;
 			state.featuredOnly = false;
-			// "Nearest" means nothing without a centre.
-			if ( state.sortBy === 'distance' ) state.sortBy = '';
 			state.currentPage = 1;
 			actions.searchImmediate();
 		},
@@ -3610,7 +3634,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		syncURLParams() {
 			if ( typeof window === 'undefined' ) return;
 
-			const params = new URLSearchParams();
+			const params = otherPageParams();
 			const set = ( name, value ) => params.set( URL_PREFIX + name, value );
 
 			if ( state.searchQuery ) set( 'keyword', state.searchQuery );

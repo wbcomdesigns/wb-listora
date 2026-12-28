@@ -119,6 +119,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 		$listings_status = isset( $listings_status ) ? (string) $listings_status : '';
 		?>
 	<form class="listora-dashboard__filters" method="get" action="<?php echo esc_url( wb_listora_get_dashboard_url() ); ?>" role="search" data-listora-listing-filters>
+		<?php wb_listora_url_query_fields( wb_listora_get_dashboard_url() ); ?>
 		<input type="hidden" name="tab" value="listings" />
 		<label for="listora-listings-search" class="listora-sr-only"><?php esc_html_e( 'Search my listings', 'wb-listora' ); ?></label>
 		<input type="search" id="listora-listings-search" name="listings_search" class="listora-input listora-dashboard__filter-search"
