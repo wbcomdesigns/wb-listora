@@ -1086,7 +1086,7 @@ class Reviews_Controller extends WP_REST_Controller {
 		if ( '' === trim( $title ) ) {
 			return new WP_Error( 'listora_review_title_required', __( 'Please give your review a title.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
-		if ( mb_strlen( $title ) > 500 ) {
+		if ( mb_strlen( $title ) > wb_listora_text_limits()['review_title'] ) {
 			return new WP_Error( 'listora_review_title_too_long', __( 'The review title is too long. Use 500 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 		return true;

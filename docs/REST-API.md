@@ -220,7 +220,8 @@ Review rows in `/listings/{id}/reviews` and `/dashboard/reviews` carry `photos` 
 `id`, `small`, `large` and `alt`. Photos follow their review: while it waits, was refused, or its author is
 blocked, only the author and moderators get them. Pro fills the list through `wb_listora_review_photos`.
 `limits.review_photos` (`max`, `max_bytes`, `mime`) in `/settings/app-config` is
-sent only to a signed-in member who may add photos.
+sent only to a signed-in member who may add photos. `limits.review_title`, `limits.review_content`, `limits.display_name` and
+`limits.bio` (since 2.3.1) are sent to everyone: the longest text each field takes, in characters.
 
 ### Listing types
 

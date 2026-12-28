@@ -772,7 +772,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 			if ( '' === trim( sanitize_text_field( (string) $request->get_param( 'display_name' ) ) ) ) {
 				return new \WP_Error( 'listora_display_name_required', __( 'Please enter a display name.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
-			if ( mb_strlen( (string) $request->get_param( 'display_name' ) ) > 250 ) {
+			if ( mb_strlen( (string) $request->get_param( 'display_name' ) ) > wb_listora_text_limits()['display_name'] ) {
 				return new \WP_Error( 'listora_display_name_too_long', __( 'The display name is too long. Use 250 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
 			$data['display_name'] = $request->get_param( 'display_name' );
@@ -791,7 +791,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 			// A longer bio saved before 2.3.1 does not stop the member changing something else. The stored
 			// one is cleaned like the sent one; wp-admin stores CR LF, browsers send LF.
 			$same = normalize_whitespace( wb_listora_clean_text( $user->description ) ) === normalize_whitespace( (string) $data['description'] );
-			if ( ! $same && mb_strlen( (string) $data['description'] ) > 2000 ) {
+			if ( ! $same && mb_strlen( (string) $data['description'] ) > wb_listora_text_limits()['bio'] ) {
 				return new \WP_Error( 'listora_bio_too_long', __( 'The bio is too long. Use 2,000 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
 		}
