@@ -4,6 +4,12 @@ All notable changes to the Wbcom Credits SDK are documented here. The format fol
 
 ## [Unreleased]
 
+## [1.15.4] - January 2027
+
+Payment messages that arrive after the buyer's return are acknowledged.
+
+* Fix      - A payment message for a purchase the buyer's return already credited answers 200 instead of 404 `unknown_session`. Stripe kept resending it and could switch the webhook off, which also stops refunds. A payment the site never saw still answers 404.
+
 ## [1.15.3] - December 2026
 
 Two requests for one item at the same moment no longer charge, refund or release twice.

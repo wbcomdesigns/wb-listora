@@ -135,6 +135,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			?>
 			data-balance-decimals="<?php echo esc_attr( (string) (int) $credit_decimals ); ?>"
 			<?php /* The same balance the card is showing, in the route's own MINOR units, so the poll compares like with like instead of parsing display text. */ ?>
+			data-low-below="<?php echo esc_attr( (string) (int) ( $credit_threshold * pow( 10, (int) $credit_decimals ) ) ); ?>"
 			data-start-balance="<?php echo esc_attr( (string) (int) round( (float) $credit_balance * pow( 10, (int) $credit_decimals ) ) ); ?>"
 			data-pending-text="<?php esc_attr_e( 'Your payment provider has not confirmed this payment yet. Your credits will appear once it does - refresh in a moment.', 'wb-listora' ); ?>"
 			data-failed-text="<?php esc_attr_e( 'We could not find this payment on your account, so no credits were added. If you were charged, contact the site administrator.', 'wb-listora' ); ?>"

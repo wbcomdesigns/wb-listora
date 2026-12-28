@@ -104,6 +104,10 @@ abstract class Abstract_Gateway implements GatewayInterface {
 	protected function process_checkout_completed( string $slug, Gateway_Event $event ): \WP_REST_Response {
 		$expected = Pending_Checkouts::get( $slug, $event->session_id );
 		if ( null === $expected ) {
+			// The buyer's return already credited it: a 404 makes the provider retry, then switch the webhook off.
+			if ( null !== Transaction_Log::find_checkout( $slug, $this->get_id(), $event->session_id ) ) {
+				return new \WP_REST_Response( array( 'received' => true, 'duplicate' => true ), 200 );
+			}
 			return new \WP_REST_Response( array( 'error' => 'unknown_session' ), 404 );
 		}
 		if ( $event->amount_cents !== $expected['price_cents'] || strtoupper( $event->currency ) !== $expected['currency'] ) {

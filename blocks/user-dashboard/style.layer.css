@@ -1203,20 +1203,10 @@
 	flex-shrink: 0;
 }
 
-.listora-dashboard__balance-actions .listora-btn--primary {
-	background: var(--listora-fg-inverse, var(--listora-bg-elevated));
-	color: var(--listora-primary-text);
-	border-color: var(--listora-fg-inverse, var(--listora-bg-elevated));
-}
-
-.listora-dashboard__balance-card--low .listora-dashboard__balance-actions .listora-btn--primary {
-	color: var(--listora-warning);
-}
-
-.listora-dashboard__balance-actions .listora-btn--primary:hover,
-.listora-dashboard__balance-actions .listora-btn--primary:focus-visible {
-	background: rgba(255, 255, 255, 0.92);
-	color: inherit;
+/* On the amber card the site's colour can clash or fade: a plain button in the card's own text pair. */
+.listora-dashboard__balance-card--low .listora-dashboard__balance-actions a.listora-btn--primary {
+	background: var(--listora-bg-elevated);
+	color: var(--listora-fg-default);
 }
 
 /* Credits sections */

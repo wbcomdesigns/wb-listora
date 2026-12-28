@@ -71,6 +71,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - Google, Kakao, Naver and AMap popups and controls keep their own look on the directory map. Needs WB Listora Pro 2.3.1.
 * Fix      - Search this area replaces a Near Me search instead of looking only within its radius.
 * Fix      - On plain permalinks, searching the directory or filtering the dashboard stays on the page. A search also keeps other parts of the address, such as a language or campaign tag.
+* Fix      - Buy Credits is readable when a member's credits are low, and the low balance warning and the menu number update after a purchase without a reload.
+* Fix      - A payment message from Stripe that arrives after the buyer is back is accepted, so Stripe does not switch its messages off.
 * Fix      - The listing name in the map popup and the number on a map cluster are readable in dark mode.
 * Fix      - The Location field's outline is complete in every theme.
 * Fix      - Right-to-left sites load the right-to-left version of each block's styles, and the listing breadcrumb shows one separator.

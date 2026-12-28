@@ -1001,6 +1001,16 @@ async function refreshCreditsBalanceAfterCheckout() {
 		// not rise during this page view (credited before render, or a reload).
 		if ( newBalance > startBalance || claim === 'credited' ) {
 			balanceEl.textContent = formatBalance( newBalance );
+			// The same balance, said twice more on this page.
+			const badge = document.querySelector( '#dash-tab-credits .listora-dashboard__nav-count' );
+			if ( badge ) {
+				badge.textContent = balanceEl.textContent;
+			}
+			if ( newBalance >= 0 && newBalance >= Number( banner.getAttribute( 'data-low-below' ) ) ) {
+				const card = balanceEl.closest( '.listora-dashboard__balance-card' );
+				card.classList.remove( 'listora-dashboard__balance-card--low' );
+				card.querySelector( '.listora-dashboard__balance-warning' )?.remove();
+			}
 			/*
 			 * Confirm, rather than blanking the line. The banner above now says
 			 * "Adding N credits…", so clearing this left the member on a
