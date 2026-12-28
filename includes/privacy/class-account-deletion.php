@@ -311,7 +311,7 @@ class Account_Deletion {
 	 * @return string
 	 */
 	public static function paused_message(): string {
-		return __( 'Your account is waiting to be deleted, so it can\'t post or change anything. Cancel the deletion in Settings to use it again.', 'wb-listora' );
+		return __( 'Your account is waiting to be deleted, so it can\'t post or change anything. Choose Cancel deletion under Manage account in the app to use it again.', 'wb-listora' );
 	}
 
 	/**
@@ -403,7 +403,7 @@ class Account_Deletion {
 	}
 
 	/**
-	 * The words for the wait, shared by the email, the confirmation page, the app's Settings and /app-config.
+	 * The words for the wait, shared by the email, the confirmation page, the app and /app-config.
 	 *
 	 * @param int $after UTC time the deleting starts; 0 before the member confirmed.
 	 * @return string
@@ -414,13 +414,13 @@ class Account_Deletion {
 			/* translators: %s: date. */
 			return sprintf( __( 'Your account will be deleted on %s, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' ), self::date( $after ) )
 				. ' ' . $kept . ' '
-				. __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Open the app and choose Cancel deletion in Settings before that date.', 'wb-listora' );
+				. __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Open the app and choose Cancel deletion under Manage account before that date.', 'wb-listora' );
 		}
 		$days = max( 1, (int) round( (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, 0 ) / DAY_IN_SECONDS ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- documented in start_wait().
 		/* translators: %d: number of days. */
 		return sprintf( _n( 'After you confirm, your account is paused and deleted %d day later, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'After you confirm, your account is paused and deleted %d days later, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', $days, 'wb-listora' ), $days )
 			. ' ' . $kept . ' '
-			. __( 'You can cancel any time before then in the app\'s Settings.', 'wb-listora' );
+			. __( 'You can cancel any time before then under Manage account in the app.', 'wb-listora' );
 	}
 
 	/**
