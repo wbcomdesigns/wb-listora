@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.
 * Fix      - When a limit is reached, the message says how long to wait, such as "You can try again in 42 minutes".
 * Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read is named in the result; it was dropped without a word.
+* Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =
 
