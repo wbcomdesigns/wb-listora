@@ -135,6 +135,17 @@ class Listing_Data {
 	}
 
 	/**
+	 * SQL that leaves out the reviews of members whose account is paused for deletion: their star ratings leave every
+	 * average until Cancel puts them back or the delete removes them.
+	 *
+	 * @return string Empty, or ` AND user_id NOT IN (ints)`.
+	 */
+	private static function without_paused_authors(): string {
+		$ids = \WBListora\Privacy\Account_Deletion::paused_ids();
+		return $ids ? ' AND user_id NOT IN (' . implode( ',', array_map( 'intval', $ids ) ) . ')' : '';
+	}
+
+	/**
 	 * The stored rating aggregate over approved reviews, as search_index keeps it.
 	 *
 	 * The indexer and recompute_rating_aggregate() both write this, so the
@@ -152,7 +163,7 @@ class Listing_Data {
 		$stats = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT AVG(overall_rating) as avg_r, COUNT(*) as cnt
-				FROM {$prefix}reviews WHERE listing_id = %d AND status = 'approved'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				FROM {$prefix}reviews WHERE listing_id = %d AND status = 'approved'" . self::without_paused_authors(), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name is the site table prefix plus a plugin constant; ids are ints.
 				$listing_id
 			),
 			ARRAY_A
@@ -297,7 +308,7 @@ class Listing_Data {
 				SUM(CASE WHEN overall_rating = 3 THEN 1 ELSE 0 END) as s3,
 				SUM(CASE WHEN overall_rating = 2 THEN 1 ELSE 0 END) as s2,
 				SUM(CASE WHEN overall_rating = 1 THEN 1 ELSE 0 END) as s1
-			FROM {$prefix}reviews WHERE listing_id = %d AND status = 'approved'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+			FROM {$prefix}reviews WHERE listing_id = %d AND status = 'approved'" . self::without_paused_authors(), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name is the site table prefix plus a plugin constant; ids are ints.
 				$listing_id
 			),
 			ARRAY_A
@@ -343,11 +354,11 @@ class Listing_Data {
 		 * Admin counts and moderation stay unfiltered: a moderator must see a
 		 * reported review to act on it.
 		 */
-		$hidden      = function_exists( 'wb_listora_hidden_review_authors' )
+		$hidden     = function_exists( 'wb_listora_hidden_review_authors' )
 			? wb_listora_hidden_review_authors()
 			: array();
-		$block_sql   = '';
-		$block_args  = array();
+		$block_sql  = '';
+		$block_args = array();
 
 		if ( $hidden ) {
 			$block_sql  = ' AND user_id NOT IN ( ' . implode( ', ', array_fill( 0, count( $hidden ), '%d' ) ) . ' )';

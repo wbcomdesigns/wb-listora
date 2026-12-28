@@ -45,6 +45,10 @@ The mobile app shows your logo without extra setup.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
+* New      - Delete my account waits 7 days: confirming from the email pauses the account and hides its listings, reviews and profile, and Cancel deletion in the app brings everything back.
+* Improve  - A member's own account deletion removes their listings, reviews with their star ratings, photos, saved listings, claims and reports, in small background steps, then the account. Payment records stay, detached from the account and without their name or email, and messages they sent stay with the listing owner, from a deleted account. The `wb_listora_account_deletion_listing_strategy` filter can return `trash` for the old behavior. A staff member's WordPress posts, pages and products go to the first administrator.
+* Improve  - Deleting a user in wp-admin or WP-CLI clears their Listora data in background steps instead of inside the delete request. A step that fails three times is noted in Tools > Scheduled Actions.
+* Improve  - Tools > Erase Personal Data keeps contact messages with the listing owner, from a deleted account, instead of deleting them.
 * New      - Featured Listings block: a Title field in the editor, in the theme's own heading style, and a switch to hide See all.
 * New      - AI tools can count the whole site with the `get-site-overview` ability: listings, reviews, claims and messages. Administrators only.
 * New      - A property for rent can say what its price is for: per night, week, month or year.
@@ -59,6 +63,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
+* Security - The rule that stops suspended and paused members posting also covers API addresses typed in capitals.
+* Security - Deleting an account from the app allows five password tries per 15 minutes, and asks for a fresh email confirmation when an earlier request was confirmed for another reason.
 * Fix      - Moving the map pin keeps the street address you typed or saved. It fills the box only when that is empty.
 * Fix      - Copy Monday to all days and Copy Monday to weekdays work in the wp-admin listing editor, as on the Add Listing form.
 * Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.

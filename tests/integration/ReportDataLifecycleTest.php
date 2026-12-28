@@ -45,7 +45,9 @@ class ReportDataLifecycleTest extends WP_UnitTestCase {
 			)
 		);
 
-		\WBListora\Privacy\Account_Manager::delete( $gone );
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( $gone );
+		\WBListora\Privacy\Account_Deletion::run_erase_job( $gone, get_current_blog_id() );
 
 		$this->assertFalse( get_userdata( $gone ) );
 		$this->assertSame( array( $kept ), array_column( get_option( '_listora_listing_reports_904' ), 'user_id' ) );

@@ -601,8 +601,8 @@ final class Plugin {
 		// \WBListora\Privacy\Privacy_Eraser (f7c) — we only hand core their callbacks here.
 		add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'register_privacy_exporters' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( $this, 'register_privacy_erasers' ) );
-		// Every account deletion clears what the erasers clear, not only the member's own (Account_Manager::delete()).
-		add_action( 'delete_user', array( \WBListora\Privacy\Account_Manager::class, 'erase_on_user_delete' ), 5 );
+		// "Delete my account" (pause, wait, delete in steps) and the paged erase every account deletion queues.
+		( new \WBListora\Privacy\Account_Deletion() )->init();
 
 		// A deactivated member's profile must stop being linkable. Free fires
 		// `wb_listora_member_profile_url` at every site that renders a member
@@ -688,7 +688,7 @@ final class Plugin {
 	 * @return string Empty string when the member is deactivated.
 	 */
 	public function hide_deactivated_member_profile_url( $url, $user_id ) {
-		if ( function_exists( 'wb_listora_is_account_deactivated' ) && wb_listora_is_account_deactivated( (int) $user_id ) ) {
+		if ( wb_listora_is_account_deactivated( (int) $user_id ) || \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id ) ) {
 			return '';
 		}
 

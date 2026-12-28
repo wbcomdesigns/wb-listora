@@ -664,7 +664,34 @@
         ],
         "handler": "Account_Controller::delete_account",
         "permission": "logged-in; self-only (reads get_current_user_id, never an id from the request)",
-        "purpose": "Irreversible account deletion (Apple 5.1.1(v)). Requires confirm=DELETE. Runs the erasure map, then wp_delete_user(). Listings trashed by default."
+        "purpose": "Older app versions: confirm=DELETE files the same core remove_personal_data request as POST /account/delete (email link is the consent). Nothing is deleted at once."
+      },
+      {
+        "route": "/listora/v1/account/delete",
+        "methods": [
+          "GET"
+        ],
+        "handler": "Account_Controller::get_deletion",
+        "permission": "logged-in; self-only; allow_paused",
+        "purpose": "Where the member's own deletion stands: none, pending, scheduled (paused until delete_after), deleting; can_cancel; plugin wording."
+      },
+      {
+        "route": "/listora/v1/account/delete",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Account_Controller::request_deletion",
+        "permission": "logged-in; self-only; password + confirm=DELETE; admins 403; allow_paused",
+        "purpose": "Account Deletion Standard: files the core request and emails the link. Confirming pauses the account for wb_listora_account_delete_wait (7 days); then Account_Deletion's AS job (wb_listora_erase_user) deletes the member's content in 100-row steps and the account."
+      },
+      {
+        "route": "/listora/v1/account/delete/cancel",
+        "methods": [
+          "POST"
+        ],
+        "handler": "Account_Controller::cancel_deletion",
+        "permission": "logged-in; self-only; allow_paused",
+        "purpose": "Cancel before deleting starts: unpause, restore listings and ratings, drop the job and the request. 409 when deleting or nothing to cancel."
       },
       {
         "route": "/listora/v1/me/deactivate",

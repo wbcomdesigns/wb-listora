@@ -83,10 +83,10 @@ Reads are never gated and `DELETE /me` always passes. A self-deactivated account
 - **Expect**: reads `200` (`{"favorites":[],"total":0,...}` and the stats object); owner routes each `403 listora_account_restricted`; the listing stays `publish`.
 - **Read-back**: `wp post get <id> --field=post_status` = `publish`.
 
-### 9. Erasure is always allowed
-- **Action**: as `QA-J1-strip-zero`: `DELETE /listora/v1/me {"confirm":"DELETE"}`; and for the suspended member (run last): `DELETE $B/me?confirm=DELETE`.
-- **Expect**: `200 {"deleted":true,"erasers_run":["wb-listora","wb-listora-pro"],...,"message":"Your account and personal data have been permanently deleted."}` and the user row is gone. Re-create the suspended user if you still need it for step 6.
-- **Read-back**: `wp user get <id>` fails.
+### 9. Asking to delete the account is always allowed
+- **Action**: as `QA-J1-strip-zero`: `DELETE /listora/v1/me {"confirm":"DELETE"}`; and for the suspended member: `POST $B/account/delete confirm=DELETE password=<pass>`.
+- **Expect**: `200 {"status":"pending","can_cancel":true,...}` for both: the request is filed and the confirmation email sent (the delete itself runs later, see `dashboard-account/delete-account.md`).
+- **Read-back**: `wp post list --post_type=user_request --post_status=request-pending` lists both emails.
 
 ### 10. Controls and unaffected users
 - **Action**: `wp user add-role QA-J1-strip-other subscriber`; `POST` then `DELETE /favorites/LID`; logged out `POST /favorites`; `user_can( <admin id>, 'edit_posts' )` and for a normal member `user_can( <member id>, 'read' )`.

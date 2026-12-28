@@ -2780,7 +2780,8 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	 * User IDs whose content should be hidden from the current viewer.
 	 *
 	 * Shared by both review read paths (Listing_Data::get_reviews() and the REST
-	 * list) so they cannot drift. Empty for guests and members with no blocks.
+	 * list) so they cannot drift: members the viewer blocked, and members whose
+	 * account is paused for deletion.
 	 *
 	 * @since 1.5.0
 	 *
@@ -2788,11 +2789,12 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	 * @return int[]
 	 */
 	function wb_listora_hidden_review_authors( $viewer = 0 ) {
-		if ( ! class_exists( '\WBListora\Core\Member_Blocks' ) ) {
-			return array();
-		}
+		$viewer = (int) ( $viewer ? $viewer : get_current_user_id() );
+		// Members paused for deletion are hidden from everyone but themselves and site admins.
+		$paused = \WBListora\Privacy\Account_Deletion::hidden_author_ids( $viewer );
+		$blocks = class_exists( '\WBListora\Core\Member_Blocks' ) ? \WBListora\Core\Member_Blocks::hidden_from( $viewer ) : array();
 
-		return \WBListora\Core\Member_Blocks::hidden_from( (int) $viewer );
+		return array_values( array_unique( array_map( 'intval', array_merge( $blocks, $paused ) ) ) );
 	}
 }
 

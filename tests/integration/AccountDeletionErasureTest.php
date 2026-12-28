@@ -2,12 +2,11 @@
 /**
  * Every account deletion clears what the personal-data eraser clears.
  *
- * The eraser covered reviews, favorites, claims and the erasure map, but only
- * the member's own deletion (Account_Manager::delete()) ran it. An admin or
- * WP-CLI deletion fired `deleted_user`, which purged member blocks only, so
- * the member's favorites, claims, reviews and billing details outlived the
+ * An admin or WP-CLI deletion once purged member blocks only, so the
+ * member's favorites, claims, reviews and billing details outlived the
  * account. A row is planted in every table the eraser covers; deleting the
- * user must leave none keyed to that member.
+ * user queues Account_Deletion's job, and once it has run no row is keyed to
+ * that member.
  *
  * @package WBListora\Tests\Integration
  * @group   listora
@@ -57,6 +56,9 @@ class AccountDeletionErasureTest extends WP_UnitTestCase {
 		}
 
 		wp_delete_user( $member );
+		for ( $i = 0; $i < 20 && false !== get_option( 'wb_listora_erase_' . $member ); $i++ ) {
+			\WBListora\Privacy\Account_Deletion::run_erase_job( $member, get_current_blog_id() );
+		}
 
 		foreach ( self::USER_TABLES as $name ) {
 			$this->assertSame( 0, $this->count_for( $name, $member ), "{$name} rows outlived the deleted account." );

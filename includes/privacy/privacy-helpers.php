@@ -125,8 +125,9 @@ if ( ! function_exists( 'wb_listora_get_erasure_map_defaults' ) ) {
 					'columns'    => array(
 						'billing_name'  => '',
 						'billing_email' => '',
+						'user_id'       => 0,
 					),
-					'reason'     => 'A financial record. Retention has a lawful basis under GDPR Art. 17(3)(b) (compliance with a legal obligation — tax/accounting record-keeping), so the row STAYS and the site owner keeps an intact money trail. Only the identity columns are stripped. user_id is deliberately KEPT: once wp_delete_user() has run it is an orphaned integer pointing at nobody, which is not personal data, and keeping it preserves the ability to group a former customer\'s payments for accounting/reconciliation.',
+					'reason'     => 'A financial record. Retention has a lawful basis under GDPR Art. 17(3)(b) (compliance with a legal obligation — tax/accounting record-keeping), so the row STAYS and the site owner keeps an intact money trail. The identity columns are stripped and the row is detached from the account (user_id 0), as WooCommerce does with orders of a deleted customer.',
 				),
 				'on_privacy_erasure'  => array(
 					'strategy'   => 'anonymize',

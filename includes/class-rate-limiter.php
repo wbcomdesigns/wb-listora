@@ -137,7 +137,7 @@ class Rate_Limiter {
 		),
 		'account_delete'      => array(
 			'user_max'    => 5,
-			'user_window' => HOUR_IN_SECONDS,
+			'user_window' => 15 * MINUTE_IN_SECONDS,
 			'ip_max'      => 10,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),

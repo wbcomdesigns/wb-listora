@@ -39,7 +39,7 @@ Per hour unless stated.
 | Sign in with an application password | - | 20 |
 | Resend or confirm an email verification, unsubscribe | 100 | 30 |
 | Deactivate your account | 10 | 20 |
-| Delete your account | 5 | 10 |
+| Delete your account (member: per 15 minutes, each password try counts) | 5 | 10 |
 
 The listing, review, claim, favourite and search limits apply to the REST API, so they also cover the mobile app and any integration that calls it.
 
