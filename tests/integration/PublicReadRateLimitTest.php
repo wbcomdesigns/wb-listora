@@ -68,4 +68,15 @@ class PublicReadRateLimitTest extends WP_UnitTestCase {
 		$response = \WBListora\Rate_Limiter::retry_after_header( rest_convert_error_to_response( $first ) );
 		$this->assertSame( (string) $wait, $response->get_headers()['Retry-After'] );
 	}
+
+	/** Rounded up: waiting what the message says is always enough. */
+	public function test_the_refusal_says_how_long_to_wait() {
+		$this->assertSame( array( '1 second', '42 minutes', '43 minutes', '1 hour', '2 hours' ), array_map( array( Rate_Limiter::class, 'wait_label' ), array( 1, 42 * 60, 42 * 60 + 1, 3600, 3601 ) ) );
+
+		add_filter( 'wb_listora_rate_limit_hit', fn() => 42 * MINUTE_IN_SECONDS );
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( 'Too many requests. You can try again in 42 minutes.', Rate_Limiter::check( 'submission' )->get_error_message() );
+		wp_set_current_user( 0 );
+		$this->assertSame( 'Too many requests from this network. You can try again in 42 minutes.', Rate_Limiter::check( 'submission' )->get_error_message() );
+	}
 }

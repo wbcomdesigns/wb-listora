@@ -462,6 +462,20 @@ class Rate_Limiter {
 	}
 
 	/**
+	 * A wait in words, such as "42 minutes". Rounded up, so waiting that long is always enough.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $wait Seconds until the window resets.
+	 * @return string
+	 */
+	public static function wait_label( int $wait ): string {
+		$unit = $wait > HOUR_IN_SECONDS ? HOUR_IN_SECONDS : ( $wait > MINUTE_IN_SECONDS ? MINUTE_IN_SECONDS : 1 );
+		$now  = time();
+		return human_time_diff( $now, $now + (int) ceil( $wait / $unit ) * $unit );
+	}
+
+	/**
 	 * Build the standard WP_Error returned when a limit is hit.
 	 *
 	 * @param string $action Action key.
@@ -471,12 +485,14 @@ class Rate_Limiter {
 	 */
 	private static function error( $action, $scope, $wait ) {
 		$message = ( 'user' === $scope )
-			? __( 'Too many requests. Please wait a moment before trying again.', 'wb-listora' )
-			: __( 'Too many requests from this network. Please try again later.', 'wb-listora' );
+			/* translators: %s: a length of time, such as "42 minutes". */
+			? __( 'Too many requests. You can try again in %s.', 'wb-listora' )
+			/* translators: %s: a length of time, such as "42 minutes". */
+			: __( 'Too many requests from this network. You can try again in %s.', 'wb-listora' );
 
 		return new \WP_Error(
 			'listora_rate_limit',
-			$message,
+			sprintf( $message, self::wait_label( $wait ) ),
 			array(
 				'status'      => 429,
 				'action'      => $action,
