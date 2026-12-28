@@ -100,6 +100,35 @@ class AbilitiesTableTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $allowed );
 	}
 
+	public function test_the_site_overview_counts_the_whole_site() {
+		global $wpdb;
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$before = $this->run_it( 'get-site-overview' );
+		$keys   = array( 'listings', 'listings_pending', 'listings_expired', 'listings_draft', 'reviews', 'reviews_pending', 'claims_pending', 'leads' );
+		$this->assertSame( $keys, array_keys( $before ) );
+		$this->assertSame( $keys, array_keys( wp_get_ability( 'listora/get-site-overview' )->get_output_schema()['properties'] ) );
+
+		$ids    = array();
+		$member = self::factory()->user->create();
+		foreach ( array( 'publish', 'publish', 'pending', 'listora_expired', 'draft' ) as $status ) {
+			$ids[] = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => $status, 'post_author' => $member ) );
+		}
+		foreach ( array( 'approved', 'pending', 'rejected' ) as $i => $status ) {
+			$wpdb->insert( $wpdb->prefix . 'listora_reviews', array( 'listing_id' => $ids[ $i ], 'user_id' => $member, 'overall_rating' => 4, 'title' => 't', 'content' => 'c', 'status' => $status ) );
+			$wpdb->insert( $wpdb->prefix . 'listora_claims', array( 'listing_id' => $ids[ $i ], 'user_id' => $member, 'status' => $status ) );
+		}
+		\WBListora\Core\Leads::record( $ids[0], array( 'name' => 'Ria', 'email' => 'ria@example.test', 'message' => 'Hello' ) );
+
+		$added = array();
+		foreach ( $this->run_it( 'get-site-overview' ) as $key => $total ) {
+			$added[ $key ] = $total - $before[ $key ];
+		}
+		$this->assertSame( array_combine( $keys, array( 2, 1, 1, 1, 1, 1, 1, 1 ) ), $added );
+
+		wp_set_current_user( $member );
+		$this->assertSame( 403, rest_do_request( '/listora/v1/manage/overview' )->get_status() );
+	}
+
 	public function test_the_profile_keeps_the_social_links_it_is_sent() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$links = array( 'facebook' => 'https://facebook.com/a' );

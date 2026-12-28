@@ -46,6 +46,7 @@ The mobile app shows your logo without extra setup.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
 * New      - Featured Listings block: a Title field in the editor, in the theme's own heading style, and a switch to hide See all.
+* New      - AI tools can count the whole site with the `get-site-overview` ability: listings, reviews, claims and messages. Administrators only.
 * New      - A property for rent can say what its price is for: per night, week, month or year.
 * Improve  - A hotel's price on a listing card says "per night".
 * Improve  - Each listing in the sample packs has services that suit it.

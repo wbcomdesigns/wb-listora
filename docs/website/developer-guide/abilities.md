@@ -30,6 +30,7 @@ Since 2.3.0 these abilities cover the setup of a site. Each has a REST route for
 | Ability | Route | What it does |
 |---|---|---|
 | `describe` | `GET /manage/describe` | What the plugin is, what visitors can do with it, its settings sections and its demo content. |
+| `get-site-overview` | `GET /manage/overview` | How many listings, reviews, claims and messages the whole site has. See below. |
 | `get-setup-state` | `GET /manage/setup` | Which setup steps are done, and where to do the rest. |
 | `run-setup` | `POST /manage/setup` | Adds missing pages, role permissions and standard settings. Keeps what the owner chose or deleted. |
 | `get-settings` | `GET /manage/settings` | Every setting: what it does, its value and what it can be. |
@@ -39,6 +40,21 @@ Since 2.3.0 these abilities cover the setup of a site. Each has a REST route for
 | `remove-demo` | `DELETE /manage/demo` | Removes the demo content. Needs `confirm: true`. |
 
 `run-setup`, `update-settings` and `seed-demo` take `dry_run: true`, which changes nothing and shows what would change.
+
+### Count what the site has
+
+Since 2.3.1 `get-site-overview` takes no input and answers with whole numbers, the same ones the admin screens show. Demo content is counted too.
+
+| Key | What it counts |
+|---|---|
+| `listings` | Published listings |
+| `listings_pending`, `listings_expired`, `listings_draft` | Listings waiting for review, expired, or not finished |
+| `reviews`, `reviews_pending` | Approved reviews, and reviews waiting for a decision |
+| `claims_pending` | Claims waiting for a decision |
+| `leads` | Messages sent through contact forms |
+| `needs_open`, `needs_pending` | Pro, while posted needs are on: open needs, and needs waiting for review |
+
+An add-on can add its own number with the `wb_listora_site_overview` filter.
 
 ### Change settings
 

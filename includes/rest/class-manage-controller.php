@@ -11,7 +11,9 @@
 namespace WBListora\REST;
 
 use WBListora\Admin\Admin;
+use WBListora\Core\Claims_Model;
 use WBListora\Core\Demo_Content;
+use WBListora\Core\Reviews_Model;
 use WBListora\Core\Settings_Registry;
 use WBListora\Core\Setup;
 use WP_REST_Request;
@@ -105,6 +107,15 @@ class Manage_Controller {
 			array(
 				'methods'             => WP_REST_Server::READABLE,
 				'callback'            => array( $this, 'describe' ),
+				'permission_callback' => array( $this, 'permission' ),
+			)
+		);
+		register_rest_route(
+			WB_LISTORA_REST_NAMESPACE,
+			'/manage/overview',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'overview' ),
 				'permission_callback' => array( $this, 'permission' ),
 			)
 		);
@@ -331,6 +342,36 @@ class Manage_Controller {
 		 * @param array<string, mixed> $about The answer of manage/describe.
 		 */
 		return new WP_REST_Response( (array) apply_filters( 'wb_listora_describe', $about ) );
+	}
+
+	/**
+	 * How much the site has: the totals the admin screens show, demo content included.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function overview(): WP_REST_Response {
+		$listings = wp_count_posts( 'listora_listing' );
+		$reviews  = Reviews_Model::status_counts();
+		$totals   = array(
+			'listings'         => (int) ( $listings->publish ?? 0 ),
+			'listings_pending' => (int) ( $listings->pending ?? 0 ),
+			'listings_expired' => (int) ( $listings->listora_expired ?? 0 ),
+			'listings_draft'   => (int) ( $listings->draft ?? 0 ),
+			'reviews'          => $reviews['approved'],
+			'reviews_pending'  => $reviews['pending'],
+			'claims_pending'   => Claims_Model::status_counts()['pending'],
+			'leads'            => wb_listora_count_leads_since( '' ),
+		);
+		/**
+		 * Filter the site totals. An add-on adds its own as name => whole number.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param array<string, int> $totals The answer of manage/overview.
+		 */
+		return new WP_REST_Response( array_map( 'intval', (array) apply_filters( 'wb_listora_site_overview', $totals ) ) );
 	}
 
 	/**
