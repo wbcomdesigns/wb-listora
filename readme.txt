@@ -63,7 +63,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - The Getting Started progress bar fills to the percentage beside it.
 * Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.
 * Fix      - When a limit is reached, the message says how long to wait, such as "You can try again in 42 minutes".
-* Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read is named in the result; it was dropped without a word.
+* Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read, or a price such as 1.250 that can mean two things, is named in the result.
 * Fix      - Credits: the same listing sent twice at the same moment is charged once, and a cancelled or refunded hold gives its credits back once.
 * Fix      - Credits: a coupon works until the end of its last day in the site's timezone, and receipts show the date in the site's timezone. PayPal checkout does not ask for a shipping address.
 * Fix      - A searched map area stays when a visitor picks a type or category, sorts, changes page, reloads or goes back. A new location, Near Me or Clear All Filters replaces it.

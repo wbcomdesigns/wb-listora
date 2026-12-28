@@ -375,7 +375,10 @@ function wb_listora_import_unread( array &$fields, string $type_slug = '', strin
 		$clean = call_user_func( $field->get_sanitize_callback(), $value );
 		$lost  = $blank( $clean );
 		$part  = false;
-		if ( 'business_hours' === $field->get_type() ) {
+		if ( 'price' === $field->get_type() ) {
+			// "1.250" may be a thousand or one and a quarter, so a file's plain number is not guessed either.
+			$lost = $lost || ( is_string( $value ) && preg_match( '/^[1-9]\d{0,2}\.\d{3}$/', trim( $value ) ) );
+		} elseif ( 'business_hours' === $field->get_type() ) {
 			$lost = ! wb_listora_normalize_hours( $clean );
 		} elseif ( 'file' === $field->get_type() ) {
 			$lost = ! $clean;

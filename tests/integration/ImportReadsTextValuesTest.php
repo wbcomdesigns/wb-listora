@@ -87,6 +87,16 @@ class ImportReadsTextValuesTest extends WP_UnitTestCase {
 		$this->assertSame( array(), $links( 'https://facebook.example.test@evil.test/ @bridge' ) );
 	}
 
+	public function test_a_plain_price_that_can_mean_two_things_is_named() {
+		$types = \WBListora\Core\Listing_Type_Registry::instance();
+		$types->install_default( 'classified' );
+		foreach ( array( '1.250' => true, '1.250 EUR' => true, '0.250' => false, '1.25' => false, '1250' => false, '12.500,00' => false ) as $text => $named ) {
+			$row = array( 'meta_price' => (string) $text );
+			$this->assertSame( $named, (bool) wb_listora_import_unread( $row, 'classified', 'meta_' ), (string) $text );
+			$this->assertSame( ! $named, isset( $row['meta_price'] ), (string) $text );
+		}
+	}
+
 	private function file( string $text ): string {
 		$file = wp_tempnam( 'import' );
 		file_put_contents( $file, $text );

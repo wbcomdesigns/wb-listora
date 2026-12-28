@@ -83,7 +83,7 @@ These apply to CSV, JSON and GeoJSON files, and to Pro's Visual Import.
 | Field | What you can write |
 |---|---|
 | Business Hours | English text such as `Daily 8am to 6pm`, `Mon-Fri 9:00-17:00, Sat 10am-2pm, Sun closed` or `24/7`, or the format the CSV export writes |
-| Price | `20`, `$20`, `1,250.50 EUR` |
+| Price | `20`, `$20`, `1,250.50 EUR`. Not `1.250`: it can mean two prices, so write `1250` or `1.25` |
 | Social Links | One or more addresses with a comma or space between them, or the format the CSV export writes |
 
 Nothing is guessed. A value that cannot be read, or that can mean two things (such as `9-5` without am or pm), is left out, and the result names the row and the field so you can fill it in by hand. An empty cell is not reported.
