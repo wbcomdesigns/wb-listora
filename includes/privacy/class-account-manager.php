@@ -169,9 +169,11 @@ class Account_Manager {
 	 * @param string[] $post_types Post types to sweep. Default: listings.
 	 * @param int      $limit      Listings this call (a page of the delete job's pause); 0 = all.
 	 * @param string[] $statuses   Statuses to sweep instead of the deactivation filter's.
+	 * @param callable $keep_going Asked before each listing; false stops the sweep (the pause was cancelled meanwhile).
+	 * @param int      $tried      Set to the listings it tried, so a caller tells "none left" from "none would move".
 	 * @return int Number of listings transitioned.
 	 */
-	public static function hide_listings( $user_id, array $post_types = array( 'listora_listing' ), int $limit = 0, array $statuses = array() ) {
+	public static function hide_listings( $user_id, array $post_types = array( 'listora_listing' ), int $limit = 0, array $statuses = array(), ?callable $keep_going = null, int &$tried = 0 ) {
 		/**
 		 * Filters which listing statuses account deactivation takes offline.
 		 *
@@ -191,6 +193,10 @@ class Account_Manager {
 		$hidden      = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
+			if ( $keep_going && ! $keep_going() ) {
+				break;
+			}
+			++$tried;
 			$post = get_post( $listing_id );
 			if ( ! $post ) {
 				continue;
@@ -222,6 +228,18 @@ class Account_Manager {
 	}
 
 	/**
+	 * The status a listing had before deactivation or the deletion pause took it offline, or '' when it carries no
+	 * marker. Only a status the plugin recognises, so a corrupted or hand-edited value never injects a post_status.
+	 *
+	 * @param int $listing_id Listing.
+	 * @return string
+	 */
+	public static function prior_status( int $listing_id ): string {
+		$prior = get_post_meta( $listing_id, self::LISTING_PRIOR_STATUS_META, true );
+		return is_string( $prior ) && '' !== $prior && array_key_exists( $prior, \WBListora\Workflow\Status_Manager::get_statuses() ) ? $prior : '';
+	}
+
+	/**
 	 * Put the member's listings back exactly as they were.
 	 *
 	 * Driven by the recorded prior-status meta, NOT by a blanket transition to
@@ -236,18 +254,10 @@ class Account_Manager {
 		$restored    = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
-			$prior = get_post_meta( $listing_id, self::LISTING_PRIOR_STATUS_META, true );
-
 			// No marker → the member deactivated this listing themselves before
 			// closing their account. Their choice stands; leave it alone.
-			if ( ! $prior || ! is_string( $prior ) ) {
-				continue;
-			}
-
-			// Only restore into a status the plugin actually recognises, so a
-			// corrupted / hand-edited meta value can never inject an arbitrary
-			// post_status.
-			if ( ! array_key_exists( $prior, \WBListora\Workflow\Status_Manager::get_statuses() ) ) {
+			$prior = self::prior_status( $listing_id );
+			if ( '' === $prior ) {
 				delete_post_meta( $listing_id, self::LISTING_PRIOR_STATUS_META );
 				continue;
 			}

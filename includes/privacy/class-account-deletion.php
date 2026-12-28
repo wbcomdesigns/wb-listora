@@ -338,12 +338,14 @@ class Account_Deletion {
 	 * @return void
 	 */
 	private static function unpause( int $user_id ): void {
-		delete_user_option( $user_id, self::PAUSE_OPTION );
-		self::$paused_memo = null;
-		// A member who had also deactivated their account keeps that: reactivating restores the listings.
+		// Listings first, while still paused: a hide page running now stops at its next listing once the pause goes,
+		// and none it hid before stays offline. A member who had also deactivated their account keeps that:
+		// reactivating restores the listings.
 		if ( ! wb_listora_is_account_deactivated( $user_id ) ) {
 			Account_Manager::restore_listings( $user_id, self::content_post_types() );
 		}
+		delete_user_option( $user_id, self::PAUSE_OPTION );
+		self::$paused_memo = null;
 		self::recompute_reviewed( $user_id );
 	}
 
@@ -785,7 +787,16 @@ class Account_Deletion {
 
 		if ( $waiting ) {
 			// The pause, a page per run: hide the listings, then drop the member's reviews from every rating.
-			$hidden = Account_Manager::hide_listings( $user_id, self::content_post_types(), $batch, self::PAUSE_STATUSES );
+			// The pause is read fresh before each listing, so a Cancel in another request stops this page at once.
+			$still  = static function () use ( $user_id ): bool {
+				wp_cache_delete( $user_id, 'user_meta' );
+				return self::is_paused( $user_id );
+			};
+			$tried  = 0;
+			$hidden = Account_Manager::hide_listings( $user_id, self::content_post_types(), $batch, self::PAUSE_STATUSES, $still, $tried );
+			if ( 0 === $hidden && $tried > 0 ) {
+				return; // A page that would not go offline is a failed step, not the end: its retry runs it again.
+			}
 			self::cancel_job( $user_id );
 			$state['tries'] = 0;
 			if ( 0 === $hidden ) {
@@ -798,6 +809,9 @@ class Account_Deletion {
 		}
 
 		$work = self::erase_pass( $user_id, (int) $state['page'], (bool) $state['delete'], $batch, (string) ( $state['email'] ?? '' ) );
+		if ( $work < 0 ) {
+			return; // A page that changed nothing failed: its retry runs it again, then the job stops and logs.
+		}
 		if ( 0 === $work && $request_id && ! self::finish_self_delete( $request_id, $user_id ) ) {
 			return; // The retry queued above runs it again; the job and the pause stay.
 		}
@@ -849,10 +863,13 @@ class Account_Deletion {
 		// Messages the member sent, signed in or not, stay in the owner's inbox, from "Deleted account".
 		$work += \WBListora\Core\Leads::anonymize_sender( $uid, $batch, $email );
 
+		$stuck = false;
 		if ( $deleting ) {
 			$posts = self::remove_posts( $uid, max( 1, (int) ceil( $batch / 10 ) ) );
 			// Once the posts are gone, the uploads none of them holds any more.
-			$work += $posts ? $posts : self::remove_media( $uid, $batch );
+			$files = 0 === $posts ? self::remove_media( $uid, $batch ) : 0;
+			$stuck = $posts < 0 || $files < 0;
+			$work += max( 0, $posts ) + max( 0, $files );
 		}
 
 		/**
@@ -866,7 +883,8 @@ class Account_Deletion {
 		 * @param int  $page     1-based slice number.
 		 * @param bool $deleting The member's own deletion.
 		 */
-		return (int) apply_filters( 'wb_listora_erase_user_pass', $work, $uid, $batch, $page, $deleting );
+		$work = (int) apply_filters( 'wb_listora_erase_user_pass', $work, $uid, $batch, $page, $deleting );
+		return $stuck ? -1 : $work;
 	}
 
 	/**
@@ -875,7 +893,7 @@ class Account_Deletion {
 	 *
 	 * @param int $uid   The member.
 	 * @param int $limit Posts this page; each takes its reviews and media with it (Listing_Data_Eraser).
-	 * @return int Posts handled.
+	 * @return int Posts handled; -1 when a page was found and none of it could be handled.
 	 */
 	private static function remove_posts( int $uid, int $limit ): int {
 		/**
@@ -910,10 +928,13 @@ class Account_Deletion {
 		}
 
 		$done = 0;
-		foreach ( self::authored_post_ids( $uid, $limit, 'trash' === $strategy ) as $post_id ) {
+		$ids  = self::authored_post_ids( $uid, $limit, 'trash' === $strategy );
+		foreach ( $ids as $post_id ) {
 			if ( 'reassign' === $strategy ) {
-				// A listing the pause hid goes to its new owner as it was before the pause.
-				$prior = (string) get_post_meta( $post_id, Account_Manager::LISTING_PRIOR_STATUS_META, true );
+				// A listing the pause hid goes to its new owner as it was before the pause; one the member switched
+				// off themselves (no marker) as a draft, never left deactivated under someone else.
+				$prior = Account_Manager::prior_status( $post_id );
+				$prior = '' !== $prior ? $prior : 'draft';
 				$ok    = ! is_wp_error(
 					wp_update_post(
 						array_filter(
@@ -934,7 +955,7 @@ class Account_Deletion {
 			}
 			$done += $ok ? 1 : 0;
 		}
-		return $done;
+		return $ids && ! $done ? -1 : $done;
 	}
 
 	/**
@@ -944,7 +965,7 @@ class Account_Deletion {
 	 *
 	 * @param int $uid   The member.
 	 * @param int $limit Files this page.
-	 * @return int Files handled.
+	 * @return int Files handled; -1 when a page was found and none of it could be handled.
 	 */
 	private static function remove_media( int $uid, int $limit ): int {
 		global $wpdb;
@@ -968,7 +989,7 @@ class Account_Deletion {
 			}
 			$done += $ok ? 1 : 0;
 		}
-		return $done;
+		return $ids && ! $done ? -1 : $done;
 	}
 
 	/**
@@ -994,7 +1015,11 @@ class Account_Deletion {
 		/** This filter is documented in run_erase_step(). */
 		$batch = max( 1, (int) apply_filters( 'wb_listora_account_delete_batch', 100 ) );
 		for ( $page = 1; $page <= self::MAX_PAGES; $page++ ) {
-			if ( 0 === self::erase_pass( $user_id, $page, $deleting, $batch, $email ) ) {
+			$work = self::erase_pass( $user_id, $page, $deleting, $batch, $email );
+			if ( $work < 0 ) {
+				self::log_unfinished( $user_id, sprintf( 'page %d changed nothing', $page ) );
+			}
+			if ( $work <= 0 ) {
 				break;
 			}
 		}

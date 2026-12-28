@@ -1220,6 +1220,13 @@ class Notifications {
 			return false;
 		}
 
+		// A member paused for deletion gets nothing (email or push) until Cancel; the deletion's own emails go direct.
+		if ( $user_id > 0 && \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id ) ) {
+			/** This hook is documented above. */
+			do_action( 'wb_listora_notification_skipped', $event_key, 'paused', $context );
+			return false;
+		}
+
 		// Per-user toggle (only for user-targeted events).
 		if ( $user_id > 0 ) {
 			$user_pref = get_user_meta( $user_id, '_listora_notify_' . $event_key, true );
