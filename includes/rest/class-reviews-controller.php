@@ -708,7 +708,7 @@ class Reviews_Controller extends WP_REST_Controller {
 			}
 		}
 
-		$data = array( 'updated_at' => current_time( 'mysql', true ) );
+		$data = array();
 
 		if ( $changed['overall_rating'] ) {
 			$data['overall_rating'] = (int) $request->get_param( 'overall_rating' );
@@ -742,8 +742,11 @@ class Reviews_Controller extends WP_REST_Controller {
 					array( 'status' => 403 )
 				);
 			}
-			$data['status'] = sanitize_key( $request->get_param( 'status' ) );
-			$status_changed = true;
+			$status = sanitize_key( $request->get_param( 'status' ) );
+			if ( $status !== ( $stored['status'] ?? '' ) ) {
+				$data['status'] = $status;
+				$status_changed = true;
+			}
 		} elseif ( in_array( true, $changed, true ) && ! current_user_can( 'moderate_listora_reviews' ) ) {
 			/*
 			 * A non-moderator's content/rating edit sends an approved review
@@ -760,8 +763,9 @@ class Reviews_Controller extends WP_REST_Controller {
 			}
 		}
 
+		// updated_at is the date of the owner's notice, so a save without a change must leave it.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		if ( false === $wpdb->update( "{$prefix}reviews", $data, array( 'id' => $review_id ) ) ) {
+		if ( $data && false === $wpdb->update( "{$prefix}reviews", $data + array( 'updated_at' => current_time( 'mysql', true ) ), array( 'id' => $review_id ) ) ) {
 			return new WP_Error( 'listora_review_failed', __( 'Your changes could not be saved. Please try again.', 'wb-listora' ), array( 'status' => 500 ) );
 		}
 

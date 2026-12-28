@@ -122,6 +122,21 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		$this->assertSame( 1, $this->feed( $this->owner )['unread_count'] );
 	}
 
+	public function test_saving_a_review_without_changes_is_no_news() {
+		global $wpdb;
+		$this->listing( array( 'post_author' => $this->admin ) );
+		$review = $this->review( $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) ), $this->guest, array( 'updated_at' => gmdate( 'Y-m-d H:i:s', time() - 120 ) ) );
+		$this->read_a_minute_ago( $this->owner );
+		$same = $wpdb->get_row( "SELECT overall_rating, title, content, status FROM {$wpdb->prefix}listora_reviews WHERE id = $review", ARRAY_A );
+		$told = 0;
+		add_action( 'wb_listora_review_status_changed', static function () use ( &$told ) { $told++; } );
+		$this->assertSame( 200, $this->call( $this->guest, 'PUT', "/reviews/$review", array_diff_key( $same, array( 'status' => 1 ) ) )->get_status() );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", $same )->get_status() );
+		$this->assertSame( array( 0, 0 ), array( $this->feed( $this->owner )['unread_count'], $told ) );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", array( 'overall_rating' => 2 ) )->get_status() );
+		$this->assertSame( 1, $this->feed( $this->owner )['unread_count'] );
+	}
+
 	public function test_a_blocked_reviewer_is_not_in_the_feed_and_sends_no_email() {
 		$listing = $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) );
 		$review  = $this->review( $listing, $this->guest );

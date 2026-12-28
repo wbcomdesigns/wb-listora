@@ -64,6 +64,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - A review title or display name that is too long, and an empty review title, are refused with the reason. A long one was reported as saved and then lost.
 * Fix      - A review and the owner's reply hold up to 5,000 characters and a member's bio up to 2,000, so one text cannot fill a page.
 * Fix      - An empty owner reply is refused. It erased the reply that was there.
+* Fix      - Saving a review without changing it no longer tells the listing owner about it again.
 * Fix      - A review counts as new from the moment it is approved, so an owner who looked at the notifications while it waited still sees it.
 * Fix      - A listing owner gets no notification or email about reviews from a member they blocked.
 * Fix      - Deleting an account or erasing personal data removes reviews that still wait for approval. They stayed in the queue as blank reviews.
