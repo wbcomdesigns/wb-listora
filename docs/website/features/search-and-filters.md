@@ -31,6 +31,8 @@ WB Listora's search system lets visitors find listings by keyword, type, categor
 
 **Location search:** Type an address into the location field, or click **Near Me** to use your device's GPS. Results are filtered by distance from that point.
 
+**Search this area:** Move the map and click **Search this area** to see only the listings in view. The area stays while visitors pick a type or category, sort or change page. A new location, **Near Me** or **Clear All Filters** replaces it.
+
 **Type chips:** The row of chips under the search bar is the type picker. Click **All** or a type (Restaurant, Hotel, and so on) to show only that type. When there are more chips than fit, the row scrolls and arrows appear at its ends. Only types that have published listings get a chip, and a type set to **Draft** is never shown.
 
 **Advanced filters:** Click the filters button to expand the panel. Available filters depend on your listing types:

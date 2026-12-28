@@ -613,6 +613,15 @@
 	margin-block-end: var(--listora-space-2);
 }
 
+.listora-search__filter-more-less,
+.listora-search__filter-more[open] .listora-search__filter-more-show {
+	display: none;
+}
+
+.listora-search__filter-more[open] .listora-search__filter-more-less {
+	display: inline;
+}
+
 .listora-search__filter-more > .listora-search__filter-checkbox {
 	margin-inline-end: var(--listora-space-2);
 	margin-block-end: var(--listora-space-2);

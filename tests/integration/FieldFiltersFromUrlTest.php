@@ -168,6 +168,18 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<option value="offered"\s+selected/', $html );
 	}
 
+	public function test_the_map_area_in_the_address_reaches_the_script() {
+		$area = array( 'ne_lat' => 51.6, 'ne_lng' => 0.1, 'sw_lat' => 51.4, 'sw_lng' => -0.3 );
+
+		$_GET = array( 'listora_bounds' => array_map( 'strval', $area ) );
+		( new \WBListora\Assets() )->enqueue_frontend();
+		$this->assertSame( $area, wp_interactivity_state( 'listora/directory' )['mapBounds'] ?? null );
+
+		$_GET = array();
+		( new \WBListora\Assets() )->enqueue_frontend();
+		$this->assertNull( wp_interactivity_state( 'listora/directory' )['mapBounds'] );
+	}
+
 	public function test_the_fields_route_names_each_filters_search_param() {
 		do_action( 'rest_api_init' );
 		$response = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/listing-types/' . self::TYPE . '/fields' ) );

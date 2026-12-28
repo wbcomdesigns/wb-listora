@@ -172,10 +172,13 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 					?>
 					<details class="listora-search__filter-more"<?php echo array_intersect( wp_list_pluck( $listora_chunk, 'slug' ), array_keys( (array) $url_features ) ) ? ' open' : ''; ?>>
 						<summary>
-							<?php
-							/* translators: %s: number of features in the full list. */
-							echo esc_html( sprintf( __( 'Show all features (%s)', 'wb-listora' ), number_format_i18n( count( $filter_features ) ) ) );
-							?>
+							<span class="listora-search__filter-more-show">
+								<?php
+								/* translators: %s: number of features in the full list. */
+								echo esc_html( sprintf( __( 'Show all features (%s)', 'wb-listora' ), number_format_i18n( count( $filter_features ) ) ) );
+								?>
+							</span>
+							<span class="listora-search__filter-more-less"><?php esc_html_e( 'Show fewer', 'wb-listora' ); ?></span>
 						</summary>
 					<?php
 				endif;

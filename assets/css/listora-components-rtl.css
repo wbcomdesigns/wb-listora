@@ -2235,14 +2235,13 @@ body.listora-modal-open {
  * Component controls — icon buttons, nav, pagination
  * ============================================================ */
 
-/* Plugin icon-buttons (favorite, quick-view, near-me, gallery nav, etc.):
+/* Plugin icon-buttons (favorite, quick-view, gallery nav, etc.):
    subtle elevated circular controls — never the theme's solid-primary skin.
    Mobile UX audit 2026-05-25: enforce 40px tap-target floor here with
    doubled-class specificity so theme card-grid resets can't shrink these
    below the touch threshold. */
 .listora-card .listora-favorite-btn.listora-favorite-btn,
-.listora-card .listora-quick-view-btn.listora-quick-view-btn,
-.listora-search__near-me.listora-search__near-me {
+.listora-card .listora-quick-view-btn.listora-quick-view-btn {
 	background: var(--listora-bg-elevated, #fff);
 	color: var(--listora-fg-muted, #555);
 	border: 1px solid var(--listora-border-subtle, rgba(0, 0, 0, 0.1));
@@ -2259,9 +2258,8 @@ body.listora-modal-open {
 	border-color: var(--listora-border, var(--listora-border-default));
 }
 
-/* Only the heart stays round; labelled and field controls take the theme's button corner. */
-.listora-card .listora-quick-view-btn.listora-quick-view-btn,
-.listora-search__near-me.listora-search__near-me {
+/* Only the heart stays round; labelled controls take the theme's button corner. */
+.listora-card .listora-quick-view-btn.listora-quick-view-btn {
 	border-radius: var(--listora-button-radius, 6px);
 }
 

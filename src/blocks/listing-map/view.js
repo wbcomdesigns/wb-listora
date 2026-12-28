@@ -32,21 +32,16 @@ const { state, actions } = store( 'listora/directory', {
 		 * Search listings within the current map viewport.
 		 */
 		searchMapArea() {
-			if ( ! map ) return;
+			const btn = getElement().ref;
+			const mapEl = btn.closest( '.listora-map-wrapper' ).querySelector( '.listora-map' );
+			// An engine other than Leaflet leaves its own reader on the element.
+			const area = map ? leafletBounds() : mapEl.listoraBounds?.();
+			if ( ! area ) return;
 
-			const bounds = map.getBounds();
-			state.mapBounds = {
-				ne_lat: bounds.getNorthEast().lat,
-				ne_lng: bounds.getNorthEast().lng,
-				sw_lat: bounds.getSouthWest().lat,
-				sw_lng: bounds.getSouthWest().lng,
-			};
+			state.mapBounds = area;
 			state.currentPage = 1;
 			actions.searchImmediate();
-
-			// Hide the "Search this area" button.
-			const btn = document.querySelector( '.listora-map__search-area-btn' );
-			if ( btn ) btn.style.display = 'none';
+			btn.style.display = 'none';
 		},
 	},
 
@@ -106,8 +101,8 @@ const { state, actions } = store( 'listora/directory', {
 			// Add initial markers.
 			if ( config.markers && config.markers.length > 0 ) {
 				addMarkers( config.markers );
-				fitMarkersInView( config.markers );
 			}
+			fitMarkersInView( config.markers );
 
 			// Search on drag (viewport search).
 			if ( config.searchOnDrag ) {
@@ -149,6 +144,24 @@ const { state, actions } = store( 'listora/directory', {
 	},
 } );
 
+// How a map engine outside this module (Pro's Google, Kakao, Naver, AMap) reads and writes this state.
+window.listoraMapState = state;
+
+/**
+ * The part of the world the Leaflet map shows, in the shape the search takes.
+ *
+ * @return {{ne_lat: number, ne_lng: number, sw_lat: number, sw_lng: number}} Corners.
+ */
+function leafletBounds() {
+	const bounds = map.getBounds();
+	return {
+		ne_lat: bounds.getNorthEast().lat,
+		ne_lng: bounds.getNorthEast().lng,
+		sw_lat: bounds.getSouthWest().lat,
+		sw_lng: bounds.getSouthWest().lng,
+	};
+}
+
 /**
  * "Start with the map closed": put each Show map button on an existing row and open its map.
  */
@@ -171,9 +184,7 @@ document.querySelectorAll( '.listora-map-toggle' ).forEach( ( button ) => {
 		if ( open && map ) {
 			// Leaflet measured a hidden box; measure again and refit.
 			map.invalidateSize();
-			if ( state.markers?.length ) {
-				fitMarkersInView( state.markers );
-			}
+			fitMarkersInView( state.markers );
 		} else if ( open ) {
 			window.dispatchEvent( new Event( 'resize' ) );
 		}
@@ -345,6 +356,13 @@ function fitMarkersInView( markers ) {
 
 	// The fit is not the visitor moving the map: its moves must not surface "Search this area".
 	ignoreMovesUntil = Date.now() + 1500;
+
+	// The visitor chose this area: keep it on screen, whatever is in it.
+	const area = state.mapBounds;
+	if ( area ) {
+		map.fitBounds( [ [ area.sw_lat, area.sw_lng ], [ area.ne_lat, area.ne_lng ] ] );
+		return;
+	}
 
 	const list = Array.isArray( markers ) ? markers.filter( ( m ) => m && isFinite( m.lat ) && isFinite( m.lng ) ) : [];
 

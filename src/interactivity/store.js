@@ -551,8 +551,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		// pagination chip in the toolbar (and "next page" would compute
 		// 1+1=2 instead of 3+1=4).
 
-		// ─── Geo ───
-		mapBounds: null,
+		// mapBounds is server-injected too, from the address.
 
 		// ─── Results ───
 		// totalResults, totalPages, pageFrom, pageTo are injected by the
@@ -645,6 +644,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				!! state.dateFrom ||
 				!! state.dateTo ||
 				state.hasUserLocation ||
+				!! state.mapBounds ||
 				!! state.featuredOnly ||
 				Object.keys( state.filters ).length > 0
 			);
@@ -673,6 +673,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			// of the three keys is set (preset, from-only, to-only, both).
 			if ( state.dateFilter || state.dateFrom || state.dateTo ) count++;
 			if ( state.hasUserLocation ) count++;
+			if ( state.mapBounds ) count++;
 			if ( state.featuredOnly ) count++;
 			for ( const key in state.filters ) {
 				// The dropdowns also write their selected* key, counted above (type never counts).
@@ -971,9 +972,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Carry the map viewport ("Search this area") through the navigation
 			// so the server re-renders both the grid AND the map markers within
-			// the drawn bounds. Without this the bounds were dropped on the
-			// full-page reload and the map reset to the initial unfiltered view.
-			// Only present after searchMapArea() ran.
+			// the drawn bounds.
 			if ( state.mapBounds ) {
 				set( 'bounds[ne_lat]', state.mapBounds.ne_lat );
 				set( 'bounds[ne_lng]', state.mapBounds.ne_lng );
@@ -1061,6 +1060,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 		setLocation( event ) {
 			state.selectedLocation = event.target.value;
+			state.mapBounds = null; // A new place replaces the map area.
 			state.currentPage = 1;
 		},
 
@@ -1169,6 +1169,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				state.selectedCategory = ( '' === value || 'all' === value ) ? '' : value;
 			} else if ( 'location' === filterKey ) {
 				state.selectedLocation = ( '' === value || 'all' === value ) ? '' : value;
+				state.mapBounds = null;
 			} else if ( 'type' === filterKey ) {
 				state.selectedType = ( '' === value || 'all' === value ) ? '' : value;
 			}
@@ -1242,6 +1243,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			state.dateTo = '';
 			state.userLat = null;
 			state.userLng = null;
+			state.mapBounds = null;
 			state.featuredOnly = false;
 			// "Nearest" means nothing without a centre.
 			if ( state.sortBy === 'distance' ) state.sortBy = '';
@@ -1362,6 +1364,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				} );
 				state.userLat = pos.coords.latitude;
 				state.userLng = pos.coords.longitude;
+				state.mapBounds = null;
 				state.sortBy = 'distance';
 				state.currentPage = 1;
 				actions.searchImmediate();

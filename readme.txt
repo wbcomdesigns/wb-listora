@@ -66,6 +66,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read is named in the result; it was dropped without a word.
 * Fix      - Credits: the same listing sent twice at the same moment is charged once, and a cancelled or refunded hold gives its credits back once.
 * Fix      - Credits: a coupon works until the end of its last day in the site's timezone, and receipts show the date in the site's timezone. PayPal checkout does not ask for a shipping address.
+* Fix      - A searched map area stays when a visitor picks a type or category, sorts, changes page, reloads or goes back. A new location, Near Me or Clear All Filters replaces it.
+* Fix      - Search this area stays in place when pressed, the Location field shows its full outline, and the open features list says "Show fewer".
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

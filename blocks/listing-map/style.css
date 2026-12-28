@@ -218,9 +218,10 @@
 	   `left:50%` put it on top of Near Me. Basecamp #9895489254. */
 	position: absolute;
 	top: 0.75rem;
-	left: 50%;
-	transform: translateX(-50%);
-	inset-inline-end: auto;
+	/* Centred by margins: .listora-btn:active replaces any transform. */
+	inset-inline: 0;
+	margin-inline: auto;
+	width: fit-content;
 	z-index: 1000;
 	white-space: nowrap;
 }

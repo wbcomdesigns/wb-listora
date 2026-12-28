@@ -112,4 +112,18 @@ class BlockCssTest extends WP_UnitTestCase {
 			$this->assertMatchesRegularExpression( '/__progress-fill \{[^}]*width: var\(--listora-progress, 0%\);/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "assets/css/admin/{$file}.css" ) );
 		}
 	}
+
+	/** A pressed .listora-btn replaces `transform`, so a transform cannot centre one. */
+	public function test_the_search_this_area_button_is_not_centred_by_a_transform() {
+		foreach ( array( 'style', 'style-rtl', 'style.layer', 'style-rtl.layer' ) as $file ) {
+			preg_match( '/^\s*\.listora-map__search-area-btn \{([^}]*)\}/m', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "blocks/listing-map/{$file}.css" ), $rule );
+			$this->assertStringContainsString( 'margin-inline: auto', $rule[1] );
+			$this->assertStringNotContainsString( 'transform:', $rule[1] );
+		}
+	}
+
+	/** The Near me icon lies over the Location field's outline, so it has no background or border. */
+	public function test_nothing_paints_the_near_me_button_solid() {
+		$this->assertStringNotContainsString( 'listora-search__near-me', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . 'assets/css/listora-components.css' ) );
+	}
 }

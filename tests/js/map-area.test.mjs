@@ -1,0 +1,68 @@
+// Run: node --test tests/js/*.test.mjs - the map area stays through every search until another place replaces it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
+
+// The Interactivity API as the browser has it: server state first, the script's own state on top.
+const AREA = { ne_lat: 51.6, ne_lng: 0.1, sw_lat: 51.4, sw_lng: -0.3 };
+const server = { mapBounds: AREA, searchQuery: '', selectedType: '', selectedCategory: '', selectedLocation: '', sortBy: '', filters: {}, userLat: null, userLng: null, searchRadius: 25, currentPage: 1 };
+const merged = { state: server, actions: {}, callbacks: {} };
+let ref;
+globalThis.iapi = {
+	store: ( ns, given = {} ) => {
+		for ( const part of [ 'state', 'actions', 'callbacks' ] ) {
+			Object.defineProperties( merged[ part ], Object.getOwnPropertyDescriptors( given[ part ] || {} ) );
+		}
+		return merged;
+	},
+	getContext: () => ( {} ),
+	getElement: () => ( { ref } ),
+};
+registerHooks( {
+	resolve: ( name, ctx, next ) => ( '@wordpress/interactivity' === name
+		? { url: 'data:text/javascript,export const { store, getContext, getElement } = globalThis.iapi', shortCircuit: true }
+		: next( name, ctx ) ),
+} );
+
+globalThis.window = globalThis;
+globalThis.location = { pathname: '/listings/', href: '' };
+globalThis.document = { querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, documentElement: { lang: 'en' }, readyState: 'complete' };
+globalThis.addEventListener ??= () => {};
+globalThis.localStorage ??= { getItem: () => null, setItem() {} };
+await import( '../../src/blocks/listing-map/view.js' );
+const { state, actions } = merged;
+
+const area = () => new URLSearchParams( location.href.split( '?' )[ 1 ] ).get( 'listora_bounds[ne_lat]' );
+const start = () => {
+	state.mapBounds = { ...AREA };
+	location.href = '';
+};
+
+test( 'the area in the address reaches the next search', async () => {
+	assert.deepEqual( state.mapBounds, AREA );
+	state.typeFilters = { hotel: [] };
+	await actions.selectType( { target: { value: 'hotel' } } );
+	assert.equal( area(), '51.6' );
+	actions.setSort( { target: { value: 'newest' } } );
+	assert.equal( area(), '51.6' );
+} );
+
+test( 'a new place, or Clear All Filters, replaces the area', () => {
+	for ( const leave of [ () => actions.setLocation( { target: { value: 'Paris' } } ), () => actions.clearAllFilters() ] ) {
+		start();
+		assert.ok( state.hasActiveFilters );
+		leave();
+		actions.searchImmediate();
+		assert.equal( area(), null );
+	}
+} );
+
+test( 'Search this area asks the engine that drew the map', () => {
+	start();
+	const mapEl = { listoraBounds: () => ( { ne_lat: 40, ne_lng: 2, sw_lat: 39, sw_lng: 1 } ) };
+	ref = { style: {}, closest: () => ( { querySelector: () => mapEl } ) };
+	actions.searchMapArea();
+	assert.equal( area(), '40' );
+	assert.equal( ref.style.display, 'none' );
+	assert.equal( window.listoraMapState, state );
+} );
