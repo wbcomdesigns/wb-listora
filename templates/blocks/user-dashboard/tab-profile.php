@@ -85,7 +85,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field">
 				<label for="listora-display-name" class="listora-submission__label"><?php esc_html_e( 'Display Name', 'wb-listora' ); ?> <span class="required">*</span></label>
-				<input type="text" id="listora-display-name" name="display_name" class="listora-input" maxlength="250" required
+				<input type="text" id="listora-display-name" name="display_name" class="listora-input" maxlength="<?php echo esc_attr( (string) wb_listora_text_limits()['display_name'] ); ?>" required
 					value="<?php echo esc_attr( $user->display_name ); ?>" />
 			</div>
 
@@ -121,7 +121,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field listora-submission__field--full">
 				<label for="listora-bio" class="listora-submission__label"><?php esc_html_e( 'Bio', 'wb-listora' ); ?></label>
-				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3" maxlength="2000"><?php echo esc_html( $user->description ); ?></textarea>
+				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3" maxlength="<?php echo esc_attr( (string) wb_listora_text_limits()['bio'] ); ?>"><?php echo esc_html( $user->description ); ?></textarea>
 			</div>
 		</div>
 

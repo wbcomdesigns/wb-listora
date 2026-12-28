@@ -136,4 +136,23 @@ class MemberInputLimitsTest extends WP_UnitTestCase {
 		$params['description'] .= 'more';
 		$this->assertSame( 400, $this->call( 'POST', '/dashboard/profile', $params )[0], 'A longer new one is still refused.' );
 	}
+
+	public function test_app_config_names_the_limit_each_field_is_refused_at() {
+		add_filter( 'wb_listora_review_max_length', fn() => 300 );
+		$limits = $this->call( 'GET', '/settings/app-config' )[1]['limits'] ?? null;
+		$this->assertSame(
+			array(
+				'review_title'   => 500,
+				'review_content' => 300,
+				'display_name'   => 250,
+				'bio'            => 2000,
+			),
+			$limits
+		);
+
+		// Each limit is where the route starts refusing, not a number of its own.
+		$this->assertSame( 400, $this->review( str_repeat( 't', $limits['review_title'] + 1 ) )[0] );
+		$this->assertSame( 400, $this->call( 'POST', '/dashboard/profile', array( 'display_name' => str_repeat( 'n', $limits['display_name'] + 1 ) ) )[0] );
+		$this->assertSame( 200, $this->call( 'POST', '/dashboard/profile', array( 'display_name' => str_repeat( 'n', $limits['display_name'] ) ) )[0] );
+	}
 }

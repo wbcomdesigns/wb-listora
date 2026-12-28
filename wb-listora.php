@@ -478,6 +478,25 @@ function wb_listora_review_max_length(): int {
 }
 
 /**
+ * The longest text a member may type in each field the API takes, in characters.
+ *
+ * The forms on the site and the app read them, so a field stops where the server would refuse.
+ * The title, name and bio limits are their columns' sizes.
+ *
+ * @since 2.3.1
+ *
+ * @return array{review_title: int, review_content: int, display_name: int, bio: int}
+ */
+function wb_listora_text_limits(): array {
+	return array(
+		'review_title'   => 500,
+		'review_content' => wb_listora_review_max_length(),
+		'display_name'   => 250,
+		'bio'            => 2000,
+	);
+}
+
+/**
  * Whether listing owners may reply to reviews (Settings > Reviews > Enable replies).
  *
  * The one reading of reviews.allow_reply: the reply endpoint, the dashboard

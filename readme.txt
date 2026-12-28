@@ -97,6 +97,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Right to left: back and forward arrows point the way the page reads, the Featured Listings arrows scroll the right way, and credit amounts and web addresses keep their own order.
 * Fix      - The pin on the OpenStreetMap map points at the exact spot; it was 6 pixels beside it.
 * Dev      - App: `auth.password` in the app-config says whether the site allows sign-in with a WordPress password.
+* Dev      - App: `limits` in the app-config gives the longest review title, review text, display name and bio, so the app's fields stop where the site would refuse.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

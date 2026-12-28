@@ -646,6 +646,8 @@ class Settings_Controller extends WP_REST_Controller {
 			// Credits" - a word instead of an instruction for someone whose listing
 			// is parked for credits).
 			'listing_statuses'  => $listing_statuses,
+			// The longest text each member field takes; Pro adds `review_photos` here.
+			'limits'            => wb_listora_text_limits(),
 			// The lists the two report routes check, so a client never offers a reason that is refused.
 			'report_reasons'    => array(
 				'listing' => self::options( \WBListora\Admin\Report_Metabox::reasons() ),
