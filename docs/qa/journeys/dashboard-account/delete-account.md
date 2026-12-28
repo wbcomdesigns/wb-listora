@@ -95,6 +95,10 @@ The failure mode is silent: a job that reports done while rows remain looks the 
 - **Action**: wait past `delete_after` (60 s with the dev filter), then `wp action-scheduler run --hooks=wb_listora_erase_user` several times
 - **Expect**: never more than one pending action for the member; then zero rows for the member in reviews, favorites, claims, review_votes (theirs), leads (`sender_id`), need_responses; MINE is gone with its media; reports they filed are gone; OTHER's rating no longer counts their stars; the user is gone (`wp user get UID` fails); the request is `request-completed`.
 
+### 7b. Staff content is handed over
+- **Setup**: make the throwaway member an editor with one WordPress post and one page before step 6.
+- **Expect**: after step 7 the post and page still exist, authored by the first administrator (lowest ID); their Listora listings are gone, not handed over.
+
 ### 8. Money records stay, anonymised
 - **Expect**: the payments row still exists with `user_id = UID`, `billing_name = ''`, `billing_email = ''`; SDK credit ledger rows retained; audit_log rows have `user_id = 0`, `ip_address = ''`.
 

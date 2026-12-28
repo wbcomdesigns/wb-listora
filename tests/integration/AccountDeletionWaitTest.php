@@ -346,4 +346,44 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		do_action( 'user_request_action_confirmed', $request_id );
 		$this->assertSame( 'scheduled', Account_Deletion::deletion_status( $this->member )['status'] );
 	}
+
+	public function test_a_staff_members_site_content_goes_to_the_first_admin(): void {
+		$admin = (int) get_users(
+			array(
+				'role'    => 'administrator',
+				'number'  => 1,
+				'orderby' => 'ID',
+				'fields'  => 'ID',
+			)
+		)[0];
+		( new \WP_User( $this->member ) )->set_role( 'editor' );
+		$post = self::factory()->post->create( array( 'post_author' => $this->member ) );
+		$page = self::factory()->post->create(
+			array(
+				'post_author' => $this->member,
+				'post_type'   => 'page',
+			)
+		);
+		$this->seed( $this->member );
+		$listings = get_posts(
+			array(
+				'post_type'      => 'listora_listing',
+				'author'         => $this->member,
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => -1,
+			)
+		);
+		$this->assertNotEmpty( $listings );
+		$this->confirm( $this->member );
+		$this->end_wait( $this->member );
+		$this->drain( $this->member );
+
+		$this->assertFalse( get_userdata( $this->member ), 'The account is deleted.' );
+		foreach ( $listings as $id ) {
+			$this->assertNull( get_post( $id ), 'Listora listings are deleted, not handed over.' );
+		}
+		$this->assertSame( $admin, (int) get_post_field( 'post_author', $post ), 'The post is handed over, not deleted.' );
+		$this->assertSame( $admin, (int) get_post_field( 'post_author', $page ) );
+	}
 }

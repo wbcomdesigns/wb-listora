@@ -1008,8 +1008,21 @@ class Account_Deletion {
 			if ( ! function_exists( 'wp_delete_user' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/user.php';
 			}
+			// Site content outside Listora (a staff member's posts, pages, products) goes to the first admin.
+			$admin = get_users(
+				array(
+					'role'    => 'administrator',
+					'number'  => 1,
+					'orderby' => 'ID',
+					'fields'  => 'ID',
+				)
+			);
+			if ( ! $admin ) {
+				self::log_unfinished( $user_id, 'no administrator to hand the site content to' );
+				return;
+			}
 			// Single site: the account goes. Multisite: the member leaves this site only.
-			if ( ! wp_delete_user( $user_id ) ) {
+			if ( ! wp_delete_user( $user_id, (int) $admin[0] ) ) {
 				self::log_unfinished( $user_id, 'WordPress did not delete the account' );
 				return;
 			}
