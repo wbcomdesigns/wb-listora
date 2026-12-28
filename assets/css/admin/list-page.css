@@ -240,10 +240,6 @@
 	color: var(--listora-warning);
 }
 
-.listora-review-excerpt__full .listora-rating__star--empty {
-	opacity: 0.3;
-}
-
 /* ─── Table Footer ─── */
 
 .listora-table-footer {

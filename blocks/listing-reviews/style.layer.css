@@ -188,7 +188,7 @@
 .listora-reviews__star-svg {
 	width: 2rem;
 	height: 2rem;
-	color: var(--listora-fg-faint);
+	color: var(--listora-rating-empty);
 	transition: color var(--listora-transition-fast), transform var(--listora-transition-fast);
 }
 

@@ -121,6 +121,7 @@
 
 	--listora-favorite:   var(--wp--preset--color--vivid-red, #cf2e2e);
 	--listora-rating:     var(--wp--preset--color--luminous-vivid-amber, #f5a623);
+	--listora-rating-empty: #828a96; /* a star that is not picked: 3:1 on a card */
 
 	/* === Surface (backgrounds) ===
 	   BuddyNext-first so cards/page match the host; theme.json + fallback behind. */

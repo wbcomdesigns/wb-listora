@@ -52,7 +52,8 @@ The mobile app shows your logo without extra setup.
 * Improve  - Each listing in the sample packs has services that suit it.
 * Fix      - The reason for a rejected listing shows in the owner's dashboard, on the listing and in the app, not only in the email, and an old reason is no longer repeated.
 * Fix      - Dark mode: buttons, active tabs and other filled parts are a deep shade of your brand color with white text; they were pale with dark text.
-* Fix      - Messages, finished steps on the Add Listing form and empty rating stars are readable in dark mode.
+* Fix      - Messages and finished steps on the Add Listing form are readable in dark mode.
+* Fix      - The stars to pick in Write a Review are easy to see before you choose, and empty stars in a rating are gray, in light and dark mode.
 * Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.

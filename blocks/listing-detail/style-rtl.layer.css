@@ -1291,7 +1291,7 @@
 .listora-reviews__star-svg {
 	width: 1.75rem;
 	height: 1.75rem;
-	color: var(--listora-fg-faint);
+	color: var(--listora-rating-empty);
 	transition: color var(--listora-transition-fast), transform var(--listora-transition-fast);
 }
 
@@ -1310,7 +1310,7 @@
    before it, and dim any to its right that aren't also hovered. */
 .listora-reviews__star-input:hover .listora-reviews__star-label:has(input:checked) .listora-reviews__star-svg,
 .listora-reviews__star-input:hover .listora-reviews__star-label:has(~ .listora-reviews__star-label input:checked) .listora-reviews__star-svg {
-	color: var(--listora-fg-faint);
+	color: var(--listora-rating-empty);
 }
 
 .listora-reviews__star-label:hover .listora-reviews__star-svg,
