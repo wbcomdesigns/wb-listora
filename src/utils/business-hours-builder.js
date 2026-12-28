@@ -1,6 +1,6 @@
 /**
  * The business-hours builder: time pickers, the Open 24 hours / Closed toggles,
- * and the add / remove range controls.
+ * the add / remove range controls and the Copy Monday buttons.
  *
  * One implementation for the Add Listing wizard and the wp-admin listing
  * editor. Both print the same `.listora-submission__hours-*` markup from
@@ -275,6 +275,88 @@ function initBusinessHoursRanges() {
 }
 
 /**
+ * "Copy Monday to all days / weekdays" for the hours builder.
+ * The first card is Monday; each target gets Monday's
+ * range rows cloned (names re-keyed to its own day), its toggles copied,
+ * and its pickers re-attached.
+ */
+function initBusinessHoursCopy() {
+	document.addEventListener( 'click', ( event ) => {
+		const btn = event.target.closest && event.target.closest( '[data-listora-hours-copy]' );
+		if ( ! btn ) return;
+		const builder = btn.closest( '.listora-submission__hours-builder' );
+		if ( ! builder ) return;
+		event.preventDefault();
+
+		const cards = Array.from( builder.querySelectorAll( '.listora-submission__hours-card' ) );
+		const source = cards[ 0 ];
+		if ( ! source ) return;
+		const limit = 'weekdays' === btn.dataset.listoraHoursCopy ? 5 : cards.length;
+		const patterns = {
+			open: builder.dataset.tplOpen || '%1$s opening time %2$d',
+			close: builder.dataset.tplClose || '%1$s closing time %2$d',
+			remove: builder.dataset.tplRemove || 'Remove %1$s time %2$d',
+		};
+		const sourceRows = Array.from( source.querySelectorAll( '.listora-submission__hours-times' ) );
+		const src24 = source.querySelector( '.listora-submission__hours-24h' );
+		const srcClosed = source.querySelector( '.listora-submission__hours-closed' );
+
+		cards.slice( 1, limit ).forEach( ( card ) => {
+			const ranges = card.querySelector( '.listora-submission__hours-ranges' );
+			const firstInput = card.querySelector( 'input[name*="[ranges]"]' );
+			const dayMatch = firstInput && firstInput.name.match( /\[(\d+)\]\[ranges]/ );
+			if ( ! ranges || ! dayMatch ) return;
+			const day = dayMatch[ 1 ];
+			const addBtn = ranges.querySelector( '.listora-submission__hours-add' );
+
+			ranges.querySelectorAll( '.listora-submission__hours-times' ).forEach( ( row ) => row.remove() );
+			sourceRows.forEach( ( row, index ) => {
+				const clone = row.cloneNode( true );
+				clone.querySelectorAll( 'input' ).forEach( ( input, i ) => {
+					input.name = input.name.replace( /\[\d+\]\[ranges]/, '[' + day + '][ranges]' );
+					input.value = row.querySelectorAll( 'input' )[ i ].value;
+					input.disabled = false;
+					delete input.dataset.listoraFlatpickrAttached;
+					input.classList.remove( 'flatpickr-input' );
+					input.removeAttribute( 'readonly' );
+				} );
+				if ( index > 0 && ! clone.querySelector( '.listora-submission__hours-remove' ) ) {
+					const remove = document.createElement( 'button' );
+					remove.type = 'button';
+					remove.className = 'listora-submission__hours-remove';
+					remove.textContent = '\u00d7';
+					clone.appendChild( remove );
+				}
+				if ( 0 === index ) {
+					const remove = clone.querySelector( '.listora-submission__hours-remove' );
+					if ( remove ) remove.remove();
+				}
+				if ( addBtn ) {
+					ranges.insertBefore( clone, addBtn );
+				} else {
+					ranges.appendChild( clone );
+				}
+			} );
+
+			const dayEl = card.querySelector( '.listora-submission__hours-day' );
+			renumberHoursRanges( ranges, dayEl ? dayEl.textContent.trim() : '', patterns );
+			initBusinessHoursPickers( card );
+
+			const cb24 = card.querySelector( '.listora-submission__hours-24h' );
+			const cbClosed = card.querySelector( '.listora-submission__hours-closed' );
+			if ( cbClosed ) {
+				cbClosed.checked = !! ( srcClosed && srcClosed.checked );
+				cbClosed.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+			}
+			if ( cb24 ) {
+				cb24.checked = !! ( src24 && src24.checked );
+				cb24.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+			}
+		} );
+	} );
+}
+
+/**
  * Start the builder: pickers now (and on DOMContentLoaded), toggles and range
  * controls delegated on the document, so a re-rendered hours block needs no
  * rebinding.
@@ -289,4 +371,5 @@ export function initBusinessHoursBuilder() {
 	}
 	initBusinessHoursToggles();
 	initBusinessHoursRanges();
+	initBusinessHoursCopy();
 }

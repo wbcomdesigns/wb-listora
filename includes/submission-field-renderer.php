@@ -457,7 +457,7 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 					/* translators: 1: day of week, 2: range number */
 					. ' data-tpl-remove="' . esc_attr( __( 'Remove %1$s time %2$d', 'wb-listora' ) ) . '"'
 					. '>';
-				// Fill the week from Monday in one click; view.js copies the first
+				// Fill the week from Monday in one click; the hours builder script copies the first
 				// card's ranges and toggles to the others.
 				echo '<div class="listora-submission__hours-copy">';
 				echo '<button type="button" class="listora-btn listora-btn--secondary listora-btn--sm" data-listora-hours-copy="all">' . esc_html__( 'Copy Monday to all days', 'wb-listora' ) . '</button>';
