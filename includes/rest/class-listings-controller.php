@@ -975,6 +975,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// --- Claim status ---
 		$data['is_claimed'] = (bool) get_post_meta( $post_id, '_listora_is_claimed', true );
+		$data['has_owner']  = wb_listora_listing_has_owner( $post_id );
 		$data['claimed_by'] = null;
 
 		if ( $data['is_claimed'] && is_user_logged_in() ) {

@@ -612,7 +612,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			 * passes, a logged-in user must not be the owner. Clicking while
 			 * logged out opens the login modal (actions.showClaimModal).
 			 */
-			$listora_can_claim = $show_claim && ! $is_claimed
+			$listora_can_claim = $show_claim && ! wb_listora_listing_has_owner( $post )
 				&& ( ! is_user_logged_in() || (int) $post->post_author !== get_current_user_id() );
 			?>
 			<?php if ( $listora_can_claim ) : ?>
@@ -1001,7 +1001,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 	 * claim form for them would ship markup nobody can reach.
 	 */
 	?>
-	<?php if ( $show_claim && ! $is_claimed && is_user_logged_in() && (int) $post->post_author !== get_current_user_id() ) : ?>
+	<?php if ( $show_claim && is_user_logged_in() && (int) $post->post_author !== get_current_user_id() && ! wb_listora_listing_has_owner( $post ) ) : ?>
 		<?php
 		/*
 		 * Visibility is class-driven (.listora-detail__modal { display: none } /
