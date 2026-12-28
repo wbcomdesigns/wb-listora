@@ -461,7 +461,7 @@ class Admin_Actions_Controller {
 	 */
 	private function add_to_menu() {
 		if ( ! Menu_Prompt::target_menu_ids() ) {
-			return new WP_Error( 'listora_no_menu', __( 'This site has no classic menu to add pages to. A block theme keeps its menu in the site editor.', 'wb-listora' ), array( 'status' => 409 ) );
+			return new WP_Error( 'listora_no_menu', Menu_Prompt::no_menu_message(), array( 'status' => 409 ) );
 		}
 		return array( 'added' => Menu_Prompt::add_pages() );
 	}

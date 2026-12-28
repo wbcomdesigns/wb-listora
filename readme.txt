@@ -60,6 +60,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - The listings API gives a new draft a real `updated_at` date.
 * Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.
 * Fix      - The Getting Started progress bar fills to the percentage beside it.
+* Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.
 
 = 2.3.0 - December 2026 =
 
