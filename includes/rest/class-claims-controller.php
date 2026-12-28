@@ -185,6 +185,11 @@ class Claims_Controller extends WP_REST_Controller {
 			return new WP_Error( 'listora_own_listing', __( 'You already own this listing.', 'wb-listora' ), array( 'status' => 409 ) );
 		}
 
+		// A listing its member listed themselves is theirs, not open to claim.
+		if ( wb_listora_listing_has_owner( $post ) ) {
+			return new WP_Error( 'listora_has_owner', __( 'This listing already has an owner.', 'wb-listora' ), array( 'status' => 409 ) );
+		}
+
 		// Check for pending claim by this user.
 		$existing = $wpdb->get_var(
 			$wpdb->prepare(
