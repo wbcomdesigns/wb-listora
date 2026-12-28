@@ -57,4 +57,32 @@ class MinorUnitPacksTest extends WP_UnitTestCase {
 		$this->assertSame( array( 2500000, 1500000, 500 ), $after['KWD'], 'KWD has three decimals.' );
 		$this->assertSame( array( 250000, 150000, 500 ), $after['USD'], 'Two decimals was already right.' );
 	}
+
+	public function test_a_free_amount_is_refused_and_a_pack_keeps_its_price() {
+		update_option(
+			'wb-listora_credit_mappings',
+			array(
+				array( 'adapter' => 'direct', 'item_id' => 'direct_a', 'credits' => 10, 'price_cents' => 2000, 'currency' => 'USD' ),
+				array( 'adapter' => 'direct', 'item_id' => 'direct_b', 'credits' => 50, 'price_cents' => 7500, 'currency' => 'USD' ),
+			)
+		);
+		// The bounds are read from the packs at registration, before this test had any: register again with them.
+		$registry = \Wbcom\Credits\Registry::instance();
+		$config   = $registry->get( WB_LISTORA_CREDITS_SLUG );
+		$slug     = 'listora-packs-test';
+		$registry->register(
+			array_merge(
+				$config,
+				array(
+					'slug'      => $slug,
+					'consumers' => array(),
+					'pricing'   => array_merge( $config['pricing'], array( 'min_credits' => 10, 'max_credits' => 50 ) ),
+				)
+			)
+		);
+
+		$this->assertSame( 7500, \Wbcom\Credits\Gateways\Pricing::resolve( $slug, array( 'credits' => 50 ) )['price_cents'] );
+		$this->expectException( \Wbcom\Credits\Gateways\PricingException::class );
+		\Wbcom\Credits\Gateways\Pricing::resolve( $slug, array( 'amount_money' => 50 ) );
+	}
 }

@@ -979,6 +979,9 @@ add_action(
 					 * inside the bounds gets a 500 from the SDK and the purchase is
 					 * refused; no fallback price on a money path.
 					 */
+					// Packs only. A money ledger also takes `amount_money` (SDK 1.15.0), one credit per unit
+					// of currency whatever the packs cost; a floor nobody can reach refuses it.
+					'min_amount'             => PHP_INT_MAX,
 					'min_credits'            => $listora_pack_credits ? min( $listora_pack_credits ) : 1,
 					'max_credits'            => $listora_pack_credits ? max( $listora_pack_credits ) : 1,
 				),
