@@ -26,8 +26,6 @@ with a date.
 | [`map-provider-registry.md`](map-provider-registry.md) | **Shipped on 2.1.1, real-key runs pending; delete after QA sign-off.** Map provider registry: tile and SDK providers, geocoder per provider, Kakao first, GCJ-02 for China. |
 | [`currency-money-refactor.md`](currency-money-refactor.md) | **Open.** In-progress refactor against the portfolio money-journey standard. Gated on owner decision #1. |
 | [`app-parity.md`](app-parity.md) / [`app-parity.html`](app-parity.html) | Living plugin + app parity board - done / pending / skipped in one view. Last verified against 1.5.0; a 1.6.0 pass is owed. |
-| [`HANDOFF-2026-08-09-business-hours.md`](HANDOFF-2026-08-09-business-hours.md) | Open handoff - business-hours work. State pinned at branch `1.4.2`. |
-| [`HANDOFF-2026-08-11-rft-sweep-complete.md`](HANDOFF-2026-08-11-rft-sweep-complete.md) | Open handoff - RFT sweep finished; carries every open item forward. State pinned at branch `1.4.2`. |
 | [`100k-readiness/POINTER.md`](100k-readiness/POINTER.md) | Pointer to the consolidated 100K-readiness plan in the Pro repo. |
 
 Deleted on 2026-08-20 under the retention rule above, when 1.6.0 shipped:
