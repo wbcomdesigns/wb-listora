@@ -50,7 +50,8 @@ class Status_Manager {
 			),
 			'listora_expired'      => array(
 				'label'       => _x( 'Expired', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft', 'listora_payment' ),
+				// Deactivated: a deactivated or paused account takes its expired listings (still reachable by URL) offline too.
+				'transitions' => array( 'publish', 'draft', 'listora_payment', 'listora_deactivated' ),
 				'register'    => array(
 					'public'                    => true,
 					'publicly_queryable'        => true,
@@ -63,7 +64,7 @@ class Status_Manager {
 			),
 			'listora_deactivated'  => array(
 				'label'       => _x( 'Deactivated', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft', 'listora_expired' ),
+				'transitions' => array( 'publish', 'draft', 'listora_expired', 'pending' ),
 				'register'    => array(
 					'public'                    => false,
 					// The owner and editors can open it (to see why and fix it); visitors get a 404.
@@ -124,7 +125,8 @@ class Status_Manager {
 			'draft'   => array( 'pending', 'publish', 'listora_payment', 'pending_verification' ),
 			// Awaiting credits: a submission whose plan the member cannot afford
 			// (from pending), and a paid listing whose payment was refunded (from publish).
-			'pending' => array( 'publish', 'listora_rejected', 'draft', 'listora_payment' ),
+			// Deactivated: an account paused for deletion takes its listings waiting for approval out of the queue.
+			'pending' => array( 'publish', 'listora_rejected', 'draft', 'listora_payment', 'listora_deactivated' ),
 			'publish' => array( 'listora_expired', 'listora_deactivated', 'draft', 'pending', 'listora_payment' ),
 		);
 		foreach ( self::custom_statuses() as $slug => $cfg ) {

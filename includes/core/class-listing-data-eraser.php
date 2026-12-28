@@ -401,7 +401,7 @@ class Listing_Data_Eraser {
 	 * @param int $exclude_id    The listing being deleted.
 	 * @return bool
 	 */
-	private static function attachment_used_elsewhere( $attachment_id, $exclude_id ) {
+	public static function attachment_used_elsewhere( $attachment_id, $exclude_id ) {
 		global $wpdb;
 
 		$id     = (string) (int) $attachment_id;

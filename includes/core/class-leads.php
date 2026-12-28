@@ -542,20 +542,37 @@ class Leads {
 	}
 
 	/**
-	 * One page of the messages a departing member sent: they stay with the listing owner, from "Deleted account" (no
-	 * name, email, phone or user id).
+	 * One page of the messages a departing member sent, signed in or not (matched by their email): they stay with the
+	 * listing owner, from "Deleted account" (no name, email, phone or user id).
 	 *
 	 * @since 2.3.1
 	 *
-	 * @param int $user_id The member.
-	 * @param int $limit   Rows.
+	 * @param int    $user_id The member.
+	 * @param int    $limit   Rows.
+	 * @param string $email   The member's email, for messages sent while signed out.
 	 * @return int Rows changed.
 	 */
-	public static function anonymize_sender( int $user_id, int $limit ): int {
+	public static function anonymize_sender( int $user_id, int $limit, string $email = '' ): int {
 		global $wpdb;
 		$table = self::table();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table.
-		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET sender_id = 0, name = '', email = '', phone = '' WHERE sender_id = %d LIMIT %d", $user_id, $limit ) );
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET sender_id = 0, name = '', email = '', phone = '' WHERE ( sender_id > 0 AND sender_id = %d ) OR ( %s <> '' AND email = %s ) LIMIT %d", $user_id, $email, $email, $limit ) );
+	}
+
+	/**
+	 * Whether a member, or their email, sent a message that still carries their details.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int    $user_id The member.
+	 * @param string $email   Their email.
+	 * @return bool
+	 */
+	public static function has_sender( int $user_id, string $email ): bool {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table, idx_email.
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE ( sender_id > 0 AND sender_id = %d ) OR ( %s <> '' AND email = %s ) LIMIT 1", $user_id, $email, $email ) );
 	}
 
 	/**

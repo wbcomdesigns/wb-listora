@@ -1011,6 +1011,7 @@ Rule: every customer-visible fix adds a D row in the same PR. After 2 clean rele
 | D.refund-low-balance | 2.2.0 | Removing credits already spent on a plan sent "running low (-10 left)" before the plan charge came back. | Buy 10, spend 10 on a plan, Remove credits 10: one refund email, no low-balance email, balance 0. Test `RemoveCreditsAfterRefundTest`. |
 | D.need-published-no-review-mail | 2.2.0 | With needs published right away, moderators still got "New need awaiting review". | Needs set to publish right away: post one; the buyer gets "live", nobody gets "awaiting review". Set to review: moderators get it once. |
 | D.failed-import-file | 2.2.0 | The uploaded file of a failed import stayed in uploads, with contact details in it. | Make a queued CSV import fail three times: status failed, and `uploads/wb-listora-import/` is empty. Test `BackgroundImportOwnerTest`. |
+| D.delete-account-review | 2.3.1 | Self-deletion: an account WordPress failed to delete was left live and emptied; unheld uploads went to the admin; guest messages kept the email; the email link did the hiding in one request; pending listings stayed in Moderation; no website or wp-admin Cancel. | Run journey `dashboard-account/delete-account` (steps 4-9b): pause, dashboard notice + Cancel, Tools > Account deletions + Cancel, failure keeps the pause. Tests `AccountDeletionWaitTest`, Pro `PausedMemberProTest`. |
 
 ## E - Pro-only flows (combo mode)
 

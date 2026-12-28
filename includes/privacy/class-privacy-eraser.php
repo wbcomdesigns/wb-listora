@@ -269,6 +269,7 @@ class Privacy_Eraser {
 		}
 
 		$listing_ids = array();
+		$done        = 0;
 		foreach ( $rows as $row ) {
 			$review_id = (int) $row['id'];
 
@@ -297,14 +298,16 @@ class Privacy_Eraser {
 					array( '%d' )
 				);
 
-			if ( ! $kept ) {
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-				$wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+			$gone = ! $kept && $wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
+			if ( $gone ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 				$wpdb->delete( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'review_votes', array( 'review_id' => $review_id ), array( '%d' ) );
 				delete_option( \WBListora\Core\Reviews_Model::REPORTS_OPTION_PREFIX . $review_id );
 				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', $review_id );
 			}
+			// A row the database refused is not counted, so a stuck delete can't keep the job going.
+			$done += ( $kept || $gone ) ? 1 : 0;
 
 			$listing_ids[] = (int) $row['listing_id'];
 		}
@@ -323,7 +326,7 @@ class Privacy_Eraser {
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		return array(
-			'count'       => count( $rows ),
+			'count'       => $done,
 			'listing_ids' => array_values( array_unique( array_filter( $listing_ids ) ) ),
 			'has_more'    => $remaining > 0,
 		);

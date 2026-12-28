@@ -2553,6 +2553,16 @@
 	font-size: var(--listora-text-size-sm);
 }
 
+/* Account deletion pending: the date, with Cancel beside it (below it on a phone). */
+.listora-dashboard__notice--deletion {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--listora-space-3);
+	border-inline-start-color: var(--listora-danger, var(--listora-warning));
+}
+
 /* ─── Overview: next steps ─── */
 
 .listora-dashboard__todos {

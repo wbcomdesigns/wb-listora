@@ -42,19 +42,18 @@ class Account_Deletion {
 	/** Seconds before the first retry of a page; doubles per try. */
 	private const RETRY_AFTER = 300;
 
+	/** Pages before a job that keeps finding work stops and logs (as purge_now()). */
+	private const MAX_PAGES = 100000;
+
+	/** Listing statuses the pause hides: pending too, so nothing is approved during the wait (a draft is private). */
+	private const PAUSE_STATUSES = array( 'publish', 'listora_expired', 'pending' );
+
 	/**
 	 * Paused member ids on this site, memoised per request.
 	 *
 	 * @var int[]|null
 	 */
 	private static ?array $paused_memo = null;
-
-	/**
-	 * The Action Scheduler action running now (0 outside a run), so a stuck job logs on it.
-	 *
-	 * @var int
-	 */
-	private static int $action_id = 0;
 
 	/**
 	 * Register hooks.
@@ -68,13 +67,11 @@ class Account_Deletion {
 		add_action( 'remove_user_from_blog', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( 'wpmu_delete_user', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'run_erase_job' ), 10, 2 );
-		add_action( 'action_scheduler_before_execute', array( __CLASS__, 'track_action' ) );
-		add_action( 'action_scheduler_after_execute', array( __CLASS__, 'untrack_action' ) );
-		add_action( 'action_scheduler_failed_execution', array( __CLASS__, 'untrack_action' ) );
 
 		// The member confirms from the core email, after core marked the request confirmed (priority 10).
 		add_action( 'user_request_action_confirmed', array( __CLASS__, 'start_wait' ), 20 );
-		add_action( 'profile_update', array( __CLASS__, 'drop_pending_on_email_change' ), 10, 2 );
+		// Cancel from the member's account page or the owner's Account deletions screen.
+		add_action( 'admin_post_wb_listora_cancel_account_deletion', array( __CLASS__, 'handle_cancel_post' ) );
 		add_filter( 'user_request_action_email_content', array( __CLASS__, 'request_email_note' ), 10, 2 );
 		add_filter( 'user_request_action_confirmed_message', array( __CLASS__, 'confirmed_message' ), 10, 2 );
 	}
@@ -88,8 +85,8 @@ class Account_Deletion {
 	public static function request_account_deletion( \WP_User $user ) {
 		$request_id = self::open_request_id( $user );
 		$open       = $request_id ? wp_get_user_request( $request_id ) : null;
-		if ( $open && 'request-pending' === $open->status && strtolower( (string) $open->email ) !== strtolower( (string) $user->user_email ) ) {
-			// An unconfirmed request for an address the member no longer uses: its link went there. File a new one.
+		if ( $open && strtolower( (string) $open->email ) !== strtolower( (string) $user->user_email ) ) {
+			// A request for an address the member no longer uses: its link went there. File a new one.
 			wp_delete_post( $request_id, true );
 			$request_id = 0;
 		}
@@ -154,7 +151,8 @@ class Account_Deletion {
 		$status     = 'none';
 		if ( $after ) {
 			$status = time() < $after ? 'scheduled' : 'deleting';
-		} elseif ( $request_id && 'request-pending' === get_post_status( $request_id ) ) {
+		} elseif ( $request_id && 'request-pending' === get_post_status( $request_id ) && $user && strtolower( (string) get_post_field( 'post_title', $request_id ) ) === strtolower( (string) $user->user_email ) ) {
+			// Its link went to the member's current address; one sent to an old address is replaced on the next request.
 			$status = 'pending';
 		}
 		return array(
@@ -212,7 +210,14 @@ class Account_Deletion {
 		$request_id = (int) $request_id;
 		// At confirmation the request's email must still be the member's own: the link went to that address.
 		$user = self::member_to_delete( $request_id, 0, true );
-		if ( ! $user || self::delete_after( (int) $user->ID ) ) {
+		if ( ! $user ) {
+			// Our request, but its link went to an address the member no longer uses: it confirms nothing, and goes.
+			if ( self::member_to_delete( $request_id ) ) {
+				wp_delete_post( $request_id, true );
+			}
+			return;
+		}
+		if ( self::delete_after( (int) $user->ID ) ) {
 			return;
 		}
 		$user_id = (int) $user->ID;
@@ -227,10 +232,8 @@ class Account_Deletion {
 		 * @param int $user_id The member, 0 for the wording.
 		 */
 		$after = time() + max( 0, (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, $user_id ) );
-		update_user_option( $user_id, self::PAUSE_OPTION, $after );
-		self::$paused_memo = null;
-		self::hide_content( $user_id );
-
+		// Job state first, then the pause: nothing heavy runs in the request that opened the link. The job's first pages
+		// hide the member's listings, then it waits for the end of the wait.
 		update_option(
 			self::erase_key( $user_id ),
 			array(
@@ -238,10 +241,14 @@ class Account_Deletion {
 				'delete'  => true,
 				'page'    => 1,
 				'tries'   => 0,
+				'hidden'  => false,
+				'email'   => (string) $user->user_email,
 			),
 			false
 		);
-		if ( ! self::queue_at( $after, $user_id ) ) {
+		update_user_option( $user_id, self::PAUSE_OPTION, $after );
+		self::$paused_memo = null;
+		if ( ! self::queue_at( time(), $user_id ) ) {
 			self::log_unfinished( $user_id, 'the delete job could not be queued' );
 		}
 
@@ -251,7 +258,7 @@ class Account_Deletion {
 				/* translators: 1: site name, 2: date. */
 				__( '[%1$s] Your account will be deleted on %2$s', 'wb-listora' ),
 				wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ),
-				self::date( $after )
+				wb_listora_date_label( $after )
 			),
 			self::wait_notice( $after )
 		);
@@ -322,18 +329,6 @@ class Account_Deletion {
 	 */
 	public static function paused_message(): string {
 		return __( 'Your account is waiting to be deleted, so it can\'t post or change anything. Choose Cancel deletion under Manage account in the app to use it again.', 'wb-listora' );
-	}
-
-	/**
-	 * Take the member's listings (and the extra post types Pro adds) out of the directory and drop their reviews from
-	 * every rating, until Cancel or the delete. Reuses deactivation's reversible hide.
-	 *
-	 * @param int $user_id The member.
-	 * @return void
-	 */
-	private static function hide_content( int $user_id ): void {
-		Account_Manager::hide_listings( $user_id, self::content_post_types() );
-		self::recompute_reviewed( $user_id );
 	}
 
 	/**
@@ -419,28 +414,17 @@ class Account_Deletion {
 	 * @return string
 	 */
 	public static function wait_notice( int $after ): string {
-		$kept = __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account.', 'wb-listora' );
+		$what = __( 'with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' )
+			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account.', 'wb-listora' );
 		if ( $after ) {
-			/* translators: %s: date. */
-			return sprintf( __( 'Your account will be deleted on %s, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' ), self::date( $after ) )
-				. ' ' . $kept . ' '
-				. __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Open the app and choose Cancel deletion under Manage account before that date.', 'wb-listora' );
+			/* translators: 1: date, 2: what is deleted and what is kept. */
+			return sprintf( __( 'Your account will be deleted on %1$s, %2$s', 'wb-listora' ), wb_listora_date_label( $after ), $what )
+				. ' ' . __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Open the app and choose Cancel deletion under Manage account before that date.', 'wb-listora' );
 		}
 		$days = max( 1, (int) round( (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, 0 ) / DAY_IN_SECONDS ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- documented in start_wait().
-		/* translators: %d: number of days. */
-		return sprintf( _n( 'After you confirm, your account is paused and deleted %d day later, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'After you confirm, your account is paused and deleted %d days later, with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', $days, 'wb-listora' ), $days )
-			. ' ' . $kept . ' '
-			. __( 'You can cancel any time before then under Manage account in the app.', 'wb-listora' );
-	}
-
-	/**
-	 * A date in the site's time zone, through the one formatter.
-	 *
-	 * @param int $timestamp UTC timestamp.
-	 * @return string
-	 */
-	private static function date( int $timestamp ): string {
-		return wb_listora_date_label( $timestamp );
+		/* translators: 1: number of days, 2: what is deleted and what is kept. */
+		return sprintf( _n( 'After you confirm, your account is paused and deleted %1$d day later, %2$s', 'After you confirm, your account is paused and deleted %1$d days later, %2$s', $days, 'wb-listora' ), $days, $what )
+			. ' ' . __( 'You can cancel any time before then under Manage account in the app.', 'wb-listora' );
 	}
 
 	/**
@@ -454,9 +438,10 @@ class Account_Deletion {
 	private static function open_request_id( \WP_User $user, bool $flagged_only = false ): int {
 		global $wpdb;
 		$uid = (int) $user->ID;
-		// Request data is JSON in post_content; user_request posts are few, and the exact id is checked below.
+		// Request data is JSON in post_content: match this exact id (followed by `,` or `}`), so 12 never matches 120.
+		$key = $wpdb->esc_like( '"' . self::REQUEST_USER_KEY . '":' . $uid );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API finds a request by its data.
-		$own   = $uid ? $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'user_request' AND post_name = 'remove_personal_data' AND post_status IN ('request-pending','request-confirmed') AND post_content LIKE %s ORDER BY ID DESC LIMIT 10", '%' . $wpdb->esc_like( '"' . self::REQUEST_USER_KEY . '":' . $uid ) . '%' ) ) : array();
+		$own   = $uid ? $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'user_request' AND post_name = 'remove_personal_data' AND post_status IN ('request-pending','request-confirmed') AND ( post_content LIKE %s OR post_content LIKE %s ) ORDER BY ID DESC", '%' . $key . '}%', '%' . $key . ',%' ) ) : array();
 		$email = '' !== (string) $user->user_email ? get_posts(
 			array(
 				'post_type'      => 'user_request',
@@ -479,30 +464,6 @@ class Account_Deletion {
 			}
 		}
 		return 0;
-	}
-
-	/**
-	 * When a member's email changes, drop their unconfirmed "Delete my account" requests: the link went to the old
-	 * address. A confirmed one stays (matched by user id).
-	 *
-	 * @param int      $user_id  The member.
-	 * @param \WP_User $old_data The user before the change.
-	 * @return void
-	 */
-	public static function drop_pending_on_email_change( $user_id, $old_data ): void {
-		$user = get_userdata( (int) $user_id );
-		if ( ! $user || ! $old_data instanceof \WP_User || strtolower( (string) $old_data->user_email ) === strtolower( (string) $user->user_email ) ) {
-			return;
-		}
-		$old             = clone $user;
-		$old->user_email = $old_data->user_email;
-		for ( $i = 0; $i < 10; $i++ ) {
-			$request_id = self::open_request_id( $old, true );
-			if ( ! $request_id || 'request-pending' !== get_post_status( $request_id ) ) {
-				return;
-			}
-			wp_delete_post( $request_id, true );
-		}
 	}
 
 	/**
@@ -538,31 +499,49 @@ class Account_Deletion {
 	 * @return void
 	 */
 	private static function log_unfinished( int $user_id, string $why ): void {
-		$message = "Deleting the data of user {$user_id} stopped: {$why}. Finish it in Tools > Erase Personal Data, then delete the user in Users.";
-		// Shown in Tools > Scheduled Actions without WP_DEBUG; outside a run, the plugin log only.
-		if ( self::$action_id && class_exists( '\ActionScheduler_Logger' ) ) {
-			\ActionScheduler_Logger::instance()->log( self::$action_id, $message );
-		}
-		wb_listora_log( $message );
+		wb_listora_log( self::unfinished_message( $user_id, $why ) );
 	}
 
 	/**
-	 * Remembers the action Action Scheduler is about to run.
+	 * The job gives up: log it and fail the run, so Action Scheduler marks the action failed with this message (Tools >
+	 * Scheduled Actions). The state and the pause stay for the owner to finish.
 	 *
-	 * @param int|string $action_id Action id.
-	 * @return void
+	 * @param int    $user_id The member.
+	 * @param string $why     What stopped it.
+	 * @return never
+	 * @throws \RuntimeException Always.
 	 */
-	public static function track_action( $action_id ): void {
-		self::$action_id = (int) $action_id;
+	private static function give_up( int $user_id, string $why ): never {
+		self::log_unfinished( $user_id, $why );
+		throw new \RuntimeException( esc_html( self::unfinished_message( $user_id, $why ) ) );
 	}
 
 	/**
-	 * Forgets it once the run ends.
+	 * The words of a stopped job.
 	 *
-	 * @return void
+	 * @param int    $user_id The member.
+	 * @param string $why     What stopped it.
+	 * @return string
 	 */
-	public static function untrack_action(): void {
-		self::$action_id = 0;
+	private static function unfinished_message( int $user_id, string $why ): string {
+		return "Deleting the data of user {$user_id} stopped: {$why}. Finish it in Tools > Erase Personal Data, then delete the user in Users.";
+	}
+
+	/**
+	 * The first administrator (lowest id), who receives site content a deleted member leaves behind; 0 when none.
+	 *
+	 * @return int
+	 */
+	private static function first_admin_id(): int {
+		$ids = get_users(
+			array(
+				'role'    => 'administrator',
+				'number'  => 1,
+				'orderby' => 'ID',
+				'fields'  => 'ID',
+			)
+		);
+		return $ids ? (int) $ids[0] : 0;
 	}
 
 	/**
@@ -626,53 +605,20 @@ class Account_Deletion {
 	 * Whether Listora holds anything for this user id, so a member with nothing to clear queues no job. Listings are
 	 * not counted: an account removed in wp-admin leaves them to wp_delete_user() (deleted or given to another user).
 	 *
-	 * @param int $uid The member.
+	 * @param int    $uid   The member.
+	 * @param string $email Their email, for messages sent while signed out.
 	 * @return bool
 	 */
-	private static function has_data( int $uid ): bool {
+	private static function has_data( int $uid, string $email ): bool {
 		global $wpdb;
-		$checks = array(
-			array( 'reviews', 'user_id', '' ),
-			array( 'favorites', 'user_id', '' ),
-			array( 'claims', 'user_id', '' ),
-			array( 'leads', 'sender_id', '' ),
-		);
-		// Map tables this job deletes or anonymises: a row still to delete, or one not anonymised yet.
-		foreach ( wb_listora_get_erasure_map() as $key => $entry ) {
-			$plan = (array) ( $entry['on_account_deletion'] ?? array() );
-			if ( 'account_eraser' !== ( $plan['handled_by'] ?? '' ) || ! in_array( $plan['strategy'] ?? '', array( 'delete', 'anonymize' ), true ) ) {
-				continue;
-			}
-			$extra = '';
-			if ( 'anonymize' === $plan['strategy'] ) {
-				$same = array();
-				foreach ( (array) ( $plan['columns'] ?? array() ) as $c => $value ) {
-					if ( preg_match( '/^[A-Za-z0-9_]+$/', (string) $c ) ) {
-						$same[] = $wpdb->prepare( "{$c} <=> " . ( is_int( $value ) ? '%d' : '%s' ), $value ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- validated identifier.
-					}
-				}
-				if ( ! $same ) {
-					continue;
-				}
-				$extra = ' AND NOT ( ' . implode( ' AND ', $same ) . ' )';
-			}
-			$checks[] = array( (string) ( $entry['table'] ?? $key ), (string) ( ( (array) ( $entry['user_columns'] ?? array( 'user_id' ) ) )[0] ?? 'user_id' ), $extra );
-		}
-		foreach ( $checks as [ $short, $col, $extra ] ) {
-			if ( ! preg_match( '/^[A-Za-z0-9_]+$/', $short . $col ) ) {
-				continue;
-			}
+		foreach ( array( 'reviews', 'favorites', 'claims' ) as $short ) {
 			$table = self::table( $short );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table probe.
-			if ( $table !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) ) {
-				continue;
-			}
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- validated identifiers.
-			if ( $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE {$col} = %d{$extra} LIMIT 1", $uid ) ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table.
+			if ( Account_Manager::table_exists( $table ) && $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE user_id = %d LIMIT 1", $uid ) ) ) {
 				return true;
 			}
 		}
-		if ( Privacy_Eraser::has_reports( $uid ) ) {
+		if ( Account_Manager::map_rows_remain( $uid ) || \WBListora\Core\Leads::has_sender( $uid, $email ) || Privacy_Eraser::has_reports( $uid ) ) {
 			return true;
 		}
 		/**
@@ -733,10 +679,12 @@ class Account_Deletion {
 		$state = get_option( $key );
 		$state = is_array( $state ) ? $state : array();
 		// Keep the request and the delete choice of a deletion already waiting, but count pages and failures afresh.
+		$user  = get_userdata( $user_id ); // Still there: these hooks fire before the row goes.
 		$state = array_merge(
 			array(
 				'request' => 0,
 				'delete'  => false,
+				'email'   => $user ? (string) $user->user_email : '',
 			),
 			$state,
 			array(
@@ -744,20 +692,21 @@ class Account_Deletion {
 				'tries' => 0,
 			)
 		);
-		if ( empty( $state['request'] ) && ! self::has_data( $user_id ) ) {
+		if ( empty( $state['request'] ) && ! self::has_data( $user_id, (string) $state['email'] ) ) {
 			return;
 		}
 		update_option( $key, $state, false );
 		if ( ! self::queue_at( time(), $user_id ) ) {
-			self::purge_now( $user_id, (bool) $state['delete'] );
+			self::purge_now( $user_id, (bool) $state['delete'], (string) $state['email'] );
 		}
 	}
 
 	/**
 	 * One page of a member's job; queues the next page when it ends, so a member never has more than one job waiting.
 	 * Before the page it queues a retry of itself (5, 10, then 20 minutes out) that a finished page cancels. After three
-	 * tries the job stops and logs. For a member's own deletion the job first checks the account is still paused and the
-	 * wait is over; its last page deletes the account and completes the request.
+	 * tries, or more than MAX_PAGES pages, the job gives up. For a member's own deletion the first pages hide their
+	 * listings, then the job waits for the end of the wait; its last page deletes the account and completes the request,
+	 * and only then forgets the job, so an account WordPress did not delete stays paused with its retry queued.
 	 *
 	 * @param int $user_id The member (the account may already be gone).
 	 * @param int $blog_id Site the data is on.
@@ -792,6 +741,7 @@ class Account_Deletion {
 			return; // Cancelled or finished.
 		}
 		$request_id = (int) $state['request'];
+		$waiting    = false;
 
 		if ( $request_id && get_userdata( $user_id ) ) {
 			$after = self::delete_after( $user_id );
@@ -807,15 +757,18 @@ class Account_Deletion {
 				wb_listora_log( "The account deletion of user {$user_id} was dropped: request {$request_id} is no longer their confirmed Delete my account request. The account is unpaused and nothing was deleted." );
 				return;
 			}
-			if ( time() < $after ) {
+			$waiting = time() < $after;
+			if ( $waiting && ! empty( $state['hidden'] ) ) {
 				self::queue_at( $after, $user_id );
 				return;
 			}
 		}
 
 		if ( (int) $state['tries'] >= self::STEP_TRIES ) {
-			self::log_unfinished( $user_id, sprintf( 'page %d failed %d times', (int) $state['page'], (int) $state['tries'] ) );
-			return;
+			self::give_up( $user_id, sprintf( 'page %d failed %d times', (int) $state['page'], (int) $state['tries'] ) );
+		}
+		if ( (int) $state['page'] > self::MAX_PAGES ) {
+			self::give_up( $user_id, sprintf( 'still finding rows after %d pages', self::MAX_PAGES ) );
 		}
 		++$state['tries'];
 		update_option( $key, $state, false );
@@ -829,7 +782,25 @@ class Account_Deletion {
 		 * @param int $batch Rows. Default 100.
 		 */
 		$batch = max( 1, (int) apply_filters( 'wb_listora_account_delete_batch', 100 ) );
-		$work  = self::erase_pass( $user_id, (int) $state['page'], (bool) $state['delete'], $batch );
+
+		if ( $waiting ) {
+			// The pause, a page per run: hide the listings, then drop the member's reviews from every rating.
+			$hidden = Account_Manager::hide_listings( $user_id, self::content_post_types(), $batch, self::PAUSE_STATUSES );
+			self::cancel_job( $user_id );
+			$state['tries'] = 0;
+			if ( 0 === $hidden ) {
+				self::recompute_reviewed( $user_id );
+				$state['hidden'] = true;
+			}
+			update_option( $key, $state, false );
+			self::queue_at( $hidden ? time() + self::gap() : self::delete_after( $user_id ), $user_id );
+			return;
+		}
+
+		$work = self::erase_pass( $user_id, (int) $state['page'], (bool) $state['delete'], $batch, (string) ( $state['email'] ?? '' ) );
+		if ( 0 === $work && $request_id && ! self::finish_self_delete( $request_id, $user_id ) ) {
+			return; // The retry queued above runs it again; the job and the pause stay.
+		}
 
 		self::cancel_job( $user_id ); // This page finished: drop its retry.
 		if ( $work > 0 ) {
@@ -837,22 +808,27 @@ class Account_Deletion {
 			$state['page']  = (int) $state['page'] + 1;
 			$state['tries'] = 0;
 			update_option( $key, $state, false );
-
-			/**
-			 * Seconds between two pages of the delete job, so it shares the scheduler with the rest of the site.
-			 *
-			 * @since 2.3.1
-			 *
-			 * @param int $gap Seconds. Default 5.
-			 */
-			self::queue_at( time() + max( 0, (int) apply_filters( 'wb_listora_account_delete_gap', 5 ) ), $user_id );
+			self::queue_at( time() + self::gap(), $user_id );
 			return;
 		}
 
 		self::finish_erase( $user_id );
-		if ( $request_id ) {
-			self::finish_self_delete( $request_id, $user_id );
-		}
+	}
+
+	/**
+	 * Seconds between two pages of the job.
+	 *
+	 * @return int
+	 */
+	private static function gap(): int {
+		/**
+		 * Seconds between two pages of the delete job, so it shares the scheduler with the rest of the site.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param int $gap Seconds. Default 5.
+		 */
+		return max( 0, (int) apply_filters( 'wb_listora_account_delete_gap', 5 ) );
 	}
 
 	/**
@@ -861,20 +837,22 @@ class Account_Deletion {
 	 * @param int  $uid      The member.
 	 * @param int  $page     1-based page.
 	 * @param bool $deleting The member's own deletion: delete reviews and posts instead of the owner's policy.
-	 * @param int  $batch    Row cap per table.
+	 * @param int    $batch    Row cap per table.
+	 * @param string $email    The member's email, for messages sent while signed out.
 	 * @return int Rows touched; 0 means drained.
 	 */
-	private static function erase_pass( int $uid, int $page, bool $deleting, int $batch ): int {
-		global $wpdb;
+	private static function erase_pass( int $uid, int $page, bool $deleting, int $batch, string $email ): int {
 		$work = Privacy_Eraser::erase_user_page( $uid, $batch, $deleting, 1 === $page );
-		// The erasure map's account-deletion plan, a page per table: payments keep the row and lose the billing name and
-		// email; Pro's tables are declared there too.
+		// The erasure map's account-deletion plan, a page per table: payments keep the row, detached and without the
+		// billing name and email; Pro's tables are declared there too.
 		$work += (int) array_sum( Account_Manager::run_erasure_map( $uid, 'on_account_deletion', $batch ) );
-		// Messages the member sent stay in the owner's inbox, from "Deleted account".
-		$work += \WBListora\Core\Leads::anonymize_sender( $uid, $batch );
+		// Messages the member sent, signed in or not, stay in the owner's inbox, from "Deleted account".
+		$work += \WBListora\Core\Leads::anonymize_sender( $uid, $batch, $email );
 
 		if ( $deleting ) {
-			$work += self::remove_posts( $uid, max( 1, (int) ceil( $batch / 10 ) ) );
+			$posts = self::remove_posts( $uid, max( 1, (int) ceil( $batch / 10 ) ) );
+			// Once the posts are gone, the uploads none of them holds any more.
+			$work += $posts ? $posts : self::remove_media( $uid, $batch );
 		}
 
 		/**
@@ -934,19 +912,59 @@ class Account_Deletion {
 		$done = 0;
 		foreach ( self::authored_post_ids( $uid, $limit, 'trash' === $strategy ) as $post_id ) {
 			if ( 'reassign' === $strategy ) {
-				$ok = ! is_wp_error(
+				// A listing the pause hid goes to its new owner as it was before the pause.
+				$prior = (string) get_post_meta( $post_id, Account_Manager::LISTING_PRIOR_STATUS_META, true );
+				$ok    = ! is_wp_error(
 					wp_update_post(
-						array(
-							'ID'          => $post_id,
-							'post_author' => $to,
+						array_filter(
+							array(
+								'ID'          => $post_id,
+								'post_author' => $to,
+								'post_status' => 'listora_deactivated' === get_post_status( $post_id ) ? $prior : '',
+							)
 						),
 						true
 					)
 				);
+				delete_post_meta( $post_id, Account_Manager::LISTING_PRIOR_STATUS_META );
 			} elseif ( 'trash' === $strategy ) {
 				$ok = (bool) wp_trash_post( $post_id );
 			} else {
 				$ok = (bool) wp_delete_post( $post_id, true );
+			}
+			$done += $ok ? 1 : 0;
+		}
+		return $done;
+	}
+
+	/**
+	 * A page of the files the member uploaded through Listora (listing, review and need photos, marked on upload) that
+	 * no remaining post holds: deleted, or given to the first admin when something that stays still uses them. A file
+	 * still attached to a remaining post (a trashed listing) stays with that post.
+	 *
+	 * @param int $uid   The member.
+	 * @param int $limit Files this page.
+	 * @return int Files handled.
+	 */
+	private static function remove_media( int $uid, int $limit ): int {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API selects orphaned uploads by marker; type_status_date and post_author indexes.
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->posts} parent ON parent.ID = p.post_parent WHERE p.post_type = 'attachment' AND p.post_author = %d AND ( p.post_parent = 0 OR parent.ID IS NULL ) AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key IN ( %s, %s ) ) ORDER BY p.ID ASC LIMIT %d", $uid, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, \WBListora\Plugin::MEMBER_MEDIA_META, $limit ) );
+		$admin = self::first_admin_id();
+		$done  = 0;
+		foreach ( array_map( 'intval', (array) $ids ) as $id ) {
+			if ( \WBListora\Core\Listing_Data_Eraser::attachment_used_elsewhere( $id, 0 ) ) {
+				$ok = $admin && ! is_wp_error(
+					wp_update_post(
+						array(
+							'ID'          => $id,
+							'post_author' => $admin,
+						),
+						true
+					)
+				);
+			} else {
+				$ok = (bool) wp_delete_attachment( $id, true );
 			}
 			$done += $ok ? 1 : 0;
 		}
@@ -967,15 +985,16 @@ class Account_Deletion {
 	/**
 	 * The whole erase in this request, for a site where no scheduler accepts the job.
 	 *
-	 * @param int  $user_id  The departing user.
-	 * @param bool $deleting The member's own deletion.
+	 * @param int    $user_id  The departing user.
+	 * @param bool   $deleting The member's own deletion.
+	 * @param string $email    Their email.
 	 * @return void
 	 */
-	private static function purge_now( int $user_id, bool $deleting ): void {
+	private static function purge_now( int $user_id, bool $deleting, string $email ): void {
 		/** This filter is documented in run_erase_step(). */
 		$batch = max( 1, (int) apply_filters( 'wb_listora_account_delete_batch', 100 ) );
-		for ( $page = 1; $page <= 100000; $page++ ) {
-			if ( 0 === self::erase_pass( $user_id, $page, $deleting, $batch ) ) {
+		for ( $page = 1; $page <= self::MAX_PAGES; $page++ ) {
+			if ( 0 === self::erase_pass( $user_id, $page, $deleting, $batch, $email ) ) {
 				break;
 			}
 		}
@@ -1019,46 +1038,40 @@ class Account_Deletion {
 
 	/**
 	 * The last step of a member's own deletion: their data is gone, so delete the account on this site (never an
-	 * administrator) and complete the request.
+	 * administrator), handing any other site content to the first admin, and complete the request.
 	 *
 	 * @param int $request_id The user_request post.
 	 * @param int $user_id    The member.
-	 * @return void
+	 * @return bool False when the account is still there: the caller keeps the job, its retry and the pause.
 	 */
-	private static function finish_self_delete( int $request_id, int $user_id ): void {
+	private static function finish_self_delete( int $request_id, int $user_id ): bool {
 		$user = get_userdata( $user_id );
 		if ( $user ) {
 			if ( user_can( $user, 'manage_options' ) ) {
 				self::log_unfinished( $user_id, 'an administrator is never deleted this way' );
-				return;
+				return false;
 			}
 			$email = (string) $user->user_email;
 
 			/** This action is documented in includes/privacy/class-account-manager.php (2.3.0 and earlier). */
 			do_action( 'wb_listora_before_account_deleted', $user_id, $email );
 			self::run_extra_erasers( $email );
-			self::unpause( $user_id );
 			if ( ! function_exists( 'wp_delete_user' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/user.php';
 			}
 			// Site content outside Listora (a staff member's posts, pages, products) goes to the first admin.
-			$admin = get_users(
-				array(
-					'role'    => 'administrator',
-					'number'  => 1,
-					'orderby' => 'ID',
-					'fields'  => 'ID',
-				)
-			);
+			$admin = self::first_admin_id();
 			if ( ! $admin ) {
 				self::log_unfinished( $user_id, 'no administrator to hand the site content to' );
-				return;
+				return false;
 			}
 			// Single site: the account goes. Multisite: the member leaves this site only.
-			if ( ! wp_delete_user( $user_id, (int) $admin[0] ) ) {
+			if ( ! wp_delete_user( $user_id, $admin ) ) {
 				self::log_unfinished( $user_id, 'WordPress did not delete the account' );
-				return;
+				return false;
 			}
+			delete_user_option( $user_id, self::PAUSE_OPTION ); // Multisite: the account lives on elsewhere, unpaused.
+			self::$paused_memo = null;
 
 			/**
 			 * Fires after a member's own account deletion finished; the account is gone.
@@ -1076,5 +1089,63 @@ class Account_Deletion {
 			}
 			_wp_privacy_completed_request( $request_id );
 		}
+		return true;
+	}
+
+	/**
+	 * A page of the members paused for deletion, soonest first, for the owner's Account deletions screen.
+	 *
+	 * @param int $offset Rows to skip.
+	 * @param int $limit  Rows.
+	 * @return array{ids: int[], total: int}
+	 */
+	public static function paused_members( int $offset, int $limit ): array {
+		global $wpdb;
+		$key = $wpdb->get_blog_prefix() . self::PAUSE_OPTION;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- indexed meta_key reads, one page.
+		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = %s ORDER BY CAST( meta_value AS UNSIGNED ) ASC, user_id ASC LIMIT %d OFFSET %d", $key, $limit, $offset ) );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s", $key ) );
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return array(
+			'ids'   => array_map( 'intval', (array) $ids ),
+			'total' => $total,
+		);
+	}
+
+	/**
+	 * Cancel deletion from the member's account page (their own) or the owner's Account deletions screen (anyone's),
+	 * then back to the page it came from.
+	 *
+	 * @return void
+	 */
+	public static function handle_cancel_post(): void {
+		$user_id = isset( $_REQUEST['user_id'] ) ? absint( $_REQUEST['user_id'] ) : get_current_user_id(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked next, per member.
+		check_admin_referer( 'wb_listora_cancel_account_deletion_' . $user_id );
+		if ( get_current_user_id() !== $user_id && ! current_user_can( 'manage_listora_settings' ) ) {
+			wp_die( esc_html__( 'You can only cancel your own account deletion.', 'wb-listora' ), 403 );
+		}
+		$result = self::cancel_account_deletion( $user_id );
+		$back   = wp_get_referer() ? wp_get_referer() : home_url( '/' );
+		wp_safe_redirect( add_query_arg( 'listora_deletion', is_wp_error( $result ) ? 'not_cancelled' : 'cancelled', remove_query_arg( 'listora_deletion', $back ) ) );
+		exit;
+	}
+
+	/**
+	 * The link that cancels a member's deletion through handle_cancel_post().
+	 *
+	 * @param int $user_id The member.
+	 * @return string
+	 */
+	public static function cancel_url( int $user_id ): string {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action'  => 'wb_listora_cancel_account_deletion',
+					'user_id' => $user_id,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			'wb_listora_cancel_account_deletion_' . $user_id
+		);
 	}
 }
