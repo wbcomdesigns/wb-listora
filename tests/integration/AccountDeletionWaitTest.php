@@ -612,6 +612,12 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
 	}
 
+	public function test_the_notice_says_messages_stay_from_a_deleted_account(): void {
+		foreach ( array( 0, time() + DAY_IN_SECONDS ) as $after ) {
+			$this->assertStringContainsString( 'stay with them, from a deleted account, without the photos and files you sent in them.', Account_Deletion::wait_notice( $after ) );
+		}
+	}
+
 	public function test_a_staff_members_site_content_goes_to_the_first_admin(): void {
 		$admin = (int) get_users(
 			array(
