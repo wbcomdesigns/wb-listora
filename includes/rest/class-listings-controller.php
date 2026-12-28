@@ -1089,6 +1089,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			$data['schema'] = null;
 		}
 
+		// Whether to offer Message: a listing without an owner's account has nobody to receive it.
+		if ( ! $card_mode ) {
+			$data['can_contact'] = wb_listora_feature_enabled( 'contact_form' ) && \WBListora\Contact_Form::can_receive( $post_id );
+		}
+
 		// A member's sign-in is proof enough; a guest needs the token the page prints.
 		if ( ! $card_mode && ! is_user_logged_in() ) {
 			$contact_token = \WBListora\Contact_Form::guest_token( $post_id );

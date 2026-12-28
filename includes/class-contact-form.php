@@ -83,6 +83,24 @@ class Contact_Form {
 	}
 
 	/**
+	 * Whether the current visitor can message this listing. Offering a form and
+	 * then refusing the message wastes the sender's time, and after a block it
+	 * tells them more than showing no form does.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $listing_id Listing ID.
+	 * @return bool False when the owner's account is gone, the visitor is the owner, or one of them blocked the other.
+	 */
+	public static function can_receive( int $listing_id ): bool {
+		$owner  = (int) get_post_field( 'post_author', $listing_id );
+		$viewer = get_current_user_id();
+
+		return $owner && get_userdata( $owner ) && $owner !== $viewer
+			&& ( ! $viewer || Core\Member_Blocks::can_contact( $viewer, $owner ) );
+	}
+
+	/**
 	 * Per-listing nonce action.
 	 *
 	 * @param int $listing_id Listing ID.
@@ -270,8 +288,8 @@ class Contact_Form {
 		// counter and throttle each other. Cap and window are unchanged.
 		$identity = wb_listora_contact_rate_limit_identity( $listing_id );
 
-		$sender_key   = 'wb_listora_contact_' . $identity['scope'] . '_' . md5( $identity['id'] . '|' . $listing_id );
-		$sender = wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS );
+		$sender_key = 'wb_listora_contact_' . $identity['scope'] . '_' . md5( $identity['id'] . '|' . $listing_id );
+		$sender     = wb_listora_window_counter( $sender_key, HOUR_IN_SECONDS );
 		if ( $sender['count'] >= 3 ) {
 			return new \WP_Error(
 				'listora_rate_limit',
@@ -285,7 +303,7 @@ class Contact_Form {
 			);
 		}
 
-		$listing_key   = 'wb_listora_contact_listing_' . $listing_id;
+		$listing_key = 'wb_listora_contact_listing_' . $listing_id;
 		$listing     = wb_listora_window_counter( $listing_key, DAY_IN_SECONDS );
 		/**
 		 * Filter the per-listing daily contact-form cap.
@@ -413,17 +431,7 @@ class Contact_Form {
 			return;
 		}
 
-		// Don't show the owner their own contact form.
-		$post = get_post( (int) $listing_id );
-		if ( $post && is_user_logged_in() && get_current_user_id() === (int) $post->post_author ) {
-			return;
-		}
-
-		// Nor show a form that would be refused on submit — offering it and
-		// then rejecting the message wastes the sender's time and tells them
-		// more about the block than not showing it does.
-		if ( $post && is_user_logged_in() && class_exists( '\WBListora\Core\Member_Blocks' )
-			&& ! \WBListora\Core\Member_Blocks::can_contact( get_current_user_id(), (int) $post->post_author ) ) {
+		if ( ! self::can_receive( (int) $listing_id ) ) {
 			return;
 		}
 

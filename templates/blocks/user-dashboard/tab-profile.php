@@ -85,7 +85,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field">
 				<label for="listora-display-name" class="listora-submission__label"><?php esc_html_e( 'Display Name', 'wb-listora' ); ?> <span class="required">*</span></label>
-				<input type="text" id="listora-display-name" name="display_name" class="listora-input" required
+				<input type="text" id="listora-display-name" name="display_name" class="listora-input" maxlength="250" required
 					value="<?php echo esc_attr( $user->display_name ); ?>" />
 			</div>
 

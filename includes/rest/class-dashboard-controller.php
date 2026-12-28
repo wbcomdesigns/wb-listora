@@ -772,6 +772,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 			if ( '' === trim( sanitize_text_field( (string) $request->get_param( 'display_name' ) ) ) ) {
 				return new \WP_Error( 'listora_display_name_required', __( 'Please enter a display name.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
+			if ( mb_strlen( (string) $request->get_param( 'display_name' ) ) > 250 ) {
+				return new \WP_Error( 'listora_display_name_too_long', __( 'The display name is too long. Use 250 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
+			}
 			$data['display_name'] = $request->get_param( 'display_name' );
 		}
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T04:02:25+00:00\n"
+"POT-Creation-Date: 2026-12-28T07:05:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -88,49 +88,49 @@ msgid "More categories"
 msgstr ""
 
 #: blocks/listing-detail/render.php:56
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:39
 #: includes/submission-field-renderer.php:473
 msgid "Sunday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:57
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:40
 #: includes/submission-field-renderer.php:467
 msgid "Monday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:58
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:41
 #: includes/submission-field-renderer.php:468
 msgid "Tuesday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:59
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:42
 #: includes/submission-field-renderer.php:469
 msgid "Wednesday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:60
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:43
 #: includes/submission-field-renderer.php:470
 msgid "Thursday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:61
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:44
 #: includes/submission-field-renderer.php:471
 msgid "Friday"
 msgstr ""
 
 #: blocks/listing-detail/render.php:62
-#: includes/class-template-helpers.php:2611
+#: includes/class-template-helpers.php:2628
 #: includes/core/class-business-hours.php:45
 #: includes/submission-field-renderer.php:472
 msgid "Saturday"
@@ -184,7 +184,7 @@ msgstr ""
 #: blocks/user-dashboard/render.php:464
 #: includes/admin/class-listing-columns.php:630
 #: includes/helpers.php:701
-#: templates/blocks/user-dashboard/tab-listings.php:146
+#: templates/blocks/user-dashboard/tab-listings.php:147
 msgid "Expired"
 msgstr ""
 
@@ -237,7 +237,7 @@ msgstr ""
 #: includes/import-export/class-hivepress-migrator.php:274
 #: includes/search/search-url-helpers.php:237
 #: templates/blocks/listing-card/card-image.php:77
-#: templates/blocks/user-dashboard/tab-listings.php:266
+#: templates/blocks/user-dashboard/tab-listings.php:267
 #: src/blocks/listing-featured/index.js:64
 #: src/blocks/listing-search/index.js:57
 msgid "Featured"
@@ -269,7 +269,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: blocks/listing-detail/render.php:548
-#: includes/class-contact-form.php:451
+#: includes/class-contact-form.php:459
 msgid "Contact owner"
 msgstr ""
 
@@ -291,7 +291,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:562
 #: blocks/listing-detail/render.php:1101
 #: blocks/user-dashboard/render.php:887
-#: includes/class-template-helpers.php:486
+#: includes/class-template-helpers.php:503
 #: includes/privacy/class-privacy-exporter.php:442
 #: templates/blocks/user-dashboard/nav.php:173
 #: src/blocks/user-dashboard/index.js:35
@@ -315,7 +315,7 @@ msgstr ""
 
 #: blocks/listing-detail/render.php:644
 #: includes/admin/class-settings-page.php:575
-#: templates/blocks/user-dashboard/tab-listings.php:512
+#: templates/blocks/user-dashboard/tab-listings.php:513
 msgid "More"
 msgstr ""
 
@@ -342,7 +342,7 @@ msgstr ""
 #. translators: %s: date the listing stays featured until.
 #: blocks/listing-detail/render.php:704
 #: includes/admin/class-listing-columns.php:378
-#: templates/blocks/user-dashboard/tab-listings.php:270
+#: templates/blocks/user-dashboard/tab-listings.php:271
 #, php-format
 msgid "Featured until %s"
 msgstr ""
@@ -359,8 +359,8 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1602
 #: includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
-#: templates/blocks/user-dashboard/tab-listings.php:580
-#: templates/blocks/user-dashboard/tab-listings.php:783
+#: templates/blocks/user-dashboard/tab-listings.php:581
+#: templates/blocks/user-dashboard/tab-listings.php:784
 msgid "Close"
 msgstr ""
 
@@ -400,8 +400,8 @@ msgstr ""
 #: templates/blocks/listing-reviews/review-form.php:124
 #: templates/blocks/reviews/reply-form.php:55
 #: templates/blocks/reviews/report-modal.php:43
-#: templates/blocks/user-dashboard/tab-listings.php:679
-#: templates/blocks/user-dashboard/tab-listings.php:809
+#: templates/blocks/user-dashboard/tab-listings.php:680
+#: templates/blocks/user-dashboard/tab-listings.php:810
 #: assets/js/admin/type-editor.js:874
 msgid "Cancel"
 msgstr ""
@@ -569,8 +569,8 @@ msgstr ""
 #: includes/admin/class-services-metabox.php:236
 #: includes/admin/class-services-metabox.php:314
 #: includes/admin/class-type-editor.php:309
-#: templates/blocks/user-dashboard/tab-credits.php:424
-#: templates/blocks/user-dashboard/tab-credits.php:468
+#: templates/blocks/user-dashboard/tab-credits.php:425
+#: templates/blocks/user-dashboard/tab-credits.php:469
 #: assets/js/admin/type-editor.js:481
 msgid "Type"
 msgstr ""
@@ -766,7 +766,7 @@ msgstr ""
 #: includes/admin/class-type-editor.php:388
 #: includes/integrations/class-product-pages.php:179
 #: includes/integrations/class-product-pages.php:239
-#: templates/blocks/user-dashboard/tab-listings.php:144
+#: templates/blocks/user-dashboard/tab-listings.php:145
 msgid "Active"
 msgstr ""
 
@@ -802,7 +802,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:414
 #: includes/admin/class-settings-page.php:501
 #: includes/admin/class-type-editor.php:700
-#: includes/class-template-helpers.php:485
+#: includes/class-template-helpers.php:502
 #: includes/import-export/class-geodirectory-migrator.php:337
 #: templates/blocks/listing-detail/tabs.php:119
 #: templates/blocks/user-dashboard/nav.php:149
@@ -899,9 +899,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: blocks/user-dashboard/render.php:1011
-#: includes/class-template-helpers.php:702
-#: templates/blocks/user-dashboard/tab-credits.php:258
-#: templates/blocks/user-dashboard/tab-credits.php:311
+#: includes/class-template-helpers.php:719
+#: templates/blocks/user-dashboard/tab-credits.php:259
+#: templates/blocks/user-dashboard/tab-credits.php:312
 msgid "Buy Credits"
 msgstr ""
 
@@ -1015,8 +1015,8 @@ msgstr ""
 
 #: includes/admin/class-admin-table.php:214
 #: includes/admin/class-admin-table.php:400
-#: templates/blocks/user-dashboard/tab-leads.php:31
-#: templates/blocks/user-dashboard/tab-listings.php:149
+#: templates/blocks/user-dashboard/tab-leads.php:32
+#: templates/blocks/user-dashboard/tab-listings.php:150
 msgid "Apply"
 msgstr ""
 
@@ -1039,8 +1039,8 @@ msgstr ""
 #: includes/admin/class-taxonomy-fields.php:484
 #: includes/admin/class-taxonomy-fields.php:637
 #: includes/admin/class-taxonomy-fields.php:667
-#: templates/blocks/user-dashboard/tab-leads.php:33
-#: templates/blocks/user-dashboard/tab-listings.php:151
+#: templates/blocks/user-dashboard/tab-leads.php:34
+#: templates/blocks/user-dashboard/tab-listings.php:152
 msgid "Clear"
 msgstr ""
 
@@ -1120,7 +1120,7 @@ msgstr ""
 #: includes/import-export/class-directorist-migrator.php:279
 #: includes/import-export/class-geodirectory-migrator.php:343
 #: includes/import-export/class-hivepress-migrator.php:322
-#: templates/blocks/user-dashboard/tab-listings.php:660
+#: templates/blocks/user-dashboard/tab-listings.php:661
 msgid "Categories"
 msgstr ""
 
@@ -1504,7 +1504,7 @@ msgstr ""
 #: includes/admin/class-admin.php:2200
 #: includes/admin/class-email-log-page.php:159
 #: includes/admin/class-leads-page.php:152
-#: templates/blocks/listing-search/filters.php:244
+#: templates/blocks/listing-search/filters.php:247
 #: templates/blocks/listing-search/search.php:63
 #: src/blocks/listing-search/index.js:187
 #: src/shared/components/SpacingControl.js:51
@@ -1589,7 +1589,7 @@ msgstr ""
 #: includes/privacy/class-privacy-exporter.php:326
 #: includes/privacy/class-privacy-exporter.php:434
 #: templates/blocks/user-dashboard/review-share.php:29
-#: templates/blocks/user-dashboard/tab-leads.php:24
+#: templates/blocks/user-dashboard/tab-leads.php:25
 #: src/blocks/listing-submission/index.js:72
 msgid "Listing"
 msgstr ""
@@ -1618,16 +1618,16 @@ msgstr ""
 #: includes/admin/class-type-editor.php:592
 #: includes/privacy/class-privacy-exporter.php:233
 #: includes/privacy/class-privacy-exporter.php:342
-#: templates/blocks/user-dashboard/tab-listings.php:126
+#: templates/blocks/user-dashboard/tab-listings.php:127
 msgid "Status"
 msgstr ""
 
 #: includes/admin/class-admin.php:1841
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:337
-#: templates/blocks/user-dashboard/tab-credits.php:423
-#: templates/blocks/user-dashboard/tab-credits.php:465
+#: templates/blocks/listing-search/filters.php:340
+#: templates/blocks/user-dashboard/tab-credits.php:424
+#: templates/blocks/user-dashboard/tab-credits.php:466
 msgid "Date"
 msgstr ""
 
@@ -1656,8 +1656,8 @@ msgstr ""
 #: includes/admin/class-leads-page.php:259
 #: includes/admin/class-services-metabox.php:151
 #: includes/class-assets.php:505
-#: templates/blocks/user-dashboard/tab-listings.php:536
-#: templates/blocks/user-dashboard/tab-listings.php:751
+#: templates/blocks/user-dashboard/tab-listings.php:537
+#: templates/blocks/user-dashboard/tab-listings.php:752
 msgid "Delete"
 msgstr ""
 
@@ -1666,8 +1666,8 @@ msgid "No reviews waiting"
 msgstr ""
 
 #: includes/admin/class-admin.php:1854
-#: templates/blocks/listing-detail/tabs.php:680
-#: templates/blocks/listing-reviews/reviews.php:104
+#: templates/blocks/listing-detail/tabs.php:681
+#: templates/blocks/listing-reviews/reviews.php:105
 #: templates/blocks/user-dashboard/tab-reviews.php:200
 msgid "No reviews yet"
 msgstr ""
@@ -2400,7 +2400,7 @@ msgstr ""
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
-#: templates/blocks/user-dashboard/tab-listings.php:627
+#: templates/blocks/user-dashboard/tab-listings.php:628
 msgid "Description"
 msgstr ""
 
@@ -2711,7 +2711,7 @@ msgid "Demo import"
 msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:39
-#: includes/class-assets.php:943
+#: includes/class-assets.php:944
 msgid "Re-run Demo Import"
 msgstr ""
 
@@ -2738,7 +2738,7 @@ msgid "Delete demo data"
 msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:85
-#: includes/class-assets.php:949
+#: includes/class-assets.php:950
 msgid "Delete Demo Data"
 msgstr ""
 
@@ -2768,8 +2768,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1194
-#: includes/rest/class-reviews-controller.php:1275
+#: includes/rest/class-reviews-controller.php:1239
+#: includes/rest/class-reviews-controller.php:1320
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -2857,7 +2857,7 @@ msgstr[1] ""
 #: includes/admin/class-email-log-page.php:180
 #: includes/admin/class-email-log-page.php:246
 #: includes/class-assets.php:441
-#: includes/class-assets.php:845
+#: includes/class-assets.php:846
 #: includes/core/class-leads.php:496
 msgid "Sent"
 msgstr ""
@@ -2882,8 +2882,8 @@ msgstr ""
 #: includes/admin/class-email-log-page.php:183
 #: includes/admin/class-leads-page.php:303
 #: includes/admin/class-settings-page.php:1566
-#: includes/class-template-helpers.php:603
-#: includes/class-template-helpers.php:1944
+#: includes/class-template-helpers.php:620
+#: includes/class-template-helpers.php:1961
 #: includes/core/class-field-registry.php:94
 #: includes/core/class-listing-type-defaults.php:135
 #: includes/core/class-listing-type-defaults.php:262
@@ -2905,7 +2905,7 @@ msgid "To"
 msgstr ""
 
 #: includes/admin/class-email-log-page.php:185
-#: includes/class-assets.php:852
+#: includes/class-assets.php:853
 msgid "Result"
 msgstr ""
 
@@ -2937,7 +2937,7 @@ msgstr ""
 
 #: includes/admin/class-email-log-page.php:263
 #: includes/admin/class-email-templates-page.php:556
-#: includes/class-assets.php:851
+#: includes/class-assets.php:852
 msgid "Subject"
 msgstr ""
 
@@ -3152,7 +3152,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:560
 #: includes/admin/class-leads-page.php:178
 #: includes/admin/class-leads-page.php:313
-#: includes/class-contact-form.php:482
+#: includes/class-contact-form.php:490
 #: includes/core/class-leads.php:492
 msgid "Message"
 msgstr ""
@@ -3220,8 +3220,8 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:400
 #: includes/admin/class-pro-promotion.php:439
 #: includes/admin/class-settings-page.php:768
-#: includes/class-template-helpers.php:1197
-#: includes/class-template-helpers.php:1234
+#: includes/class-template-helpers.php:1214
+#: includes/class-template-helpers.php:1251
 #: includes/integrations/class-product-pages.php:78
 msgid "Pro"
 msgstr ""
@@ -3236,7 +3236,7 @@ msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:189
 #: includes/admin/class-settings-page.php:870
-#: includes/class-assets.php:858
+#: includes/class-assets.php:859
 msgid "Reset this tab"
 msgstr ""
 
@@ -3551,13 +3551,13 @@ msgid "CSV file"
 msgstr ""
 
 #: includes/admin/class-import-export-tabs.php:160
-#: includes/class-assets.php:838
-#: includes/class-assets.php:925
+#: includes/class-assets.php:839
+#: includes/class-assets.php:926
 msgid "Import CSV"
 msgstr ""
 
 #: includes/admin/class-import-export-tabs.php:173
-#: includes/class-assets.php:938
+#: includes/class-assets.php:939
 msgid "Importing listings in the background…"
 msgstr ""
 
@@ -3600,7 +3600,7 @@ msgid "Dry run (validate without importing)"
 msgstr ""
 
 #: includes/admin/class-import-export-tabs.php:284
-#: includes/class-assets.php:881
+#: includes/class-assets.php:882
 msgid "Start Migration"
 msgstr ""
 
@@ -3686,7 +3686,7 @@ msgstr ""
 #: includes/class-assets.php:438
 #: templates/blocks/listing-detail/tabs.php:578
 #: templates/blocks/user-dashboard/overview-recent.php:124
-#: templates/blocks/user-dashboard/tab-leads.php:83
+#: templates/blocks/user-dashboard/tab-leads.php:84
 #: templates/blocks/user-dashboard/tab-reviews.php:159
 msgid "Reply"
 msgstr ""
@@ -3696,7 +3696,7 @@ msgstr ""
 #: includes/admin/class-setup-wizard.php:853
 #: includes/class-assets.php:456
 #: templates/blocks/user-dashboard/overview-recent.php:83
-#: templates/blocks/user-dashboard/tab-listings.php:506
+#: templates/blocks/user-dashboard/tab-listings.php:507
 msgid "View"
 msgstr ""
 
@@ -3710,8 +3710,8 @@ msgstr ""
 
 #. translators: %s: date the reply was sent.
 #: includes/admin/class-leads-page.php:288
-#: templates/blocks/user-dashboard/tab-leads.php:65
-#: templates/blocks/user-dashboard/tab-leads.php:84
+#: templates/blocks/user-dashboard/tab-leads.php:66
+#: templates/blocks/user-dashboard/tab-leads.php:85
 #, php-format
 msgid "Replied %s"
 msgstr ""
@@ -3763,7 +3763,7 @@ msgid "Sent from your site as \"%1$s via %2$s\". When %3$s answers, it comes to 
 msgstr ""
 
 #: includes/admin/class-leads-page.php:332
-#: templates/blocks/user-dashboard/tab-leads.php:90
+#: templates/blocks/user-dashboard/tab-leads.php:91
 msgid "Send reply"
 msgstr ""
 
@@ -4480,17 +4480,17 @@ msgstr ""
 #: includes/admin/class-pro-promotion.php:204
 #: includes/admin/class-pro-promotion.php:409
 #: includes/admin/class-pro-promotion.php:449
-#: includes/class-template-helpers.php:1182
+#: includes/class-template-helpers.php:1199
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: includes/admin/class-pro-promotion.php:205
-#: includes/class-template-helpers.php:1236
+#: includes/class-template-helpers.php:1253
 msgid "Requires Pro"
 msgstr ""
 
 #: includes/admin/class-pro-promotion.php:206
-#: includes/class-assets.php:883
+#: includes/class-assets.php:884
 #: assets/js/admin/type-editor.js:1025
 msgid "Network error. Please try again."
 msgstr ""
@@ -4754,7 +4754,7 @@ msgid "Offensive or inappropriate"
 msgstr ""
 
 #: includes/admin/class-report-metabox.php:58
-#: includes/class-template-helpers.php:868
+#: includes/class-template-helpers.php:885
 msgid "Something else"
 msgstr ""
 
@@ -4807,13 +4807,13 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1820
 #: includes/schema/class-schema-generator.php:345
 #: templates/blocks/listing-detail/tabs.php:112
-#: templates/blocks/user-dashboard/tab-listings.php:490
+#: templates/blocks/user-dashboard/tab-listings.php:491
 msgid "Services"
 msgstr ""
 
 #. translators: %d: number of services on this listing.
 #: includes/admin/class-services-metabox.php:123
-#: templates/blocks/user-dashboard/tab-listings.php:289
+#: templates/blocks/user-dashboard/tab-listings.php:290
 #, php-format
 msgid "%d service"
 msgid_plural "%d services"
@@ -4831,7 +4831,7 @@ msgstr ""
 #: includes/admin/class-services-metabox.php:144
 #: includes/admin/class-services-metabox.php:204
 #: includes/admin/class-services-metabox.php:282
-#: templates/blocks/user-dashboard/tab-listings.php:611
+#: templates/blocks/user-dashboard/tab-listings.php:612
 msgid "Photo"
 msgstr ""
 
@@ -4854,7 +4854,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1492
 #: includes/core/class-listing-type-defaults.php:1712
 #: includes/import-export/class-directorist-migrator.php:249
-#: templates/blocks/user-dashboard/tab-listings.php:631
+#: templates/blocks/user-dashboard/tab-listings.php:632
 msgid "Price"
 msgstr ""
 
@@ -4940,7 +4940,7 @@ msgid "Remove"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:420
-#: templates/blocks/user-dashboard/tab-listings.php:637
+#: templates/blocks/user-dashboard/tab-listings.php:638
 msgid "Fixed"
 msgstr ""
 
@@ -4949,21 +4949,21 @@ msgid "Starting from"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:422
-#: templates/blocks/user-dashboard/tab-listings.php:639
+#: templates/blocks/user-dashboard/tab-listings.php:640
 msgid "Hourly"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:423
 #: includes/class-assets.php:481
-#: includes/class-template-helpers.php:2082
-#: includes/class-template-helpers.php:3641
+#: includes/class-template-helpers.php:2099
+#: includes/class-template-helpers.php:3658
 #: includes/integrations/class-product-pages.php:177
-#: templates/blocks/user-dashboard/tab-listings.php:640
+#: templates/blocks/user-dashboard/tab-listings.php:641
 msgid "Free"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:424
-#: includes/class-template-helpers.php:3644
+#: includes/class-template-helpers.php:3661
 msgid "Contact for price"
 msgstr ""
 
@@ -5020,7 +5020,7 @@ msgid "The map provider and where maps start."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:516
-#: includes/class-template-helpers.php:488
+#: includes/class-template-helpers.php:505
 #: templates/blocks/user-dashboard/nav.php:188
 msgid "Credits"
 msgstr ""
@@ -5132,7 +5132,7 @@ msgstr ""
 
 #: includes/admin/class-settings-page.php:992
 #: includes/admin/class-setup-wizard.php:613
-#: includes/class-template-helpers.php:611
+#: includes/class-template-helpers.php:628
 #: includes/core/class-settings-registry.php:511
 #: includes/import-export/class-geodirectory-migrator.php:301
 msgid "Country"
@@ -5304,7 +5304,7 @@ msgid "Member dashboard"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:1144
-#: includes/class-template-helpers.php:484
+#: includes/class-template-helpers.php:501
 #: templates/blocks/user-dashboard/nav.php:141
 msgid "My Listings"
 msgstr ""
@@ -5320,7 +5320,7 @@ msgstr ""
 
 #. translators: %s: listing title
 #: includes/admin/class-settings-page.php:1148
-#: includes/rest/class-dashboard-controller.php:986
+#: includes/rest/class-dashboard-controller.php:989
 #: includes/workflow/class-suite-notifications.php:76
 #, php-format
 msgid "Your listing \"%s\" was approved"
@@ -5841,8 +5841,8 @@ msgstr ""
 #: includes/admin/class-type-editor.php:396
 #: includes/class-assets.php:314
 #: templates/blocks/user-dashboard/overview-recent.php:78
-#: templates/blocks/user-dashboard/tab-listings.php:495
-#: templates/blocks/user-dashboard/tab-listings.php:746
+#: templates/blocks/user-dashboard/tab-listings.php:496
+#: templates/blocks/user-dashboard/tab-listings.php:747
 msgid "Edit"
 msgstr ""
 
@@ -6565,7 +6565,7 @@ msgid "This site needs another step to sign you in. Use the WordPress approval s
 msgstr ""
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:821
+#: includes/rest/class-dashboard-controller.php:824
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -6797,12 +6797,12 @@ msgid "Photos & Media"
 msgstr ""
 
 #: includes/class-assets.php:320
-#: templates/blocks/user-dashboard/tab-listings.php:795
+#: templates/blocks/user-dashboard/tab-listings.php:796
 msgid "Plan"
 msgstr ""
 
 #: includes/class-assets.php:321
-#: templates/blocks/user-dashboard/tab-listings.php:797
+#: templates/blocks/user-dashboard/tab-listings.php:798
 msgid "Cost"
 msgstr ""
 
@@ -6811,7 +6811,7 @@ msgid "Coupon"
 msgstr ""
 
 #: includes/class-assets.php:324
-#: includes/class-template-helpers.php:1774
+#: includes/class-template-helpers.php:1791
 #: includes/core/class-listing-type-defaults.php:393
 #: templates/blocks/listing-detail/tabs.php:197
 msgid "Yes"
@@ -6857,7 +6857,7 @@ msgid "These existing listings look similar to what you entered. Please review t
 msgstr ""
 
 #: includes/class-assets.php:335
-#: templates/blocks/user-dashboard/tab-credits.php:226
+#: templates/blocks/user-dashboard/tab-credits.php:227
 msgid "credit"
 msgid_plural "credits"
 msgstr[0] ""
@@ -6932,7 +6932,7 @@ msgid "Please fill in all required fields."
 msgstr ""
 
 #: includes/class-assets.php:356
-#: includes/class-assets.php:844
+#: includes/class-assets.php:845
 #: includes/workflow/class-email-verification.php:483
 msgid "Sending…"
 msgstr ""
@@ -6946,7 +6946,7 @@ msgid "Please log in to continue."
 msgstr ""
 
 #: includes/class-assets.php:359
-#: templates/blocks/listing-search/filters.php:294
+#: templates/blocks/listing-search/filters.php:297
 msgid "Open Now"
 msgstr ""
 
@@ -7101,7 +7101,7 @@ msgid "Write your reply..."
 msgstr ""
 
 #: includes/class-assets.php:439
-#: includes/class-assets.php:916
+#: includes/class-assets.php:917
 msgid "Sending..."
 msgstr ""
 
@@ -7253,7 +7253,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-assets.php:479
-#: templates/blocks/user-dashboard/tab-listings.php:451
+#: templates/blocks/user-dashboard/tab-listings.php:452
 msgid "Buy credits"
 msgstr ""
 
@@ -7265,7 +7265,7 @@ msgstr ""
 
 #. translators: %s: number of credits
 #: includes/class-assets.php:483
-#: templates/blocks/user-dashboard/tab-credits.php:327
+#: templates/blocks/user-dashboard/tab-credits.php:328
 #, php-format
 msgid "%s credit"
 msgid_plural "%s credits"
@@ -7295,7 +7295,7 @@ msgstr ""
 #. translators: %s: expiration date
 #: includes/class-assets.php:490
 #: templates/blocks/user-dashboard/overview-recent.php:69
-#: templates/blocks/user-dashboard/tab-listings.php:235
+#: templates/blocks/user-dashboard/tab-listings.php:236
 #, php-format
 msgid "Expires %s"
 msgstr ""
@@ -7323,7 +7323,7 @@ msgid "Deactivate listing?"
 msgstr ""
 
 #: includes/class-assets.php:502
-#: templates/blocks/user-dashboard/tab-listings.php:530
+#: templates/blocks/user-dashboard/tab-listings.php:531
 msgid "Deactivate"
 msgstr ""
 
@@ -7364,7 +7364,7 @@ msgid "Reactivate listing?"
 msgstr ""
 
 #: includes/class-assets.php:514
-#: templates/blocks/user-dashboard/tab-listings.php:524
+#: templates/blocks/user-dashboard/tab-listings.php:525
 msgid "Reactivate"
 msgstr ""
 
@@ -7481,285 +7481,285 @@ msgstr ""
 msgid "Reply could not be saved. Please try again."
 msgstr ""
 
-#: includes/class-assets.php:829
-#: includes/class-assets.php:920
-msgid "Generating export..."
-msgstr ""
-
 #: includes/class-assets.php:830
 #: includes/class-assets.php:921
-msgid "Download started."
+msgid "Generating export..."
 msgstr ""
 
 #: includes/class-assets.php:831
 #: includes/class-assets.php:922
-msgid "Please select a listing type."
+msgid "Download started."
 msgstr ""
 
 #: includes/class-assets.php:832
 #: includes/class-assets.php:923
-msgid "Please select a CSV file."
+msgid "Please select a listing type."
 msgstr ""
 
 #: includes/class-assets.php:833
-#: includes/class-assets.php:863
 #: includes/class-assets.php:924
-msgid "Importing..."
+msgid "Please select a CSV file."
 msgstr ""
 
 #: includes/class-assets.php:834
-#: includes/class-assets.php:873
-#: includes/class-assets.php:926
-msgid "Imported:"
+#: includes/class-assets.php:864
+#: includes/class-assets.php:925
+msgid "Importing..."
 msgstr ""
 
 #: includes/class-assets.php:835
 #: includes/class-assets.php:874
-#: includes/class-assets.php:928
-msgid "Skipped:"
+#: includes/class-assets.php:927
+msgid "Imported:"
 msgstr ""
 
 #: includes/class-assets.php:836
 #: includes/class-assets.php:875
 #: includes/class-assets.php:929
-msgid "Errors:"
+msgid "Skipped:"
 msgstr ""
 
 #: includes/class-assets.php:837
+#: includes/class-assets.php:876
 #: includes/class-assets.php:930
+msgid "Errors:"
+msgstr ""
+
+#: includes/class-assets.php:838
+#: includes/class-assets.php:931
 msgid "dry run"
 msgstr ""
 
-#: includes/class-assets.php:839
-#: includes/class-assets.php:931
+#: includes/class-assets.php:840
+#: includes/class-assets.php:932
 msgid "Import failed."
 msgstr ""
 
-#: includes/class-assets.php:840
+#: includes/class-assets.php:841
 msgid "Map columns"
 msgstr ""
 
-#: includes/class-assets.php:841
+#: includes/class-assets.php:842
 msgid "Match each CSV column to a listing field. Unmatched columns are skipped."
 msgstr ""
 
-#: includes/class-assets.php:842
+#: includes/class-assets.php:843
 msgid "WordPress API helper is not loaded."
 msgstr ""
 
-#: includes/class-assets.php:843
+#: includes/class-assets.php:844
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-assets.php:846
+#: includes/class-assets.php:847
 msgid "Failed:"
 msgstr ""
 
-#: includes/class-assets.php:847
+#: includes/class-assets.php:848
 msgid "Error:"
 msgstr ""
 
-#: includes/class-assets.php:848
+#: includes/class-assets.php:849
 msgid "Sent At (UTC)"
 msgstr ""
 
-#: includes/class-assets.php:849
+#: includes/class-assets.php:850
 #: includes/core/class-listing-type-defaults.php:777
 msgid "Event"
 msgstr ""
 
-#: includes/class-assets.php:850
+#: includes/class-assets.php:851
 msgid "Recipient"
 msgstr ""
 
-#: includes/class-assets.php:853
+#: includes/class-assets.php:854
 msgid "No activity yet. Use the Send Test panel in Settings → Notifications to record an entry."
 msgstr ""
 
-#: includes/class-assets.php:854
+#: includes/class-assets.php:855
 msgid "Failed to load log:"
 msgstr ""
 
 #. translators: %s: settings tab name, e.g. "General".
-#: includes/class-assets.php:856
+#: includes/class-assets.php:857
 #, php-format
 msgid "Reset %s?"
 msgstr ""
 
-#: includes/class-assets.php:857
+#: includes/class-assets.php:858
 msgid "Everything on this tab goes back to its default. Your other tabs keep their settings. This cannot be undone."
 msgstr ""
 
-#: includes/class-assets.php:859
+#: includes/class-assets.php:860
 msgid "Every feature goes back to its default: some that you turned off will switch on, and some you turned on will switch off. Your other tabs keep their settings."
 msgstr ""
 
-#: includes/class-assets.php:860
+#: includes/class-assets.php:861
 msgid "Reset failed:"
 msgstr ""
 
-#: includes/class-assets.php:861
+#: includes/class-assets.php:862
 msgid "Could not load the preview."
 msgstr ""
 
-#: includes/class-assets.php:862
+#: includes/class-assets.php:863
 msgid "Export failed:"
 msgstr ""
 
-#: includes/class-assets.php:864
+#: includes/class-assets.php:865
 msgid "Imported successfully!"
 msgstr ""
 
-#: includes/class-assets.php:865
+#: includes/class-assets.php:866
 msgid "Import failed:"
 msgstr ""
 
-#: includes/class-assets.php:866
+#: includes/class-assets.php:867
 msgid "Please select a JSON file first."
 msgstr ""
 
-#: includes/class-assets.php:867
+#: includes/class-assets.php:868
 msgid "Invalid JSON file."
 msgstr ""
 
-#: includes/class-assets.php:868
+#: includes/class-assets.php:869
 msgid "Replace current settings?"
 msgstr ""
 
-#: includes/class-assets.php:869
+#: includes/class-assets.php:870
 msgid "Settings in the file will replace your current ones. Anything the file does not include stays as it is."
 msgstr ""
 
-#: includes/class-assets.php:870
+#: includes/class-assets.php:871
 msgid "Replace settings"
 msgstr ""
 
-#: includes/class-assets.php:871
+#: includes/class-assets.php:872
 msgid "Starting..."
 msgstr ""
 
-#: includes/class-assets.php:872
+#: includes/class-assets.php:873
 msgid "Migrating..."
 msgstr ""
 
-#: includes/class-assets.php:876
+#: includes/class-assets.php:877
 msgid "Migration completed with errors. Check the logs for details."
 msgstr ""
 
-#: includes/class-assets.php:877
+#: includes/class-assets.php:878
 msgid "Dry run complete. No data was imported. Run again without dry run to import."
 msgstr ""
 
-#: includes/class-assets.php:878
+#: includes/class-assets.php:879
 msgid "Migration completed successfully."
 msgstr ""
 
-#: includes/class-assets.php:879
+#: includes/class-assets.php:880
 msgid "Migration failed."
 msgstr ""
 
-#: includes/class-assets.php:880
+#: includes/class-assets.php:881
 msgid "Complete"
 msgstr ""
 
-#: includes/class-assets.php:882
+#: includes/class-assets.php:883
 msgid "Request failed."
 msgstr ""
 
-#: includes/class-assets.php:915
+#: includes/class-assets.php:916
 msgid "Please enter a reply."
 msgstr ""
 
-#: includes/class-assets.php:917
+#: includes/class-assets.php:918
 msgid "Send Reply"
 msgstr ""
 
-#: includes/class-assets.php:918
+#: includes/class-assets.php:919
 msgid "Reply saved."
 msgstr ""
 
-#: includes/class-assets.php:919
+#: includes/class-assets.php:920
 msgid "Failed to save reply."
 msgstr ""
 
-#: includes/class-assets.php:927
+#: includes/class-assets.php:928
 msgid "Kept as drafts:"
 msgstr ""
 
-#: includes/class-assets.php:932
+#: includes/class-assets.php:933
 #: includes/core/class-post-types.php:156
 msgid "View Listings"
 msgstr ""
 
-#: includes/class-assets.php:933
+#: includes/class-assets.php:934
 msgid "View Action Scheduler"
 msgstr ""
 
-#: includes/class-assets.php:934
+#: includes/class-assets.php:935
 msgid "Import queued."
 msgstr ""
 
-#: includes/class-assets.php:935
+#: includes/class-assets.php:936
 msgid "Continue import"
 msgstr ""
 
-#: includes/class-assets.php:936
+#: includes/class-assets.php:937
 msgid "Rows left out, add them by hand:"
 msgstr ""
 
-#: includes/class-assets.php:937
+#: includes/class-assets.php:938
 msgid "Import failed - retrying…"
 msgstr ""
 
-#: includes/class-assets.php:939
+#: includes/class-assets.php:940
 msgid "Import finished."
 msgstr ""
 
-#: includes/class-assets.php:940
+#: includes/class-assets.php:941
 msgid "Import is still running in the background."
 msgstr ""
 
-#: includes/class-assets.php:941
+#: includes/class-assets.php:942
 msgid "Lost track of the import. Refresh to check its status."
 msgstr ""
 
-#: includes/class-assets.php:942
+#: includes/class-assets.php:943
 msgid "Demo import queued. Importing in background…"
 msgstr ""
 
-#: includes/class-assets.php:944
+#: includes/class-assets.php:945
 msgid "Queueing…"
 msgstr ""
 
-#: includes/class-assets.php:945
+#: includes/class-assets.php:946
 msgid "Demo listings already exist. Re-running will add duplicate demo content. Continue?"
 msgstr ""
 
-#: includes/class-assets.php:946
+#: includes/class-assets.php:947
 msgid "Failed to queue demo import."
 msgstr ""
 
-#: includes/class-assets.php:947
+#: includes/class-assets.php:948
 msgid "Permanently delete ALL demo listings and their demo images? This cannot be undone. Your own real listings are not affected."
 msgstr ""
 
-#: includes/class-assets.php:948
+#: includes/class-assets.php:949
 msgid "Delete demo data?"
 msgstr ""
 
-#: includes/class-assets.php:950
+#: includes/class-assets.php:951
 msgid "Deleting…"
 msgstr ""
 
-#: includes/class-assets.php:951
+#: includes/class-assets.php:952
 msgid "No demo data found to delete."
 msgstr ""
 
-#: includes/class-assets.php:952
+#: includes/class-assets.php:953
 msgid "Demo data deleted."
 msgstr ""
 
-#: includes/class-assets.php:953
+#: includes/class-assets.php:954
 msgid "Failed to delete demo data."
 msgstr ""
 
@@ -7777,27 +7777,27 @@ msgstr ""
 msgid "CAPTCHA verification failed. Please try again."
 msgstr ""
 
-#: includes/class-contact-form.php:177
+#: includes/class-contact-form.php:195
 msgid "Contacting listing owners is turned off on this site."
 msgstr ""
 
-#: includes/class-contact-form.php:210
+#: includes/class-contact-form.php:228
 #: includes/rest/class-admin-actions-controller.php:226
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:241
 #: includes/rest/class-listings-controller.php:806
 #: includes/rest/class-listings-controller.php:823
-#: includes/rest/class-listings-controller.php:1137
-#: includes/rest/class-listings-controller.php:1206
-#: includes/rest/class-listings-controller.php:1291
-#: includes/rest/class-listings-controller.php:1381
-#: includes/rest/class-listings-controller.php:1511
-#: includes/rest/class-listings-controller.php:1605
-#: includes/rest/class-listings-controller.php:1713
-#: includes/rest/class-listings-controller.php:2016
-#: includes/rest/class-listings-controller.php:2037
+#: includes/rest/class-listings-controller.php:1142
+#: includes/rest/class-listings-controller.php:1211
+#: includes/rest/class-listings-controller.php:1296
+#: includes/rest/class-listings-controller.php:1386
+#: includes/rest/class-listings-controller.php:1516
+#: includes/rest/class-listings-controller.php:1610
+#: includes/rest/class-listings-controller.php:1718
+#: includes/rest/class-listings-controller.php:2021
+#: includes/rest/class-listings-controller.php:2042
 #: includes/rest/class-reviews-controller.php:235
-#: includes/rest/class-reviews-controller.php:480
+#: includes/rest/class-reviews-controller.php:482
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-services-controller.php:304
 #: includes/rest/class-space-listings-controller.php:159
@@ -7808,59 +7808,59 @@ msgstr ""
 msgid "Listing not found."
 msgstr ""
 
-#: includes/class-contact-form.php:219
+#: includes/class-contact-form.php:237
 msgid "Please enter your name."
 msgstr ""
 
-#: includes/class-contact-form.php:222
+#: includes/class-contact-form.php:240
 msgid "Please provide a valid email address."
 msgstr ""
 
-#: includes/class-contact-form.php:225
+#: includes/class-contact-form.php:243
 msgid "Please write a message."
 msgstr ""
 
-#: includes/class-contact-form.php:279
+#: includes/class-contact-form.php:297
 msgid "Too many messages. Try again in an hour."
 msgstr ""
 
-#: includes/class-contact-form.php:280
+#: includes/class-contact-form.php:298
 msgid "Too many messages from your network. Try again in an hour."
 msgstr ""
 
-#: includes/class-contact-form.php:300
+#: includes/class-contact-form.php:318
 msgid "This listing has received too many messages today. Try again tomorrow."
 msgstr ""
 
-#: includes/class-contact-form.php:313
+#: includes/class-contact-form.php:331
 msgid "This listing cannot receive messages right now."
 msgstr ""
 
-#: includes/class-contact-form.php:332
+#: includes/class-contact-form.php:350
 msgid "This message cannot be sent."
 msgstr ""
 
-#: includes/class-contact-form.php:353
+#: includes/class-contact-form.php:371
 msgid "Your message has been sent to the listing owner."
 msgstr ""
 
-#: includes/class-contact-form.php:460
+#: includes/class-contact-form.php:468
 msgid "Your name"
 msgstr ""
 
-#: includes/class-contact-form.php:468
+#: includes/class-contact-form.php:476
 msgid "Your email"
 msgstr ""
 
-#: includes/class-contact-form.php:475
+#: includes/class-contact-form.php:483
 msgid "Phone (optional)"
 msgstr ""
 
-#: includes/class-contact-form.php:488
+#: includes/class-contact-form.php:496
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/class-contact-form.php:494
+#: includes/class-contact-form.php:502
 msgid "Send message"
 msgstr ""
 
@@ -7965,11 +7965,11 @@ msgstr ""
 msgid "Listing member media"
 msgstr ""
 
-#: includes/class-plugin.php:1335
+#: includes/class-plugin.php:1337
 msgid "This listing has expired and may no longer be accurate. Please contact the listing owner for current information."
 msgstr ""
 
-#: includes/class-plugin.php:1414
+#: includes/class-plugin.php:1416
 msgid "Listora Full Width"
 msgstr ""
 
@@ -8053,229 +8053,229 @@ msgstr[1] ""
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: includes/class-template-helpers.php:483
+#: includes/class-template-helpers.php:500
 #: templates/blocks/listing-detail/tabs.php:100
 #: templates/blocks/user-dashboard/nav.php:135
 msgid "Overview"
 msgstr ""
 
-#: includes/class-template-helpers.php:487
+#: includes/class-template-helpers.php:504
 #: templates/blocks/user-dashboard/nav.php:157
 msgid "My Claims"
 msgstr ""
 
-#: includes/class-template-helpers.php:489
+#: includes/class-template-helpers.php:506
 #: templates/blocks/user-dashboard/nav.php:196
 #: src/blocks/user-dashboard/index.js:36
 msgid "Profile"
 msgstr ""
 
-#: includes/class-template-helpers.php:546
+#: includes/class-template-helpers.php:563
 msgid "This payment method is not available right now. Please choose another."
 msgstr ""
 
-#: includes/class-template-helpers.php:548
+#: includes/class-template-helpers.php:565
 msgid "Credit purchases are not available right now."
 msgstr ""
 
-#: includes/class-template-helpers.php:551
+#: includes/class-template-helpers.php:568
 msgid "Please fill in the highlighted billing fields."
 msgstr ""
 
-#: includes/class-template-helpers.php:552
+#: includes/class-template-helpers.php:569
 msgid "That coupon code is not valid."
 msgstr ""
 
-#: includes/class-template-helpers.php:553
+#: includes/class-template-helpers.php:570
 msgid "That coupon has expired."
 msgstr ""
 
-#: includes/class-template-helpers.php:554
+#: includes/class-template-helpers.php:571
 msgid "That coupon has been used up."
 msgstr ""
 
-#: includes/class-template-helpers.php:555
+#: includes/class-template-helpers.php:572
 msgid "Someone else is using this coupon right now. Please try again."
 msgstr ""
 
-#: includes/class-template-helpers.php:556
+#: includes/class-template-helpers.php:573
 msgid "Could not add the credits. Please try again."
 msgstr ""
 
-#: includes/class-template-helpers.php:557
+#: includes/class-template-helpers.php:574
 msgid "The payment could not be started. Please try again, or contact the site owner if it keeps happening."
 msgstr ""
 
-#: includes/class-template-helpers.php:558
+#: includes/class-template-helpers.php:575
 msgid "That credit pack is no longer available. Please refresh the page and choose again."
 msgstr ""
 
-#: includes/class-template-helpers.php:559
+#: includes/class-template-helpers.php:576
 msgid "Select a credit pack or enter a custom amount."
 msgstr ""
 
-#: includes/class-template-helpers.php:560
+#: includes/class-template-helpers.php:577
 msgid "Enter a number of credits within the allowed range."
 msgstr ""
 
-#: includes/class-template-helpers.php:601
+#: includes/class-template-helpers.php:618
 #: templates/blocks/user-dashboard/tab-profile.php:73
 msgid "First name"
 msgstr ""
 
-#: includes/class-template-helpers.php:602
+#: includes/class-template-helpers.php:619
 #: templates/blocks/user-dashboard/tab-profile.php:80
 msgid "Last name"
 msgstr ""
 
-#: includes/class-template-helpers.php:604
+#: includes/class-template-helpers.php:621
 msgid "Company (optional)"
 msgstr ""
 
-#: includes/class-template-helpers.php:605
+#: includes/class-template-helpers.php:622
 msgid "VAT / GST number (optional)"
 msgstr ""
 
-#: includes/class-template-helpers.php:606
+#: includes/class-template-helpers.php:623
 msgid "Street address"
 msgstr ""
 
-#: includes/class-template-helpers.php:607
+#: includes/class-template-helpers.php:624
 msgid "Apartment, suite, etc. (optional)"
 msgstr ""
 
-#: includes/class-template-helpers.php:608
+#: includes/class-template-helpers.php:625
 msgid "Town / City"
 msgstr ""
 
-#: includes/class-template-helpers.php:609
+#: includes/class-template-helpers.php:626
 msgid "State / County"
 msgstr ""
 
-#: includes/class-template-helpers.php:610
+#: includes/class-template-helpers.php:627
 msgid "Postcode / ZIP"
 msgstr ""
 
-#: includes/class-template-helpers.php:616
+#: includes/class-template-helpers.php:633
 msgid "Please fill in the highlighted fields."
 msgstr ""
 
-#: includes/class-template-helpers.php:617
+#: includes/class-template-helpers.php:634
 msgid "Billing details"
 msgstr ""
 
-#: includes/class-template-helpers.php:618
+#: includes/class-template-helpers.php:635
 msgid "We need these once for your receipt. They are saved to your account. Fill them in, then choose Buy again."
 msgstr ""
 
-#: includes/class-template-helpers.php:631
+#: includes/class-template-helpers.php:648
 msgid "Select a country"
 msgstr ""
 
-#: includes/class-template-helpers.php:731
-#: includes/class-template-helpers.php:739
-#: includes/class-template-helpers.php:747
+#: includes/class-template-helpers.php:748
+#: includes/class-template-helpers.php:756
+#: includes/class-template-helpers.php:764
 msgid "Subscribe"
 msgstr ""
 
 #. translators: %d: number of credits
-#: includes/class-template-helpers.php:764
+#: includes/class-template-helpers.php:781
 #, php-format
 msgid "%d credit"
 msgid_plural "%d credits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-template-helpers.php:862
+#: includes/class-template-helpers.php:879
 msgid "Spam or advertising"
 msgstr ""
 
-#: includes/class-template-helpers.php:863
+#: includes/class-template-helpers.php:880
 msgid "Offensive or abusive language"
 msgstr ""
 
-#: includes/class-template-helpers.php:864
+#: includes/class-template-helpers.php:881
 msgid "Not about this listing"
 msgstr ""
 
-#: includes/class-template-helpers.php:865
+#: includes/class-template-helpers.php:882
 msgid "Fake or incentivised review"
 msgstr ""
 
-#: includes/class-template-helpers.php:866
+#: includes/class-template-helpers.php:883
 msgid "Contains personal information"
 msgstr ""
 
-#: includes/class-template-helpers.php:867
+#: includes/class-template-helpers.php:884
 msgid "Conflict of interest (owner or competitor)"
 msgstr ""
 
-#: includes/class-template-helpers.php:1081
+#: includes/class-template-helpers.php:1098
 msgid "You must be logged in to perform this action."
 msgstr ""
 
-#: includes/class-template-helpers.php:1179
+#: includes/class-template-helpers.php:1196
 msgid "Unlock with WB Listora Pro"
 msgstr ""
 
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
-#: includes/class-template-helpers.php:1625
+#: includes/class-template-helpers.php:1642
 #: includes/workflow/class-notifications.php:1053
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
 #. translators: %s: price, such as $750.
-#: includes/class-template-helpers.php:1655
-#: includes/class-template-helpers.php:1732
+#: includes/class-template-helpers.php:1672
+#: includes/class-template-helpers.php:1749
 #, php-format
 msgid "%s per night"
 msgstr ""
 
 #. translators: %s: price, such as $750.
-#: includes/class-template-helpers.php:1657
+#: includes/class-template-helpers.php:1674
 #, php-format
 msgid "%s per week"
 msgstr ""
 
 #. translators: %s: price, such as $750.
-#: includes/class-template-helpers.php:1659
+#: includes/class-template-helpers.php:1676
 #, php-format
 msgid "%s per month"
 msgstr ""
 
 #. translators: %s: price, such as $750.
-#: includes/class-template-helpers.php:1661
+#: includes/class-template-helpers.php:1678
 #, php-format
 msgid "%s per year"
 msgstr ""
 
-#: includes/class-template-helpers.php:1921
+#: includes/class-template-helpers.php:1938
 msgid "Book"
 msgstr ""
 
-#: includes/class-template-helpers.php:1923
+#: includes/class-template-helpers.php:1940
 msgid "Get tickets"
 msgstr ""
 
-#: includes/class-template-helpers.php:1926
+#: includes/class-template-helpers.php:1943
 msgctxt "job listing button"
 msgid "Apply"
 msgstr ""
 
-#: includes/class-template-helpers.php:1928
+#: includes/class-template-helpers.php:1945
 msgid "Book appointment"
 msgstr ""
 
-#: includes/class-template-helpers.php:1929
+#: includes/class-template-helpers.php:1946
 msgid "Enroll"
 msgstr ""
 
-#: includes/class-template-helpers.php:1940
+#: includes/class-template-helpers.php:1957
 msgid "Call"
 msgstr ""
 
-#: includes/class-template-helpers.php:1943
+#: includes/class-template-helpers.php:1960
 #: includes/core/class-listing-type-defaults.php:136
 #: includes/core/class-listing-type-defaults.php:263
 #: includes/core/class-listing-type-defaults.php:483
@@ -8290,63 +8290,63 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: includes/class-template-helpers.php:2606
+#: includes/class-template-helpers.php:2623
 msgid "Opening hours must be a list."
 msgstr ""
 
 #. translators: 1: day name, 2: maximum number of ranges.
-#: includes/class-template-helpers.php:2634
+#: includes/class-template-helpers.php:2651
 #, php-format
 msgid "%1$s has too many opening times. You can add up to %2$d per day."
 msgstr ""
 
 #. translators: %s: day name.
-#: includes/class-template-helpers.php:2653
+#: includes/class-template-helpers.php:2670
 #, php-format
 msgid "%s has an opening time that is not a valid time."
 msgstr ""
 
 #. translators: %s: day name.
-#: includes/class-template-helpers.php:2672
+#: includes/class-template-helpers.php:2689
 #, php-format
 msgid "%s has two opening times that overlap. Adjust them so they do not run into each other."
 msgstr ""
 
-#: includes/class-template-helpers.php:2810
+#: includes/class-template-helpers.php:2827
 msgid "You will not see each other's reviews, and you cannot contact each other. You can unblock them on your dashboard, under Profile, in Blocked Members."
 msgstr ""
 
 #. translators: %s: member's display name.
-#: includes/class-template-helpers.php:2817
+#: includes/class-template-helpers.php:2834
 #, php-format
 msgid "Block %s?"
 msgstr ""
 
-#: includes/class-template-helpers.php:2973
+#: includes/class-template-helpers.php:2990
 msgid "Member"
 msgstr ""
 
-#: includes/class-template-helpers.php:2975
+#: includes/class-template-helpers.php:2992
 msgid "Former member"
 msgstr ""
 
-#: includes/class-template-helpers.php:2977
+#: includes/class-template-helpers.php:2994
 msgid "Anonymous"
 msgstr ""
 
-#: includes/class-template-helpers.php:3152
-#: includes/class-template-helpers.php:3170
+#: includes/class-template-helpers.php:3169
+#: includes/class-template-helpers.php:3187
 msgid "Security check failed. Reload the page and try again."
 msgstr ""
 
 #. translators: %s: price with currency symbol, e.g. $35
-#: includes/class-template-helpers.php:3653
+#: includes/class-template-helpers.php:3670
 #, php-format
 msgid "From %s"
 msgstr ""
 
 #. translators: %s: price with currency symbol, e.g. $35
-#: includes/class-template-helpers.php:3657
+#: includes/class-template-helpers.php:3674
 #, php-format
 msgid "%s/hr"
 msgstr ""
@@ -9079,7 +9079,7 @@ msgid "Renew a listing. Can spend credits."
 msgstr ""
 
 #: includes/core/class-abilities.php:193
-#: templates/blocks/user-dashboard/tab-listings.php:790
+#: templates/blocks/user-dashboard/tab-listings.php:791
 msgid "Renew listing"
 msgstr ""
 
@@ -11918,7 +11918,7 @@ msgid "All Levels"
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:1482
-#: templates/blocks/user-dashboard/tab-listings.php:799
+#: templates/blocks/user-dashboard/tab-listings.php:800
 msgid "Duration"
 msgstr ""
 
@@ -13830,7 +13830,7 @@ msgid "%1$s: imported as a draft, missing %2$s. Fill them in and publish."
 msgstr ""
 
 #. translators: 1: row reference such as "Row 12", 2: comma-separated field names
-#: includes/import-export/import-helpers.php:409
+#: includes/import-export/import-helpers.php:412
 #, php-format
 msgid "%1$s: could not read %2$s in full. Check the listing and complete it by hand."
 msgstr ""
@@ -14528,14 +14528,14 @@ msgid "%s saved listings"
 msgstr ""
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1186
-#: includes/rest/class-reviews-controller.php:1267
+#: includes/rest/class-reviews-controller.php:1231
+#: includes/rest/class-reviews-controller.php:1312
 msgid "Review not found."
 msgstr ""
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1114
-#: includes/rest/class-reviews-controller.php:1133
+#: includes/rest/class-reviews-controller.php:1159
+#: includes/rest/class-reviews-controller.php:1178
 msgid "Reviews are currently disabled on this site."
 msgstr ""
 
@@ -14913,75 +14913,79 @@ msgstr ""
 msgid "Please enter a display name."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:833
+#: includes/rest/class-dashboard-controller.php:776
+msgid "The display name is too long. Use 250 characters or fewer."
+msgstr ""
+
+#: includes/rest/class-dashboard-controller.php:836
 msgid "Enter your current password to change your email address."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:840
+#: includes/rest/class-dashboard-controller.php:843
 msgid "That password is not correct."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:904
+#: includes/rest/class-dashboard-controller.php:907
 msgid "Check your new email address for a confirmation link. Your address will not change until you open it."
 msgstr ""
 
 #. translators: 1: star rating, 2: listing title
-#: includes/rest/class-dashboard-controller.php:964
+#: includes/rest/class-dashboard-controller.php:967
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:966
+#: includes/rest/class-dashboard-controller.php:969
 msgid "your listing"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:970
+#: includes/rest/class-dashboard-controller.php:973
 msgid "a listing"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:974
+#: includes/rest/class-dashboard-controller.php:977
 #: includes/workflow/class-suite-notifications.php:145
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:977
+#: includes/rest/class-dashboard-controller.php:980
 #: includes/workflow/class-suite-notifications.php:186
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:980
+#: includes/rest/class-dashboard-controller.php:983
 #: includes/workflow/class-suite-notifications.php:192
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:983
+#: includes/rest/class-dashboard-controller.php:986
 #: includes/workflow/class-suite-notifications.php:163
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:989
+#: includes/rest/class-dashboard-controller.php:992
 #: includes/workflow/class-suite-notifications.php:82
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:992
+#: includes/rest/class-dashboard-controller.php:995
 #: includes/workflow/class-suite-notifications.php:88
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:1069
+#: includes/rest/class-dashboard-controller.php:1072
 msgid "Notifications marked as read."
 msgstr ""
 
@@ -15139,7 +15143,7 @@ msgid "Could not unfeature this listing."
 msgstr ""
 
 #: includes/rest/class-listings-controller.php:612
-#: includes/rest/class-listings-controller.php:1189
+#: includes/rest/class-listings-controller.php:1194
 msgid "You do not have permission to delete this listing."
 msgstr ""
 
@@ -15151,156 +15155,156 @@ msgstr ""
 msgid "Unknown moderation action."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1188
+#: includes/rest/class-listings-controller.php:1193
 msgid "You must be logged in to delete a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1228
+#: includes/rest/class-listings-controller.php:1233
 msgid "Unable to delete listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1256
+#: includes/rest/class-listings-controller.php:1261
 msgid "Listing deleted successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1272
+#: includes/rest/class-listings-controller.php:1277
 msgid "You must be logged in to deactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1273
+#: includes/rest/class-listings-controller.php:1278
 msgid "You do not have permission to deactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1303
+#: includes/rest/class-listings-controller.php:1308
 msgid "Listing is already deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1321
 msgid "Only a published listing can be deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1345
+#: includes/rest/class-listings-controller.php:1350
 msgid "Listing deactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1366
+#: includes/rest/class-listings-controller.php:1371
 msgid "Listing reports are not enabled."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1389
+#: includes/rest/class-listings-controller.php:1394
 msgid "You cannot report your own listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1428
+#: includes/rest/class-listings-controller.php:1433
 msgid "You have already reported this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1489
+#: includes/rest/class-listings-controller.php:1494
 msgid "You must be logged in to reactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1490
+#: includes/rest/class-listings-controller.php:1495
 msgid "You do not have permission to reactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1522
+#: includes/rest/class-listings-controller.php:1527
 msgid "Listing is already active."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1531
+#: includes/rest/class-listings-controller.php:1536
 msgid "Only deactivated listings can be reactivated. For expired listings, use Renew instead."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1551
+#: includes/rest/class-listings-controller.php:1556
 msgid "This listing expired while it was deactivated. Renew it to list it again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1568
+#: includes/rest/class-listings-controller.php:1573
 msgid "Listing reactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1584
+#: includes/rest/class-listings-controller.php:1589
 msgid "You must be logged in to feature a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1585
+#: includes/rest/class-listings-controller.php:1590
 msgid "You do not have permission to feature this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1633
+#: includes/rest/class-listings-controller.php:1638
 msgid "This listing is already featured."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1646
+#: includes/rest/class-listings-controller.php:1651
 msgid "Featuring is not available for this listing."
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1660
+#: includes/rest/class-listings-controller.php:1665
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1669
+#: includes/rest/class-listings-controller.php:1674
 msgid "Unable to feature this listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1686
+#: includes/rest/class-listings-controller.php:1691
 msgid "Your listing is now featured permanently."
 msgstr ""
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1689
+#: includes/rest/class-listings-controller.php:1694
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1889
+#: includes/rest/class-listings-controller.php:1894
 msgid "You must be logged in to renew a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1890
+#: includes/rest/class-listings-controller.php:1895
 msgid "You do not have permission to renew this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1961
-#: includes/rest/class-listings-controller.php:2045
+#: includes/rest/class-listings-controller.php:1966
+#: includes/rest/class-listings-controller.php:2050
 msgid "Renewal is disabled on this site."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1966
+#: includes/rest/class-listings-controller.php:1971
 msgid "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1976
+#: includes/rest/class-listings-controller.php:1981
 #, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/rest/class-listings-controller.php:2079
+#: includes/rest/class-listings-controller.php:2084
 msgid "Listing not ready to renew yet."
 msgstr ""
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2127
+#: includes/rest/class-listings-controller.php:2132
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2131
+#: includes/rest/class-listings-controller.php:2136
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2232
+#: includes/rest/class-listings-controller.php:2237
 #, php-format
 msgid "Listing renewed until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2235
+#: includes/rest/class-listings-controller.php:2240
 msgid "Listing renewed. It no longer expires."
 msgstr ""
 
@@ -15393,39 +15397,43 @@ msgstr ""
 msgid "Per-criterion star ratings keyed by criterion slug (values 1-5)."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:485
+#: includes/rest/class-reviews-controller.php:487
 msgid "You cannot review your own listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:509
+#: includes/rest/class-reviews-controller.php:511
 msgid "You have already reviewed this listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:594
+#: includes/rest/class-reviews-controller.php:597
 msgid "Failed to submit review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:646
+#: includes/rest/class-reviews-controller.php:649
 msgid "Review published!"
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:647
+#: includes/rest/class-reviews-controller.php:650
 msgid "Review submitted and pending approval."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:734
+#: includes/rest/class-reviews-controller.php:741
 msgid "You do not have permission to change review status."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:804
+#: includes/rest/class-reviews-controller.php:765
+msgid "Your changes could not be saved. Please try again."
+msgstr ""
+
+#: includes/rest/class-reviews-controller.php:813
 msgid "Your changes were saved. This review is awaiting approval again before it shows publicly."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:855
+#: includes/rest/class-reviews-controller.php:864
 msgid "The review could not be deleted. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:910
+#: includes/rest/class-reviews-controller.php:919
 msgid "You have already voted on this review."
 msgstr ""
 
@@ -15433,19 +15441,39 @@ msgstr ""
 msgid "You cannot vote on your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1043
+#: includes/rest/class-reviews-controller.php:1002
+msgid "Your reply could not be saved. Please shorten it and try again."
+msgstr ""
+
+#: includes/rest/class-reviews-controller.php:1038
+msgid "You cannot report your own review."
+msgstr ""
+
+#: includes/rest/class-reviews-controller.php:1050
 msgid "You have already reported this review."
 msgstr ""
 
+#: includes/rest/class-reviews-controller.php:1078
+msgid "Please give your review a title."
+msgstr ""
+
+#: includes/rest/class-reviews-controller.php:1081
+msgid "The review title is too long. Use 500 characters or fewer."
+msgstr ""
+
 #. translators: %d: minimum number of characters required for a review.
-#: includes/rest/class-reviews-controller.php:1075
+#: includes/rest/class-reviews-controller.php:1117
 #, php-format
 msgid "Review must be at least %d character."
 msgid_plural "Review must be at least %d characters."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/rest/class-reviews-controller.php:1243
+#: includes/rest/class-reviews-controller.php:1124
+msgid "This text is too long. Please shorten it."
+msgstr ""
+
+#: includes/rest/class-reviews-controller.php:1288
 msgid "Owner replies are currently disabled on this site."
 msgstr ""
 
@@ -15763,7 +15791,7 @@ msgid "Near a location"
 msgstr ""
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:351
+#: templates/blocks/listing-search/filters.php:354
 msgid "Today"
 msgstr ""
 
@@ -16008,7 +16036,7 @@ msgid "Please wait a moment before requesting another email."
 msgstr ""
 
 #: includes/workflow/class-email-verification.php:487
-#: templates/blocks/user-dashboard/tab-listings.php:341
+#: templates/blocks/user-dashboard/tab-listings.php:342
 msgid "Resend verification email"
 msgstr ""
 
@@ -16148,7 +16176,7 @@ msgstr ""
 
 #. translators: %s: number of views.
 #: includes/workflow/class-notifications.php:1908
-#: templates/blocks/user-dashboard/tab-listings.php:315
+#: templates/blocks/user-dashboard/tab-listings.php:316
 #, php-format
 msgid "%s view"
 msgid_plural "%s views"
@@ -16571,6 +16599,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/blocks/listing-categories/categories.php:134
+#: templates/blocks/listing-search/filters.php:181
 msgid "Show fewer"
 msgstr ""
 
@@ -16730,15 +16759,25 @@ msgstr ""
 
 #: templates/blocks/listing-detail/tabs.php:681
 #: templates/blocks/listing-reviews/reviews.php:105
+msgid "No reviews to show"
+msgstr ""
+
+#: templates/blocks/listing-detail/tabs.php:682
+#: templates/blocks/listing-reviews/reviews.php:106
+msgid "The rating includes reviews that are not shown to you."
+msgstr ""
+
+#: templates/blocks/listing-detail/tabs.php:682
+#: templates/blocks/listing-reviews/reviews.php:106
 msgid "Be the first to share your experience with this listing."
 msgstr ""
 
-#: templates/blocks/listing-detail/tabs.php:699
+#: templates/blocks/listing-detail/tabs.php:700
 #: templates/blocks/listing-reviews/reviews.php:86
 msgid "You have already submitted a review for this listing. It is waiting for moderation and will appear once approved."
 msgstr ""
 
-#: templates/blocks/listing-detail/tabs.php:704
+#: templates/blocks/listing-detail/tabs.php:705
 #: templates/blocks/listing-reviews/review-form.php:43
 #: templates/blocks/listing-reviews/reviews.php:79
 msgid "Write a Review"
@@ -16785,7 +16824,7 @@ msgid "Add a listing"
 msgstr ""
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:405
+#: templates/blocks/listing-search/filters.php:408
 msgid "Clear All Filters"
 msgstr ""
 
@@ -16920,7 +16959,7 @@ msgstr ""
 msgid "Most Helpful"
 msgstr ""
 
-#: templates/blocks/listing-reviews/reviews.php:143
+#: templates/blocks/listing-reviews/reviews.php:144
 msgid "Load More Reviews"
 msgstr ""
 
@@ -16949,48 +16988,48 @@ msgid "%s & up"
 msgstr ""
 
 #. translators: %s: number of features in the full list.
-#: templates/blocks/listing-search/filters.php:177
+#: templates/blocks/listing-search/filters.php:178
 #, php-format
 msgid "Show all features (%s)"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:302
+#: templates/blocks/listing-search/filters.php:305
 msgid "Min"
 msgstr ""
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:304
+#: templates/blocks/listing-search/filters.php:307
 #, php-format
 msgid "Minimum %s"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:312
+#: templates/blocks/listing-search/filters.php:315
 msgid "Max"
 msgstr ""
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:314
+#: templates/blocks/listing-search/filters.php:317
 #, php-format
 msgid "Maximum %s"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:363
+#: templates/blocks/listing-search/filters.php:366
 msgid "This Weekend"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:375
+#: templates/blocks/listing-search/filters.php:378
 msgid "Happening Now"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:382
+#: templates/blocks/listing-search/filters.php:385
 msgid "From date"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:390
+#: templates/blocks/listing-search/filters.php:393
 msgid "To date"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:412
+#: templates/blocks/listing-search/filters.php:415
 msgid "Apply Filters"
 msgstr ""
 
@@ -17320,72 +17359,72 @@ msgstr ""
 msgid "Come back to it once you have the credits you need."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:139
+#: templates/blocks/user-dashboard/tab-credits.php:140
 msgid "Your payment provider has not confirmed this payment yet. Your credits will appear once it does - refresh in a moment."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:140
+#: templates/blocks/user-dashboard/tab-credits.php:141
 msgid "We could not find this payment on your account, so no credits were added. If you were charged, contact the site administrator."
 msgstr ""
 
 #. translators: %d: number of credits added.
-#: templates/blocks/user-dashboard/tab-credits.php:147
+#: templates/blocks/user-dashboard/tab-credits.php:148
 #, php-format
 msgid "%d credit added."
 msgid_plural "%d credits added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:148
+#: templates/blocks/user-dashboard/tab-credits.php:149
 msgid "Credits added."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:170
+#: templates/blocks/user-dashboard/tab-credits.php:171
 msgid "Payment received."
 msgstr ""
 
 #. translators: %d: number of credits being added.
-#: templates/blocks/user-dashboard/tab-credits.php:175
+#: templates/blocks/user-dashboard/tab-credits.php:176
 #, php-format
 msgid "Adding %d credit to your account…"
 msgid_plural "Adding %d credits to your account…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:179
+#: templates/blocks/user-dashboard/tab-credits.php:180
 msgid "Adding your credits…"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:183
+#: templates/blocks/user-dashboard/tab-credits.php:184
 msgid "Confirming with your payment provider…"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:186
+#: templates/blocks/user-dashboard/tab-credits.php:187
 msgid "Checkout canceled."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:187
+#: templates/blocks/user-dashboard/tab-credits.php:188
 msgid "No charge was made - pick a pack below to try again."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:189
+#: templates/blocks/user-dashboard/tab-credits.php:190
 msgid "We couldn't process your purchase."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:190
+#: templates/blocks/user-dashboard/tab-credits.php:191
 msgid "Please try again or contact support if the issue persists."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:210
+#: templates/blocks/user-dashboard/tab-credits.php:211
 msgid "Dismiss this message"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:222
+#: templates/blocks/user-dashboard/tab-credits.php:223
 msgid "Credit Balance"
 msgstr ""
 
 #. translators: %s: credits owed
-#: templates/blocks/user-dashboard/tab-credits.php:236
+#: templates/blocks/user-dashboard/tab-credits.php:237
 #, php-format
 msgid "You owe %s credit. Paid actions are paused until you top up."
 msgid_plural "You owe %s credits. Paid actions are paused until you top up."
@@ -17393,74 +17432,74 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: low credit threshold value.
-#: templates/blocks/user-dashboard/tab-credits.php:247
+#: templates/blocks/user-dashboard/tab-credits.php:248
 #, php-format
 msgid "Low balance - top up soon (threshold: %d)."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:288
+#: templates/blocks/user-dashboard/tab-credits.php:289
 msgid "Set up credit sales"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:298
+#: templates/blocks/user-dashboard/tab-credits.php:299
 msgid "Buy credits from our store"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:299
+#: templates/blocks/user-dashboard/tab-credits.php:300
 msgid "Credits are purchased from our store. Head there to top up your balance."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:301
+#: templates/blocks/user-dashboard/tab-credits.php:302
 msgid "Visit Store"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:363
+#: templates/blocks/user-dashboard/tab-credits.php:364
 msgid "We could not start checkout for this pack. Please try again, or contact the site administrator if it keeps happening."
 msgstr ""
 
 #. translators: %s: gateway label (Stripe / PayPal).
-#: templates/blocks/user-dashboard/tab-credits.php:368
+#: templates/blocks/user-dashboard/tab-credits.php:369
 #, php-format
 msgid "Buy with %s"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:383
-#: templates/blocks/user-dashboard/tab-credits.php:387
+#: templates/blocks/user-dashboard/tab-credits.php:384
+#: templates/blocks/user-dashboard/tab-credits.php:388
 msgid "Not available to buy right now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:400
+#: templates/blocks/user-dashboard/tab-credits.php:401
 msgid "Transaction History"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:408
+#: templates/blocks/user-dashboard/tab-credits.php:409
 msgid "No transactions yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:409
+#: templates/blocks/user-dashboard/tab-credits.php:410
 msgid "Your credit activity will appear here."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:421
+#: templates/blocks/user-dashboard/tab-credits.php:422
 msgid "Credit transactions"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:425
-#: templates/blocks/user-dashboard/tab-credits.php:473
+#: templates/blocks/user-dashboard/tab-credits.php:426
+#: templates/blocks/user-dashboard/tab-credits.php:474
 msgid "Amount"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:426
-#: templates/blocks/user-dashboard/tab-credits.php:476
+#: templates/blocks/user-dashboard/tab-credits.php:427
+#: templates/blocks/user-dashboard/tab-credits.php:477
 msgid "Note"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:428
-#: templates/blocks/user-dashboard/tab-credits.php:480
+#: templates/blocks/user-dashboard/tab-credits.php:429
+#: templates/blocks/user-dashboard/tab-credits.php:481
 msgid "Receipt"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:506
+#: templates/blocks/user-dashboard/tab-credits.php:507
 msgid "Transaction history pagination"
 msgstr ""
 
@@ -17476,68 +17515,68 @@ msgstr ""
 msgid "Saved listings pagination"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:26
+#: templates/blocks/user-dashboard/tab-leads.php:27
 msgid "All listings"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:43
+#: templates/blocks/user-dashboard/tab-leads.php:44
 msgid "No messages for this listing yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:43
+#: templates/blocks/user-dashboard/tab-leads.php:44
 msgid "No messages yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:44
+#: templates/blocks/user-dashboard/tab-leads.php:45
 msgid "When someone uses the contact form on your listing, their message lands here and in your inbox."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:46
+#: templates/blocks/user-dashboard/tab-leads.php:47
 msgid "View my listings"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:63
+#: templates/blocks/user-dashboard/tab-leads.php:64
 msgid "Awaiting your reply"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:78
+#: templates/blocks/user-dashboard/tab-leads.php:79
 msgid "Reply from the site team"
 msgstr ""
 
 #. translators: %s: date the reply was sent.
-#: templates/blocks/user-dashboard/tab-leads.php:78
-#: templates/blocks/user-dashboard/tab-leads.php:85
+#: templates/blocks/user-dashboard/tab-leads.php:79
+#: templates/blocks/user-dashboard/tab-leads.php:86
 msgid "Your reply"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:83
+#: templates/blocks/user-dashboard/tab-leads.php:84
 msgid "Reply again"
 msgstr ""
 
 #. translators: %s: visitor name.
-#: templates/blocks/user-dashboard/tab-leads.php:87
+#: templates/blocks/user-dashboard/tab-leads.php:88
 #, php-format
 msgid "Write your reply. %s gets it by email."
 msgstr ""
 
 #. translators: %s: listing title
-#: templates/blocks/user-dashboard/tab-leads.php:91
+#: templates/blocks/user-dashboard/tab-leads.php:92
 #, php-format
 msgid "Re: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: templates/blocks/user-dashboard/tab-leads.php:91
+#: templates/blocks/user-dashboard/tab-leads.php:92
 msgid "Or reply from your own email"
 msgstr ""
 
 #. translators: %s: visitor name.
-#: templates/blocks/user-dashboard/tab-leads.php:94
+#: templates/blocks/user-dashboard/tab-leads.php:95
 #, php-format
 msgid "Their answer comes straight to your email, so %s will see your email address."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-leads.php:109
+#: templates/blocks/user-dashboard/tab-leads.php:110
 msgid "Leads pages"
 msgstr ""
 
@@ -17561,204 +17600,204 @@ msgstr ""
 msgid "Your account cannot add listings on this site. Listings you are given will appear here."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:123
-#: templates/blocks/user-dashboard/tab-listings.php:125
+#: templates/blocks/user-dashboard/tab-listings.php:124
+#: templates/blocks/user-dashboard/tab-listings.php:126
 msgid "Search my listings"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:128
+#: templates/blocks/user-dashboard/tab-listings.php:129
 msgid "All statuses"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:141
+#: templates/blocks/user-dashboard/tab-listings.php:142
 msgid "Expiry"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:143
+#: templates/blocks/user-dashboard/tab-listings.php:144
 msgid "Any expiry"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:145
+#: templates/blocks/user-dashboard/tab-listings.php:146
 msgid "Expiring soon"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:247
+#: templates/blocks/user-dashboard/tab-listings.php:248
 msgid "Expires today"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:249
+#: templates/blocks/user-dashboard/tab-listings.php:250
 msgid "Expires tomorrow"
 msgstr ""
 
 #. translators: %d: days remaining
-#: templates/blocks/user-dashboard/tab-listings.php:253
+#: templates/blocks/user-dashboard/tab-listings.php:254
 #, php-format
 msgid "Expires in %d day"
 msgid_plural "Expires in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:336
+#: templates/blocks/user-dashboard/tab-listings.php:337
 msgid "Click the link in your email to publish this listing."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:396
+#: templates/blocks/user-dashboard/tab-listings.php:397
 msgid "Paused - credits needed to activate"
 msgstr ""
 
 #. translators: 1: plan name, 2: plan cost in credits
-#: templates/blocks/user-dashboard/tab-listings.php:404
+#: templates/blocks/user-dashboard/tab-listings.php:405
 #, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
 msgid_plural "Plan: %1$s - costs %2$s credits to activate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:413
+#: templates/blocks/user-dashboard/tab-listings.php:414
 msgid "Your balance:"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:418
+#: templates/blocks/user-dashboard/tab-listings.php:419
 msgid "Short by:"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:425
+#: templates/blocks/user-dashboard/tab-listings.php:426
 msgid "The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner - buying credits will not resolve this."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:429
+#: templates/blocks/user-dashboard/tab-listings.php:430
 msgid "You already have enough credits for this plan. Activate it now - no further payment is needed."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:436
+#: templates/blocks/user-dashboard/tab-listings.php:437
 msgid "Activate now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:440
+#: templates/blocks/user-dashboard/tab-listings.php:441
 msgid "Top up credits and this listing activates automatically - no further action needed. There is no separate payment for plans; credits are the only currency."
 msgstr ""
 
 #. translators: %s: credits needed
-#: templates/blocks/user-dashboard/tab-listings.php:450
+#: templates/blocks/user-dashboard/tab-listings.php:451
 #, php-format
 msgid "Buy %s credit to resume"
 msgid_plural "Buy %s credits to resume"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:458
+#: templates/blocks/user-dashboard/tab-listings.php:459
 msgid "Why was this paused?"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:474
+#: templates/blocks/user-dashboard/tab-listings.php:475
 msgid "Renew Now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:517
+#: templates/blocks/user-dashboard/tab-listings.php:518
 msgid "Renew"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:554
+#: templates/blocks/user-dashboard/tab-listings.php:555
 msgid "Nothing matches this filter"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:555
+#: templates/blocks/user-dashboard/tab-listings.php:556
 msgid "None of your listings are in this state right now. Choose another filter to see the rest."
 msgstr ""
 
 #. translators: %s: listing title
-#: templates/blocks/user-dashboard/tab-listings.php:588
+#: templates/blocks/user-dashboard/tab-listings.php:589
 #, php-format
 msgid "Services for \"%s\""
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:597
+#: templates/blocks/user-dashboard/tab-listings.php:598
 msgid "Add Service"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:614
+#: templates/blocks/user-dashboard/tab-listings.php:615
 msgid "Choose photo"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:619
+#: templates/blocks/user-dashboard/tab-listings.php:620
 msgid "Remove photo"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:623
+#: templates/blocks/user-dashboard/tab-listings.php:624
 msgid "Service Name"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:624
+#: templates/blocks/user-dashboard/tab-listings.php:625
 msgid "e.g., Teeth Cleaning"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:628
+#: templates/blocks/user-dashboard/tab-listings.php:629
 msgid "Describe this service..."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:635
+#: templates/blocks/user-dashboard/tab-listings.php:636
 msgid "Price Type"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:638
+#: templates/blocks/user-dashboard/tab-listings.php:639
 msgid "Starting From"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:641
+#: templates/blocks/user-dashboard/tab-listings.php:642
 msgid "Contact for Price"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:645
+#: templates/blocks/user-dashboard/tab-listings.php:646
 msgid "Duration (minutes)"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:662
+#: templates/blocks/user-dashboard/tab-listings.php:663
 msgid "No service categories yet."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:676
+#: templates/blocks/user-dashboard/tab-listings.php:677
 msgid "Save Service"
 msgstr ""
 
 #. translators: 1: hours, 2: minutes
-#: templates/blocks/user-dashboard/tab-listings.php:732
+#: templates/blocks/user-dashboard/tab-listings.php:733
 #, php-format
 msgid "%1$dh %2$dm"
 msgstr ""
 
 #. translators: %d: hours
-#: templates/blocks/user-dashboard/tab-listings.php:735
+#: templates/blocks/user-dashboard/tab-listings.php:736
 #, php-format
 msgid "%dh"
 msgstr ""
 
 #. translators: %d: minutes
-#: templates/blocks/user-dashboard/tab-listings.php:738
+#: templates/blocks/user-dashboard/tab-listings.php:739
 #, php-format
 msgid "%dm"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:763
+#: templates/blocks/user-dashboard/tab-listings.php:764
 msgid "No services yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:764
+#: templates/blocks/user-dashboard/tab-listings.php:765
 msgid "Click \"Add Service\" to add the first one."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:802
+#: templates/blocks/user-dashboard/tab-listings.php:803
 msgid "Your balance"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:812
+#: templates/blocks/user-dashboard/tab-listings.php:813
 msgid "Buy more credits"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:815
+#: templates/blocks/user-dashboard/tab-listings.php:816
 msgid "Confirm renewal"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:834
+#: templates/blocks/user-dashboard/tab-listings.php:835
 msgid "Listings pagination"
 msgstr ""
 

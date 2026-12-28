@@ -364,6 +364,8 @@ class Reviews_Controller extends WP_REST_Controller {
 					'distribution' => $summary['dist'],
 				),
 				'total'         => $total,
+				// Reviews the figures count but this viewer does not get, because of a block between them and the author.
+				'hidden_total'  => $hidden ? max( 0, (int) $summary['total'] - $total ) : 0,
 				'pages'         => (int) ceil( $total / $per_page ),
 				'has_more'      => $has_more,
 				// Cursor surfaced on every response so clients can switch
@@ -510,7 +512,8 @@ class Reviews_Controller extends WP_REST_Controller {
 		}
 
 		$content = (string) $request->get_param( 'content' );
-		$valid   = $this->validate_review_content( $content );
+		$valid   = $this->validate_review_title( (string) $request->get_param( 'title' ) );
+		$valid   = is_wp_error( $valid ) ? $valid : $this->validate_review_content( $content );
 		if ( is_wp_error( $valid ) ) {
 			return $valid;
 		}
@@ -711,7 +714,11 @@ class Reviews_Controller extends WP_REST_Controller {
 			$data['overall_rating'] = (int) $request->get_param( 'overall_rating' );
 		}
 		if ( $changed['title'] ) {
-			$data['title'] = $request->get_param( 'title' );
+			$data['title'] = (string) $request->get_param( 'title' );
+			$valid         = $this->validate_review_title( $data['title'] );
+			if ( is_wp_error( $valid ) ) {
+				return $valid;
+			}
 		}
 		if ( $changed['content'] ) {
 			$data['content'] = (string) $request->get_param( 'content' );
@@ -754,7 +761,9 @@ class Reviews_Controller extends WP_REST_Controller {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$wpdb->update( "{$prefix}reviews", $data, array( 'id' => $review_id ) );
+		if ( false === $wpdb->update( "{$prefix}reviews", $data, array( 'id' => $review_id ) ) ) {
+			return new WP_Error( 'listora_review_failed', __( 'Your changes could not be saved. Please try again.', 'wb-listora' ), array( 'status' => 500 ) );
+		}
 
 		// Update rating in search index.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
@@ -911,16 +920,7 @@ class Reviews_Controller extends WP_REST_Controller {
 		}
 
 		// Can't vote on own review.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-		$review = $wpdb->get_row(
-			$wpdb->prepare(
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix
-				"SELECT user_id FROM {$prefix}reviews WHERE id = %d",
-				$review_id
-			)
-		);
-
-		if ( $review && (int) $review->user_id === $user_id ) {
+		if ( $this->review_author( (int) $review_id ) === $user_id ) {
 			return new WP_Error( 'listora_own_review', __( 'You cannot vote on your own review.', 'wb-listora' ), array( 'status' => 403 ) );
 		}
 
@@ -990,7 +990,7 @@ class Reviews_Controller extends WP_REST_Controller {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$wpdb->update(
+		$saved = $wpdb->update(
 			"{$prefix}reviews",
 			array(
 				'owner_reply'    => $request->get_param( 'content' ),
@@ -998,6 +998,9 @@ class Reviews_Controller extends WP_REST_Controller {
 			),
 			array( 'id' => $review_id )
 		);
+		if ( false === $saved ) {
+			return new WP_Error( 'listora_reply_failed', __( 'Your reply could not be saved. Please shorten it and try again.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
 
 		do_action( 'wb_listora_review_reply', $review_id );
 
@@ -1031,6 +1034,10 @@ class Reviews_Controller extends WP_REST_Controller {
 			return $rate_check;
 		}
 
+		if ( $this->review_author( (int) $review_id ) === $user_id ) {
+			return new WP_Error( 'listora_own_review', __( 'You cannot report your own review.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+
 		// Get existing reports. A corrupted option (scalar, or scalar items)
 		// must neither fatal the offset read nor the append below — same
 		// guard the listing-report path already carries.
@@ -1058,6 +1065,41 @@ class Reviews_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * The review title rule, the same on create and edit: required, and short
+	 * enough for its column, which refuses a longer one.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param string $title Review title, already sanitized.
+	 * @return true|WP_Error
+	 */
+	private function validate_review_title( string $title ) {
+		if ( '' === trim( $title ) ) {
+			return new WP_Error( 'listora_review_title_required', __( 'Please give your review a title.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
+		if ( mb_strlen( $title ) > 500 ) {
+			return new WP_Error( 'listora_review_title_too_long', __( 'The review title is too long. Use 500 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
+		}
+		return true;
+	}
+
+	/**
+	 * Who wrote a review.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $review_id Review ID.
+	 * @return int User ID, 0 when unknown.
+	 */
+	private function review_author( int $review_id ): int {
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$prefix}reviews WHERE id = %d", $review_id ) );
+	}
+
+	/**
 	 * The review text rule, the same on create and edit: Settings > Reviews >
 	 * Minimum length, counted in characters. 0 allows rating-only reviews.
 	 *
@@ -1077,6 +1119,9 @@ class Reviews_Controller extends WP_REST_Controller {
 				),
 				array( 'status' => 400 )
 			);
+		}
+		if ( strlen( $content ) > 65535 ) { // The column's size, in bytes.
+			return new WP_Error( 'listora_review_too_long', __( 'This text is too long. Please shorten it.', 'wb-listora' ), array( 'status' => 400 ) );
 		}
 		return true;
 	}

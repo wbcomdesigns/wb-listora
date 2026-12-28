@@ -101,8 +101,9 @@ do_action( 'wb_listora_before_reviews', $view_data );
 			wb_listora_render_empty_state(
 				array(
 					'icon'        => 'message-square',
-					'title'       => __( 'No reviews yet', 'wb-listora' ),
-					'description' => __( 'Be the first to share your experience with this listing.', 'wb-listora' ),
+					// Hidden by a block. The words do not say so: the other member may be the one who blocked.
+					'title'       => $total > 0 ? __( 'No reviews to show', 'wb-listora' ) : __( 'No reviews yet', 'wb-listora' ),
+					'description' => $total > 0 ? __( 'The rating includes reviews that are not shown to you.', 'wb-listora' ) : __( 'Be the first to share your experience with this listing.', 'wb-listora' ),
 					'class'       => 'listora-reviews__empty',
 					'attrs'       => 'role="status"',
 				)

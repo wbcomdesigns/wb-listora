@@ -60,7 +60,7 @@ $listora_review_required   = $listora_review_min_length > 0;
 
 		<div class="listora-submission__field">
 			<label for="<?php echo esc_attr( $form_id ); ?>-title" class="listora-submission__label"><?php esc_html_e( 'Review Title', 'wb-listora' ); ?> <span class="required">*</span></label>
-			<input type="text" id="<?php echo esc_attr( $form_id ); ?>-title" name="title" class="listora-input" required
+			<input type="text" id="<?php echo esc_attr( $form_id ); ?>-title" name="title" class="listora-input" maxlength="500" required
 				placeholder="<?php esc_attr_e( 'Summarize your experience', 'wb-listora' ); ?>"
 				data-wp-on--blur="actions.validateFieldOnBlur" />
 		</div>

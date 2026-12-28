@@ -59,6 +59,11 @@ The mobile app shows your logo without extra setup.
 * Fix      - Copy Monday to all days and Copy Monday to weekdays work in the wp-admin listing editor, as on the Add Listing form.
 * Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.
 * Fix      - The listings API gives a new draft a real `updated_at` date.
+* Fix      - A review title or display name that is too long, and an empty review title, are refused with the reason. A long one was reported as saved and then lost.
+* Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
+* Fix      - When the only reviews are from a blocked member, the page no longer says "No reviews yet" under a rating.
+* Fix      - Members can no longer report their own review.
+* Dev      - The listing detail API has `can_contact`, and the reviews API has `hidden_total`, for apps.
 * Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.
 * Fix      - The Getting Started progress bar fills to the percentage beside it.
 * Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.

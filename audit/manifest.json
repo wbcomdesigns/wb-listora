@@ -117,7 +117,7 @@
         ],
         "handler": "Listings_Controller::get_listing",
         "permission": "__return_true",
-        "purpose": "Single listing detail (card or full). Full detail gives a guest contact_token (Contact_Form::guest_token) when the contact form is on; Pro adds track_token."
+        "purpose": "Single listing detail (card or full). Full detail gives a guest contact_token (Contact_Form::guest_token) when the contact form is on, and can_contact; Pro adds track_token."
       },
       {
         "route": "/listora/v1/listings/{id}",
@@ -199,7 +199,7 @@
         ],
         "handler": "Reviews_Controller::get_listing_reviews / create_review",
         "permission": "read_reviews_permissions / create_review_permissions",
-        "purpose": "List reviews, with viewer_review (the signed-in member's own review here: id, status; else null), author_exists and user_voted (the signed-in member marked it helpful) on each review / submit new review"
+        "purpose": "List reviews, with hidden_total and viewer_review (the signed-in member's own review here: id, status; else null), author_exists and user_voted (the signed-in member marked it helpful) on each review / submit new review"
       },
       {
         "route": "/listora/v1/reviews/{id}",
