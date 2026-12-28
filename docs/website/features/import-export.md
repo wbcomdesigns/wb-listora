@@ -76,6 +76,18 @@ All five extend a common base (`Migration_Base`) so the conversion logic (terms,
 4. **Field mapping** - each column gets a drop-down of the fields that type has, including its custom fields. Columns whose header matches a field are matched for you. A column nothing matches is skipped, not written to Title, and the list of fields changes if you change the type.
 5. **Import CSV.** The whole file goes in one request and runs in the background, with a progress bar that shows imported and skipped rows.
 
+### How hours, prices and social links are read
+
+These apply to CSV, JSON and GeoJSON files, and to Pro's Visual Import.
+
+| Field | What you can write |
+|---|---|
+| Business Hours | English text such as `Daily 8am to 6pm`, `Mon-Fri 9:00-17:00, Sat 10am-2pm, Sun closed` or `24/7`, or the format the CSV export writes |
+| Price | `20`, `$20`, `1,250.50 EUR` |
+| Social Links | One or more addresses with a comma or space between them, or the format the CSV export writes |
+
+Nothing is guessed. A value that cannot be read, or that can mean two things (such as `9-5` without am or pm), is left out, and the result names the row and the field so you can fill it in by hand. An empty cell is not reported.
+
 ### Migrate from a competitor
 
 1. Install the source plugin in the same WordPress (don't delete it yet).

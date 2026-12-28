@@ -137,6 +137,12 @@ class CSV_Importer {
 				continue;
 			}
 
+			$unread = wb_listora_import_unread( $data, (string) $type_slug, 'meta_' );
+			if ( $unread ) {
+				/* translators: %d: row or feature number */
+				$stats['messages'][] = wb_listora_import_unread_message( sprintf( __( 'Row %d', 'wb-listora' ), $row_num ), $unread );
+			}
+
 			if ( $dry_run ) {
 				++$stats['imported'];
 				continue;

@@ -140,6 +140,7 @@ class Import_Export_Tabs {
 						<h4 class="listora-impex__card-title"><?php esc_html_e( 'Import Listings', 'wb-listora' ); ?></h4>
 					</div>
 					<p class="listora-impex__card-desc"><?php esc_html_e( 'Bulk-create listings from CSV. First row must be column headers. Large files import in the background - watch the progress bar below.', 'wb-listora' ); ?></p>
+					<p class="listora-impex__card-desc"><?php esc_html_e( 'Opening hours can be text, such as "Mon-Fri 9am-5pm, Sat 10am-2pm, Sun closed".', 'wb-listora' ); ?></p>
 					<div class="listora-impex__field">
 						<label for="listora-csv-import-type"><?php esc_html_e( 'Listing type', 'wb-listora' ); ?> <span class="listora-required">*</span></label>
 						<select id="listora-csv-import-type" required>

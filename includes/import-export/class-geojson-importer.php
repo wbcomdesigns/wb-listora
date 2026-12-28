@@ -139,6 +139,12 @@ class GeoJSON_Importer {
 				continue;
 			}
 
+			$unread = empty( $mapped['meta'] ) ? array() : wb_listora_import_unread( $mapped['meta'], (string) $type_slug );
+			if ( $unread ) {
+				/* translators: %d: row or feature number */
+				$stats['messages'][] = wb_listora_import_unread_message( sprintf( __( 'Feature %d', 'wb-listora' ), $row_num ), $unread );
+			}
+
 			if ( $dry_run ) {
 				++$stats['imported'];
 				continue;

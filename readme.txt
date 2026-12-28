@@ -62,6 +62,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - The Getting Started progress bar fills to the percentage beside it.
 * Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.
 * Fix      - When a limit is reached, the message says how long to wait, such as "You can try again in 42 minutes".
+* Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read is named in the result; it was dropped without a word.
 
 = 2.3.0 - December 2026 =
 

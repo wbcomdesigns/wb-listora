@@ -434,7 +434,7 @@ class Field {
 			'file'           => array( $this, 'sanitize_attachment_id' ),
 			'video'          => 'esc_url_raw',
 			'map_location'   => array( $this, 'sanitize_map_location' ),
-			'business_hours' => array( $this, 'sanitize_json' ),
+			'business_hours' => array( $this, 'sanitize_business_hours' ),
 			'social_links'   => array( $this, 'sanitize_social_links' ),
 			'rating'         => array( $this, 'sanitize_rating' ),
 			'color'          => 'sanitize_hex_color',
@@ -646,13 +646,74 @@ class Field {
 		// Bare amount from the number input. Non-numeric (including the empty
 		// string the form posts when the user clears the field) means no price.
 		if ( ! is_numeric( $value ) ) {
-			return array();
+			return is_string( $value ) ? self::price_from_text( $value ) : array();
 		}
 
 		return array(
 			'amount'   => (float) $value,
 			'currency' => (string) wb_listora_get_setting( 'currency', 'USD' ),
 		);
+	}
+
+	/**
+	 * Read one price written with its currency or with thousands separators: "$20", "1,250.50 EUR", "1.250,50 €".
+	 *
+	 * @param string $text Price text, such as a cell of an import file.
+	 * @return array<string,mixed> Canonical price array, or empty array when it is not one plain price.
+	 */
+	private static function price_from_text( string $text ): array {
+		if ( ! preg_match( '/^([^\d.,\s-]*)\s*(\d[\d.,]*)\s*([^\d.,\s-]*)$/u', trim( $text ), $m ) || ( '' !== $m[1] && '' !== $m[3] ) ) {
+			return array();
+		}
+
+		$currency = (string) wb_listora_get_setting( 'currency', 'USD' );
+		$mark     = $m[1] . $m[3];
+		$known    = wb_listora_get_currencies();
+		if ( '' !== $mark && strtoupper( $mark ) !== $currency && ( $known[ $currency ] ?? '' ) !== $mark ) {
+			$currency = isset( $known[ strtoupper( $mark ) ] ) ? strtoupper( $mark ) : array_search( $mark, $known, true );
+			if ( false === $currency ) {
+				return array();
+			}
+		}
+
+		// The last separator is the decimal one, unless it only groups thousands ("1,250").
+		$grouped = '/^\d{1,3}(?:%1$s\d{3})+(?:%2$s\d+)?$/';
+		$number  = $m[2];
+		if ( preg_match( sprintf( $grouped, ',', '\.' ), $number ) ) {
+			$number = str_replace( ',', '', $number );
+		} elseif ( preg_match( sprintf( $grouped, '\.', ',' ), $number ) && ( str_contains( $number, ',' ) || substr_count( $number, '.' ) > 1 ) ) {
+			$number = str_replace( array( '.', ',' ), array( '', '.' ), $number );
+		} elseif ( preg_match( '/^\d+,\d{1,2}$/', $number ) ) {
+			$number = str_replace( ',', '.', $number );
+		}
+
+		// "1.250" may be a thousand or one and a quarter.
+		return is_numeric( $number ) && ! preg_match( '/^\d{1,3}\.\d{3}$/', $m[2] ) ? array(
+			'amount'   => (float) $number,
+			'currency' => $currency,
+		) : array();
+	}
+
+	/**
+	 * Opening hours: the stored shapes stay as sent, and hours written as text ("Mon-Fri 9am to 5pm") are read.
+	 *
+	 * @param mixed $value Hours as an array, JSON or text.
+	 * @return array<mixed>
+	 */
+	public function sanitize_business_hours( $value ) {
+		$hours = $this->sanitize_json( $value );
+		if ( wb_listora_normalize_hours( $hours ) ) {
+			return $hours;
+		}
+		$read = \WBListora\ImportExport\Hours_Mapper::from_day_keyed( $hours );
+		if ( count( array_unique( array_column( $read, 'day' ) ) ) !== count( $hours ) || ! $read ) {
+			$text = is_string( $value ) && ! $hours ? $value : '';
+			foreach ( $hours as $day => $line ) {
+				$text .= is_string( $line ) ? ( is_int( $day ) ? '' : $day . ' ' ) . $line . '; ' : '';
+			}
+			$read = \WBListora\ImportExport\Hours_Mapper::from_text( $text );
+		}
+		return $read ? $read : $hours;
 	}
 
 	/**
@@ -738,7 +799,7 @@ class Field {
 	public function sanitize_social_links( $value ) {
 		if ( is_string( $value ) ) {
 			$decoded = json_decode( $value, true );
-			$value   = ( null !== $decoded ) ? $decoded : array();
+			$value   = is_array( $decoded ) ? $decoded : self::social_links_from_text( $value );
 		}
 		if ( ! is_array( $value ) ) {
 			return array();
@@ -757,6 +818,29 @@ class Field {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Sort web addresses written as text into their platforms, by the site each one points to.
+	 *
+	 * @param string $text One or more addresses, with a comma, semicolon, "|" or space between them.
+	 * @return array<string,string> slug => address, the first one for each platform.
+	 */
+	private static function social_links_from_text( string $text ): array {
+		$found = array();
+		foreach ( (array) preg_split( '/[\s,;|]+/', $text, -1, PREG_SPLIT_NO_EMPTY ) as $link ) {
+			$link = preg_match( '#^https?://#i', (string) $link ) ? (string) $link : 'https://' . $link;
+			$site = preg_replace( '/^(?:www|m|mobile|[a-z]{2})\./', '', strtolower( (string) wp_parse_url( $link, PHP_URL_HOST ) ) );
+			$slug = array(
+				'x.com'    => 'twitter',
+				'youtu.be' => 'youtube',
+				'fb.com'   => 'facebook',
+			)[ $site ] ?? strtok( (string) $site, '.' );
+			if ( str_contains( (string) $site, '.' ) && isset( self::social_link_platforms_all()[ $slug ] ) ) {
+				$found += array( $slug => $link );
+			}
+		}
+		return $found;
 	}
 
 	/**

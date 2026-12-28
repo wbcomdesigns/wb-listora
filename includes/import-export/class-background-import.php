@@ -947,6 +947,11 @@ class Background_Import {
 				continue;
 			}
 
+			$unread = wb_listora_import_unread( $data, $type_slug, 'meta_' );
+			if ( $unread ) {
+				self::append_message( $run_id, wb_listora_import_unread_message( (string) $data['title'], $unread ) );
+			}
+
 			// One bad row must not stop the chunk: a retry would create the rows before it again.
 			try {
 				$post_id = self::create_listing( $data, $type_slug );
