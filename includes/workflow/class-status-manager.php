@@ -267,8 +267,13 @@ class Status_Manager {
 			return $data;
 		}
 
-		// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
 		if ( 'listora_deactivated' === $old && 'publish' === $new && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			// It was waiting for review when it went offline: only a moderator publishes it.
+			if ( 'pending' === \WBListora\Privacy\Account_Manager::prior_status( $post_id ) ) {
+				$data['post_status'] = 'pending';
+				return $data;
+			}
+			// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
 			$expiry = self::expiry_timestamp( $post_id );
 			if ( $expiry > 0 && $expiry <= time() ) {
 				$data['post_status'] = 'listora_expired';

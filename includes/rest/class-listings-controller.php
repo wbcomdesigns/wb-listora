@@ -1544,10 +1544,13 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			);
 		}
 
+		// Back to where it was before the account was deactivated or paused (a pending listing goes back to review),
+		// or published when the owner switched just this listing off.
+		$prior  = \WBListora\Privacy\Account_Manager::prior_status( $post_id );
 		$result = wp_update_post(
 			array(
 				'ID'          => $post_id,
-				'post_status' => 'publish',
+				'post_status' => '' !== $prior ? $prior : 'publish',
 			),
 			true
 		);
@@ -1555,6 +1558,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
+		delete_post_meta( $post_id, \WBListora\Privacy\Account_Manager::LISTING_PRIOR_STATUS_META );
 
 		if ( 'listora_expired' === get_post_status( $post_id ) ) {
 			return new \WP_Error(
