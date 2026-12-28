@@ -63,7 +63,7 @@ Leads live in `${PREFIX}listora_leads`. The site owner reads them all under List
 
 ### 5. Privacy: export and erase by email
 - **Action**: Tools > Export Personal Data > Add Data Export Request for `j20-guest@example.com` (untick the confirmation email), then "Email data"/"Download Personal Data"; then Tools > Erase Personal Data for the same email.
-- **Expect**: the export has the group "Listora contact messages" with fields Listing, Name, Phone, Message, Sent; erase lists "Listora contact messages" with items removed >= 1.
+- **Expect**: the export has the group "Listora contact messages" with fields Listing, Name, Phone, Message, Sent; erase lists "Listora contact messages" with items removed >= 1 and items retained; the lead is still in the owner's inbox from "Deleted account" with empty email and phone.
 - **Read-back**: `wp eval 'print_r(\WBListora\Core\Leads::export("j20-guest@example.com"));'` returns group `wb-listora-leads`; `wp eval 'echo isset(apply_filters("wp_privacy_personal_data_exporters",[])["wb-listora-leads"]) ? "REGISTERED":"MISSING";'`; `SELECT COUNT(*) ... WHERE email='j20-guest@example.com'` = 0 after erase.
 - **Member under another address**: send a lead signed in as {other} with a DIFFERENT email; export/erase for {other}'s ACCOUNT email must include it (`sender_id` match). This is the 2.0.0 Security fix.
 

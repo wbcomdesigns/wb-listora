@@ -227,10 +227,10 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertSame( 'request-completed', get_post_status( $request ) );
 		$this->assertSame( 0, $this->pending_jobs( $this->member ) );
 
-		// Money records stay for the books, without the name or email.
+		// Money records stay for the books, detached (user_id 0, as WooCommerce does) and without the name or email.
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table.
-		$this->assertSame( 30, (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->table( 'payments' )} WHERE user_id = %d AND billing_name = '' AND billing_email = ''", $this->member ) ) );
+		$this->assertSame( 30, (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->table( 'payments' )} WHERE gateway_payment_id LIKE %s AND user_id = 0 AND billing_name = '' AND billing_email = ''", 'p' . $this->member . '-%' ) ), 'Payments stay, detached from the account and without name or email.' );
 	}
 
 	public function test_an_admin_deletion_clears_the_data_in_steps(): void {
@@ -385,5 +385,30 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( $admin, (int) get_post_field( 'post_author', $post ), 'The post is handed over, not deleted.' );
 		$this->assertSame( $admin, (int) get_post_field( 'post_author', $page ) );
+	}
+
+	public function test_a_step_that_keeps_failing_is_logged_on_its_scheduled_action(): void {
+		$this->seed( $this->member );
+		wp_delete_user( $this->member, $this->owner );
+		$ids = as_get_scheduled_actions(
+			array(
+				'hook'   => Account_Deletion::ERASE_HOOK,
+				'args'   => array( $this->member, get_current_blog_id() ),
+				'status' => \ActionScheduler_Store::STATUS_PENDING,
+			),
+			'ids'
+		);
+		$this->assertCount( 1, $ids );
+		$key           = 'wb_listora_erase_' . $this->member;
+		$state         = (array) get_option( $key );
+		$state['tries'] = 3;
+		update_option( $key, $state, false );
+
+		do_action( 'action_scheduler_before_execute', (int) $ids[0], 'WP CLI' );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		do_action( 'action_scheduler_after_execute', (int) $ids[0], null, 'WP CLI' );
+
+		$logs = array_map( static fn( $log ) => $log->get_message(), \ActionScheduler_Logger::instance()->get_logs( (int) $ids[0] ) );
+		$this->assertNotEmpty( preg_grep( '/failed 3 times/', $logs ), 'Shown in Tools > Scheduled Actions without WP_DEBUG: ' . wp_json_encode( $logs ) );
 	}
 }

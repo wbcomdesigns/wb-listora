@@ -100,7 +100,7 @@ Then run: wb-listora-pro/docs/qa/journeys/access-security/_group.md
 - G-07 Every 429 body's `data.retry_after` equals the `Retry-After` header; a second call 3 seconds later returns a number 2 to 4 lower.
 - G-08 Contact-form 429 wording depends on the caller: signed-in "Too many messages. Try again in an hour." vs guest "Too many messages from your network. Try again in an hour."; both carry `Retry-After: 3600`.
 - G-09 Suspension error text starts "Your account has been suspended" and the role-stripped text starts "Your account does not have a role on this site"; the codes `listora_member_suspended` and `listora_account_restricted` are never swapped.
-- G-10 `DELETE /me` response lists `erasers_run` containing `wb-listora` (and `wb-listora-pro` when Pro is on) and the message "Your account and personal data have been permanently deleted."
+- G-10 `DELETE /me` files the same email-confirmed request as `POST /account/delete` (`status: pending`); nothing is deleted until the wait ends (see dashboard-account/delete-account).
 - G-11 On the Directory with the seam probe, `.listora-grid__count` total equals the number of `.listora-card` across pages and equals the map marker count.
 - G-12 The block output for `columns=0` prints `--listora-*-columns` of at least 1; no `class="..."` token holds a space, quote or angle bracket.
 - G-13 The Settings sidebar `nav.listora-settings-sidebar` has exactly one `.is-active` item and its `data-section` matches `&tab=` in the URL.

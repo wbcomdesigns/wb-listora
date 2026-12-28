@@ -74,8 +74,13 @@ class LeadsTest extends WP_UnitTestCase {
 		$this->assertSame( 1, Leads::prune() );
 		$this->assertNull( Leads::get( $old ) );
 
-		$this->assertSame( 1, Leads::erase( 'new@example.test' )['items_removed'] );
-		$this->assertSame( 0, Leads::query( array( 'listing_id' => $listing ) )['total'] );
+		$erased = Leads::erase( 'new@example.test' );
+		$this->assertSame( 1, $erased['items_removed'] );
+		$this->assertTrue( $erased['items_retained'] );
+		// The message stays with the listing owner, from "Deleted account".
+		$left = Leads::query( array( 'listing_id' => $listing ) );
+		$this->assertSame( 1, $left['total'] );
+		$this->assertSame( array( 'Deleted account', '', '', 0, 'y' ), array( $left['rows'][0]['name'], $left['rows'][0]['email'], $left['rows'][0]['phone'], $left['rows'][0]['sender_id'], $left['rows'][0]['message'] ) );
 	}
 
 	public function test_leads_follow_the_listing_to_a_new_owner() {

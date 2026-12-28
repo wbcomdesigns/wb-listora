@@ -508,22 +508,23 @@ class Leads {
 	}
 
 	/**
-	 * Erase every message sent from an email address.
+	 * Erase the sender's details from every message sent from an email address. The messages stay with the listing
+	 * owner, from "Deleted account", the same as when the account is deleted.
 	 *
 	 * @param string $email Email address.
 	 * @param int    $page  Unused; everything goes in one pass.
-	 * @return array{items_removed: int, items_retained: int, messages: string[], done: bool}
+	 * @return array{items_removed: int, items_retained: bool, messages: string[], done: bool}
 	 */
 	public static function erase( $email, $page = 1 ) {
 		unset( $page );
 		global $wpdb;
 		$table = self::table();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table write.
-		$removed = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE email = %s OR ( sender_id > 0 AND sender_id = %d )", (string) $email, self::sender_id( (string) $email ) ) );
+		$changed = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET sender_id = 0, name = '', email = '', phone = '' WHERE email = %s OR ( sender_id > 0 AND sender_id = %d )", (string) $email, self::sender_id( (string) $email ) ) );
 		return array(
-			'items_removed'  => $removed,
-			'items_retained' => 0,
-			'messages'       => array(),
+			'items_removed'  => $changed,
+			'items_retained' => $changed > 0,
+			'messages'       => $changed ? array( __( 'Messages sent to listing owners stay with them, from a deleted account, without the name, email or phone.', 'wb-listora' ) ) : array(),
 			'done'           => true,
 		);
 	}

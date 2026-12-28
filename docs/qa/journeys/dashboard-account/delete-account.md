@@ -100,7 +100,7 @@ The failure mode is silent: a job that reports done while rows remain looks the 
 - **Expect**: after step 7 the post and page still exist, authored by the first administrator (lowest ID); their Listora listings are gone, not handed over.
 
 ### 8. Money records stay, anonymised
-- **Expect**: the payments row still exists with `user_id = UID`, `billing_name = ''`, `billing_email = ''`; SDK credit ledger rows retained; audit_log rows have `user_id = 0`, `ip_address = ''`.
+- **Expect**: the payments row still exists with `user_id = 0` (detached), `billing_name = ''`, `billing_email = ''`; SDK credit ledger rows retained; audit_log rows have `user_id = 0`, `ip_address = ''`.
 
 ### 9. wp-admin deletion clears data in steps too
 - **Action**: seed a second throwaway member with the same fixtures, `wp user delete <id> --reassign=1`

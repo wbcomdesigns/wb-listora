@@ -50,6 +50,13 @@ class Account_Deletion {
 	private static ?array $paused_memo = null;
 
 	/**
+	 * The Action Scheduler action running now (0 outside a run), so a stuck job logs on it.
+	 *
+	 * @var int
+	 */
+	private static int $action_id = 0;
+
+	/**
 	 * Register hooks.
 	 *
 	 * @return void
@@ -61,6 +68,9 @@ class Account_Deletion {
 		add_action( 'remove_user_from_blog', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( 'wpmu_delete_user', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'run_erase_job' ), 10, 2 );
+		add_action( 'action_scheduler_before_execute', array( __CLASS__, 'track_action' ) );
+		add_action( 'action_scheduler_after_execute', array( __CLASS__, 'untrack_action' ) );
+		add_action( 'action_scheduler_failed_execution', array( __CLASS__, 'untrack_action' ) );
 
 		// The member confirms from the core email, after core marked the request confirmed (priority 10).
 		add_action( 'user_request_action_confirmed', array( __CLASS__, 'start_wait' ), 20 );
@@ -528,8 +538,31 @@ class Account_Deletion {
 	 * @return void
 	 */
 	private static function log_unfinished( int $user_id, string $why ): void {
-		// The plugin's one log path (Settings > General > debug logging, or WP_DEBUG).
-		wb_listora_log( "Deleting the data of user {$user_id} stopped: {$why}. Finish it in Tools > Erase Personal Data, then delete the user in Users." );
+		$message = "Deleting the data of user {$user_id} stopped: {$why}. Finish it in Tools > Erase Personal Data, then delete the user in Users.";
+		// Shown in Tools > Scheduled Actions without WP_DEBUG; outside a run, the plugin log only.
+		if ( self::$action_id && class_exists( '\ActionScheduler_Logger' ) ) {
+			\ActionScheduler_Logger::instance()->log( self::$action_id, $message );
+		}
+		wb_listora_log( $message );
+	}
+
+	/**
+	 * Remembers the action Action Scheduler is about to run.
+	 *
+	 * @param int|string $action_id Action id.
+	 * @return void
+	 */
+	public static function track_action( $action_id ): void {
+		self::$action_id = (int) $action_id;
+	}
+
+	/**
+	 * Forgets it once the run ends.
+	 *
+	 * @return void
+	 */
+	public static function untrack_action(): void {
+		self::$action_id = 0;
 	}
 
 	/**
