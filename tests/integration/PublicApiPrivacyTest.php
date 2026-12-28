@@ -41,4 +41,42 @@ class PublicApiPrivacyTest extends WP_UnitTestCase {
 		$this->assertSame( 'Maria Smith', wb_listora_user_public_name( $chosen ) );
 		$this->assertSame( 'Member', wb_listora_review_author_name( $login_only->ID ) );
 	}
+
+	/** The blocked list and the emails one member gets about another use the same public name as reviews. */
+	public function test_a_member_never_learns_another_members_login(): void {
+		$hidden = self::factory()->user->create_and_get( array( 'user_login' => 'pat_login', 'display_name' => 'pat_login' ) );
+		$other  = self::factory()->user->create_and_get( array( 'user_login' => 'sam_login', 'display_name' => 'Sam Reed' ) );
+
+		wp_set_current_user( $other->ID );
+		\WBListora\Core\Member_Blocks::block( $other->ID, $hidden->ID );
+		$items = rest_do_request( new \WP_REST_Request( 'GET', '/listora/v1/me/blocks' ) )->get_data()['items'];
+		$this->assertSame( array( 'Member' ), array_column( $items, 'display_name' ) );
+		\WBListora\Core\Member_Blocks::unblock( $other->ID, $hidden->ID );
+
+		$post = static fn( $author ) => self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_title' => 'Pier Cafe', 'post_author' => $author ) );
+		$review = static function ( $listing, $user ) {
+			global $wpdb;
+			$wpdb->insert( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews', array( 'listing_id' => $listing, 'user_id' => $user, 'overall_rating' => 4, 'title' => 'Good', 'content' => 'Nice place', 'status' => 'approved', 'owner_reply' => 'Thanks', 'created_at' => current_time( 'mysql', true ) ) ); // phpcs:ignore
+			return (int) $wpdb->insert_id;
+		};
+		$mail = static function ( callable $send ): string {
+			reset_phpmailer_instance();
+			$send();
+			$sent = tests_retrieve_phpmailer_instance()->mock_sent;
+			return $sent ? $sent[0]['subject'] . quoted_printable_decode( $sent[0]['body'] ) : '';
+		};
+		$notify = new \WBListora\Workflow\Notifications();
+
+		$listing = $post( $hidden->ID );
+		$id      = $review( $listing, $other->ID );
+		$body    = $mail( static fn() => $notify->review_reply( $id ) );
+		$this->assertStringContainsString( 'Pier Cafe', $body );
+		$this->assertStringNotContainsString( 'pat_login', $body );
+
+		$listing = $post( $other->ID );
+		$id      = $review( $listing, $hidden->ID );
+		$body    = $mail( static fn() => $notify->review_received( $id, $listing, $hidden->ID ) );
+		$this->assertStringContainsString( 'Pier Cafe', $body );
+		$this->assertStringNotContainsString( 'pat_login', $body );
+	}
 }

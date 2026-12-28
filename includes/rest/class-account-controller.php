@@ -193,7 +193,7 @@ class Account_Controller extends WP_REST_Controller {
 
 			$items[] = array(
 				'id'           => (int) $user->ID,
-				'display_name' => $user->display_name,
+				'display_name' => wb_listora_decode_text( wb_listora_review_author_name( (int) $user->ID ) ), // As on their reviews: never the login.
 				'avatar'       => get_avatar_url( $user->ID, array( 'size' => 96 ) ),
 			);
 		}

@@ -520,7 +520,7 @@ class Notifications {
 				'listing_title'  => $post->post_title,
 				'listing_url'    => get_permalink( $listing_id ) . '#reviews',
 				'author_name'    => $author->display_name,
-				'reviewer_name'  => $reviewer->display_name,
+				'reviewer_name'  => wb_listora_review_author_name( (int) $reviewer->ID ),
 				'review_rating'  => str_repeat( '★', (int) $review['overall_rating'] ),
 				'review_title'   => $review['title'],
 				'review_content' => wp_trim_words( $review['content'], 30 ),
@@ -588,7 +588,7 @@ class Notifications {
 			return;
 		}
 
-		$owner = get_user_by( 'id', $post->post_author );
+		$owner_name = wb_listora_get_listing_owner_name( $post->ID );
 
 		$this->send(
 			$reviewer->user_email,
@@ -598,7 +598,7 @@ class Notifications {
 				'listing_url'   => get_permalink( $review['listing_id'] ) . '#review-' . $review_id,
 				'reviewer_name' => $reviewer->display_name,
 				'reply_text'    => $review['owner_reply'],
-				'owner_name'    => $owner ? $owner->display_name : __( 'The listing owner', 'wb-listora' ),
+				'owner_name'    => '' !== $owner_name ? $owner_name : __( 'The listing owner', 'wb-listora' ),
 				'owner_reply'   => $review['owner_reply'],
 			)
 		);
@@ -1007,9 +1007,9 @@ class Notifications {
 				'sender_name'   => (string) $lead['name'],
 				'message'       => (string) $lead['message'],
 				'reply_text'    => (string) $reply,
-				'owner_name'    => $owner ? $owner->display_name : '',
+				'owner_name'    => wb_listora_get_listing_owner_name( $post->ID ),
 				'owner_email'   => $owner ? $owner->user_email : '',
-				'answer_name'   => $writer ? $writer->display_name : '',
+				'answer_name'   => wb_listora_user_public_name( $writer ),
 				'answer_email'  => $writer ? $writer->user_email : '',
 				'replier_id'    => (int) $replier_id,
 				'post_id'       => (int) $post->ID,

@@ -34,6 +34,23 @@ class ReportDataLifecycleTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( '_listora_listing_reports_903' ) );
 	}
 
+	public function test_deleting_the_account_removes_the_reports_it_filed() {
+		$gone = self::factory()->user->create();
+		$kept = self::factory()->user->create();
+		update_option(
+			'_listora_listing_reports_904',
+			array(
+				array( 'user_id' => $gone, 'reason' => 'spam', 'details' => 'My phone is 555-0100' ),
+				array( 'user_id' => $kept, 'reason' => 'spam', 'details' => 'Closed' ),
+			)
+		);
+
+		\WBListora\Privacy\Account_Manager::delete( $gone );
+
+		$this->assertFalse( get_userdata( $gone ) );
+		$this->assertSame( array( $kept ), array_column( get_option( '_listora_listing_reports_904' ), 'user_id' ) );
+	}
+
 	public function test_erasing_a_listing_removes_its_and_its_reviews_reports() {
 		global $wpdb;
 		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing' ) );

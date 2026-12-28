@@ -108,6 +108,12 @@ class Privacy_Eraser {
 			$response['items_removed'] = true;
 		}
 
+		// Reports this member filed on reviews and listings, with the text they typed: options, so the
+		// table map never reaches them, whether core's tool or an account deletion is running.
+		if ( 1 === $page && self::erase_reports( $user_id ) > 0 ) {
+			$response['items_removed'] = true;
+		}
+
 		// The plugin-level erasure map, for everything the three domains above
 		// don't own. This path is core's Erase Personal Data tool, where the
 		// user row survives, so the `on_privacy_erasure` plan applies. Page 1
@@ -115,11 +121,6 @@ class Privacy_Eraser {
 		// Account_Manager is deleting the account: it runs the map with the
 		// `on_account_deletion` plan, which retains pointer-only rows.
 		if ( 1 === $page && ! \WBListora\Privacy\Account_Manager::is_deleting_account() ) {
-			// Reports this member filed on reviews and listings (options, outside the table map).
-			if ( self::erase_reports( $user_id ) > 0 ) {
-				$response['items_removed'] = true;
-			}
-
 			$erased = \WBListora\Privacy\Account_Manager::run_erasure_map( $user_id, 'on_privacy_erasure' );
 
 			foreach ( $erased as $rows ) {

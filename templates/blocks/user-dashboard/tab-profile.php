@@ -276,7 +276,10 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 		?>
 		<?php if ( ! empty( $listora_blocked ) ) : ?>
 			<ul class="listora-dashboard__blocked-list">
-				<?php foreach ( $listora_blocked as $listora_blocked_user ) : ?>
+				<?php
+				foreach ( $listora_blocked as $listora_blocked_user ) :
+					$listora_blocked_name = wb_listora_review_author_name( (int) $listora_blocked_user->ID ); // As on their reviews: never the login.
+					?>
 				<li class="listora-dashboard__blocked-row">
 					<img
 						class="listora-dashboard__blocked-avatar"
@@ -286,7 +289,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 						height="24"
 						loading="lazy"
 					/>
-					<span class="listora-dashboard__blocked-name"><?php echo esc_html( $listora_blocked_user->display_name ); ?></span>
+					<span class="listora-dashboard__blocked-name"><?php echo esc_html( $listora_blocked_name ); ?></span>
 					<button
 						type="button"
 						class="listora-btn listora-btn--secondary listora-dashboard__unblock-btn"
@@ -297,7 +300,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 							wp_json_encode(
 								array(
 									'unblockUserId'   => (int) $listora_blocked_user->ID,
-									'unblockUserName' => $listora_blocked_user->display_name,
+									'unblockUserName' => $listora_blocked_name,
 								)
 							)
 						);
@@ -306,7 +309,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 						aria-label="
 						<?php
 						/* translators: %s: member display name. */
-						echo esc_attr( sprintf( __( 'Unblock %s', 'wb-listora' ), $listora_blocked_user->display_name ) );
+						echo esc_attr( sprintf( __( 'Unblock %s', 'wb-listora' ), $listora_blocked_name ) );
 						?>
 						"
 					>

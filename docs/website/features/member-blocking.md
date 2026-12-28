@@ -52,6 +52,7 @@ Filter the resolved list with `wb_listora_blocked_members` (receives the ID arra
 
 - **Anonymous visitors see everything.** A block is scoped to a signed-in viewer; there is nobody to hide from otherwise.
 - **Blocking is not reporting.** If a review breaks your rules, the owner should report it so a moderator can act - see [Reviews System](reviews-system.md). Blocking is a private preference and does not notify anyone.
+- **The list uses public names.** Someone who never chose a display name shows as "Member", as on their reviews.
 - **Deleting an account clears its blocks**, in both directions, so a recycled user ID cannot inherit someone else's block list.
 
 ## Related
