@@ -835,7 +835,7 @@ class Field {
 				'x.com'    => 'twitter',
 				'youtu.be' => 'youtube',
 				'fb.com'   => 'facebook',
-			)[ $site ] ?? strtok( (string) $site, '.' );
+			)[ $site ] ?? explode( '.', (string) $site )[0];
 			if ( str_contains( (string) $site, '.' ) && isset( self::social_link_platforms_all()[ $slug ] ) ) {
 				$found += array( $slug => $link );
 			}

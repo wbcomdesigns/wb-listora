@@ -333,9 +333,9 @@ function wb_listora_import_incomplete_message( string $where, array $missing ): 
  *
  * @since 2.3.1
  *
- * @param array<int|string,mixed> $fields    Row values by field key.
- * @param string                  $type_slug Listing type of the row.
- * @param string                  $prefix    What the field keys start with; other keys are left alone.
+ * @param array<string,mixed> $fields    Row values by field key.
+ * @param string              $type_slug Listing type of the row.
+ * @param string              $prefix    What the field keys start with; other keys are left alone.
  * @return string[] Field labels; empty when all is read.
  */
 function wb_listora_import_unread( array &$fields, string $type_slug = '', string $prefix = '' ): array {

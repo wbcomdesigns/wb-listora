@@ -214,13 +214,13 @@ final class Hours_Mapper {
 				// "Sun closed Mon 9am-5pm": the word belongs to the day before it when that has no hours yet.
 				if ( ( 'closed_on' !== $name || 'value' === $last ) && preg_match( $pattern, $text, $m, 0, $at ) ) {
 					$found = $name;
+					$at   += strlen( $m[0] );
 					break;
 				}
 			}
 			if ( '' === $found ) {
 				return array();
 			}
-			$at += strlen( $m[0] );
 			if ( 'gap' === $found ) {
 				continue;
 			}

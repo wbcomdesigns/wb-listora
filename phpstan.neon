@@ -19,6 +19,8 @@ parameters:
         # Same reason: the ledger-repair CLI converts minor<->major units
         # through \Wbcom\Credits\Money.
         - libs/wbcom-credits-sdk/src/Money.php
+        # The gateway settings helpers in includes/credits-helpers.php.
+        - libs/wbcom-credits-sdk/src/Gateways/Gateway_Settings.php
         # The credit-purchase billing form reads the SDK's required fields
         # and country list (wb_listora_render_credit_billing_form()).
         - libs/wbcom-credits-sdk/src/Billing.php
