@@ -3009,4 +3009,30 @@
 #listora-notifications {
 	scroll-margin-block-start: 7rem;
 }
+
+/* Delete account (Profile tab): the warning, then the password or the emailed link. */
+.listora-dashboard__delete-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-3);
+	margin-block-start: var(--listora-space-3);
+}
+
+.listora-dashboard__delete-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-2);
+}
+
+.listora-dashboard__delete-error {
+	margin: 0;
+	color: var(--listora-danger-fg);
+}
+
+@media (max-width: 480px) {
+
+	.listora-dashboard__delete-actions .listora-btn {
+		flex: 1 1 100%;
+	}
+}
 }

@@ -135,9 +135,17 @@ class Rate_Limiter {
 			'ip_max'      => 20,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),
+		// "Delete my account": password tries, counted before the password is checked.
 		'account_delete'      => array(
 			'user_max'    => 5,
-			'user_window' => 15 * MINUTE_IN_SECONDS,
+			'user_window' => HOUR_IN_SECONDS,
+			'ip_max'      => 10,
+			'ip_window'   => HOUR_IN_SECONDS,
+		),
+		// "Delete my account" confirmation emails ("I don't know my password").
+		'account_delete_link' => array(
+			'user_max'    => 3,
+			'user_window' => HOUR_IN_SECONDS,
 			'ip_max'      => 10,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),

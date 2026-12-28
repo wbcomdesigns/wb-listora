@@ -558,6 +558,45 @@ function copyText( text ) {
 	copied();
 }
 
+/**
+ * "Delete my account" from the dashboard: the password starts the wait at once, so reload to show the date and
+ * Cancel; the email path waits for the link, so its answer replaces the form.
+ *
+ * @param {HTMLFormElement} form The delete form.
+ * @param {Object}          data `{ password }` or `{ method: 'email' }`.
+ */
+async function requestAccountDeletion( form, data ) {
+	const error = form.querySelector( '.listora-dashboard__delete-error' );
+	const buttons = form.querySelectorAll( 'button' );
+	buttons.forEach( ( b ) => ( b.disabled = true ) );
+	error.hidden = true;
+	try {
+		const result = await abortableApiFetch( {
+			path: '/listora/v1/account/delete',
+			method: 'POST',
+			data,
+		} );
+		if ( result && 'pending' !== result.status ) {
+			window.location.reload();
+			return;
+		}
+		const done = document.createElement( 'p' );
+		done.className = 'listora-dashboard__section-desc';
+		done.setAttribute( 'role', 'status' );
+		done.setAttribute( 'tabindex', '-1' );
+		done.textContent = ( result && result.message ) || '';
+		form.replaceWith( done );
+		done.focus();
+	} catch ( e ) {
+		buttons.forEach( ( b ) => ( b.disabled = false ) );
+		error.textContent =
+			isAbortError( e ) || ! e?.message
+				? NETWORK_SLOW_MESSAGE
+				: e.message;
+		error.hidden = false;
+	}
+}
+
 const { state, actions, callbacks } = store( 'listora/directory', {
 	state: {
 		// ─── Search ───
@@ -1874,6 +1913,42 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 					submitBtn.classList.remove( 'is-loading' );
 				}
 			}
+		},
+
+		// ─── Delete my account (dashboard Profile tab) ───
+		// The words are the site's (server-rendered, or the REST answer's message).
+		openAccountDeletion( event ) {
+			const btn = event.currentTarget;
+			const form = btn.parentElement.querySelector(
+				'.listora-dashboard__delete-form'
+			);
+			btn.hidden = true;
+			btn.setAttribute( 'aria-expanded', 'true' );
+			form.hidden = false;
+			(
+				form.querySelector( 'input' ) || form.querySelector( 'button' )
+			).focus();
+		},
+
+		confirmAccountDeletion( event ) {
+			event.preventDefault();
+			const form = event.currentTarget;
+			const pw = form.querySelector( '[name="password"]' );
+			if ( ! pw ) {
+				return requestAccountDeletion( form, { method: 'email' } );
+			}
+			if ( ! pw.value ) {
+				pw.focus();
+				return;
+			}
+			return requestAccountDeletion( form, { password: pw.value } );
+		},
+
+		sendAccountDeletionLink( event ) {
+			return requestAccountDeletion(
+				event.currentTarget.closest( 'form' ),
+				{ method: 'email' }
+			);
 		},
 
 		// ─── Modals ───
