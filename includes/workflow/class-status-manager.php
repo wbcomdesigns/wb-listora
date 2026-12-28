@@ -495,6 +495,11 @@ class Status_Manager {
 			return;
 		}
 
+		// The reason belongs to one rejection: a later one without a reason must not repeat it.
+		if ( 'listora_rejected' === $old_status ) {
+			delete_post_meta( $post->ID, '_listora_rejection_reason' );
+		}
+
 		// A save that bypassed the guards below (or one they let through) still
 		// fires no lifecycle hooks unless the move is allowed.
 		if ( ! self::transition_allowed( $old_status, $new_status, $post->ID ) ) {
@@ -811,6 +816,16 @@ class Status_Manager {
 			true
 		);
 		return is_wp_error( $res ) ? $res : true;
+	}
+
+	/**
+	 * Why a rejected listing was rejected, for its owner and moderators only: callers check who asks.
+	 *
+	 * @param \WP_Post $post Listing.
+	 * @return string '' when it is not rejected or no reason was given.
+	 */
+	public static function rejection_reason( \WP_Post $post ): string {
+		return 'listora_rejected' === $post->post_status ? (string) get_post_meta( $post->ID, '_listora_rejection_reason', true ) : '';
 	}
 
 	/**

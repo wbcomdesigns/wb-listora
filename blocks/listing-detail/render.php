@@ -419,6 +419,15 @@ $wrapper_attrs = get_block_wrapper_attributes(
 			do_action( 'wb_listora_detail_owner_bar_actions', $post );
 			?>
 		</div>
+		<?php $listora_reject_reason = \WBListora\Workflow\Status_Manager::rejection_reason( $post ); ?>
+		<?php if ( '' !== $listora_reject_reason ) : ?>
+		<div class="listora-detail__owner-bar-reason">
+			<?php
+			/* translators: %s: why the listing was rejected. */
+			printf( esc_html__( 'Reason: %s', 'wb-listora' ), esc_html( $listora_reject_reason ) );
+			?>
+		</div>
+		<?php endif; ?>
 	</aside>
 	<?php endif; ?>
 

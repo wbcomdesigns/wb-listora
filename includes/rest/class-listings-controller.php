@@ -859,6 +859,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			'url'            => get_permalink( $post_id ),
 		);
 
+		// Only its owner and moderators get this far with a rejected listing (404 above).
+		if ( 'listora_rejected' === $post->post_status ) {
+			$data['rejection_reason'] = \WBListora\Workflow\Status_Manager::rejection_reason( $post );
+		}
+
 		// Full content only in detail mode — cuts card payload by 10–50 KB.
 		if ( ! $card_mode ) {
 			$data['content'] = \WBListora\Core\Shortcode_Guard::content( $post );

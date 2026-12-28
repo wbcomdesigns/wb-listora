@@ -1027,7 +1027,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$counts = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM( event_at > %s ) AS unread FROM ( {$events} ) e", $read_at ), ARRAY_A );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, false );
+		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, true );
 
 		$notifications = array();
 		foreach ( $rows as $row ) {
@@ -1045,6 +1045,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 			);
 			if ( in_array( $row['type'], array( 'review_received', 'review_reply' ), true ) ) {
 				$item['review_id'] = (int) $row['object_id'];
+			}
+			if ( 'listing_rejected' === $row['type'] && $listing ) {
+				$item['rejection_reason'] = \WBListora\Workflow\Status_Manager::rejection_reason( $listing );
 			}
 			$notifications[] = $item;
 		}

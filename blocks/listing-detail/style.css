@@ -417,6 +417,11 @@
 	border-color: var(--listora-danger-fg, #b91c1c);
 }
 
+.listora-detail__owner-bar-reason {
+	flex-basis: 100%;
+	overflow-wrap: anywhere;
+}
+
 .listora-detail__owner-bar-actions {
 	display: inline-flex;
 	gap: 0.4rem;

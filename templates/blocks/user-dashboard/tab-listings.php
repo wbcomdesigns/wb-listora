@@ -331,6 +331,15 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					do_action( 'wb_listora_dashboard_listing_meta', $listing );
 					?>
 				</div>
+				<?php $listora_reject_reason = \WBListora\Workflow\Status_Manager::rejection_reason( $listing ); ?>
+				<?php if ( '' !== $listora_reject_reason ) : ?>
+				<div class="listora-dashboard__listing-reason">
+					<?php
+					/* translators: %s: why the listing was rejected. */
+					printf( esc_html__( 'Reason: %s', 'wb-listora' ), esc_html( $listora_reject_reason ) );
+					?>
+				</div>
+				<?php endif; ?>
 				<?php if ( 'pending_verification' === $listing->post_status ) : ?>
 				<div class="listora-dashboard__verify-note" data-listing-id="<?php echo (int) $listing->ID; ?>">
 					<p class="listora-dashboard__verify-message">

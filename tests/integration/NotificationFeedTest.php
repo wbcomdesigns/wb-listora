@@ -258,6 +258,22 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_the_owner_reads_why_a_listing_was_rejected() {
+		$id     = $this->listing( array( 'post_status' => 'pending', 'post_title' => 'Corner Bakery' ) );
+		$reject = array( 'ids' => array( $id ), 'action' => 'reject' );
+		$this->assertSame( 200, $this->call( $this->admin, 'POST', '/listings/bulk-moderate', $reject + array( 'reason' => 'Photos are missing' ) )->get_status() );
+
+		$this->assertSame( 'Photos are missing', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data()['rejection_reason'] );
+		$this->assertSame( 'Photos are missing', $this->call( $this->owner, 'GET', '/dashboard/notifications' )->get_data()['notifications'][0]['rejection_reason'] );
+		$this->assertSame( 404, $this->call( $this->guest, 'GET', "/listings/{$id}/detail" )->get_status() );
+
+		// Sent again and rejected without a reason: the first reason is not repeated.
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'pending' ) );
+		$this->assertArrayNotHasKey( 'rejection_reason', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data() );
+		$this->assertSame( 200, $this->call( $this->admin, 'POST', '/listings/bulk-moderate', $reject )->get_status() );
+		$this->assertSame( '', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data()['rejection_reason'] );
+	}
+
 	public function test_a_listing_that_was_live_keeps_its_date_through_a_rejection() {
 		$listing = $this->listing();
 		$date    = get_post( $listing )->post_date_gmt;

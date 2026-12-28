@@ -620,6 +620,13 @@
 	color: var(--listora-primary-text);
 }
 
+.listora-dashboard__listing-reason {
+	margin-block-start: 0.35rem;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-default);
+	overflow-wrap: anywhere;
+}
+
 .listora-dashboard__listing-meta {
 	display: flex;
 	gap: 0.5rem;
