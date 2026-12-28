@@ -50,7 +50,7 @@
 	background: none !important;
 	border: none !important;
 	box-shadow: none !important;
-	display: flex;
+	display: flex !important; /* Leaflet's own rule for its markers is display: block. */
 	align-items: flex-end;
 	justify-content: center;
 }

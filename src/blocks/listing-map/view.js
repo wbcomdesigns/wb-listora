@@ -236,16 +236,16 @@ function createMarker( data ) {
 	 *
 	 * Widening the pin itself would have made the map look cluttered at
 	 * density, so the marker box is padded to 40x40 with the pin centred
-	 * inside by .listora-marker in the block stylesheet. iconAnchor moves to
-	 * the pin's TIP inside that padded box — (20, 38) — so markers still point
-	 * at their exact coordinate rather than sitting 2px off.
+	 * inside by .listora-marker in the block stylesheet. iconAnchor is
+	 * the pin's TIP inside that box, (20, 40), so markers still point at their
+	 * exact coordinate.
 	 */
 	const icon = L.divIcon( {
 		className: 'listora-marker',
 		html: iconHtml,
 		iconSize: [ 40, 40 ],
-		iconAnchor: [ 20, 38 ],
-		popupAnchor: [ 0, -38 ],
+		iconAnchor: [ 20, 40 ],
+		popupAnchor: [ 0, -40 ],
 	} );
 
 	const marker = L.marker( [ data.lat, data.lng ], {

@@ -740,7 +740,17 @@ a.listora-btn--text:hover {
 [dir="rtl"] .listora-card__badge-featured { inset-inline-start: 0.5rem; inset-inline-end: auto; }
 [dir="rtl"] .listora-card__favorite { inset-inline-end: 0.5rem; inset-inline-start: auto; }
 [dir="rtl"] .listora-card__rating { inset-inline-start: 0.5rem; inset-inline-end: auto; }
-[dir="rtl"] .listora-submission__nav { flex-direction: row-reverse; }
+
+/* Back and forward arrows point the way the page reads. All of them use these four icon shapes. */
+[dir="rtl"] [class*="listora-"] > svg:has(> :is(path[d="m15 18-6-6 6-6"], path[d="m9 18 6-6-6-6"], path[d="m12 19-7-7 7-7"], path[d="m12 5 7 7-7 7"])) { scale: -1 1; }
+
+/* Addresses keep their own order: "https://" read "//:https". */
+[dir="rtl"] .listora-input:is([type="url"], [type="email"], [type="tel"]) {
+	/* rtl:ignore */
+	direction: ltr;
+	/* rtl:ignore */
+	text-align: right;
+}
 
 /* ─── Toast Notification ─── */
 /* Unified pattern: shared between frontend (shared.css) and admin (shared/toast.css). */

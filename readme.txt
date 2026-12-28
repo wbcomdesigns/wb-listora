@@ -76,6 +76,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - The listing name in the map popup and the number on a map cluster are readable in dark mode.
 * Fix      - The Location field's outline is complete in every theme.
 * Fix      - Right-to-left sites load the right-to-left version of each block's styles, and the listing breadcrumb shows one separator.
+* Fix      - Right to left: back and forward arrows point the way the page reads, the Featured Listings arrows scroll the right way, and credit amounts and web addresses keep their own order.
+* Fix      - The pin on the OpenStreetMap map points at the exact spot; it was 6 pixels beside it.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =

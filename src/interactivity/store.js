@@ -187,6 +187,18 @@ function featuredPageWidth( track ) {
 }
 
 /**
+ * Sideways distance of a number of carousel pages. Right to left, forward is a negative scroll.
+ *
+ * @param {HTMLElement} track The carousel track.
+ * @param {number}      pages Pages, negative to go back.
+ * @return {number} Pixels for scrollBy() or scrollTo().
+ */
+function featuredPages( track, pages ) {
+	const dir = 'rtl' === getComputedStyle( track ).direction ? -1 : 1;
+	return dir * pages * featuredPageWidth( track );
+}
+
+/**
  * Mirror the gallery's current photo into the lightbox dialog.
  *
  * @param {HTMLElement} detail The `.listora-detail` root.
@@ -2713,14 +2725,14 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		scrollFeaturedNext() {
 			const track = getElement().ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				track.scrollBy( { left: featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollBy( { left: featuredPages( track, 1 ), behavior: 'smooth' } );
 			}
 		},
 
 		scrollFeaturedPrev() {
 			const track = getElement().ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				track.scrollBy( { left: -featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollBy( { left: featuredPages( track, -1 ), behavior: 'smooth' } );
 			}
 		},
 
@@ -2763,8 +2775,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const el = getElement();
 			const track = el.ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				const rtl = 'rtl' === getComputedStyle( track ).direction;
-				track.scrollTo( { left: ( rtl ? -1 : 1 ) * ctx.dotIndex * featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollTo( { left: featuredPages( track, ctx.dotIndex ), behavior: 'smooth' } );
 
 				// The scroll listener syncs too, but not until the animation ends.
 				const dots = el.ref.closest( '.listora-featured__dots' )?.querySelectorAll( '.listora-featured__dot' );

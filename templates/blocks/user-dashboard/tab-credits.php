@@ -460,7 +460,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 
 				$timestamp     = $created ? strtotime( $created . ' UTC' ) : 0;
 				$date_display  = wb_listora_date_label( (int) $timestamp, '-', wb_listora_datetime_format() );
-				$amount_prefix = $amount > 0 ? '+' : ( $amount < 0 ? '' : '' );
+				$amount_prefix = $amount > 0 ? '+' : '';
 				?>
 			<div class="<?php echo esc_attr( $row_class ); ?>" role="row" style="--row-index: <?php echo (int) $row_index; ?>">
 				<span class="listora-dashboard__transaction-date" role="cell" data-label="<?php esc_attr_e( 'Date', 'wb-listora' ); ?>">
@@ -472,7 +472,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 					</span>
 				</span>
 				<span class="listora-dashboard__transaction-amount" role="cell" data-label="<?php esc_attr_e( 'Amount', 'wb-listora' ); ?>">
-					<?php echo esc_html( $amount_prefix . wb_listora_format_credits( $amount ) ); ?>
+					<bdi dir="ltr"><?php echo esc_html( $amount_prefix . wb_listora_format_credits( $amount ) ); ?></bdi>
 				</span>
 				<span class="listora-dashboard__transaction-note" role="cell" data-label="<?php esc_attr_e( 'Note', 'wb-listora' ); ?>">
 					<?php echo $note ? esc_html( $note ) : '<span aria-hidden="true">—</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Both branches safe: esc_html() or static literal markup. ?>

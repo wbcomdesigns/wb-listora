@@ -43,7 +43,7 @@ defined( 'ABSPATH' ) || exit;
 
 		<?php if ( $archive_link ) : ?>
 		<a href="<?php echo esc_url( $archive_link ); ?>" class="listora-btn listora-btn--secondary listora-featured__see-all">
-			<?php esc_html_e( 'See all', 'wb-listora' ); ?> &rarr;
+			<?php esc_html_e( 'See all', 'wb-listora' ); ?> <?php echo \WBListora\Core\Lucide_Icons::render( 'arrow-right', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 		</a>
 		<?php endif; ?>
 
