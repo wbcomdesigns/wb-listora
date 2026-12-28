@@ -109,7 +109,7 @@ class Member_Suspension {
 			return true;
 		}
 
-		if ( self::is_role_stripped( $user_id ) ) {
+		if ( self::is_role_stripped( $user_id ) || \WBListora\Privacy\Account_Deletion::is_paused( $user_id ) ) {
 			return true;
 		}
 
@@ -184,6 +184,15 @@ class Member_Suspension {
 				'code'    => 'listora_account_restricted',
 				// Nothing the member can do themselves; point at the admin.
 				'message' => __( 'Your account does not have a role on this site, so you cannot post or edit content. You can still browse. Contact the site administrator if you think this is a mistake.', 'wb-listora' ),
+				'reason'  => '',
+			);
+		}
+
+		// Before deactivation: a paused member must still reach Cancel deletion (an `allow_paused` route).
+		if ( \WBListora\Privacy\Account_Deletion::is_paused( $user_id ) ) {
+			return array(
+				'code'    => 'listora_account_paused',
+				'message' => \WBListora\Privacy\Account_Deletion::paused_message(),
 				'reason'  => '',
 			);
 		}
@@ -284,7 +293,8 @@ class Member_Suspension {
 			return $response;
 		}
 
-		$route = (string) $request->get_route();
+		// REST routes match case-insensitively, so /LISTORA/v1/... reaches the same handler: compare in lower case.
+		$route = strtolower( (string) $request->get_route() );
 
 		if ( 0 !== strpos( ltrim( $route, '/' ), 'listora/v1' ) ) {
 			return $response;
@@ -304,7 +314,8 @@ class Member_Suspension {
 
 		$details = self::block_details();
 
-		if ( null === $details ) {
+		// The endpoint flags itself: a member paused for deletion may still read and cancel it.
+		if ( null === $details || ( 'listora_account_paused' === $details['code'] && ! empty( $handler['allow_paused'] ) ) ) {
 			return $response;
 		}
 
@@ -335,7 +346,7 @@ class Member_Suspension {
 		$route = '/' . ltrim( $route, '/' );
 
 		// Erasing yourself is always allowed.
-		if ( '/listora/v1/me' === $route && 'DELETE' === strtoupper( (string) $request->get_method() ) ) {
+		if ( ( '/listora/v1/me' === $route && 'DELETE' === strtoupper( (string) $request->get_method() ) ) || in_array( $route, array( '/listora/v1/account/delete', '/listora/v1/account/delete/cancel' ), true ) ) {
 			return true;
 		}
 

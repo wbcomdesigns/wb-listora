@@ -130,11 +130,20 @@ class LeadsTest extends WP_UnitTestCase {
 		$this->send( $listing, 'sender@example.test' );
 		$this->assertSame( '1', $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . Leads::table() . ' WHERE email = %s', 'sender@example.test' ) ) );
 
+		// The 2.3.0 app's call files the request; the member confirms, the wait ends, the job runs.
+		add_filter( 'pre_wp_mail', '__return_true' );
 		$request = new WP_REST_Request( 'DELETE', '/listora/v1/me' );
 		$request->set_param( 'confirm', 'DELETE' );
-		rest_do_request( $request );
+		$request_id = (int) rest_do_request( $request )->get_data()['request_id'];
+		_wp_privacy_account_request_confirmed( $request_id );
+		do_action( 'user_request_action_confirmed', $request_id );
+		update_user_option( $member, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, time() - 1 );
+		for ( $i = 0; $i < 20 && false !== get_option( 'wb_listora_erase_' . $member ); $i++ ) {
+			\WBListora\Privacy\Account_Deletion::run_erase_job( $member, get_current_blog_id() );
+		}
+		$this->assertFalse( get_userdata( $member ) );
 
-		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . Leads::table() . ' WHERE email = %s', 'sender@example.test' ) ), 'The erase right covers messages the member sent.' );
+		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . Leads::table() . ' WHERE email = %s', 'sender@example.test' ) ), 'The message stays, without the sender\'s email.' );
 	}
 
 	public function test_hard_deleting_a_listing_removes_its_messages() {

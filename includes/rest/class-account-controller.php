@@ -3,13 +3,14 @@
  * REST Account Controller — self-serve account deactivation and deletion.
  *
  * POST /me/deactivate (reversible, keeps all data), POST /me/reactivate, and
- * DELETE /me (irreversible: erasure map, then wp_delete_user()), as App Store
- * Guideline 5.1.1(v) requires.
+ * "Delete my account" (App Store Guideline 5.1.1(v)): POST /account/delete
+ * (password + `confirm=DELETE`) emails a confirmation link; confirming pauses
+ * the account for the wait, then Account_Deletion deletes it in steps.
+ * GET /account/delete says where it stands, POST /account/delete/cancel undoes
+ * it before it starts.
  *
  * Self-only by construction: handlers use `get_current_user_id()` and never
- * read a user ID from the request, so there is no IDOR surface. DELETE also
- * requires `confirm=DELETE` on top of the nonce, so a prefetch, double-submit
- * or CSRF'd session cannot destroy an account.
+ * read a user ID from the request, so there is no IDOR surface.
  *
  * @package WBListora\REST
  * @since   1.2.3
@@ -19,6 +20,7 @@ namespace WBListora\REST;
 
 defined( 'ABSPATH' ) || exit;
 
+use WBListora\Privacy\Account_Deletion;
 use WBListora\Privacy\Account_Manager;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -83,7 +85,55 @@ class Account_Controller extends WP_REST_Controller {
 			)
 		);
 
-		// DELETE /me — irreversible.
+		$confirm = array(
+			'required'          => true,
+			'type'              => 'string',
+			'description'       => __( 'Must be the literal string "DELETE" to confirm account deletion.', 'wb-listora' ),
+			'validate_callback' => array( $this, 'validate_delete_confirmation' ),
+		);
+
+		// GET where the member's own deletion stands; POST asks for it. `allow_paused`: a paused member still reaches these.
+		register_rest_route(
+			$this->namespace,
+			'/account/delete',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'get_deletion' ),
+					'permission_callback' => array( $this, 'logged_in_permissions' ),
+					'allow_paused'        => true,
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'request_deletion' ),
+					'permission_callback' => array( $this, 'logged_in_permissions' ),
+					'allow_paused'        => true,
+					'args'                => array(
+						'confirm'  => $confirm,
+						'password' => array(
+							'type'        => 'string',
+							'description' => __( 'The account password. Required when the account has one.', 'wb-listora' ),
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/account/delete/cancel',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'cancel_deletion' ),
+					'permission_callback' => array( $this, 'logged_in_permissions' ),
+					'allow_paused'        => true,
+				),
+			)
+		);
+
+		// DELETE /me — the 2.3.0 app's delete call. Now files the same request (the email link is the consent), never
+		// an instant delete.
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base,
@@ -92,14 +142,8 @@ class Account_Controller extends WP_REST_Controller {
 					'methods'             => WP_REST_Server::DELETABLE,
 					'callback'            => array( $this, 'delete_account' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
-					'args'                => array(
-						'confirm' => array(
-							'required'          => true,
-							'type'              => 'string',
-							'description'       => __( 'Must be the literal string "DELETE" to confirm permanent, irreversible account deletion.', 'wb-listora' ),
-							'validate_callback' => array( $this, 'validate_delete_confirmation' ),
-						),
-					),
+					'allow_paused'        => true,
+					'args'                => array( 'confirm' => $confirm ),
 				),
 			)
 		);
@@ -332,18 +376,74 @@ class Account_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * DELETE /me — permanent, irreversible account deletion.
+	 * GET /account/delete — where the member's own deletion stands.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function get_deletion() {
+		$response = new WP_REST_Response( $this->deletion_payload( get_current_user_id() ), 200 );
+		$response->header( 'Cache-Control', 'private, no-cache' );
+		return $response;
+	}
+
+	/**
+	 * POST /account/delete — check the password, then file the request and email the confirmation link.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|\WP_Error
+	 */
+	public function request_deletion( $request ) {
+		$user = wp_get_current_user();
+		$pass = (string) $request->get_param( 'password' );
+		// An account made through a social login may have no password; the session is the proof then.
+		if ( '' !== (string) $user->user_pass && ! wp_check_password( $pass, $user->user_pass, $user->ID ) ) {
+			return new \WP_Error( 'listora_wrong_password', __( 'That password is not right.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+		return $this->file_deletion( $request );
+	}
+
+	/**
+	 * POST /account/delete/cancel — undo the member's own deletion before it starts.
+	 *
+	 * @return WP_REST_Response|\WP_Error
+	 */
+	public function cancel_deletion() {
+		$user_id = get_current_user_id();
+		$result  = Account_Deletion::cancel_account_deletion( $user_id );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		$payload            = $this->deletion_payload( $user_id );
+		$payload['message'] = __( 'Deletion cancelled. Your account is back to normal.', 'wb-listora' );
+		return new WP_REST_Response( $payload, 200 );
+	}
+
+	/**
+	 * DELETE /me — the 2.3.0 app's call: files the same request as POST /account/delete (no password field there).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function delete_account( $request ) {
+		return $this->file_deletion( $request );
+	}
+
+	/**
+	 * The shared body of both delete calls: rate limit, the owner's veto, then the request.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|\WP_Error
+	 */
+	private function file_deletion( $request ) {
 		$rate_check = \WBListora\Rate_Limiter::check( 'account_delete' );
 		if ( is_wp_error( $rate_check ) ) {
 			return $rate_check;
 		}
 
-		$user_id = get_current_user_id();
+		$user = wp_get_current_user();
+		if ( user_can( $user, 'manage_options' ) ) {
+			return new \WP_Error( 'listora_admin_delete', __( 'Administrators delete accounts in Users, not from the app.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
 
 		/**
 		 * Filters whether a member may delete their own account. Return a
@@ -351,8 +451,8 @@ class Account_Controller extends WP_REST_Controller {
 		 *
 		 * The escape hatch for sites that must block self-deletion while an
 		 * obligation is outstanding — an open dispute, an unsettled balance, a
-		 * regulator hold. Aborting here stops the deletion before ANY data is
-		 * touched.
+		 * regulator hold. Aborting here stops the request before anything is
+		 * filed or paused.
 		 *
 		 * @since 1.2.3
 		 *
@@ -360,23 +460,42 @@ class Account_Controller extends WP_REST_Controller {
 		 * @param int             $user_id Member requesting deletion.
 		 * @param WP_REST_Request $request The REST request.
 		 */
-		$allowed = apply_filters( 'wb_listora_before_account_delete', true, $user_id, $request );
+		$allowed = apply_filters( 'wb_listora_before_account_delete', true, (int) $user->ID, $request );
 		if ( is_wp_error( $allowed ) ) {
 			return $allowed;
 		}
 
-		$result = Account_Manager::delete( $user_id );
-
+		$result = Account_Deletion::request_account_deletion( $user );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
+		return new WP_REST_Response( $this->deletion_payload( (int) $user->ID ), 200 );
+	}
 
-		// The account is gone; the cookie that authenticated this request now
-		// points at nothing. Clear it so the browser isn't left holding an auth
-		// cookie for a deleted user.
-		wp_destroy_current_session();
-		wp_clear_auth_cookie();
-
-		return new WP_REST_Response( $result, 200 );
+	/**
+	 * What the app shows for the member's deletion: status, date, Cancel, and the words.
+	 *
+	 * @param int $user_id Member.
+	 * @return array<string,mixed>
+	 */
+	private function deletion_payload( int $user_id ): array {
+		$state = Account_Deletion::deletion_status( $user_id );
+		$after = (int) $state['delete_after'];
+		$words = array(
+			'none'      => '',
+			'pending'   => __( 'We sent a confirmation link to your email. Nothing is deleted until you open it.', 'wb-listora' ) . ' ' . Account_Deletion::wait_notice( 0 ),
+			'scheduled' => Account_Deletion::wait_notice( $after ),
+			'deleting'  => __( 'Your account and everything you posted are being deleted. This can no longer be cancelled.', 'wb-listora' ),
+		);
+		return array(
+			'status'             => $state['status'],
+			'requested'          => 'none' !== $state['status'],
+			'deleted'            => false,
+			'request_id'         => (int) $state['request_id'],
+			'delete_after'       => $after ? gmdate( 'Y-m-d\TH:i:s\Z', $after ) : null,
+			'delete_after_label' => $after ? wb_listora_date_label( $after ) : '',
+			'can_cancel'         => (bool) $state['can_cancel'],
+			'message'            => $words[ $state['status'] ] ?? '',
+		);
 	}
 }

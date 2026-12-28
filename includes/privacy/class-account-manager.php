@@ -45,49 +45,6 @@ class Account_Manager {
 	const ERASE_BATCH = 500;
 
 	/**
-	 * Hard ceiling on eraser pagination loops.
-	 *
-	 * A registered eraser that never reports `done` (a third-party bug, or one
-	 * of ours regressing) would otherwise spin forever inside a web request.
-	 * Deletion is destructive: it must fail loudly, not hang.
-	 */
-	const MAX_ERASER_PAGES = 500;
-
-	/**
-	 * Whether an account deletion is currently driving the registered erasers.
-	 *
-	 * Eraser callbacks have a fixed `( $email, $page )` signature with no way
-	 * to say which path is calling. Without this flag Privacy_Eraser would
-	 * apply the `on_privacy_erasure` plan during account deletion and delete
-	 * pointer rows (review_votes, coupon_usage) that deletion retains.
-	 *
-	 * @var bool
-	 */
-	private static $deleting_account = false;
-
-	/**
-	 * The member delete() has already erased, while it runs wp_delete_user().
-	 *
-	 * @var int
-	 */
-	private static $erased_user_id = 0;
-
-	/**
-	 * Whether a Listora account deletion is currently in progress.
-	 *
-	 * Read by {@see \WBListora\Privacy\Privacy_Eraser::erase()} so it can skip
-	 * the map (Account_Manager runs it) instead of applying the wrong path's
-	 * policy. See {@see self::$deleting_account}.
-	 *
-	 * @since 1.2.3
-	 *
-	 * @return bool True while Account_Manager::delete() is driving the erasers.
-	 */
-	public static function is_deleting_account(): bool {
-		return self::$deleting_account;
-	}
-
-	/**
 	 * Deactivate an account: hide the profile, unpublish listings, retain all data.
 	 *
 	 * Idempotent — deactivating an already-deactivated account is a no-op that
@@ -172,10 +129,10 @@ class Account_Manager {
 
 		if ( ! wb_listora_is_account_deactivated( $user_id ) ) {
 			return array(
-				'reactivated'     => true,
-				'already_active'  => true,
+				'reactivated'       => true,
+				'already_active'    => true,
 				'listings_restored' => 0,
-				'message'         => __( 'Your account is already active.', 'wb-listora' ),
+				'message'           => __( 'Your account is already active.', 'wb-listora' ),
 			);
 		}
 
@@ -211,10 +168,11 @@ class Account_Manager {
 	 * IS swept: it is registered with `public => true` and stays reachable by
 	 * direct URL, so leaving it alone would leave the member visible.
 	 *
-	 * @param int $user_id Owner.
+	 * @param int      $user_id    Owner.
+	 * @param string[] $post_types Post types to sweep. Default: listings.
 	 * @return int Number of listings transitioned.
 	 */
-	private static function hide_listings( $user_id ) {
+	public static function hide_listings( $user_id, array $post_types = array( 'listora_listing' ) ) {
 		/**
 		 * Filters which listing statuses account deactivation takes offline.
 		 *
@@ -229,7 +187,9 @@ class Account_Manager {
 			$user_id
 		);
 
-		$listing_ids = self::get_listing_ids( $user_id, $statuses );
+		// ponytail: one wp_update_post() per listing, in the request that hides them; a member with thousands of listings
+		// would want this queued like the delete job.
+		$listing_ids = self::get_listing_ids( $user_id, $statuses, $post_types );
 		$hidden      = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
@@ -269,11 +229,12 @@ class Account_Manager {
 	 * Driven by the recorded prior-status meta, NOT by a blanket transition to
 	 * `publish`. Only listings carrying the marker are touched.
 	 *
-	 * @param int $user_id Owner.
+	 * @param int      $user_id    Owner.
+	 * @param string[] $post_types Post types to restore. Default: listings.
 	 * @return int Number of listings restored.
 	 */
-	private static function restore_listings( $user_id ) {
-		$listing_ids = self::get_listing_ids( $user_id, array( 'listora_deactivated' ) );
+	public static function restore_listings( $user_id, array $post_types = array( 'listora_listing' ) ) {
+		$listing_ids = self::get_listing_ids( $user_id, array( 'listora_deactivated' ), $post_types );
 		$restored    = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
@@ -318,18 +279,19 @@ class Account_Manager {
 	 * Uses a bounded, ID-only query — an account with thousands of listings must
 	 * never load full post objects into memory.
 	 *
-	 * @param int                $user_id  Owner.
-	 * @param array<int, string> $statuses Post statuses to match.
+	 * @param int                $user_id    Owner.
+	 * @param array<int, string> $statuses   Post statuses to match.
+	 * @param array<int, string> $post_types Post types to match.
 	 * @return array<int, int> Listing IDs.
 	 */
-	private static function get_listing_ids( $user_id, array $statuses ) {
+	private static function get_listing_ids( $user_id, array $statuses, array $post_types = array( 'listora_listing' ) ) {
 		if ( empty( $statuses ) ) {
 			return array();
 		}
 
 		$ids = get_posts(
 			array(
-				'post_type'              => 'listora_listing',
+				'post_type'              => $post_types,
 				'author'                 => (int) $user_id,
 				'post_status'            => $statuses,
 				'posts_per_page'         => -1,
@@ -345,215 +307,48 @@ class Account_Manager {
 	}
 
 	/**
-	 * Permanently delete a member's account.
-	 *
-	 * Order: registered privacy erasers, then the map's `account_eraser`
-	 * entries, then listings per the configured strategy, then
-	 * `wp_delete_user()`. Do not reorder: every eraser finds the data subject
-	 * by email, so deleting the user first makes them all silently no-op.
+	 * Delete a member's account.
 	 *
 	 * @since 1.2.3
+	 * @deprecated 2.3.1 The member's own deletion waits and runs in steps: Account_Deletion::request_account_deletion().
 	 *
 	 * @param int $user_id User to delete.
-	 * @return array|\WP_Error Result payload, or WP_Error on failure.
+	 * @return array|\WP_Error Where the deletion stands, or WP_Error.
 	 */
 	public static function delete( $user_id ) {
-		$user_id = (int) $user_id;
-		$user    = get_userdata( $user_id );
-
+		_doing_it_wrong( __METHOD__, esc_html__( 'Use \WBListora\Privacy\Account_Deletion::request_account_deletion(): the account is paused, then deleted in steps after the wait.', 'wb-listora' ), '2.3.1' );
+		$user = get_userdata( (int) $user_id );
 		if ( ! $user instanceof \WP_User ) {
-			return new \WP_Error(
-				'listora_not_found',
-				__( 'Account not found.', 'wb-listora' ),
-				array( 'status' => 404 )
-			);
+			return new \WP_Error( 'listora_not_found', __( 'Account not found.', 'wb-listora' ), array( 'status' => 404 ) );
 		}
-
-		$email = (string) $user->user_email;
-
-		/**
-		 * Fires immediately before a member's account is deleted.
-		 *
-		 * The LAST point at which the user, and everything keyed to them, still
-		 * exists. Integrations that need to read before cleanup hook here.
-		 *
-		 * @since 1.2.3
-		 *
-		 * @param int    $user_id User about to be deleted.
-		 * @param string $email   The user's email (erasers resolve the subject by email).
-		 */
-		do_action( 'wb_listora_before_account_deleted', $user_id, $email );
-
-		// Announce the path for the duration of the eraser run, so
-		// Privacy_Eraser applies the account-deletion policy (i.e. leaves the
-		// map to us) instead of assuming it was invoked by the privacy tool.
-		// try/finally: if any eraser throws, the flag must not leak into the
-		// next request's privacy-tool run and silently retain rows there.
-		list( $erasers_run, $erased ) = self::erase_for_deletion( $user_id, $email );
-
-		$listings = self::handle_listings_on_delete( $user_id );
-
-		// wp_delete_user() lives in wp-admin/includes/user.php, which is NOT
-		// loaded on a REST / front-end request. Without this require the call
-		// fatals with "undefined function" — the single most common way this
-		// endpoint breaks outside wp-admin.
-		if ( ! function_exists( 'wp_delete_user' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/user.php';
-		}
-
-		// Already erased above: erase_on_user_delete() must not run the erasers a second time.
-		self::$erased_user_id = $user_id;
-		try {
-			$deleted = wp_delete_user( $user_id );
-		} finally {
-			self::$erased_user_id = 0;
-		}
-
-		if ( ! $deleted ) {
-			return new \WP_Error(
-				'listora_account_delete_failed',
-				__( 'We could not delete your account. Please contact the site administrator.', 'wb-listora' ),
-				array( 'status' => 500 )
-			);
-		}
-
-		/**
-		 * Fires after a member's account has been deleted.
-		 *
-		 * The `wp_users` row is GONE by now — `get_userdata( $user_id )` returns
-		 * false. Listeners get the ID and email so they can finish cleaning up
-		 * their own storage.
-		 *
-		 * @since 1.2.3
-		 *
-		 * @param int    $user_id The deleted user's ID (now an orphaned pointer).
-		 * @param string $email   The deleted user's email.
-		 */
-		do_action( 'wb_listora_account_deleted', $user_id, $email );
-
-		return array(
-			'deleted'      => true,
-			'erasers_run'  => $erasers_run,
-			'rows_erased'  => $erased,
-			'listings'     => $listings,
-			'message'      => __( 'Your account and personal data have been permanently deleted.', 'wb-listora' ),
-		);
+		return Account_Deletion::request_account_deletion( $user );
 	}
 
 	/**
-	 * Run Listora's erasers and the map's account-deletion plan for a member about to be deleted.
+	 * Whether a Listora account deletion is driving the registered erasers.
 	 *
-	 * The one list both deletion paths clear: the member's own deletion (delete()) and any other
-	 * (wp-admin, WP-CLI, an integration) through erase_on_user_delete().
+	 * @since 1.2.3
+	 * @deprecated 2.3.1 Account deletions no longer run the erasers; Account_Deletion's job erases by user id.
 	 *
-	 * @param int    $user_id User about to be deleted.
-	 * @param string $email   The user's email (erasers resolve the subject by email).
-	 * @return array{0: array<int, string>, 1: array<string, int>} Eraser ids run, rows erased per map entry.
+	 * @return bool Always false.
 	 */
-	private static function erase_for_deletion( int $user_id, string $email ): array {
-		// Announce the path for the duration of the eraser run, so
-		// Privacy_Eraser applies the account-deletion policy (i.e. leaves the
-		// map to us) instead of assuming it was invoked by the privacy tool.
-		// try/finally: if any eraser throws, the flag must not leak into the
-		// next request's privacy-tool run and silently retain rows there.
-		self::$deleting_account = true;
-
-		try {
-			return array( self::run_registered_erasers( $email ), self::run_erasure_map( $user_id, 'on_account_deletion' ) );
-		} finally {
-			self::$deleting_account = false;
-		}
+	public static function is_deleting_account(): bool {
+		_doing_it_wrong( __METHOD__, esc_html__( 'Account deletions no longer run the personal-data erasers.', 'wb-listora' ), '2.3.1' );
+		return false;
 	}
 
 	/**
-	 * Erase a member's Listora data whenever WordPress deletes the account, whatever deleted it.
-	 *
-	 * Hooked to `delete_user`, which fires while the user row still exists, so the erasers can still
-	 * find the member by email. Without it an admin or WP-CLI deletion left favorites, claims and
-	 * reviews keyed to a user that no longer exists. Listings are left to wp_delete_user(), which
-	 * deletes or reassigns them as the admin chose.
+	 * Erase a member's Listora data when WordPress deletes the account.
 	 *
 	 * @since 2.2.0
+	 * @deprecated 2.3.1 Account_Deletion::queue_user_erase() queues the job on delete_user.
 	 *
 	 * @param int $user_id User about to be deleted.
 	 * @return void
 	 */
 	public static function erase_on_user_delete( $user_id ): void {
-		$user_id = (int) $user_id;
-		$user    = get_userdata( $user_id );
-		if ( self::$erased_user_id === $user_id || ! $user instanceof \WP_User ) {
-			return;
-		}
-		self::erase_for_deletion( $user_id, (string) $user->user_email );
-	}
-
-	/**
-	 * Drive Listora's registered privacy erasers to completion.
-	 *
-	 * Erasers are paginated, so this loops until `done`; one call would only
-	 * erase the first page. Only Listora's own erasers run unless the filter
-	 * adds others.
-	 *
-	 * @param string $email Data subject's email.
-	 * @return array<int, string> Eraser IDs actually executed.
-	 */
-	private static function run_registered_erasers( $email ) {
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP core privacy filter, intentionally invoked to collect the registered erasers.
-		$erasers = apply_filters( 'wp_privacy_personal_data_erasers', array() );
-		$erasers = is_array( $erasers ) ? $erasers : array();
-
-		/**
-		 * Filters which registered personal-data erasers account deletion drives.
-		 *
-		 * Defaults to every Listora eraser (ids starting `wb-listora`: Free,
-		 * Pro, contact messages, and any added later). A hard-coded Free + Pro
-		 * pair left the member's sent contact messages behind. Add third-party
-		 * eraser IDs here to have them run as part of a Listora account deletion.
-		 *
-		 * @since 1.2.3
-		 * @since 2.0.0 Defaults to every `wb-listora*` eraser.
-		 *
-		 * @param array<int, string> $ids   Eraser IDs to run.
-		 * @param string             $email Data subject's email.
-		 */
-		$ids = (array) apply_filters(
-			'wb_listora_account_deletion_eraser_ids',
-			array_values(
-				array_filter(
-					array_keys( $erasers ),
-					static fn ( $id ): bool => 0 === strpos( (string) $id, 'wb-listora' )
-				)
-			),
-			$email
-		);
-
-		$run = array();
-
-		foreach ( $ids as $id ) {
-			if ( ! isset( $erasers[ $id ]['callback'] ) || ! is_callable( $erasers[ $id ]['callback'] ) ) {
-				continue;
-			}
-
-			$page = 1;
-			$done = true;
-
-			do {
-				$response = call_user_func( $erasers[ $id ]['callback'], $email, $page );
-
-				// A malformed response can't be trusted to report `done`; stop
-				// rather than loop on it.
-				if ( ! is_array( $response ) ) {
-					break;
-				}
-
-				$done = ! empty( $response['done'] );
-				++$page;
-			} while ( ! $done && $page <= self::MAX_ERASER_PAGES );
-
-			$run[] = (string) $id;
-		}
-
-		return $run;
+		_doing_it_wrong( __METHOD__, esc_html__( 'Account_Deletion::queue_user_erase() runs on delete_user.', 'wb-listora' ), '2.3.1' );
+		Account_Deletion::queue_user_erase( (int) $user_id );
 	}
 
 	/**
@@ -566,9 +361,10 @@ class Account_Manager {
 	 *
 	 * @param int    $user_id Data subject.
 	 * @param string $path    `on_account_deletion` or `on_privacy_erasure`.
+	 * @param int    $limit   Rows per table for one page of a paged erase (Account_Deletion's job); 0 = every row.
 	 * @return array<string, int> Rows affected, keyed by table short-name.
 	 */
-	public static function run_erasure_map( $user_id, $path ) {
+	public static function run_erasure_map( $user_id, $path, int $limit = 0 ) {
 		global $wpdb;
 
 		$user_id = (int) $user_id;
@@ -608,10 +404,10 @@ class Account_Manager {
 			}
 
 			if ( 'delete' === $strategy ) {
-				$results[ $key ] = self::delete_rows( $table, $user_column, $user_id );
+				$results[ $key ] = self::delete_rows( $table, $user_column, $user_id, $limit );
 			} elseif ( 'anonymize' === $strategy ) {
-				$replacements = isset( $plan['columns'] ) ? (array) $plan['columns'] : array();
-				$results[ $key ] = self::anonymize_rows( $table, $user_column, $user_id, $replacements );
+				$replacements    = isset( $plan['columns'] ) ? (array) $plan['columns'] : array();
+				$results[ $key ] = self::anonymize_rows( $table, $user_column, $user_id, $replacements, $limit );
 			}
 		}
 
@@ -703,9 +499,10 @@ class Account_Manager {
 	 * @param string $table       Fully-qualified table name.
 	 * @param string $user_column Column holding the user ID.
 	 * @param int    $user_id     Data subject.
+	 * @param int    $limit       One batch of this many rows; 0 = every row.
 	 * @return int Rows deleted.
 	 */
-	private static function delete_rows( $table, $user_column, $user_id ) {
+	private static function delete_rows( $table, $user_column, $user_id, int $limit = 0 ) {
 		global $wpdb;
 
 		if ( ! self::table_exists( $table ) ) {
@@ -721,14 +518,14 @@ class Account_Manager {
 					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table + column are validated plugin-controlled identifiers, not request input.
 					"DELETE FROM {$table} WHERE {$user_column} = %d LIMIT %d",
 					$user_id,
-					self::ERASE_BATCH
+					$limit > 0 ? $limit : self::ERASE_BATCH
 				)
 			);
 			// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 			$deleted = is_numeric( $deleted ) ? (int) $deleted : 0;
 			$total  += $deleted;
-		} while ( $deleted >= self::ERASE_BATCH );
+		} while ( ! $limit && $deleted >= self::ERASE_BATCH );
 
 		return $total;
 	}
@@ -740,9 +537,10 @@ class Account_Manager {
 	 * @param string               $user_column  Column holding the user ID.
 	 * @param int                  $user_id      Data subject.
 	 * @param array<string, mixed> $replacements column => replacement value.
+	 * @param int                  $limit        Rows not yet anonymised to rewrite; 0 = every row.
 	 * @return int Rows anonymised.
 	 */
-	private static function anonymize_rows( $table, $user_column, $user_id, array $replacements ) {
+	private static function anonymize_rows( $table, $user_column, $user_id, array $replacements, int $limit = 0 ) {
 		global $wpdb;
 
 		if ( empty( $replacements ) || ! self::table_exists( $table ) ) {
@@ -751,13 +549,18 @@ class Account_Manager {
 
 		$sets   = array();
 		$values = array();
+		$same   = array();
+		$check  = array();
 
 		foreach ( $replacements as $column => $value ) {
 			if ( ! self::is_safe_identifier( $column ) ) {
 				continue;
 			}
-			$sets[]   = "{$column} = " . ( is_int( $value ) ? '%d' : '%s' );
+			$holder   = is_int( $value ) ? '%d' : '%s';
+			$sets[]   = "{$column} = {$holder}";
+			$same[]   = "{$column} <=> {$holder}";
 			$values[] = $value;
+			$check[]  = $value;
 		}
 
 		if ( empty( $sets ) ) {
@@ -765,12 +568,18 @@ class Account_Manager {
 		}
 
 		$values[] = $user_id;
+		$where    = "{$user_column} = %d";
+		if ( $limit > 0 ) {
+			// One page: only rows still carrying personal data, so the next page moves on.
+			$where .= ' AND NOT ( ' . implode( ' AND ', $same ) . ' ) LIMIT %d';
+			$values = array_merge( $values, $check, array( $limit ) );
+		}
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$updated = $wpdb->query(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table + columns are validated plugin-controlled identifiers; all VALUES are bound placeholders.
-				"UPDATE {$table} SET " . implode( ', ', $sets ) . " WHERE {$user_column} = %d",
+				"UPDATE {$table} SET " . implode( ', ', $sets ) . " WHERE {$where}",
 				$values
 			)
 		);
@@ -793,108 +602,5 @@ class Account_Manager {
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table existence probe has no WP API
 		return (bool) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
-	}
-
-	/**
-	 * Apply the configured listing strategy when an account is deleted.
-	 *
-	 * Default is `trash`. See the filter docblock for the reasoning and the
-	 * alternatives.
-	 *
-	 * @param int $user_id Owner.
-	 * @return array<string, mixed> Strategy applied + count.
-	 */
-	private static function handle_listings_on_delete( $user_id ) {
-		/**
-		 * Filters what happens to a member's listings when they delete their account.
-		 *
-		 * Default: `trash`.
-		 *
-		 * - `trash`    — listings leave the directory immediately but remain
-		 *                recoverable by the site owner for WP's normal trash
-		 *                window, after which core purges them. This is the
-		 *                balanced default: a directory is a shared asset, and a
-		 *                departing member should not be able to silently and
-		 *                irrecoverably gut it, while the member's presence still
-		 *                disappears at once.
-		 * - `delete`   — force-delete immediately. Strictest reading of erasure,
-		 *                but destroys listings other members reviewed.
-		 * - `reassign` — hand ownership to the user in
-		 *                `wb_listora_account_deletion_reassign_user_id`. Keeps
-		 *                the directory whole. CAUTION: listing content can itself
-		 *                carry the member's PII (their name, phone, email in the
-		 *                listing fields), which reassignment leaves published —
-		 *                only choose this if listings are genuinely business
-		 *                records rather than personal data on your site.
-		 *
-		 * @since 1.2.3
-		 *
-		 * @param string $strategy One of `trash`, `delete`, `reassign`.
-		 * @param int    $user_id  Owner being deleted.
-		 */
-		$strategy = (string) apply_filters( 'wb_listora_account_deletion_listing_strategy', 'trash', $user_id );
-
-		$statuses    = array_keys( \WBListora\Workflow\Status_Manager::get_statuses() );
-		$statuses[]  = 'trash';
-		$listing_ids = self::get_listing_ids( $user_id, $statuses );
-		$count       = 0;
-
-		if ( 'reassign' === $strategy ) {
-			/**
-			 * Filters the user ID that inherits listings on account deletion.
-			 *
-			 * @since 1.2.3
-			 *
-			 * @param int $reassign_to User ID to reassign to. 0 disables reassignment.
-			 * @param int $user_id     Owner being deleted.
-			 */
-			$reassign_to = (int) apply_filters( 'wb_listora_account_deletion_reassign_user_id', 0, $user_id );
-
-			// A reassign target that doesn't exist would orphan every listing to
-			// author 0. Fall back to the safe default rather than guess.
-			if ( $reassign_to <= 0 || ! get_userdata( $reassign_to ) ) {
-				$strategy = 'trash';
-			} else {
-				foreach ( $listing_ids as $listing_id ) {
-					$result = wp_update_post(
-						array(
-							'ID'          => $listing_id,
-							'post_author' => $reassign_to,
-						),
-						true
-					);
-					if ( ! is_wp_error( $result ) ) {
-						++$count;
-					}
-				}
-
-				return array(
-					'strategy' => 'reassign',
-					'count'    => $count,
-				);
-			}
-		}
-
-		foreach ( $listing_ids as $listing_id ) {
-			if ( 'delete' === $strategy ) {
-				if ( wp_delete_post( $listing_id, true ) ) {
-					++$count;
-				}
-				continue;
-			}
-
-			// Default: trash.
-			if ( 'trash' === get_post_status( $listing_id ) ) {
-				continue;
-			}
-			if ( wp_trash_post( $listing_id ) ) {
-				++$count;
-			}
-		}
-
-		return array(
-			'strategy' => 'trash' === $strategy ? 'trash' : $strategy,
-			'count'    => $count,
-		);
 	}
 }

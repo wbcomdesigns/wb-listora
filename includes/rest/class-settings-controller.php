@@ -730,6 +730,12 @@ class Settings_Controller extends WP_REST_Controller {
 				'abuse_contact_email'      => (string) sanitize_email( (string) wb_listora_get_setting( 'legal_abuse_contact_email', '' ) ),
 			),
 
+			// What "Delete my account" does on this site, in the plugin's words: the app shows them, it decides nothing.
+			'account_deletion'  => array(
+				'wait_days' => (int) round( (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, 0 ) / DAY_IN_SECONDS ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- documented in Account_Deletion::start_wait().
+				'notice'    => \WBListora\Privacy\Account_Deletion::wait_notice( 0 ),
+			),
+
 			/*
 			 * Canonical feature registry — every free toggle, under its real
 			 * key. The `enable_*` keys above are the pre-1.2.3 spelling and are

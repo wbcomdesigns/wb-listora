@@ -541,12 +541,33 @@ class Leads {
 	}
 
 	/**
+	 * One page of the messages a departing member sent: they stay with the listing owner, from "Deleted account" (no
+	 * name, email, phone or user id).
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $user_id The member.
+	 * @param int $limit   Rows.
+	 * @return int Rows changed.
+	 */
+	public static function anonymize_sender( int $user_id, int $limit ): int {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table.
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET sender_id = 0, name = '', email = '', phone = '' WHERE sender_id = %d LIMIT %d", $user_id, $limit ) );
+	}
+
+	/**
 	 * Typed lead row with the listing title and local time.
 	 *
 	 * @param array<string, mixed> $row Raw row.
 	 * @return array<string, mixed>
 	 */
 	private static function shape( array $row ): array {
+		// A sender who deleted their account: the message stays in the owner's inbox, from "Deleted account".
+		if ( '' === (string) $row['name'] && '' === (string) $row['email'] ) {
+			$row['name'] = __( 'Deleted account', 'wb-listora' );
+		}
 		return array(
 			'id'            => (int) $row['id'],
 			'listing_id'    => (int) $row['listing_id'],

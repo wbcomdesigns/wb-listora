@@ -405,6 +405,10 @@ For the Listora app, since 2.2.0. The app config sends `features.native_push: tr
 
 | Method | Route | Permission | Purpose |
 |---|---|---|---|
+| GET | `/account/delete` | auth | Where the member's own deletion stands: `status` (`none`, `pending` until the email link is opened, `scheduled` while the account is paused, `deleting` once it started), `delete_after` (UTC), `delete_after_label`, `can_cancel` and `message` |
+| POST | `/account/delete` | auth | Ask to delete the account. Body: `confirm` = `DELETE` and the account `password` (not needed for an account with no password). Emails a confirmation link; opening it pauses the account for 7 days (filter `wb_listora_account_delete_wait`), then everything the member posted is deleted in small background steps and the account goes. Administrators get 403 |
+| POST | `/account/delete/cancel` | auth | Cancel before the deleting starts: the account and everything in it come back. 409 once deleting has started or when there is nothing to cancel |
+| DELETE | `/me` | auth | Older app versions: `confirm` = `DELETE`. Files the same request as POST `/account/delete` (the email link is the consent); nothing is deleted at once |
 | POST | `/me/push-tokens` | auth | Add this phone. Body: `token`, an Expo push token such as `ExponentPushToken[xxxx]`. Answers 201. The phone moves to this member if someone else used it before. A member keeps the five newest phones |
 | DELETE | `/me/push-tokens` | auth | Remove this phone, same `token`. Send it before the member signs out |
 
@@ -529,6 +533,8 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST` | `/listora/v1/manage/setup` | `permission` |
 | `GET, POST` | `/listora/v1/manage/terms` | closure |
 | `POST, PUT, PATCH, DELETE` | `/listora/v1/manage/terms/{id}` | closure |
+| `GET, POST` | `/listora/v1/account/delete` | `logged_in_permissions` |
+| `POST` | `/listora/v1/account/delete/cancel` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me` | `logged_in_permissions` |
 | `GET, POST` | `/listora/v1/me/blocks` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me/blocks/{user_id}` | `logged_in_permissions` |

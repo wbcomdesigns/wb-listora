@@ -275,7 +275,7 @@ Advocacy | Case study / white-label resell | Recommends to peers | Shares listin
 |---|---|
 | Site Owner pitches white-label but cannot strip the "WB Listora" branding from admin | White Label (Pro) feature toggles brand color + logo. Setup wizard skip-flag is on the roadmap |
 | Agency wants a custom field that does not exist | 259 hooks (133 actions + 126 filters) give the extension point. WooCommerce-style template overrides keep customizations safe across updates |
-| Visitor wants to delete their account | Self-service deletion is a manual support request today (`hello@wbcomdesigns.com`). Roadmap item |
+| Member wants to delete their account | In the app: Settings, Delete account, type DELETE and the password. They confirm from the email, the account is paused for 7 days (Cancel deletion brings it back), then their listings, reviews and star ratings, photos, saved listings, claims and reports are deleted. Payment records stay without their name or email |
 
 ## How to use this doc
 
