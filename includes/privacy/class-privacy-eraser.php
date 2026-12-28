@@ -106,6 +106,17 @@ class Privacy_Eraser {
 			$response['items_removed'] = true;
 		}
 
+		// Emails sent to them, or carrying their address, in the Email Log.
+		$emails = \WBListora\Workflow\Email_Log::erase_person( (string) $email_address, $limit );
+		if ( $emails > 0 ) {
+			$response['items_removed'] = true;
+		}
+
+		// The buyer's name, email and address on their credit purchases; the money rows and the balance stay.
+		if ( 1 === $page && wb_listora_credits_ready() && \Wbcom\Credits\Credits::anonymise_user( WB_LISTORA_CREDITS_SLUG, $user_id ) > 0 ) {
+			$response['items_removed'] = true;
+		}
+
 		// The plugin-level erasure map, for everything the three domains above
 		// don't own. This path is core's Erase Personal Data tool, where the
 		// user row survives, so the `on_privacy_erasure` plan applies. Page 1
@@ -143,7 +154,7 @@ class Privacy_Eraser {
 
 		// More work remains in any domain → not done yet. Every domain drains:
 		// an anonymized review no longer carries the member's id.
-		$response['done'] = ! ( $reviews['has_more'] || self::favorites_remain( $user_id ) || self::claims_remain( $user_id ) );
+		$response['done'] = ! ( $emails >= $limit || $reviews['has_more'] || self::favorites_remain( $user_id ) || self::claims_remain( $user_id ) );
 
 		return $response;
 	}

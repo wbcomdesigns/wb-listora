@@ -249,6 +249,11 @@ abstract class Abstract_Gateway implements GatewayInterface {
 				// A refund only takes back what the buyer has not spent (1.8.0
 				// refund policy): cap at the current balance, read live and
 				// locking under this lock.
+				// User 0 is a deleted account (1.15.5): its rows share that ID
+				// with every other deleted account's, so nothing is taken back.
+				if ( $user_id <= 0 ) {
+					$ledger_to_revoke = 0;
+				}
 				if ( $ledger_to_revoke > 0 ) {
 					$ledger_to_revoke = max( 0, min( $ledger_to_revoke, Credits::get_balance( $slug, $user_id ) ) );
 				}

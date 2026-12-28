@@ -188,6 +188,23 @@ final class Ledger {
 	}
 
 	/**
+	 * Take a deleted account's ID off its ledger rows. Amounts, types and
+	 * notes stay. Use {@see Credits::anonymise_user()}.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $prefix  Plugin prefix.
+	 * @param int    $user_id WordPress user ID.
+	 * @return int Rows changed.
+	 */
+	public static function unlink_user( string $prefix, int $user_id ): int {
+		global $wpdb;
+		$table = self::table_name( $prefix );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET user_id = 0 WHERE user_id = %d", $user_id ) );
+	}
+
+	/**
 	 * Get recent ledger entries for a user.
 	 *
 	 * @since 1.0.0

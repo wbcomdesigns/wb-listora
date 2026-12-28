@@ -1347,6 +1347,36 @@ final class Credits {
 	}
 
 	/**
+	 * Remove a buyer's name, email, address and company from every stored
+	 * purchase and refund. The money rows stay.
+	 *
+	 * The SDK runs this itself when WordPress deletes an account. Call it
+	 * from your own eraser too: a "Erase personal data" request keeps the
+	 * account, and then $unlink stays false, because a ledger without its
+	 * user is a lost balance.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $slug    Plugin slug.
+	 * @param int    $user_id WordPress user ID.
+	 * @param bool   $unlink  Also set user_id to 0 on the ledger and the
+	 *                        gateway log. Only for an account that is going.
+	 * @return int Rows changed.
+	 */
+	public static function anonymise_user( string $slug, int $user_id, bool $unlink = false ): int {
+		if ( $user_id <= 0 ) {
+			return 0;
+		}
+		$changed = Gateways\Transaction_Log::anonymise_user( $slug, $user_id, $unlink )
+			+ Gateways\Pending_Checkouts::anonymise_user( $slug, $user_id );
+		if ( $unlink ) {
+			$changed += Ledger::unlink_user( self::get_prefix( $slug ), $user_id );
+			self::invalidate_cache( $slug, $user_id );
+		}
+		return $changed;
+	}
+
+	/**
 	 * Invalidate per-request balance cache.
 	 *
 	 * Public since 1.7.2 for consumers that serialise spends with their own

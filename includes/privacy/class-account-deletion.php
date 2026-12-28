@@ -620,7 +620,7 @@ class Account_Deletion {
 				return true;
 			}
 		}
-		if ( Account_Manager::map_rows_remain( $uid ) || \WBListora\Core\Leads::has_sender( $uid, $email ) || Privacy_Eraser::has_reports( $uid ) ) {
+		if ( Account_Manager::map_rows_remain( $uid ) || \WBListora\Core\Leads::has_sender( $uid, $email ) || \WBListora\Workflow\Email_Log::has_person( $email ) || Privacy_Eraser::has_reports( $uid ) ) {
 			return true;
 		}
 		/**
@@ -862,6 +862,8 @@ class Account_Deletion {
 		$work += (int) array_sum( Account_Manager::run_erasure_map( $uid, 'on_account_deletion', $batch ) );
 		// Messages the member sent, signed in or not, stay in the owner's inbox, from "Deleted account".
 		$work += \WBListora\Core\Leads::anonymize_sender( $uid, $batch, $email );
+		// Emails sent to them, or carrying their address, in the Email Log.
+		$work += \WBListora\Workflow\Email_Log::erase_person( $email, $batch );
 
 		$stuck = false;
 		if ( $deleting ) {

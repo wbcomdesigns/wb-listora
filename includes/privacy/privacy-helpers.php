@@ -141,22 +141,22 @@ if ( ! function_exists( 'wb_listora_get_erasure_map_defaults' ) ) {
 			),
 
 			// -------------------------------------------------------------
-			// Review votes — pointer-only. THE TWO PATHS DIVERGE HERE.
+			// Review votes — deleted on both paths.
 			// -------------------------------------------------------------
 			'review_votes'       => array(
 				'owner'               => 'free',
 				'user_columns'        => array( 'user_id' ),
 				'on_account_deletion' => array(
-					'strategy'   => 'retain',
-					'handled_by' => 'none',
+					'strategy'   => 'delete',
+					'handled_by' => 'account_eraser',
 					'columns'    => array(),
-					'reason'     => 'Verified against the live schema: the row is (user_id, review_id, created_at) — a pointer and a timestamp, no PII in the row itself. Once wp_delete_user() removes the wp_users row, user_id is an orphaned integer that resolves to nobody. Retaining it keeps each review\'s helpful_count honest.',
+					'reason'     => 'Everything a member leaves behind goes with their account, votes included. The review keeps its helpful total, which names nobody.',
 				),
 				'on_privacy_erasure'  => array(
 					'strategy'   => 'delete',
 					'handled_by' => 'account_eraser',
 					'columns'    => array(),
-					'reason'     => 'DIVERGES from account deletion ON PURPOSE. WordPress core\'s eraser does NOT delete the user account, so user_id still resolves to a LIVE, identifiable person and "this person voted on that review" is personal data about them. The orphaned-pointer argument does not hold on this path, so the rows go.',
+					'reason'     => 'WordPress core\'s eraser keeps the account, so "this person voted on that review" is still personal data about them. The rows go here too.',
 				),
 			),
 
@@ -234,13 +234,13 @@ if ( ! function_exists( 'wb_listora_get_erasure_map_defaults' ) ) {
 					'strategy'   => 'retain',
 					'handled_by' => 'none',
 					'columns'    => array(),
-					'reason'     => 'Verified against the live schema: gateway/session/payment-intent references + amounts. No name, no email, no free text. Payment-processor reconciliation record (Art. 17(3)(b)) and SDK-owned. Orphaned pointer after wp_delete_user().',
+					'reason'     => 'Payment-processor reconciliation record (Art. 17(3)(b)), owned by the Wbcom Credits SDK. The row stays with its references and amounts; the SDK clears the buyer\'s name, email, company and address from it when WordPress deletes the account.',
 				),
 				'on_privacy_erasure'  => array(
 					'strategy'   => 'retain',
 					'handled_by' => 'none',
 					'columns'    => array(),
-					'reason'     => 'Retained under the same lawful basis. Reported as retained.',
+					'reason'     => 'Retained under the same lawful basis and reported as retained. The billing details are cleared through the SDK (Privacy_Eraser::erase()).',
 				),
 			),
 		);

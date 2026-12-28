@@ -4,6 +4,14 @@ All notable changes to the Wbcom Credits SDK are documented here. The format fol
 
 ## [Unreleased]
 
+## [1.15.5] - January 2027
+
+A deleted account no longer leaves the buyer's name and email in the payment log.
+
+* Fix      - When WordPress deletes an account, the buyer's name, email, company and address are removed from the gateway log and from unfinished checkouts. Amounts, dates and provider references stay.
+* Fix      - A refund for a purchase of a deleted account is recorded without taking credits from the rows of other deleted accounts.
+* New      - `Credits::anonymise_user( $slug, $user_id, $unlink )` for a plugin's own personal-data eraser. Pass `$unlink` true only when the account is going: it also sets `user_id` to 0 on the ledger and the gateway log.
+
 ## [1.15.4] - January 2027
 
 Payment messages that arrive after the buyer's return are acknowledged.

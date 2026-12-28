@@ -317,6 +317,30 @@ final class Pending_Checkouts {
 	}
 
 	/**
+	 * Remove the buyer's billing details from their unfinished checkouts. The
+	 * entry stays until it expires, so a payment already on its way is still
+	 * recorded. Use {@see \Wbcom\Credits\Credits::anonymise_user()}.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $slug    Plugin slug.
+	 * @param int    $user_id WordPress user ID.
+	 * @return int Entries changed.
+	 */
+	public static function anonymise_user( string $slug, int $user_id ): int {
+		$changed = 0;
+		foreach ( self::keys( $slug, self::SCAN_MAX ) as $key ) {
+			$entry = get_option( $key, null );
+			if ( is_array( $entry ) && (int) ( $entry['user_id'] ?? 0 ) === $user_id && ! empty( $entry['order']['billing'] ) ) {
+				$entry['order']['billing'] = array();
+				update_option( $key, $entry, false );
+				++$changed;
+			}
+		}
+		return $changed;
+	}
+
+	/**
 	 * Normalize one stored entry into the shape for_user() returns.
 	 *
 	 * @param array<string, mixed> $entry      Stored entry (already known to match the requested user).
