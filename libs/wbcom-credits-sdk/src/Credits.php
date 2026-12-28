@@ -287,15 +287,17 @@ final class Credits {
 	 *
 	 * @since 1.0.0
 	 * @since 1.9.0 Releases the open hold (its own amount) when there is one.
+	 * @since 1.15.3 `$release_hold`.
 	 *
 	 * @param string $slug    Plugin slug.
 	 * @param int    $user_id WordPress user ID.
 	 * @param int    $amount  Credits to return.
 	 * @param int    $item_id Associated item ID.
 	 * @param string $note    Description.
+	 * @param bool   $release_hold False to give the amount back and leave any open hold on the item alone.
 	 * @return int|false Inserted row ID or false.
 	 */
-	public static function refund( string $slug, int $user_id, int $amount, int $item_id, string $note = '' ): int|false {
+	public static function refund( string $slug, int $user_id, int $amount, int $item_id, string $note = '', bool $release_hold = true ): int|false {
 		self::invalidate_cache( $slug, $user_id );
 
 		$note   = $note ?: 'Credits refunded';
@@ -303,7 +305,7 @@ final class Credits {
 
 		// Releasing the item's open hold is what this call has always been
 		// for; with none open it gives the amount back as a plain refund.
-		$open   = $item_id > 0 ? Ledger::open_holds( $prefix, $user_id, $item_id ) : array();
+		$open   = $release_hold && $item_id > 0 ? Ledger::open_holds( $prefix, $user_id, $item_id ) : array();
 		$result = false;
 		if ( $open ) {
 			$release = Ledger::release( $prefix, $user_id, (int) $open[0]->id, $note );
@@ -311,8 +313,9 @@ final class Credits {
 				$result = $release['id'];
 				$amount = $release['amount'];
 			}
-		}
-		if ( false === $result ) {
+			// Not released: another request settled or released it just now.
+			// A plain refund on top would give the credits back twice.
+		} else {
 			$result = Ledger::insert( $prefix, $user_id, 'refund', abs( $amount ), $item_id, $note, null, 'refund' );
 		}
 
@@ -661,11 +664,17 @@ final class Credits {
 	/**
 	 * Ledger rows for reports and admin screens.
 	 *
-	 * Filters: user_id, item_id, entry_type, reason (string or list),
-	 * reference, hold_id, since / until (UTC 'Y-m-d H:i:s'; convert a
-	 * site-time range with get_gmt_from_date() first). Paging: limit
-	 * (max 500), offset, order. Consumers use this instead of querying
-	 * the ledger table.
+	 * Filters: user_id, user_ids (list), item_id, entry_type (string or
+	 * list), reason (string or list), reference, hold_id, item_linked
+	 * (bool: item_id set or 0), note_like (case-insensitive substring of
+	 * the stored English note), since / until (UTC 'Y-m-d H:i:s'; convert
+	 * a site-time range with get_gmt_from_date() first). Paging: limit
+	 * (max 500), offset, orderby ('id' default, 'created_at', 'amount',
+	 * 'user_id', 'entry_type'; anything else is 'id'), order ('DESC'
+	 * default or 'ASC'). Since 1.14.0: entry_type as a list, item_linked,
+	 * note_like and orderby. Since 1.15.1: ids (row ids; a given but empty
+	 * list matches no row), exclude_ids and exclude_reason (string or list).
+	 * Consumers use this instead of querying the ledger table.
 	 *
 	 * @since 1.9.0
 	 *
@@ -710,13 +719,36 @@ final class Credits {
 	 * @since 1.9.2
 	 *
 	 * @param string              $slug     Plugin slug.
-	 * @param array<string,mixed> $args     query_ledger() filters, plus `user_ids` (list).
+	 * Since 1.14.0, `'orderby' => 'total'` returns one page of groups in
+	 * total order: `order` 'DESC' (default) or 'ASC', ties broken by the
+	 * group value in the same direction, `limit` (default 50, max 500) and
+	 * `offset`. Grouped by user_id this is members sorted by balance. A
+	 * user with no matching ledger rows is not in the result: append such
+	 * users as 0 yourself. Without orderby every group is returned, in no
+	 * set order, as before.
+	 *
+	 * @param array<string,mixed> $args     query_ledger() filters, plus `user_ids` (list); orderby 'total', order, limit, offset.
 	 * @param string              $group_by 'reason' (default), 'user_id', 'entry_type' or 'item_id'.
-	 * @return array<string, array{total: int, count: int}> Group value => signed total (ledger units) and row count.
+	 * @return array<string, array{total: int, count: int}> Group value => signed total (ledger units) and row count, in total order when ordered.
 	 */
 	public static function sum_ledger_grouped( string $slug, array $args = array(), string $group_by = 'reason' ): array {
 		$args['group_by'] = $group_by;
 		return (array) Ledger::query( self::get_prefix( $slug ), $args, 'grouped' );
+	}
+
+	/**
+	 * Row counts grouped by one column: sum_ledger_grouped() without the
+	 * totals, for tab counts (for example rows per entry_type).
+	 *
+	 * @since 1.14.0
+	 *
+	 * @param string              $slug     Plugin slug.
+	 * @param array<string,mixed> $args     query_ledger() filters, plus `user_ids` (list).
+	 * @param string              $group_by 'reason' (default), 'user_id', 'entry_type' or 'item_id'.
+	 * @return array<string, int> Group value => row count.
+	 */
+	public static function count_ledger_grouped( string $slug, array $args = array(), string $group_by = 'reason' ): array {
+		return array_map( static fn ( array $group ): int => $group['count'], self::sum_ledger_grouped( $slug, $args, $group_by ) );
 	}
 
 	/**
@@ -1295,7 +1327,8 @@ final class Credits {
 	private static function emit( string $hook, ...$args ): void {
 		Ledger::after_commit(
 			static function () use ( $hook, $args ) {
-				do_action( $hook, ...$args ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- documented at each call site.
+				// array_values(): positional only, so no key is ever read as a named argument.
+				do_action( $hook, ...array_values( $args ) ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- documented at each call site.
 			}
 		);
 	}

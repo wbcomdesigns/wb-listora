@@ -1548,14 +1548,10 @@ add_action(
 	3
 );
 
-// The submission-cost consumer settles or releases on these, never on a
-// listing a Pro plan pays for: the SDK consumer acts on every open hold on the
-// item, so on approval it consumed Pro's plan hold, Pro's own settle then
-// failed and the plan was charged again on the next top-up.
-// SDK-WORKAROUND: Consumer::settle_holds()/release_holds() are not scoped to
-// the consumer's own hold id - remove when the bundled SDK settles by hold id.
-// ponytail: a listing given a plan after its submission hold was placed keeps
-// that hold open; settle by hold id upstream closes that too.
+// The submission-cost consumer settles or releases on these, never on a listing a Pro plan pays for.
+// Since SDK 1.15.3 a consumer acts only on the holds it placed. An item held before that has no list of
+// its holds: there the submission consumer would settle the plan's hold, and the plan would be charged
+// again on the next top-up. So this check stays.
 add_action(
 	'wb_listora_after_approve_listing',
 	static function ( $post_id ): void {

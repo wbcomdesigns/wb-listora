@@ -112,7 +112,7 @@ final class Receipt {
 
 		return array(
 			'number'    => $settings['invoice_prefix'] . $row['id'],
-			'date'      => mysql2date( get_option( 'date_format' ), (string) $row['created_at'] ),
+			'date'      => (string) wp_date( (string) get_option( 'date_format' ), (int) strtotime( $row['created_at'] . ' UTC' ) ),
 			'seller'    => array(
 				'name'    => '' !== $settings['seller_name'] ? $settings['seller_name'] : get_bloginfo( 'name' ),
 				'address' => $settings['seller_address'],

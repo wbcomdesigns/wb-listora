@@ -121,11 +121,7 @@ final class PayPal extends Abstract_Gateway {
 			'purchase_units'      => array(
 				array(
 					'reference_id' => $slug . ':' . $user_id,
-					'description'  => sprintf(
-						/* translators: %d: credit count */
-						__( '%d credits', 'wbcom-credits-sdk' ),
-						$credits
-					),
+					'description'  => self::checkout_item_name( $credits, $price_cents, $currency ),
 					'custom_id'    => wp_json_encode(
 						array(
 							'slug'    => $slug,
@@ -140,10 +136,22 @@ final class PayPal extends Abstract_Gateway {
 				),
 			),
 			'application_context' => array(
-				'return_url' => $paypal_success,
-				'cancel_url' => $paypal_cancel,
+				'return_url'          => $paypal_success,
+				'cancel_url'          => $paypal_cancel,
+				// Credits are not shipped: no address step, and the button says
+				// Pay Now because the order is captured on return (1.15.2).
+				'shipping_preference' => 'NO_SHIPPING',
+				'user_action'         => 'PAY_NOW',
 			),
 		);
+
+		// Pre-fill the PayPal page from the billing the consumer already
+		// collected (1.15.0). Empty parts are left out: PayPal rejects an
+		// empty string where it expects a value.
+		$payer = self::payer( self::checkout_billing() );
+		if ( ! empty( $payer ) ) {
+			$body['payer'] = $payer;
+		}
 
 		$response = wp_remote_post(
 			$base . '/v2/checkout/orders',
@@ -653,6 +661,43 @@ final class PayPal extends Abstract_Gateway {
 	 * @param string $currency ISO 4217 code.
 	 * @return string
 	 */
+	/**
+	 * Orders v2 `payer` from a billing snapshot: email, name and address,
+	 * each only when known. The address needs a country.
+	 *
+	 * @since 1.15.0
+	 * @param array<string, string> $billing Billing snapshot (Billing keys, empties dropped).
+	 * @return array<string, mixed>
+	 */
+	private static function payer( array $billing ): array {
+		$payer = array();
+		if ( ! empty( $billing['billing_email'] ) ) {
+			$payer['email_address'] = $billing['billing_email'];
+		}
+		$name = array_filter(
+			array(
+				'given_name' => $billing['billing_first_name'] ?? '',
+				'surname'    => $billing['billing_last_name'] ?? '',
+			)
+		);
+		if ( $name ) {
+			$payer['name'] = $name;
+		}
+		if ( isset( $billing['billing_country'] ) && 2 === strlen( $billing['billing_country'] ) ) {
+			$payer['address'] = array_filter(
+				array(
+					'address_line_1' => $billing['billing_address_1'] ?? '',
+					'address_line_2' => $billing['billing_address_2'] ?? '',
+					'admin_area_2'   => $billing['billing_city'] ?? '',
+					'admin_area_1'   => $billing['billing_state'] ?? '',
+					'postal_code'    => $billing['billing_postcode'] ?? '',
+					'country_code'   => strtoupper( $billing['billing_country'] ),
+				)
+			);
+		}
+		return $payer;
+	}
+
 	private static function major( int $minor, string $currency ): string {
 		return number_format( \Wbcom\Credits\Money::to_major( $minor, $currency ), \Wbcom\Credits\Money::decimals_for( $currency ), '.', '' );
 	}

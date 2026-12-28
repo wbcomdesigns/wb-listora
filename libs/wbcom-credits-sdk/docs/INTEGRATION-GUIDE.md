@@ -109,6 +109,28 @@ A balance goes up in one of four ways. Your code writes only the last.
 | **Admin adjustment** | `Credits::adjust()` / REST `POST /topup` | Give admins a screen, or use the REST route |
 | **Your own payment flow** | `Credits::topup_once()` | Call it once per payment (below) |
 
+What the checkout route (`POST /wbcom-credits/v1/{slug}/checkout/{gateway}`) takes (1.15.0):
+
+| Param | Meaning |
+|---|---|
+| `pack_id` | A registered pack. Wins over the others. |
+| `amount_money` | Money mode only: an exact amount in major units (`99.99`). The buyer pays it and the ledger gets exactly those minor units, no rounding to whole credits. Bounds: `pricing.min_amount` / `max_amount` (minor units), else the price of `min_credits` / `max_credits`. |
+| `credits` | A credit count, priced by `credits_to_price_cents`. |
+| `item_name` | What the buyer pays for (your ad, listing, job). Shown on the Stripe and PayPal page instead of "100 credits". Up to 127 characters. Check or replace it server-side with the `wbcom_credits_checkout_item_name` filter. |
+| `billing` | Billing keys (`Billing::schema()`), saved to the account. Send the postal address too when you have it, even on a `basic` slug: it is kept (not required), the order snapshot carries it, the gateway page is pre-filled from it (email, name, country, address) and the receipt shows it. |
+| `return_url`, `coupon` | As before. |
+
+```js
+fetch( checkoutBase + 'stripe', { method: 'POST', headers: { 'X-WP-Nonce': nonce }, body: new URLSearchParams( {
+	amount_money: '99.99',
+	item_name: 'Ad: Summer sale banner',
+	'billing[billing_email]': 'asha@example.test',
+	'billing[billing_country]': 'US',
+	'billing[billing_address_1]': '1 Main St',
+	return_url: location.href,
+} ) } );
+```
+
 Mappings: a product's credits are ledger units, so in money mode that means minor units.
 
 ```php
@@ -280,6 +302,32 @@ $per_user = Credits::sum_ledger_grouped( 'my-plugin', array( 'user_ids' => $page
 // An admin screen's tabs: rows and totals per reason.
 $per_reason = Credits::sum_ledger_grouped( 'my-plugin', array( 'since' => $utc_since ) );
 
+// Sort a member list by balance across pages (1.14.0): one page of
+// user_id => array( total, count ), highest balance first, ties by user_id.
+// Users with no ledger rows are not returned: show them as 0 yourself.
+$ranked = Credits::sum_ledger_grouped( 'my-plugin', array(
+	'orderby' => 'total',
+	'order'   => 'DESC',
+	'limit'   => 20,
+	'offset'  => 40,
+), 'user_id' );
+$page_user_ids = array_keys( $ranked );
+
+// Tab counts only (1.14.0): group value => row count.
+$per_type = Credits::count_ledger_grouped( 'my-plugin', array( 'item_linked' => true ), 'entry_type' );
+// $per_type['deduction'] = 12
+
+// A transactions screen (1.14.0): several types, item-linked rows only,
+// a note search, sorted by amount.
+$rows = Credits::query_ledger( 'my-plugin', array(
+	'user_ids'    => $matching_user_ids,
+	'entry_type'  => array( 'deduction', 'hold' ),
+	'item_linked' => true,
+	'note_like'   => $search,
+	'orderby'     => 'amount',
+	'order'       => 'ASC',
+) );
+
 $row = Credits::get_ledger_row( 'my-plugin', $ledger_id ); // One row, or null.
 ```
 
@@ -287,6 +335,11 @@ $row = Credits::get_ledger_row( 'my-plugin', $ledger_id ); // One row, or null.
 - Every row also has a `reference` (order, session or event id) and a `hold_id` (the hold that a settle or release closes).
 - `created_at` is UTC. Show it with `get_date_from_gmt( $row->created_at )` or `wp_date()`, and convert a date filter to UTC before passing it.
 - Page any list: `count_ledger_rows()` gives the total, and `query_ledger()` returns at most 500 rows per call.
+- Filters (all optional, the same for `query_ledger()`, `count_ledger_rows()`, `sum_ledger()`, `sum_ledger_grouped()` and `count_ledger_grouped()`): `user_id`, `user_ids` (list), `item_id`, `entry_type` (string, or a list since 1.14.0), `reason` (string or list), `reference`, `hold_id`, `since` / `until` (UTC, `since` inclusive, `until` exclusive). Since 1.14.0 also `item_linked` (`true`: rows with an item, `false`: rows without one) and `note_like` (case-insensitive substring of the stored note; `%` and `_` match literally). Since 1.15.1 also `ids` (ledger row ids), `exclude_ids` (row ids to leave out) and `exclude_reason` (string or list). An empty list or blank string is no filter, except `ids`: a given but empty `ids` list matches no row, so a consumer that resolved "no rows" never reads every row.
+- To list rows whose meaning depends on your own data (an order still waiting for review, say), work out their ledger row ids from your own tables and pass them as `ids` (or `exclude_ids` for the rest). Both read the primary key, and paging, counts and sums stay in SQL.
+- `note_like` searches the note as stored, which is English for the SDK's own notes, not the translated text `query_ledger()` returns.
+- Ranked groups: `sum_ledger_grouped()` with `orderby` `total` orders the groups by their total (`order`, ties by the group value) and returns one page (`limit` default 50, max 500, `offset`). A group with no matching rows, such as a user with no ledger history, is absent. Ranking all users reads the whole ledger; passing `user_ids` uses the `idx_user_id` index.
+- Order (rows only): `orderby` is `id` (default), `created_at`, `amount`, `user_id` or `entry_type`, ties broken by `id`; anything else falls back to `id`. `order` is `DESC` (default) or `ASC`.
 - Do not query `{prefix}_credit_ledger` yourself. If you need a report the API lacks, add it to the SDK first.
 
 ---

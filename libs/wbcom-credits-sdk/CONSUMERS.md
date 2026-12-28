@@ -31,13 +31,13 @@ mixed-version sites from fataling:
 
 | Plugin | Repo | Bundle path | Loads its copy | Bundled | Guard |
 |---|---|---|---|---|---|
-| WB Ad Manager Pro | `vapvarun/wb-ad-manager-pro` | `libs/` | plugin-file include | 1.9.4* | `Credits_Bridge::sdk_money_ready()` |
+| WB Ad Manager Pro | `vapvarun/wb-ad-manager-pro` | `libs/` | plugin-file include | 1.15.2* (branch `3.2.1`; 1.15.2 drops the PayPal shipping step and sets Pay Now. Earlier: the direct-pay checkout sends `amount_money`, `item_name` and the billing address; every ledger read through the SDK: `sum_ledger()`, `sum_ledger_grouped()` incl. the ranked members-by-balance page, `count_ledger_grouped()`, `query_ledger()` with `entry_type` lists, `item_linked`, `note_like`, and since 1.15.1 `ids` / `exclude_ids` / `exclude_reason` for the Held and Paid tabs) | `Credits_Bridge::sdk_money_ready()` (requires `count_ledger_grouped`) |
 | WB Listora (free) | `wbcomdesigns/wb-listora` | `libs/` | plugin-file include | 1.13.1 (release `v2.1.1`, bundled 2026-11-12; REST params refuse a list; Pro reads `Credits::topup_refunded()` so a refunded purchase is never removed twice, and `Credits::gateway_revenue()` for the Money received tile) | `wb_listora_credits_ready()` |
 | WB Listora Pro | `wbcomdesigns/wb-listora-pro` | — consumes Free's copy | — | — | `wb_listora_credits_ready()` |
 | WP Career Board Pro | `vapvarun/wp-career-board-pro` | `libs/` | plugin-file include | 1.13.5 (branch `1.8.4`, bundled 2026-11-15; headless reference consumer; callable consumer labels and translated ledger notes) | `JobCharge::consumer()` gates on `Registry::consumer()` |
 | WPConnectPress | `vapvarun/WPConnectPress` | `libs/` | **never** (Credits feature removed in PR #117; nothing includes the loader) | 1.7.0, unused | — |
 
-\* WB Ad Manager Pro 3.2.0 is frozen at 1.9.4 (RELEASE-POLICY.md). Adoption
+\* WB Ad Manager Pro 3.2.1 bundles 1.15.2 (owner, 2026-12-16: every known issue is fixed in 3.2.1, including the PayPal checkout card). 3.2.0 was frozen at 1.15.1 (RELEASE-POLICY.md; owner approved the moves from 1.14.0 for the checkout fixes and to 1.15.1 for the Held and Paid ledger tabs). Adoption
 for every other consumer is tracked in the Bugs column of the Basecamp project
 "Wbcom Credits SDK" (one "Adopt SDK 1.9.4" card each, with the steps WB Ad
 Manager Pro followed).

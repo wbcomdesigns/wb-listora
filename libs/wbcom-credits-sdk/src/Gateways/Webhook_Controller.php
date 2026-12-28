@@ -71,6 +71,12 @@ final class Webhook_Controller {
 					// the consumer's registered credits_to_price_cents
 					// callable to compute price. Min/max bounds enforced.
 					'credits'    => array( 'type' => 'integer', 'sanitize_callback' => 'absint', 'validate_callback' => array( \Wbcom\Credits\REST::class, 'single_value' ) ),
+					// 1.15.0, money consumers: an exact amount in major units
+					// (99.99). Charged and credited to the cent.
+					'amount_money' => array( 'type' => 'number', 'validate_callback' => array( \Wbcom\Credits\REST::class, 'single_value' ) ),
+					// 1.15.0: what the buyer is paying for (an ad, a listing),
+					// shown on the Stripe / PayPal page instead of "N credits".
+					'item_name'  => array( 'type' => 'string', 'default' => '', 'sanitize_callback' => 'sanitize_text_field', 'validate_callback' => array( \Wbcom\Credits\REST::class, 'single_value' ) ),
 					// SDK 1.3.0: client-supplied price_cents is NEVER trusted.
 					// The arg is intentionally absent — any value the client
 					// posts is dropped by the resolver. See Pricing::resolve()
@@ -153,8 +159,9 @@ final class Webhook_Controller {
 			$resolved = Pricing::resolve(
 				$this->slug,
 				array(
-					'pack_id' => $request->get_param( 'pack_id' ),
-					'credits' => $request->get_param( 'credits' ),
+					'pack_id'      => $request->get_param( 'pack_id' ),
+					'amount_money' => $request->get_param( 'amount_money' ),
+					'credits'      => $request->get_param( 'credits' ),
 				)
 			);
 		} catch ( PricingException $e ) {
@@ -185,7 +192,7 @@ final class Webhook_Controller {
 		if ( ! empty( $typed ) ) {
 			\Wbcom\Credits\Billing::save( $user_id, $typed, $this->slug );
 		}
-		$billing = \Wbcom\Credits\Billing::get( $user_id, $this->slug );
+		$billing = \Wbcom\Credits\Billing::snapshot( $user_id, $this->slug );
 		$missing = \Wbcom\Credits\Billing::missing( $billing, $this->slug );
 		if ( ! empty( $missing ) ) {
 			return new \WP_Error(
@@ -198,7 +205,23 @@ final class Webhook_Controller {
 			);
 		}
 
-		$order = Order::build( $this->slug, $resolved, (string) $request->get_param( 'coupon' ), $billing );
+		/**
+		 * Filter what the gateway page says the buyer is paying for.
+		 *
+		 * The request's `item_name` comes from the buyer's browser; a consumer
+		 * that knows the item server-side can check or replace it here. Return
+		 * '' for the SDK's default ("100 credits", or the amount).
+		 *
+		 * @since 1.15.0
+		 *
+		 * @param string $item_name Sanitized `item_name` request value.
+		 * @param string $slug      Plugin slug.
+		 * @param array  $resolved  Pricing::resolve() result.
+		 * @param int    $user_id   Buyer.
+		 */
+		$item_name = (string) apply_filters( 'wbcom_credits_checkout_item_name', (string) $request->get_param( 'item_name' ), $this->slug, $resolved, $user_id );
+
+		$order = Order::build( $this->slug, $resolved, (string) $request->get_param( 'coupon' ), $billing, $item_name );
 		if ( is_wp_error( $order ) ) {
 			return $order;
 		}

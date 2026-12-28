@@ -2,6 +2,69 @@
 
 All notable changes to the Wbcom Credits SDK are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the SDK follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [1.15.3] - December 2026
+
+Two requests for one item at the same moment no longer charge, refund or release twice.
+
+* Fix      - Two requests submitting the same item at the same moment no longer charge it twice: the item's record is read again once the item lock is held, not from the copy read before the wait.
+* Fix      - Cancelling a hold at the moment another request settles it no longer gives the credits back: `cancel_hold()` and `cancel_hold_by_id()` read the hold under the member's ledger lock.
+* Fix      - `Credits::refund()` returns false when the item's hold was settled or released by another request meanwhile. It used to write a second refund.
+* Fix      - An item settles, releases and reprices only the holds its own consumer placed, by their ids. Two products charging for one post no longer take each other's hold. Items held before this version behave as they did.
+* Dev      - `Credits::refund()` takes a sixth argument, `$release_hold`. Pass false to give an amount back without releasing a hold on the item.
+* Fix      - A coupon works until the end of its last day in the site's timezone, and a receipt shows the date in the site's timezone. Both used UTC.
+* Compat   - An item's record also carries `holds`, a list of its open hold ids. Compare the fields you need, not the whole record.
+
+## [1.15.2] - December 2026
+
+The PayPal page skips the shipping step for credits and pays at once.
+
+* Fix      - PayPal checkout no longer asks for a shipping address: orders send `shipping_preference: NO_SHIPPING`, since credits are not shipped.
+* Improve  - The PayPal button says Pay Now (`user_action: PAY_NOW`), because the SDK captures the order as soon as the buyer returns.
+* Dev      - SDK actions pass their arguments by position only, which keeps the PHPStan audit green.
+* Compat   - No change to calls, ledger units or stored rows. WB Ad Manager Pro 3.2.1 bundles this release.
+
+## [1.15.1] - December 2026
+
+Ledger reads can take a list of row ids, so a consumer pages rows it picks from its own data in SQL.
+
+* New      - Ledger query filter `ids` on `query_ledger()`, `count_ledger_rows()`, `sum_ledger()`, `sum_ledger_grouped()` and `count_ledger_grouped()`: only these row ids. A given but empty list matches no row, never every row.
+* New      - Ledger query filters `exclude_ids` (row ids to leave out) and `exclude_reason` (string or list), so the rows a consumer does not want come off in SQL too.
+* Dev      - Ids are cast to positive integers and deduplicated, reasons are sanitized keys, and every value is bound through `prepare()`. Both id filters read the primary key.
+* Compat   - Additive: no change to existing calls, ledger units or stored rows. WB Ad Manager Pro 3.2.0 bundles this release for its Held and Paid ledger tabs.
+
+## [1.15.0] - December 2026
+
+Checkout pages name what is paid for, pre-fill the buyer's billing, and charge exact amounts.
+
+* New      - Checkout route param `item_name`: the Stripe line item and PayPal description show the item being paid for (an ad, a listing) instead of "100 credits". Filter `wbcom_credits_checkout_item_name` checks or replaces it server-side.
+* New      - Checkout route param `amount_money` for money consumers: the buyer pays an exact amount (99.99) and the ledger is credited exactly the same minor units. Bounds are `pricing.min_amount` / `max_amount` (minor units), else the price of `min_credits` / `max_credits`, so an existing minimum top-up keeps working unchanged.
+* New      - `Billing::snapshot( $user_id, $slug )`: the billing an order keeps, `Billing::get()` plus the saved postal address.
+* New      - `Pending_Checkouts::staged_order()`: the order being checked out, for a gateway building its provider request.
+* Improve  - Stripe checkout pre-fills email, name, country and address from the buyer's billing through a Stripe Customer, so Stripe no longer asks again or guesses the country from the buyer's IP. Only a Customer the SDK created for that user is reused or updated; if Stripe refuses, checkout still starts with the email pre-filled.
+* Improve  - PayPal checkout pre-fills the payer's email, name and address from the buyer's billing.
+* Improve  - An exact-amount order with no item name is shown as the amount ("$99.99 top-up").
+* Fix      - The receipt shows the billing address on a slug in basic billing mode: `Billing::save()` now keeps the postal address when the consumer sends it (still not required) and the order snapshot carries it.
+* Fix      - A gateway refund prorates from the credited ledger row, so a full refund of an exact-amount purchase takes back exactly what was paid.
+* Dev      - New checkout error codes `amount_out_of_bounds`, `invalid_amount`, `amount_not_supported` and `currency_mismatch` (docs/ERROR-CODES.md).
+* Dev      - `Order::build()` takes an optional `$item_name` and returns `ledger_units` and `item_name`; `Pricing::resolve()` returns `mode` `amount` with `ledger_units`.
+* Compat   - Additive: no change to existing calls, ledger units or stored rows. WB Ad Manager Pro 3.2.0 bundles this release.
+
+## [1.14.0] - December 2026
+
+### Added
+
+- **More ledger filters on `Credits::query_ledger()`, `count_ledger_rows()`, `sum_ledger()` and `sum_ledger_grouped()`**, so a consumer can drop its own SQL on the ledger table (WB Ad Manager Pro's wallet totals, total spent, Transactions screen and tab counts). `entry_type` now also takes a list. `item_linked` keeps rows with an item (`true`) or without one (`false`). `note_like` matches a case-insensitive substring of the stored note, escaped and prepared, with `%` and `_` matched literally. All optional; existing calls return the same rows.
+- **`orderby` on `Credits::query_ledger()`**: `id` (default), `created_at`, `amount`, `user_id` or `entry_type`, with `order` `ASC` or `DESC` and ties broken by `id`. Any other value falls back to `id`.
+- **`Credits::count_ledger_grouped( $slug, $args, $group_by )`**: row counts per group (group value => count), the counts `sum_ledger_grouped()` already carries without the totals, for tab counts.
+- **Members ranked by balance: `Credits::sum_ledger_grouped()` takes `'orderby' => 'total'`**, with `order` (`DESC` default or `ASC`, ties broken by the group value), `limit` (default 50, max 500) and `offset`. Grouped by `user_id` it returns one page of users in balance order, so an admin list of 1,000+ members can sort by balance across pages without reading the ledger table. It takes the same filters, including `user_ids`. A user with no matching rows is not in the result; the caller adds such users as 0. Without `orderby` every group is returned as before. Ranking every user scans the ledger (a sort on a sum cannot use an index); with `user_ids` it reads `idx_user_id`.
+- `LedgerQueryArgsTest` covers each filter alone and combined, an empty list, `%` / `_` / quotes in a search, every `orderby` value, an unknown `orderby`, the grouped counts, and balance ranking (order, ties, paging, user filter).
+
+### Fixed
+
+- **`bin/audit.sh` compares the API surface in the C locale.** On a UTF-8 shell (macOS) it reported `Receipt.php` and `Registry.php` methods as removed and failed on an unchanged surface.
+
 ## [1.13.6] - December 2026
 
 ### Fixed

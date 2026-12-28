@@ -116,6 +116,17 @@ final class Pending_Checkouts {
 	}
 
 	/**
+	 * The order staged for the checkout being created, for a gateway to read
+	 * its item name and billing while it builds the provider request.
+	 *
+	 * @since 1.15.0
+	 * @return array<string, mixed> Order::build() parts, or empty outside a checkout.
+	 */
+	public static function staged_order(): array {
+		return self::$staged_order ?? array();
+	}
+
+	/**
 	 * Unpaid checkouts using a coupon, started at or after $since.
 	 *
 	 * Entries staged before 1.9.2 carry no start time and are not counted.

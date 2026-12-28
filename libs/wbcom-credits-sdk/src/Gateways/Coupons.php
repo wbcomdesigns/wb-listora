@@ -71,7 +71,7 @@ final class Coupons {
 		if ( ! is_array( $coupon ) || empty( $coupon['active'] ) ) {
 			return new \WP_Error( 'coupon_invalid', __( 'That coupon code is not valid.', 'wbcom-credits-sdk' ), array( 'status' => 400 ) );
 		}
-		if ( '' !== (string) ( $coupon['expires'] ?? '' ) && gmdate( 'Y-m-d' ) > (string) $coupon['expires'] ) {
+		if ( '' !== (string) ( $coupon['expires'] ?? '' ) && wp_date( 'Y-m-d' ) > (string) $coupon['expires'] ) {
 			return new \WP_Error( 'coupon_expired', __( 'That coupon has expired.', 'wbcom-credits-sdk' ), array( 'status' => 400 ) );
 		}
 		// The checkout route re-checks this under with_lock() and records the

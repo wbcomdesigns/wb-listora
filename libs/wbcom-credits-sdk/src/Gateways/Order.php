@@ -32,9 +32,11 @@ final class Order {
 	 * @param array<string, mixed> $resolved Pricing::resolve() result.
 	 * @param string               $coupon   Coupon code as typed ('' for none).
 	 * @param array<string, mixed> $billing  Billing snapshot.
-	 * @return array{credits: int, currency: string, subtotal: int, discount: int, coupon: string, tax_rate: float, tax: int, total: int, billing: array, expires_days: int}|\WP_Error
+	 * @param string               $item_name What the buyer pays for, shown on the gateway page ('' for the default). Since 1.15.0.
+	 * @return array{credits: int, currency: string, subtotal: int, discount: int, coupon: string, tax_rate: float, tax: int, total: int, billing: array, expires_days: int, ledger_units: int, item_name: string}|\WP_Error
+	 *         ledger_units: minor units to credit for an amount-mode order, 0 otherwise (credits decide).
 	 */
-	public static function build( string $slug, array $resolved, string $coupon, array $billing ) {
+	public static function build( string $slug, array $resolved, string $coupon, array $billing, string $item_name = '' ) {
 		$currency = strtoupper( (string) $resolved['currency'] );
 		$subtotal = (int) $resolved['price_cents'];
 		$discount = 0;
@@ -64,6 +66,8 @@ final class Order {
 			'total'        => $net + $tax,
 			'billing'      => $billing,
 			'expires_days' => max( 0, (int) ( $resolved['expires_days'] ?? 0 ) ),
+			'ledger_units' => max( 0, (int) ( $resolved['ledger_units'] ?? 0 ) ),
+			'item_name'    => $item_name,
 		);
 	}
 }

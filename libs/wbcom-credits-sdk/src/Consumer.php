@@ -175,7 +175,7 @@ final class Consumer {
 				// later reprices from 0 and charges the full difference.
 				$cost = max( 0, $this->resolve_cost( $item_id ) );
 				if ( 0 === $this->units( $cost ) ) {
-					$this->store( $item_id, 'held', 0, $user_id, $post );
+					$this->store( $item_id, 'held', 0, $user_id, $post, array() );
 					return true;
 				}
 
@@ -183,10 +183,11 @@ final class Consumer {
 					return false;
 				}
 
-				if ( ! $this->reserve( $user_id, $cost, $item_id, Notes::label( $this->config['label'] ) . ' — credits held' ) ) {
+				$hold = $this->reserve( $user_id, $cost, $item_id, Notes::label( $this->config['label'] ) . ' — credits held' );
+				if ( ! $hold ) {
 					return false;
 				}
-				$this->store( $item_id, 'held', $cost, $user_id, $post );
+				$this->store( $item_id, 'held', $cost, $user_id, $post, array( $hold ) );
 				return true;
 			}
 		);
@@ -224,8 +225,8 @@ final class Consumer {
 		// whose hold was never placed charges nothing more.
 		if ( '' !== $record['state'] ) {
 			if ( 'held' === $record['state'] ) {
-				$this->settle_holds( $user_id, $item_id, Notes::label( $this->config['label'] ) . ' — credits deducted' );
-				$this->store( $item_id, 'settled', $record['cost'], $user_id, $post );
+				$this->settle_holds( $user_id, $item_id, Notes::label( $this->config['label'] ) . ' — credits deducted', $record['holds'] ?? null );
+				$this->store( $item_id, 'settled', $record['cost'], $user_id, $post, array() );
 				return true;
 			}
 			return 'settled' === $record['state'];
@@ -270,8 +271,8 @@ final class Consumer {
 		// it up again for free.
 		if ( '' !== $record['state'] ) {
 			if ( 'held' === $record['state'] ) {
-				$released = $this->release_holds( $user_id, $item_id, Notes::label( $this->config['label'] ) . ' — credits refunded' );
-				$this->store( $item_id, 'released', $record['cost'], $user_id, $post );
+				$released = $this->release_holds( $user_id, $item_id, Notes::label( $this->config['label'] ) . ' — credits refunded', $record['holds'] ?? null );
+				$this->store( $item_id, 'released', $record['cost'], $user_id, $post, array() );
 				return $released > 0;
 			}
 			return false;
@@ -345,28 +346,37 @@ final class Consumer {
 				}
 
 				$label = Notes::label( $this->config['label'] );
+				$holds = $record['holds'] ?? null;
 				if ( $delta_units > 0 ) {
 					if ( $this->units( $this->current_balance( $user_id ) ) < $delta_units ) {
 						return false;
 					}
-					if ( ! $this->reserve( $user_id, $delta, $item_id, $label . ' — price change held' ) ) {
+					$hold = $this->reserve( $user_id, $delta, $item_id, $label . ' — price change held' );
+					if ( ! $hold ) {
 						return false;
 					}
 					if ( 'settled' === $record['state'] ) {
-						$this->settle_holds( $user_id, $item_id, $label . ' — price change deducted' );
+						$this->settle_holds( $user_id, $item_id, $label . ' — price change deducted', array( $hold ) );
+					} elseif ( null !== $holds ) {
+						$holds[] = $hold; // With no list, the item still settles every hold it has.
 					}
 				} elseif ( 'held' === $record['state'] ) {
 					// A hold can't be partly released: release it and hold
 					// the new, lower price (always affordable, under the lock).
-					$this->release_holds( $user_id, $item_id, $label . ' — price change released' );
-					if ( $this->units( $cost ) > 0 && ! $this->reserve( $user_id, $cost, $item_id, $label . ' — credits held' ) ) {
-						return false;
+					$this->release_holds( $user_id, $item_id, $label . ' — price change released', $holds );
+					$holds = array();
+					if ( $this->units( $cost ) > 0 ) {
+						$hold = $this->reserve( $user_id, $cost, $item_id, $label . ' — credits held' );
+						if ( ! $hold ) {
+							return false;
+						}
+						$holds = array( $hold );
 					}
 				} else {
 					$this->give_back( $user_id, -$delta, $item_id, $label . ' — price change refunded' );
 				}
 
-				$this->store( $item_id, $record['state'], $cost, $user_id, $post );
+				$this->store( $item_id, $record['state'], $cost, $user_id, $post, $holds );
 				return true;
 			}
 		);
@@ -398,25 +408,29 @@ final class Consumer {
 
 			$label = Notes::label( $this->config['label'] );
 			$cost  = max( 0, $this->resolve_cost( $item_id ) );
+			$holds = array();
 			if ( $this->units( $cost ) > 0 ) {
 				if ( $this->units( $this->current_balance( $to ) ) < $this->units( $cost ) ) {
 					return false;
 				}
-				if ( ! $this->reserve( $to, $cost, $item_id, $label . ' — credits held' ) ) {
+				$hold = $this->reserve( $to, $cost, $item_id, $label . ' — credits held' );
+				if ( ! $hold ) {
 					return false;
 				}
 				if ( 'settled' === $record['state'] ) {
-					$this->settle_holds( $to, $item_id, $label . ' — credits deducted' );
+					$this->settle_holds( $to, $item_id, $label . ' — credits deducted', array( $hold ) );
+				} else {
+					$holds = array( $hold );
 				}
 			}
 
 			if ( 'held' === $record['state'] ) {
-				$this->release_holds( $from, $item_id, $label . ' — credits refunded' );
+				$this->release_holds( $from, $item_id, $label . ' — credits refunded', $record['holds'] ?? null );
 			} elseif ( $this->units( $record['cost'] ) > 0 ) {
 				$this->give_back( $from, $record['cost'], $item_id, $label . ' — credits refunded' );
 			}
 
-			$this->store( $item_id, $record['state'], $cost, $to, get_post( $item_id ) );
+			$this->store( $item_id, $record['state'], $cost, $to, get_post( $item_id ), $holds );
 			return true;
 		};
 
@@ -433,7 +447,7 @@ final class Consumer {
 	 * Run a callback holding this item's lock, so two accounts acting on one
 	 * item (co-owners) are served one at a time. Take it before any user
 	 * lock: every item operation locks the item first, then the ledger(s).
-	 * Re-entrant.
+	 * Re-entrant. The item's meta is read fresh once the lock is held.
 	 *
 	 * @since 1.10.1
 	 *
@@ -442,7 +456,15 @@ final class Consumer {
 	 * @return mixed The callback's result, or false when the lock timed out.
 	 */
 	public function with_item_lock( int $item_id, callable $fn ): mixed {
-		return Ledger::with_lock( 'consumer|' . $this->slug . '|' . $this->config['id'] . '|' . $item_id, $fn );
+		return Ledger::with_lock(
+			'consumer|' . $this->slug . '|' . $this->config['id'] . '|' . $item_id,
+			static function () use ( $item_id, $fn ) {
+				// Read before the wait, the cached record still says "nothing held"
+				// after the request we waited for has charged the item.
+				wp_cache_delete( $item_id, 'post_meta' );
+				return $fn();
+			}
+		);
 	}
 
 	/**
@@ -471,7 +493,8 @@ final class Consumer {
 	 *
 	 * @param int $item_id Post/item ID.
 	 * @since 1.10.1 `payer`: the account charged, present only when it is not the author.
-	 * @return array{state: string, cost: int|float, payer?: int} Cost in resolve_cost() units: credits, or money (may have decimals) on a money consumer.
+	 * @since 1.15.3 `holds`: ledger ids of the open holds this consumer placed; absent on items held before 1.15.3.
+	 * @return array{state: string, cost: int|float, payer?: int, holds?: array<int, int>} Cost in resolve_cost() units: credits, or money (may have decimals) on a money consumer.
 	 */
 	public function record( int $item_id ): array {
 		$raw    = get_post_meta( $item_id, $this->meta_key(), true );
@@ -481,6 +504,11 @@ final class Consumer {
 		);
 		if ( is_array( $raw ) && (int) ( $raw['payer'] ?? 0 ) > 0 ) {
 			$record['payer'] = (int) $raw['payer'];
+		}
+		if ( is_array( $raw ) && isset( $raw['holds'] ) && is_array( $raw['holds'] ) ) {
+			$record['holds'] = array_map( 'intval', $raw['holds'] );
+		} elseif ( 'held' === $record['state'] && 0 === $this->units( $record['cost'] ) ) {
+			$record['holds'] = array(); // Free: an open hold on the item belongs to something else.
 		}
 		return $record;
 	}
@@ -499,8 +527,9 @@ final class Consumer {
 	 * @return void
 	 */
 	public function set_state( int $item_id, string $state, int|float $cost ): void {
-		$record = $this->record( $item_id ); // Keeps the payer (1.10.1).
-		update_post_meta( $item_id, $this->meta_key(), array( 'state' => $state, 'cost' => $this->normalise( $cost ) ) + array_intersect_key( $record, array( 'payer' => 0 ) ) );
+		$record = $this->record( $item_id ); // Keeps the payer (1.10.1), and the holds of an item that stays held.
+		$keep   = 'held' === $state && 'held' === $record['state'] && ! empty( $record['holds'] ) ? array( 'payer' => 0, 'holds' => 0 ) : array( 'payer' => 0 );
+		update_post_meta( $item_id, $this->meta_key(), array( 'state' => $state, 'cost' => $this->normalise( $cost ) ) + array_intersect_key( $record, $keep ) );
 	}
 
 	/**
@@ -514,12 +543,16 @@ final class Consumer {
 	 * @param int|float     $cost    Amount held.
 	 * @param int           $payer   Account charged.
 	 * @param \WP_Post|null $post    Item.
+	 * @param array<int, int>|null $holds Open holds placed for the item; null when they were never recorded (held before 1.15.3).
 	 * @return void
 	 */
-	private function store( int $item_id, string $state, int|float $cost, int $payer, $post ): void {
+	private function store( int $item_id, string $state, int|float $cost, int $payer, $post, ?array $holds ): void {
 		$record = array( 'state' => $state, 'cost' => $this->normalise( $cost ) );
 		if ( $post instanceof \WP_Post && $payer > 0 && $payer !== (int) $post->post_author ) {
 			$record['payer'] = $payer;
+		}
+		if ( null !== $holds ) {
+			$record['holds'] = $holds;
 		}
 		update_post_meta( $item_id, $this->meta_key(), $record );
 	}
@@ -565,29 +598,30 @@ final class Consumer {
 	 * @param int|float $cost    Cost in the unit resolve_cost() returns.
 	 * @param int       $item_id Item ID.
 	 * @param string    $note    Ledger note.
-	 * @return bool Whether the hold was written.
+	 * @return int Ledger id of the hold, 0 when it was not written.
 	 */
-	private function reserve( int $user_id, int|float $cost, int $item_id, string $note ): bool {
+	private function reserve( int $user_id, int|float $cost, int $item_id, string $note ): int {
 		if ( Credits::is_money( $this->slug ) ) {
-			return false !== Credits::hold_money( $this->slug, $user_id, (float) $cost, $item_id, '', $note );
+			return (int) Credits::hold_money( $this->slug, $user_id, (float) $cost, $item_id, '', $note );
 		}
-		return false !== Credits::hold( $this->slug, $user_id, $cost, $item_id, $note );
+		return (int) Credits::hold( $this->slug, $user_id, $cost, $item_id, $note );
 	}
 
 	/**
-	 * Settle every open hold on the item, each for the amount it holds.
+	 * Settle the item's holds, each for the amount it holds. Another feature's hold on the same item is left alone.
 	 *
 	 * @since 1.9.0
 	 *
 	 * @param int    $user_id WordPress user ID.
 	 * @param int    $item_id Item ID.
 	 * @param string $note    Ledger note.
+	 * @param array<int, int>|null $holds The holds this consumer placed; null for every open hold on the item (held before 1.15.3).
 	 * @return int How many holds were settled.
 	 */
-	private function settle_holds( int $user_id, int $item_id, string $note ): int {
+	private function settle_holds( int $user_id, int $item_id, string $note, ?array $holds = null ): int {
 		$settled = 0;
-		foreach ( Ledger::open_holds( $this->prefix, $user_id, $item_id ) as $hold ) {
-			if ( false !== Credits::settle_hold( $this->slug, $user_id, (int) $hold->id, 0, $note ) ) {
+		foreach ( $holds ?? array_column( Ledger::open_holds( $this->prefix, $user_id, $item_id ), 'id' ) as $hold ) {
+			if ( false !== Credits::settle_hold( $this->slug, $user_id, (int) $hold, 0, $note ) ) {
 				++$settled;
 			}
 		}
@@ -595,19 +629,20 @@ final class Consumer {
 	}
 
 	/**
-	 * Release every open hold on the item back to the account that placed it.
+	 * Release the item's holds back to the account that placed them. Another feature's hold on the same item is left alone.
 	 *
 	 * @since 1.9.0
 	 *
 	 * @param int    $user_id WordPress user ID.
 	 * @param int    $item_id Item ID.
 	 * @param string $note    Ledger note.
+	 * @param array<int, int>|null $holds The holds this consumer placed; null for every open hold on the item (held before 1.15.3).
 	 * @return int How many holds were released.
 	 */
-	private function release_holds( int $user_id, int $item_id, string $note ): int {
+	private function release_holds( int $user_id, int $item_id, string $note, ?array $holds = null ): int {
 		$released = 0;
-		foreach ( Ledger::open_holds( $this->prefix, $user_id, $item_id ) as $hold ) {
-			if ( false !== Credits::release_hold( $this->slug, $user_id, (int) $hold->id, $note ) ) {
+		foreach ( $holds ?? array_column( Ledger::open_holds( $this->prefix, $user_id, $item_id ), 'id' ) as $hold ) {
+			if ( false !== Credits::release_hold( $this->slug, $user_id, (int) $hold, $note ) ) {
 				++$released;
 			}
 		}
@@ -626,11 +661,7 @@ final class Consumer {
 	 * @return void
 	 */
 	private function give_back( int $user_id, int|float $amount, int $item_id, string $note ): void {
-		if ( Credits::is_money( $this->slug ) ) {
-			Credits::refund_money( $this->slug, $user_id, (float) $amount, $item_id, '', $note );
-			return;
-		}
-		Credits::refund( $this->slug, $user_id, (int) $amount, $item_id, $note );
+		Credits::refund( $this->slug, $user_id, $this->units( $amount ), $item_id, $note, false );
 	}
 
 	/**
