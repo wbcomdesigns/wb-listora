@@ -245,9 +245,9 @@ class Demo_Content {
 	 *
 	 * Hooked to `pre_get_avatar_data`; a picture somebody already gave stays.
 	 *
-	 * @param array $args        Avatar arguments.
-	 * @param mixed $id_or_email User id, address, WP_User, WP_Post or WP_Comment.
-	 * @return array
+	 * @param array<string, mixed> $args        Avatar arguments.
+	 * @param mixed                $id_or_email User id, address, WP_User, WP_Post or WP_Comment.
+	 * @return array<string, mixed>
 	 */
 	public static function picture( $args, $id_or_email ) {
 		if ( ! empty( $args['url'] ) ) {
