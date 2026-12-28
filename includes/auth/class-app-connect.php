@@ -126,7 +126,7 @@ class App_Connect {
 	 * the credentials exchange cannot complete an inline second factor — a 2FA
 	 * site answers 409 there and the app falls back to the interactive flow.
 	 *
-	 * @return array{social_providers: array<int, string>, twofactor: bool, register: bool, app_passwords_available: bool, connect_url: string, connect_schemes: array<int, mixed>}
+	 * @return array{social_providers: array<int, string>, twofactor: bool, register: bool, password: bool, app_passwords_available: bool, connect_url: string, connect_schemes: array<int, mixed>}
 	 */
 	public static function auth_block() {
 		$bridge = self::bridge_info();
@@ -138,6 +138,8 @@ class App_Connect {
 			// the truth the app can act on (it opens the site's own
 			// registration page in the browser).
 			'register'                => (bool) get_option( 'users_can_register' ),
+			// Off closes only the password form; the approval screen in the browser still works, so the next key stays true.
+			'password'                => App_Credentials::is_enabled(),
 			'app_passwords_available' => wp_is_application_passwords_available(),
 			'connect_url'             => (string) ( isset( $bridge['connect_url'] ) ? $bridge['connect_url'] : '' ),
 			'connect_schemes'         => array_values( (array) ( isset( $bridge['connect_schemes'] ) ? $bridge['connect_schemes'] : array() ) ),

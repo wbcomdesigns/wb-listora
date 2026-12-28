@@ -83,6 +83,15 @@ class ManageSettingsTest extends WP_UnitTestCase {
 		$this->assertSame( 200, $this->send( 'PUT', array( 'settings' => array( 'app_password_login' => false ) ) )->get_status(), 'Closing needs no yes.' );
 	}
 
+	public function test_the_app_reads_password_sign_in_from_the_auth_block() {
+		foreach ( array( 0, 1 ) as $on ) {
+			update_option( 'wb_listora_app_password_login', $on );
+			$config = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data();
+			$this->assertSame( array( (bool) $on, (bool) $on ), array( $config['auth']['password'] ?? null, $config['password_login'] ) );
+			$this->assertSame( wp_is_application_passwords_available(), $config['auth']['app_passwords_available'], 'The approval screen in the browser stays open.' );
+		}
+	}
+
 	public function test_only_an_administrator() {
 		foreach ( array( 0, self::factory()->user->create( array( 'role' => 'editor' ) ) ) as $user ) {
 			wp_set_current_user( $user );

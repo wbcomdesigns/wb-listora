@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:46:30+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:55:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -3249,7 +3249,7 @@ msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:193
 #: includes/admin/class-settings-page.php:874
-#: templates/blocks/user-dashboard/tab-profile.php:323
+#: templates/blocks/user-dashboard/tab-profile.php:326
 msgid "Save Changes"
 msgstr ""
 
@@ -5327,7 +5327,7 @@ msgstr ""
 
 #. translators: %s: listing title
 #: includes/admin/class-settings-page.php:1148
-#: includes/rest/class-dashboard-controller.php:997
+#: includes/rest/class-dashboard-controller.php:999
 #: includes/workflow/class-suite-notifications.php:76
 #, php-format
 msgid "Your listing \"%s\" was approved"
@@ -6572,7 +6572,7 @@ msgid "This site needs another step to sign you in. Use the WordPress approval s
 msgstr ""
 
 #: includes/auth/class-email-change.php:64
-#: includes/rest/class-dashboard-controller.php:828
+#: includes/rest/class-dashboard-controller.php:830
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -14495,7 +14495,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: product name
-#: includes/privacy/class-privacy-eraser.php:148
+#: includes/privacy/class-privacy-eraser.php:149
 #, php-format
 msgid "Some %s records were retained: financial records (payments, credit ledger entries, and payment-gateway logs) are kept to meet accounting and tax obligations, which is a lawful basis for retention under GDPR Art. 17(3)(b). Personal identifiers on those records - billing name and billing email - have been removed."
 msgstr ""
@@ -14925,79 +14925,79 @@ msgstr ""
 msgid "The display name is too long. Use 250 characters or fewer."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:793
+#: includes/rest/class-dashboard-controller.php:795
 msgid "The bio is too long. Use 2,000 characters or fewer."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:840
+#: includes/rest/class-dashboard-controller.php:842
 msgid "Enter your current password to change your email address."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:847
+#: includes/rest/class-dashboard-controller.php:849
 msgid "That password is not correct."
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:911
+#: includes/rest/class-dashboard-controller.php:913
 msgid "Check your new email address for a confirmation link. Your address will not change until you open it."
 msgstr ""
 
 #. translators: 1: star rating, 2: listing title
-#: includes/rest/class-dashboard-controller.php:975
+#: includes/rest/class-dashboard-controller.php:977
 #, php-format
 msgid "New %1$d-star review on %2$s"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:977
+#: includes/rest/class-dashboard-controller.php:979
 msgid "your listing"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:981
+#: includes/rest/class-dashboard-controller.php:983
 msgid "a listing"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:985
+#: includes/rest/class-dashboard-controller.php:987
 #: includes/workflow/class-suite-notifications.php:145
 #, php-format
 msgid "The owner replied to your review of \"%s\""
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:988
+#: includes/rest/class-dashboard-controller.php:990
 #: includes/workflow/class-suite-notifications.php:186
 #, php-format
 msgid "Your claim for \"%s\" was approved"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:991
+#: includes/rest/class-dashboard-controller.php:993
 #: includes/workflow/class-suite-notifications.php:192
 #, php-format
 msgid "Your claim for \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:994
+#: includes/rest/class-dashboard-controller.php:996
 #: includes/workflow/class-suite-notifications.php:163
 #, php-format
 msgid "Your claim for \"%s\" is pending review"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:1000
+#: includes/rest/class-dashboard-controller.php:1002
 #: includes/workflow/class-suite-notifications.php:82
 #, php-format
 msgid "Your listing \"%s\" was rejected"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-dashboard-controller.php:1003
+#: includes/rest/class-dashboard-controller.php:1005
 #: includes/workflow/class-suite-notifications.php:88
 #, php-format
 msgid "Your listing \"%s\" has expired"
 msgstr ""
 
-#: includes/rest/class-dashboard-controller.php:1083
+#: includes/rest/class-dashboard-controller.php:1085
 msgid "Notifications marked as read."
 msgstr ""
 
@@ -17918,12 +17918,12 @@ msgid "You can block a member from any review they have written."
 msgstr ""
 
 #. translators: %s: member display name.
-#: templates/blocks/user-dashboard/tab-profile.php:309
+#: templates/blocks/user-dashboard/tab-profile.php:312
 #, php-format
 msgid "Unblock %s"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-profile.php:313
+#: templates/blocks/user-dashboard/tab-profile.php:316
 msgid "Unblock"
 msgstr ""
 
