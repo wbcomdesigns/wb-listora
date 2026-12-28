@@ -9443,7 +9443,7 @@ msgstr "%s per nacht"
 
 #: includes/class-template-helpers.php:1674
 #. translators: %s: price, such as $750.
-#, php-format, fuzzy
+#, php-format
 msgid "%s per week"
 msgstr "%s per week"
 
@@ -12521,7 +12521,6 @@ msgid "Per night"
 msgstr "Per nacht"
 
 #: includes/core/class-listing-type-defaults.php:50
-#, fuzzy
 msgid "Per week"
 msgstr "Per week"
 

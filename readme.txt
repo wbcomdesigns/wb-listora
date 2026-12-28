@@ -69,6 +69,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Deleting an account or erasing personal data removes reviews that still wait for approval. They stayed in the queue as blank reviews.
 * Fix      - Deleting an account also removes the reports that member filed on listings and reviews, with the text they typed.
 * Fix      - The Blocked Members list and the emails about a review, a reply or a message no longer show a member's login name; they use the name shown on reviews.
+* Fix      - All texts are translated in the ten languages the plugin ships.
 * Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
 * Fix      - Erasing personal data covers every review of a member with more than 100 reviews.
 * Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
@@ -95,6 +96,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Right-to-left sites load the right-to-left version of each block's styles, and the listing breadcrumb shows one separator.
 * Fix      - Right to left: back and forward arrows point the way the page reads, the Featured Listings arrows scroll the right way, and credit amounts and web addresses keep their own order.
 * Fix      - The pin on the OpenStreetMap map points at the exact spot; it was 6 pixels beside it.
+* Dev      - App: `auth.password` in the app-config says whether the site allows sign-in with a WordPress password.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =
