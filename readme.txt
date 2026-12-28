@@ -50,6 +50,7 @@ The mobile app shows your logo without extra setup.
 * New      - A property for rent can say what its price is for: per night, week, month or year.
 * Improve  - A hotel's price on a listing card says "per night".
 * Improve  - Each listing in the sample packs has services that suit it.
+* Fix      - The mobile app in a web browser can save and re-read on a site without BuddyNext; the site now allows its request headers across origins.
 * Fix      - Claim is offered only on listings with no owner: not on one a member listed themselves, on the website, in the app and through the API.
 * Fix      - The reason for a rejected listing shows in the owner's dashboard, on the listing and in the app, not only in the email, and an old reason is no longer repeated.
 * Fix      - Dark mode: buttons, active tabs and other filled parts are a deep shade of your brand color with white text; they were pale with dark text.
