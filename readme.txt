@@ -58,6 +58,8 @@ The mobile app shows your logo without extra setup.
 * Fix      - Copy Monday to all days and Copy Monday to weekdays work in the wp-admin listing editor, as on the Add Listing form.
 * Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.
 * Fix      - The listings API gives a new draft a real `updated_at` date.
+* Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.
+* Fix      - The Getting Started progress bar fills to the percentage beside it.
 
 = 2.3.0 - December 2026 =
 

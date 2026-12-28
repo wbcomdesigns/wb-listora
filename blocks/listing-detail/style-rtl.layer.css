@@ -1555,6 +1555,8 @@
 	border-radius: var(--listora-radius-xl);
 	overflow: hidden;
 	height: 300px;
+	/* Keep Leaflet's controls (z-index 1000) below the theme's sticky header. */
+	isolation: isolate;
 }
 
 .listora-detail__map-actions {

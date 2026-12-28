@@ -99,5 +99,17 @@ class BlockCssTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'style="height: 450px;"', $html );
 		$this->assertStringNotContainsString( 'position:fixed', $html );
 	}
-}
 
+	/** Left-to-right and right-to-left stylesheets, as served. */
+	public function test_the_listing_page_map_stays_below_a_sticky_header() {
+		foreach ( array( 'style', 'style-rtl', 'style.layer', 'style-rtl.layer' ) as $file ) {
+			$this->assertMatchesRegularExpression( '/^\s*\.listora-detail__map-embed \{[^}]*isolation: isolate;/m', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "blocks/listing-detail/{$file}.css" ) );
+		}
+	}
+
+	public function test_the_setup_progress_bar_uses_its_percentage() {
+		foreach ( array( 'dashboard', 'dashboard-rtl' ) as $file ) {
+			$this->assertMatchesRegularExpression( '/__progress-fill \{[^}]*width: var\(--listora-progress, 0%\);/', (string) file_get_contents( WB_LISTORA_PLUGIN_DIR . "assets/css/admin/{$file}.css" ) );
+		}
+	}
+}
