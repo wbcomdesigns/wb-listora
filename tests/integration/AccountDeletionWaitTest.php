@@ -315,4 +315,35 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertSame( 200, $res->get_status(), wp_json_encode( $res->get_data() ) );
 		$this->assertSame( 'pending', $res->get_data()['status'] );
 	}
+
+	public function test_password_guesses_are_limited_before_the_check(): void {
+		wp_set_password( 'right-pass', $this->member );
+		wp_set_current_user( 0 );
+		wp_set_current_user( $this->member );
+		$req = new \WP_REST_Request( 'POST', '/listora/v1/account/delete' );
+		$req->set_param( 'confirm', 'DELETE' );
+		$req->set_param( 'password', 'wrong' );
+		for ( $i = 0; $i < 5; $i++ ) {
+			$this->assertSame( 403, rest_get_server()->dispatch( $req )->get_status() );
+		}
+		$req->set_param( 'password', 'right-pass' );
+		$this->assertSame( 429, rest_get_server()->dispatch( $req )->get_status(), 'The sixth try is refused, even with the right password.' );
+		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
+	}
+
+	public function test_a_request_confirmed_for_another_purpose_is_not_consent(): void {
+		$member     = get_userdata( $this->member );
+		$request_id = wp_create_user_request( $member->user_email, 'remove_personal_data', array(), 'confirmed' );
+		$this->assertIsInt( $request_id );
+
+		$state = Account_Deletion::request_account_deletion( $member );
+		$this->assertSame( 'pending', $state['status'], 'A fresh link is sent; the account is not paused.' );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( 'request-pending', get_post_status( $request_id ) );
+
+		// Confirming that fresh link is consent.
+		_wp_privacy_account_request_confirmed( $request_id );
+		do_action( 'user_request_action_confirmed', $request_id );
+		$this->assertSame( 'scheduled', Account_Deletion::deletion_status( $this->member )['status'] );
+	}
 }

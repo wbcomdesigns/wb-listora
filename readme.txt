@@ -63,6 +63,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
 * Security - The rule that stops suspended and paused members posting also covers API addresses typed in capitals.
+* Security - Deleting an account from the app allows five password tries per 15 minutes, and asks for a fresh email confirmation when an earlier request was confirmed for another reason.
 * Fix      - Moving the map pin keeps the street address you typed or saved. It fills the box only when that is empty.
 * Fix      - Copy Monday to all days and Copy Monday to weekdays work in the wp-admin listing editor, as on the Add Listing form.
 * Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.

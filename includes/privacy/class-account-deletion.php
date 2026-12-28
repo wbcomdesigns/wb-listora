@@ -101,19 +101,24 @@ class Account_Deletion {
 			// a request that names another member.
 			$request = wp_get_user_request( $request_id );
 			$data    = $request ? (array) $request->request_data : array();
-			if ( empty( $data[ self::APP_DELETE_FLAG ] ) || empty( $data[ self::REQUEST_USER_KEY ] ) ) {
-				$data[ self::APP_DELETE_FLAG ]  = true;
-				$data[ self::REQUEST_USER_KEY ] = (int) $user->ID;
-				wp_update_post(
-					array(
-						'ID'           => $request_id,
-						'post_content' => (string) wp_json_encode( $data ),
-					)
-				);
-			}
-			if ( 'request-confirmed' === get_post_status( $request_id ) ) {
+			$was_own = ! empty( $data[ self::APP_DELETE_FLAG ] ) && (int) ( $data[ self::REQUEST_USER_KEY ] ?? 0 ) === (int) $user->ID;
+			if ( $was_own && 'request-confirmed' === get_post_status( $request_id ) ) {
+				// The member already confirmed this very request by email.
 				self::start_wait( $request_id );
 				return self::deletion_status( (int) $user->ID );
+			}
+			$update = array( 'ID' => $request_id );
+			if ( ! $was_own ) {
+				$data[ self::APP_DELETE_FLAG ]  = true;
+				$data[ self::REQUEST_USER_KEY ] = (int) $user->ID;
+				$update['post_content']         = (string) wp_json_encode( $data );
+			}
+			if ( 'request-confirmed' === get_post_status( $request_id ) ) {
+				// Confirmed for another purpose (an owner-run erasure): not consent to this. Ask again.
+				$update['post_status'] = 'request-pending';
+			}
+			if ( count( $update ) > 1 ) {
+				wp_update_post( $update );
 			}
 		}
 

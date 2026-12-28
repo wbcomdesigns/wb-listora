@@ -393,6 +393,11 @@ class Account_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function request_deletion( $request ) {
+		// Counted before the password check, so the route can't be used to guess passwords.
+		$limited = $this->deletion_rate_check();
+		if ( is_wp_error( $limited ) ) {
+			return $limited;
+		}
 		$user = wp_get_current_user();
 		$pass = (string) $request->get_param( 'password' );
 		// An account made through a social login may have no password; the session is the proof then.
@@ -425,21 +430,29 @@ class Account_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function delete_account( $request ) {
+		$limited = $this->deletion_rate_check();
+		if ( is_wp_error( $limited ) ) {
+			return $limited;
+		}
 		return $this->file_deletion( $request );
 	}
 
 	/**
-	 * The shared body of both delete calls: rate limit, the owner's veto, then the request.
+	 * One attempt counter for every delete route (5 per 15 minutes per member).
+	 *
+	 * @return true|\WP_Error 429 when over the limit.
+	 */
+	private function deletion_rate_check() {
+		return \WBListora\Rate_Limiter::check( 'account_delete' );
+	}
+
+	/**
+	 * The shared body of both delete calls (each counted by deletion_rate_check() first): the owner's veto, then the request.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	private function file_deletion( $request ) {
-		$rate_check = \WBListora\Rate_Limiter::check( 'account_delete' );
-		if ( is_wp_error( $rate_check ) ) {
-			return $rate_check;
-		}
-
 		$user = wp_get_current_user();
 		if ( user_can( $user, 'manage_options' ) ) {
 			return new \WP_Error( 'listora_admin_delete', __( 'Administrators delete accounts in Users, not from the app.', 'wb-listora' ), array( 'status' => 403 ) );
