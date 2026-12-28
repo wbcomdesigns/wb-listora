@@ -375,7 +375,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_ability_input_texts` | filter | array $texts | `includes/core/class-abilities.php:517` | - |
 | `wb_listora_ability_mcp_public` | filter | bool $public, string $name | `includes/core/class-abilities.php:362` | - |
 | `wb_listora_account_deactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:140` | - |
-| `wb_listora_account_deleted` | action | int $user_id, string $email | `includes/privacy/class-account-deletion.php:1033` | - |
+| `wb_listora_account_deleted` | action | int $user_id, string $email | `includes/privacy/class-account-deletion.php` | - |
 | `wb_listora_account_delete_paused` | action | int $user_id, int $after | `includes/privacy/class-account-deletion.php` | - |
 | `wb_listora_account_delete_cancelled` | action | int $user_id | `includes/privacy/class-account-deletion.php` | - |
 | `wb_listora_account_deletion_eraser_ids` | filter | string[] $ids, string $email (only non-`wb-listora*` ids run since 2.3.1) | `includes/privacy/class-account-deletion.php:982` | - |

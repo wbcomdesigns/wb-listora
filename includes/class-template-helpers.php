@@ -2774,6 +2774,19 @@ if ( ! function_exists( 'wb_listora_max_hours_slots' ) ) {
 	}
 }
 
+/**
+ * Members paused for account deletion whose content the viewer must not see: all of them but the viewer; none for a
+ * site admin. For extensions that list member content (Pro's need responses).
+ *
+ * @since 2.3.1
+ *
+ * @param int $viewer Viewer. Defaults to the current user.
+ * @return int[]
+ */
+function wb_listora_paused_member_ids( $viewer = 0 ) {
+	return \WBListora\Privacy\Account_Deletion::hidden_author_ids( (int) ( $viewer ? $viewer : get_current_user_id() ) );
+}
+
 if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 
 	/**

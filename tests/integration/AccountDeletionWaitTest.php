@@ -149,18 +149,50 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		return $steps;
 	}
 
+	/** Run the job until the pause has hidden everything; returns the runs. */
+	private function drain_hiding( int $uid ): int {
+		$runs = 0;
+		while ( empty( ( (array) get_option( 'wb_listora_erase_' . $uid ) )['hidden'] ) && $runs < 100 ) {
+			$this->assertLessThanOrEqual( 1, $this->pending_jobs( $uid ) );
+			Account_Deletion::run_erase_job( $uid, get_current_blog_id() );
+			++$runs;
+		}
+		return $runs;
+	}
+
 	private function end_wait( int $uid ): void {
 		update_user_option( $uid, Account_Deletion::PAUSE_OPTION, time() - 1 );
 	}
 
 	public function test_confirming_pauses_and_deletes_nothing_before_the_wait(): void {
 		$this->seed( $this->member );
+		$waiting = self::factory()->post->create(
+			array(
+				'post_type'   => 'listora_listing',
+				'post_status' => 'pending',
+				'post_author' => $this->member,
+			)
+		);
+		$expired = self::factory()->post->create(
+			array(
+				'post_type'   => 'listora_listing',
+				'post_status' => 'listora_expired',
+				'post_author' => $this->member,
+			)
+		);
 		$this->confirm( $this->member );
 
 		$this->assertSame( 'scheduled', Account_Deletion::deletion_status( $this->member )['status'] );
 		$this->assertTrue( Member_Suspension::is_write_blocked( $this->member ), 'A paused member must not post.' );
 		$this->assertSame( 'listora_account_paused', Member_Suspension::block_details( $this->member )['code'] );
 		$this->assertSame( 1, $this->pending_jobs( $this->member ) );
+		// The email link's request only pauses and queues: the listings are hidden by the job, a page at a time.
+		$this->assertSame( 12, count( get_posts( array( 'post_type' => 'listora_listing', 'author' => $this->member, 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => -1 ) ) ) );
+		add_filter( 'wb_listora_account_delete_batch', static fn() => 5 );
+		$runs = $this->drain_hiding( $this->member );
+		$this->assertGreaterThan( 2, $runs, 'Hidden in pages.' );
+		$this->assertSame( 'listora_deactivated', get_post_status( $waiting ), 'A listing waiting for approval leaves the moderation queue.' );
+		$this->assertSame( 'listora_deactivated', get_post_status( $expired ), 'An expired listing (still reachable by URL) goes offline too.' );
 
 		// Hidden: the member's review leaves other people's view and the listing's rating; their listings leave the directory.
 		wp_set_current_user( $this->owner );
@@ -177,7 +209,16 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 
 	public function test_cancel_restores_everything(): void {
 		$this->seed( $this->member );
+		$waiting = self::factory()->post->create(
+			array(
+				'post_type'   => 'listora_listing',
+				'post_status' => 'pending',
+				'post_author' => $this->member,
+			)
+		);
 		$this->confirm( $this->member );
+		$this->drain_hiding( $this->member );
+		$this->assertSame( array( $this->member ), Account_Deletion::paused_members( 0, 20 )['ids'], "The owner's Account deletions list shows the member." );
 		$this->assertTrue( Account_Deletion::cancel_account_deletion( $this->member ) );
 
 		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
@@ -185,6 +226,8 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertSame( 0, $this->pending_jobs( $this->member ) );
 		$this->assertSame( 12, count( get_posts( array( 'post_type' => 'listora_listing', 'author' => $this->member, 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => -1 ) ) ) );
 		$this->assertSame( 1, (int) \WBListora\Core\Listing_Data::rating_aggregate( $this->other_listing )['review_count'] );
+		$this->assertSame( 'pending', get_post_status( $waiting ), 'Back in the moderation queue.' );
+		$this->assertSame( array(), Account_Deletion::paused_members( 0, 20 )['ids'] );
 		$this->assertWPError( Account_Deletion::cancel_account_deletion( $this->member ), 'Nothing left to cancel.' );
 	}
 
@@ -264,15 +307,67 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 	}
 
 	public function test_a_request_for_an_old_email_is_never_adopted(): void {
-		$state = Account_Deletion::request_account_deletion( get_userdata( $this->member ) );
+		$old = Account_Deletion::request_account_deletion( get_userdata( $this->member ) )['request_id'];
 		wp_update_user(
 			array(
 				'ID'         => $this->member,
 				'user_email' => 'new-' . $this->member . '@example.test',
 			)
 		);
-		$this->assertNull( get_post( $state['request_id'] ), 'The pending request for the old address is dropped.' );
-		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
+		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'], 'Its link went to the old address.' );
+
+		// The old address's link still opens: it confirms nothing, and the request goes.
+		_wp_privacy_account_request_confirmed( $old );
+		do_action( 'user_request_action_confirmed', $old );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ) );
+		$this->assertNull( get_post( $old ) );
+
+		// Asking again files a new request at the current address.
+		$state = Account_Deletion::request_account_deletion( get_userdata( $this->member ) );
+		$this->assertSame( 'pending', $state['status'] );
+		$this->assertSame( 'new-' . $this->member . '@example.test', wp_get_user_request( $state['request_id'] )->email );
+	}
+
+	public function test_a_confirmed_request_at_an_old_email_is_replaced_on_the_next_ask(): void {
+		$old = Account_Deletion::request_account_deletion( get_userdata( $this->member ) )['request_id'];
+		_wp_privacy_account_request_confirmed( $old ); // Confirmed, but the wait never started (e.g. an admin was confirming).
+		wp_update_user(
+			array(
+				'ID'         => $this->member,
+				'user_email' => 'renamed-' . $this->member . '@example.test',
+			)
+		);
+		$state = Account_Deletion::request_account_deletion( get_userdata( $this->member ) );
+		$this->assertSame( 'pending', $state['status'] );
+		$this->assertNotSame( $old, $state['request_id'] );
+		$this->assertNull( get_post( $old ) );
+	}
+
+	public function test_the_members_own_request_is_found_among_many_lookalike_ids(): void {
+		$own = Account_Deletion::request_account_deletion( get_userdata( $this->member ) )['request_id'];
+		_wp_privacy_account_request_confirmed( $own );
+		// Newer requests for user ids that start with the member's id (12 -> 120..1211).
+		for ( $i = 0; $i < 12; $i++ ) {
+			wp_create_user_request(
+				"other{$i}@example.test",
+				'remove_personal_data',
+				array(
+					'wb_listora_delete_account' => true,
+					'wb_listora_user_id'        => (int) ( $this->member . $i ),
+				),
+				'pending'
+			);
+		}
+		// Found by the member's id alone (the email no longer matches): asking again replaces it, leaving no stray.
+		wp_update_user(
+			array(
+				'ID'         => $this->member,
+				'user_email' => 'moved-' . $this->member . '@example.test',
+			)
+		);
+		Account_Deletion::request_account_deletion( get_userdata( $this->member ) );
+		$this->assertNull( get_post( $own ) );
 	}
 
 	public function test_paused_member_rest_writes_are_refused_but_cancel_is_reachable(): void {
@@ -387,7 +482,7 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertSame( $admin, (int) get_post_field( 'post_author', $page ) );
 	}
 
-	public function test_a_step_that_keeps_failing_is_logged_on_its_scheduled_action(): void {
+	public function test_a_step_that_keeps_failing_fails_its_scheduled_action(): void {
 		$this->seed( $this->member );
 		wp_delete_user( $this->member, $this->owner );
 		$ids = as_get_scheduled_actions(
@@ -399,16 +494,120 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 			'ids'
 		);
 		$this->assertCount( 1, $ids );
-		$key           = 'wb_listora_erase_' . $this->member;
-		$state         = (array) get_option( $key );
+		$key            = 'wb_listora_erase_' . $this->member;
+		$state          = (array) get_option( $key );
 		$state['tries'] = 3;
 		update_option( $key, $state, false );
 
-		do_action( 'action_scheduler_before_execute', (int) $ids[0], 'WP CLI' );
-		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
-		do_action( 'action_scheduler_after_execute', (int) $ids[0], null, 'WP CLI' );
+		\ActionScheduler::runner()->process_action( (int) $ids[0], 'WP CLI' );
 
+		$this->assertSame( \ActionScheduler_Store::STATUS_FAILED, \ActionScheduler::store()->get_status( (int) $ids[0] ) );
 		$logs = array_map( static fn( $log ) => $log->get_message(), \ActionScheduler_Logger::instance()->get_logs( (int) $ids[0] ) );
 		$this->assertNotEmpty( preg_grep( '/failed 3 times/', $logs ), 'Shown in Tools > Scheduled Actions without WP_DEBUG: ' . wp_json_encode( $logs ) );
+		$this->assertNotFalse( get_option( $key ), 'The state stays for the owner to finish.' );
+	}
+
+	public function test_a_job_that_never_runs_dry_stops(): void {
+		$this->seed( $this->member );
+		wp_delete_user( $this->member, $this->owner );
+		$key           = 'wb_listora_erase_' . $this->member;
+		$state         = (array) get_option( $key );
+		$state['page'] = 100001;
+		update_option( $key, $state, false );
+		$this->expectException( \RuntimeException::class );
+		$this->expectExceptionMessage( 'still finding rows' );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+	}
+
+	public function test_a_refused_review_delete_is_not_counted_as_work(): void {
+		global $wpdb;
+		$this->seed( $this->member );
+		$refuse = static fn( $q ) => preg_match( '/^DELETE FROM `?\w*listora_reviews`?\s/i', ltrim( $q ) ) ? 'SELECT * FROM no_such_table_x' : $q;
+		add_filter( 'query', $refuse );
+		$suppress = $wpdb->suppress_errors( true );
+		$work     = \WBListora\Privacy\Privacy_Eraser::erase_user_page( $this->member, 10, true, false );
+		$wpdb->suppress_errors( $suppress );
+		remove_filter( 'query', $refuse );
+		$this->assertSame( 1801, $this->rows( 'reviews', $this->member ) );
+		$this->assertSame( 20, $work, 'Only the 10 saved listings and 10 claims count; the refused reviews are not work done.' );
+	}
+
+	public function test_an_account_wordpress_did_not_delete_stays_paused_with_its_job(): void {
+		$this->confirm( $this->member );
+		$this->end_wait( $this->member );
+		$boom = static function () {
+			throw new \RuntimeException( 'another plugin failed' );
+		};
+		add_action( 'delete_user', $boom, 5 );
+		try {
+			$this->drain( $this->member, 50 );
+			$this->fail( 'The other plugin should have thrown.' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 'another plugin failed', $e->getMessage() );
+		}
+		remove_action( 'delete_user', $boom, 5 );
+
+		$this->assertNotFalse( get_userdata( $this->member ) );
+		$this->assertTrue( Account_Deletion::is_paused( $this->member ), 'Still paused, not live with its content gone.' );
+		$this->assertNotFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The job is kept.' );
+		$this->assertSame( 1, $this->pending_jobs( $this->member ), 'Its retry is queued.' );
+
+		$this->drain( $this->member );
+		$this->assertFalse( get_userdata( $this->member ), 'The retry finishes it.' );
+	}
+
+	public function test_uploads_no_listing_holds_are_deleted_not_handed_to_the_admin(): void {
+		$loose = array();
+		foreach ( array( \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, \WBListora\Plugin::MEMBER_MEDIA_META ) as $marker ) {
+			$id = self::factory()->attachment->create(
+				array(
+					'post_author'    => $this->member,
+					'post_parent'    => 0,
+					'post_mime_type' => 'image/jpeg',
+				)
+			);
+			update_post_meta( $id, $marker, 1 );
+			$loose[] = $id;
+		}
+		$other = self::factory()->attachment->create(
+			array(
+				'post_author' => $this->member,
+				'post_parent' => 0,
+			)
+		);
+		$this->confirm( $this->member );
+		$this->end_wait( $this->member );
+		$this->drain( $this->member );
+
+		$this->assertFalse( get_userdata( $this->member ) );
+		foreach ( $loose as $id ) {
+			$this->assertNull( get_post( $id ), 'An upload no listing holds is deleted.' );
+		}
+		$this->assertNotNull( get_post( $other ), 'A file not uploaded through Listora goes to the admin with the rest of the site content.' );
+	}
+
+	public function test_messages_sent_while_signed_out_lose_the_members_details(): void {
+		global $wpdb;
+		$wpdb->insert(
+			$this->table( 'leads' ),
+			array(
+				'listing_id' => $this->other_listing,
+				'owner_id'   => $this->owner,
+				'sender_id'  => 0,
+				'name'       => 'Pat',
+				'email'      => get_userdata( $this->member )->user_email,
+				'phone'      => '555',
+				'message'    => 'hi',
+				'created_at' => gmdate( 'Y-m-d H:i:s' ),
+			)
+		);
+		$lead = (int) $wpdb->insert_id;
+
+		wp_delete_user( $this->member, $this->owner );
+		$this->assertSame( 1, $this->pending_jobs( $this->member ), 'A guest message alone is data to clear.' );
+		$this->drain( $this->member );
+
+		$row = \WBListora\Core\Leads::get( $lead );
+		$this->assertSame( array( '', '' ), array( $row['email'], $row['phone'] ) );
 	}
 }

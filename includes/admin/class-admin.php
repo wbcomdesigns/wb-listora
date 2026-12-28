@@ -296,6 +296,7 @@ class Admin {
 				'listora-reviews',
 				'listora-claims',
 				'listora-email-log',
+				'listora-account-deletions',
 				'listora-leads',
 				'listora-webhooks',
 				'listora-listing-types',
@@ -504,6 +505,16 @@ class Admin {
 			'manage_listora_settings',
 			'listora-email-log',
 			array( Email_Log_Page::class, 'render' )
+		);
+
+		// Account deletions: members paused before their own deletion, with Cancel.
+		add_submenu_page(
+			'listora',
+			__( 'Account deletions', 'wb-listora' ),
+			__( 'Account deletions', 'wb-listora' ),
+			'manage_listora_settings',
+			Account_Deletions_Page::SLUG,
+			array( Account_Deletions_Page::class, 'render' )
 		);
 
 		// Leads: every contact-form message, beside the listings they were about.

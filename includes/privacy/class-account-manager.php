@@ -162,17 +162,16 @@ class Account_Manager {
 	 * Take a member's listings out of the public directory, remembering where
 	 * each one came from.
 	 *
-	 * Only publicly-visible statuses are swept. A listing already in `draft` or
-	 * `pending` is not public, so hiding it would add zero privacy benefit while
-	 * adding status churn and a reactivation edge case. Note `listora_expired`
-	 * IS swept: it is registered with `public => true` and stays reachable by
-	 * direct URL, so leaving it alone would leave the member visible.
+	 * Deactivation sweeps public statuses (`listora_expired` too: it stays reachable by direct URL). The deletion
+	 * pause also sweeps `pending`, so a waiting listing can't be approved.
 	 *
 	 * @param int      $user_id    Owner.
 	 * @param string[] $post_types Post types to sweep. Default: listings.
+	 * @param int      $limit      Listings this call (a page of the delete job's pause); 0 = all.
+	 * @param string[] $statuses   Statuses to sweep instead of the deactivation filter's.
 	 * @return int Number of listings transitioned.
 	 */
-	public static function hide_listings( $user_id, array $post_types = array( 'listora_listing' ) ) {
+	public static function hide_listings( $user_id, array $post_types = array( 'listora_listing' ), int $limit = 0, array $statuses = array() ) {
 		/**
 		 * Filters which listing statuses account deactivation takes offline.
 		 *
@@ -181,15 +180,14 @@ class Account_Manager {
 		 * @param array<int, string> $statuses Publicly-visible statuses to sweep.
 		 * @param int                $user_id  Owner being deactivated.
 		 */
-		$statuses = (array) apply_filters(
+		$statuses = $statuses ? $statuses : (array) apply_filters(
 			'wb_listora_account_deactivate_listing_statuses',
 			array( 'publish', 'listora_expired' ),
 			$user_id
 		);
 
-		// ponytail: one wp_update_post() per listing, in the request that hides them; a member with thousands of listings
-		// would want this queued like the delete job.
-		$listing_ids = self::get_listing_ids( $user_id, $statuses, $post_types );
+		// ponytail: deactivation hides every listing in its own request; the deletion pause pages it in its job.
+		$listing_ids = self::get_listing_ids( $user_id, $statuses, $post_types, $limit );
 		$hidden      = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
@@ -210,8 +208,8 @@ class Account_Manager {
 				true
 			);
 
-			if ( is_wp_error( $result ) ) {
-				// Couldn't transition it — drop the marker so reactivation
+			if ( is_wp_error( $result ) || 'listora_deactivated' !== get_post_status( $listing_id ) ) {
+				// Couldn't transition it (an error, or the status map kept it): drop the marker so reactivation
 				// doesn't later "restore" a listing we never actually changed.
 				delete_post_meta( $listing_id, self::LISTING_PRIOR_STATUS_META );
 				continue;
@@ -282,9 +280,10 @@ class Account_Manager {
 	 * @param int                $user_id    Owner.
 	 * @param array<int, string> $statuses   Post statuses to match.
 	 * @param array<int, string> $post_types Post types to match.
+	 * @param int                $limit      Most ids; 0 = all.
 	 * @return array<int, int> Listing IDs.
 	 */
-	private static function get_listing_ids( $user_id, array $statuses, array $post_types = array( 'listora_listing' ) ) {
+	private static function get_listing_ids( $user_id, array $statuses, array $post_types = array( 'listora_listing' ), int $limit = 0 ) {
 		if ( empty( $statuses ) ) {
 			return array();
 		}
@@ -294,7 +293,7 @@ class Account_Manager {
 				'post_type'              => $post_types,
 				'author'                 => (int) $user_id,
 				'post_status'            => $statuses,
-				'posts_per_page'         => -1,
+				'posts_per_page'         => $limit > 0 ? $limit : -1,
 				'fields'                 => 'ids',
 				'no_found_rows'          => true,
 				'update_post_meta_cache' => false,
@@ -365,53 +364,101 @@ class Account_Manager {
 	 * @return array<string, int> Rows affected, keyed by table short-name.
 	 */
 	public static function run_erasure_map( $user_id, $path, int $limit = 0 ) {
-		global $wpdb;
-
-		$user_id = (int) $user_id;
 		$results = array();
-
-		if ( $user_id <= 0 ) {
-			return $results;
+		foreach ( self::map_plans( (int) $user_id, $path ) as $key => $plan ) {
+			$results[ $key ] = 'delete' === $plan['strategy']
+				? self::delete_rows( $plan['table'], $plan['column'], (int) $user_id, $limit )
+				: self::anonymize_rows( $plan['table'], $plan['column'], (int) $user_id, $plan['columns'], $limit );
 		}
-
-		foreach ( wb_listora_get_erasure_map() as $key => $entry ) {
-			$plan = isset( $entry[ $path ] ) && is_array( $entry[ $path ] ) ? $entry[ $path ] : array();
-
-			$handled_by = isset( $plan['handled_by'] ) ? (string) $plan['handled_by'] : 'none';
-			$strategy   = isset( $plan['strategy'] ) ? (string) $plan['strategy'] : 'retain';
-
-			// Everything else is somebody else's job: `privacy_eraser` entries
-			// are executed by the registered WP eraser callbacks, and
-			// `listing_lifecycle` entries reconcile through the listing's hooks.
-			if ( 'account_eraser' !== $handled_by ) {
-				continue;
-			}
-
-			$table_key = isset( $entry['table'] ) ? (string) $entry['table'] : (string) $key;
-			$table     = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . $table_key;
-
-			// The match column is the FIRST declared user column. Secondary
-			// columns (e.g. claims.reviewed_by) point at a different person and
-			// must never be used as a match — see privacy-helpers.php.
-			$columns     = isset( $entry['user_columns'] ) ? (array) $entry['user_columns'] : array( 'user_id' );
-			$user_column = isset( $columns[0] ) ? (string) $columns[0] : 'user_id';
-
-			// Identifiers come from plugin-controlled map data, never request
-			// input, but validate anyway: the map is filterable, so a bad
-			// third-party entry must not reach SQL.
-			if ( ! self::is_safe_identifier( $table_key ) || ! self::is_safe_identifier( $user_column ) ) {
-				continue;
-			}
-
-			if ( 'delete' === $strategy ) {
-				$results[ $key ] = self::delete_rows( $table, $user_column, $user_id, $limit );
-			} elseif ( 'anonymize' === $strategy ) {
-				$replacements    = isset( $plan['columns'] ) ? (array) $plan['columns'] : array();
-				$results[ $key ] = self::anonymize_rows( $table, $user_column, $user_id, $replacements, $limit );
-			}
-		}
-
 		return $results;
+	}
+
+	/**
+	 * Whether any `account_eraser` table of the account-deletion plan still holds a row to delete, or one not
+	 * anonymised yet, for this member. The same walk as run_erasure_map(), probing instead of writing.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $user_id Data subject.
+	 * @return bool
+	 */
+	public static function map_rows_remain( int $user_id ): bool {
+		global $wpdb;
+		foreach ( self::map_plans( $user_id, 'on_account_deletion' ) as $plan ) {
+			if ( ! self::table_exists( $plan['table'] ) ) {
+				continue;
+			}
+			$where = $wpdb->prepare( "{$plan['column']} = %d", $user_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- validated identifier.
+			if ( 'anonymize' === $plan['strategy'] ) {
+				$same = self::already_anonymised( $plan['columns'] );
+				if ( '' === $same ) {
+					continue;
+				}
+				$where .= " AND NOT ( {$same} )";
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- validated identifiers, prepared values.
+			if ( $wpdb->get_var( "SELECT 1 FROM {$plan['table']} WHERE {$where} LIMIT 1" ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * The map's `account_eraser` delete and anonymize plans for one path, with validated identifiers.
+	 *
+	 * Generic by design: it never names a table in its own code, which is what lets Pro declare Pro-owned tables
+	 * through the filter without Free ever referencing them.
+	 *
+	 * @param int    $user_id Data subject.
+	 * @param string $path    `on_account_deletion` or `on_privacy_erasure`.
+	 * @return array<string, array{table: string, column: string, strategy: string, columns: array<string, mixed>}>
+	 */
+	private static function map_plans( int $user_id, $path ): array {
+		global $wpdb;
+		$plans = array();
+		if ( $user_id <= 0 ) {
+			return $plans;
+		}
+		foreach ( wb_listora_get_erasure_map() as $key => $entry ) {
+			$plan     = isset( $entry[ $path ] ) && is_array( $entry[ $path ] ) ? $entry[ $path ] : array();
+			$strategy = (string) ( $plan['strategy'] ?? 'retain' );
+			// `privacy_eraser` entries run in the registered WP erasers, `listing_lifecycle` ones through the listing's hooks.
+			if ( 'account_eraser' !== ( $plan['handled_by'] ?? 'none' ) || ! in_array( $strategy, array( 'delete', 'anonymize' ), true ) ) {
+				continue;
+			}
+			$table_key = (string) ( $entry['table'] ?? $key );
+			// The match column is the FIRST declared user column; secondary ones (claims.reviewed_by) are someone else.
+			$column = (string) ( ( (array) ( $entry['user_columns'] ?? array( 'user_id' ) ) )[0] ?? 'user_id' );
+			// The map is filterable, so a bad third-party entry must not reach SQL.
+			if ( ! self::is_safe_identifier( $table_key ) || ! self::is_safe_identifier( $column ) ) {
+				continue;
+			}
+			$plans[ (string) $key ] = array(
+				'table'    => $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . $table_key,
+				'column'   => $column,
+				'strategy' => $strategy,
+				'columns'  => (array) ( $plan['columns'] ?? array() ),
+			);
+		}
+		return $plans;
+	}
+
+	/**
+	 * SQL that is true for a row already holding every replacement value; '' when there is none to check.
+	 *
+	 * @param array<string, mixed> $replacements column => replacement value.
+	 * @return string
+	 */
+	private static function already_anonymised( array $replacements ): string {
+		global $wpdb;
+		$same = array();
+		foreach ( $replacements as $column => $value ) {
+			if ( self::is_safe_identifier( $column ) ) {
+				$same[] = $wpdb->prepare( "{$column} <=> " . ( is_int( $value ) ? '%d' : '%s' ), $value ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- validated identifier.
+			}
+		}
+		return implode( ' AND ', $same );
 	}
 
 	/**
@@ -549,18 +596,11 @@ class Account_Manager {
 
 		$sets   = array();
 		$values = array();
-		$same   = array();
-		$check  = array();
-
 		foreach ( $replacements as $column => $value ) {
-			if ( ! self::is_safe_identifier( $column ) ) {
-				continue;
+			if ( self::is_safe_identifier( $column ) ) {
+				$sets[]   = "{$column} = " . ( is_int( $value ) ? '%d' : '%s' );
+				$values[] = $value;
 			}
-			$holder   = is_int( $value ) ? '%d' : '%s';
-			$sets[]   = "{$column} = {$holder}";
-			$same[]   = "{$column} <=> {$holder}";
-			$values[] = $value;
-			$check[]  = $value;
 		}
 
 		if ( empty( $sets ) ) {
@@ -571,8 +611,8 @@ class Account_Manager {
 		$where    = "{$user_column} = %d";
 		if ( $limit > 0 ) {
 			// One page: only rows still carrying personal data, so the next page moves on.
-			$where .= ' AND NOT ( ' . implode( ' AND ', $same ) . ' ) LIMIT %d';
-			$values = array_merge( $values, $check, array( $limit ) );
+			$where   .= ' AND NOT ( ' . self::already_anonymised( $replacements ) . ' ) LIMIT %d';
+			$values[] = $limit;
 		}
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
@@ -597,7 +637,7 @@ class Account_Manager {
 	 * @param string $table Fully-qualified table name.
 	 * @return bool
 	 */
-	private static function table_exists( $table ) {
+	public static function table_exists( $table ) {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table existence probe has no WP API

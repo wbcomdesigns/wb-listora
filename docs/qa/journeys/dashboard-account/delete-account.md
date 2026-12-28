@@ -81,19 +81,23 @@ The failure mode is silent: a job that reports done while rows remain looks the 
 
 ### 4. Confirm from the email
 - **Action**: open the confirmation link (or `wp eval '_wp_privacy_account_request_confirmed(ID); do_action("user_request_action_confirmed", ID);'`)
-- **Expect**: `GET $B/account/delete` says `scheduled` with `delete_after`; exactly ONE pending `wb_listora_erase_user` action for `[UID, blog]` in group `wb-listora` (`wp action-scheduler action list --hook=wb_listora_erase_user --status=pending`).
+- **Expect**: `GET $B/account/delete` says `scheduled` with `delete_after`; exactly ONE pending `wb_listora_erase_user` action for `[UID, blog]` in group `wb-listora` (`wp action-scheduler action list --hook=wb_listora_erase_user --status=pending`). The link's request only pauses and queues: run `wp action-scheduler run --hooks=wb_listora_erase_user` once or twice to hide the listings (a page per run), after which the one pending action is at `delete_after`.
+
+### 4b. Old address
+- **Action**: on a second throwaway, ask (step 3), change their email, then open the first link.
+- **Expect**: nothing is paused, the request post is deleted, `GET $B/account/delete` says `none`; asking again emails the new address.
 
 ### 5. Paused means paused
 - **Action**: as the member, `POST $B/favorites listing_id=OTHER` and `POST $B/LISTORA/v1/favorites` (upper case)
-- **Expect**: both `403` `listora_account_paused`. As another member or a guest: the member's review is missing from `GET $B/listings/OTHER/reviews`, OTHER's `review_count` dropped by one, MINE is not in search. An admin still sees the review.
+- **Expect**: both `403` `listora_account_paused`. As another member or a guest: the member's review is missing from `GET $B/listings/OTHER/reviews`, OTHER's `review_count` dropped by one, MINE is not in search; a listing of theirs waiting for approval is `listora_deactivated` (not in Moderation); their Pro quotes are missing from the need owner's list. An admin still sees the review. The member's dashboard shows "Your account is paused and will be deleted on <date>" with Cancel deletion; Listora > Tools > Account deletions lists them with the same date.
 
-### 6. Cancel restores
-- **Action**: `POST $B/account/delete/cancel`
-- **Expect**: `200`, `status: none`; MINE is published again, the review and its rating are back, no pending action, writes work. Repeat steps 3-4.
+### 6. Cancel restores (any of the three doors)
+- **Action**: `POST $B/account/delete/cancel`, or Cancel deletion on the dashboard notice, or Cancel deletion on Listora > Tools > Account deletions
+- **Expect**: `200`, `status: none`; MINE is published again (the waiting listing is `pending` again), the review and its rating are back, no pending action, writes work. Repeat steps 3-4.
 
 ### 7. After the wait, in steps
 - **Action**: wait past `delete_after` (60 s with the dev filter), then `wp action-scheduler run --hooks=wb_listora_erase_user` several times
-- **Expect**: never more than one pending action for the member; then zero rows for the member in reviews, favorites, claims, review_votes (theirs), leads (`sender_id`), need_responses; MINE is gone with its media; reports they filed are gone; OTHER's rating no longer counts their stars; the user is gone (`wp user get UID` fails); the request is `request-completed`.
+- **Expect**: never more than one pending action for the member; then zero rows for the member in reviews, favorites, claims, review_votes (theirs), leads (`sender_id`), need_responses; MINE is gone with its media; a photo they uploaded that no listing holds (`_listora_listing_upload` / `_listora_member_media`, parent 0) is deleted, not handed to the admin; a lead they sent while signed out (sender_id 0, their email) has no name, email or phone; reports they filed are gone; OTHER's rating no longer counts their stars; the user is gone (`wp user get UID` fails); the request is `request-completed`.
 
 ### 7b. Staff content is handed over
 - **Setup**: make the throwaway member an editor with one WordPress post and one page before step 6.
@@ -105,6 +109,10 @@ The failure mode is silent: a job that reports done while rows remain looks the 
 ### 9. wp-admin deletion clears data in steps too
 - **Action**: seed a second throwaway member with the same fixtures, `wp user delete <id> --reassign=1`
 - **Expect**: one pending `wb_listora_erase_user` action (nothing run inside the delete), then after `wp action-scheduler run` no favorites, claims or leads remain; their approved review stays with `user_id = 0` (owner policy).
+
+### 9b. A failure keeps the pause
+- **Action**: as step 7 with a mu-plugin that throws on `delete_user` for the throwaway, run the job.
+- **Expect**: the action is marked failed or retried, the member is still paused (not live and empty), the job option `wb_listora_erase_<UID>` remains; remove the mu-plugin and the retry deletes the account.
 
 ### 10. No new PHP notices
 - **Expect**: `wp-content/debug.log` has no new lines from wb-listora.

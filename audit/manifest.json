@@ -1176,6 +1176,14 @@
       "note": "Companion plugin catalog (BuddyNext, Jetonomy, WB Gamification): detect status + one-click install. Since 1.2.1."
     },
     {
+      "title": "Account deletions",
+      "slug": "listora-account-deletions",
+      "parent": "listora",
+      "capability": "manage_listora_settings",
+      "source": "includes/admin/class-account-deletions-page.php",
+      "note": "Tools hub tab. Members paused for their own account deletion (per-site user option wb_listora_delete_after), paged via Admin_Table, with Cancel through admin-post wb_listora_cancel_account_deletion (Account_Deletion::handle_cancel_post, the same service as the app and the member dashboard notice)."
+    },
+    {
       "title": "Leads",
       "slug": "listora-leads",
       "parent": "listora",
