@@ -33,6 +33,9 @@ class Account_Deletion {
 	/** Request data key holding the member's user id: requests are matched by id, never by an email that can change. */
 	public const REQUEST_USER_KEY = 'wb_listora_user_id';
 
+	/** Request data key set when the member took over a request the site owner filed: its status before, for Cancel. */
+	private const ADOPTED_KEY = 'wb_listora_adopted_from';
+
 	/** Option prefix of one member's job state. */
 	private const JOB_PREFIX = 'wb_listora_erase_';
 
@@ -74,15 +77,22 @@ class Account_Deletion {
 		add_action( 'admin_post_wb_listora_cancel_account_deletion', array( __CLASS__, 'handle_cancel_post' ) );
 		add_filter( 'user_request_action_email_content', array( __CLASS__, 'request_email_note' ), 10, 2 );
 		add_filter( 'user_request_action_confirmed_message', array( __CLASS__, 'confirmed_message' ), 10, 2 );
+		// Tools > Erase Personal Data pressed during the wait: our erasers keep the member's data until their date.
+		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'hold_erasers_in_wait' ), PHP_INT_MAX );
+		add_action( 'profile_update', array( __CLASS__, 'drop_pending_on_email_change' ), 10, 2 );
 	}
 
 	/**
-	 * File (or reuse) the WordPress erasure request for a member deleting their own account, and email the link.
+	 * File (or reuse) the WordPress erasure request for a member deleting their own account. With $proven (the caller
+	 * checked the account password) the request is confirmed at once through core's own confirm action, which marks it
+	 * confirmed, tells the site owner and starts the wait (start_wait()). Without it, core emails the confirmation link
+	 * and opening it starts the wait.
 	 *
-	 * @param \WP_User $user The member; the caller has checked who they are.
+	 * @param \WP_User $user   The member; the caller has checked who they are.
+	 * @param bool     $proven The caller checked the account password.
 	 * @return array{status:string,request_id:int,delete_after:int,can_cancel:bool}|\WP_Error
 	 */
-	public static function request_account_deletion( \WP_User $user ) {
+	public static function request_account_deletion( \WP_User $user, bool $proven = false ) {
 		$request_id = self::open_request_id( $user );
 		$open       = $request_id ? wp_get_user_request( $request_id ) : null;
 		if ( $open && strtolower( (string) $open->email ) !== strtolower( (string) $user->user_email ) ) {
@@ -114,19 +124,34 @@ class Account_Deletion {
 				self::start_wait( $request_id );
 				return self::deletion_status( (int) $user->ID );
 			}
-			$update = array( 'ID' => $request_id );
+			if ( ! $was_own && ! $proven && $request && 'request-confirmed' === $request->status ) {
+				// Confirmed for another purpose (the site owner's erasure) proves nothing about this member, and core
+				// files no second open request for the address: only the password may take it over.
+				return new \WP_Error(
+					'listora_delete_request_open',
+					__( 'Use your password, or ask the site admin.', 'wb-listora' ),
+					array( 'status' => 409 )
+				);
+			}
 			if ( ! $was_own ) {
+				if ( $request && ! isset( $data[ self::ADOPTED_KEY ] ) ) {
+					// Cancel deletion gives the site owner's request back as it was (cancel_account_deletion()).
+					$data[ self::ADOPTED_KEY ] = (string) $request->status;
+				}
 				$data[ self::APP_DELETE_FLAG ]  = true;
 				$data[ self::REQUEST_USER_KEY ] = (int) $user->ID;
-				$update['post_content']         = (string) wp_json_encode( $data );
+				wp_update_post(
+					array(
+						'ID'           => $request_id,
+						'post_content' => (string) wp_json_encode( $data ),
+					)
+				);
 			}
-			if ( 'request-confirmed' === get_post_status( $request_id ) ) {
-				// Confirmed for another purpose (an owner-run erasure): not consent to this. Ask again.
-				$update['post_status'] = 'request-pending';
-			}
-			if ( count( $update ) > 1 ) {
-				wp_update_post( $update );
-			}
+		}
+
+		if ( $proven ) {
+			do_action( 'user_request_action_confirmed', $request_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's own confirm action.
+			return self::deletion_status( (int) $user->ID );
 		}
 
 		$sent = wp_send_user_request( $request_id );
@@ -134,6 +159,17 @@ class Account_Deletion {
 			return $sent;
 		}
 		return self::deletion_status( (int) $user->ID );
+	}
+
+	/**
+	 * Whether the member has a password to type. An account made through a social login may have none: it confirms
+	 * by the emailed link.
+	 *
+	 * @param \WP_User $user The member.
+	 * @return bool
+	 */
+	public static function has_usable_password( \WP_User $user ): bool {
+		return '' !== (string) $user->user_pass;
 	}
 
 	/**
@@ -151,7 +187,7 @@ class Account_Deletion {
 		$status     = 'none';
 		if ( $after ) {
 			$status = time() < $after ? 'scheduled' : 'deleting';
-		} elseif ( $request_id && 'request-pending' === get_post_status( $request_id ) && $user && strtolower( (string) get_post_field( 'post_title', $request_id ) ) === strtolower( (string) $user->user_email ) ) {
+		} elseif ( $request_id && 'request-pending' === get_post_status( $request_id ) && $user && strtolower( (string) ( wp_get_user_request( $request_id ) ?: null )?->email ) === strtolower( (string) $user->user_email ) ) {
 			// Its link went to the member's current address; one sent to an old address is replaced on the next request.
 			$status = 'pending';
 		}
@@ -184,8 +220,37 @@ class Account_Deletion {
 			delete_option( self::erase_key( $user_id ) );
 		}
 		self::unpause( $user_id );
-		if ( $state['request_id'] ) {
-			wp_delete_post( $state['request_id'], true );
+		$request = $state['request_id'] ? wp_get_user_request( $state['request_id'] ) : null;
+		if ( $request && isset( $request->request_data[ self::ADOPTED_KEY ] ) ) {
+			// The site owner filed it: give it back as it was, without the member's own deletion on it.
+			$data = (array) $request->request_data;
+			wp_update_post(
+				array(
+					'ID'           => (int) $request->ID,
+					'post_content' => (string) wp_json_encode( array_diff_key( $data, array_flip( array( self::APP_DELETE_FLAG, self::REQUEST_USER_KEY, self::ADOPTED_KEY ) ) ) ),
+					'post_status'  => (string) $data[ self::ADOPTED_KEY ],
+				)
+			);
+		} elseif ( $request ) {
+			wp_delete_post( (int) $request->ID, true );
+		}
+
+		// One email, whoever cancelled (app, dashboard, the site owner): if it was not them, someone else is in.
+		$user = get_userdata( $user_id );
+		if ( $user ) {
+			wp_mail(
+				(string) $user->user_email,
+				sprintf(
+					/* translators: %s: site name. */
+					__( '[%s] Your account deletion was cancelled', 'wb-listora' ),
+					wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES )
+				),
+				__( 'The deletion of your account was cancelled. Your account is back to normal and nothing was deleted.', 'wb-listora' ) . "\n\n" . sprintf(
+					/* translators: %s: the lost-password page. */
+					__( 'If this wasn\'t you, change your password: %s', 'wb-listora' ),
+					wp_lostpassword_url()
+				)
+			);
 		}
 
 		/**
@@ -260,7 +325,11 @@ class Account_Deletion {
 				wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ),
 				wb_listora_date_label( $after )
 			),
-			self::wait_notice( $after )
+			self::wait_notice( $after ) . "\n\n" . sprintf(
+				/* translators: %s: link to the member's dashboard profile. */
+				__( 'To keep your account, choose Cancel deletion on your dashboard: %s', 'wb-listora' ),
+				wb_listora_get_dashboard_url()
+			)
 		);
 
 		/**
@@ -272,6 +341,33 @@ class Account_Deletion {
 		 * @param int $after   UTC time the deleting starts.
 		 */
 		do_action( 'wb_listora_account_delete_paused', $user_id, $after );
+	}
+
+	/**
+	 * What the app and the dashboard show for the member's deletion: status, date, Cancel, and the words.
+	 *
+	 * @param int $user_id Member.
+	 * @return array<string,mixed>
+	 */
+	public static function payload( int $user_id ): array {
+		$state = self::deletion_status( $user_id );
+		$after = (int) $state['delete_after'];
+		$words = array(
+			'none'      => '',
+			'pending'   => __( 'We sent a confirmation link to your email. Nothing is deleted until you open it.', 'wb-listora' ) . ' ' . self::wait_notice( 0 ),
+			'scheduled' => self::wait_notice( $after ),
+			'deleting'  => __( 'Your account and everything you posted are being deleted. This can no longer be cancelled.', 'wb-listora' ),
+		);
+		return array(
+			'status'             => $state['status'],
+			'requested'          => 'none' !== $state['status'],
+			'deleted'            => false,
+			'request_id'         => (int) $state['request_id'],
+			'delete_after'       => $after ? gmdate( 'Y-m-d\TH:i:s\Z', $after ) : null,
+			'delete_after_label' => $after ? wb_listora_date_label( $after ) : '',
+			'can_cancel'         => (bool) $state['can_cancel'],
+			'message'            => $words[ $state['status'] ] ?? '',
+		);
 	}
 
 	/**
@@ -328,7 +424,7 @@ class Account_Deletion {
 	 * @return string
 	 */
 	public static function paused_message(): string {
-		return __( 'Your account is waiting to be deleted, so it can\'t post or change anything. Choose Cancel deletion under Manage account in the app to use it again.', 'wb-listora' );
+		return __( 'Your account is waiting to be deleted, so it can\'t post or change anything. Choose Cancel deletion under Manage account in the app, or on your dashboard, to use it again.', 'wb-listora' );
 	}
 
 	/**
@@ -421,12 +517,12 @@ class Account_Deletion {
 		if ( $after ) {
 			/* translators: 1: date, 2: what is deleted and what is kept. */
 			return sprintf( __( 'Your account will be deleted on %1$s, %2$s', 'wb-listora' ), wb_listora_date_label( $after ), $what )
-				. ' ' . __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Open the app and choose Cancel deletion under Manage account before that date.', 'wb-listora' );
+				. ' ' . __( 'Until then it is paused: you can\'t post, and others can\'t see your listings, reviews or profile. Changed your mind? Choose Cancel deletion in the app under Manage account, or on your dashboard, before that date.', 'wb-listora' );
 		}
 		$days = max( 1, (int) round( (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, 0 ) / DAY_IN_SECONDS ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- documented in start_wait().
 		/* translators: 1: number of days, 2: what is deleted and what is kept. */
 		return sprintf( _n( 'After you confirm, your account is paused and deleted %1$d day later, %2$s', 'After you confirm, your account is paused and deleted %1$d days later, %2$s', $days, 'wb-listora' ), $days, $what )
-			. ' ' . __( 'You can cancel any time before then under Manage account in the app.', 'wb-listora' );
+			. ' ' . __( 'You can cancel any time before then in the app under Manage account, or on your dashboard.', 'wb-listora' );
 	}
 
 	/**
@@ -469,6 +565,78 @@ class Account_Deletion {
 	}
 
 	/**
+	 * When a member's email changes, drop their unconfirmed "Delete my account" requests: the confirmation link went
+	 * to the old address. A confirmed one stays (the wait has started; it is matched by user id).
+	 *
+	 * @param int   $user_id  The member.
+	 * @param mixed $old_data The user before the change (a WP_User from core; checked).
+	 * @return void
+	 */
+	public static function drop_pending_on_email_change( $user_id, $old_data ): void {
+		$user = get_userdata( (int) $user_id );
+		if ( ! $user || ! $old_data instanceof \WP_User || strtolower( (string) $old_data->user_email ) === strtolower( (string) $user->user_email ) ) {
+			return;
+		}
+		for ( $i = 0; $i < 10; $i++ ) {
+			$request_id = self::open_request_id( $user, true );
+			$request    = $request_id ? wp_get_user_request( $request_id ) : null;
+			if ( ! $request || 'request-pending' !== $request->status || strtolower( (string) $request->email ) === strtolower( (string) $user->user_email ) ) {
+				return;
+			}
+			wp_delete_post( $request_id, true );
+		}
+	}
+
+	/**
+	 * Wrap the plugin's own personal-data erasers: while a member waits out their own deletion, Tools > Erase Personal
+	 * Data (which would complete their request) keeps their data and says when it goes. The job deletes it then.
+	 *
+	 * @param mixed $erasers Registered erasers.
+	 * @return mixed
+	 */
+	public static function hold_erasers_in_wait( $erasers ) {
+		if ( ! is_array( $erasers ) ) {
+			return $erasers;
+		}
+		foreach ( $erasers as $id => $eraser ) {
+			if ( 0 !== strpos( (string) $id, 'wb-listora' ) || ! is_array( $eraser ) || ! isset( $eraser['callback'] ) || ! is_callable( $eraser['callback'] ) ) {
+				continue;
+			}
+			$run                        = $eraser['callback'];
+			$erasers[ $id ]['callback'] = static function ( $email, $page = 1 ) use ( $run ) {
+				return self::eraser_reply_in_wait( (string) $email ) ?? call_user_func( $run, $email, $page );
+			};
+		}
+		return $erasers;
+	}
+
+	/**
+	 * What an eraser answers for a member still in their wait; null when it should run.
+	 *
+	 * @param string $email The data subject.
+	 * @return array{items_removed:bool,items_retained:bool,messages:string[],done:bool}|null
+	 */
+	private static function eraser_reply_in_wait( string $email ): ?array {
+		$user  = '' !== $email ? get_user_by( 'email', $email ) : false;
+		$after = $user ? self::delete_after( (int) $user->ID ) : 0;
+		if ( $after <= time() ) {
+			return null;
+		}
+		return array(
+			'items_removed'  => false,
+			'items_retained' => true,
+			'messages'       => array(
+				sprintf(
+					/* translators: %s: date. */
+					__( 'Kept for now: this member asked to delete their account, and everything they posted is deleted on %s.', 'wb-listora' ),
+					wb_listora_date_label( $after )
+				),
+			),
+			'done'           => true,
+		);
+	}
+
+	/**
 	 * The member a confirmed "Delete my account" request is about, or null when it must not finish on its own (not
 	 * confirmed, filed by the site owner, no such member, or an administrator).
 	 *
@@ -477,9 +645,10 @@ class Account_Deletion {
 	 * @param bool $same_email  At confirmation: null unless the request's email is still the member's own.
 	 * @return \WP_User|null
 	 */
-	private static function member_to_delete( int $request_id, int $expect_user = 0, bool $same_email = false ): ?\WP_User {
-		$request = wp_get_user_request( $request_id );
-		if ( ! $request || 'remove_personal_data' !== $request->action_name || 'request-confirmed' !== $request->status || empty( $request->request_data[ self::APP_DELETE_FLAG ] ) ) {
+	private static function member_to_delete( int $request_id, int $expect_user = 0, bool $same_email = false, bool $or_completed = false ): ?\WP_User {
+		$request  = wp_get_user_request( $request_id );
+		$statuses = $or_completed ? array( 'request-confirmed', 'request-completed' ) : array( 'request-confirmed' );
+		if ( ! $request || 'remove_personal_data' !== $request->action_name || ! in_array( $request->status, $statuses, true ) || empty( $request->request_data[ self::APP_DELETE_FLAG ] ) ) {
 			return null;
 		}
 		$stored = (int) ( $request->request_data[ self::REQUEST_USER_KEY ] ?? 0 );
@@ -751,8 +920,9 @@ class Account_Deletion {
 				delete_option( $key ); // Cancelled.
 				return;
 			}
-			if ( ! self::member_to_delete( $request_id, $user_id ) ) {
-				// Withdrawn, completed elsewhere, or no longer this member's own request: nothing is deleted, and the
+			// Completed by Tools > Erase Personal Data during the wait is still their deletion: it goes on to the end.
+			if ( ! self::member_to_delete( $request_id, $user_id, false, true ) ) {
+				// Withdrawn, or no longer this member's own request: nothing is deleted, and the
 				// account must not stay paused with no job to end it.
 				delete_option( $key );
 				self::unpause( $user_id );

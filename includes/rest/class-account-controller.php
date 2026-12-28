@@ -47,11 +47,6 @@ class Account_Controller extends WP_REST_Controller {
 	protected $rest_base = 'me';
 
 	/**
-	 * The literal a caller must send to confirm irreversible deletion.
-	 */
-	const DELETE_CONFIRMATION = 'DELETE';
-
-	/**
 	 * Register the account routes.
 	 *
 	 * @return void
@@ -85,13 +80,6 @@ class Account_Controller extends WP_REST_Controller {
 			)
 		);
 
-		$confirm = array(
-			'required'          => true,
-			'type'              => 'string',
-			'description'       => __( 'Must be the literal string "DELETE" to confirm account deletion.', 'wb-listora' ),
-			'validate_callback' => array( $this, 'validate_delete_confirmation' ),
-		);
-
 		// GET where the member's own deletion stands; POST asks for it. `allow_paused`: a paused member still reaches these.
 		register_rest_route(
 			$this->namespace,
@@ -108,11 +96,16 @@ class Account_Controller extends WP_REST_Controller {
 					'callback'            => array( $this, 'request_deletion' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
 					'allow_paused'        => true,
+					// A `confirm` from app builds that asked to type DELETE is ignored.
 					'args'                => array(
-						'confirm'  => $confirm,
 						'password' => array(
 							'type'        => 'string',
-							'description' => __( 'The account password. Required when the account has one.', 'wb-listora' ),
+							'description' => __( 'The account password: the wait starts at once.', 'wb-listora' ),
+						),
+						'method'   => array(
+							'type'        => 'string',
+							'enum'        => array( 'password', 'email' ),
+							'description' => __( 'email: send the confirmation link instead, for a member without a password they know.', 'wb-listora' ),
 						),
 					),
 				),
@@ -132,8 +125,8 @@ class Account_Controller extends WP_REST_Controller {
 			)
 		);
 
-		// DELETE /me — the 2.3.0 app's delete call. Now files the same request (the email link is the consent), never
-		// an instant delete.
+		// DELETE /me — the 2.3.0 app's delete call. Now sends the confirmation link (the email path), never an instant
+		// delete.
 		register_rest_route(
 			$this->namespace,
 			'/' . $this->rest_base,
@@ -143,7 +136,6 @@ class Account_Controller extends WP_REST_Controller {
 					'callback'            => array( $this, 'delete_account' ),
 					'permission_callback' => array( $this, 'logged_in_permissions' ),
 					'allow_paused'        => true,
-					'args'                => array( 'confirm' => $confirm ),
 				),
 			)
 		);
@@ -309,31 +301,6 @@ class Account_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Validate the deletion confirmation literal.
-	 *
-	 * Rejected at the argument layer, so a request without it never reaches the
-	 * handler and cannot delete anything.
-	 *
-	 * @param mixed $value Submitted value.
-	 * @return bool|\WP_Error
-	 */
-	public function validate_delete_confirmation( $value ) {
-		if ( self::DELETE_CONFIRMATION !== $value ) {
-			return new \WP_Error(
-				'listora_confirmation_required',
-				sprintf(
-					/* translators: %s: the literal confirmation string the caller must send. */
-					__( 'Account deletion is permanent and cannot be undone. Send confirm="%s" to proceed.', 'wb-listora' ),
-					self::DELETE_CONFIRMATION
-				),
-				array( 'status' => 400 )
-			);
-		}
-
-		return true;
-	}
-
-	/**
 	 * POST /me/deactivate — reversible deactivation.
 	 *
 	 * @param WP_REST_Request $request Request.
@@ -381,30 +348,38 @@ class Account_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response
 	 */
 	public function get_deletion() {
-		$response = new WP_REST_Response( $this->deletion_payload( get_current_user_id() ), 200 );
+		$response = new WP_REST_Response( Account_Deletion::payload( get_current_user_id() ), 200 );
 		$response->header( 'Cache-Control', 'private, no-cache' );
 		return $response;
 	}
 
 	/**
-	 * POST /account/delete — check the password, then file the request and email the confirmation link.
+	 * POST /account/delete — the final confirm (Account Deletion Standard).
+	 *
+	 * `{ password }`: the account password starts the wait at once (`scheduled`); a wrong one is 403
+	 * `listora_bad_password`. `{ method: "email" }`: the site emails the confirmation link (`pending`), for a member
+	 * without a password they know. Each has its own per-member limit, counted before anything is checked (429).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function request_deletion( $request ) {
+		if ( 'email' === (string) $request->get_param( 'method' ) ) {
+			return $this->send_deletion_link( $request );
+		}
 		// Counted before the password check, so the route can't be used to guess passwords.
-		$limited = $this->deletion_rate_check();
+		$limited = \WBListora\Rate_Limiter::check( 'account_delete' );
 		if ( is_wp_error( $limited ) ) {
 			return $limited;
 		}
 		$user = wp_get_current_user();
-		$pass = (string) $request->get_param( 'password' );
-		// An account made through a social login may have no password; the session is the proof then.
-		if ( '' !== (string) $user->user_pass && ! wp_check_password( $pass, $user->user_pass, $user->ID ) ) {
-			return new \WP_Error( 'listora_wrong_password', __( 'That password is not right.', 'wb-listora' ), array( 'status' => 403 ) );
+		if ( ! Account_Deletion::has_usable_password( $user ) ) {
+			return new \WP_Error( 'listora_delete_no_password', __( 'Your account has no password you can enter here. Choose "I don\'t know my password" and we will email you a confirmation link.', 'wb-listora' ), array( 'status' => 403 ) );
 		}
-		return $this->file_deletion( $request );
+		if ( ! wp_check_password( (string) $request->get_param( 'password' ), $user->user_pass, $user->ID ) ) {
+			return new \WP_Error( 'listora_bad_password', __( 'That password is not right. If you don\'t know it, choose "I don\'t know my password".', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+		return $this->file_deletion( $request, true );
 	}
 
 	/**
@@ -418,41 +393,43 @@ class Account_Controller extends WP_REST_Controller {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		$payload            = $this->deletion_payload( $user_id );
+		$payload            = Account_Deletion::payload( $user_id );
 		$payload['message'] = __( 'Deletion cancelled. Your account is back to normal.', 'wb-listora' );
 		return new WP_REST_Response( $payload, 200 );
 	}
 
 	/**
-	 * DELETE /me — the 2.3.0 app's call: files the same request as POST /account/delete (no password field there).
+	 * DELETE /me — the 2.3.0 app's call, which sends no password: the email path.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
 	public function delete_account( $request ) {
-		$limited = $this->deletion_rate_check();
-		if ( is_wp_error( $limited ) ) {
-			return $limited;
-		}
-		return $this->file_deletion( $request );
+		return $this->send_deletion_link( $request );
 	}
 
 	/**
-	 * One attempt counter for every delete route (5 per 15 minutes per member).
-	 *
-	 * @return true|\WP_Error 429 when over the limit.
-	 */
-	private function deletion_rate_check() {
-		return \WBListora\Rate_Limiter::check( 'account_delete' );
-	}
-
-	/**
-	 * The shared body of both delete calls (each counted by deletion_rate_check() first): the owner's veto, then the request.
+	 * The email path: its own per-member limit, then the request and its confirmation link.
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return WP_REST_Response|\WP_Error
 	 */
-	private function file_deletion( $request ) {
+	private function send_deletion_link( $request ) {
+		$limited = \WBListora\Rate_Limiter::check( 'account_delete_link' );
+		if ( is_wp_error( $limited ) ) {
+			return $limited;
+		}
+		return $this->file_deletion( $request, false );
+	}
+
+	/**
+	 * The shared body of every delete call (each counted by its limit first): the owner's veto, then the request.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @param bool            $proven  The account password was checked: the wait starts now.
+	 * @return WP_REST_Response|\WP_Error
+	 */
+	private function file_deletion( $request, bool $proven ) {
 		$user = wp_get_current_user();
 		if ( user_can( $user, 'manage_options' ) ) {
 			return new \WP_Error( 'listora_admin_delete', __( 'Administrators delete accounts in Users, not from the app.', 'wb-listora' ), array( 'status' => 403 ) );
@@ -478,37 +455,10 @@ class Account_Controller extends WP_REST_Controller {
 			return $allowed;
 		}
 
-		$result = Account_Deletion::request_account_deletion( $user );
+		$result = Account_Deletion::request_account_deletion( $user, $proven );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		return new WP_REST_Response( $this->deletion_payload( (int) $user->ID ), 200 );
-	}
-
-	/**
-	 * What the app shows for the member's deletion: status, date, Cancel, and the words.
-	 *
-	 * @param int $user_id Member.
-	 * @return array<string,mixed>
-	 */
-	private function deletion_payload( int $user_id ): array {
-		$state = Account_Deletion::deletion_status( $user_id );
-		$after = (int) $state['delete_after'];
-		$words = array(
-			'none'      => '',
-			'pending'   => __( 'We sent a confirmation link to your email. Nothing is deleted until you open it.', 'wb-listora' ) . ' ' . Account_Deletion::wait_notice( 0 ),
-			'scheduled' => Account_Deletion::wait_notice( $after ),
-			'deleting'  => __( 'Your account and everything you posted are being deleted. This can no longer be cancelled.', 'wb-listora' ),
-		);
-		return array(
-			'status'             => $state['status'],
-			'requested'          => 'none' !== $state['status'],
-			'deleted'            => false,
-			'request_id'         => (int) $state['request_id'],
-			'delete_after'       => $after ? gmdate( 'Y-m-d\TH:i:s\Z', $after ) : null,
-			'delete_after_label' => $after ? wb_listora_date_label( $after ) : '',
-			'can_cancel'         => (bool) $state['can_cancel'],
-			'message'            => $words[ $state['status'] ] ?? '',
-		);
+		return new WP_REST_Response( Account_Deletion::payload( (int) $user->ID ), 200 );
 	}
 }

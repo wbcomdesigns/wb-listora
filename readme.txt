@@ -57,6 +57,8 @@ The mobile app shows your logo without extra setup.
 * New      - A property for rent can say what its price is for: per night, week, month or year.
 * Improve  - A hotel's price on a listing card says "per night".
 * Improve  - Each listing in the sample packs has services that suit it.
+* Fix      - Delete my account asks for the account password and pauses the account at once, on the dashboard and in the app; I don't know my password emails a confirmation link instead. Password tries and links are limited per member, the wait email links to Cancel deletion, cancelling emails the member, and an erasure request the site owner filed comes back as it was.
+* Fix      - Tools > Erase Personal Data on a member waiting out their own deletion keeps their data and names the date, and the deletion still finishes then. Changing the account email drops a deletion link that was not opened yet.
 * Fix      - The mobile app in a web browser can save and re-read on a site without BuddyNext; the site now allows its request headers across origins.
 * Fix      - Claim is offered only on listings with no owner: not on one a member listed themselves, on the website, in the app and through the API.
 * Fix      - The reason for a rejected listing shows in the owner's dashboard, on the listing and in the app, not only in the email, and an old reason is no longer repeated.

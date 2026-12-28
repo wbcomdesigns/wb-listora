@@ -327,6 +327,58 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 			</button>
 		</div>
 	</form>
+
+	<?php
+	// "Delete my account" (Account Deletion Standard): the warning, then the account password or an
+	// emailed link. Once requested, the date and Cancel deletion. Administrators delete accounts in Users.
+	if ( ! user_can( $user, 'manage_options' ) ) :
+		$listora_deletion = \WBListora\Privacy\Account_Deletion::payload( (int) $user_id );
+		$listora_has_pw   = \WBListora\Privacy\Account_Deletion::has_usable_password( $user );
+		?>
+	<section class="listora-dashboard__section listora-dashboard__delete" aria-labelledby="listora-delete-title">
+		<h3 class="listora-dashboard__section-title" id="listora-delete-title"><?php esc_html_e( 'Delete account', 'wb-listora' ); ?></h3>
+		<?php if ( 'none' !== $listora_deletion['status'] ) : ?>
+			<p class="listora-dashboard__section-desc" role="status"><?php echo esc_html( $listora_deletion['message'] ); ?></p>
+			<?php if ( 'pending' === $listora_deletion['status'] ) : // Once paused, the dashboard header carries the date and Cancel. ?>
+				<?php if ( $listora_has_pw ) : // Waiting for the link: the password starts the wait now instead. ?>
+			<form class="listora-dashboard__delete-form" novalidate data-wp-on--submit="actions.confirmAccountDeletion">
+				<div class="listora-submission__field">
+					<label class="listora-submission__label" for="listora-delete-password"><?php esc_html_e( 'Or enter your password to confirm now', 'wb-listora' ); ?></label>
+					<input class="listora-input" type="password" id="listora-delete-password" name="password" autocomplete="current-password" required>
+				</div>
+				<p class="listora-dashboard__delete-error" role="alert" hidden></p>
+				<div class="listora-dashboard__delete-actions">
+					<button type="submit" class="listora-btn listora-btn--danger"><?php esc_html_e( 'Permanently delete my account', 'wb-listora' ); ?></button>
+					<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( \WBListora\Privacy\Account_Deletion::cancel_url( (int) $user_id ) ); ?>"><?php esc_html_e( 'Cancel deletion', 'wb-listora' ); ?></a>
+				</div>
+			</form>
+				<?php else : ?>
+			<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( \WBListora\Privacy\Account_Deletion::cancel_url( (int) $user_id ) ); ?>"><?php esc_html_e( 'Cancel deletion', 'wb-listora' ); ?></a>
+				<?php endif; ?>
+			<?php endif; ?>
+		<?php else : ?>
+			<p class="listora-dashboard__section-desc"><?php echo esc_html( \WBListora\Privacy\Account_Deletion::wait_notice( 0 ) ); ?></p>
+			<button type="button" class="listora-btn listora-btn--danger" aria-expanded="false" aria-controls="listora-delete-form" data-wp-on--click="actions.openAccountDeletion"><?php esc_html_e( 'Delete my account', 'wb-listora' ); ?></button>
+			<form class="listora-dashboard__delete-form" id="listora-delete-form" hidden novalidate data-wp-on--submit="actions.confirmAccountDeletion">
+				<?php if ( $listora_has_pw ) : ?>
+				<div class="listora-submission__field">
+					<label class="listora-submission__label" for="listora-delete-password"><?php esc_html_e( 'Enter your password to confirm', 'wb-listora' ); ?></label>
+					<input class="listora-input" type="password" id="listora-delete-password" name="password" autocomplete="current-password" required>
+				</div>
+				<?php else : ?>
+				<p class="listora-dashboard__section-desc"><?php esc_html_e( 'Your account has no password you can enter here. We will email you a confirmation link instead.', 'wb-listora' ); ?></p>
+				<?php endif; ?>
+				<p class="listora-dashboard__delete-error" role="alert" hidden></p>
+				<div class="listora-dashboard__delete-actions">
+					<?php if ( $listora_has_pw ) : ?>
+					<button type="submit" class="listora-btn listora-btn--danger"><?php esc_html_e( 'Permanently delete my account', 'wb-listora' ); ?></button>
+					<?php endif; ?>
+					<button type="button" class="listora-btn <?php echo $listora_has_pw ? 'listora-btn--ghost' : 'listora-btn--danger'; ?>" data-wp-on--click="actions.sendAccountDeletionLink"><?php $listora_has_pw ? esc_html_e( 'I don\'t know my password', 'wb-listora' ) : esc_html_e( 'Email me a confirmation link', 'wb-listora' ); ?></button>
+				</div>
+			</form>
+		<?php endif; ?>
+	</section>
+	<?php endif; ?>
 </div>
 <?php
 do_action( 'wb_listora_after_dashboard_profile', $view_data );

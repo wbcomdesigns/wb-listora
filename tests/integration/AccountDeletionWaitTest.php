@@ -394,52 +394,222 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertSame( 'none', $cancel->get_data()['status'] );
 	}
 
-	public function test_the_request_needs_the_password(): void {
-		wp_set_current_user( $this->member );
-		$req = new \WP_REST_Request( 'POST', '/listora/v1/account/delete' );
-		$req->set_param( 'confirm', 'DELETE' );
-		$req->set_param( 'password', 'wrong' );
-		$this->assertSame( 403, rest_get_server()->dispatch( $req )->get_status() );
-		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
-
-		wp_set_password( 'right-pass', $this->member );
+	/** POST /account/delete as the member. */
+	private function post_delete( array $body ): \WP_REST_Response {
 		wp_set_current_user( 0 );
 		wp_set_current_user( $this->member );
-		$req->set_param( 'password', 'right-pass' );
-		$res = rest_get_server()->dispatch( $req );
+		$req = new \WP_REST_Request( 'POST', '/listora/v1/account/delete' );
+		foreach ( $body as $key => $value ) {
+			$req->set_param( $key, $value );
+		}
+		return rest_get_server()->dispatch( $req );
+	}
+
+	public function test_the_right_password_starts_the_wait_at_once(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$mails = array();
+		add_filter(
+			'pre_wp_mail',
+			static function ( $short, $atts ) use ( &$mails ) {
+				$mails[] = $atts;
+				return true;
+			},
+			5,
+			2
+		);
+		$member = get_userdata( $this->member );
+
+		$res = $this->post_delete( array( 'password' => 'right-pass', 'confirm' => 'anything' ) );
+
+		$this->assertSame( 200, $res->get_status(), wp_json_encode( $res->get_data() ) );
+		$this->assertSame( 'scheduled', $res->get_data()['status'] );
+		$this->assertTrue( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( 'request-confirmed', get_post_status( (int) $res->get_data()['request_id'] ) );
+		$to_member = array_values( array_filter( $mails, static fn( $m ) => in_array( $member->user_email, (array) $m['to'], true ) ) );
+		$this->assertCount( 1, $to_member, 'One email: the wait notice.' );
+		$this->assertStringContainsString( wb_listora_get_dashboard_url(), (string) $to_member[0]['message'], 'It holds the Cancel link.' );
+	}
+
+	public function test_a_wrong_password_changes_nothing(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$res = $this->post_delete( array( 'password' => 'wrong' ) );
+		$this->assertSame( 403, $res->get_status() );
+		$this->assertSame( 'listora_bad_password', $res->get_data()['code'] );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
+	}
+
+	public function test_the_email_link_files_a_pending_request_and_opening_it_starts_the_wait(): void {
+		$res = $this->post_delete( array( 'method' => 'email' ) );
 		$this->assertSame( 200, $res->get_status(), wp_json_encode( $res->get_data() ) );
 		$this->assertSame( 'pending', $res->get_data()['status'] );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+
+		$request_id = (int) $res->get_data()['request_id'];
+		_wp_privacy_account_request_confirmed( $request_id );
+		do_action( 'user_request_action_confirmed', $request_id );
+		$this->assertSame( 'scheduled', Account_Deletion::deletion_status( $this->member )['status'] );
+	}
+
+	public function test_an_account_without_a_password_uses_the_email_link(): void {
+		global $wpdb;
+		$wpdb->update( $wpdb->users, array( 'user_pass' => '' ), array( 'ID' => $this->member ) );
+		clean_user_cache( $this->member );
+
+		$res = $this->post_delete( array( 'password' => '' ) );
+		$this->assertSame( 403, $res->get_status() );
+		$this->assertSame( 'listora_delete_no_password', $res->get_data()['code'] );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( 'pending', $this->post_delete( array( 'method' => 'email' ) )->get_data()['status'] );
+	}
+
+	public function test_the_old_apps_delete_call_sends_the_link(): void {
+		wp_set_current_user( $this->member );
+		$req = new \WP_REST_Request( 'DELETE', '/listora/v1/me' );
+		$req->set_param( 'confirm', 'DELETE' );
+		$res = rest_get_server()->dispatch( $req );
+		$this->assertSame( 'pending', $res->get_data()['status'] );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
 	}
 
 	public function test_password_guesses_are_limited_before_the_check(): void {
 		wp_set_password( 'right-pass', $this->member );
-		wp_set_current_user( 0 );
-		wp_set_current_user( $this->member );
-		$req = new \WP_REST_Request( 'POST', '/listora/v1/account/delete' );
-		$req->set_param( 'confirm', 'DELETE' );
-		$req->set_param( 'password', 'wrong' );
 		for ( $i = 0; $i < 5; $i++ ) {
-			$this->assertSame( 403, rest_get_server()->dispatch( $req )->get_status() );
+			$this->assertSame( 403, $this->post_delete( array( 'password' => 'wrong' ) )->get_status() );
 		}
-		$req->set_param( 'password', 'right-pass' );
-		$this->assertSame( 429, rest_get_server()->dispatch( $req )->get_status(), 'The sixth try is refused, even with the right password.' );
+		$this->assertSame( 429, $this->post_delete( array( 'password' => 'right-pass' ) )->get_status(), 'The sixth try is refused, even with the right password.' );
 		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
+		// The email link has its own allowance.
+		$this->assertSame( 200, $this->post_delete( array( 'method' => 'email' ) )->get_status() );
 	}
 
-	public function test_a_request_confirmed_for_another_purpose_is_not_consent(): void {
-		$member     = get_userdata( $this->member );
-		$request_id = wp_create_user_request( $member->user_email, 'remove_personal_data', array(), 'confirmed' );
-		$this->assertIsInt( $request_id );
+	public function test_email_links_are_limited_separately(): void {
+		wp_set_password( 'right-pass', $this->member );
+		for ( $i = 0; $i < 3; $i++ ) {
+			$this->assertSame( 200, $this->post_delete( array( 'method' => 'email' ) )->get_status() );
+		}
+		$this->assertSame( 429, $this->post_delete( array( 'method' => 'email' ) )->get_status() );
+		$this->assertSame( 'scheduled', $this->post_delete( array( 'password' => 'right-pass' ) )->get_data()['status'] );
+	}
 
-		$state = Account_Deletion::request_account_deletion( $member );
-		$this->assertSame( 'pending', $state['status'], 'A fresh link is sent; the account is not paused.' );
+	public function test_the_email_path_never_adopts_a_request_confirmed_for_another_purpose(): void {
+		$member     = get_userdata( $this->member );
+		$request_id = wp_create_user_request( $member->user_email, 'remove_personal_data', array( 'note' => 'owner' ), 'confirmed' );
+		$res        = $this->post_delete( array( 'method' => 'email' ) );
+		$this->assertSame( 409, $res->get_status() );
+		$this->assertSame( 'listora_delete_request_open', $res->get_data()['code'] );
 		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( 'request-confirmed', get_post_status( $request_id ), "The owner's request is left as it was." );
+		$this->assertSame( array( 'note' => 'owner' ), (array) wp_get_user_request( $request_id )->request_data );
+	}
+
+	public function test_cancel_gives_back_an_adopted_owner_request(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$member = get_userdata( $this->member );
+		foreach ( array( 'pending', 'confirmed' ) as $status ) {
+			$owner = wp_create_user_request( $member->user_email, 'remove_personal_data', array( 'note' => 'owner' ), $status );
+			$this->assertIsInt( $owner );
+			$res = $this->post_delete( array( 'password' => 'right-pass' ) );
+			$this->assertSame( 'scheduled', $res->get_data()['status'], $status );
+			$this->assertSame( $owner, (int) $res->get_data()['request_id'], 'The open request is reused.' );
+
+			$this->assertTrue( Account_Deletion::cancel_account_deletion( $this->member ) );
+			$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
+			$request = wp_get_user_request( $owner );
+			$this->assertInstanceOf( \WP_User_Request::class, $request, "The owner's {$status} request is kept." );
+			$this->assertSame( "request-{$status}", $request->status );
+			$this->assertSame( array( 'note' => 'owner' ), (array) $request->request_data, "Without the member's deletion on it." );
+			wp_delete_post( $owner, true );
+		}
+	}
+
+	public function test_cancel_deletes_the_members_own_request(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$request_id = (int) $this->post_delete( array( 'password' => 'right-pass' ) )->get_data()['request_id'];
+		Account_Deletion::cancel_account_deletion( $this->member );
+		$this->assertNull( get_post( $request_id ) );
+	}
+
+	public function test_cancel_sends_one_email(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$this->post_delete( array( 'password' => 'right-pass' ) );
+		$mails = array();
+		add_filter(
+			'pre_wp_mail',
+			static function ( $short, $atts ) use ( &$mails ) {
+				$mails[] = $atts;
+				return true;
+			},
+			5,
+			2
+		);
+		Account_Deletion::cancel_account_deletion( $this->member );
+		$this->assertCount( 1, $mails );
+		$this->assertStringContainsString( "If this wasn't you, change your password: " . wp_lostpassword_url(), (string) $mails[0]['message'] );
+	}
+
+	public function test_password_while_link_pending_starts_the_wait(): void {
+		wp_set_password( 'right-pass', $this->member );
+		$pending = (int) $this->post_delete( array( 'method' => 'email' ) )->get_data()['request_id'];
+		$res     = $this->post_delete( array( 'password' => 'right-pass' ) );
+		$this->assertSame( 'scheduled', $res->get_data()['status'] );
+		$this->assertSame( $pending, (int) $res->get_data()['request_id'] );
+	}
+
+	public function test_app_password_revoke_works_while_paused(): void {
+		add_filter( 'wp_is_application_passwords_available', '__return_true' );
+		add_filter( 'wp_is_application_passwords_available_for_user', '__return_true' );
+		wp_set_password( 'right-pass', $this->member );
+		$this->post_delete( array( 'password' => 'right-pass' ) );
+		$this->assertTrue( Account_Deletion::is_paused( $this->member ) );
+		[ , $item ] = \WP_Application_Passwords::create_new_application_password( $this->member, array( 'name' => 'App' ) );
+
+		$res = rest_get_server()->dispatch( new \WP_REST_Request( 'DELETE', '/wp/v2/users/me/application-passwords/' . $item['uuid'] ) );
+
+		$this->assertSame( 200, $res->get_status(), wp_json_encode( $res->get_data() ) );
+		$this->assertNull( \WP_Application_Passwords::get_user_application_password( $this->member, $item['uuid'] ) );
+	}
+
+	public function test_tools_erase_during_the_wait_keeps_data_and_the_job_still_deletes(): void {
+		global $wpdb;
+		wp_set_password( 'right-pass', $this->member );
+		$request_id = (int) $this->post_delete( array( 'password' => 'right-pass' ) )->get_data()['request_id'];
+		$wpdb->insert( $this->table( 'favorites' ), array( 'listing_id' => 777001, 'user_id' => $this->member ) );
+		$email = get_userdata( $this->member )->user_email;
+
+		$erasers = apply_filters( 'wp_privacy_personal_data_erasers', array() );
+		$this->assertArrayHasKey( 'wb-listora', $erasers );
+		$reply = call_user_func( $erasers['wb-listora']['callback'], $email, 1 );
+		$this->assertTrue( $reply['done'] );
+		$this->assertFalse( $reply['items_removed'] );
+		$this->assertStringContainsString( 'is deleted on', implode( ' ', $reply['messages'] ) );
+		$count = fn() => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->table( 'favorites' )} WHERE user_id = %d", $this->member ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$this->assertSame( 1, $count() );
+		_wp_privacy_completed_request( $request_id );
+
+		// The date comes: the job runs to the end.
+		update_user_option( $this->member, Account_Deletion::PAUSE_OPTION, time() - 1 );
+		for ( $i = 0; $i < 30 && get_userdata( $this->member ); $i++ ) {
+			do_action( Account_Deletion::ERASE_HOOK, $this->member, get_current_blog_id() );
+		}
+		$this->assertFalse( get_userdata( $this->member ), 'The account is deleted, not unpaused.' );
+		$this->assertSame( 0, $count() );
+	}
+
+	public function test_an_email_change_drops_the_pending_link_and_the_old_link_starts_nothing(): void {
+		$request_id = (int) $this->post_delete( array( 'method' => 'email' ) )->get_data()['request_id'];
 		$this->assertSame( 'request-pending', get_post_status( $request_id ) );
 
-		// Confirming that fresh link is consent.
-		_wp_privacy_account_request_confirmed( $request_id );
-		do_action( 'user_request_action_confirmed', $request_id );
-		$this->assertSame( 'scheduled', Account_Deletion::deletion_status( $this->member )['status'] );
+		wp_update_user(
+			array(
+				'ID'         => $this->member,
+				'user_email' => 'moved-' . $this->member . '@example.test',
+			)
+		);
+
+		$this->assertNull( get_post( $request_id ), 'The link went to the old address: the request goes.' );
+		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
+		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
 	}
 
 	public function test_a_staff_members_site_content_goes_to_the_first_admin(): void {
@@ -480,6 +650,44 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( $admin, (int) get_post_field( 'post_author', $post ), 'The post is handed over, not deleted.' );
 		$this->assertSame( $admin, (int) get_post_field( 'post_author', $page ) );
+	}
+
+	/**
+	 * Each page queues the next from inside its own run, through the real Action Scheduler store (where a `unique`
+	 * insert is refused while the running copy exists): a member with many pages must still be deleted.
+	 */
+	public function test_a_many_page_job_runs_to_the_end_through_action_scheduler(): void {
+		// A test install is mid-migration, so AS answers with its hybrid store, whose save drops `unique`. A live site
+		// runs on the database store itself: use it, or this test cannot see the bug.
+		$slot = new \ReflectionProperty( \ActionScheduler_Store::class, 'store' );
+		$was  = $slot->getValue();
+		$slot->setValue( null, new \ActionScheduler_DBStore() );
+		try {
+			$this->run_many_page_job();
+		} finally {
+			$slot->setValue( null, $was );
+		}
+	}
+
+	private function run_many_page_job(): void {
+		$this->seed( $this->member );
+		wp_delete_user( $this->member, $this->owner );
+		$query = array(
+			'hook'   => Account_Deletion::ERASE_HOOK,
+			'args'   => array( $this->member, get_current_blog_id() ),
+			'status' => \ActionScheduler_Store::STATUS_PENDING,
+		);
+		$runs  = 0;
+		while ( ( $ids = as_get_scheduled_actions( $query, 'ids' ) ) && $runs < 200 ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition, Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure
+			$this->assertCount( 1, $ids, 'One pending copy at a time.' );
+			\ActionScheduler::runner()->process_action( (int) $ids[0], 'WP CLI' );
+			$this->assertSame( \ActionScheduler_Store::STATUS_COMPLETE, \ActionScheduler::store()->get_status( (int) $ids[0] ) );
+			++$runs;
+		}
+		$this->assertGreaterThan( 1, $runs, 'More than one page.' );
+		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The job finished.' );
+		global $wpdb;
+		$this->assertSame( 0, (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$this->table( 'favorites' )} WHERE user_id = %d", $this->member ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
 	public function test_a_step_that_keeps_failing_fails_its_scheduled_action(): void {
