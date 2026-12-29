@@ -118,6 +118,7 @@ The mobile app shows your logo without extra setup.
 * Improve  - The Listora menu shows how many listings, reviews and claims wait for a decision.
 * Improve  - Getting Started tells the owner when visitors cannot create an account.
 * Improve  - Members are asked to accept the Terms of Service only when a terms page is set, and Settings > Submissions links to it.
+* Fix      - The Filters panel shows a field with a Category condition only for the matching categories, and a choice in a field that goes away no longer filters.
 * Fix      - A rejected listing the member corrects goes back to review and the owner is told; the form shows the reason and says Submit for Review. Buy Credits on that form saves the corrections first.
 * Fix      - Submitting without accepting the terms takes the member to the box, and a saved draft no longer warns about unsaved changes.
 * Fix      - Setup wizard: clearer map, menu, location and demo import steps.

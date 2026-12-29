@@ -366,6 +366,18 @@ function wb_listora_only_listing_type(): string {
 }
 
 /**
+ * A searched category (id, slug or name) as a field condition reads it: its id and every parent above it.
+ *
+ * @since 2.3.1
+ *
+ * @param int|string $category Category id, slug or name; empty for all categories.
+ * @return string[]
+ */
+function wb_listora_search_category_ids( $category ): array {
+	return \WBListora\Core\Field::category_condition_values( array( \WBListora\Search\Search_Engine::resolve_term_id( $category, 'listora_listing_cat' ) ) );
+}
+
+/**
  * Per-type field filters from a set of request params.
  *
  * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter; `<key>_min` / `<key>_max`
@@ -377,9 +389,11 @@ function wb_listora_only_listing_type(): string {
  * @param string               $type   Listing type slug; '' means the directory's only type, or no filters when it has several.
  * @param array<string, mixed> $params Raw params. On a page URL the keys carry the `listora_` prefix;
  *                                     the bare key is read too.
+ * @param int|string|null      $category Category searched in, '' for all. A field that is not shown for it does not
+ *                                     filter. null reads every field.
  * @return array<string, mixed> Field key => value | list | {min, max}.
  */
-function wb_listora_field_filters( $type, array $params ) {
+function wb_listora_field_filters( $type, array $params, $category = null ) {
 	$type         = '' === $type ? wb_listora_only_listing_type() : $type;
 	$listing_type = '' === $type ? null : \WBListora\Core\Listing_Type_Registry::instance()->get( $type );
 	if ( ! $listing_type ) {
@@ -395,8 +409,12 @@ function wb_listora_field_filters( $type, array $params ) {
 		return null;
 	};
 
-	$filters = array();
+	$category_ids = null === $category ? null : wb_listora_search_category_ids( $category );
+	$filters      = array();
 	foreach ( $listing_type->get_filterable_fields() as $field ) {
+		if ( null !== $category_ids && ! $field->applies_to_category( $category_ids ) ) {
+			continue;
+		}
 		$key   = $field->get_key();
 		$param = wb_listora_field_filter_param( $key );
 		$value = $read( $param );
@@ -481,7 +499,7 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 		// filter panel showed the choice and the grid ignored it.
 		if ( ! isset( $merged['field_filters'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
-			$merged['field_filters'] = wb_listora_field_filters( (string) ( $merged['type'] ?? '' ), wp_unslash( $_GET ) );
+			$merged['field_filters'] = wb_listora_field_filters( (string) ( $merged['type'] ?? '' ), wp_unslash( $_GET ), $merged['category'] ?? '' );
 		}
 
 		return $merged;

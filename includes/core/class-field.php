@@ -361,6 +361,20 @@ class Field {
 	}
 
 	/**
+	 * Does this field belong to the category a visitor searches in? Conditions on other fields do not
+	 * count here: a visitor has not answered those.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param string[] $category_ids category_condition_values() of the chosen category; empty for all categories.
+	 * @return bool
+	 */
+	public function applies_to_category( array $category_ids ): bool {
+		$condition = $this->get_condition();
+		return self::CATEGORY_SOURCE !== ( $condition['field'] ?? '' ) || $this->check_conditional( array( self::CATEGORY_SOURCE => $category_ids ) );
+	}
+
+	/**
 	 * Check if condition is met for rendering.
 	 *
 	 * @param array $values All field values for the listing.

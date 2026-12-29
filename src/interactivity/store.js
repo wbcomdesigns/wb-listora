@@ -314,13 +314,37 @@ function initDetailMap( mapEl ) {
 function showTypeFilters( slug ) {
 	document.querySelectorAll( '[data-listora-type-filters]' ).forEach( ( group ) => {
 		group.hidden = group.dataset.listoraTypeFilters !== slug;
-		group.querySelectorAll( 'input, select' ).forEach( ( input ) => {
-			if ( 'checkbox' === input.type ) {
-				input.checked = false;
-			} else {
-				input.value = '';
-			}
-		} );
+		group.querySelectorAll( 'input, select' ).forEach( resetInput );
+	} );
+}
+
+function resetInput( input ) {
+	if ( 'checkbox' === input.type ) {
+		input.checked = false;
+	} else {
+		input.value = '';
+	}
+}
+
+/**
+ * Show only the fields that belong to the chosen category. A field that goes loses its choice, so
+ * nothing hidden keeps filtering. Same rule as Field::applies_to_category() on the server.
+ *
+ * @param {HTMLSelectElement} select The panel's category select.
+ */
+function applyCategoryConditions( select ) {
+	const ids = ( select.selectedOptions[ 0 ]?.dataset.listoraCategoryIds || '' ).split( ',' );
+	const group = select.closest( '.listora-search__filters-panel' )?.querySelector( '[data-listora-type-filters]:not([hidden])' );
+
+	group?.querySelectorAll( '[data-listora-category-condition]' ).forEach( ( field ) => {
+		const { operator, value } = JSON.parse( field.dataset.listoraCategoryCondition );
+		field.hidden = ids.includes( String( value ) ) !== ( 'contains' === operator );
+		if ( ! field.hidden ) return;
+
+		field.querySelectorAll( 'input, select' ).forEach( resetInput );
+		const key = field.dataset.listoraFilterKey;
+		const { [ key ]: _value, [ key + '_min' ]: _min, [ key + '_max' ]: _max, ...rest } = state.filters;
+		state.filters = rest;
 	} );
 }
 
@@ -1245,6 +1269,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			// (the "All Categories" reset must actually reset).
 			if ( 'category' === filterKey ) {
 				state.selectedCategory = ( '' === value || 'all' === value ) ? '' : value;
+				applyCategoryConditions( event.target );
 			} else if ( 'location' === filterKey ) {
 				state.selectedLocation = ( '' === value || 'all' === value ) ? '' : value;
 				state.mapBounds = null;
@@ -3788,7 +3813,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const filterType = state.selectedType || state.onlyType;
 			if ( filterType && state.typeFilters[ filterType ] ) {
 				// Range filters ride the URL as <key>_min / <key>_max.
-				const typeFilterKeys = state.typeFilters[ filterType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
+				// A field the category hides is ignored by the server, so it is not restored either.
+				const typeFilterKeys = state.typeFilters[ filterType ].filter( ( f ) => ! f.hidden ).flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {

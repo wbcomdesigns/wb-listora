@@ -189,4 +189,37 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		$this->assertSame( 'field_type', $params['type'] ?? null );
 		$this->assertSame( 'cuisine', $params['cuisine'] ?? null );
 	}
+
+	public function test_a_field_with_a_category_condition_filters_only_for_that_category() {
+		$hostels = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Hostels', 'slug' => 'hostels-t' ) );
+		$small   = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Small hostels', 'slug' => 'small-hostels-t', 'parent' => $hostels ) );
+		self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Rentals', 'slug' => 'rentals-t' ) );
+		$field = static fn( string $key, $condition ) => array( 'key' => $key, 'type' => 'text', 'label' => $key, 'filterable' => true, 'conditional' => $condition );
+		\WBListora\Core\Listing_Type_Registry::instance()->register(
+			'cond-test',
+			new \WBListora\Core\Listing_Type(
+				'cond-test',
+				array( 'name' => 'Condition test' ),
+				array(
+					array(
+						'key'    => 'main',
+						'label'  => 'Main',
+						'fields' => array(
+							$field( 'meals', null ),
+							$field( 'dorm', array( 'field' => '_category', 'operator' => 'contains', 'value' => (string) $hostels ) ),
+							$field( 'garden', array( 'field' => '_category', 'operator' => 'not_contains', 'value' => (string) $hostels ) ),
+						),
+					),
+				)
+			)
+		);
+		$params = array( 'listora_meals' => 'a', 'listora_dorm' => 'b', 'listora_garden' => 'c' );
+		$keys   = static fn( $category ) => array_keys( wb_listora_field_filters( 'cond-test', $params, $category ) );
+
+		$this->assertSame( array( 'meals', 'dorm' ), $keys( 'hostels-t' ) );
+		$this->assertSame( array( 'meals', 'dorm' ), $keys( $small ), 'A subcategory counts as its parent.' );
+		$this->assertSame( array( 'meals', 'garden' ), $keys( 'rentals-t' ) );
+		$this->assertSame( array( 'meals', 'garden' ), $keys( '' ), 'All categories.' );
+		$this->assertSame( array( 'meals', 'dorm', 'garden' ), $keys( null ), 'An app that names no category.' );
+	}
 }

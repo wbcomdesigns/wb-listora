@@ -503,7 +503,8 @@ class Search_Controller extends WP_REST_Controller {
 	 * @return array
 	 */
 	private function extract_field_filters( $request, $type ) {
-		return wb_listora_field_filters( (string) $type, $request->get_query_params() );
+		// Without a category an app may still filter by any field; it has no panel that hides them.
+		return wb_listora_field_filters( (string) $type, $request->get_query_params(), $request->get_param( 'category' ) ?: null );
 	}
 
 	/**

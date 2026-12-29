@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T03:02:16+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:05:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -520,7 +520,7 @@ msgstr ""
 msgid "Search listings..."
 msgstr ""
 
-#: blocks/listing-search/render.php:195
+#: blocks/listing-search/render.php:200
 #: includes/core/class-abilities.php:152
 msgid "Search listings"
 msgstr ""
@@ -1625,7 +1625,7 @@ msgstr ""
 #: includes/admin/class-admin.php:2263
 #: includes/admin/class-email-log-page.php:159
 #: includes/admin/class-leads-page.php:152
-#: templates/blocks/listing-search/filters.php:247
+#: templates/blocks/listing-search/filters.php:253
 #: templates/blocks/listing-search/search.php:63
 #: build/blocks/listing-calendar/index.js:1
 #: build/blocks/listing-card/index.js:1
@@ -1761,7 +1761,7 @@ msgstr ""
 #: includes/admin/class-admin.php:1904
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
-#: templates/blocks/listing-search/filters.php:340
+#: templates/blocks/listing-search/filters.php:346
 #: templates/blocks/user-dashboard/tab-credits.php:422
 #: templates/blocks/user-dashboard/tab-credits.php:464
 msgid "Date"
@@ -4035,7 +4035,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1587
 #: includes/core/class-listing-type-defaults.php:1787
 #: includes/import-export/class-csv-importer.php:62
-#: includes/rest/class-search-controller.php:860
+#: includes/rest/class-search-controller.php:861
 #: templates/blocks/listing-detail/sidebar.php:112
 #: templates/blocks/listing-search/search-bar.php:95
 #: assets/js/admin/type-editor.js:141
@@ -4979,7 +4979,7 @@ msgstr ""
 #: includes/admin/class-services-metabox.php:252
 #: includes/admin/class-services-metabox.php:329
 #: includes/import-export/class-csv-importer.php:60
-#: includes/rest/class-search-controller.php:859
+#: includes/rest/class-search-controller.php:860
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
 #: assets/js/admin/type-editor.js:564
@@ -7098,7 +7098,7 @@ msgid "Please log in to continue."
 msgstr ""
 
 #: includes/class-assets.php:359
-#: templates/blocks/listing-search/filters.php:297
+#: templates/blocks/listing-search/filters.php:303
 msgid "Open Now"
 msgstr ""
 
@@ -11104,31 +11104,31 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: includes/core/class-field.php:860
+#: includes/core/class-field.php:874
 msgid "Facebook"
 msgstr ""
 
-#: includes/core/class-field.php:861
+#: includes/core/class-field.php:875
 msgid "Twitter / X"
 msgstr ""
 
-#: includes/core/class-field.php:862
+#: includes/core/class-field.php:876
 msgid "Instagram"
 msgstr ""
 
-#: includes/core/class-field.php:863
+#: includes/core/class-field.php:877
 msgid "LinkedIn"
 msgstr ""
 
-#: includes/core/class-field.php:864
+#: includes/core/class-field.php:878
 msgid "YouTube"
 msgstr ""
 
-#: includes/core/class-field.php:865
+#: includes/core/class-field.php:879
 msgid "TikTok"
 msgstr ""
 
-#: includes/core/class-field.php:866
+#: includes/core/class-field.php:880
 msgid "Pinterest"
 msgstr ""
 
@@ -15817,7 +15817,7 @@ msgid "The bounds parameter needs all four corners. Missing: %s"
 msgstr ""
 
 #. translators: %s: parameter name
-#: includes/rest/class-search-controller.php:781
+#: includes/rest/class-search-controller.php:782
 #, php-format
 msgid "The %s parameter must be a valid date in Y-m-d format."
 msgstr ""
@@ -16092,7 +16092,7 @@ msgid "Near a location"
 msgstr ""
 
 #: includes/search/search-url-helpers.php:249
-#: templates/blocks/listing-search/filters.php:354
+#: templates/blocks/listing-search/filters.php:360
 msgid "Today"
 msgstr ""
 
@@ -17131,7 +17131,7 @@ msgid "Add a listing"
 msgstr ""
 
 #: templates/blocks/listing-grid/grid.php:139
-#: templates/blocks/listing-search/filters.php:408
+#: templates/blocks/listing-search/filters.php:414
 msgid "Clear All Filters"
 msgstr ""
 
@@ -17301,43 +17301,43 @@ msgstr ""
 msgid "Show all features (%s)"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:305
+#: templates/blocks/listing-search/filters.php:311
 msgid "Min"
 msgstr ""
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:307
+#: templates/blocks/listing-search/filters.php:313
 #, php-format
 msgid "Minimum %s"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:315
+#: templates/blocks/listing-search/filters.php:321
 msgid "Max"
 msgstr ""
 
 #. translators: %s: filter label
-#: templates/blocks/listing-search/filters.php:317
+#: templates/blocks/listing-search/filters.php:323
 #, php-format
 msgid "Maximum %s"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:366
+#: templates/blocks/listing-search/filters.php:372
 msgid "This Weekend"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:378
+#: templates/blocks/listing-search/filters.php:384
 msgid "Happening Now"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:385
+#: templates/blocks/listing-search/filters.php:391
 msgid "From date"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:393
+#: templates/blocks/listing-search/filters.php:399
 msgid "To date"
 msgstr ""
 
-#: templates/blocks/listing-search/filters.php:415
+#: templates/blocks/listing-search/filters.php:421
 msgid "Apply Filters"
 msgstr ""
 
