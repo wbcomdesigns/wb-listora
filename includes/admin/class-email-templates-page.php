@@ -340,9 +340,9 @@ class Email_Templates_Page {
 			),
 			'member_reported'       => array(
 				'group'        => __( 'Members', 'wb-listora' ),
-				'to'           => __( 'Admins and moderators', 'wb-listora' ),
+				'to'           => __( 'Admins', 'wb-listora' ),
 				'label'        => __( 'Member reported', 'wb-listora' ),
-				'desc'         => __( 'Sent to administrators and moderators when a member reports another member from the app: for the first report, then for every fifth. It names no one; the link opens the reported member\'s profile.', 'wb-listora' ),
+				'desc'         => __( 'Sent to administrators, and other staff who can open the member\'s profile, when a member reports another member from the app: for the first report, then for every fifth. It names no one; the link opens the reported member\'s profile.', 'wb-listora' ),
 				'placeholders' => array( 'admin_review_url', 'report_reason', 'report_count' ),
 			),
 			'listing_approved'      => array(

@@ -3639,7 +3639,7 @@
         "array $headers",
         "WP_Post $post"
       ],
-      "where": "includes/workflow/class-notifications.php:1830",
+      "where": "includes/workflow/class-notifications.php:1836",
       "consumed_by": []
     },
     {
@@ -4227,7 +4227,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1768",
+      "where": "includes/workflow/class-notifications.php:1774",
       "purpose": "Email body content customization",
       "consumed_by": []
     },
@@ -4242,7 +4242,7 @@
         "mixed $to",
         "mixed $headers"
       ],
-      "where": "includes/workflow/class-notifications.php:1778",
+      "where": "includes/workflow/class-notifications.php:1784",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4255,7 +4255,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1738",
+      "where": "includes/workflow/class-notifications.php:1744",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4268,7 +4268,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1802",
+      "where": "includes/workflow/class-notifications.php:1808",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4281,7 +4281,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1794",
+      "where": "includes/workflow/class-notifications.php:1800",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4294,7 +4294,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1836",
+      "where": "includes/workflow/class-notifications.php:1842",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4307,7 +4307,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1727",
+      "where": "includes/workflow/class-notifications.php:1733",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4318,7 +4318,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/workflow/class-notifications.php:1966",
+      "where": "includes/workflow/class-notifications.php:1972",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4331,7 +4331,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1748",
+      "where": "includes/workflow/class-notifications.php:1754",
       "purpose": "Email subject customization",
       "consumed_by": []
     },
@@ -4345,7 +4345,7 @@
         "mixed $vars",
         "mixed $body"
       ],
-      "where": "includes/workflow/class-notifications.php:1759",
+      "where": "includes/workflow/class-notifications.php:1765",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5032,7 +5032,7 @@
       "args_signature": [
         "int"
       ],
-      "where": "includes/workflow/class-notifications.php:1247",
+      "where": "includes/workflow/class-notifications.php:1253",
       "purpose": "Every Nth report on a listing emails the owner/admin (default 5).",
       "consumed_by": []
     },
@@ -5043,7 +5043,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/workflow/class-notifications.php:1293",
+      "where": "includes/workflow/class-notifications.php:1299",
       "purpose": "Email addresses notified about a reported listing.",
       "consumed_by": []
     },
@@ -5566,7 +5566,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/workflow/class-notifications.php:1863",
+      "where": "includes/workflow/class-notifications.php:1869",
       "purpose": "Notification logging control",
       "consumed_by": [
         {
@@ -5585,7 +5585,7 @@
         "array|null $preview",
         "string $event_key"
       ],
-      "where": "includes/workflow/class-notifications.php:1579",
+      "where": "includes/workflow/class-notifications.php:1585",
       "purpose": "Lets the plugin that added an email render its preview",
       "consumed_by": [
         {
@@ -5604,7 +5604,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1783",
+      "where": "includes/workflow/class-notifications.php:1789",
       "purpose": "Notification recipient filtering",
       "consumed_by": []
     },
@@ -5617,7 +5617,7 @@
         "string",
         "mixed($context) $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1330",
+      "where": "includes/workflow/class-notifications.php:1336",
       "purpose": "Notification skip conditions",
       "consumed_by": [
         {
@@ -6753,7 +6753,7 @@
         "mixed($vars) $vars",
         "string($to) $to"
       ],
-      "where": "includes/workflow/class-notifications.php:1613",
+      "where": "includes/workflow/class-notifications.php:1619",
       "purpose": "Notification dispatch control",
       "consumed_by": [
         {
@@ -8162,7 +8162,7 @@
         "int $user_id",
         "array $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1362",
+      "where": "includes/workflow/class-notifications.php:1368",
       "purpose": "Filter: whether to send this notification. The demo import returns false while it publishes.",
       "consumed_by": []
     },

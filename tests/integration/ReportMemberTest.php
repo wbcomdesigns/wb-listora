@@ -177,4 +177,31 @@ class ReportMemberTest extends WP_UnitTestCase {
 		$this->assertSame( '', get_user_meta( $this->target, Member_Reports::META, true ), 'A network-wide key would show them on every site.' );
 		$this->assertCount( 1, get_user_option( Member_Reports::META, $this->target ) );
 	}
+
+	public function test_the_report_email_goes_to_staff_who_can_open_the_member_and_never_to_the_member() {
+		$to = array();
+		add_filter(
+			'pre_wp_mail',
+			static function ( $short, $atts ) use ( &$to ) {
+				$to = array_merge( $to, (array) $atts['to'] );
+				return true;
+			},
+			10,
+			2
+		);
+		$mods = array();
+		foreach ( array( 'reported-mod@example.test', 'other-mod@example.test' ) as $email ) {
+			$mod = self::factory()->user->create_and_get( array( 'role' => 'subscriber', 'user_email' => $email ) );
+			$mod->add_cap( 'edit_others_listora_listings' );
+			$mods[] = $mod->ID;
+		}
+		self::factory()->user->create( array( 'role' => 'administrator', 'user_email' => 'boss@example.test' ) );
+
+		$this->report( $mods[0] );
+
+		$this->assertContains( 'boss@example.test', $to );
+		$this->assertContains( get_option( 'admin_email' ), $to );
+		$this->assertNotContains( 'reported-mod@example.test', $to, 'Not the reported person.' );
+		$this->assertNotContains( 'other-mod@example.test', $to, 'Not someone the link refuses.' );
+	}
 }

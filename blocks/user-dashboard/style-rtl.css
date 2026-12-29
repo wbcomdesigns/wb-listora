@@ -2544,7 +2544,6 @@
 	margin: 0;
 	padding: var(--listora-space-3) var(--listora-space-4);
 	border: 1px solid var(--listora-border-default);
-	border-inline-start: 3px solid var(--listora-warning, var(--listora-primary));
 	border-radius: var(--listora-radius-md);
 	background: var(--listora-bg-elevated);
 	color: var(--listora-fg-default);
@@ -2558,7 +2557,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--listora-space-3);
-	border-inline-start-color: var(--listora-danger, var(--listora-warning));
+	border-color: var(--listora-danger, var(--listora-warning));
 }
 
 /* ─── Overview: next steps ─── */

@@ -1214,6 +1214,12 @@ class Notifications {
 		$reasons = \WBListora\Core\Member_Reports::reasons();
 
 		foreach ( $this->get_listing_moderator_emails() as $recipient ) {
+			// The link opens the member's profile: skip staff who may not open it, and the reported person.
+			// An address without an account (the site's admin email) stays.
+			$staff = get_user_by( 'email', $recipient );
+			if ( $staff && ! user_can( $staff, 'manage_options' ) && ( $user_id === (int) $staff->ID || ! user_can( $staff, 'edit_user', $user_id ) ) ) {
+				continue;
+			}
 			$this->send(
 				$recipient,
 				'member_reported',
