@@ -175,15 +175,40 @@ function wb_listora_author_filter_label( int $author_id ): string {
 }
 
 /**
+ * Whether one member's listings are offered as a view of their own (the
+ * directory link, the app's "Listed by" button).
+ *
+ * Not for a member who does not exist, an account deactivated or paused for
+ * deletion, or when the viewer and the member have blocked each other. Their
+ * listings stay in the directory: listings are businesses, only the member
+ * view is held back. Not when the site switched the author filter off.
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id Member ID.
+ * @param int $viewer  Viewer, the current user by default.
+ * @return bool
+ */
+function wb_listora_author_listings_open( int $user_id, int $viewer = 0 ): bool {
+	$viewer = $viewer ? $viewer : get_current_user_id();
+
+	return get_userdata( $user_id )
+		&& wb_listora_resolve_author_filter( $user_id )
+		&& ! wb_listora_is_account_deactivated( $user_id )
+		&& ! \WBListora\Privacy\Account_Deletion::is_paused( $user_id )
+		&& ! ( $viewer && \WBListora\Core\Member_Blocks::is_blocked_pair( $viewer, $user_id ) );
+}
+
+/**
  * The directory, narrowed to one member's listings.
  *
  * @since 2.2.0
  *
  * @param int $user_id Member ID.
- * @return string '' when there is no directory page, no such member, or the site switched the author filter off.
+ * @return string '' when there is no directory page, or {@see wb_listora_author_listings_open()} says no.
  */
 function wb_listora_get_author_listings_url( int $user_id ): string {
-	if ( '' === wb_listora_get_page_url( 'directory' ) || ! get_userdata( $user_id ) || ! wb_listora_resolve_author_filter( $user_id ) ) {
+	if ( '' === wb_listora_get_page_url( 'directory' ) || ! wb_listora_author_listings_open( $user_id ) ) {
 		return '';
 	}
 

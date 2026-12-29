@@ -1082,6 +1082,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			'id'           => (int) $post->post_author,
 			'display_name' => ( $author && wb_listora_user_can_edit_listing( $post_id ) ) ? $author->display_name : wb_listora_get_listing_owner_name( $post_id ),
 			'avatar_url'   => get_avatar_url( $post->post_author, array( 'size' => 96 ) ),
+			// Whether the app may open this member's other listings (`author` on GET /search).
+			'listings'     => wb_listora_author_listings_open( (int) $post->post_author ),
 		);
 
 		// --- Flags ---
