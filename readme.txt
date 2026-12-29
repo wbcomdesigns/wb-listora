@@ -50,6 +50,7 @@ The mobile app shows your logo without extra setup.
 * New      - Featured Listings block: a Title field in the editor, in the theme's own heading style, and a switch to hide See all.
 * New      - AI tools can count the whole site with the `get-site-overview` ability: listings, reviews, claims and messages. Administrators only.
 * New      - A property for rent can say what its price is for: per night, week, month or year.
+* New      - The listing details in the REST API say whether the app may open the owner's other listings: not for an account that is deactivated or waiting to be deleted, or a member the viewer has blocked or been blocked by.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
