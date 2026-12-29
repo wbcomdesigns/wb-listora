@@ -388,6 +388,29 @@ class Listing_Data_Eraser {
 	}
 
 	/**
+	 * Whether a Listora table row under another listing holds the file: a service image or gallery, a review photo,
+	 * a claim proof. List columns hold JSON or comma lists of ids; spaces, brackets and quotes are stripped before
+	 * the match.
+	 *
+	 * Ponytail: the list columns scan their table; it runs only for files about to be deleted.
+	 *
+	 * @param int $attachment_id Attachment.
+	 * @param int $exclude_id    The listing being deleted (0: none).
+	 * @return bool
+	 */
+	private static function used_in_tables( int $attachment_id, int $exclude_id ): bool {
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$needle = '%,' . $attachment_id . ',%';
+		$list   = static fn( string $col ): string => "CONCAT( ',', REPLACE( REPLACE( REPLACE( REPLACE( {$col}, '[', '' ), ']', '' ), ' ', '' ), '\"', '' ), ',' ) LIKE %s";
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- plugin tables; $list is a fixed fragment with its own placeholder.
+		return (bool) ( $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$prefix}services WHERE listing_id <> %d AND ( image_id = %d OR ( gallery <> '' AND {$list( 'gallery' )} ) ) LIMIT 1", $exclude_id, $attachment_id, $needle ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$prefix}reviews WHERE listing_id <> %d AND photos <> '' AND {$list( 'photos' )} LIMIT 1", $exclude_id, $needle ) )
+			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$prefix}claims WHERE listing_id <> %d AND proof_files <> '' AND {$list( 'proof_files' )} LIMIT 1", $exclude_id, $needle ) ) );
+		// phpcs:enable
+	}
+
+	/**
 	 * Is this attachment used by anything other than the listing going away?
 	 *
 	 * Checks post, user and term meta, content and options; any match keeps the file.
@@ -421,7 +444,8 @@ class Listing_Data_Eraser {
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->termmeta} WHERE meta_key NOT IN ( '_listora_allowed_features', '_listora_allowed_categories' ) AND ( {$list} ) LIMIT 1", $id, $serial, $quoted ) )
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->posts} WHERE ID <> %d AND ( %d = 0 OR post_parent <> %d ) AND post_type NOT IN ( 'revision', 'attachment' ) AND ( post_content LIKE %s OR post_content LIKE %s OR post_content LIKE %s ) LIMIT 1", $exclude_id, $exclude_id, $exclude_id, $class, $next, '' !== $stem ? $stem : $class ) )
 			|| $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$wpdb->options} WHERE ( option_name IN ( 'site_icon', 'site_logo' ) AND option_value = %s ) OR ( option_name LIKE %s AND option_value LIKE %s ) LIMIT 1", $id, $wpdb->esc_like( 'widget_' ) . '%', '' !== $stem ? $stem : $class ) )
-			|| (int) get_theme_mod( 'custom_logo' ) === (int) $attachment_id;
+			|| (int) get_theme_mod( 'custom_logo' ) === (int) $attachment_id
+			|| self::used_in_tables( (int) $attachment_id, (int) $exclude_id );
 		// phpcs:enable
 
 		/**

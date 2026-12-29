@@ -832,6 +832,41 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The job finished.' );
 	}
 
+	public function test_an_admin_delete_with_reassign_keeps_photos_listora_tables_still_use(): void {
+		global $wpdb;
+		$listing = self::factory()->post->create(
+			array(
+				'post_type'   => 'listora_listing',
+				'post_status' => 'publish',
+				'post_author' => $this->member,
+			)
+		);
+		$photo   = function (): int {
+			$id = self::factory()->attachment->create(
+				array(
+					'post_author'    => $this->member,
+					'post_parent'    => 0,
+					'post_mime_type' => 'image/jpeg',
+				)
+			);
+			update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
+			return $id;
+		};
+		$service = $photo();
+		$gallery = $photo();
+		$review  = $photo();
+		$wpdb->insert( $this->table( 'services' ), array( 'listing_id' => $listing, 'title' => 'Cut', 'description' => '', 'image_id' => $service, 'gallery' => wp_json_encode( array( 1, $gallery ) ) ) );
+		$wpdb->insert( $this->table( 'reviews' ), array( 'listing_id' => $listing, 'user_id' => $this->owner, 'overall_rating' => 5, 'title' => 't', 'content' => 'c', 'status' => 'approved', 'photos' => wp_json_encode( array( $review ) ) ) );
+
+		wp_delete_user( $this->member, $this->owner );
+		$this->drain( $this->member );
+
+		$this->assertSame( $this->owner, (int) get_post_field( 'post_author', $listing ), 'The listing was handed over.' );
+		foreach ( array( $service, $gallery, $review ) as $id ) {
+			$this->assertNotNull( get_post( $id ), 'A photo the handed-over listing still shows stays.' );
+		}
+	}
+
 	public function test_messages_sent_while_signed_out_lose_the_members_details(): void {
 		global $wpdb;
 		$wpdb->insert(
