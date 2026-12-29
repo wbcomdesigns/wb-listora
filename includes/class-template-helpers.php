@@ -2787,6 +2787,19 @@ function wb_listora_paused_member_ids( $viewer = 0 ) {
 	return \WBListora\Privacy\Account_Deletion::hidden_author_ids( (int) ( $viewer ? $viewer : get_current_user_id() ) );
 }
 
+/**
+ * Whether a member is paused for account deletion: they are sent nothing and can't change anything until they cancel.
+ * For extensions that email or act for a member (Pro's emails and need responses).
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id The member.
+ * @return bool
+ */
+function wb_listora_is_member_paused( $user_id ) {
+	return \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id );
+}
+
 if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 
 	/**

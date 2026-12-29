@@ -247,10 +247,14 @@ class Account_Manager {
 	 *
 	 * @param int      $user_id    Owner.
 	 * @param string[] $post_types Post types to restore. Default: listings.
+	 * @param int      $limit      Listings this call (a page of a cancelled deletion's restore); 0 = all.
+	 * @param int      $tried      Set to the listings it tried, so a caller tells "none left" from "none would move".
 	 * @return int Number of listings restored.
 	 */
-	public static function restore_listings( $user_id, array $post_types = array( 'listora_listing' ) ) {
-		$listing_ids = self::get_listing_ids( $user_id, array( 'listora_deactivated' ), $post_types );
+	public static function restore_listings( $user_id, array $post_types = array( 'listora_listing' ), int $limit = 0, int &$tried = 0 ) {
+		// A page only looks at listings that carry the marker, so one the member deactivated themselves (no marker,
+		// left alone) never fills every page.
+		$listing_ids = self::get_listing_ids( $user_id, array( 'listora_deactivated' ), $post_types, $limit, $limit > 0 ? self::LISTING_PRIOR_STATUS_META : '' );
 		$restored    = 0;
 
 		foreach ( $listing_ids as $listing_id ) {
@@ -261,6 +265,7 @@ class Account_Manager {
 				delete_post_meta( $listing_id, self::LISTING_PRIOR_STATUS_META );
 				continue;
 			}
+			++$tried;
 
 			$result = wp_update_post(
 				array(
@@ -291,9 +296,10 @@ class Account_Manager {
 	 * @param array<int, string> $statuses   Post statuses to match.
 	 * @param array<int, string> $post_types Post types to match.
 	 * @param int                $limit      Most ids; 0 = all.
+	 * @param string             $meta_key   Only listings that carry this meta key; '' = any.
 	 * @return array<int, int> Listing IDs.
 	 */
-	private static function get_listing_ids( $user_id, array $statuses, array $post_types = array( 'listora_listing' ), int $limit = 0 ) {
+	private static function get_listing_ids( $user_id, array $statuses, array $post_types = array( 'listora_listing' ), int $limit = 0, string $meta_key = '' ) {
 		if ( empty( $statuses ) ) {
 			return array();
 		}
@@ -309,7 +315,7 @@ class Account_Manager {
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
 				'suppress_filters'       => false,
-			)
+			) + ( '' !== $meta_key ? array( 'meta_key' => $meta_key ) : array() ) // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- a page of one member's own listings.
 		);
 
 		return is_array( $ids ) ? array_map( 'intval', $ids ) : array();

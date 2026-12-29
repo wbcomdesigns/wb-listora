@@ -223,6 +223,7 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 
 		$this->assertSame( 'none', Account_Deletion::deletion_status( $this->member )['status'] );
 		$this->assertFalse( Member_Suspension::is_write_blocked( $this->member ) );
+		$this->drain( $this->member ); // The restore runs in the member's one job, a page at a time.
 		$this->assertSame( 0, $this->pending_jobs( $this->member ) );
 		$this->assertSame( 12, count( get_posts( array( 'post_type' => 'listora_listing', 'author' => $this->member, 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => -1 ) ) ) );
 		$this->assertSame( 1, (int) \WBListora\Core\Listing_Data::rating_aggregate( $this->other_listing )['review_count'] );

@@ -585,6 +585,13 @@ async function requestAccountDeletion( form, data ) {
 		done.setAttribute( 'role', 'status' );
 		done.setAttribute( 'tabindex', '-1' );
 		done.textContent = ( result && result.message ) || '';
+		// The answer carries the whole notice; the one above the form would say it twice (the server leaves it out
+		// once a deletion is requested, too).
+		form.parentElement
+			.querySelectorAll( ':scope > .listora-dashboard__section-desc' )
+			.forEach( ( desc ) => {
+				desc.hidden = 'none' !== result?.status;
+			} );
 		form.replaceWith( done );
 		done.focus();
 	} catch ( e ) {

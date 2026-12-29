@@ -978,7 +978,7 @@ class Notifications {
 	/**
 	 * Mail an owner's (or a site manager's) reply to the person who sent a lead.
 	 *
-	 * Always sent: the owner pressed Send, so there is no notification toggle.
+	 * The owner pressed Send, so no toggle is offered; should_send() still holds it for a paused sender.
 	 * Hooked to the `wb_listora_send_lead_reply` filter that Leads::reply() asks.
 	 *
 	 * @param bool                 $sent       Whether an earlier listener sent it.
@@ -994,6 +994,12 @@ class Notifications {
 		$post  = get_post( (int) $lead['listing_id'] );
 		$owner = $post ? get_userdata( (int) $post->post_author ) : false;
 		if ( ! $post || ! is_email( (string) $lead['email'] ) ) {
+			return false;
+		}
+		// The same gates as every member email: a sender waiting out their account deletion gets nothing.
+		$account   = get_user_by( 'email', (string) $lead['email'] );
+		$recipient = (int) ( $lead['sender_id'] ?? 0 ) ?: ( $account ? (int) $account->ID : 0 );
+		if ( ! self::should_send( 'lead_reply', $recipient, array( 'lead_id' => (int) ( $lead['id'] ?? 0 ) ) ) ) {
 			return false;
 		}
 		// The visitor's answer goes to whoever wrote: a manager replying never hands out the owner's address.

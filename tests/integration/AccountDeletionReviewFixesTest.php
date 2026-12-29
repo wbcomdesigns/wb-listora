@@ -110,26 +110,22 @@ class AccountDeletionReviewFixesTest extends WP_UnitTestCase {
 		$this->assertSame( 1, $hidden );
 	}
 
-	// Cancel restores the listings while the account is still paused, then lifts the pause.
-	public function test_cancel_restores_listings_before_lifting_the_pause(): void {
-		$listing = $this->listing( 'publish' );
+	// Cancel lifts the pause at once; a hide page it overtook leaves the restore state alone, and the restore job puts
+	// every listing back to the status it had.
+	public function test_cancel_overtaking_a_hide_page_still_restores_everything(): void {
+		$ids = array( $this->listing( 'publish' ), $this->listing( 'publish' ) );
 		$this->confirm();
-		for ( $i = 0; $i < 5 && empty( $this->state()['hidden'] ); $i++ ) {
-			Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
-		}
-		$this->assertSame( 'listora_deactivated', get_post_status( $listing ) );
-		$paused_then = null;
-		$spy         = function ( $new_status ) use ( &$paused_then ) {
-			if ( 'publish' === $new_status ) {
-				wp_cache_delete( $this->member, 'user_meta' );
-				$paused_then = Account_Deletion::is_paused( $this->member );
+		$cancel = function ( $new_status ) use ( &$cancel ) {
+			if ( 'listora_deactivated' === $new_status ) {
+				remove_action( 'transition_post_status', $cancel );
+				Account_Deletion::cancel_account_deletion( $this->member ); // Another request's Cancel.
 			}
 		};
-		add_action( 'transition_post_status', $spy );
-		$this->assertTrue( Account_Deletion::cancel_account_deletion( $this->member ) );
-		remove_action( 'transition_post_status', $spy );
-		$this->assertSame( 'publish', get_post_status( $listing ) );
-		$this->assertTrue( $paused_then );
+		add_action( 'transition_post_status', $cancel );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		$this->assertTrue( isset( $this->state()['restore'] ), 'The hide page left the restore queued.' );
+		$this->run_until_stopped();
+		$this->assertSame( array( 'publish', 'publish' ), array_map( 'get_post_status', $ids ) );
 		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );
 	}
 
