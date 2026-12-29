@@ -2725,7 +2725,7 @@
         "string $url"
       ],
       "where": "includes/rest/class-settings-controller.php dark_logo_url()",
-      "purpose": "Dark-mode logo sent as app-config branding.logo_dark_url (2.3.1). Default: the active theme's reign_dark_mode_logo (attachment id or URL) or dark_mode_logo (BuddyX, BuddyX Pro); '' when none. branding also gains site_icon_url (Site Icon 512) and logo_light_url (custom_logo, full).",
+      "purpose": "Dark-mode logo sent as app-config branding.logo_dark_url (2.3.1). Default: the active theme's reign_dark_mode_logo (attachment id or URL) or dark_mode_logo (BuddyX, BuddyX Pro); '' when none. branding also gains site_icon_url (Site Icon 512) and logo_light_url (custom_logo, full). After wb_listora_app_config: when branding.logo_url is the owner's own logo (Pro White Label, not the theme's), logo_light_url = it and logo_dark_url = ''.",
       "consumed_by": []
     },
     {
