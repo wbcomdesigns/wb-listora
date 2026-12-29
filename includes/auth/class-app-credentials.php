@@ -62,7 +62,8 @@ class App_Credentials {
 	 * @return bool
 	 */
 	public static function is_enabled() {
-		$on = (bool) get_option( 'wb_listora_app_password_login', true );
+		// The app itself must be on (Pro active, licence valid): the same rule the app-config advertises.
+		$on = App_Connect::app_enabled() && (bool) get_option( 'wb_listora_app_password_login', true );
 
 		/**
 		 * Filter whether members may exchange a WordPress password for an
@@ -117,17 +118,19 @@ class App_Credentials {
 		}
 
 		if ( ! $user instanceof WP_User ) {
-			return new WP_Error(
-				'wb_listora_login_failed',
-				__( 'The username or password you entered is incorrect.', 'wb-listora' ),
-				array( 'status' => 401 )
-			);
+			return self::login_failed();
 		}
 
 		// `wp_authenticate()` does not log anyone in, but a site's own filters
 		// may have primed a session. The app is a stateless client; the
 		// credential it gets back IS the session.
 		wp_clear_auth_cookie();
+
+		// A password is one factor. A member who set up a second one goes through core's authorize screen, where
+		// their two-factor plugin runs; minting here would walk them past it. Not a failed attempt: the password was right.
+		if ( self::requires_interactive( $user ) ) {
+			return self::second_factor_error();
+		}
 
 		if ( ! wp_is_application_passwords_available_for_user( $user ) ) {
 			return new WP_Error(
@@ -270,18 +273,72 @@ class App_Credentials {
 				// Uniform on purpose: `invalid_username` vs
 				// `incorrect_password` is exactly the oracle that answers
 				// "does this account exist?".
-				return new WP_Error(
-					'wb_listora_login_failed',
-					__( 'The username or password you entered is incorrect.', 'wb-listora' ),
-					array( 'status' => 401 )
-				);
+				return self::login_failed();
 			}
 		}
 
+		return self::second_factor_error();
+	}
+
+	/**
+	 * The one answer for a wrong login or password: telling them apart says whether an account exists.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return WP_Error
+	 */
+	public static function login_failed() {
+		return new WP_Error(
+			'wb_listora_login_failed',
+			__( 'The username or password you entered is incorrect.', 'wb-listora' ),
+			array( 'status' => 401 )
+		);
+	}
+
+	/**
+	 * The 409 that sends the member to the website sign-in, which can complete a second step.
+	 *
+	 * @return WP_Error
+	 */
+	private static function second_factor_error() {
 		return new WP_Error(
 			'wb_listora_second_factor',
 			__( 'This site needs another step to sign you in. Use the WordPress approval screen instead.', 'wb-listora' ),
 			array( 'status' => 409 )
 		);
+	}
+
+	/**
+	 * Does this member sign in with a second factor? BuddyNext, Two Factor, Wordfence Login Security and WP 2FA are read
+	 * through their own APIs; any other plugin answers through the filter.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param WP_User $user The member whose password was right.
+	 * @return bool
+	 */
+	private static function requires_interactive( WP_User $user ) {
+		$id     = (int) $user->ID;
+		$bn_2fa = class_exists( '\BuddyNext\Auth\TwoFactorService' );
+		$owner  = (string) ( App_Connect::bridge_info()['owner'] ?? '' );
+		// Fails closed: staff accounts, and a site where another plugin owns sign-in and we cannot ask it (BuddyNext
+		// can be asked, through its TwoFactorService, when that class is there).
+		$needs = user_can( $user, 'manage_options' ) || user_can( $user, 'edit_others_posts' )
+			|| ( 'wb-listora' !== $owner && ! ( 'buddynext' === $owner && $bn_2fa ) )
+			|| ( $bn_2fa && ( \BuddyNext\Auth\TwoFactorService::is_enabled( $id ) || \BuddyNext\Auth\TwoFactorService::is_required_for( $user ) ) )
+			|| ( class_exists( 'Two_Factor_Core' ) && method_exists( 'Two_Factor_Core', 'is_user_using_two_factor' ) && \Two_Factor_Core::is_user_using_two_factor( $id ) )
+			|| ( class_exists( '\WordfenceLS\Controller_Users' ) && method_exists( '\WordfenceLS\Controller_Users', 'has_2fa_active' ) && \WordfenceLS\Controller_Users::shared()->has_2fa_active( $user ) )
+			|| ( class_exists( '\WP2FA\Admin\Helpers\User_Helper' ) && method_exists( '\WP2FA\Admin\Helpers\User_Helper', 'is_user_using_two_factor' ) && \WP2FA\Admin\Helpers\User_Helper::is_user_using_two_factor( $id ) );
+
+		/**
+		 * Filter whether a member must sign in through the website (core's authorize screen) instead of the
+		 * app's password form, e.g. because another plugin gives them a second factor.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param bool    $needs Whether the member has a second factor.
+		 * @param WP_User $user  The member.
+		 */
+		return (bool) apply_filters( 'wb_listora_app_password_requires_interactive', $needs, $user );
 	}
 }

@@ -682,9 +682,10 @@ class Settings_Controller extends WP_REST_Controller {
 			/*
 			 * Pro-only gate for the native app.
 			 *
-			 * The mobile app is a Pro benefit, so Free always declares false.
-			 * WB Listora Pro flips this true via the `wb_listora_app_config`
-			 * filter, and ONLY when the site holds a valid Pro license. When
+			 * The mobile app is a Pro benefit, so Free declares false.
+			 * WB Listora Pro flips this true via the `wb_listora_app_enabled`
+			 * filter (App_Connect::app_enabled(), also read by the password
+			 * sign-in route), and ONLY when the site holds a valid Pro license. When
 			 * false the app shows a "requires WB Listora Pro" screen and
 			 * refuses to sign in, so it never runs against a free-only or
 			 * unlicensed install. Fail closed.
@@ -694,7 +695,7 @@ class Settings_Controller extends WP_REST_Controller {
 			 * never an authorization gate. Per-user authorization stays in the
 			 * REST permission callbacks.
 			 */
-			'app_enabled'       => false,
+			'app_enabled'       => \WBListora\Auth\App_Connect::app_enabled(),
 
 			/*
 			 * Minimum app build the site will serve. Lets us retire a broken

@@ -21,6 +21,7 @@ class AppPasswordFieldTest extends WP_UnitTestCase {
 	public function set_up() {
 		parent::set_up();
 		add_filter( 'wp_is_application_passwords_available', '__return_true' );
+		add_filter( 'wb_listora_app_enabled', '__return_true' );
 		add_filter( 'wb_listora_rate_limit_bypass', '__return_true' );
 		do_action( 'rest_api_init' );
 		$this->user_id = (int) self::factory()->user->create(

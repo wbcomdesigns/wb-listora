@@ -72,7 +72,8 @@ class Auth_Controller extends WP_REST_Controller {
 						'username' => array(
 							'required'          => true,
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_text_field',
+							'maxLength'         => 100,
+							'validate_callback' => 'rest_validate_request_arg',
 							'description'       => __( 'Your email address or username.', 'wb-listora' ),
 						),
 						'password' => array(
@@ -110,22 +111,40 @@ class Auth_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function issue_app_password( WP_REST_Request $request ) {
+		// The plugin's own per-IP cap, first: every attempt counts here, bounding even a slow distributed probe,
+		// and it runs before any username work. `app_password` is a real key in Rate_Limiter::DEFAULTS; an UNKNOWN
+		// action returns true (unlimited) from config_for(), so the registry entry is what makes this enforce.
+		$coarse = Rate_Limiter::check( 'app_password' );
+		if ( is_wp_error( $coarse ) ) {
+			return $coarse;
+		}
+
+		// Core sanitizes the login again inside get_user_by() and wp_authenticate(), and one sanitize_user() pass is
+		// not idempotent (`member%4&a;1@...` becomes `member%41@...`, then `member@...`). A login it would change is
+		// refused with the uniform answer, so the bucket below is always keyed on the exact login core tries. No
+		// real login changes. Not counted as a failure; nothing is looked up.
+		$username = (string) $request->get_param( 'username' );
+		if ( strlen( $username ) > 100 || trim( sanitize_user( $username ) ) !== $username ) {
+			return App_Credentials::login_failed();
+		}
+
 		// Throttle BEFORE a credential is read. Two failure buckets, because
 		// one alone is not enough: the IP bucket stops one host grinding
 		// through passwords, the username bucket stops a distributed run at a
 		// single account. Only rejected CREDENTIALS count against them.
-		$username = (string) $request->get_param( 'username' );
-		$ip       = wb_listora_client_ip() ?: 'unknown';
+		$ip = wb_listora_client_ip() ?: 'unknown';
 
-		// One account, one bucket: WordPress signs a user in by login OR email, and counting
-		// the two spellings separately doubled the guesses an attacker got at one account.
-		$account = get_user_by( 'login', $username );
-		if ( ! $account && is_email( $username ) ) {
-			$account = get_user_by( 'email', $username );
-		}
-		$buckets = array( 'ip:' . $ip, 'user:' . strtolower( $account ? $account->user_login : $username ) );
+		// Three buckets in separate namespaces. `ip:` and `typed:` (exactly what was sent) answer 429, the same for an
+		// account that exists and one that does not. `acct:` (the resolved account) catches a run spread over
+		// spellings, but a 429 from it would say "this account exists", so it answers like a wrong password: the same
+		// 401, the same failures counted, and a password hash checked for the same time spent.
+		$said     = array( 'ip:' . $ip, 'typed:' . strtolower( $username ) );
+		$by_login = get_user_by( 'login', $username );
+		$by_email = is_email( $username ) ? get_user_by( 'email', $username ) : false;
+		$user     = $by_login ? $by_login : $by_email;
+		$account  = $user ? 'acct:' . (int) $user->ID : '';
 
-		foreach ( $buckets as $bucket ) {
+		foreach ( $said as $bucket ) {
 			$wait = App_Credentials::lockout_remaining( $bucket );
 			if ( $wait > 0 ) {
 				return new WP_Error(
@@ -138,15 +157,17 @@ class Auth_Controller extends WP_REST_Controller {
 				);
 			}
 		}
-
-		// The plugin's own per-IP cap on top — every attempt counts here,
-		// bounding even a slow distributed probe. `app_password` is a real key
-		// in Rate_Limiter::DEFAULTS; an UNKNOWN action returns true (unlimited)
-		// from config_for(), so the registry entry is what makes this enforce.
-		$coarse = Rate_Limiter::check( 'app_password' );
-		if ( is_wp_error( $coarse ) ) {
-			return $coarse;
+		// One login that is also another member's email: core would try both, but one bucket cannot track both, so
+		// it is refused. Signing in as either still works by the other spelling.
+		$ambiguous = $by_login && $by_email && (int) $by_login->ID !== (int) $by_email->ID;
+		if ( $ambiguous || ( '' !== $account && App_Credentials::is_locked_out( $account ) ) ) {
+			wp_check_password( (string) $request->get_param( 'password' ), '$wp$2y$10$xnzgtEPjWQ7JXBf.9lwcCeIjm8E3lJ78btXofSrrPd1F6UbRIHn5m' /* wp_hash_password() of a throwaway string. */ );
+			foreach ( $said as $bucket ) {
+				App_Credentials::record_failure( $bucket );
+			}
+			return App_Credentials::login_failed();
 		}
+		$buckets = array_filter( array_merge( $said, array( $account ) ) );
 
 		$app_name = (string) $request->get_param( 'app_name' );
 		$app_id   = (string) $request->get_param( 'app_id' );
@@ -168,8 +189,12 @@ class Auth_Controller extends WP_REST_Controller {
 			return $result;
 		}
 
-		foreach ( $buckets as $bucket ) {
-			App_Credentials::clear_failures( $bucket );
+		// Only the member who signed in: not the IP (signing in to one's own account must not reset a run against
+		// others) and not a bucket some other account shares.
+		$signed_in = get_user_by( 'login', $result['user_login'] );
+		App_Credentials::clear_failures( $said[1] );
+		if ( $signed_in ) {
+			App_Credentials::clear_failures( 'acct:' . (int) $signed_in->ID );
 		}
 
 		$response = new WP_REST_Response( $result, 200 );
