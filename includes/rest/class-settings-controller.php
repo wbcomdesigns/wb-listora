@@ -804,6 +804,14 @@ class Settings_Controller extends WP_REST_Controller {
 		 */
 		$data = (array) apply_filters( 'wb_listora_app_config', $data, $request );
 
+		// After the filter, so it follows Pro's White Label: the owner's own logo is the app's light logo,
+		// with no dark logo so dark mode shows the same tile. The theme's logos stay only while logo_url is the theme's.
+		$own_logo = (string) ( $data['branding']['logo_url'] ?? '' );
+		if ( '' !== $own_logo && $own_logo !== (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ) ) {
+			$data['branding']['logo_light_url'] = $own_logo;
+			$data['branding']['logo_dark_url']  = '';
+		}
+
 		// After the filter, so it follows what Pro and the site decided.
 		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) ) {
 			$data['disabled'] = array(
