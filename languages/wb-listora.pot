@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T12:42:14+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:42:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -242,7 +242,7 @@ msgstr ""
 #: includes/admin/class-listing-columns.php:180
 #: includes/class-assets.php:365
 #: includes/import-export/class-hivepress-migrator.php:274
-#: includes/search/search-url-helpers.php:237
+#: includes/search/search-url-helpers.php:262
 #: templates/blocks/listing-card/card-image.php:77
 #: templates/blocks/user-dashboard/tab-listings.php:267
 #: src/blocks/listing-featured/index.js:64
@@ -253,13 +253,13 @@ msgstr ""
 #: blocks/listing-detail/render.php:495
 #: includes/class-assets.php:368
 #: includes/import-export/class-hivepress-migrator.php:280
-#: includes/search/search-url-helpers.php:238
+#: includes/search/search-url-helpers.php:263
 msgid "Verified"
 msgstr ""
 
 #: blocks/listing-detail/render.php:505
 #: blocks/listing-detail/render.php:506
-#: includes/search/search-url-helpers.php:236
+#: includes/search/search-url-helpers.php:261
 msgid "Open now"
 msgstr ""
 
@@ -7906,15 +7906,15 @@ msgstr ""
 #: includes/rest/class-favorites-controller.php:241
 #: includes/rest/class-listings-controller.php:808
 #: includes/rest/class-listings-controller.php:825
-#: includes/rest/class-listings-controller.php:1150
-#: includes/rest/class-listings-controller.php:1219
-#: includes/rest/class-listings-controller.php:1304
-#: includes/rest/class-listings-controller.php:1394
-#: includes/rest/class-listings-controller.php:1524
-#: includes/rest/class-listings-controller.php:1622
-#: includes/rest/class-listings-controller.php:1730
-#: includes/rest/class-listings-controller.php:2033
-#: includes/rest/class-listings-controller.php:2054
+#: includes/rest/class-listings-controller.php:1152
+#: includes/rest/class-listings-controller.php:1221
+#: includes/rest/class-listings-controller.php:1306
+#: includes/rest/class-listings-controller.php:1396
+#: includes/rest/class-listings-controller.php:1526
+#: includes/rest/class-listings-controller.php:1624
+#: includes/rest/class-listings-controller.php:1732
+#: includes/rest/class-listings-controller.php:2035
+#: includes/rest/class-listings-controller.php:2056
 #: includes/rest/class-reviews-controller.php:235
 #: includes/rest/class-reviews-controller.php:482
 #: includes/rest/class-services-controller.php:228
@@ -15445,7 +15445,7 @@ msgid "Could not unfeature this listing."
 msgstr ""
 
 #: includes/rest/class-listings-controller.php:614
-#: includes/rest/class-listings-controller.php:1202
+#: includes/rest/class-listings-controller.php:1204
 msgid "You do not have permission to delete this listing."
 msgstr ""
 
@@ -15457,156 +15457,156 @@ msgstr ""
 msgid "Unknown moderation action."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1201
+#: includes/rest/class-listings-controller.php:1203
 msgid "You must be logged in to delete a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1241
+#: includes/rest/class-listings-controller.php:1243
 msgid "Unable to delete listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1269
+#: includes/rest/class-listings-controller.php:1271
 msgid "Listing deleted successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1285
+#: includes/rest/class-listings-controller.php:1287
 msgid "You must be logged in to deactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1286
+#: includes/rest/class-listings-controller.php:1288
 msgid "You do not have permission to deactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1316
+#: includes/rest/class-listings-controller.php:1318
 msgid "Listing is already deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1329
+#: includes/rest/class-listings-controller.php:1331
 msgid "Only a published listing can be deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1358
+#: includes/rest/class-listings-controller.php:1360
 msgid "Listing deactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1379
+#: includes/rest/class-listings-controller.php:1381
 msgid "Listing reports are not enabled."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1402
+#: includes/rest/class-listings-controller.php:1404
 msgid "You cannot report your own listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1441
+#: includes/rest/class-listings-controller.php:1443
 msgid "You have already reported this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1502
+#: includes/rest/class-listings-controller.php:1504
 msgid "You must be logged in to reactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1503
+#: includes/rest/class-listings-controller.php:1505
 msgid "You do not have permission to reactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1535
+#: includes/rest/class-listings-controller.php:1537
 msgid "Listing is already active."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1544
+#: includes/rest/class-listings-controller.php:1546
 msgid "Only deactivated listings can be reactivated. For expired listings, use Renew instead."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1568
+#: includes/rest/class-listings-controller.php:1570
 msgid "This listing expired while it was deactivated. Renew it to list it again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1585
+#: includes/rest/class-listings-controller.php:1587
 msgid "Listing reactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1601
+#: includes/rest/class-listings-controller.php:1603
 msgid "You must be logged in to feature a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1602
+#: includes/rest/class-listings-controller.php:1604
 msgid "You do not have permission to feature this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1650
+#: includes/rest/class-listings-controller.php:1652
 msgid "This listing is already featured."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1663
+#: includes/rest/class-listings-controller.php:1665
 msgid "Featuring is not available for this listing."
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1677
+#: includes/rest/class-listings-controller.php:1679
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1686
+#: includes/rest/class-listings-controller.php:1688
 msgid "Unable to feature this listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1703
+#: includes/rest/class-listings-controller.php:1705
 msgid "Your listing is now featured permanently."
 msgstr ""
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1706
+#: includes/rest/class-listings-controller.php:1708
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1906
+#: includes/rest/class-listings-controller.php:1908
 msgid "You must be logged in to renew a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1907
+#: includes/rest/class-listings-controller.php:1909
 msgid "You do not have permission to renew this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1978
-#: includes/rest/class-listings-controller.php:2062
+#: includes/rest/class-listings-controller.php:1980
+#: includes/rest/class-listings-controller.php:2064
 msgid "Renewal is disabled on this site."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1983
+#: includes/rest/class-listings-controller.php:1985
 msgid "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1993
+#: includes/rest/class-listings-controller.php:1995
 #, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/rest/class-listings-controller.php:2096
+#: includes/rest/class-listings-controller.php:2098
 msgid "Listing not ready to renew yet."
 msgstr ""
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2144
+#: includes/rest/class-listings-controller.php:2146
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2148
+#: includes/rest/class-listings-controller.php:2150
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2249
+#: includes/rest/class-listings-controller.php:2251
 #, php-format
 msgid "Listing renewed until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2252
+#: includes/rest/class-listings-controller.php:2254
 msgid "Listing renewed. It no longer expires."
 msgstr ""
 
@@ -16091,27 +16091,27 @@ msgid "By %s"
 msgstr ""
 
 #. translators: %d: minimum star rating.
-#: includes/search/search-url-helpers.php:233
+#: includes/search/search-url-helpers.php:258
 #, php-format
 msgid "%d+ star"
 msgid_plural "%d+ stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/search/search-url-helpers.php:246
+#: includes/search/search-url-helpers.php:271
 msgid "Near a location"
 msgstr ""
 
-#: includes/search/search-url-helpers.php:249
+#: includes/search/search-url-helpers.php:274
 #: templates/blocks/listing-search/filters.php:360
 msgid "Today"
 msgstr ""
 
-#: includes/search/search-url-helpers.php:250
+#: includes/search/search-url-helpers.php:275
 msgid "This weekend"
 msgstr ""
 
-#: includes/search/search-url-helpers.php:251
+#: includes/search/search-url-helpers.php:276
 msgid "Happening now"
 msgstr ""
 

@@ -2124,7 +2124,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1350",
+      "where": "includes/rest/class-listings-controller.php:1354",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2136,7 +2136,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1262",
+      "where": "includes/rest/class-listings-controller.php:1266",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2336,7 +2336,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1577",
+      "where": "includes/rest/class-listings-controller.php:1581",
       "purpose": "Fires after a listing is reactivated via REST. Lets Pro re-run validations or reseed expiry/featured state.",
       "consumed_by": []
     },
@@ -2396,7 +2396,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:2217",
+      "where": "includes/rest/class-listings-controller.php:2221",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -3059,7 +3059,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1229",
+      "where": "includes/rest/class-listings-controller.php:1233",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3215,7 +3215,7 @@
         "int $post_id",
         "mixed($context) $context"
       ],
-      "where": "includes/rest/class-listings-controller.php:2123",
+      "where": "includes/rest/class-listings-controller.php:2127",
       "purpose": "Pre-action hook for modification",
       "consumed_by": [
         {
@@ -5014,7 +5014,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:2230",
+      "where": "includes/rest/class-listings-controller.php:2234",
       "purpose": "Listing renewal completion",
       "consumed_by": [
         {
@@ -5056,7 +5056,7 @@
         "array $report",
         "int $count"
       ],
-      "where": "includes/rest/class-listings-controller.php:1482",
+      "where": "includes/rest/class-listings-controller.php:1486",
       "purpose": "Fires after a listing is reported. Free's Notifications listens and emails administrators + moderators (card 10317616906).",
       "consumed_by": [
         "wb-listora"
@@ -5197,7 +5197,7 @@
         "int $post_id",
         "mixed"
       ],
-      "where": "includes/rest/class-listings-controller.php:1254",
+      "where": "includes/rest/class-listings-controller.php:1258",
       "purpose": "Listing trash action",
       "consumed_by": []
     },
@@ -5374,7 +5374,7 @@
       "args_signature": [
         "int"
       ],
-      "where": "includes/rest/class-listings-controller.php:1467",
+      "where": "includes/rest/class-listings-controller.php:1471",
       "purpose": "Cap on reports stored per listing (default 200).",
       "consumed_by": []
     },
@@ -5936,7 +5936,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1954",
+      "where": "includes/rest/class-listings-controller.php:1958",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -5949,7 +5949,7 @@
         "int $post_id",
         "int $plan_id"
       ],
-      "where": "includes/rest/class-listings-controller.php:1961",
+      "where": "includes/rest/class-listings-controller.php:1965",
       "purpose": "Listing renewal pricing",
       "consumed_by": []
     },
@@ -6217,7 +6217,7 @@
         "WP_Post|int $post",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-listings-controller.php:1118",
+      "where": "includes/rest/class-listings-controller.php:1122",
       "purpose": "REST API response data",
       "consumed_by": [
         {
