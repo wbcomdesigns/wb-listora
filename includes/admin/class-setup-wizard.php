@@ -581,6 +581,8 @@ class Setup_Wizard {
 	private function render_step_location( $data ) {
 		// The same picker as Settings > Maps: a found place fills the fields below.
 		Listing_Fields_Metabox::enqueue_map_picker_assets();
+		// A newly typed place drops the old position, so going on without picking a match asks for it.
+		wp_add_inline_script( 'listora-admin-map-picker', "document.getElementById( 'wizard-place' )?.addEventListener( 'input', ( e ) => { if ( e.isTrusted ) [ 'wizard-lat', 'wizard-lng' ].forEach( ( id ) => { const f = document.getElementById( id ); f.value = e.target.value.trim() ? '' : f.defaultValue; } ); } );" );
 		$tiles  = wb_listora_get_map_tiles( 'osm' );
 		$tile   = Map_Settings_Tab::default_tile(); // The source is chosen one step later.
 		$center = Map_Settings_Tab::chosen_center();

@@ -1174,6 +1174,10 @@
 		align-items: stretch;
 	}
 
+	.listora-submission__draft-resume p {
+		flex-basis: auto;
+	}
+
 	.listora-submission__draft-resume-actions {
 		justify-content: flex-end;
 	}

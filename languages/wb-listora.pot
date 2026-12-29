@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T03:05:46+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:26:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -639,7 +639,7 @@ msgstr ""
 
 #: blocks/user-dashboard/render.php:40
 #: includes/admin/class-health-check.php:455
-#: includes/admin/class-setup-wizard.php:763
+#: includes/admin/class-setup-wizard.php:765
 #: includes/page-registry-helpers.php:361
 msgid "My Dashboard"
 msgstr ""
@@ -683,7 +683,7 @@ msgstr ""
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-settings-page.php:1143
-#: includes/admin/class-setup-wizard.php:758
+#: includes/admin/class-setup-wizard.php:760
 #: includes/page-registry-helpers.php:346
 msgid "Add Listing"
 msgstr ""
@@ -2823,7 +2823,7 @@ msgid "Importing demo listings in the background…"
 msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:58
-#: includes/admin/class-setup-wizard.php:1184
+#: includes/admin/class-setup-wizard.php:1186
 msgid "Demo import progress"
 msgstr ""
 
@@ -3790,8 +3790,8 @@ msgid "Reply"
 msgstr ""
 
 #: includes/admin/class-leads-page.php:254
-#: includes/admin/class-setup-wizard.php:830
-#: includes/admin/class-setup-wizard.php:853
+#: includes/admin/class-setup-wizard.php:832
+#: includes/admin/class-setup-wizard.php:855
 #: includes/class-assets.php:456
 #: templates/blocks/user-dashboard/overview-recent.php:83
 #: templates/blocks/user-dashboard/tab-listings.php:516
@@ -4242,7 +4242,7 @@ msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:86
 #: includes/admin/class-pro-promotion.php:250
-#: includes/admin/class-setup-wizard.php:692
+#: includes/admin/class-setup-wizard.php:694
 #: includes/core/class-legacy-google-map-provider.php:35
 #: includes/integrations/free-vs-pro.php:30
 msgid "Google Maps"
@@ -4266,7 +4266,7 @@ msgid "The address your map images come from. Each provider has its own terms of
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:121
-#: includes/admin/class-setup-wizard.php:719
+#: includes/admin/class-setup-wizard.php:721
 msgid "Tile attribution"
 msgstr ""
 
@@ -4284,17 +4284,17 @@ msgid "The place and zoom a map opens on before any listing is in view."
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:153
-#: includes/admin/class-setup-wizard.php:597
+#: includes/admin/class-setup-wizard.php:599
 msgid "Find a place"
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:154
-#: includes/admin/class-setup-wizard.php:598
+#: includes/admin/class-setup-wizard.php:600
 msgid "City, address or landmark"
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:165
-#: includes/admin/class-setup-wizard.php:609
+#: includes/admin/class-setup-wizard.php:611
 msgid "Map: drag the pin or click to set where maps start"
 msgstr ""
 
@@ -5244,7 +5244,7 @@ msgid "Single listing URL segment (e.g. /listing/{slug}/). Changing this re-flus
 msgstr ""
 
 #: includes/admin/class-settings-page.php:992
-#: includes/admin/class-setup-wizard.php:613
+#: includes/admin/class-setup-wizard.php:615
 #: includes/class-template-helpers.php:628
 #: includes/core/class-settings-registry.php:511
 #: includes/import-export/class-geodirectory-migrator.php:301
@@ -5261,7 +5261,7 @@ msgid "Shared with the mobile app to say where your directory is based; it does 
 msgstr ""
 
 #: includes/admin/class-settings-page.php:999
-#: includes/admin/class-setup-wizard.php:618
+#: includes/admin/class-setup-wizard.php:620
 #: includes/core/class-settings-registry.php:512
 #: includes/import-export/class-geodirectory-migrator.php:289
 #: includes/submission-field-renderer.php:402
@@ -5882,103 +5882,103 @@ msgstr ""
 msgid "Select one or more listing types. You can add more later."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:588
+#: includes/admin/class-setup-wizard.php:590
 msgid "Where is your directory based?"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:589
+#: includes/admin/class-setup-wizard.php:591
 msgid "Maps open here. Find your city, or drag the pin."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:592
+#: includes/admin/class-setup-wizard.php:594
 msgid "Pick the place on the map, or tick \"global directory\" below."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:625
+#: includes/admin/class-setup-wizard.php:627
 #: includes/import-export/class-directorist-migrator.php:234
 #: includes/import-export/class-geodirectory-migrator.php:265
 msgid "Latitude"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:629
+#: includes/admin/class-setup-wizard.php:631
 #: includes/import-export/class-directorist-migrator.php:239
 #: includes/import-export/class-geodirectory-migrator.php:271
 msgid "Longitude"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:636
+#: includes/admin/class-setup-wizard.php:638
 msgid "This is a global directory (no default location)"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:657
+#: includes/admin/class-setup-wizard.php:659
 msgid "Choose your map provider"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:663
+#: includes/admin/class-setup-wizard.php:665
 msgid "OpenStreetMap (Leaflet)"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:664
+#: includes/admin/class-setup-wizard.php:666
 msgid "Free and ready to use, no key needed."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:683
+#: includes/admin/class-setup-wizard.php:685
 msgid "Needs a key from the provider. Add it under Settings, Maps after setup."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:695
+#: includes/admin/class-setup-wizard.php:697
 msgid "Requires an API key and billing. Available with Pro plugin."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:703
+#: includes/admin/class-setup-wizard.php:705
 msgid "You can change this any time in Settings > Maps."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:706
+#: includes/admin/class-setup-wizard.php:708
 msgid "Map tile server"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:729
+#: includes/admin/class-setup-wizard.php:731
 msgid "The credit line your tile provider requires. Most providers state the exact wording in their terms."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:753
+#: includes/admin/class-setup-wizard.php:755
 msgid "Directory Home"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:782
+#: includes/admin/class-setup-wizard.php:784
 #: includes/page-registry-helpers.php:383
 msgid "Browse Categories"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:783
+#: includes/admin/class-setup-wizard.php:785
 #: includes/page-registry-helpers.php:398
 msgid "Featured Listings"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:784
+#: includes/admin/class-setup-wizard.php:786
 #: includes/page-registry-helpers.php:413
 msgid "Events Calendar"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:791
+#: includes/admin/class-setup-wizard.php:793
 msgid "These pages are ready"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:792
+#: includes/admin/class-setup-wizard.php:794
 msgid "Your directory pages"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:800
+#: includes/admin/class-setup-wizard.php:802
 msgid "Each one comes with the right blocks already in place - open them in the block editor any time to change the copy and layout."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:801
+#: includes/admin/class-setup-wizard.php:803
 msgid "Anything missing below is created when you continue. Each page comes with the right blocks already in place - open them in the block editor any time to change the copy and layout."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:827
-#: includes/admin/class-setup-wizard.php:852
+#: includes/admin/class-setup-wizard.php:829
+#: includes/admin/class-setup-wizard.php:854
 #: includes/admin/class-type-editor.php:396
 #: includes/class-assets.php:314
 #: templates/blocks/user-dashboard/overview-recent.php:78
@@ -5987,182 +5987,182 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:856
+#: includes/admin/class-setup-wizard.php:858
 msgid "(will be created when you continue)"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:862
+#: includes/admin/class-setup-wizard.php:864
 msgid "Optional pages"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:863
+#: includes/admin/class-setup-wizard.php:865
 msgid "Three more pages you can add. Tick the ones you want, and they are created when you continue."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:870
+#: includes/admin/class-setup-wizard.php:872
 msgid "already on your site"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:911
+#: includes/admin/class-setup-wizard.php:913
 msgid "Want some sample listings?"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:912
+#: includes/admin/class-setup-wizard.php:914
 msgid "Choose a demo content pack to see how your directory looks with real content. Each pack includes sample listings with reviews and categories."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:919
+#: includes/admin/class-setup-wizard.php:921
 msgid "Restaurant Directory"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:920
+#: includes/admin/class-setup-wizard.php:922
 msgid "20 restaurants with reviews, hours, and cuisines"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:928
+#: includes/admin/class-setup-wizard.php:930
 msgid "Job Board"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:929
+#: includes/admin/class-setup-wizard.php:931
 msgid "20 job listings with salaries and skills"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:937
+#: includes/admin/class-setup-wizard.php:939
 #: includes/core/class-listing-type-defaults.php:456
 msgid "Real Estate"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:938
+#: includes/admin/class-setup-wizard.php:940
 msgid "20 properties for sale and rent in NYC"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:946
+#: includes/admin/class-setup-wizard.php:948
 msgid "Hotel Directory"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:947
+#: includes/admin/class-setup-wizard.php:949
 msgid "20 hotels from budget to luxury"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:955
+#: includes/admin/class-setup-wizard.php:957
 msgid "General Directory"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:956
+#: includes/admin/class-setup-wizard.php:958
 msgid "20 mixed listings: businesses, restaurants, hotels and homes"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:964
+#: includes/admin/class-setup-wizard.php:966
 msgid "Classifieds"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:965
+#: includes/admin/class-setup-wizard.php:967
 msgid "8 used items and services for hire"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:973
+#: includes/admin/class-setup-wizard.php:975
 #: includes/core/class-listing-type-defaults.php:207
 #: includes/core/class-listing-type-defaults.php:1187
 #: includes/core/class-listing-type-defaults.php:1407
 msgid "Education"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:974
+#: includes/admin/class-setup-wizard.php:976
 msgid "6 schools, courses, and bootcamps"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:982
+#: includes/admin/class-setup-wizard.php:984
 #: includes/core/class-listing-type-defaults.php:1183
 #: includes/core/class-listing-type-defaults.php:1203
 msgid "Healthcare"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:983
+#: includes/admin/class-setup-wizard.php:985
 msgid "6 clinics and doctors, ready for Google search results"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:991
+#: includes/admin/class-setup-wizard.php:993
 msgid "Places & Attractions"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:992
+#: includes/admin/class-setup-wizard.php:994
 msgid "8 parks, museums, and tourist attractions"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1000
+#: includes/admin/class-setup-wizard.php:1002
 #: includes/core/class-demo-content.php:79
 msgid "Events"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1001
+#: includes/admin/class-setup-wizard.php:1003
 msgid "8 upcoming concerts, conferences and workshops, dated from the day you import"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1009
+#: includes/admin/class-setup-wizard.php:1011
 msgid "All packs"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1010
+#: includes/admin/class-setup-wizard.php:1012
 msgid "100+ listings across all 10 listing types, with photos, reviews and services."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1019
+#: includes/admin/class-setup-wizard.php:1021
 msgid "Import selected pack (recommended)"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1025
+#: includes/admin/class-setup-wizard.php:1027
 msgid "Skip demo content - I will add my own listings"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1066
+#: includes/admin/class-setup-wizard.php:1068
 msgid "Your directory is ready!"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1067
+#: includes/admin/class-setup-wizard.php:1069
 msgid "Setup is saved, but the demo import did not finish"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1068
+#: includes/admin/class-setup-wizard.php:1070
 msgid "Everything is set up. Here's what you can do next:"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1069
+#: includes/admin/class-setup-wizard.php:1071
 msgid "Some demo content could not be created. Your settings are saved - run the wizard again to retry the import, or add your own listings."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1076
+#: includes/admin/class-setup-wizard.php:1078
 msgid "Almost there - your demo content is importing"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1087
+#: includes/admin/class-setup-wizard.php:1089
 msgid "Setup is saved. Your listings are being created in the background - you can start exploring now and they will appear as they land."
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1100
+#: includes/admin/class-setup-wizard.php:1102
 msgid "View Your Directory →"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1103
+#: includes/admin/class-setup-wizard.php:1105
 #: templates/blocks/user-dashboard/tab-listings.php:101
 msgid "Add Your First Listing"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1106
+#: includes/admin/class-setup-wizard.php:1108
 msgid "Configure Settings"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1127
+#: includes/admin/class-setup-wizard.php:1129
 #: templates/blocks/listing-submission/submission.php:125
 #: templates/blocks/listing-submission/submission.php:136
 #: templates/emails/claim-approved.php:48
 msgid "Go to Dashboard"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1176
+#: includes/admin/class-setup-wizard.php:1178
 msgid "Importing demo content in the background…"
 msgstr ""
 
-#: includes/admin/class-setup-wizard.php:1190
+#: includes/admin/class-setup-wizard.php:1192
 msgid "items imported"
 msgstr ""
 
@@ -14727,7 +14727,7 @@ msgstr ""
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1479
+#: includes/privacy/class-account-deletion.php:1513
 msgid "You can only cancel your own account deletion."
 msgstr ""
 

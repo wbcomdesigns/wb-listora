@@ -251,7 +251,6 @@
 }
 
 .listora-wizard__option-card input[type="radio"] {
-	display: inline;
 	flex-shrink: 0;
 }
 
