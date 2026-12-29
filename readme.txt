@@ -45,6 +45,7 @@ The mobile app shows your logo without extra setup.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
+* New      - The site admin gets an email when a review waits for approval. Switch it off under Settings > Notifications.
 * New      - Delete my account waits 7 days: confirming from the email pauses the account and hides its listings (including ones waiting for approval), reviews, quotes and profile, and Cancel deletion brings everything back.
 * New      - The member's dashboard shows the deletion date with a Cancel deletion button, and Listora > Tools > Account deletions lists every member waiting, with Cancel.
 * Improve  - A member who signed up with Google or Apple can delete their account from the app without a password.

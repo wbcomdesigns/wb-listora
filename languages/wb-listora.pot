@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T02:55:17+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:02:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -846,7 +846,8 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:386
 #: includes/admin/class-email-templates-page.php:393
 #: includes/admin/class-email-templates-page.php:400
-#: includes/admin/class-email-templates-page.php:414
+#: includes/admin/class-email-templates-page.php:407
+#: includes/admin/class-email-templates-page.php:421
 #: includes/admin/class-settings-page.php:501
 #: includes/admin/class-type-editor.php:700
 #: includes/class-template-helpers.php:502
@@ -881,9 +882,9 @@ msgstr ""
 #: includes/admin/class-admin.php:528
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:2249
-#: includes/admin/class-email-templates-page.php:423
 #: includes/admin/class-email-templates-page.php:430
 #: includes/admin/class-email-templates-page.php:437
+#: includes/admin/class-email-templates-page.php:444
 #: templates/blocks/user-dashboard/tab-profile.php:193
 msgid "Claims"
 msgstr ""
@@ -1040,7 +1041,7 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:363
 #: includes/admin/class-email-templates-page.php:370
 #: includes/admin/class-email-templates-page.php:377
-#: includes/admin/class-email-templates-page.php:407
+#: includes/admin/class-email-templates-page.php:414
 #: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-settings-page.php:1145
 #: includes/admin/class-settings-page.php:1171
@@ -1951,8 +1952,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:2286
 #: includes/admin/class-admin.php:2479
-#: includes/admin/class-email-templates-page.php:431
 #: includes/admin/class-email-templates-page.php:438
+#: includes/admin/class-email-templates-page.php:445
 msgid "Claimant"
 msgstr ""
 
@@ -3014,7 +3015,7 @@ msgid "Resent"
 msgstr ""
 
 #: includes/admin/class-email-log-page.php:263
-#: includes/admin/class-email-templates-page.php:556
+#: includes/admin/class-email-templates-page.php:563
 #: includes/class-assets.php:852
 msgid "Subject"
 msgstr ""
@@ -3025,7 +3026,8 @@ msgstr ""
 
 #: includes/admin/class-email-templates-page.php:315
 #: includes/admin/class-email-templates-page.php:322
-#: includes/admin/class-email-templates-page.php:424
+#: includes/admin/class-email-templates-page.php:394
+#: includes/admin/class-email-templates-page.php:431
 msgid "Site admin"
 msgstr ""
 
@@ -3053,8 +3055,8 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:371
 #: includes/admin/class-email-templates-page.php:378
 #: includes/admin/class-email-templates-page.php:387
-#: includes/admin/class-email-templates-page.php:408
 #: includes/admin/class-email-templates-page.php:415
+#: includes/admin/class-email-templates-page.php:422
 msgid "Listing owner"
 msgstr ""
 
@@ -3140,94 +3142,102 @@ msgstr ""
 msgid "Sent to listing owner when they receive a new review."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:394
-#: includes/admin/class-email-templates-page.php:401
-msgid "Reviewer"
-msgstr ""
-
 #: includes/admin/class-email-templates-page.php:395
-msgid "Owner replied to review"
+msgid "Review waiting for approval"
 msgstr ""
 
 #: includes/admin/class-email-templates-page.php:396
-msgid "Sent to the reviewer when the listing owner responds."
+msgid "Sent to admin when a new or edited review waits for approval. Not sent when reviews are approved automatically."
+msgstr ""
+
+#: includes/admin/class-email-templates-page.php:401
+#: includes/admin/class-email-templates-page.php:408
+msgid "Reviewer"
 msgstr ""
 
 #: includes/admin/class-email-templates-page.php:402
+msgid "Owner replied to review"
+msgstr ""
+
+#: includes/admin/class-email-templates-page.php:403
+msgid "Sent to the reviewer when the listing owner responds."
+msgstr ""
+
+#: includes/admin/class-email-templates-page.php:409
 #: includes/rest/class-unsubscribe-controller.php:262
 msgid "Helpful-vote milestone"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:403
+#: includes/admin/class-email-templates-page.php:410
 msgid "Sent to the reviewer when their review reaches a helpful-vote milestone."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:409
+#: includes/admin/class-email-templates-page.php:416
 #: includes/rest/class-unsubscribe-controller.php:264
 #: includes/workflow/class-weekly-summary.php:148
 msgid "Weekly summary"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:410
+#: includes/admin/class-email-templates-page.php:417
 msgid "Sent on Monday morning to owners whose listings had views, clicks, leads or reviews in the last seven days: the week against the one before, and any lead still waiting for a reply. Quiet weeks send nothing. Owners can stop it from the email or their dashboard."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:416
+#: includes/admin/class-email-templates-page.php:423
 msgid "Reply reminder"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:417
+#: includes/admin/class-email-templates-page.php:424
 msgid "Sent to the owner when reviews are waiting for a reply."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:425
+#: includes/admin/class-email-templates-page.php:432
 msgid "Claim submitted"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:426
+#: includes/admin/class-email-templates-page.php:433
 msgid "Sent to admin when a claim is filed on a listing."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:432
+#: includes/admin/class-email-templates-page.php:439
 #: includes/workflow/class-suite-notifications.php:221
 msgid "Claim approved"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:433
+#: includes/admin/class-email-templates-page.php:440
 msgid "Sent to the claimant when their claim is accepted."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:439
+#: includes/admin/class-email-templates-page.php:446
 #: includes/workflow/class-suite-notifications.php:222
 msgid "Claim rejected"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:440
+#: includes/admin/class-email-templates-page.php:447
 msgid "Sent to the claimant when their claim is denied."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:446
+#: includes/admin/class-email-templates-page.php:453
 #: templates/blocks/user-dashboard/nav.php:183
 msgid "Account"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:447
+#: includes/admin/class-email-templates-page.php:454
 msgid "Submitter"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:448
+#: includes/admin/class-email-templates-page.php:455
 msgid "Verify email to publish"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:449
+#: includes/admin/class-email-templates-page.php:456
 msgid "Sent to a guest submitter asking them to verify their email."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:557
+#: includes/admin/class-email-templates-page.php:564
 msgid "Leave blank to keep the built-in subject"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:560
+#: includes/admin/class-email-templates-page.php:567
 #: includes/admin/class-leads-page.php:178
 #: includes/admin/class-leads-page.php:313
 #: includes/class-contact-form.php:490
@@ -3235,19 +3245,19 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:561
+#: includes/admin/class-email-templates-page.php:568
 msgid "Leave blank to keep the built-in message"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:564
+#: includes/admin/class-email-templates-page.php:571
 msgid "Placeholders (click to copy):"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:573
+#: includes/admin/class-email-templates-page.php:580
 msgid "Go back to the built-in email on save"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:594
+#: includes/admin/class-email-templates-page.php:601
 msgid "Email templates were not saved: the page expired. Reload and try again."
 msgstr ""
 
@@ -3732,7 +3742,7 @@ msgstr ""
 
 #. translators: %s: number of leads.
 #: includes/admin/class-leads-page.php:150
-#: includes/workflow/class-notifications.php:1925
+#: includes/workflow/class-notifications.php:1993
 #, php-format
 msgid "%s lead"
 msgid_plural "%s leads"
@@ -4490,7 +4500,7 @@ msgstr ""
 
 #: includes/admin/class-pages-settings.php:62
 #: includes/helpers.php:1130
-#: includes/workflow/class-notifications.php:943
+#: includes/workflow/class-notifications.php:1011
 msgid "Unknown"
 msgstr ""
 
@@ -8366,7 +8376,7 @@ msgstr ""
 
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #: includes/class-template-helpers.php:1642
-#: includes/workflow/class-notifications.php:1059
+#: includes/workflow/class-notifications.php:1127
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
@@ -11267,7 +11277,7 @@ msgid "Shown with the price, for example \"$1,200 per month\"."
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:91
-#: includes/workflow/class-notifications.php:1425
+#: includes/workflow/class-notifications.php:1493
 msgid "Business"
 msgstr ""
 
@@ -16238,9 +16248,9 @@ msgid "Add Photos"
 msgstr ""
 
 #: includes/workflow/class-email-log.php:263
-#: includes/workflow/class-notifications.php:1339
-#: includes/workflow/class-notifications.php:1344
-#: includes/workflow/class-notifications.php:1559
+#: includes/workflow/class-notifications.php:1407
+#: includes/workflow/class-notifications.php:1412
+#: includes/workflow/class-notifications.php:1627
 msgid "wp_mail() returned false."
 msgstr ""
 
@@ -16363,110 +16373,110 @@ msgstr ""
 msgid "Forever"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:369
+#: includes/workflow/class-notifications.php:371
 msgid "No reason provided."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:601
+#: includes/workflow/class-notifications.php:669
 msgid "The listing owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:727
+#: includes/workflow/class-notifications.php:795
 msgid "No additional details provided."
 msgstr ""
 
 #. translators: date format for the first day of the week, e.g. Nov 24.
-#: includes/workflow/class-notifications.php:1061
+#: includes/workflow/class-notifications.php:1129
 msgid "M j"
 msgstr ""
 
 #. translators: date format for the last day of the week, e.g. Nov 30, 2026.
-#: includes/workflow/class-notifications.php:1063
+#: includes/workflow/class-notifications.php:1131
 msgid "M j, Y"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1309
+#: includes/workflow/class-notifications.php:1377
 msgid "Invalid recipient email."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1324
+#: includes/workflow/class-notifications.php:1392
 msgid "This email has no sample to send."
 msgstr ""
 
 #. translators: %s: event key
-#: includes/workflow/class-notifications.php:1355
+#: includes/workflow/class-notifications.php:1423
 #, php-format
 msgid "Unknown notification event: %s"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1381
+#: includes/workflow/class-notifications.php:1449
 msgid "Send was attempted but no log entry was recorded."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1399
+#: includes/workflow/class-notifications.php:1467
 msgid "[Test] Sample Listing"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1401
-#: includes/workflow/class-notifications.php:1405
+#: includes/workflow/class-notifications.php:1469
+#: includes/workflow/class-notifications.php:1473
 msgid "Sample User"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1402
+#: includes/workflow/class-notifications.php:1470
 msgid "Sample Reviewer"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1403
+#: includes/workflow/class-notifications.php:1471
 msgid "Sample Claimant"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1414
+#: includes/workflow/class-notifications.php:1482
 msgid "This is a test rejection reason."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1415
+#: includes/workflow/class-notifications.php:1483
 msgid "This is a test admin note."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1417
+#: includes/workflow/class-notifications.php:1485
 msgid "Sample Review Title"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1418
+#: includes/workflow/class-notifications.php:1486
 msgid "This is the body of a sample review used to verify formatting."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1419
-#: includes/workflow/class-notifications.php:1420
+#: includes/workflow/class-notifications.php:1487
+#: includes/workflow/class-notifications.php:1488
 msgid "Thanks for your review. This is a sample owner reply."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1421
+#: includes/workflow/class-notifications.php:1489
 msgid "Sample Owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1427
-#: includes/workflow/class-notifications.php:1437
+#: includes/workflow/class-notifications.php:1495
+#: includes/workflow/class-notifications.php:1505
 msgid "Sample Visitor"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1430
-#: includes/workflow/class-notifications.php:1438
+#: includes/workflow/class-notifications.php:1498
+#: includes/workflow/class-notifications.php:1506
 msgid "Hi, is this available next Saturday for a group of six?"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1432
+#: includes/workflow/class-notifications.php:1500
 msgid "Nov 24 to Nov 30, 2026"
 msgstr ""
 
 #. translators: 1: listing title, 2: site name.
-#: includes/workflow/class-notifications.php:1709
+#: includes/workflow/class-notifications.php:1777
 #, php-format
 msgid "%1$s via %2$s"
 msgstr ""
 
 #. translators: %s: number of views.
-#: includes/workflow/class-notifications.php:1921
+#: includes/workflow/class-notifications.php:1989
 #: templates/blocks/user-dashboard/tab-listings.php:316
 #, php-format
 msgid "%s view"
@@ -16475,98 +16485,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of new reviews.
-#: includes/workflow/class-notifications.php:1929
+#: includes/workflow/class-notifications.php:1997
 #, php-format
 msgid "%s new review"
 msgid_plural "%s new reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/workflow/class-notifications.php:1931
+#: includes/workflow/class-notifications.php:1999
 #: templates/blocks/user-dashboard/overview-recent.php:21
 msgid "Your listings"
 msgstr ""
 
 #. translators: %s: listing title or "Your listings".
-#: includes/workflow/class-notifications.php:1934
+#: includes/workflow/class-notifications.php:2002
 #, php-format
 msgid "%s this week"
 msgstr ""
 
 #. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads".
-#: includes/workflow/class-notifications.php:1937
+#: includes/workflow/class-notifications.php:2005
 #, php-format
 msgid "%1$s this week: %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1953
+#: includes/workflow/class-notifications.php:2021
 #, php-format
 msgid "Re: your message to %s"
 msgstr ""
 
 #. translators: 1: sender name, 2: listing title
-#: includes/workflow/class-notifications.php:1956
+#: includes/workflow/class-notifications.php:2024
 #, php-format
 msgid "New message from %1$s about %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1962
+#: includes/workflow/class-notifications.php:2030
 #, php-format
 msgid "New listing published: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1964
+#: includes/workflow/class-notifications.php:2032
 #, php-format
 msgid "New listing submitted: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1967
+#: includes/workflow/class-notifications.php:2035
 #, php-format
 msgid "Your listing has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1969
+#: includes/workflow/class-notifications.php:2037
 #, php-format
 msgid "Your listing is live: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1971
+#: includes/workflow/class-notifications.php:2039
 #, php-format
 msgid "Your listing needs changes: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1973
+#: includes/workflow/class-notifications.php:2041
 #, php-format
 msgid "Your listing has expired: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1976
+#: includes/workflow/class-notifications.php:2044
 #, php-format
 msgid "Your listing expires tomorrow: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1984
+#: includes/workflow/class-notifications.php:2052
 #, php-format
 msgid "Your listing has been renewed: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1986
+#: includes/workflow/class-notifications.php:2054
 #, php-format
 msgid "New listing needs review: %s"
 msgstr ""
 
 #. translators: 1: listing title, 2: number of reports on it
-#: includes/workflow/class-notifications.php:1993
+#: includes/workflow/class-notifications.php:2061
 #, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
@@ -16574,67 +16584,73 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:1998
+#: includes/workflow/class-notifications.php:2066
 #, php-format
 msgid "Listing reported: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2000
+#: includes/workflow/class-notifications.php:2068
 #, php-format
 msgid "New review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2002
+#: includes/workflow/class-notifications.php:2070
+#, php-format
+msgid "A review waits for your approval: %s"
+msgstr ""
+
+#. translators: %s: listing title
+#: includes/workflow/class-notifications.php:2072
 #, php-format
 msgid "Owner replied to your review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2010
+#: includes/workflow/class-notifications.php:2080
 #, php-format
 msgid "New claim request for: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2012
+#: includes/workflow/class-notifications.php:2082
 #, php-format
 msgid "Your claim has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2014
+#: includes/workflow/class-notifications.php:2084
 #, php-format
 msgid "Your claim was not approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2016
+#: includes/workflow/class-notifications.php:2086
 #, php-format
 msgid "Finish your listing: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2018
+#: includes/workflow/class-notifications.php:2088
 #, php-format
 msgid "You have reviews waiting for a reply on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2020
+#: includes/workflow/class-notifications.php:2090
 #, php-format
 msgid "Verify your email to publish your listing on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2025
+#: includes/workflow/class-notifications.php:2095
 #, php-format
 msgid "Notification from %s"
 msgstr ""
 
 #. translators: %s: display name of the person the email is sent to.
-#: includes/workflow/class-notifications.php:2090
+#: includes/workflow/class-notifications.php:2161
 #: templates/emails/claim-approved.php:31
 #: templates/emails/claim-rejected.php:30
 #: templates/emails/draft-reminder.php:30
@@ -16654,7 +16670,7 @@ msgid "Hi %s,"
 msgstr ""
 
 #. translators: 1: site name, 2: site URL
-#: includes/workflow/class-notifications.php:2167
+#: includes/workflow/class-notifications.php:2238
 #, php-format
 msgid "This email was sent by %1$s."
 msgstr ""
@@ -18321,6 +18337,7 @@ msgstr ""
 #: templates/emails/claim-submitted.php:29
 #: templates/emails/listing-pending-admin.php:28
 #: templates/emails/listing-submitted.php:40
+#: templates/emails/review-pending.php:31
 msgid "Hi Admin,"
 msgstr ""
 
@@ -18344,6 +18361,7 @@ msgstr ""
 #: templates/emails/listing-reported.php:50
 #: templates/emails/listing-submitted.php:58
 #: templates/emails/listing-verify-email.php:58
+#: templates/emails/review-pending.php:57
 msgid "Listing:"
 msgstr ""
 
@@ -18647,6 +18665,20 @@ msgstr ""
 
 #: templates/emails/review-helpful.php:73
 msgid "View Your Review"
+msgstr ""
+
+#: templates/emails/review-pending.php:24
+msgid "A review waits for your approval"
+msgstr ""
+
+#. translators: 1: reviewer name, 2: listing title
+#: templates/emails/review-pending.php:37
+#, php-format
+msgid "%1$s reviewed the listing \"%2$s\". It stays hidden until you approve it."
+msgstr ""
+
+#: templates/emails/review-pending.php:65
+msgid "Check the review"
 msgstr ""
 
 #: templates/emails/review-received.php:24

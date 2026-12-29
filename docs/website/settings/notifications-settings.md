@@ -38,6 +38,7 @@ Each row shows:
 | **Weekly summary** | Listing owner | Monday morning, after a week with activity. See [Weekly summary](#weekly-summary). |
 | **Draft reminder** | Listing owner | A draft was left unfinished. |
 | **New review received** | Listing owner | Someone reviews the listing. |
+| **Review waiting for approval** | Site admin | A new review, or an approved one the member edited, waits for your approval. Not sent when **Auto-approve** is on. |
 | **Owner replied to review** | Reviewer | The owner answers their review. |
 | **Helpful-vote milestone** | Reviewer | Their review reaches a number of helpful votes. |
 | **Reply reminder** | Listing owner | Approved reviews are still waiting for a reply. |

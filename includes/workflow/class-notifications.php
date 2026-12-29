@@ -169,6 +169,8 @@ class Notifications {
 		// approval hook.
 		add_action( 'wb_listora_review_submitted', array( $this, 'review_received' ), 10, 3 );
 		add_action( 'wb_listora_review_status_changed', array( $this, 'review_approved_notify' ), 10, 3 );
+		add_action( 'wb_listora_review_submitted', array( $this, 'review_pending' ), 10, 2 );
+		add_action( 'wb_listora_review_status_changed', array( $this, 'review_status_pending' ), 10, 3 );
 		add_action( 'wb_listora_review_reply', array( $this, 'review_reply' ), 10, 1 );
 
 		// Review helpful milestone.
@@ -526,6 +528,72 @@ class Notifications {
 				'review_content' => wp_trim_words( $review['content'], 30 ),
 			)
 		);
+	}
+
+	/**
+	 * A review waits for approval: tell the site admin. The listing owner hears of it once it is approved.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $review_id  Review ID.
+	 * @param int $listing_id Listing ID.
+	 */
+	public function review_pending( $review_id, $listing_id ): void {
+		$post = get_post( $listing_id );
+		if ( ! $post || current_user_can( 'moderate_listora_reviews' ) ) {
+			return; // A moderator's own review or change is no news to them.
+		}
+
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$review = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$prefix}reviews WHERE id = %d AND status = 'pending'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$review_id
+			),
+			ARRAY_A
+		);
+
+		if ( ! $review || ! $this->should_send(
+			'review_pending',
+			0,
+			array(
+				'review_id'  => $review_id,
+				'listing_id' => $listing_id,
+			)
+		) ) {
+			return;
+		}
+
+		$this->send(
+			get_option( 'admin_email' ),
+			'review_pending',
+			array(
+				'listing_title'  => $post->post_title,
+				'listing_url'    => get_permalink( $listing_id ),
+				'reviewer_name'  => wb_listora_review_author_name( (int) $review['user_id'] ),
+				'review_rating'  => str_repeat( '★', (int) $review['overall_rating'] ),
+				'review_title'   => $review['title'],
+				'review_content' => wp_trim_words( $review['content'], 30 ),
+				'admin_url'      => admin_url( 'admin.php?page=listora-reviews&status=pending' ),
+			)
+		);
+	}
+
+	/**
+	 * A member edited an approved review, so it waits for approval again.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int    $review_id  Review ID.
+	 * @param string $status     New status.
+	 * @param int    $listing_id Listing ID.
+	 */
+	public function review_status_pending( $review_id, $status, $listing_id ): void {
+		if ( 'pending' === $status ) {
+			$this->review_pending( $review_id, $listing_id );
+		}
 	}
 
 	/**
@@ -1999,6 +2067,8 @@ class Notifications {
 			/* translators: %s: listing title */
 			'review_received'       => sprintf( __( 'New review on %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
+			'review_pending'        => sprintf( __( 'A review waits for your approval: %s', 'wb-listora' ), $title ),
+			/* translators: %s: listing title */
 			'review_reply'          => sprintf( __( 'Owner replied to your review on %s', 'wb-listora' ), $title ),
 			'review_helpful'        => sprintf(
 				/* translators: 1: listing title, 2: milestone number */
@@ -2060,6 +2130,7 @@ class Notifications {
 			'listing_renewed',
 			'listing_pending_admin',
 			'review_received',
+			'review_pending',
 			'review_reply',
 			'review_helpful',
 			'claim_submitted',

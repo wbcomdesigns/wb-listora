@@ -22,7 +22,7 @@ Plugins that hardcode emails ship inconsistent designs across notifications. Lis
 
 The Free templates (in `wb-listora/templates/emails/`):
 
-`claim-approved`, `claim-rejected`, `claim-submitted`, `draft-reminder`, `lead-received`, `lead-reply`, `listing-approved`, `listing-expired`, `listing-expiring-soon`, `listing-pending-admin`, `listing-rejected`, `listing-renewed`, `listing-reported`, `listing-submitted`, `listing-verify-email`, `review-helpful`, `review-received`, `review-reminder`, `review-reply`, `weekly-summary`.
+`claim-approved`, `claim-rejected`, `claim-submitted`, `draft-reminder`, `lead-received`, `lead-reply`, `listing-approved`, `listing-expired`, `listing-expiring-soon`, `listing-pending-admin`, `listing-rejected`, `listing-renewed`, `listing-reported`, `listing-submitted`, `listing-verify-email`, `review-helpful`, `review-pending`, `review-received`, `review-reminder`, `review-reply`, `weekly-summary`.
 
 Pro adds (in `wb-listora-pro/templates/emails/`):
 

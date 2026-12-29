@@ -199,6 +199,7 @@ class CLI_Commands extends \WP_CLI_Command {
 			'listing_renewed',
 			'listing_pending_admin',
 			'review_received',
+			'review_pending',
 			'review_reply',
 			'review_helpful',
 			'claim_submitted',

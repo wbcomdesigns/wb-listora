@@ -1365,6 +1365,7 @@ class Setup_Wizard {
 				'listing_renewed'       => 1,
 				'draft_reminder'        => 1,
 				'review_received'       => 1,
+				'review_pending'        => 1,
 				'review_reply'          => 1,
 				'review_helpful'        => 1,
 				'review_reminder'       => 1,

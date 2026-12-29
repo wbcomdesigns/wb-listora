@@ -29,8 +29,8 @@ Requires the `manage_listora_settings` capability.
 
 ## How it interacts with the rest of the system
 
-- **Moderation Queue.** When **Auto-approve is OFF**, every new review lands in Pending and appears in the [Moderation Queue](../features/moderation-queue.md). Admins approve / reject from there or from the standalone Reviews admin page.
-- **Email Notifications.** Toggle the `review_received`, `review_reply`, and `review_helpful` events on the [Notifications tab](notifications-settings.md) to control which emails fire on each transition.
+- **Moderation Queue.** When **Auto-approve is OFF**, every new review lands in Pending and appears in the [Moderation Queue](../features/moderation-queue.md). The site admin gets the **Review waiting for approval** email. Admins approve / reject from there or from the standalone Reviews admin page.
+- **Email Notifications.** Toggle the `review_received`, `review_pending`, `review_reply`, and `review_helpful` events on the [Notifications tab](notifications-settings.md) to control which emails fire on each transition.
 - **Capabilities.** The `moderate_listora_reviews` cap gates the approve / reject / hide / spam actions. Editor and Administrator roles have it by default; grant to custom roles via the [Capabilities reference](../developer-guide/capabilities.md).
 - **REST.** Settings changes take effect on the next REST request - no flush required. `wb_listora_reviews_settings` filter lets Pro / themes override any value at runtime.
 

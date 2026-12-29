@@ -389,6 +389,13 @@ class Email_Templates_Page {
 				'desc'         => __( 'Sent to listing owner when they receive a new review.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'reviewer_name', 'review_rating', 'review_title', 'review_content', 'author_name' ),
 			),
+			'review_pending'        => array(
+				'group'        => __( 'Reviews', 'wb-listora' ),
+				'to'           => __( 'Site admin', 'wb-listora' ),
+				'label'        => __( 'Review waiting for approval', 'wb-listora' ),
+				'desc'         => __( 'Sent to admin when a new or edited review waits for approval. Not sent when reviews are approved automatically.', 'wb-listora' ),
+				'placeholders' => array( 'listing_title', 'listing_url', 'reviewer_name', 'review_rating', 'review_title', 'review_content', 'admin_url' ),
+			),
 			'review_reply'          => array(
 				'group'        => __( 'Reviews', 'wb-listora' ),
 				'to'           => __( 'Reviewer', 'wb-listora' ),
