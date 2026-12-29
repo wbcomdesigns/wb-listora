@@ -1361,12 +1361,14 @@ class Submission_Controller extends WP_REST_Controller {
 		// runs the monetization path below, so an already-live listing is never
 		// re-charged or downgraded through this endpoint.
 		$was_draft = ( 'draft' === $post->post_status );
-		// Only a draft can be saved as one. On any other listing "draft" is ignored,
-		// so it never skips the checks below.
-		$saving_as_draft = $was_draft && 'draft' === $request->get_param( 'status' );
+		$was_rejected = 'listora_rejected' === $post->post_status;
+		// Only a draft can be saved as one, and a rejected listing keeps its status when it is only
+		// saved (Buy Credits does that). On any other listing "draft" is ignored, so it never skips
+		// the checks below.
+		$saving_as_draft = ( $was_draft || $was_rejected ) && 'draft' === $request->get_param( 'status' );
 		// A member who corrects a rejected listing is submitting it again. A moderator's
 		// edit decides nothing: they approve it with the moderation buttons.
-		$resubmits            = 'listora_rejected' === $post->post_status && ! current_user_can( 'edit_others_listora_listings' );
+		$resubmits            = $was_rejected && ! $saving_as_draft && ! current_user_can( 'edit_others_listora_listings' );
 		$is_submit_transition = $resubmits || ( $was_draft && ! $saving_as_draft );
 
 		// Taking a draft live is the request that proves a person: drafts skip

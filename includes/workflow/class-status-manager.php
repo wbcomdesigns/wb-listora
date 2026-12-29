@@ -503,8 +503,11 @@ class Status_Manager {
 		}
 
 		// The reason belongs to one rejection: a later one without a reason must not repeat it.
-		if ( 'listora_rejected' === $old_status ) {
+		// The emptied entry stays until the listing is live: it says a person refused it (was_refused()).
+		if ( 'publish' === $new_status ) {
 			delete_post_meta( $post->ID, '_listora_rejection_reason' );
+		} elseif ( 'listora_rejected' === $old_status ) {
+			update_post_meta( $post->ID, '_listora_rejection_reason', '' );
 		}
 
 		// A save that bypassed the guards below (or one they let through) still
@@ -833,6 +836,18 @@ class Status_Manager {
 	 */
 	public static function rejection_reason( \WP_Post $post ): string {
 		return 'listora_rejected' === $post->post_status ? (string) get_post_meta( $post->ID, '_listora_rejection_reason', true ) : '';
+	}
+
+	/**
+	 * Did a person refuse this listing since it was last live? Then only a person may let it go live.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return bool
+	 */
+	public static function was_refused( int $post_id ): bool {
+		return 'listora_rejected' === get_post_status( $post_id ) || metadata_exists( 'post', $post_id, '_listora_rejection_reason' );
 	}
 
 	/**

@@ -367,6 +367,7 @@ store( 'listora/directory', {
 				if ( dupStep ) dupStep.hidden = true;
 
 				dismissDraftNotice( form );
+				form.querySelector( '.listora-submission__reason' )?.remove();
 
 				// Verification-required path — show the "Check your email" card
 				// instead of the regular success message.

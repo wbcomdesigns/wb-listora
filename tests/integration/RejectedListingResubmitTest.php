@@ -82,11 +82,35 @@ class RejectedListingResubmitTest extends WP_UnitTestCase {
 		wb_listora_get_setting( null, null, true );
 		$id = $this->listing( 'pending' );
 		$this->reject( $id );
-		foreach ( array( array(), array( 'status' => 'publish' ), array( 'status' => 'draft' ) ) as $more ) {
+		foreach ( array( array(), array( 'status' => 'publish' ) ) as $more ) {
 			$this->save( $id, $this->member, $more );
 			$this->assertSame( 'pending', get_post_status( $id ) );
 			$this->reject( $id );
 		}
+	}
+
+	public function test_buy_credits_saves_the_corrections_and_it_stays_rejected() {
+		$id = $this->listing( 'pending' );
+		$this->reject( $id );
+		$response = $this->save( $id, $this->member, array( 'status' => 'draft' ) );
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertFalse( $response->get_data()['submitted'] );
+		$this->assertSame( 'listora_rejected', get_post_status( $id ) );
+		$this->assertSame( 'New text', get_post( $id )->post_content );
+		$this->assertSame( 'Add the address', \WBListora\Workflow\Status_Manager::rejection_reason( get_post( $id ) ) );
+		$this->assertSame( array(), $this->subjects );
+	}
+
+	public function test_a_refusal_is_remembered_until_the_listing_is_live() {
+		$id = $this->listing( 'pending' );
+		$this->assertFalse( \WBListora\Workflow\Status_Manager::was_refused( $id ) );
+		\WBListora\Workflow\Status_Manager::change_status( $id, 'listora_rejected' ); // No reason given.
+		$this->save( $id, $this->member );
+		$this->assertSame( 'pending', get_post_status( $id ) );
+		$this->assertTrue( \WBListora\Workflow\Status_Manager::was_refused( $id ) );
+		\WBListora\Workflow\Status_Manager::change_status( $id, 'publish' );
+		$this->assertFalse( \WBListora\Workflow\Status_Manager::was_refused( $id ) );
 	}
 
 	public function test_a_moderators_edit_decides_nothing() {
