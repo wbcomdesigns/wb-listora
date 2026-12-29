@@ -1045,15 +1045,7 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 			<?php elseif ( ! $limit_unlimited && 0 === $limit_remaining ) : ?>
 				<div class="listora-dashboard__limit-cta">
 					<p class="listora-dashboard__limit-message">
-						<?php
-						if ( 'lifetime' === $limit_period ) {
-							esc_html_e( 'You have reached your listing limit. Contact an administrator to request more.', 'wb-listora' );
-						} elseif ( 'calendar_month' === $limit_period ) {
-							esc_html_e( 'You have reached your listing limit for this month. It will reset on the 1st.', 'wb-listora' );
-						} else {
-							esc_html_e( 'You have reached your listing limit for the last 30 days. Older listings will roll off the window soon.', 'wb-listora' );
-						}
-						?>
+						<?php echo esc_html( \WBListora\Core\Listing_Limits::reached_text() ); ?>
 					</p>
 				</div>
 			<?php endif; ?>

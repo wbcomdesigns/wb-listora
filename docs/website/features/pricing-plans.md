@@ -12,7 +12,7 @@ A directory does not monetize evenly. A basic free listing is fine for indexing,
 
 Each plan is a **`listora_plan`** post, so you manage plans in the WordPress admin like any other content. A plan carries:
 
-- **Title and description** - what members see when they choose.
+- **Title** - what members see when they choose. An optional **Description** is sent to apps and sites that read your plans; plan cards do not show it.
 - **Plan Cost (credits)** - the credits taken when the plan is activated for a listing.
 - **Listing duration** - how many days the listing stays live before it expires.
 - **Listing types and categories** - which parts of the directory the plan is offered for.
@@ -58,8 +58,6 @@ Administrators and moderators are not held to this. If you want authors to publi
 1. Go to **Listora → Monetization → Pricing Plans** and click **Add New**.
 2. Add a title and a description.
 3. In **Plan Settings**, fill in:
-   - **Listing types** - the types the plan is offered for. Select none for every type. Hold Ctrl (Cmd on Mac) to pick more than one, and use **Clear selection** to start again.
-   - **Categories** - limit the plan to listings in certain categories. A plan set to a parent category also covers its child categories. Select none for every category.
    - **Plan Cost (credits)** - `0` makes it a free plan.
    - **Display Price** - an optional label such as "$29/month". It is for display only. The member pays in credits.
    - **Listing duration** - days the listing stays live. Leave it at `0` to use your standard listing expiration from **Settings → General → Default expiration**. Listings never expire when that is `0` too. Set a number of days for plans that should run for a fixed period.
@@ -68,8 +66,10 @@ Administrators and moderators are not held to this. If you want authors to publi
    - **Max Renewals** - the most times a listing on this plan can be renewed. `0` is unlimited.
    - **Listings per purchase** - sells a bundle, for example one charge for five listings. Leave it at `1` for one charge per listing.
    - **Sort Order** - lower numbers appear first on the plan step.
-   - **Recommended plan** - highlights the plan card as the recommended one. It is only a visual badge: it does not make listings Featured.
+   - **Recommended plan** - shows a "Recommended" label on the plan card, or your own **Badge Text**. It does not make listings Featured.
    - **Badge Text** - a short label on the plan card, such as "Most Popular" or "Best Value".
+   - **Listing types** - the types the plan is offered for. Select none for every type. Hold Ctrl (Cmd on Mac) to pick more than one, and use **Clear selection** to start again.
+   - **Categories** - limit the plan to listings in certain categories. A plan set to a parent category also covers its child categories. Select none for every category.
    - **Listing placement** - **Mark listings bought on this plan as Featured** marks listings on this plan as Featured. This is enforced when the plan is activated.
    - **What's included** - one point per line. Each line shows on the plan card with the duration and the Featured placement that Listora adds itself. Listora does not enforce these points, so list only what you really provide.
    - **What this plan includes** - the limits Listora enforces. See [Plan limits](#plan-limits).

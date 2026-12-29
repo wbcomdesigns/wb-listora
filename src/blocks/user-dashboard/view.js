@@ -1017,6 +1017,7 @@ async function refreshCreditsBalanceAfterCheckout() {
 			 * half-finished sentence with no statement that it worked.
 			 */
 			balanceLabel.textContent = banner.getAttribute( 'data-confirmed-text' ) || '';
+			refreshCreditHistory();
 			return true;
 		}
 		return false;
@@ -1042,6 +1043,19 @@ async function refreshCreditsBalanceAfterCheckout() {
 			}
 		}
 	}, 3000 );
+}
+
+/**
+ * The history was rendered before the payment was confirmed: show it with the new entry.
+ * If the page cannot be read again, the list stays as it is until a reload.
+ */
+async function refreshCreditHistory() {
+	const pick = ( doc ) => doc.querySelector( '[aria-labelledby="listora-credit-history-heading"]' );
+	try {
+		const page = await fetch( window.location.href, { credentials: 'same-origin' } );
+		const next = page.ok && pick( new DOMParser().parseFromString( await page.text(), 'text/html' ) );
+		if ( next ) pick( document )?.replaceWith( next );
+	} catch {}
 }
 
 if ( document.readyState === 'loading' ) {

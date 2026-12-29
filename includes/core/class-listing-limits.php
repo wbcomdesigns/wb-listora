@@ -183,65 +183,12 @@ class Listing_Limits {
 			return $check;
 		}
 
-		if ( self::can_submit( $user_id ) ) {
-			return $check;
+		$error = self::limit_error( $user_id );
+		if ( $error ) {
+			return $error;
 		}
 
-		$behavior   = self::get_beyond_limit_behavior();
-		$limit      = self::get_user_limit( $user_id );
-		$count      = self::get_user_count( $user_id );
-		$period_lbl = self::get_period_label();
-
-		// Admin chose to hard-block when the cap is reached — no credit override. Paying past the cap
-		// needs credits members can see and buy; while they are hidden the cap holds (listings cost 0 then).
-		if ( 'block' === $behavior || ! wb_listora_should_show_member_credits() ) {
-
-			$message = sprintf(
-				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
-				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
-				$limit,
-				$period_lbl
-			);
-
-			return new WP_Error(
-				'limit_reached',
-				$message,
-				array(
-					'status' => 403,
-					'limit'  => $limit,
-					'count'  => $count,
-					'period' => self::get_period(),
-				)
-			);
-		}
-
-		// 'credits' behavior — user can pay to overflow.
-		$overflow_cost = self::get_overflow_cost();
-
-		// Overflow disabled (cost 0) while behavior is 'credits' → effectively block.
-		if ( $overflow_cost <= 0 ) {
-
-			$message = sprintf(
-				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
-				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
-				$limit,
-				$period_lbl
-			);
-
-			return new WP_Error(
-				'limit_reached',
-				$message,
-				array(
-					'status' => 403,
-					'limit'  => $limit,
-					'count'  => $count,
-					'period' => self::get_period(),
-				)
-			);
-		}
-
-		// Overflow path: user is over the cap but has enough credits.
-		if ( self::user_can_afford_overflow( $user_id, $overflow_cost ) ) {
+		if ( ! self::can_submit( $user_id ) ) {
 			/**
 			 * Fires when a user is submitting beyond their role's listing cap
 			 * and will pay credits to do so. Useful for analytics/logging.
@@ -251,9 +198,74 @@ class Listing_Limits {
 			 * @param int $user_id       User ID.
 			 * @param int $overflow_cost Credits that will be held.
 			 */
-			do_action( 'wb_listora_listing_limit_overflow', $user_id, $overflow_cost );
+			do_action( 'wb_listora_listing_limit_overflow', $user_id, self::get_overflow_cost() );
+		}
 
-			return $check;
+		return $check;
+	}
+
+	/**
+	 * "No listings left", with what happens next in this limit period.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return string
+	 */
+	public static function reached_text(): string {
+		switch ( self::get_period() ) {
+			case 'calendar_month':
+				return __( 'You have reached your listing limit for this month. It will reset on the 1st.', 'wb-listora' );
+			case 'rolling_30d':
+				return __( 'You have reached your listing limit for the last 30 days. Older listings will roll off the window soon.', 'wb-listora' );
+			default:
+				return __( 'You have reached your listing limit. Contact an administrator to request more.', 'wb-listora' );
+		}
+	}
+
+	/**
+	 * Why this member cannot add one more listing now, or null when they can (paying past the cap included).
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $user_id User ID.
+	 * @return WP_Error|null
+	 */
+	public static function limit_error( int $user_id ): ?WP_Error {
+		if ( self::can_submit( $user_id ) ) {
+			return null;
+		}
+
+		$limit      = self::get_user_limit( $user_id );
+		$count      = self::get_user_count( $user_id );
+		$period_lbl = self::get_period_label();
+
+		$overflow_cost = self::get_overflow_cost();
+
+		// Admin chose to hard-block when the cap is reached — no credit override. Paying past the cap
+		// needs credits members can see and buy; while they are hidden the cap holds (listings cost 0 then).
+		if ( 'block' === self::get_beyond_limit_behavior() || $overflow_cost <= 0 || ! wb_listora_should_show_member_credits() ) {
+
+			$message = sprintf(
+				/* translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total"). */
+				_n( 'You have reached your limit of %1$d listing %2$s.', 'You have reached your limit of %1$d listings %2$s.', $limit, 'wb-listora' ),
+				$limit,
+				$period_lbl
+			);
+
+			return new WP_Error(
+				'limit_reached',
+				$message,
+				array(
+					'status' => 403,
+					'limit'  => $limit,
+					'count'  => $count,
+					'period' => self::get_period(),
+				)
+			);
+		}
+
+		if ( self::user_can_afford_overflow( $user_id, $overflow_cost ) ) {
+			return null;
 		}
 
 		// Insufficient credits for overflow.

@@ -71,6 +71,10 @@ These live on the **General** tab. See [General Settings](general-settings.md).
 
 ## Listing limits per role
 
+With Pro active and Monetization off, the tab is called **Listing limits** and stands next to Submissions.
+
+A member with no listings left is told so when they open Add Listing, before they fill in the form.
+
 **Listora > Settings > Credits > Limits** controls how many listings each role may submit.
 
 1. Choose a **Limit period**: **Lifetime** (every listing ever submitted), **Calendar month** (resets on the 1st) or **Rolling 30 days**.

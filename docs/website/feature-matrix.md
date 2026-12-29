@@ -124,7 +124,7 @@ Every WB Listora capability at a glance. Use this page to decide whether Free co
 | **Per-listing analytics** (views, clicks, contact submits) | - | Yes |
 | **Directory-wide analytics** (top listings, top categories) | - | Yes |
 | **Outgoing webhooks** (listing.created, review.created, …) | - | Yes |
-| **Inbound payment webhooks** (Stripe / PayPal + WooCommerce / WooSubscriptions / MemberPress / PMPro / WooMemberships bridges) | - | Yes |
+| **Inbound payment webhooks** (for a custom payment system; Stripe, PayPal, WooCommerce, MemberPress and PMPro have their own setup) | - | Yes |
 | **Notification digest** (daily / weekly bundle email) | - | Yes |
 | **White-label** (custom brand color + logo across admin) | - | Yes |
 

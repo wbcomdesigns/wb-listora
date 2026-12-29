@@ -47,7 +47,8 @@ $listora_return_url = function_exists( 'wb_listora_get_submission_return_url' )
 	? wb_listora_get_submission_return_url()
 	: '';
 
-$is_low       = ( $credit_threshold > 0 && $credit_balance < $credit_threshold );
+// Before the first purchase there is no balance to warn about.
+$is_low       = ( $credit_threshold > 0 && $credit_balance < $credit_threshold && ! empty( $credit_ledger ) );
 $balance_mods = 'listora-dashboard__balance-card';
 if ( $is_low ) {
 	$balance_mods .= ' listora-dashboard__balance-card--low';
@@ -242,13 +243,7 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				<?php elseif ( $is_low ) : ?>
 				<p class="listora-dashboard__balance-warning" role="status">
 					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-					<?php
-					printf(
-						/* translators: %d: low credit threshold value. */
-						esc_html__( 'Low balance - top up soon (threshold: %d).', 'wb-listora' ),
-						(int) $credit_threshold
-					);
-					?>
+					<?php esc_html_e( 'Low balance - top up soon.', 'wb-listora' ); ?>
 				</p>
 				<?php endif; ?>
 			</div>
@@ -316,9 +311,9 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 			<?php foreach ( $credit_packs as $pack_index => $pack ) : ?>
 			<article class="listora-dashboard__credit-pack" style="--row-index: <?php echo (int) $pack_index; ?>">
 				<?php
-				// The pack is named by what the member gets. The store product's
-				// name and which plugin sells it are the owner's plumbing, not a
-				// member's concern.
+				// The pack is named by what the member gets, with the name the owner gave a
+				// direct pack. A store product's name is the owner's plumbing.
+				$pack_name = 'direct' === ( $pack['adapter'] ?? '' ) ? trim( (string) ( $pack['item_label'] ?? '' ) ) : '';
 				?>
 				<header class="listora-dashboard__credit-pack-header">
 					<h4 class="listora-dashboard__credit-pack-title">
@@ -330,6 +325,9 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 						);
 						?>
 					</h4>
+					<?php if ( '' !== $pack_name ) : ?>
+						<p class="listora-dashboard__credit-pack-name"><?php echo esc_html( $pack_name ); ?></p>
+					<?php endif; ?>
 				</header>
 
 				<div class="listora-dashboard__credit-pack-body">
@@ -438,12 +436,12 @@ $show_buy_cta = '' !== $buy_cta_url && 'ready' === $listora_state;
 				// Ledger rows store integer MINOR units under money mode, so a
 				// 50-credit purchase is written as 5000. Printing the raw column
 				// showed members a transaction history 100x their real figures.
-				$amount    = isset( $entry['amount'] )
+				$amount = isset( $entry['amount'] )
 					? wb_listora_credit_to_major( (int) $entry['amount'] )
 					: 0.0;
 				// The SDK's English notes become translated lines; Listora's and an admin's own notes stay.
-				$note      = wb_listora_credit_note( $entry );
-				$created   = isset( $entry['created_at'] ) ? (string) $entry['created_at'] : '';
+				$note    = wb_listora_credit_note( $entry );
+				$created = isset( $entry['created_at'] ) ? (string) $entry['created_at'] : '';
 
 				$type_info = isset( $entry_types[ $entry_type ] )
 					? $entry_types[ $entry_type ]

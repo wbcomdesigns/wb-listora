@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T02:32:06+00:00\n"
+"POT-Creation-Date: 2026-12-29T02:43:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -366,7 +366,7 @@ msgstr ""
 #: includes/admin/class-admin-table.php:229
 #: includes/admin/class-pro-promotion.php:202
 #: includes/admin/class-pro-promotion.php:395
-#: includes/admin/class-settings-page.php:1613
+#: includes/admin/class-settings-page.php:1621
 #: includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
 #: templates/blocks/user-dashboard/tab-listings.php:590
@@ -534,6 +534,7 @@ msgid "It belongs to another member or no longer exists."
 msgstr ""
 
 #: blocks/listing-submission/render.php:125
+#: blocks/listing-submission/render.php:222
 msgid "Go to My Listings"
 msgstr ""
 
@@ -566,35 +567,47 @@ msgstr ""
 msgid "Go to My Dashboard"
 msgstr ""
 
-#: blocks/listing-submission/render.php:280
+#: blocks/listing-submission/render.php:228
+msgid "You cannot add another listing now"
+msgstr ""
+
+#: blocks/listing-submission/render.php:232
+#: blocks/user-dashboard/render.php:1032
+#: includes/class-template-helpers.php:719
+#: templates/blocks/user-dashboard/tab-credits.php:254
+#: templates/blocks/user-dashboard/tab-credits.php:307
+msgid "Buy Credits"
+msgstr ""
+
+#: blocks/listing-submission/render.php:305
 msgid "Submissions are not open"
 msgstr ""
 
-#: blocks/listing-submission/render.php:281
+#: blocks/listing-submission/render.php:306
 msgid "No listing type is currently accepting submissions. Please check back later."
 msgstr ""
 
-#: blocks/listing-submission/render.php:284
+#: blocks/listing-submission/render.php:309
 msgid "You are seeing this because no listing type has frontend submission enabled. Turn it on for at least one type under Listora → Listing Types."
 msgstr ""
 
-#: blocks/listing-submission/render.php:300
+#: blocks/listing-submission/render.php:325
 #: includes/admin/class-listing-columns.php:176
 #: includes/admin/class-services-metabox.php:147
 #: includes/admin/class-services-metabox.php:236
 #: includes/admin/class-services-metabox.php:314
 #: includes/admin/class-type-editor.php:309
-#: templates/blocks/user-dashboard/tab-credits.php:425
-#: templates/blocks/user-dashboard/tab-credits.php:469
+#: templates/blocks/user-dashboard/tab-credits.php:423
+#: templates/blocks/user-dashboard/tab-credits.php:467
 #: assets/js/admin/type-editor.js:481
 msgid "Type"
 msgstr ""
 
-#: blocks/listing-submission/render.php:306
+#: blocks/listing-submission/render.php:331
 msgid "Basic Info"
 msgstr ""
 
-#: blocks/listing-submission/render.php:311
+#: blocks/listing-submission/render.php:336
 #: includes/admin/class-admin-table.php:482
 #: includes/class-assets.php:323
 #: templates/blocks/listing-detail/tabs.php:425
@@ -602,7 +615,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: blocks/listing-submission/render.php:316
+#: blocks/listing-submission/render.php:341
 #: includes/core/class-field-registry.php:283
 #: includes/core/class-listing-type-defaults.php:188
 #: includes/core/class-listing-type-defaults.php:421
@@ -619,8 +632,8 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
-#: blocks/listing-submission/render.php:321
-#: includes/admin/class-settings-page.php:1557
+#: blocks/listing-submission/render.php:346
+#: includes/admin/class-settings-page.php:1565
 msgid "Preview"
 msgstr ""
 
@@ -908,9 +921,9 @@ msgid "Limit"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:1002
-#: includes/admin/class-credits-settings-tab.php:413
-#: includes/admin/class-credits-settings-tab.php:455
-#: includes/admin/class-credits-settings-tab.php:502
+#: includes/admin/class-credits-settings-tab.php:440
+#: includes/admin/class-credits-settings-tab.php:482
+#: includes/admin/class-credits-settings-tab.php:529
 msgid "Unlimited"
 msgstr ""
 
@@ -934,13 +947,6 @@ msgid_plural "You have reached your limit %1$s. Submit another listing for %2$d 
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/user-dashboard/render.php:1032
-#: includes/class-template-helpers.php:719
-#: templates/blocks/user-dashboard/tab-credits.php:259
-#: templates/blocks/user-dashboard/tab-credits.php:312
-msgid "Buy Credits"
-msgstr ""
-
 #. translators: %d: credits cost.
 #: blocks/user-dashboard/render.php:1039
 #, php-format
@@ -948,18 +954,6 @@ msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
 msgstr[0] ""
 msgstr[1] ""
-
-#: blocks/user-dashboard/render.php:1050
-msgid "You have reached your listing limit. Contact an administrator to request more."
-msgstr ""
-
-#: blocks/user-dashboard/render.php:1052
-msgid "You have reached your listing limit for this month. It will reset on the 1st."
-msgstr ""
-
-#: blocks/user-dashboard/render.php:1054
-msgid "You have reached your listing limit for the last 30 days. Older listings will roll off the window soon."
-msgstr ""
 
 #: includes/admin/class-account-deletions-page.php:59
 msgid "Being deleted now"
@@ -1003,7 +997,7 @@ msgstr ""
 #: includes/admin/class-account-deletions-page.php:99
 #: includes/admin/class-email-log-page.php:183
 #: includes/admin/class-leads-page.php:303
-#: includes/admin/class-settings-page.php:1577
+#: includes/admin/class-settings-page.php:1585
 #: includes/class-template-helpers.php:620
 #: includes/class-template-helpers.php:1961
 #: includes/core/class-field-registry.php:94
@@ -1073,7 +1067,7 @@ msgstr ""
 #: includes/admin/class-admin-hubs.php:72
 #: includes/admin/class-settings-page.php:1265
 #: includes/admin/class-settings-page.php:1268
-#: includes/admin/class-settings-page.php:1438
+#: includes/admin/class-settings-page.php:1446
 #: includes/admin/class-type-editor.php:690
 #: includes/core/class-settings-registry.php:538
 msgid "Moderation"
@@ -1767,8 +1761,8 @@ msgstr ""
 #: includes/admin/class-listing-columns.php:189
 #: includes/core/class-field-registry.php:130
 #: templates/blocks/listing-search/filters.php:340
-#: templates/blocks/user-dashboard/tab-credits.php:424
-#: templates/blocks/user-dashboard/tab-credits.php:466
+#: templates/blocks/user-dashboard/tab-credits.php:422
+#: templates/blocks/user-dashboard/tab-credits.php:464
 msgid "Date"
 msgstr ""
 
@@ -2398,147 +2392,185 @@ msgstr ""
 msgid "Transaction log + refund tooling"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:66
+#: includes/admin/class-credits-settings-tab.php:58
 #: includes/core/class-settings-registry.php:649
 msgid "Credit Costs"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:67
+#: includes/admin/class-credits-settings-tab.php:59
 msgid "Credits charged for submitting listings and upgrading them to Featured. Set any cost to 0 to make that action free."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:72
+#: includes/admin/class-credits-settings-tab.php:64
 #: includes/core/class-settings-registry.php:652
 msgid "Listing submission cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:83
-#: includes/admin/class-credits-settings-tab.php:99
-#: includes/admin/class-credits-settings-tab.php:137
+#: includes/admin/class-credits-settings-tab.php:75
+#: includes/admin/class-credits-settings-tab.php:91
+#: includes/admin/class-credits-settings-tab.php:114
 #: includes/admin/class-settings-page.php:1118
 msgid "credits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:84
+#: includes/admin/class-credits-settings-tab.php:76
 #: includes/core/class-settings-registry.php:652
 msgid "Charged when submitting a standard listing without a paid plan. Set to 0 for free submissions."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:88
+#: includes/admin/class-credits-settings-tab.php:80
 #: includes/core/class-settings-registry.php:653
 msgid "Featured upgrade cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:100
+#: includes/admin/class-credits-settings-tab.php:92
 #: includes/core/class-settings-registry.php:653
 msgid "Charged when a user upgrades an existing listing to Featured. Set to 0 to make upgrades free."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:104
+#: includes/admin/class-credits-settings-tab.php:96
 #: includes/core/class-settings-registry.php:654
 msgid "Featured duration"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:106
+#: includes/admin/class-credits-settings-tab.php:98
 msgid "Permanent"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:106
+#: includes/admin/class-credits-settings-tab.php:98
 #: includes/admin/class-settings-page.php:1093
 #: includes/admin/class-settings-page.php:1108
 msgid "days"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:107
+#: includes/admin/class-credits-settings-tab.php:99
 msgid "How long a listing stays featured after upgrade. Tick Permanent to never expire."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:120
-msgid "Payment Webhook"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:121
-msgid "Endpoint your payment provider POSTs to when a customer completes a purchase. Listora verifies the HMAC signature, credits the matching user, and writes a transaction ledger row."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:126
+#: includes/admin/class-credits-settings-tab.php:103
 #: includes/core/class-settings-registry.php:655
 msgid "Low Balance Alert"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:138
+#: includes/admin/class-credits-settings-tab.php:115
 #: includes/core/class-settings-registry.php:655
 msgid "Email the user when their credit balance drops below this amount. Set to 0 to disable."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:142
-msgid "Webhook URL"
+#: includes/admin/class-credits-settings-tab.php:132
+msgid "Plans and transactions"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:148
-#: includes/admin/class-credits-settings-tab.php:163
-msgid "Copy"
+#: includes/admin/class-credits-settings-tab.php:133
+msgid "Where credits are bundled into plans, and where every credit movement is recorded."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:138
+msgid "Transactions"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:141
+msgid "View Transaction Log"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:143
+msgid "Per-user credit ledger with filters and CSV export."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:147
+#: includes/integrations/free-vs-pro.php:55
+msgid "Pricing plans"
 msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:151
-msgid "Paste this URL into your payment provider as the webhook destination. See the integration guide below for per-provider setup steps."
+#: includes/admin/class-credits-settings-tab.php:156
+msgid "Manage Pricing Plans"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:156
+#: includes/admin/class-credits-settings-tab.php:153
+msgid "Bundle credits + listing limits into named plans assigned at submission time."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:158
+msgid "The plans manager appears here once monetization is turned on."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:214
+msgid "Custom payment system (for developers)"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:215
+msgid "Only for a payment system that is not Stripe, PayPal, WooCommerce, Paid Memberships Pro or MemberPress. It tells Listora about each payment, and the member gets the credits."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:227
+msgid "Webhook URL"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:233
+#: includes/admin/class-credits-settings-tab.php:248
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:236
+msgid "Your own payment system sends its signed messages here. Stripe and PayPal do not work with this address: each has its own Webhook URL in its section above."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:241
 msgid "Webhook Secret"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:160
+#: includes/admin/class-credits-settings-tab.php:245
 msgid "Show"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:160
+#: includes/admin/class-credits-settings-tab.php:245
 msgid "Hide"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:166
+#: includes/admin/class-credits-settings-tab.php:251
 msgid "Shared secret used to verify incoming webhook requests. Keep this value private."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:174
-msgid "How to wire this up (Stripe, PayPal, WooCommerce, custom)"
+#: includes/admin/class-credits-settings-tab.php:259
+msgid "What your system has to send"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:177
+#: includes/admin/class-credits-settings-tab.php:262
 msgid "Request contract"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:178
-msgid "Your provider (or a small relay you control) sends a signed POST to the Webhook URL above. Listora rejects anything missing the headers below."
+#: includes/admin/class-credits-settings-tab.php:263
+msgid "Your system sends a signed POST to the Webhook URL above. Listora refuses a request without the headers below."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:182
+#: includes/admin/class-credits-settings-tab.php:267
 msgid "Header"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:183
+#: includes/admin/class-credits-settings-tab.php:268
 msgid "Value"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:188
+#: includes/admin/class-credits-settings-tab.php:273
 msgid "Unix seconds at time of request. Anything more than 5 minutes off the server clock is rejected (replay defence)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:193
+#: includes/admin/class-credits-settings-tab.php:278
 msgid "JSON body fields"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:197
+#: includes/admin/class-credits-settings-tab.php:282
 msgid "Field"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:198
+#: includes/admin/class-credits-settings-tab.php:283
 #: assets/js/admin/type-editor.js:397
 #: assets/js/admin/type-editor.js:493
 msgid "Required"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:199
+#: includes/admin/class-credits-settings-tab.php:284
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
@@ -2546,305 +2578,229 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:203
+#: includes/admin/class-credits-settings-tab.php:288
 msgid "yes"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:203
+#: includes/admin/class-credits-settings-tab.php:288
 msgid "WordPress user the credits are added to (matched by email)."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:204
+#: includes/admin/class-credits-settings-tab.php:289
 msgid "or"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:204
+#: includes/admin/class-credits-settings-tab.php:289
 msgid "one of"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:204
+#: includes/admin/class-credits-settings-tab.php:289
 msgid "`credits` = exact number to add. `amount` = currency value (multiplied by your Credit Rate setting). At least one must be > 0."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:205
-#: includes/admin/class-credits-settings-tab.php:206
+#: includes/admin/class-credits-settings-tab.php:290
+#: includes/admin/class-credits-settings-tab.php:291
 msgid "recommended"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:205
+#: includes/admin/class-credits-settings-tab.php:290
 msgid "Provider transaction reference, stored on the ledger row for reconciliation."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:206
-msgid "or your own slug."
+#: includes/admin/class-credits-settings-tab.php:291
+msgid "The name of your payment system, for the records."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:207
-#: includes/admin/class-credits-settings-tab.php:208
-#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:292
+#: includes/admin/class-credits-settings-tab.php:293
+#: includes/admin/class-credits-settings-tab.php:294
 msgid "optional"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:207
+#: includes/admin/class-credits-settings-tab.php:292
 msgid "If set, also assigns the matching Pricing Plan + applies its featured/duration perks."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:208
+#: includes/admin/class-credits-settings-tab.php:293
 msgid "Defaults to `payment.completed`. Used in audit-log entries."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:209
+#: includes/admin/class-credits-settings-tab.php:294
 msgid "Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header - handy for providers that strip custom headers."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:213
-#: includes/helpers.php:913
-msgid "Stripe"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:215
-msgid "Stripe Dashboard → Developers → Webhooks → Add endpoint."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:216
-msgid "Paste the Webhook URL above; subscribe to event `checkout.session.completed` (or `payment_intent.succeeded` if you use raw PaymentIntents)."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:217
-msgid "Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or Pipedream) that re-signs Stripe's payload as `<timestamp>.<body>` with the Listora secret and POSTs here. A 20-line example lives in `docs/integrations/stripe-relay.md`."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:218
-msgid "In the relay, map Stripe fields → Listora fields:"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:221
-#: includes/helpers.php:914
-msgid "PayPal"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:223
-msgid "PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → Add webhook."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:224
-msgid "Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that need translating to the Listora payload shape)."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:225
-msgid "Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with `txn_type=web_accept` / `payment_status=Completed`."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:226
-msgid "Relay maps:"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:229
+#: includes/admin/class-credits-settings-tab.php:298
 msgid "WooCommerce (same site)"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:231
+#: includes/admin/class-credits-settings-tab.php:300
 msgid "Easiest path: skip the webhook entirely. Install the matching credit adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads WooCommerce order completion directly and tops up credits in-process."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:232
+#: includes/admin/class-credits-settings-tab.php:301
 msgid "Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora Webhook URL above. Add a small `woocommerce_webhook_payload` filter that emits the Listora payload shape with the order's `billing_email`, `total`, `id`, and `\"woocommerce\"`."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:235
+#: includes/admin/class-credits-settings-tab.php:304
 msgid "Test it works (curl)"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:236
+#: includes/admin/class-credits-settings-tab.php:305
 msgid "Run this from a terminal to confirm the endpoint accepts a signed request. Replace `<SECRET>` with the Webhook Secret above."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:245
-msgid "Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora → Audit Log) for rejection reasons."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:256
-msgid "Plans and transactions"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:257
-msgid "Where credits are bundled into plans, and where every credit movement is recorded."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:262
-msgid "Transactions"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:265
-msgid "View Transaction Log"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:267
-msgid "Per-user credit ledger with filters and CSV export."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:271
-#: includes/integrations/free-vs-pro.php:55
-msgid "Pricing plans"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:275
-#: includes/admin/class-credits-settings-tab.php:280
-msgid "Manage Pricing Plans"
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:277
-msgid "Bundle credits + listing limits into named plans assigned at submission time."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:282
-msgid "The plans manager appears here once monetization is turned on."
-msgstr ""
-
 #: includes/admin/class-credits-settings-tab.php:314
+msgid "Expected response: HTTP 200 with `{\"success\":true,\"credits_added\":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora > Tools) for rejection reasons."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:341
 msgid "Pricing"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:315
+#: includes/admin/class-credits-settings-tab.php:342
 msgid "Limits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:316
+#: includes/admin/class-credits-settings-tab.php:343
 #: includes/integrations/free-vs-pro.php:50
 msgid "Payments"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:326
+#: includes/admin/class-credits-settings-tab.php:353
 msgid "Credits settings"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:374
+#: includes/admin/class-credits-settings-tab.php:401
 #: includes/core/class-settings-registry.php:650
 msgid "Listing Limits per Role"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:375
+#: includes/admin/class-credits-settings-tab.php:402
 msgid "Configure how many listings each role can submit per period. Beyond the limit, block the submission or allow overflow in exchange for credits."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:381
+#: includes/admin/class-credits-settings-tab.php:402
+msgid "How many listings each role can submit per period. A member who reaches the limit cannot add more."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:408
 #: includes/core/class-settings-registry.php:656
 msgid "Limit period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:384
+#: includes/admin/class-credits-settings-tab.php:411
 msgid "Limit Period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:388
+#: includes/admin/class-credits-settings-tab.php:415
 msgid "Lifetime"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:389
+#: includes/admin/class-credits-settings-tab.php:416
 msgid "count every listing a user has ever submitted."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:393
+#: includes/admin/class-credits-settings-tab.php:420
 msgid "Calendar month"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:394
+#: includes/admin/class-credits-settings-tab.php:421
 msgid "resets on the 1st of each month."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:398
+#: includes/admin/class-credits-settings-tab.php:425
 msgid "Rolling 30 days"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:399
+#: includes/admin/class-credits-settings-tab.php:426
 msgid "counts submissions in the last 30 days from today."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:407
+#: includes/admin/class-credits-settings-tab.php:434
 msgid "Per-role limits"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:412
+#: includes/admin/class-credits-settings-tab.php:439
 msgid "Role"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:414
+#: includes/admin/class-credits-settings-tab.php:441
 msgid "Listings per period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:420
+#: includes/admin/class-credits-settings-tab.php:447
 msgid "No roles registered."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:440
+#: includes/admin/class-credits-settings-tab.php:467
 msgid "Always unlimited"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:470
-#: includes/admin/class-credits-settings-tab.php:515
+#: includes/admin/class-credits-settings-tab.php:497
+#: includes/admin/class-credits-settings-tab.php:542
 msgid "per period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:479
+#: includes/admin/class-credits-settings-tab.php:506
 msgid "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the number applies per period."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:481
+#: includes/admin/class-credits-settings-tab.php:508
 msgid "When a member holds more than one role, the most generous limit wins."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:482
+#: includes/admin/class-credits-settings-tab.php:509
 msgid "A member who is both Subscriber (2) and Contributor (10) gets 10, and any role marked Unlimited makes them unlimited. For the same reason, setting a role to 0 does not stop a member who also holds another role listed here. Administrators are always unlimited."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:489
+#: includes/admin/class-credits-settings-tab.php:516
 #: includes/core/class-settings-registry.php:657
 msgid "Default limit"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:516
+#: includes/admin/class-credits-settings-tab.php:543
 msgid "Applied to a member whose roles are all absent from the table above - for example roles added by another plugin. A member with one listed role and one unlisted role uses the listed role's number, not this default. Check Unlimited to remove the cap."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:527
+#: includes/admin/class-credits-settings-tab.php:554
 #: includes/core/class-settings-registry.php:658
 msgid "Beyond-limit behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:530
+#: includes/admin/class-credits-settings-tab.php:557
 msgid "Beyond Limit Behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:541
+#: includes/admin/class-credits-settings-tab.php:568
 msgid "Block submission"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:542
+#: includes/admin/class-credits-settings-tab.php:569
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:553
+#: includes/admin/class-credits-settings-tab.php:580
 msgid "Allow with credit cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:554
+#: includes/admin/class-credits-settings-tab.php:581
 msgid "user pays the credit cost below for each additional listing."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:563
+#: includes/admin/class-credits-settings-tab.php:590
 #: includes/core/class-settings-registry.php:659
 msgid "Overflow cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:593
 msgid "Off"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:566
+#: includes/admin/class-credits-settings-tab.php:593
 msgid "credits per extra listing"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:567
+#: includes/admin/class-credits-settings-tab.php:594
 msgid "Charged when a user submits beyond their role limit. Tick Off to disable the overflow path (the limit becomes a hard stop)."
 msgstr ""
 
@@ -5557,7 +5513,11 @@ msgid "always"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:1260
-msgid "The ticked roles apply when \"Only these roles\" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits."
+msgid "The ticked roles apply when \"Only these roles\" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:1260
+msgid "Set how many listings each role may add"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:1272
@@ -5570,7 +5530,7 @@ msgid "new submissions stay in Pending until reviewed."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:1277
-#: includes/admin/class-settings-page.php:1444
+#: includes/admin/class-settings-page.php:1452
 #: includes/admin/class-type-editor.php:694
 #: includes/core/class-settings-registry.php:609
 msgid "Auto-approve"
@@ -5580,78 +5540,78 @@ msgstr ""
 msgid "listings publish immediately. Combine with CAPTCHA to reduce spam."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1285
-#: includes/admin/class-settings-page.php:1288
+#: includes/admin/class-settings-page.php:1293
+#: includes/admin/class-settings-page.php:1296
 #: includes/core/class-settings-registry.php:583
 msgid "Submission form style"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1292
+#: includes/admin/class-settings-page.php:1300
 #: includes/core/class-settings-registry.php:588
 #: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1293
+#: includes/admin/class-settings-page.php:1301
 msgid "guided steps with a progress bar. Best when listing types have many fields."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1297
+#: includes/admin/class-settings-page.php:1305
 #: includes/core/class-settings-registry.php:589
 msgid "Single page form"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1298
+#: includes/admin/class-settings-page.php:1306
 msgid "every field on one page. Fastest for short forms and returning submitters."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1302
+#: includes/admin/class-settings-page.php:1310
 msgid "A Listing Submission block whose author explicitly chose a layout in the editor keeps that choice."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1314
+#: includes/admin/class-settings-page.php:1322
 msgid "This applies to the standalone Add Listing page. Adding or editing from inside the member dashboard always uses the single page form, because someone already in their dashboard is not arriving cold."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1321
+#: includes/admin/class-settings-page.php:1329
 msgid "Max file size"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1328
+#: includes/admin/class-settings-page.php:1336
 msgid "Set by your server (upload_max_filesize and post_max_size). WordPress scales large photos down after upload. Ask your host to raise it if members need bigger files."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1332
+#: includes/admin/class-settings-page.php:1340
 #: includes/core/class-settings-registry.php:593
 msgid "Max gallery images"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1335
+#: includes/admin/class-settings-page.php:1343
 #: includes/core/class-settings-registry.php:593
 msgid "Maximum number of gallery images a user can attach to a single listing."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1339
+#: includes/admin/class-settings-page.php:1347
 #: includes/core/class-settings-registry.php:594
 msgid "Require a subcategory"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1344
+#: includes/admin/class-settings-page.php:1352
 #: includes/core/class-settings-registry.php:594
 msgid "Members must choose a subcategory when the main category has one"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1346
+#: includes/admin/class-settings-page.php:1354
 msgid "Existing listings stay as they are until their owner edits them in the form. Imports and wp-admin can still use a main category."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1350
+#: includes/admin/class-settings-page.php:1358
 #: includes/core/class-settings-registry.php:595
 msgid "CAPTCHA provider"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1353
+#: includes/admin/class-settings-page.php:1361
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:259
 #: build/blocks/listing-calendar/index.js:1
@@ -5669,48 +5629,48 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1354
+#: includes/admin/class-settings-page.php:1362
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1355
+#: includes/admin/class-settings-page.php:1363
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1356
+#: includes/admin/class-settings-page.php:1364
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1358
+#: includes/admin/class-settings-page.php:1366
 #: includes/core/class-settings-registry.php:595
 msgid "Protects submission and review forms from spam. Requires a site key and secret from the selected provider."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1363
+#: includes/admin/class-settings-page.php:1371
 #: includes/core/class-settings-registry.php:596
 msgid "CAPTCHA site key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1366
+#: includes/admin/class-settings-page.php:1374
 #: includes/core/class-settings-registry.php:596
 msgid "Public site key from your CAPTCHA provider dashboard."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1370
+#: includes/admin/class-settings-page.php:1378
 #: includes/core/class-settings-registry.php:597
 msgid "CAPTCHA secret key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1373
+#: includes/admin/class-settings-page.php:1381
 #: includes/core/class-settings-registry.php:597
 msgid "Private secret key used for server-side verification. Never share publicly."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1379
+#: includes/admin/class-settings-page.php:1387
 msgid "CAPTCHA is off: a provider is selected, but it needs both the site key and the secret key. Forms are not protected until both are saved."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1389
+#: includes/admin/class-settings-page.php:1397
 #: includes/core/class-field-registry.php:184
 #: includes/core/class-listing-type-defaults.php:194
 #: includes/core/class-listing-type-defaults.php:427
@@ -5721,127 +5681,127 @@ msgstr ""
 msgid "Social Links"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1390
+#: includes/admin/class-settings-page.php:1398
 msgid "Which platforms the Social Links field offers. Unticking one hides it on the submission form, the listing sidebar, the dashboard profile tab and the structured data. Links members already saved are kept, just not displayed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1395
+#: includes/admin/class-settings-page.php:1403
 #: includes/core/class-settings-registry.php:601
 msgid "Platforms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1398
+#: includes/admin/class-settings-page.php:1406
 msgid "Platforms offered on the Social Links field"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1417
+#: includes/admin/class-settings-page.php:1425
 #: includes/core/class-settings-registry.php:603
 msgid "The profiles members can link from their listing. Leave them all ticked to offer every one."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1439
+#: includes/admin/class-settings-page.php:1447
 msgid "Control how new reviews are approved, who can submit them, and their minimum length."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1449
+#: includes/admin/class-settings-page.php:1457
 msgid "Publish new reviews immediately (skip moderation queue)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1451
+#: includes/admin/class-settings-page.php:1459
 #: includes/core/class-settings-registry.php:609
 msgid "When disabled, reviews stay in Pending until an admin approves them."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1463
+#: includes/admin/class-settings-page.php:1471
 #: includes/core/class-settings-registry.php:610
 msgid "Minimum length"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1466
+#: includes/admin/class-settings-page.php:1474
 msgid "characters"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1467
+#: includes/admin/class-settings-page.php:1475
 #: includes/core/class-settings-registry.php:610
 msgid "Minimum characters required for the review body. Set to 0 to allow ratings with no written feedback."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1476
+#: includes/admin/class-settings-page.php:1484
 #: includes/core/class-settings-registry.php:611
 msgid "Owner Replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1477
+#: includes/admin/class-settings-page.php:1485
 msgid "Whether listing owners can publicly respond to reviews left on their listings."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1482
+#: includes/admin/class-settings-page.php:1490
 #: includes/core/class-settings-registry.php:611
 msgid "Enable replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1487
+#: includes/admin/class-settings-page.php:1495
 #: includes/core/class-settings-registry.php:611
 msgid "Allow listing owners to publicly reply to reviews"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1489
+#: includes/admin/class-settings-page.php:1497
 msgid "Replies appear beneath each review. Owners are notified by email when a review is left on their listing."
 msgstr ""
 
 #. translators: %s: email name.
-#: includes/admin/class-settings-page.php:1536
+#: includes/admin/class-settings-page.php:1544
 #, php-format
 msgid "Send \"%s\""
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1543
+#: includes/admin/class-settings-page.php:1551
 msgid "Customized"
 msgstr ""
 
 #. translators: %s: who receives the email.
-#: includes/admin/class-settings-page.php:1550
+#: includes/admin/class-settings-page.php:1558
 #, php-format
 msgid "To: %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1556
+#: includes/admin/class-settings-page.php:1564
 msgid "Edit template"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1571
+#: includes/admin/class-settings-page.php:1579
 msgid "Send a test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1572
+#: includes/admin/class-settings-page.php:1580
 msgid "Send any email above, with sample details, to check that your site delivers mail."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1588
+#: includes/admin/class-settings-page.php:1596
 msgid "Pick the email you want to see, exactly as it is sent with your current settings and template."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1592
+#: includes/admin/class-settings-page.php:1600
 msgid "Send to"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1595
+#: includes/admin/class-settings-page.php:1603
 msgid "The test copy goes only to this address, filled with sample listing details. Nobody else receives it."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1601
+#: includes/admin/class-settings-page.php:1609
 msgid "Send test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1615
+#: includes/admin/class-settings-page.php:1623
 msgid "Subject:"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1616
+#: includes/admin/class-settings-page.php:1624
 msgid "Email preview"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1617
+#: includes/admin/class-settings-page.php:1625
 msgid "Sample details, your saved template. Nothing is sent."
 msgstr ""
 
@@ -7039,7 +6999,7 @@ msgid "These existing listings look similar to what you entered. Please review t
 msgstr ""
 
 #: includes/class-assets.php:335
-#: templates/blocks/user-dashboard/tab-credits.php:227
+#: templates/blocks/user-dashboard/tab-credits.php:228
 msgid "credit"
 msgid_plural "credits"
 msgstr[0] ""
@@ -7449,7 +7409,7 @@ msgstr ""
 
 #. translators: %s: number of credits
 #: includes/class-assets.php:483
-#: templates/blocks/user-dashboard/tab-credits.php:328
+#: templates/blocks/user-dashboard/tab-credits.php:323
 #, php-format
 msgid "%s credit"
 msgid_plural "%s credits"
@@ -11254,9 +11214,20 @@ msgstr ""
 msgid "total"
 msgstr ""
 
+#: includes/core/class-listing-limits.php:217
+msgid "You have reached your listing limit for this month. It will reset on the 1st."
+msgstr ""
+
+#: includes/core/class-listing-limits.php:219
+msgid "You have reached your listing limit for the last 30 days. Older listings will roll off the window soon."
+msgstr ""
+
+#: includes/core/class-listing-limits.php:221
+msgid "You have reached your listing limit. Contact an administrator to request more."
+msgstr ""
+
 #. translators: 1: limit count, 2: period label ("this month", "in last 30 days", "total").
-#: includes/core/class-listing-limits.php:201
-#: includes/core/class-listing-limits.php:226
+#: includes/core/class-listing-limits.php:250
 #, php-format
 msgid "You have reached your limit of %1$d listing %2$s."
 msgid_plural "You have reached your limit of %1$d listings %2$s."
@@ -11264,7 +11235,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: required credits, 2: current balance.
-#: includes/core/class-listing-limits.php:267
+#: includes/core/class-listing-limits.php:279
 #, php-format
 msgid "You need %1$d credit to submit an additional listing (you have %2$d)."
 msgid_plural "You need %1$d credits to submit an additional listing (you have %2$d)."
@@ -13399,6 +13370,14 @@ msgstr ""
 
 #: includes/helpers.php:697
 msgid "Adjustment"
+msgstr ""
+
+#: includes/helpers.php:913
+msgid "Stripe"
+msgstr ""
+
+#: includes/helpers.php:914
+msgid "PayPal"
 msgstr ""
 
 #: includes/helpers.php:915
@@ -16689,7 +16668,7 @@ msgid "Your listing is saved and waiting for you."
 msgstr ""
 
 #: includes/workflow/class-return-to-listing.php:120
-#: templates/blocks/user-dashboard/tab-credits.php:105
+#: templates/blocks/user-dashboard/tab-credits.php:106
 msgid "Back to your listing"
 msgstr ""
 
@@ -17673,155 +17652,153 @@ msgstr ""
 msgid "Claims pagination"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:102
+#: templates/blocks/user-dashboard/tab-credits.php:103
 msgid "Your listing is saved."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:103
+#: templates/blocks/user-dashboard/tab-credits.php:104
 msgid "Come back to it once you have the credits you need."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:140
+#: templates/blocks/user-dashboard/tab-credits.php:141
 msgid "Your payment provider has not confirmed this payment yet. Your credits will appear once it does - refresh in a moment."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:141
+#: templates/blocks/user-dashboard/tab-credits.php:142
 msgid "We could not find this payment on your account, so no credits were added. If you were charged, contact the site administrator."
 msgstr ""
 
 #. translators: %d: number of credits added.
-#: templates/blocks/user-dashboard/tab-credits.php:148
+#: templates/blocks/user-dashboard/tab-credits.php:149
 #, php-format
 msgid "%d credit added."
 msgid_plural "%d credits added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:149
+#: templates/blocks/user-dashboard/tab-credits.php:150
 msgid "Credits added."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:171
+#: templates/blocks/user-dashboard/tab-credits.php:172
 msgid "Payment received."
 msgstr ""
 
 #. translators: %d: number of credits being added.
-#: templates/blocks/user-dashboard/tab-credits.php:176
+#: templates/blocks/user-dashboard/tab-credits.php:177
 #, php-format
 msgid "Adding %d credit to your account…"
 msgid_plural "Adding %d credits to your account…"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:180
+#: templates/blocks/user-dashboard/tab-credits.php:181
 msgid "Adding your credits…"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:184
+#: templates/blocks/user-dashboard/tab-credits.php:185
 msgid "Confirming with your payment provider…"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:187
+#: templates/blocks/user-dashboard/tab-credits.php:188
 msgid "Checkout canceled."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:188
+#: templates/blocks/user-dashboard/tab-credits.php:189
 msgid "No charge was made - pick a pack below to try again."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:190
+#: templates/blocks/user-dashboard/tab-credits.php:191
 msgid "We couldn't process your purchase."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:191
+#: templates/blocks/user-dashboard/tab-credits.php:192
 msgid "Please try again or contact support if the issue persists."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:211
+#: templates/blocks/user-dashboard/tab-credits.php:212
 msgid "Dismiss this message"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:223
+#: templates/blocks/user-dashboard/tab-credits.php:224
 msgid "Credit Balance"
 msgstr ""
 
 #. translators: %s: credits owed
-#: templates/blocks/user-dashboard/tab-credits.php:237
+#: templates/blocks/user-dashboard/tab-credits.php:238
 #, php-format
 msgid "You owe %s credit. Paid actions are paused until you top up."
 msgid_plural "You owe %s credits. Paid actions are paused until you top up."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: low credit threshold value.
-#: templates/blocks/user-dashboard/tab-credits.php:248
-#, php-format
-msgid "Low balance - top up soon (threshold: %d)."
+#: templates/blocks/user-dashboard/tab-credits.php:246
+msgid "Low balance - top up soon."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:289
+#: templates/blocks/user-dashboard/tab-credits.php:284
 msgid "Set up credit sales"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:299
+#: templates/blocks/user-dashboard/tab-credits.php:294
 msgid "Buy credits from our store"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:300
+#: templates/blocks/user-dashboard/tab-credits.php:295
 msgid "Credits are purchased from our store. Head there to top up your balance."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:302
+#: templates/blocks/user-dashboard/tab-credits.php:297
 msgid "Visit Store"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:364
+#: templates/blocks/user-dashboard/tab-credits.php:362
 msgid "We could not start checkout for this pack. Please try again, or contact the site administrator if it keeps happening."
 msgstr ""
 
 #. translators: %s: gateway label (Stripe / PayPal).
-#: templates/blocks/user-dashboard/tab-credits.php:369
+#: templates/blocks/user-dashboard/tab-credits.php:367
 #, php-format
 msgid "Buy with %s"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:384
-#: templates/blocks/user-dashboard/tab-credits.php:388
+#: templates/blocks/user-dashboard/tab-credits.php:382
+#: templates/blocks/user-dashboard/tab-credits.php:386
 msgid "Not available to buy right now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:401
+#: templates/blocks/user-dashboard/tab-credits.php:399
 msgid "Transaction History"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:409
+#: templates/blocks/user-dashboard/tab-credits.php:407
 msgid "No transactions yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:410
+#: templates/blocks/user-dashboard/tab-credits.php:408
 msgid "Your credit activity will appear here."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:422
+#: templates/blocks/user-dashboard/tab-credits.php:420
 msgid "Credit transactions"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:426
-#: templates/blocks/user-dashboard/tab-credits.php:474
+#: templates/blocks/user-dashboard/tab-credits.php:424
+#: templates/blocks/user-dashboard/tab-credits.php:472
 msgid "Amount"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:427
-#: templates/blocks/user-dashboard/tab-credits.php:477
+#: templates/blocks/user-dashboard/tab-credits.php:425
+#: templates/blocks/user-dashboard/tab-credits.php:475
 msgid "Note"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:429
-#: templates/blocks/user-dashboard/tab-credits.php:481
+#: templates/blocks/user-dashboard/tab-credits.php:427
+#: templates/blocks/user-dashboard/tab-credits.php:479
 msgid "Receipt"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-credits.php:507
+#: templates/blocks/user-dashboard/tab-credits.php:505
 msgid "Transaction history pagination"
 msgstr ""
 

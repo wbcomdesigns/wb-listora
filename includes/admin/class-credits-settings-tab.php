@@ -43,24 +43,16 @@ class Credits_Settings_Tab {
 
 		$featured_duration_value = (int) ( $s['featured_duration_days'] ?? $d['featured_duration_days'] );
 		$low_threshold           = (int) get_option( 'wb_listora_low_credit_threshold', 5 );
-		$webhook_url             = rest_url( WB_LISTORA_REST_NAMESPACE . '/webhooks/payment' );
-		/**
-		 * Filters the webhook signing secret for the Pro payment endpoint.
-		 *
-		 * Free no longer reads `wb_listora_pro_webhook_secret` directly; Pro
-		 * answers this filter from `Webhook_Receiver::get_secret()` so Free
-		 * stays decoupled from Pro's option namespace (Invariant #12).
-		 *
-		 * @param string $default Default empty secret returned when Pro is not active.
-		 * @param array  $context Caller context. Currently `['context' => 'settings_page']`.
-		 */
-		$webhook_secret = (string) apply_filters( 'wb_listora_webhook_secret', '', array( 'context' => 'settings_page' ) );
+		$shown                   = self::credits_shown();
+		if ( $shown ) {
+			add_action( 'wb_listora_settings_tab_content', array( __CLASS__, 'render_custom_payment_section' ), 30 );
+		}
 
 		self::render_subnav();
 		?>
 		<div class="listora-settings-pane">
 
-			<?php if ( wb_listora_is_pro_active() ) : // Without Pro members can neither see nor buy credits, so costs would charge nothing. ?>
+			<?php if ( $shown ) : // Without Pro members can neither see nor buy credits, so costs would charge nothing. ?>
 			<section class="listora-settings-block" data-listora-subtab="pricing">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Credit Costs', 'wb-listora' ); ?></h3>
@@ -107,21 +99,6 @@ class Credits_Settings_Tab {
 								<p class="description"><?php esc_html_e( 'How long a listing stays featured after upgrade. Tick Permanent to never expire.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
-					</tbody>
-				</table>
-			</section>
-			<?php endif; ?>
-
-			<?php self::render_listing_limits_section( $s ); ?>
-
-			<?php if ( wb_listora_is_pro_active() ) : // Alert email, webhook and its help are all Pro: on Free the sub-tab would promise what nothing sends. ?>
-			<section class="listora-settings-block" data-listora-subtab="payments">
-				<div class="listora-settings-block__head">
-					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Payment Webhook', 'wb-listora' ); ?></h3>
-					<p class="listora-settings-block__desc"><?php esc_html_e( 'Endpoint your payment provider POSTs to when a customer completes a purchase. Listora verifies the HMAC signature, credits the matching user, and writes a transaction ledger row.', 'wb-listora' ); ?></p>
-				</div>
-				<table class="form-table" role="presentation">
-					<tbody>
 						<tr>
 							<th scope="row"><label for="wb_listora_low_credit_threshold"><?php esc_html_e( 'Low Balance Alert', 'wb-listora' ); ?></label></th>
 							<td>
@@ -138,119 +115,18 @@ class Credits_Settings_Tab {
 								<p class="description"><?php esc_html_e( 'Email the user when their credit balance drops below this amount. Set to 0 to disable.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Webhook URL', 'wb-listora' ); ?></th>
-							<td>
-								<div class="listora-copy-field">
-									<input type="text" readonly value="<?php echo esc_attr( $webhook_url ); ?>" class="large-text listora-copy-field__input" />
-									<button type="button" class="button listora-copy-btn wp-element-button" data-copy-target="<?php echo esc_attr( $webhook_url ); ?>">
-										<i data-lucide="copy"></i>
-										<span class="listora-copy-btn__label"><?php esc_html_e( 'Copy', 'wb-listora' ); ?></span>
-									</button>
-								</div>
-								<p class="description"><?php esc_html_e( 'Paste this URL into your payment provider as the webhook destination. See the integration guide below for per-provider setup steps.', 'wb-listora' ); ?></p>
-							</td>
-						</tr>
-							<?php if ( '' !== $webhook_secret ) : ?>
-						<tr>
-							<th scope="row"><?php esc_html_e( 'Webhook Secret', 'wb-listora' ); ?></th>
-							<td>
-								<div class="listora-copy-field">
-									<input type="password" id="listora-webhook-secret" readonly value="<?php echo esc_attr( $webhook_secret ); ?>" class="large-text listora-copy-field__input" autocomplete="off" aria-describedby="listora-webhook-secret-desc" />
-									<button type="button" class="button" data-listora-reveal="#listora-webhook-secret" data-show-label="<?php esc_attr_e( 'Show', 'wb-listora' ); ?>" data-hide-label="<?php esc_attr_e( 'Hide', 'wb-listora' ); ?>" aria-pressed="false"><?php esc_html_e( 'Show', 'wb-listora' ); ?></button>
-									<button type="button" class="button listora-copy-btn wp-element-button">
-										<i data-lucide="copy"></i>
-										<span class="listora-copy-btn__label"><?php esc_html_e( 'Copy', 'wb-listora' ); ?></span>
-									</button>
-								</div>
-								<p class="description" id="listora-webhook-secret-desc"><?php esc_html_e( 'Shared secret used to verify incoming webhook requests. Keep this value private.', 'wb-listora' ); ?></p>
-							</td>
-						</tr>
-						<?php endif; ?>
 					</tbody>
 				</table>
-
-				<details class="listora-help-block">
-					<summary><?php esc_html_e( 'How to wire this up (Stripe, PayPal, WooCommerce, custom)', 'wb-listora' ); ?></summary>
-
-					<div class="listora-help-block__body">
-						<h4><?php esc_html_e( 'Request contract', 'wb-listora' ); ?></h4>
-						<p class="description"><?php esc_html_e( 'Your provider (or a small relay you control) sends a signed POST to the Webhook URL above. Listora rejects anything missing the headers below.', 'wb-listora' ); ?></p>
-						<table class="widefat striped">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'Header', 'wb-listora' ); ?></th>
-									<th><?php esc_html_e( 'Value', 'wb-listora' ); ?></th>
-								</tr>
-							</thead>
-							<tbody>
-								<tr><td><code>X-Listora-Signature</code></td><td><code>sha256=&lt;hmac&gt;</code> where <code>&lt;hmac&gt;</code> = HMAC-SHA256 of <code>&lt;timestamp&gt;.&lt;raw-body&gt;</code> keyed with your Webhook Secret</td></tr>
-								<tr><td><code>X-Listora-Timestamp</code></td><td><?php esc_html_e( 'Unix seconds at time of request. Anything more than 5 minutes off the server clock is rejected (replay defence).', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr>
-							</tbody>
-						</table>
-
-						<h4><?php esc_html_e( 'JSON body fields', 'wb-listora' ); ?></h4>
-						<table class="widefat striped">
-							<thead>
-								<tr>
-									<th><?php esc_html_e( 'Field', 'wb-listora' ); ?></th>
-									<th><?php esc_html_e( 'Required', 'wb-listora' ); ?></th>
-									<th><?php esc_html_e( 'Description', 'wb-listora' ); ?></th>
-								</tr>
-							</thead>
-							<tbody>
-								<tr><td><code>user_email</code></td><td><?php esc_html_e( 'yes', 'wb-listora' ); ?></td><td><?php esc_html_e( 'WordPress user the credits are added to (matched by email).', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>credits</code> <em><?php esc_html_e( 'or', 'wb-listora' ); ?></em> <code>amount</code></td><td><?php esc_html_e( 'one of', 'wb-listora' ); ?></td><td><?php esc_html_e( '`credits` = exact number to add. `amount` = currency value (multiplied by your Credit Rate setting). At least one must be > 0.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>transaction_id</code></td><td><?php esc_html_e( 'recommended', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Provider transaction reference, stored on the ledger row for reconciliation.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>gateway</code></td><td><?php esc_html_e( 'recommended', 'wb-listora' ); ?></td><td><code>stripe</code>, <code>paypal</code>, <code>woocommerce</code>, <?php esc_html_e( 'or your own slug.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>plan_slug</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'If set, also assigns the matching Pricing Plan + applies its featured/duration perks.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>event</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Defaults to `payment.completed`. Used in audit-log entries.', 'wb-listora' ); ?></td></tr>
-								<tr><td><code>timestamp</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header - handy for providers that strip custom headers.', 'wb-listora' ); ?></td></tr>
-							</tbody>
-						</table>
-
-						<h4><?php esc_html_e( 'Stripe', 'wb-listora' ); ?></h4>
-						<ol>
-							<li><?php esc_html_e( 'Stripe Dashboard → Developers → Webhooks → Add endpoint.', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Paste the Webhook URL above; subscribe to event `checkout.session.completed` (or `payment_intent.succeeded` if you use raw PaymentIntents).', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Stripe signs with its own header (`Stripe-Signature`). Listora does NOT read that header - you need a tiny relay (Cloudflare Worker, custom mu-plugin, or Pipedream) that re-signs Stripe\'s payload as `<timestamp>.<body>` with the Listora secret and POSTs here. A 20-line example lives in `docs/integrations/stripe-relay.md`.', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'In the relay, map Stripe fields → Listora fields:', 'wb-listora' ); ?> <code>customer_email → user_email</code>, <code>amount_total/100 → amount</code>, <code>payment_intent → transaction_id</code>, <code>"stripe" → gateway</code>.</li>
-						</ol>
-
-						<h4><?php esc_html_e( 'PayPal', 'wb-listora' ); ?></h4>
-						<ol>
-							<li><?php esc_html_e( 'PayPal Developer Dashboard → My Apps & Credentials → your app → Webhooks → Add webhook.', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Webhook URL = your relay endpoint (PayPal posts IPN-style notifications that need translating to the Listora payload shape).', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Subscribe to `PAYMENT.CAPTURE.COMPLETED` (REST API) or use IPN with `txn_type=web_accept` / `payment_status=Completed`.', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Relay maps:', 'wb-listora' ); ?> <code>payer.email_address → user_email</code>, <code>amount.value → amount</code>, <code>id → transaction_id</code>, <code>"paypal" → gateway</code>.</li>
-						</ol>
-
-						<h4><?php esc_html_e( 'WooCommerce (same site)', 'wb-listora' ); ?></h4>
-						<ol>
-							<li><?php esc_html_e( 'Easiest path: skip the webhook entirely. Install the matching credit adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads WooCommerce order completion directly and tops up credits in-process.', 'wb-listora' ); ?></li>
-							<li><?php esc_html_e( 'Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora Webhook URL above. Add a small `woocommerce_webhook_payload` filter that emits the Listora payload shape with the order\'s `billing_email`, `total`, `id`, and `"woocommerce"`.', 'wb-listora' ); ?></li>
-						</ol>
-
-						<h4><?php esc_html_e( 'Test it works (curl)', 'wb-listora' ); ?></h4>
-						<p class="description"><?php esc_html_e( 'Run this from a terminal to confirm the endpoint accepts a signed request. Replace `<SECRET>` with the Webhook Secret above.', 'wb-listora' ); ?></p>
-<pre style="overflow:auto;background:var(--listora-bg-surface,#f6f7f7);padding:12px;border-radius:6px;font-size:12px;"><code>TS=$(date +%s)
-BODY='{"user_email":"customer@example.com","credits":10,"transaction_id":"test_001","gateway":"manual","timestamp":'$TS'}'
-SIG="sha256=$(printf "%s.%s" "$TS" "$BODY" | openssl dgst -sha256 -hmac "&lt;SECRET&gt;" -hex | sed 's/^.* //')"
-curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
-	-H "Content-Type: application/json" \
-	-H "X-Listora-Timestamp: $TS" \
-	-H "X-Listora-Signature: $SIG" \
-	-d "$BODY"</code></pre>
-						<p class="description"><?php esc_html_e( 'Expected response: HTTP 200 with `{"success":true,"credits_added":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora → Audit Log) for rejection reasons.', 'wb-listora' ); ?></p>
-					</div>
-				</details>
 			</section>
-			<?php else : ?>
+			<?php endif; ?>
+
+			<?php self::render_listing_limits_section( $s ); ?>
+
+			<?php if ( ! $shown ) : ?>
 			<input type="hidden" name="wb_listora_low_credit_threshold" value="<?php echo esc_attr( (string) $low_threshold ); ?>" />
 			<?php endif; ?>
 
-			<?php if ( wb_listora_is_pro_active() ) : ?>
+			<?php if ( $shown ) : ?>
 			<section class="listora-settings-block" data-listora-subtab="pricing">
 				<div class="listora-settings-block__head">
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Plans and transactions', 'wb-listora' ); ?></h3>
@@ -294,6 +170,157 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 	}
 
 	/**
+	 * Whether credits are sold here, so costs, payments and their help make sense.
+	 *
+	 * @return bool
+	 */
+	private static function credits_shown(): bool {
+		/**
+		 * Filters whether Settings > Credits shows more than the listing limits.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param bool $shown Default: whether Pro is active. Pro answers with its Monetization switch.
+		 */
+		return (bool) apply_filters( 'wb_listora_credits_settings_shown', wb_listora_is_pro_active() );
+	}
+
+	/**
+	 * The signed webhook for a payment system of the owner's own. Last on the Payments sub-tab and
+	 * closed: owners who use Stripe, PayPal or a shop plugin never need it.
+	 *
+	 * @param string $tab Settings tab being rendered.
+	 */
+	public static function render_custom_payment_section( $tab ): void {
+		if ( 'credits' !== $tab ) {
+			return;
+		}
+		$webhook_url = rest_url( WB_LISTORA_REST_NAMESPACE . '/webhooks/payment' );
+		/**
+		 * Filters the webhook signing secret for the Pro payment endpoint.
+		 *
+		 * Free no longer reads `wb_listora_pro_webhook_secret` directly; Pro
+		 * answers this filter from `Webhook_Receiver::get_secret()` so Free
+		 * stays decoupled from Pro's option namespace (Invariant #12).
+		 *
+		 * @param string $default Default empty secret returned when Pro is not active.
+		 * @param array  $context Caller context. Currently `['context' => 'settings_page']`.
+		 */
+		$webhook_secret = (string) apply_filters( 'wb_listora_webhook_secret', '', array( 'context' => 'settings_page' ) );
+		?>
+		<div class="listora-settings-pane" data-listora-subtab="payments">
+			<section class="listora-settings-block">
+			<details class="listora-help-block">
+				<summary><?php esc_html_e( 'Custom payment system (for developers)', 'wb-listora' ); ?></summary>
+				<p class="listora-settings-block__desc"><?php esc_html_e( 'Only for a payment system that is not Stripe, PayPal, WooCommerce, Paid Memberships Pro or MemberPress. It tells Listora about each payment, and the member gets the credits.', 'wb-listora' ); ?></p>
+				<?php
+				/**
+				 * Fires inside the custom payment section, before its webhook address.
+				 *
+				 * @since 2.3.1
+				 */
+				do_action( 'wb_listora_custom_payment_settings' );
+				?>
+				<table class="form-table" role="presentation">
+					<tbody>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Webhook URL', 'wb-listora' ); ?></th>
+							<td>
+								<div class="listora-copy-field">
+									<input type="text" readonly value="<?php echo esc_attr( $webhook_url ); ?>" class="large-text listora-copy-field__input" />
+									<button type="button" class="button listora-copy-btn wp-element-button" data-copy-target="<?php echo esc_attr( $webhook_url ); ?>">
+										<i data-lucide="copy"></i>
+										<span class="listora-copy-btn__label"><?php esc_html_e( 'Copy', 'wb-listora' ); ?></span>
+									</button>
+								</div>
+								<p class="description"><?php esc_html_e( 'Your own payment system sends its signed messages here. Stripe and PayPal do not work with this address: each has its own Webhook URL in its section above.', 'wb-listora' ); ?></p>
+							</td>
+						</tr>
+							<?php if ( '' !== $webhook_secret ) : ?>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Webhook Secret', 'wb-listora' ); ?></th>
+							<td>
+								<div class="listora-copy-field">
+									<input type="password" id="listora-webhook-secret" readonly value="<?php echo esc_attr( $webhook_secret ); ?>" class="large-text listora-copy-field__input" autocomplete="off" aria-describedby="listora-webhook-secret-desc" />
+									<button type="button" class="button" data-listora-reveal="#listora-webhook-secret" data-show-label="<?php esc_attr_e( 'Show', 'wb-listora' ); ?>" data-hide-label="<?php esc_attr_e( 'Hide', 'wb-listora' ); ?>" aria-pressed="false"><?php esc_html_e( 'Show', 'wb-listora' ); ?></button>
+									<button type="button" class="button listora-copy-btn wp-element-button">
+										<i data-lucide="copy"></i>
+										<span class="listora-copy-btn__label"><?php esc_html_e( 'Copy', 'wb-listora' ); ?></span>
+									</button>
+								</div>
+								<p class="description" id="listora-webhook-secret-desc"><?php esc_html_e( 'Shared secret used to verify incoming webhook requests. Keep this value private.', 'wb-listora' ); ?></p>
+							</td>
+						</tr>
+						<?php endif; ?>
+					</tbody>
+				</table>
+
+				<details class="listora-help-block">
+					<summary><?php esc_html_e( 'What your system has to send', 'wb-listora' ); ?></summary>
+
+					<div class="listora-help-block__body">
+						<h4><?php esc_html_e( 'Request contract', 'wb-listora' ); ?></h4>
+						<p class="description"><?php esc_html_e( 'Your system sends a signed POST to the Webhook URL above. Listora refuses a request without the headers below.', 'wb-listora' ); ?></p>
+						<table class="widefat striped">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Header', 'wb-listora' ); ?></th>
+									<th><?php esc_html_e( 'Value', 'wb-listora' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr><td><code>X-Listora-Signature</code></td><td><code>sha256=&lt;hmac&gt;</code> where <code>&lt;hmac&gt;</code> = HMAC-SHA256 of <code>&lt;timestamp&gt;.&lt;raw-body&gt;</code> keyed with your Webhook Secret</td></tr>
+								<tr><td><code>X-Listora-Timestamp</code></td><td><?php esc_html_e( 'Unix seconds at time of request. Anything more than 5 minutes off the server clock is rejected (replay defence).', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>Content-Type</code></td><td><code>application/json</code></td></tr>
+							</tbody>
+						</table>
+
+						<h4><?php esc_html_e( 'JSON body fields', 'wb-listora' ); ?></h4>
+						<table class="widefat striped">
+							<thead>
+								<tr>
+									<th><?php esc_html_e( 'Field', 'wb-listora' ); ?></th>
+									<th><?php esc_html_e( 'Required', 'wb-listora' ); ?></th>
+									<th><?php esc_html_e( 'Description', 'wb-listora' ); ?></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr><td><code>user_email</code></td><td><?php esc_html_e( 'yes', 'wb-listora' ); ?></td><td><?php esc_html_e( 'WordPress user the credits are added to (matched by email).', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>credits</code> <em><?php esc_html_e( 'or', 'wb-listora' ); ?></em> <code>amount</code></td><td><?php esc_html_e( 'one of', 'wb-listora' ); ?></td><td><?php esc_html_e( '`credits` = exact number to add. `amount` = currency value (multiplied by your Credit Rate setting). At least one must be > 0.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>transaction_id</code></td><td><?php esc_html_e( 'recommended', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Provider transaction reference, stored on the ledger row for reconciliation.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>gateway</code></td><td><?php esc_html_e( 'recommended', 'wb-listora' ); ?></td><td><?php esc_html_e( 'The name of your payment system, for the records.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>plan_slug</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'If set, also assigns the matching Pricing Plan + applies its featured/duration perks.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>event</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Defaults to `payment.completed`. Used in audit-log entries.', 'wb-listora' ); ?></td></tr>
+								<tr><td><code>timestamp</code></td><td><?php esc_html_e( 'optional', 'wb-listora' ); ?></td><td><?php esc_html_e( 'Unix seconds inside the payload (separate from the header). Lets you sign payloads without sending the header - handy for providers that strip custom headers.', 'wb-listora' ); ?></td></tr>
+							</tbody>
+						</table>
+
+						<h4><?php esc_html_e( 'WooCommerce (same site)', 'wb-listora' ); ?></h4>
+						<ol>
+							<li><?php esc_html_e( 'Easiest path: skip the webhook entirely. Install the matching credit adapter under Listora → Settings → Credits → Credit Mappings; the SDK reads WooCommerce order completion directly and tops up credits in-process.', 'wb-listora' ); ?></li>
+							<li><?php esc_html_e( 'Alternative (cross-site WC): wire WooCommerce → Settings → Advanced → Webhooks → Add webhook. Topic `Order updated`. Delivery URL = the Listora Webhook URL above. Add a small `woocommerce_webhook_payload` filter that emits the Listora payload shape with the order\'s `billing_email`, `total`, `id`, and `"woocommerce"`.', 'wb-listora' ); ?></li>
+						</ol>
+
+						<h4><?php esc_html_e( 'Test it works (curl)', 'wb-listora' ); ?></h4>
+						<p class="description"><?php esc_html_e( 'Run this from a terminal to confirm the endpoint accepts a signed request. Replace `<SECRET>` with the Webhook Secret above.', 'wb-listora' ); ?></p>
+<pre style="overflow:auto;background:var(--listora-bg-surface,#f6f7f7);padding:12px;border-radius:6px;font-size:12px;"><code>TS=$(date +%s)
+BODY='{"user_email":"customer@example.com","credits":10,"transaction_id":"test_001","gateway":"manual","timestamp":'$TS'}'
+SIG="sha256=$(printf "%s.%s" "$TS" "$BODY" | openssl dgst -sha256 -hmac "&lt;SECRET&gt;" -hex | sed 's/^.* //')"
+curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
+	-H "Content-Type: application/json" \
+	-H "X-Listora-Timestamp: $TS" \
+	-H "X-Listora-Signature: $SIG" \
+	-d "$BODY"</code></pre>
+						<p class="description"><?php esc_html_e( 'Expected response: HTTP 200 with `{"success":true,"credits_added":10,...}`. Errors return a JSON body with `code` and `message` - check the Audit Log (Listora > Tools) for rejection reasons.', 'wb-listora' ); ?></p>
+					</div>
+				</details>
+			</details>
+			</section>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Sub-tabs across the top of Settings > Credits. Every section carries
 	 * data-listora-subtab; the script shows one group at a time, and without
 	 * it every section shows. All of them stay in the tab's one form, so one
@@ -316,8 +343,8 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 				'payments' => __( 'Payments', 'wb-listora' ),
 			)
 		);
-		if ( ! wb_listora_is_pro_active() ) {
-			unset( $subtabs['pricing'], $subtabs['payments'] );
+		if ( ! self::credits_shown() ) {
+			return; // Only the limits show.
 		}
 		if ( count( $subtabs ) < 2 ) {
 			return; // One tab is not a choice.
@@ -372,7 +399,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 		<section class="listora-settings-block" data-listora-subtab="limits">
 			<div class="listora-settings-block__head">
 				<h3 class="listora-settings-block__title"><?php esc_html_e( 'Listing Limits per Role', 'wb-listora' ); ?></h3>
-				<p class="listora-settings-block__desc"><?php esc_html_e( 'Configure how many listings each role can submit per period. Beyond the limit, block the submission or allow overflow in exchange for credits.', 'wb-listora' ); ?></p>
+				<p class="listora-settings-block__desc"><?php echo esc_html( self::credits_shown() ? __( 'Configure how many listings each role can submit per period. Beyond the limit, block the submission or allow overflow in exchange for credits.', 'wb-listora' ) : __( 'How many listings each role can submit per period. A member who reaches the limit cannot add more.', 'wb-listora' ) ); ?></p>
 			</div>
 
 			<table class="form-table" role="presentation">
@@ -517,7 +544,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 						</td>
 					</tr>
 
-					<?php if ( ! wb_listora_is_pro_active() ) : // Paying past the cap needs credits members can buy; without Pro the cap holds, so nothing to choose. ?>
+					<?php if ( ! self::credits_shown() ) : // Paying past the cap needs credits members can buy; without them the cap holds, so nothing to choose. ?>
 					<tr hidden><td>
 						<input type="hidden" name="<?php echo esc_attr( $opt ); ?>[listing_beyond_limit_behavior]" value="<?php echo esc_attr( $behavior ); ?>" />
 						<input type="hidden" name="wb_listora_overflow_credit_cost" value="<?php echo esc_attr( (string) $overflow_cost ); ?>" />

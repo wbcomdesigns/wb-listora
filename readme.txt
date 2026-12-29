@@ -68,6 +68,10 @@ The mobile app shows your logo without extra setup.
 * Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
 * Fix      - The setup guide has a margin on both sides on a phone.
 * Fix      - A listing without opening hours reports its own timezone instead of the site's.
+* Fix      - A member with no listings left is told when they open Add Listing, not after filling in the form.
+* Improve  - Settings > Credits > Payments starts with the ways members can pay. The webhook for a custom payment system is last, in its own section, and no longer looks like the one for Stripe or PayPal.
+* Improve  - The low balance warning waits for the first purchase, and a credit pack shows the name you gave it.
+* Fix      - After a confirmed payment, the credit history on the page shows it without a reload.
 * Security - The rule that stops suspended and paused members posting also covers API addresses typed in capitals.
 * Security - Deleting an account from the app allows five password tries per 15 minutes, and asks for a fresh email confirmation when an earlier request was confirmed for another reason.
 * Fix      - Moving the map pin keeps the street address you typed or saved. It fills the box only when that is empty.

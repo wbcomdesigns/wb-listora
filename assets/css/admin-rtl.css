@@ -1981,6 +1981,12 @@ a.listora-stat-card:focus-visible {
 .listora-admin-screen .wp-list-table thead th a,
 .listora-admin-screen .wp-list-table tfoot th a {
 	color: inherit;
+	padding-inline: 0;
+}
+
+/* Heads start where WordPress starts the values under them. */
+.listora-admin-screen .wp-list-table :is(thead, tfoot) th:not(.check-column) {
+	padding-inline: 10px;
 }
 
 /* ─── One control size in wp-admin ───

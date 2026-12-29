@@ -213,6 +213,31 @@ if ( ! $is_guest && ! current_user_can( 'submit_listora_listing' ) ) {
 	return;
 }
 
+// No listings left: say it before the member fills in the form. The server refuses it as well.
+$limit_error = $is_edit_mode ? null : \WBListora\Core\Listing_Limits::limit_error( get_current_user_id() );
+if ( $limit_error ) {
+	$limit_data = (array) $limit_error->get_error_data();
+	$limit_buy  = (string) ( $limit_data['purchase_url'] ?? '' );
+	$limit_dash = array(
+		'label' => __( 'Go to My Listings', 'wb-listora' ),
+		'url'   => wb_listora_get_dashboard_url( 'listings' ),
+	);
+	wb_listora_render_empty_state(
+		array(
+			'icon'          => 'info',
+			'title'         => __( 'You cannot add another listing now', 'wb-listora' ),
+			'description'   => '' !== $limit_buy ? $limit_error->get_error_message() : \WBListora\Core\Listing_Limits::reached_text(),
+			'class'         => 'listora-block listora-submission__limit',
+			'cta'           => '' !== $limit_buy ? array(
+				'label' => __( 'Buy Credits', 'wb-listora' ),
+				'url'   => $limit_buy,
+			) : $limit_dash,
+			'secondary_cta' => '' !== $limit_buy ? $limit_dash : null,
+		)
+	);
+	return;
+}
+
 // wp.media is deliberately NOT enqueued here any more.
 //
 // Every upload surface on this form now posts to /listora/v1/media (see

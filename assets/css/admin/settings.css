@@ -1454,6 +1454,17 @@
 	overflow: hidden;
 }
 
+.listora-settings-block > .listora-help-block:only-child {
+	margin: 0;
+	border: 0;
+	background: transparent;
+}
+
+.listora-help-block > .listora-settings-block__desc {
+	margin: 0;
+	padding: 0 1.5rem 1rem;
+}
+
 .listora-help-block > summary {
 	cursor: pointer;
 	list-style: none;

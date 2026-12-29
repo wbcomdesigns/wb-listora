@@ -1257,7 +1257,7 @@ class Settings_Page {
 											</label>
 										<?php endforeach; ?>
 									</div>
-									<p class="description"><?php esc_html_e( 'The ticked roles apply when "Only these roles" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs. How many listings each role may add is set under Credits > Limits.', 'wb-listora' ); ?></p>
+									<p class="description"><?php esc_html_e( 'The ticked roles apply when "Only these roles" is selected. They can add listings and upload photos; a role from another plugin that you leave out can neither add listings nor post needs.', 'wb-listora' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=listora-settings&tab=credits&subtab=limits' ) ); ?>"><?php esc_html_e( 'Set how many listings each role may add', 'wb-listora' ); ?></a></p>
 								</fieldset>
 							</td>
 						</tr>
@@ -1278,6 +1278,14 @@ class Settings_Page {
 											<span class="listora-field-group__hint"><?php esc_html_e( 'listings publish immediately. Combine with CAPTCHA to reduce spam.', 'wb-listora' ); ?></span>
 										</label>
 									</div>
+									<?php
+									/**
+									 * Fires under the Moderation choice, for what else decides when a listing goes live.
+									 *
+									 * @since 2.3.1
+									 */
+									do_action( 'wb_listora_moderation_setting_notes' );
+									?>
 								</fieldset>
 							</td>
 						</tr>

@@ -1,18 +1,14 @@
 # Payment Webhook Receiver
 
 > **Availability:** Pro only. Requires [WB Listora Pro](../getting-started/activating-pro.md).
-Accept payment-completed webhooks from Stripe, PayPal, Paddle, or any custom payment processor and convert them into credits on the user's balance - payment-gateway-agnostic by design. Strict HMAC verification (with timestamp and single-use signature replay protection) is on by default. A payload must be HMAC-verified and replay-protected before it credits anything.
+
+For developers: let your own payment system add credits to a member's balance. Stripe, PayPal, WooCommerce, Paid Memberships Pro and MemberPress do not use this address; set them up as described in [Credits and Plans](credits-and-plans.md). Strict HMAC verification (with timestamp and single-use signature replay protection) is on by default. A payload must be HMAC-verified and replay-protected before it credits anything.
 
 ![Payment Webhooks - settings tab showing endpoint URL, secret, and last-received log](../images/payment-webhooks-settings.webp)
 
 ## What it is
 
-WB Listora doesn't ship a payment gateway - that's a deliberate architectural choice (see [Credits & Pricing Plans (Pro)](credits-and-plans.md)). Instead, the plugin exposes a single hardened webhook endpoint and lets your payment processor of choice POST to it whenever a payment completes. The receiver converts the payment into credits on the user's balance.
-
-Why payment-gateway-agnostic:
-- Sites that use Stripe Checkout point Stripe at the webhook URL.
-- Sites that use WooCommerce checkout flow use the Pro's bundled SDK adapters.
-- Sites that use Paddle / Gumroad / Lemon Squeezy / a custom gateway just need to POST a tiny JSON payload + an HMAC signature.
+Listora takes payments through Stripe, PayPal or a payment plugin. Each has its own setup on the **Payments** sub-tab, and Stripe and PayPal each have their own **Webhook URL** there. This page is about a different address, for a payment system that Listora does not know. Your system, or a small script you control, sends a signed message after each payment, and Listora adds the credits.
 
 Security model (the non-negotiable part):
 
@@ -38,12 +34,9 @@ What the endpoint does on a verified refund (since 1.1.0):
 ### As a site owner - set up an integration
 
 1. **Enable the feature:** Listora → Settings → Features → **Credit System / Webhook Receiver** (always-on infrastructure; on by default).
-2. **Open Listora → Settings → Credits → Payments.** Copy the **Webhook URL** (`https://yoursite.com/wp-json/listora/v1/webhooks/payment`) and the **Webhook Secret**.
-3. **Configure your payment processor:**
-- **Stripe** - Stripe Dashboard → Developers → Webhooks → Add endpoint → URL = your webhook URL → events = `checkout.session.completed` + `payment_intent.succeeded`. Stripe's signing secret is separate; the bridge between Stripe's signature and Listora's signature is built into the receiver.
-- **Paddle** - Paddle Dashboard → Developer Tools → Notifications → Add → URL = your webhook URL → events = `transaction.completed`.
-- **Custom processor** - POST JSON to the URL with `X-Listora-Timestamp: <unix seconds>` and `X-Listora-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<body>" with the secret>`.
-4. **Test:** make a small test payment and check that the member's balance went up in **Listora → Monetization → Transactions**.
+2. **Open Listora → Settings → Credits → Payments** and open **Custom payment system (for developers)** below the PayPal section. Copy the **Webhook URL** (`https://yoursite.com/wp-json/listora/v1/webhooks/payment`) and the **Webhook Secret**, and set how many credits one unit of money buys.
+3. **Send the message from your system:** POST JSON to the URL with `X-Listora-Timestamp: <unix seconds>` and `X-Listora-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<body>" with the secret>`. A payment service that signs its messages another way, such as Paddle, needs a small script in between that signs them like this.
+4. **Test:** make a small test payment and check **Listora → Monetization → Transactions**. The **Custom payment system** tab appears there after the first payment.
 
 ### Payload shape (custom processor)
 
