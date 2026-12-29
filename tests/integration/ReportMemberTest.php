@@ -1,0 +1,110 @@
+<?php
+/**
+ * Reporting a member (App Store Guideline 1.2): stored, refused for yourself, flagged in app-config.
+ *
+ * @package WBListora\Tests
+ */
+
+use WBListora\Core\Member_Reports;
+
+/**
+ * @group listora
+ * @group report-member
+ */
+class ReportMemberTest extends WP_UnitTestCase {
+
+	private int $reporter = 0;
+	private int $target   = 0;
+
+	public function set_up() {
+		parent::set_up();
+		$this->reporter = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		$this->target   = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		wp_set_current_user( $this->reporter );
+	}
+
+	private function report( int $user_id, array $body = array( 'reason' => 'spam' ) ) {
+		$request = new WP_REST_Request( 'POST', '/listora/v1/members/' . $user_id . '/report' );
+		$request->set_body_params( $body );
+		return rest_do_request( $request );
+	}
+
+	public function test_a_member_report_is_stored_on_the_member() {
+		$res = $this->report( $this->target, array( 'reason' => 'harassment', 'details' => 'Keeps messaging me.' ) );
+		$this->assertSame( 200, $res->get_status() );
+		$stored = Member_Reports::get( $this->target );
+		$this->assertCount( 1, $stored );
+		$this->assertSame( $this->reporter, $stored[0]['user_id'] );
+		$this->assertSame( 'harassment', $stored[0]['reason'] );
+	}
+
+	public function test_you_cannot_report_yourself_or_a_stranger_id() {
+		$this->assertSame( 403, $this->report( $this->reporter )->get_status() );
+		$this->assertSame( 404, $this->report( 999999 )->get_status() );
+		$this->assertSame( 400, $this->report( $this->target, array( 'reason' => 'nonsense' ) )->get_status() );
+		$this->assertSame( array(), Member_Reports::get( $this->reporter ) );
+	}
+
+	public function test_a_second_report_by_the_same_member_is_a_conflict() {
+		$this->report( $this->target );
+		$this->assertSame( 409, $this->report( $this->target )->get_status() );
+	}
+
+	public function test_a_signed_out_visitor_is_refused() {
+		wp_set_current_user( 0 );
+		$this->assertSame( 401, $this->report( $this->target )->get_status() );
+	}
+
+	public function test_staff_see_it_in_the_queue_and_members_do_not() {
+		$this->report( $this->target );
+		$get = new WP_REST_Request( 'GET', '/listora/v1/members/reports' );
+		$this->assertSame( 403, rest_do_request( $get )->get_status() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$res = rest_do_request( $get );
+		$this->assertSame( 200, $res->get_status() );
+		$this->assertSame( $this->target, $res->get_data()[0]['user_id'] );
+	}
+
+	public function test_app_config_carries_the_flag_and_reasons() {
+		$data = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data();
+		$this->assertTrue( $data['features']['report_members'] );
+		$this->assertContains( 'harassment', array_column( $data['report_reasons']['member'], 'value' ) );
+	}
+
+	/** Everything that could still name or point at the member after they are gone. */
+	private function leftovers( int $gone ): array {
+		global $wpdb;
+		return array(
+			'meta_about' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = %s", $gone, Member_Reports::META ) ),
+			'meta_by'    => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value LIKE %s", Member_Reports::META, '%' . $wpdb->esc_like( '"user_id";i:' . $gone . ';' ) . '%' ) ),
+			'by_helper'  => Member_Reports::has_any( $gone ),
+		);
+	}
+
+	public function test_the_privacy_eraser_removes_reports_about_and_by_the_member() {
+		$gone = self::factory()->user->create( array( 'user_email' => 'gone@example.test', 'display_name' => 'Gone Person' ) );
+		$this->report( $this->target ); // Reporter -> target.
+		Member_Reports::add( $this->target, $gone, 'spam', 'Gone Person was rude' ); // $gone filed one on target.
+		Member_Reports::add( $gone, $this->reporter, 'spam', '' ); // Someone reported $gone.
+		$this->assertTrue( \WBListora\Privacy\Privacy_Eraser::has_reports( $gone ) );
+
+		\WBListora\Privacy\Privacy_Eraser::erase( 'gone@example.test' );
+
+		$this->assertSame( array( 'meta_about' => 0, 'meta_by' => 0, 'by_helper' => false ), $this->leftovers( $gone ) );
+		$this->assertFalse( \WBListora\Privacy\Privacy_Eraser::has_reports( $gone ) );
+		$this->assertSame( array( $this->reporter ), array_column( Member_Reports::get( $this->target ), 'user_id' ), 'Other members\' reports stay.' );
+	}
+
+	public function test_deleting_the_account_removes_reports_about_and_by_the_member() {
+		$gone = self::factory()->user->create();
+		Member_Reports::add( $this->target, $gone, 'spam', 'Details' );
+		Member_Reports::add( $gone, $this->reporter, 'spam', '' );
+
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( $gone );
+		\WBListora\Privacy\Account_Deletion::run_erase_job( $gone, get_current_blog_id() );
+
+		$this->assertSame( array( 'meta_about' => 0, 'meta_by' => 0, 'by_helper' => false ), $this->leftovers( $gone ) );
+	}
+}
