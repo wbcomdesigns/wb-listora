@@ -29,6 +29,8 @@ The claims system lets real business owners take ownership of a listing in your 
 - Click **Approve** to transfer the listing to the claimant (it asks you to confirm first), or **Reject** to turn it down. Rejecting takes an optional reason, which goes in the claimant's email. Through the REST API the reason is the `admin_notes` field of `PUT /listora/v1/claims/{id}`, and it fills the `{admin_notes}` placeholder in the claim email. An approved claim can be undone with **Reverse approval** in the **...** menu, which returns the listing to its previous owner after a confirmation and tells the claimant the claim was rejected.
 - Tick several rows and use **Bulk actions** to approve, reject or delete them together.
 - If another moderator already decided a claim, Listora tells you and leaves it as it was.
+- A claim by a member whose account is waiting to be deleted can be rejected, but not approved unless they cancel the deletion.
+- If a member with an approved claim deletes their account, the listing goes back to its previous owner, or to the first administrator. It stays in the directory with its reviews and what the member wrote on it, and can be claimed again.
 
 The list works like the other admin lists. See [Admin Menu and Lists](admin-menu-and-lists.md).
 

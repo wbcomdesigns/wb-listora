@@ -94,6 +94,20 @@ class User_Moderation {
 	}
 
 	/**
+	 * Whether the current user may clear the reports about this member: who may suspend them, and for a fellow
+	 * moderator who may edit their account. Never your own.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $user_id Member.
+	 * @return bool
+	 */
+	public static function can_clear_reports( int $user_id ): bool {
+		return self::can_target( $user_id )
+			|| ( get_current_user_id() !== $user_id && self::can_moderate() && current_user_can( 'edit_user', $user_id ) );
+	}
+
+	/**
 	 * Reported (N) link above the Users list.
 	 *
 	 * @param array<string,string> $views Existing views.
@@ -468,15 +482,23 @@ class User_Moderation {
 			return;
 		}
 
+		// A fellow moderator cannot be suspended here; only the reports about them are shown.
+		$can_suspend = self::can_target( (int) $user->ID );
+		$reports     = Member_Reports::get( (int) $user->ID );
+		if ( ! $can_suspend && ! $reports ) {
+			return;
+		}
+
 		$suspended = Member_Suspension::is_suspended( (int) $user->ID );
 		$reason    = (string) get_user_meta( $user->ID, Member_Suspension::META_REASON, true );
 		?>
 		<h2><?php esc_html_e( 'Listora moderation', 'wb-listora' ); ?></h2>
+		<?php wp_nonce_field( 'listora_member_profile_' . (int) $user->ID, 'listora_member_profile_nonce' ); ?>
 		<table class="form-table" role="presentation">
+			<?php if ( $can_suspend ) : ?>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Suspend member', 'wb-listora' ); ?></th>
 				<td>
-					<?php wp_nonce_field( 'listora_member_profile_' . (int) $user->ID, 'listora_member_profile_nonce' ); ?>
 					<label for="listora_member_suspended">
 						<input
 							type="checkbox"
@@ -508,7 +530,7 @@ class User_Moderation {
 					</p>
 				</td>
 			</tr>
-			<?php $reports = Member_Reports::get( (int) $user->ID ); ?>
+			<?php endif; ?>
 			<?php if ( $reports ) : ?>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Reports', 'wb-listora' ); ?></th>
@@ -555,12 +577,12 @@ class User_Moderation {
 			return;
 		}
 
-		if ( user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS ) ) {
-			return;
+		if ( ! empty( $_POST['listora_member_clear_reports'] ) && self::can_clear_reports( $user_id ) ) {
+			Member_Reports::clear( $user_id );
 		}
 
-		if ( ! empty( $_POST['listora_member_clear_reports'] ) ) {
-			Member_Reports::clear( $user_id );
+		if ( user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS ) ) {
+			return;
 		}
 
 		$wants_suspended = ! empty( $_POST['listora_member_suspended'] );

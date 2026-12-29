@@ -108,7 +108,7 @@ class ReportMemberTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'meta_about' => 0, 'meta_by' => 0, 'by_helper' => false ), $this->leftovers( $gone ) );
 	}
 
-	public function test_clearing_reports_needs_a_target_a_moderator_may_act_on() {
+	public function test_clearing_reports_needs_a_member_you_may_edit() {
 		$mod   = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		$other = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		Member_Reports::add( $mod, $this->reporter, 'spam', '' );
@@ -118,7 +118,16 @@ class ReportMemberTest extends WP_UnitTestCase {
 
 		$this->assertSame( 404, $clear( 999999 ) );
 		$this->assertSame( 403, $clear( $mod ), 'Not your own.' );
-		$this->assertSame( 403, $clear( $other ), 'Not a fellow moderator.' );
+		Member_Reports::add( $other, $this->reporter, 'spam', '' );
+		$staff = self::factory()->user->create_and_get( array( 'role' => 'subscriber' ) );
+		$staff->add_cap( 'moderate_listora_reviews' );
+		wp_set_current_user( $staff->ID );
+		$this->assertSame( 403, $clear( $other ), 'A moderator cannot clear a fellow moderator.' );
+		wp_set_current_user( $mod );
+		$this->assertSame( 200, $clear( $other ), 'An administrator can.' );
+
+		$suspend = new WP_REST_Request( 'POST', '/listora/v1/members/' . $staff->ID . '/suspension' );
+		$this->assertSame( 403, rest_do_request( $suspend )->get_status(), 'Staff still cannot be suspended.' );
 		$this->assertCount( 1, Member_Reports::get( $mod ) );
 		$this->assertSame( 200, $clear( $this->target ) );
 		$this->assertSame( array(), Member_Reports::get( $this->target ) );

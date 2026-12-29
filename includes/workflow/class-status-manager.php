@@ -455,6 +455,26 @@ class Status_Manager {
 	}
 
 	/**
+	 * Start the days of a plan just paid for a listing that is already live. A later end date stays, and so
+	 * does a listing that never expires or ends with its own event or deadline.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function start_period_when_live( int $post_id ): void {
+		$before = (string) get_post_meta( $post_id, '_listora_expiration_date', true );
+		if ( '' === $before || 'publish' !== get_post_status( $post_id ) || ! self::renewable( $post_id ) ) {
+			return;
+		}
+		self::set_expiration( $post_id );
+		if ( strtotime( $before . ' UTC' ) > strtotime( get_post_meta( $post_id, '_listora_expiration_date', true ) . ' UTC' ) ) {
+			update_post_meta( $post_id, '_listora_expiration_date', $before );
+		}
+	}
+
+	/**
 	 * What else to tell the owner of a rejected listing, or ''.
 	 *
 	 * @since 2.3.1

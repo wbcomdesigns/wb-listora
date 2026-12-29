@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T11:56:54+00:00\n"
+"POT-Creation-Date: 2026-12-29T12:08:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -161,7 +161,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:355
 #: blocks/user-dashboard/render.php:452
 #: includes/class-assets.php:443
-#: includes/workflow/class-status-manager.php:918
+#: includes/workflow/class-status-manager.php:938
 msgid "Published"
 msgstr ""
 
@@ -172,7 +172,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:363
 #: blocks/user-dashboard/render.php:460
 #: includes/admin/class-type-editor.php:389
-#: includes/workflow/class-status-manager.php:916
+#: includes/workflow/class-status-manager.php:936
 msgid "Draft"
 msgstr ""
 
@@ -641,7 +641,7 @@ msgid "Log in to see your listings, reviews and saved places."
 msgstr ""
 
 #: blocks/user-dashboard/render.php:456
-#: includes/workflow/class-status-manager.php:917
+#: includes/workflow/class-status-manager.php:937
 msgid "Pending Review"
 msgstr ""
 
@@ -1207,7 +1207,7 @@ msgstr[1] ""
 
 #: includes/admin/class-admin.php:436
 #: includes/admin/class-admin.php:437
-#: includes/admin/class-user-moderation.php:161
+#: includes/admin/class-user-moderation.php:175
 #: includes/core/class-abilities.php:132
 msgid "Listora"
 msgstr ""
@@ -1578,7 +1578,7 @@ msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "3 days".
 #: includes/admin/class-admin.php:1642
-#: includes/admin/class-user-moderation.php:206
+#: includes/admin/class-user-moderation.php:220
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -1841,8 +1841,8 @@ msgid "Owner replied"
 msgstr ""
 
 #: includes/admin/class-admin.php:2002
-#: includes/admin/class-user-moderation.php:117
-#: includes/admin/class-user-moderation.php:226
+#: includes/admin/class-user-moderation.php:131
+#: includes/admin/class-user-moderation.php:240
 #: includes/class-assets.php:408
 #: templates/blocks/listing-detail/tabs.php:667
 #: templates/blocks/listing-reviews/review-card.php:86
@@ -1989,8 +1989,8 @@ msgstr[1] ""
 #. translators: %s: number of claims.
 #: includes/admin/class-admin.php:2351
 #, php-format
-msgid "%s claim was skipped: that member's account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion."
-msgid_plural "%s claims were skipped: those members' accounts are waiting to be deleted, and the listings would be deleted with them. Reject the claims, or approve them if they cancel the deletion."
+msgid "%s claim was skipped: that member's account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion."
+msgid_plural "%s claims were skipped: those members' accounts are waiting to be deleted. Reject the claims, or approve them if they cancel the deletion."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4036,7 +4036,7 @@ msgid "Renewals"
 msgstr ""
 
 #: includes/admin/class-listing-columns.php:182
-#: includes/admin/class-user-moderation.php:514
+#: includes/admin/class-user-moderation.php:536
 msgid "Reports"
 msgstr ""
 
@@ -6540,39 +6540,39 @@ msgid "0 = never expires"
 msgstr ""
 
 #. translators: %d: number of reports.
-#: includes/admin/class-user-moderation.php:189
+#: includes/admin/class-user-moderation.php:203
 #, php-format
 msgid "%d report"
 msgid_plural "%d reports"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-user-moderation.php:200
+#: includes/admin/class-user-moderation.php:214
 msgid "Suspended"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:223
+#: includes/admin/class-user-moderation.php:237
 msgid "Deactivated by member"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:264
+#: includes/admin/class-user-moderation.php:278
 msgid "Reinstate"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:264
+#: includes/admin/class-user-moderation.php:278
 msgid "Suspend"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:329
+#: includes/admin/class-user-moderation.php:343
 msgid "Suspend (Listora)"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:330
+#: includes/admin/class-user-moderation.php:344
 msgid "Reinstate (Listora)"
 msgstr ""
 
 #. translators: %d: number of members suspended.
-#: includes/admin/class-user-moderation.php:408
+#: includes/admin/class-user-moderation.php:422
 #, php-format
 msgid "%d member suspended. They can still sign in and browse, but cannot post or edit. Existing content is untouched."
 msgid_plural "%d members suspended. They can still sign in and browse, but cannot post or edit. Existing content is untouched."
@@ -6580,7 +6580,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of members reinstated.
-#: includes/admin/class-user-moderation.php:414
+#: includes/admin/class-user-moderation.php:428
 #, php-format
 msgid "%d member reinstated."
 msgid_plural "%d members reinstated."
@@ -6588,47 +6588,47 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of users skipped.
-#: includes/admin/class-user-moderation.php:423
+#: includes/admin/class-user-moderation.php:437
 #, php-format
 msgid "%d was skipped (yourself, or another moderator)."
 msgid_plural "%d were skipped (yourself, or other moderators)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-user-moderation.php:442
+#: includes/admin/class-user-moderation.php:456
 msgid "Member suspended. They can still sign in and browse, but cannot post or edit anything. Their existing reviews and listings are untouched."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:444
+#: includes/admin/class-user-moderation.php:458
 msgid "Member reinstated. They can post again."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:474
+#: includes/admin/class-user-moderation.php:495
 msgid "Listora moderation"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:477
+#: includes/admin/class-user-moderation.php:500
 #: includes/core/class-abilities.php:216
 msgid "Suspend member"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:488
+#: includes/admin/class-user-moderation.php:510
 msgid "Prevent this member from posting or editing content"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:491
+#: includes/admin/class-user-moderation.php:513
 msgid "They can still sign in and browse. Existing reviews and listings stay published - remove those separately if you need to."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:496
+#: includes/admin/class-user-moderation.php:518
 msgid "Reason (optional)"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:507
+#: includes/admin/class-user-moderation.php:529
 msgid "Recorded for your own reference and shown in the Users list. It is not emailed to the member."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:528
+#: includes/admin/class-user-moderation.php:550
 msgid "Clear these reports when I update the profile"
 msgstr ""
 
@@ -14721,7 +14721,7 @@ msgstr ""
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1556
+#: includes/privacy/class-account-deletion.php:1576
 msgid "You can only cancel your own account deletion."
 msgstr ""
 
@@ -14978,7 +14978,7 @@ msgstr ""
 
 #: includes/rest/class-admin-actions-controller.php:285
 #: includes/rest/class-moderation-controller.php:240
-#: includes/rest/class-moderation-controller.php:367
+#: includes/rest/class-moderation-controller.php:378
 msgid "Member not found."
 msgstr ""
 
@@ -15132,7 +15132,7 @@ msgid "The claim could not be saved, so nothing was changed. Please try again."
 msgstr ""
 
 #: includes/rest/class-claims-controller.php:598
-msgid "This member's account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion."
+msgid "This member's account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion."
 msgstr ""
 
 #: includes/rest/class-claims-controller.php:606
@@ -15680,11 +15680,11 @@ msgstr ""
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
 msgstr ""
 
-#: includes/rest/class-moderation-controller.php:358
+#: includes/rest/class-moderation-controller.php:369
 msgid "Member reports are not enabled."
 msgstr ""
 
-#: includes/rest/class-moderation-controller.php:371
+#: includes/rest/class-moderation-controller.php:382
 msgid "You cannot report yourself."
 msgstr ""
 

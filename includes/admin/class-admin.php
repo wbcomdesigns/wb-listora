@@ -2348,7 +2348,7 @@ class Admin {
 		}
 		if ( $leaving ) {
 			/* translators: %s: number of claims. */
-			echo '<div class="notice notice-warning listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was skipped: that member\'s account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion.', '%s claims were skipped: those members\' accounts are waiting to be deleted, and the listings would be deleted with them. Reject the claims, or approve them if they cancel the deletion.', $leaving, 'wb-listora' ), number_format_i18n( $leaving ) ) ) . '</p></div>';
+			echo '<div class="notice notice-warning listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was skipped: that member\'s account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion.', '%s claims were skipped: those members\' accounts are waiting to be deleted. Reject the claims, or approve them if they cancel the deletion.', $leaving, 'wb-listora' ), number_format_i18n( $leaving ) ) ) . '</p></div>';
 		}
 		if ( $claimed ) {
 			/* translators: %s: number of claims. */

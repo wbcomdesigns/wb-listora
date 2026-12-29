@@ -595,7 +595,7 @@ class Claims_Controller extends WP_REST_Controller {
 		if ( 'claimant_leaving' === $change_result ) {
 			return new \WP_Error(
 				'listora_claimant_leaving',
-				__( 'This member\'s account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion.', 'wb-listora' ),
+				__( 'This member\'s account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion.', 'wb-listora' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -682,7 +682,7 @@ class Claims_Controller extends WP_REST_Controller {
 	 * @param string      $context  Where the change came from, passed to listeners.
 	 * @param string|null $notes    Admin notes to store, or null to keep them.
 	 * @return string 'updated', 'unchanged', 'missing', 'failed' (nothing was changed), 'already_claimed', or
-	 *                'claimant_leaving' (their account waits to be deleted, and the listing would go with it).
+	 *                'claimant_leaving' (their account waits to be deleted).
 	 */
 	public static function change_status( $claim_id, $status, $context, $notes = null ) {
 		global $wpdb;
@@ -803,7 +803,7 @@ class Claims_Controller extends WP_REST_Controller {
 	 * @param int $listing_id Listing ID.
 	 * @param int $claimant   Claimant's user ID.
 	 */
-	private static function reverse_approval( $listing_id, $claimant ): void {
+	public static function reverse_approval( $listing_id, $claimant ): void {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 

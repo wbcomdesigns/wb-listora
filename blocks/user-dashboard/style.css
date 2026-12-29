@@ -2566,7 +2566,6 @@
 	padding: var(--listora-space-4);
 	background: var(--listora-bg-elevated);
 	border: 1px solid var(--listora-border-default);
-	border-inline-start: 3px solid var(--listora-primary);
 	border-radius: var(--listora-radius-lg);
 	margin-block-end: var(--listora-space-4);
 }

@@ -148,7 +148,7 @@ class Moderation_Controller extends WP_REST_Controller {
 			array(
 				'methods'             => WP_REST_Server::DELETABLE,
 				'callback'            => array( $this, 'clear_member_reports' ),
-				'permission_callback' => array( $this, 'target_permissions' ),
+				'permission_callback' => array( $this, 'clear_member_permissions' ),
 			)
 		);
 
@@ -240,6 +240,17 @@ class Moderation_Controller extends WP_REST_Controller {
 			return new \WP_Error( 'listora_not_found', __( 'Member not found.', 'wb-listora' ), array( 'status' => 404 ) );
 		}
 		return User_Moderation::can_target( $user_id );
+	}
+
+	/**
+	 * Moderator, and a member whose reports they may clear.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return bool|\WP_Error
+	 */
+	public function clear_member_permissions( $request ) {
+		$allowed = $this->target_permissions( $request );
+		return false === $allowed ? User_Moderation::can_clear_reports( (int) $request['user_id'] ) : $allowed;
 	}
 
 	/**

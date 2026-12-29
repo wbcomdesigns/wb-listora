@@ -104,5 +104,10 @@ if ( class_exists( '\\WBListora\\Core\\Listing_Type_Registry' ) ) {
 	do_action( 'init' );
 }
 
+// A charge commits, so the rollback after each test keeps rows whose user and listing ids the next run uses again.
+foreach ( array( 'credit_ledger', 'search_index' ) as $listora_test_table ) {
+	$GLOBALS['wpdb']->query( "DELETE FROM {$GLOBALS['wpdb']->prefix}listora_{$listora_test_table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the test database.
+}
+
 // Load shared test factories.
 require_once __DIR__ . '/factories/class-factories.php';

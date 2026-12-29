@@ -406,6 +406,32 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		return rest_get_server()->dispatch( $req );
 	}
 
+	public function test_a_claimed_listing_goes_back_instead_of_being_deleted(): void {
+		$admin = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$ids   = array();
+		foreach ( array( 'own', 'claimed', 'old_claim' ) as $key ) {
+			$ids[ $key ] = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $this->member ) );
+		}
+		update_post_meta( $ids['claimed'], '_listora_is_claimed', 1 );
+		update_post_meta( $ids['claimed'], '_listora_pre_claim_author', $admin );
+		update_post_meta( $ids['old_claim'], '_listora_is_claimed', 1 ); // Approved before the previous owner was recorded.
+
+		$this->confirm( $this->member );
+		$this->drain_hiding( $this->member );
+		$this->end_wait( $this->member );
+		$this->drain( $this->member );
+
+		$this->assertFalse( get_userdata( $this->member ) );
+		$this->assertNull( get_post( $ids['own'] ), 'Their own listing goes with them.' );
+		foreach ( array( 'claimed', 'old_claim' ) as $key ) {
+			clean_post_cache( $ids[ $key ] );
+			$this->assertSame( 'publish', get_post_status( $ids[ $key ] ), $key );
+			$this->assertEmpty( get_post_meta( $ids[ $key ], '_listora_is_claimed', true ), 'It can be claimed again.' );
+			$this->assertTrue( user_can( (int) get_post_field( 'post_author', $ids[ $key ] ), 'manage_options' ), $key );
+		}
+		$this->assertSame( $admin, (int) get_post_field( 'post_author', $ids['claimed'] ) );
+	}
+
 	public function test_the_right_password_starts_the_wait_at_once(): void {
 		wp_set_password( 'right-pass', $this->member );
 		$mails = array();

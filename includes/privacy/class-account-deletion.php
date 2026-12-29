@@ -1270,7 +1270,8 @@ class Account_Deletion {
 	 */
 	private static function remove_posts( int $uid, int $limit ): int {
 		/**
-		 * Filters what happens to a member's listings when they delete their own account.
+		 * Filters what happens to a member's listings when they delete their own account. A listing they got through
+		 * a claim is not theirs to take along: under `delete` and `trash` it goes back to its previous owner.
 		 *
 		 * - `delete`   - deleted for good with their reviews and media. Default since 2.3.1.
 		 * - `trash`    - moved to the trash; WordPress empties it after its trash window. The 2.3.0 default.
@@ -1303,7 +1304,8 @@ class Account_Deletion {
 		$done = 0;
 		$ids  = self::authored_post_ids( $uid, $limit, 'trash' === $strategy );
 		foreach ( $ids as $post_id ) {
-			if ( 'reassign' === $strategy ) {
+			$back = 'reassign' === $strategy ? 0 : self::owner_before_claim( $post_id, $uid );
+			if ( $back || 'reassign' === $strategy ) {
 				// A listing the pause hid goes to its new owner as it was before the pause; one the member switched
 				// off themselves (no marker) as a draft, never left deactivated under someone else.
 				$prior = Account_Manager::prior_status( $post_id );
@@ -1313,7 +1315,7 @@ class Account_Deletion {
 						array_filter(
 							array(
 								'ID'          => $post_id,
-								'post_author' => $to,
+								'post_author' => $back ? $back : $to,
 								'post_status' => 'listora_deactivated' === get_post_status( $post_id ) ? $prior : '',
 							)
 						),
@@ -1321,6 +1323,9 @@ class Account_Deletion {
 					)
 				);
 				delete_post_meta( $post_id, Account_Manager::LISTING_PRIOR_STATUS_META );
+				if ( $back && $ok ) {
+					\WBListora\REST\Claims_Controller::reverse_approval( $post_id, $uid );
+				}
 			} elseif ( 'trash' === $strategy ) {
 				$ok = (bool) wp_trash_post( $post_id );
 			} else {
@@ -1329,6 +1334,21 @@ class Account_Deletion {
 			$done += $ok ? 1 : 0;
 		}
 		return $ids && ! $done ? -1 : $done;
+	}
+
+	/**
+	 * Who gets a claimed listing back when its claimant leaves: the member did not post it, the directory did.
+	 *
+	 * @param int $post_id Listing.
+	 * @param int $uid     The departing member.
+	 * @return int The owner before the claim, else the first administrator; 0 when it was not claimed.
+	 */
+	private static function owner_before_claim( int $post_id, int $uid ): int {
+		if ( ! get_post_meta( $post_id, '_listora_is_claimed', true ) ) {
+			return 0;
+		}
+		$owner = (int) get_post_meta( $post_id, \WBListora\REST\Claims_Controller::PRE_CLAIM_AUTHOR_META, true );
+		return $owner > 0 && $owner !== $uid && get_userdata( $owner ) && ! self::is_paused( $owner ) ? $owner : self::first_admin_id();
 	}
 
 	/**
