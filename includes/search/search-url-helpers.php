@@ -380,9 +380,8 @@ function wb_listora_search_category_ids( $category ): array {
 /**
  * Per-type field filters from a set of request params.
  *
- * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter; `<key>_min` / `<key>_max`
- * make a range and a comma list a multi-value. The one parser behind the REST search route and the
- * directory page URL, so a filter that works in one works in the other.
+ * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter;
+ * `<key>_min` / `<key>_max` make a range and a comma list a multi-value. Used by the REST search route and the page URL.
  *
  * @since 2.1.1
  *

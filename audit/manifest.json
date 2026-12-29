@@ -1746,7 +1746,7 @@
       "name": "wb_listora_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1438",
+      "where": "includes/privacy/class-account-deletion.php:1513",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1754,7 +1754,7 @@
       "name": "wb_listora_account_deletion_eraser_ids",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/privacy/class-account-deletion.php:1380",
+      "where": "includes/privacy/class-account-deletion.php:1455",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1774,7 +1774,7 @@
       "name": "wb_listora_account_deletion_reassign_user_id",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1253",
+      "where": "includes/privacy/class-account-deletion.php:1295",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2079,7 +2079,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/user-dashboard/tab-listings.php:862",
+      "where": "templates/blocks/user-dashboard/tab-listings.php:866",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2569,7 +2569,7 @@
         "int $post_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1472",
+      "where": "includes/rest/class-submission-controller.php:1484",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2834,7 +2834,7 @@
       "name": "wb_listora_before_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1411",
+      "where": "includes/privacy/class-account-deletion.php:1486",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -3458,7 +3458,7 @@
       "name": "wb_listora_can_moderate_members",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/admin/class-user-moderation.php:73",
+      "where": "includes/admin/class-user-moderation.php:76",
       "purpose": "Who may suspend or reinstate a member (1.5.0).",
       "consumed_by": []
     },
@@ -3639,7 +3639,7 @@
         "array $headers",
         "WP_Post $post"
       ],
-      "where": "includes/workflow/class-notifications.php:1724",
+      "where": "includes/workflow/class-notifications.php:1830",
       "consumed_by": []
     },
     {
@@ -3725,7 +3725,7 @@
       "args_signature": [
         "array<string,string> $subtabs"
       ],
-      "where": "includes/admin/class-credits-settings-tab.php:312",
+      "where": "includes/admin/class-credits-settings-tab.php:339",
       "purpose": "Sub-tabs of Settings > Credits (Pro adds Receipts and Needs)",
       "consumed_by": [
         {
@@ -3780,7 +3780,7 @@
         "array $items",
         "int $limit"
       ],
-      "where": "includes/admin/class-admin.php:1385",
+      "where": "includes/admin/class-admin.php:1437",
       "purpose": "Items in the admin dashboard Recent activity feed",
       "consumed_by": [
         {
@@ -3797,7 +3797,7 @@
       "args_signature": [
         "array $queues"
       ],
-      "where": "includes/admin/class-admin.php:1295",
+      "where": "includes/admin/class-admin.php:1347",
       "purpose": "Queues listed under Needs attention on the admin dashboard",
       "consumed_by": [
         {
@@ -3923,7 +3923,7 @@
       "args_signature": [
         "array $cards"
       ],
-      "where": "includes/admin/class-admin.php:1521",
+      "where": "includes/admin/class-admin.php:1573",
       "purpose": "Cards in the admin dashboard Last 30 days row",
       "consumed_by": [
         {
@@ -3940,7 +3940,7 @@
       "args_signature": [
         "int $user_id"
       ],
-      "where": "blocks/user-dashboard/render.php:1237",
+      "where": "blocks/user-dashboard/render.php:1229",
       "purpose": "Dashboard section rendering",
       "consumed_by": [
         {
@@ -4008,7 +4008,7 @@
       "args_signature": [
         "mixed($defaults) $defaults"
       ],
-      "where": "includes/class-features.php:183",
+      "where": "includes/class-features.php:191",
       "purpose": "Featured listing lifecycle",
       "consumed_by": []
     },
@@ -4201,7 +4201,7 @@
         "mixed $visibility_classes",
         "mixed $attributes"
       ],
-      "where": "blocks/listing-submission/render.php:421",
+      "where": "blocks/listing-submission/render.php:447",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4227,7 +4227,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1662",
+      "where": "includes/workflow/class-notifications.php:1768",
       "purpose": "Email body content customization",
       "consumed_by": []
     },
@@ -4242,7 +4242,7 @@
         "mixed $to",
         "mixed $headers"
       ],
-      "where": "includes/workflow/class-notifications.php:1672",
+      "where": "includes/workflow/class-notifications.php:1778",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4255,7 +4255,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1632",
+      "where": "includes/workflow/class-notifications.php:1738",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4268,7 +4268,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1696",
+      "where": "includes/workflow/class-notifications.php:1802",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4281,7 +4281,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1688",
+      "where": "includes/workflow/class-notifications.php:1794",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4294,7 +4294,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1730",
+      "where": "includes/workflow/class-notifications.php:1836",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4307,7 +4307,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1621",
+      "where": "includes/workflow/class-notifications.php:1727",
       "purpose": "Email rendering customization",
       "consumed_by": []
     },
@@ -4318,7 +4318,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/workflow/class-notifications.php:1860",
+      "where": "includes/workflow/class-notifications.php:1966",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4331,7 +4331,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1642",
+      "where": "includes/workflow/class-notifications.php:1748",
       "purpose": "Email subject customization",
       "consumed_by": []
     },
@@ -4345,7 +4345,7 @@
         "mixed $vars",
         "mixed $body"
       ],
-      "where": "includes/workflow/class-notifications.php:1653",
+      "where": "includes/workflow/class-notifications.php:1759",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4468,7 +4468,7 @@
         "mixed $enabled",
         "mixed $features"
       ],
-      "where": "includes/class-features.php:238",
+      "where": "includes/class-features.php:246",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -4504,7 +4504,7 @@
       "args_signature": [
         "array $labels"
       ],
-      "where": "includes/class-features.php:162",
+      "where": "includes/class-features.php:170",
       "purpose": "Filter the Features-screen category labels so Pro can register its own feature-category headings (BG-4).",
       "consumed_by": [
         {
@@ -4521,7 +4521,7 @@
       "args_signature": [
         "mixed($registry) $registry"
       ],
-      "where": "includes/class-features.php:135",
+      "where": "includes/class-features.php:143",
       "purpose": "Featured listing lifecycle",
       "consumed_by": [
         {
@@ -4553,7 +4553,7 @@
       "args_signature": [
         "mixed($callbacks) $callbacks"
       ],
-      "where": "includes/core/class-field.php:448",
+      "where": "includes/core/class-field.php:462",
       "purpose": "Field sanitization callbacks",
       "consumed_by": []
     },
@@ -4709,7 +4709,7 @@
         "bool $verified",
         "int $post_id"
       ],
-      "where": "includes/class-features.php:283",
+      "where": "includes/class-features.php:291",
       "consumed_by": [
         {
           "plugin": "wb-listora-pro",
@@ -4905,7 +4905,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/core/class-listing-limits.php:396",
+      "where": "includes/core/class-listing-limits.php:409",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4917,7 +4917,7 @@
         "int $user_id",
         "mixed($overflow_cost) $overflow_cost"
       ],
-      "where": "includes/core/class-listing-limits.php:255",
+      "where": "includes/core/class-listing-limits.php:201",
       "purpose": "User listing limit overflow handling",
       "consumed_by": []
     },
@@ -5032,7 +5032,7 @@
       "args_signature": [
         "int"
       ],
-      "where": "includes/workflow/class-notifications.php:1142",
+      "where": "includes/workflow/class-notifications.php:1247",
       "purpose": "Every Nth report on a listing emails the owner/admin (default 5).",
       "consumed_by": []
     },
@@ -5043,7 +5043,7 @@
       "args_signature": [
         "array"
       ],
-      "where": "includes/workflow/class-notifications.php:1188",
+      "where": "includes/workflow/class-notifications.php:1293",
       "purpose": "Email addresses notified about a reported listing.",
       "consumed_by": []
     },
@@ -5223,7 +5223,7 @@
         "mixed",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-submission-controller.php:1464",
+      "where": "includes/rest/class-submission-controller.php:1476",
       "purpose": "Plugin extension hook",
       "consumed_by": []
     },
@@ -5257,7 +5257,7 @@
         "mixed $registry",
         "mixed $type"
       ],
-      "where": "includes/workflow/class-status-manager.php:554",
+      "where": "includes/workflow/class-status-manager.php:596",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -5549,7 +5549,7 @@
       "args_signature": [
         "array $map"
       ],
-      "where": "includes/admin/class-email-templates-page.php:474",
+      "where": "includes/admin/class-email-templates-page.php:488",
       "purpose": "Emails listed in Settings > Notifications (Pro adds its 18)",
       "consumed_by": [
         {
@@ -5566,7 +5566,7 @@
       "args_signature": [
         "bool"
       ],
-      "where": "includes/workflow/class-notifications.php:1744",
+      "where": "includes/workflow/class-notifications.php:1863",
       "purpose": "Notification logging control",
       "consumed_by": [
         {
@@ -5585,7 +5585,7 @@
         "array|null $preview",
         "string $event_key"
       ],
-      "where": "includes/workflow/class-notifications.php:1473",
+      "where": "includes/workflow/class-notifications.php:1579",
       "purpose": "Lets the plugin that added an email render its preview",
       "consumed_by": [
         {
@@ -5604,7 +5604,7 @@
         "mixed($event) $event",
         "mixed($vars) $vars"
       ],
-      "where": "includes/workflow/class-notifications.php:1677",
+      "where": "includes/workflow/class-notifications.php:1783",
       "purpose": "Notification recipient filtering",
       "consumed_by": []
     },
@@ -5617,7 +5617,7 @@
         "string",
         "mixed($context) $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1225",
+      "where": "includes/workflow/class-notifications.php:1330",
       "purpose": "Notification skip conditions",
       "consumed_by": [
         {
@@ -5639,7 +5639,7 @@
       "type": "filter",
       "args_count": 1,
       "args_signature": "(array[] $items)",
-      "where": "includes/admin/class-admin.php:1116",
+      "where": "includes/admin/class-admin.php:1163",
       "purpose": "Dashboard setup checklist. Returned items are shape-guarded, so a third-party entry missing a key cannot fatal the dashboard.",
       "consumed_by": [
         {
@@ -5816,7 +5816,7 @@
         "mixed($action) $action",
         "int"
       ],
-      "where": "includes/class-rate-limiter.php:268",
+      "where": "includes/class-rate-limiter.php:274",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5828,7 +5828,7 @@
         "mixed($config) $config",
         "mixed($action) $action"
       ],
-      "where": "includes/class-rate-limiter.php:353",
+      "where": "includes/class-rate-limiter.php:359",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -5969,7 +5969,7 @@
       "type": "filter",
       "args_count": 2,
       "args_signature": "(bool $required, WP_REST_Request $request)",
-      "where": "includes/rest/class-submission-controller.php:804",
+      "where": "includes/rest/class-submission-controller.php:809",
       "purpose": "Escape hatch for the 1.6.0 listing_type requirement on /submit (production rule 3).",
       "consumed_by": []
     },
@@ -6435,7 +6435,7 @@
       "consumed_by": [
         {
           "plugin": "wb-listora",
-          "where": "includes/workflow/class-notifications.php:187",
+          "where": "includes/workflow/class-notifications.php:190",
           "callback": "Notifications::review_reminder"
         }
       ]
@@ -6584,7 +6584,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:265",
+      "where": "blocks/listing-search/render.php:270",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6625,7 +6625,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:245",
+      "where": "blocks/listing-search/render.php:250",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6753,7 +6753,7 @@
         "mixed($vars) $vars",
         "string($to) $to"
       ],
-      "where": "includes/workflow/class-notifications.php:1507",
+      "where": "includes/workflow/class-notifications.php:1613",
       "purpose": "Notification dispatch control",
       "consumed_by": [
         {
@@ -6770,7 +6770,7 @@
       "args_signature": [
         "bool $active"
       ],
-      "where": "includes/class-features.php:321",
+      "where": "includes/class-features.php:329",
       "purpose": "Canonical SEO-plugin detector so Listora defers schema/meta output to Yoast/Rank Math and never double-injects (M9/M10 SEO fixes).",
       "consumed_by": []
     },
@@ -7062,7 +7062,7 @@
       "args_signature": [
         "mixed($listing_type) $listing_type"
       ],
-      "where": "templates/blocks/listing-submission/submission.php:97",
+      "where": "templates/blocks/listing-submission/submission.php:109",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -7095,7 +7095,7 @@
         "mixed($listing_type) $listing_type",
         "mixed($is_edit_mode) $is_edit_mode"
       ],
-      "where": "blocks/listing-submission/render.php:347",
+      "where": "blocks/listing-submission/render.php:373",
       "purpose": "Hook for extension",
       "consumed_by": [
         {
@@ -7265,7 +7265,7 @@
         "mixed($balance) $balance",
         "int $user_id"
       ],
-      "where": "includes/core/class-listing-limits.php:520",
+      "where": "includes/core/class-listing-limits.php:532",
       "purpose": "Credit system management",
       "consumed_by": [
         {
@@ -7297,7 +7297,7 @@
         "mixed($best) $best",
         "int $user_id"
       ],
-      "where": "includes/core/class-listing-limits.php:351",
+      "where": "includes/core/class-listing-limits.php:360",
       "purpose": "User limits and quotas",
       "consumed_by": []
     },
@@ -7320,7 +7320,7 @@
         "string $default",
         "array $context"
       ],
-      "where": "includes/admin/class-credits-settings-tab.php:57",
+      "where": "includes/admin/class-credits-settings-tab.php:209",
       "purpose": "Filter for the webhook signing secret so Free does not read Pro's wb_listora_pro_webhook_secret option directly (INV-12.4).",
       "consumed_by": [
         {
@@ -7354,7 +7354,7 @@
       "args_signature": [
         "array()"
       ],
-      "where": "includes/privacy/class-account-deletion.php:1367",
+      "where": "includes/privacy/class-account-deletion.php:1442",
       "purpose": "WordPress core filter, APPLIED here to read the registered eraser list during account deletion. Not a WB Listora extension point.",
       "consumed_by": []
     },
@@ -7410,7 +7410,7 @@
         "int $review_id",
         "int $listing_id"
       ],
-      "where": "includes/workflow/class-notifications.php:494",
+      "where": "includes/workflow/class-notifications.php:498",
       "purpose": "Return true to email the listing owner about a review that is not yet approved; by default the owner is only told once the review is approved.",
       "consumed_by": []
     },
@@ -7947,7 +7947,7 @@
         "int $attachment_id",
         "int $exclude_id"
       ],
-      "where": "includes/core/class-listing-data-eraser.php:437",
+      "where": "includes/core/class-listing-data-eraser.php:461",
       "purpose": "Whether a file about to be deleted with a listing is in use somewhere Listora cannot see, such as a plugin's own table. Return true to keep it.",
       "consumed_by": []
     },
@@ -8162,7 +8162,7 @@
         "int $user_id",
         "array $context"
       ],
-      "where": "includes/workflow/class-notifications.php:1257",
+      "where": "includes/workflow/class-notifications.php:1362",
       "purpose": "Filter: whether to send this notification. The demo import returns false while it publishes.",
       "consumed_by": []
     },

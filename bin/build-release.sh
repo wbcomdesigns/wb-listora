@@ -140,7 +140,7 @@ if [ -f composer.json ]; then
 fi
 
 # 3.4. Translation gate - a release never ships a stale .pot or a missing translation.
-python3 "${PLUGIN_DIR}/bin/check-i18n-catalogue.py" --min=100 || { echo "ERROR: translation gate failed (see above)"; exit 1; }
+python3 "${PLUGIN_DIR}/bin/check-i18n-catalogue.py" || { echo "ERROR: translation gate failed (see above)"; exit 1; }
 
 # 3.5. Browser smoke gate — refuses to package unless a fresh green smoke
 # report exists. Protects first-hand customer experience: no release ships

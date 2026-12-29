@@ -111,6 +111,18 @@ function wb_listora_credit_ledger_count( int $user_id ): int {
 }
 
 /**
+ * Take a member's name, email and address off their credit purchases. The money rows and the balance stay.
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id User ID.
+ * @return int Rows changed.
+ */
+function wb_listora_credit_anonymise( int $user_id ): int {
+	return $user_id > 0 && wb_listora_credits_ready() ? (int) \Wbcom\Credits\Credits::anonymise_user( WB_LISTORA_CREDITS_SLUG, $user_id ) : 0;
+}
+
+/**
  * One page of a member's ledger, newest first.
  *
  * @since 2.1.2

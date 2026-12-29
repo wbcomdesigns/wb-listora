@@ -6,8 +6,7 @@
  * "Delete my account" (App Store Guideline 5.1.1(v)): POST /account/delete
  * (password + `confirm=DELETE`) emails a confirmation link; confirming pauses
  * the account for the wait, then Account_Deletion deletes it in steps.
- * GET /account/delete says where it stands, POST /account/delete/cancel undoes
- * it before it starts.
+ * GET /account/delete says where it stands, POST /account/delete/cancel undoes it.
  *
  * Self-only by construction: handlers use `get_current_user_id()` and never
  * read a user ID from the request, so there is no IDOR surface.

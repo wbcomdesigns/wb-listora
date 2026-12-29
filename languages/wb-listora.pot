@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T04:01:28+00:00\n"
+"POT-Creation-Date: 2026-12-29T11:16:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -245,8 +245,6 @@ msgstr ""
 #: includes/search/search-url-helpers.php:237
 #: templates/blocks/listing-card/card-image.php:77
 #: templates/blocks/user-dashboard/tab-listings.php:267
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-featured/index.js:64
 #: src/blocks/listing-search/index.js:57
 msgid "Featured"
@@ -303,7 +301,6 @@ msgstr ""
 #: includes/class-template-helpers.php:503
 #: includes/privacy/class-privacy-exporter.php:442
 #: templates/blocks/user-dashboard/nav.php:173
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:35
 msgid "Saved"
 msgstr ""
@@ -453,9 +450,6 @@ msgid "Listings marked as featured will appear here."
 msgstr ""
 
 #: blocks/listing-grid/render.php:226
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-featured/index.js:65
 #: src/blocks/listing-reviews/index.js:41
 #: src/blocks/listing-search/index.js:58
@@ -464,7 +458,6 @@ msgstr ""
 
 #: blocks/listing-grid/render.php:227
 #: templates/blocks/listing-reviews/reviews.php:72
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-reviews/index.js:43
 msgid "Highest Rated"
 msgstr ""
@@ -515,7 +508,6 @@ msgstr ""
 #: blocks/listing-search/render.php:34
 #: includes/admin/class-admin.php:179
 #: includes/admin/class-settings-page.php:1146
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:17
 msgid "Search listings..."
 msgstr ""
@@ -666,7 +658,6 @@ msgstr ""
 #: includes/admin/class-admin.php:448
 #: includes/admin/class-admin.php:449
 #: includes/admin/class-admin.php:1514
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:71
 msgid "Dashboard"
 msgstr ""
@@ -843,11 +834,11 @@ msgstr ""
 #: includes/admin/class-admin.php:979
 #: includes/admin/class-admin.php:1545
 #: includes/admin/class-admin.php:1819
-#: includes/admin/class-email-templates-page.php:386
 #: includes/admin/class-email-templates-page.php:393
 #: includes/admin/class-email-templates-page.php:400
 #: includes/admin/class-email-templates-page.php:407
-#: includes/admin/class-email-templates-page.php:421
+#: includes/admin/class-email-templates-page.php:414
+#: includes/admin/class-email-templates-page.php:428
 #: includes/admin/class-settings-page.php:501
 #: includes/admin/class-type-editor.php:700
 #: includes/class-template-helpers.php:502
@@ -855,7 +846,6 @@ msgstr ""
 #: templates/blocks/listing-detail/tabs.php:119
 #: templates/blocks/user-dashboard/nav.php:149
 #: templates/blocks/user-dashboard/tab-profile.php:192
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:34
 msgid "Reviews"
 msgstr ""
@@ -882,9 +872,9 @@ msgstr ""
 #: includes/admin/class-admin.php:528
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:2249
-#: includes/admin/class-email-templates-page.php:430
 #: includes/admin/class-email-templates-page.php:437
 #: includes/admin/class-email-templates-page.php:444
+#: includes/admin/class-email-templates-page.php:451
 #: templates/blocks/user-dashboard/tab-profile.php:193
 msgid "Claims"
 msgstr ""
@@ -916,7 +906,6 @@ msgid "∞"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:998
-#: build/blocks/listing-categories/index.js:3
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr ""
@@ -1035,20 +1024,19 @@ msgstr ""
 #: includes/admin/class-email-templates-page.php:321
 #: includes/admin/class-email-templates-page.php:328
 #: includes/admin/class-email-templates-page.php:335
-#: includes/admin/class-email-templates-page.php:342
 #: includes/admin/class-email-templates-page.php:349
 #: includes/admin/class-email-templates-page.php:356
 #: includes/admin/class-email-templates-page.php:363
 #: includes/admin/class-email-templates-page.php:370
 #: includes/admin/class-email-templates-page.php:377
-#: includes/admin/class-email-templates-page.php:414
+#: includes/admin/class-email-templates-page.php:384
+#: includes/admin/class-email-templates-page.php:421
 #: includes/admin/class-list-screen-header.php:40
 #: includes/admin/class-settings-page.php:1145
 #: includes/admin/class-settings-page.php:1171
 #: includes/admin/class-settings-page.php:1175
 #: includes/admin/class-type-editor.php:312
 #: templates/blocks/user-dashboard/nav.php:131
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:33
 msgid "Listings"
 msgstr ""
@@ -1133,7 +1121,6 @@ msgstr ""
 #: templates/blocks/listing-search/search-bar.php:37
 #: templates/blocks/listing-search/search-bar.php:135
 #: assets/js/admin/type-editor.js:400
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:165
 #: src/blocks/listing-search/index.js:181
 msgid "Search"
@@ -1220,7 +1207,7 @@ msgstr[1] ""
 
 #: includes/admin/class-admin.php:436
 #: includes/admin/class-admin.php:437
-#: includes/admin/class-user-moderation.php:104
+#: includes/admin/class-user-moderation.php:161
 #: includes/core/class-abilities.php:132
 msgid "Listora"
 msgstr ""
@@ -1541,6 +1528,7 @@ msgid "Approved and showing"
 msgstr ""
 
 #: includes/admin/class-admin.php:1553
+#: includes/admin/class-email-templates-page.php:342
 msgid "Members"
 msgstr ""
 
@@ -1590,7 +1578,7 @@ msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "3 days".
 #: includes/admin/class-admin.php:1642
-#: includes/admin/class-user-moderation.php:139
+#: includes/admin/class-user-moderation.php:206
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -1627,18 +1615,6 @@ msgstr ""
 #: includes/admin/class-leads-page.php:152
 #: templates/blocks/listing-search/filters.php:253
 #: templates/blocks/listing-search/search.php:63
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
 #: src/blocks/listing-search/index.js:187
 #: src/shared/components/SpacingControl.js:51
 msgid "All"
@@ -1723,7 +1699,6 @@ msgstr ""
 #: includes/privacy/class-privacy-exporter.php:434
 #: templates/blocks/user-dashboard/review-share.php:29
 #: templates/blocks/user-dashboard/tab-leads.php:25
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:72
 msgid "Listing"
 msgstr ""
@@ -1736,8 +1711,6 @@ msgstr ""
 #: includes/admin/class-listing-columns.php:178
 #: includes/privacy/class-privacy-exporter.php:330
 #: templates/blocks/listing-reviews/review-form.php:47
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-featured/index.js:66
 #: src/blocks/listing-search/index.js:59
 msgid "Rating"
@@ -1868,6 +1841,8 @@ msgid "Owner replied"
 msgstr ""
 
 #: includes/admin/class-admin.php:2002
+#: includes/admin/class-user-moderation.php:117
+#: includes/admin/class-user-moderation.php:226
 #: includes/class-assets.php:408
 #: templates/blocks/listing-detail/tabs.php:667
 #: templates/blocks/listing-reviews/review-card.php:86
@@ -1952,8 +1927,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:2286
 #: includes/admin/class-admin.php:2479
-#: includes/admin/class-email-templates-page.php:438
 #: includes/admin/class-email-templates-page.php:445
+#: includes/admin/class-email-templates-page.php:452
 msgid "Claimant"
 msgstr ""
 
@@ -2739,17 +2714,6 @@ msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:491
 #: includes/admin/class-type-editor.php:349
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
 #: src/shared/components/TypographyControl.js:20
 #: src/shared/components/TypographyControl.js:33
 #: src/shared/components/TypographyControl.js:70
@@ -3034,7 +2998,7 @@ msgid "Resent"
 msgstr ""
 
 #: includes/admin/class-email-log-page.php:263
-#: includes/admin/class-email-templates-page.php:563
+#: includes/admin/class-email-templates-page.php:570
 #: includes/class-assets.php:852
 msgid "Subject"
 msgstr ""
@@ -3045,8 +3009,8 @@ msgstr ""
 
 #: includes/admin/class-email-templates-page.php:315
 #: includes/admin/class-email-templates-page.php:322
-#: includes/admin/class-email-templates-page.php:394
-#: includes/admin/class-email-templates-page.php:431
+#: includes/admin/class-email-templates-page.php:401
+#: includes/admin/class-email-templates-page.php:438
 msgid "Site admin"
 msgstr ""
 
@@ -3067,15 +3031,15 @@ msgid "Sent to admin when a listing enters the moderation queue."
 msgstr ""
 
 #: includes/admin/class-email-templates-page.php:329
-#: includes/admin/class-email-templates-page.php:343
 #: includes/admin/class-email-templates-page.php:350
 #: includes/admin/class-email-templates-page.php:357
 #: includes/admin/class-email-templates-page.php:364
 #: includes/admin/class-email-templates-page.php:371
 #: includes/admin/class-email-templates-page.php:378
-#: includes/admin/class-email-templates-page.php:387
-#: includes/admin/class-email-templates-page.php:415
+#: includes/admin/class-email-templates-page.php:385
+#: includes/admin/class-email-templates-page.php:394
 #: includes/admin/class-email-templates-page.php:422
+#: includes/admin/class-email-templates-page.php:429
 msgid "Listing owner"
 msgstr ""
 
@@ -3088,6 +3052,7 @@ msgid "Sent to the listing owner when someone uses the contact form. Replying re
 msgstr ""
 
 #: includes/admin/class-email-templates-page.php:336
+#: includes/admin/class-email-templates-page.php:343
 msgid "Admins and moderators"
 msgstr ""
 
@@ -3100,163 +3065,171 @@ msgid "Sent to administrators and moderators when a visitor reports a listing: f
 msgstr ""
 
 #: includes/admin/class-email-templates-page.php:344
+msgid "Member reported"
+msgstr ""
+
+#: includes/admin/class-email-templates-page.php:345
+msgid "Sent to administrators and moderators when a member reports another member from the app: for the first report, then for every fifth. It names no one; the link opens the reported member's profile."
+msgstr ""
+
+#: includes/admin/class-email-templates-page.php:351
 #: includes/workflow/class-suite-notifications.php:215
 msgid "Listing approved"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:345
+#: includes/admin/class-email-templates-page.php:352
 msgid "Sent to listing owner when their listing is published."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:351
+#: includes/admin/class-email-templates-page.php:358
 #: includes/rest/class-dashboard-controller.php:40
 #: includes/workflow/class-suite-notifications.php:216
 msgid "Listing rejected"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:352
+#: includes/admin/class-email-templates-page.php:359
 msgid "Sent to listing owner with admin feedback."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:358
+#: includes/admin/class-email-templates-page.php:365
 #: includes/rest/class-dashboard-controller.php:41
 #: includes/workflow/class-suite-notifications.php:217
 msgid "Listing expired"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:359
+#: includes/admin/class-email-templates-page.php:366
 msgid "Sent to listing owner when their listing expires and is unpublished."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:365
+#: includes/admin/class-email-templates-page.php:372
 msgid "Expiration reminder"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:366
+#: includes/admin/class-email-templates-page.php:373
 msgid "Sent 7 days and 1 day before a listing expires."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:372
+#: includes/admin/class-email-templates-page.php:379
 msgid "Listing renewed"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:373
+#: includes/admin/class-email-templates-page.php:380
 msgid "Sent to listing owner when their listing is renewed."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:379
+#: includes/admin/class-email-templates-page.php:386
 #: includes/rest/class-unsubscribe-controller.php:260
 msgid "Draft reminder"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:380
+#: includes/admin/class-email-templates-page.php:387
 msgid "Nudge email for listings still in draft 48+ hours."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:388
+#: includes/admin/class-email-templates-page.php:395
 msgid "New review received"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:389
+#: includes/admin/class-email-templates-page.php:396
 msgid "Sent to listing owner when they receive a new review."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:395
+#: includes/admin/class-email-templates-page.php:402
 msgid "Review waiting for approval"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:396
+#: includes/admin/class-email-templates-page.php:403
 msgid "Sent to admin when a new or edited review waits for approval. Not sent when reviews are approved automatically."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:401
 #: includes/admin/class-email-templates-page.php:408
+#: includes/admin/class-email-templates-page.php:415
 msgid "Reviewer"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:402
+#: includes/admin/class-email-templates-page.php:409
 msgid "Owner replied to review"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:403
+#: includes/admin/class-email-templates-page.php:410
 msgid "Sent to the reviewer when the listing owner responds."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:409
+#: includes/admin/class-email-templates-page.php:416
 #: includes/rest/class-unsubscribe-controller.php:262
 msgid "Helpful-vote milestone"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:410
+#: includes/admin/class-email-templates-page.php:417
 msgid "Sent to the reviewer when their review reaches a helpful-vote milestone."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:416
+#: includes/admin/class-email-templates-page.php:423
 #: includes/rest/class-unsubscribe-controller.php:264
 #: includes/workflow/class-weekly-summary.php:148
 msgid "Weekly summary"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:417
+#: includes/admin/class-email-templates-page.php:424
 msgid "Sent on Monday morning to owners whose listings had views, clicks, leads or reviews in the last seven days: the week against the one before, and any lead still waiting for a reply. Quiet weeks send nothing. Owners can stop it from the email or their dashboard."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:423
+#: includes/admin/class-email-templates-page.php:430
 msgid "Reply reminder"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:424
+#: includes/admin/class-email-templates-page.php:431
 msgid "Sent to the owner when reviews are waiting for a reply."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:432
+#: includes/admin/class-email-templates-page.php:439
 msgid "Claim submitted"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:433
+#: includes/admin/class-email-templates-page.php:440
 msgid "Sent to admin when a claim is filed on a listing."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:439
+#: includes/admin/class-email-templates-page.php:446
 #: includes/workflow/class-suite-notifications.php:221
 msgid "Claim approved"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:440
+#: includes/admin/class-email-templates-page.php:447
 msgid "Sent to the claimant when their claim is accepted."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:446
+#: includes/admin/class-email-templates-page.php:453
 #: includes/workflow/class-suite-notifications.php:222
 msgid "Claim rejected"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:447
+#: includes/admin/class-email-templates-page.php:454
 msgid "Sent to the claimant when their claim is denied."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:453
+#: includes/admin/class-email-templates-page.php:460
 #: templates/blocks/user-dashboard/nav.php:183
 msgid "Account"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:454
+#: includes/admin/class-email-templates-page.php:461
 msgid "Submitter"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:455
+#: includes/admin/class-email-templates-page.php:462
 msgid "Verify email to publish"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:456
+#: includes/admin/class-email-templates-page.php:463
 msgid "Sent to a guest submitter asking them to verify their email."
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:564
+#: includes/admin/class-email-templates-page.php:571
 msgid "Leave blank to keep the built-in subject"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:567
+#: includes/admin/class-email-templates-page.php:574
 #: includes/admin/class-leads-page.php:178
 #: includes/admin/class-leads-page.php:313
 #: includes/class-contact-form.php:490
@@ -3264,19 +3237,19 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:568
+#: includes/admin/class-email-templates-page.php:575
 msgid "Leave blank to keep the built-in message"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:571
+#: includes/admin/class-email-templates-page.php:578
 msgid "Placeholders (click to copy):"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:580
+#: includes/admin/class-email-templates-page.php:587
 msgid "Go back to the built-in email on save"
 msgstr ""
 
-#: includes/admin/class-email-templates-page.php:601
+#: includes/admin/class-email-templates-page.php:608
 msgid "Email templates were not saved: the page expired. Reload and try again."
 msgstr ""
 
@@ -3308,13 +3281,13 @@ msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:34
 #: includes/admin/class-features-settings-tab.php:45
-#: includes/class-features.php:149
+#: includes/class-features.php:157
 msgid "Core Features"
 msgstr ""
 
 #: includes/admin/class-features-settings-tab.php:35
 #: includes/admin/class-features-settings-tab.php:46
-#: includes/class-features.php:150
+#: includes/class-features.php:158
 msgid "SEO & Meta"
 msgstr ""
 
@@ -3626,8 +3599,6 @@ msgstr ""
 
 #: includes/admin/class-import-export-tabs.php:100
 #: includes/admin/class-import-export-tabs.php:145
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:76
 #: src/blocks/listing-grid/index.js:81
 msgid "Listing type"
@@ -3635,14 +3606,6 @@ msgstr ""
 
 #: includes/admin/class-import-export-tabs.php:102
 #: includes/admin/class-taxonomy-fields.php:155
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
 #: src/shared/components/ListingTypeControl.js:65
 msgid "All types"
 msgstr ""
@@ -3761,7 +3724,7 @@ msgstr ""
 
 #. translators: %s: number of leads.
 #: includes/admin/class-leads-page.php:150
-#: includes/workflow/class-notifications.php:1995
+#: includes/workflow/class-notifications.php:2032
 #, php-format
 msgid "%s lead"
 msgid_plural "%s leads"
@@ -3940,14 +3903,6 @@ msgstr ""
 #: includes/admin/class-listing-type-metabox.php:94
 #: includes/admin/class-listing-type-metabox.php:151
 #: includes/workflow/class-status-manager.php:338
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
 #: src/shared/components/ListingTypeControl.js:24
 msgid "Listing Type"
 msgstr ""
@@ -4070,6 +4025,7 @@ msgid "Renewals"
 msgstr ""
 
 #: includes/admin/class-listing-columns.php:182
+#: includes/admin/class-user-moderation.php:514
 msgid "Reports"
 msgstr ""
 
@@ -4519,7 +4475,7 @@ msgstr ""
 
 #: includes/admin/class-pages-settings.php:62
 #: includes/helpers.php:1130
-#: includes/workflow/class-notifications.php:1012
+#: includes/workflow/class-notifications.php:1013
 msgid "Unknown"
 msgstr ""
 
@@ -4884,6 +4840,7 @@ msgstr ""
 
 #: includes/admin/class-report-metabox.php:58
 #: includes/class-template-helpers.php:885
+#: includes/core/class-member-reports.php:34
 msgid "Something else"
 msgstr ""
 
@@ -4970,7 +4927,6 @@ msgstr ""
 #: includes/import-export/class-csv-importer.php:58
 #: includes/import-export/class-hivepress-migrator.php:262
 #: includes/privacy/class-privacy-exporter.php:334
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:32
 msgid "Title"
 msgstr ""
@@ -5002,8 +4958,6 @@ msgstr ""
 #: templates/blocks/listing-search/filters.php:70
 #: templates/blocks/listing-submission/step-basic.php:48
 #: assets/js/admin/type-editor.js:564
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:77
 #: src/blocks/listing-grid/index.js:82
 msgid "Category"
@@ -5577,7 +5531,6 @@ msgstr ""
 
 #: includes/admin/class-settings-page.php:1300
 #: includes/core/class-settings-registry.php:588
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:62
 msgid "Step-by-step wizard"
 msgstr ""
@@ -5643,17 +5596,6 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1361
 #: includes/admin/class-taxonomy-fields.php:223
 #: templates/blocks/user-dashboard/tab-profile.php:259
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
 #: src/shared/components/TypographyControl.js:37
 msgid "None"
 msgstr ""
@@ -6586,32 +6528,40 @@ msgstr ""
 msgid "0 = never expires"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:133
+#. translators: %d: number of reports.
+#: includes/admin/class-user-moderation.php:189
+#, php-format
+msgid "%d report"
+msgid_plural "%d reports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-user-moderation.php:200
 msgid "Suspended"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:156
+#: includes/admin/class-user-moderation.php:223
 msgid "Deactivated by member"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:197
+#: includes/admin/class-user-moderation.php:264
 msgid "Reinstate"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:197
+#: includes/admin/class-user-moderation.php:264
 msgid "Suspend"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:262
+#: includes/admin/class-user-moderation.php:329
 msgid "Suspend (Listora)"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:263
+#: includes/admin/class-user-moderation.php:330
 msgid "Reinstate (Listora)"
 msgstr ""
 
 #. translators: %d: number of members suspended.
-#: includes/admin/class-user-moderation.php:341
+#: includes/admin/class-user-moderation.php:408
 #, php-format
 msgid "%d member suspended. They can still sign in and browse, but cannot post or edit. Existing content is untouched."
 msgid_plural "%d members suspended. They can still sign in and browse, but cannot post or edit. Existing content is untouched."
@@ -6619,7 +6569,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of members reinstated.
-#: includes/admin/class-user-moderation.php:347
+#: includes/admin/class-user-moderation.php:414
 #, php-format
 msgid "%d member reinstated."
 msgid_plural "%d members reinstated."
@@ -6627,44 +6577,48 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of users skipped.
-#: includes/admin/class-user-moderation.php:356
+#: includes/admin/class-user-moderation.php:423
 #, php-format
 msgid "%d was skipped (yourself, or another moderator)."
 msgid_plural "%d were skipped (yourself, or other moderators)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-user-moderation.php:375
+#: includes/admin/class-user-moderation.php:442
 msgid "Member suspended. They can still sign in and browse, but cannot post or edit anything. Their existing reviews and listings are untouched."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:377
+#: includes/admin/class-user-moderation.php:444
 msgid "Member reinstated. They can post again."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:407
+#: includes/admin/class-user-moderation.php:474
 msgid "Listora moderation"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:410
+#: includes/admin/class-user-moderation.php:477
 #: includes/core/class-abilities.php:216
 msgid "Suspend member"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:421
+#: includes/admin/class-user-moderation.php:488
 msgid "Prevent this member from posting or editing content"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:424
+#: includes/admin/class-user-moderation.php:491
 msgid "They can still sign in and browse. Existing reviews and listings stay published - remove those separately if you need to."
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:429
+#: includes/admin/class-user-moderation.php:496
 msgid "Reason (optional)"
 msgstr ""
 
-#: includes/admin/class-user-moderation.php:440
+#: includes/admin/class-user-moderation.php:507
 msgid "Recorded for your own reference and shown in the Users list. It is not emailed to the member."
+msgstr ""
+
+#: includes/admin/class-user-moderation.php:528
+msgid "Clear these reports when I update the profile"
 msgstr ""
 
 #: includes/admin/views/integrations.php:29
@@ -7411,8 +7365,6 @@ msgid "Buy credits"
 msgstr ""
 
 #: includes/class-assets.php:480
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:40
 #: src/blocks/listing-grid/index.js:70
 msgid "Standard"
@@ -7941,17 +7893,17 @@ msgstr ""
 #: includes/rest/class-admin-actions-controller.php:226
 #: includes/rest/class-claims-controller.php:174
 #: includes/rest/class-favorites-controller.php:241
-#: includes/rest/class-listings-controller.php:806
-#: includes/rest/class-listings-controller.php:823
-#: includes/rest/class-listings-controller.php:1148
-#: includes/rest/class-listings-controller.php:1217
-#: includes/rest/class-listings-controller.php:1302
-#: includes/rest/class-listings-controller.php:1392
-#: includes/rest/class-listings-controller.php:1522
-#: includes/rest/class-listings-controller.php:1620
-#: includes/rest/class-listings-controller.php:1728
-#: includes/rest/class-listings-controller.php:2031
-#: includes/rest/class-listings-controller.php:2052
+#: includes/rest/class-listings-controller.php:808
+#: includes/rest/class-listings-controller.php:825
+#: includes/rest/class-listings-controller.php:1150
+#: includes/rest/class-listings-controller.php:1219
+#: includes/rest/class-listings-controller.php:1304
+#: includes/rest/class-listings-controller.php:1394
+#: includes/rest/class-listings-controller.php:1524
+#: includes/rest/class-listings-controller.php:1622
+#: includes/rest/class-listings-controller.php:1730
+#: includes/rest/class-listings-controller.php:2033
+#: includes/rest/class-listings-controller.php:2054
 #: includes/rest/class-reviews-controller.php:235
 #: includes/rest/class-reviews-controller.php:482
 #: includes/rest/class-services-controller.php:228
@@ -8085,35 +8037,43 @@ msgstr ""
 msgid "Let visitors flag inaccurate, spam, closed, or inappropriate listings for admin review."
 msgstr ""
 
-#: includes/class-features.php:98
-msgid "Schema.org JSON-LD"
+#: includes/class-features.php:97
+msgid "Report Members"
 msgstr ""
 
-#: includes/class-features.php:99
-msgid "Output structured data on listing pages (LocalBusiness, AggregateRating, etc.)."
+#: includes/class-features.php:98
+msgid "Let signed-in members report another member from the app. Reports appear on that member's profile and in the Users list."
 msgstr ""
 
 #: includes/class-features.php:106
-msgid "Open Graph + Twitter Cards"
+msgid "Schema.org JSON-LD"
 msgstr ""
 
 #: includes/class-features.php:107
-msgid "Generate social sharing meta tags so listings preview nicely on Facebook, Twitter/X, LinkedIn."
+msgid "Output structured data on listing pages (LocalBusiness, AggregateRating, etc.)."
 msgstr ""
 
 #: includes/class-features.php:114
-msgid "Breadcrumbs"
+msgid "Open Graph + Twitter Cards"
 msgstr ""
 
 #: includes/class-features.php:115
-msgid "Show breadcrumb navigation on listing detail pages with BreadcrumbList schema."
+msgid "Generate social sharing meta tags so listings preview nicely on Facebook, Twitter/X, LinkedIn."
 msgstr ""
 
 #: includes/class-features.php:122
-msgid "Sitemap (XML)"
+msgid "Breadcrumbs"
 msgstr ""
 
 #: includes/class-features.php:123
+msgid "Show breadcrumb navigation on listing detail pages with BreadcrumbList schema."
+msgstr ""
+
+#: includes/class-features.php:130
+msgid "Sitemap (XML)"
+msgstr ""
+
+#: includes/class-features.php:131
 msgid "Add listings to the XML sitemap so search engines can discover them."
 msgstr ""
 
@@ -8130,13 +8090,13 @@ msgid "Listora Full Width"
 msgstr ""
 
 #. translators: %s: a length of time, such as "42 minutes".
-#: includes/class-rate-limiter.php:497
+#: includes/class-rate-limiter.php:503
 #, php-format
 msgid "Too many requests. You can try again in %s."
 msgstr ""
 
 #. translators: %s: a length of time, such as "42 minutes".
-#: includes/class-rate-limiter.php:499
+#: includes/class-rate-limiter.php:505
 #, php-format
 msgid "Too many requests from this network. You can try again in %s."
 msgstr ""
@@ -8222,7 +8182,6 @@ msgstr ""
 
 #: includes/class-template-helpers.php:506
 #: templates/blocks/user-dashboard/nav.php:196
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:36
 msgid "Profile"
 msgstr ""
@@ -8344,6 +8303,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-template-helpers.php:879
+#: includes/core/class-member-reports.php:30
 msgid "Spam or advertising"
 msgstr ""
 
@@ -8377,7 +8337,7 @@ msgstr ""
 
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #: includes/class-template-helpers.php:1642
-#: includes/workflow/class-notifications.php:1128
+#: includes/workflow/class-notifications.php:1129
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
@@ -11085,12 +11045,6 @@ msgstr ""
 
 #: includes/core/class-field-registry.php:286
 #: assets/js/admin/type-editor.js:143
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-card/index.js:54
 #: src/blocks/listing-categories/index.js:50
 #: src/blocks/listing-grid/index.js:88
@@ -11278,7 +11232,7 @@ msgid "Shown with the price, for example \"$1,200 per month\"."
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:91
-#: includes/workflow/class-notifications.php:1495
+#: includes/workflow/class-notifications.php:1531
 msgid "Business"
 msgstr ""
 
@@ -12456,6 +12410,22 @@ msgstr ""
 
 #: includes/core/class-member-blocks.php:207
 msgid "That member no longer exists."
+msgstr ""
+
+#: includes/core/class-member-reports.php:31
+msgid "Abusive or offensive behaviour"
+msgstr ""
+
+#: includes/core/class-member-reports.php:32
+msgid "Fake account or impersonation"
+msgstr ""
+
+#: includes/core/class-member-reports.php:33
+msgid "Harassment or threats"
+msgstr ""
+
+#: includes/core/class-member-reports.php:64
+msgid "You have already reported this member."
 msgstr ""
 
 #: includes/core/class-member-suspension.php:177
@@ -14640,95 +14610,107 @@ msgstr ""
 msgid "Calendar view of listings with dates."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:138
+#: includes/privacy/class-account-deletion.php:140
 msgid "Use your password, or ask the site admin."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:219
+#: includes/privacy/class-account-deletion.php:221
 msgid "Your account is already being deleted, so it can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:219
+#: includes/privacy/class-account-deletion.php:221
 msgid "There is no account deletion to cancel."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/privacy/class-account-deletion.php:251
+#: includes/privacy/class-account-deletion.php:253
 #, php-format
 msgid "[%s] Your account deletion was cancelled"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:254
+#: includes/privacy/class-account-deletion.php:256
 msgid "The deletion of your account was cancelled. Your account is back to normal and nothing was deleted."
 msgstr ""
 
 #. translators: %s: the lost-password page.
-#: includes/privacy/class-account-deletion.php:256
+#: includes/privacy/class-account-deletion.php:258
 #, php-format
 msgid "If this wasn't you, change your password: %s"
 msgstr ""
 
+#: includes/privacy/class-account-deletion.php:307
+msgid "Sign in to the account that asked to be deleted, and this link opens again. Nothing changes until then."
+msgstr ""
+
+#: includes/privacy/class-account-deletion.php:308
+msgid "Sign in"
+msgstr ""
+
+#: includes/privacy/class-account-deletion.php:309
+msgid "Sign in to confirm"
+msgstr ""
+
 #. translators: 1: site name, 2: date.
-#: includes/privacy/class-account-deletion.php:330
+#: includes/privacy/class-account-deletion.php:371
 #, php-format
 msgid "[%1$s] Your account will be deleted on %2$s"
 msgstr ""
 
 #. translators: %s: link to the member's dashboard profile.
-#: includes/privacy/class-account-deletion.php:336
+#: includes/privacy/class-account-deletion.php:377
 #, php-format
 msgid "To keep your account, choose Cancel deletion on your dashboard: %s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:363
+#: includes/privacy/class-account-deletion.php:404
 msgid "We sent a confirmation link to your email. Nothing is deleted until you open it."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:365
+#: includes/privacy/class-account-deletion.php:406
 msgid "Your account and everything you posted are being deleted. This can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:433
+#: includes/privacy/class-account-deletion.php:474
 msgid "Your account is waiting to be deleted, so it can't post or change anything. Choose Cancel deletion under Manage account in the app, or on your dashboard, to use it again."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:617
+#: includes/privacy/class-account-deletion.php:658
 msgid "with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:618
+#: includes/privacy/class-account-deletion.php:659
 msgid "Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them."
 msgstr ""
 
 #. translators: 1: date, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:630
+#: includes/privacy/class-account-deletion.php:671
 #, php-format
 msgid "Your account will be deleted on %1$s, %2$s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:631
+#: includes/privacy/class-account-deletion.php:672
 msgid "Until then it is paused: you can't post, and others can't see your listings, reviews or profile. Changed your mind? Choose Cancel deletion in the app under Manage account, or on your dashboard, before that date."
 msgstr ""
 
 #. translators: 1: number of days, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:635
+#: includes/privacy/class-account-deletion.php:676
 #, php-format
 msgid "After you confirm, your account is paused and deleted %1$d day later, %2$s"
 msgid_plural "After you confirm, your account is paused and deleted %1$d days later, %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/privacy/class-account-deletion.php:636
+#: includes/privacy/class-account-deletion.php:677
 msgid "You can cancel any time before then in the app under Manage account, or on your dashboard."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/privacy/class-account-deletion.php:741
+#: includes/privacy/class-account-deletion.php:782
 #, php-format
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1513
+#: includes/privacy/class-account-deletion.php:1554
 msgid "You can only cancel your own account deletion."
 msgstr ""
 
@@ -14984,7 +14966,8 @@ msgid "The site did not restore this listing."
 msgstr ""
 
 #: includes/rest/class-admin-actions-controller.php:285
-#: includes/rest/class-moderation-controller.php:194
+#: includes/rest/class-moderation-controller.php:240
+#: includes/rest/class-moderation-controller.php:367
 msgid "Member not found."
 msgstr ""
 
@@ -15406,205 +15389,205 @@ msgstr ""
 msgid "Send 0 to leave out related listings."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:419
+#: includes/rest/class-listings-controller.php:421
 msgid "Listing IDs to fetch (max 50)."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:425
+#: includes/rest/class-listings-controller.php:427
 msgid "Response detail level per listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:454
+#: includes/rest/class-listings-controller.php:456
 msgid "Listing IDs to act on (max 100)."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:460
+#: includes/rest/class-listings-controller.php:462
 msgid "Moderation action to apply uniformly to each ID."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:465
+#: includes/rest/class-listings-controller.php:467
 msgid "For action=feature: duration in days (0 = admin default)."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:471
+#: includes/rest/class-listings-controller.php:473
 msgid "For action=reject: optional reason shown to the listing owner in the rejection email."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:492
+#: includes/rest/class-listings-controller.php:494
 msgid "You do not have permission to moderate listings."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:599
+#: includes/rest/class-listings-controller.php:601
 msgid "Could not feature this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:608
+#: includes/rest/class-listings-controller.php:610
 msgid "Could not unfeature this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:612
-#: includes/rest/class-listings-controller.php:1200
+#: includes/rest/class-listings-controller.php:614
+#: includes/rest/class-listings-controller.php:1202
 msgid "You do not have permission to delete this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:615
+#: includes/rest/class-listings-controller.php:617
 msgid "Could not move listing to trash."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:618
+#: includes/rest/class-listings-controller.php:620
 msgid "Unknown moderation action."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1199
+#: includes/rest/class-listings-controller.php:1201
 msgid "You must be logged in to delete a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1239
+#: includes/rest/class-listings-controller.php:1241
 msgid "Unable to delete listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1267
+#: includes/rest/class-listings-controller.php:1269
 msgid "Listing deleted successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1283
+#: includes/rest/class-listings-controller.php:1285
 msgid "You must be logged in to deactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1284
+#: includes/rest/class-listings-controller.php:1286
 msgid "You do not have permission to deactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1314
+#: includes/rest/class-listings-controller.php:1316
 msgid "Listing is already deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1327
+#: includes/rest/class-listings-controller.php:1329
 msgid "Only a published listing can be deactivated."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1356
+#: includes/rest/class-listings-controller.php:1358
 msgid "Listing deactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1377
+#: includes/rest/class-listings-controller.php:1379
 msgid "Listing reports are not enabled."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1400
+#: includes/rest/class-listings-controller.php:1402
 msgid "You cannot report your own listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1439
+#: includes/rest/class-listings-controller.php:1441
 msgid "You have already reported this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1500
+#: includes/rest/class-listings-controller.php:1502
 msgid "You must be logged in to reactivate a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1501
+#: includes/rest/class-listings-controller.php:1503
 msgid "You do not have permission to reactivate this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1533
+#: includes/rest/class-listings-controller.php:1535
 msgid "Listing is already active."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1542
+#: includes/rest/class-listings-controller.php:1544
 msgid "Only deactivated listings can be reactivated. For expired listings, use Renew instead."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1566
+#: includes/rest/class-listings-controller.php:1568
 msgid "This listing expired while it was deactivated. Renew it to list it again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1583
+#: includes/rest/class-listings-controller.php:1585
 msgid "Listing reactivated successfully."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1599
+#: includes/rest/class-listings-controller.php:1601
 msgid "You must be logged in to feature a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1600
+#: includes/rest/class-listings-controller.php:1602
 msgid "You do not have permission to feature this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1648
+#: includes/rest/class-listings-controller.php:1650
 msgid "This listing is already featured."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1661
+#: includes/rest/class-listings-controller.php:1663
 msgid "Featuring is not available for this listing."
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/rest/class-listings-controller.php:1675
+#: includes/rest/class-listings-controller.php:1677
 #, php-format
 msgid "Feature upgrade: %s"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1684
+#: includes/rest/class-listings-controller.php:1686
 msgid "Unable to feature this listing. Please try again."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1701
+#: includes/rest/class-listings-controller.php:1703
 msgid "Your listing is now featured permanently."
 msgstr ""
 
 #. translators: %s: expiration date
-#: includes/rest/class-listings-controller.php:1704
+#: includes/rest/class-listings-controller.php:1706
 #, php-format
 msgid "Your listing is now featured until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1904
+#: includes/rest/class-listings-controller.php:1906
 msgid "You must be logged in to renew a listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1905
+#: includes/rest/class-listings-controller.php:1907
 msgid "You do not have permission to renew this listing."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1976
-#: includes/rest/class-listings-controller.php:2060
+#: includes/rest/class-listings-controller.php:1978
+#: includes/rest/class-listings-controller.php:2062
 msgid "Renewal is disabled on this site."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:1981
+#: includes/rest/class-listings-controller.php:1983
 msgid "This listing does not expire after a set time, so there is nothing to renew."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/rest/class-listings-controller.php:1991
+#: includes/rest/class-listings-controller.php:1993
 #, php-format
 msgid "You can renew within %d day of expiry."
 msgid_plural "You can renew within %d days of expiry."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/rest/class-listings-controller.php:2094
+#: includes/rest/class-listings-controller.php:2096
 msgid "Listing not ready to renew yet."
 msgstr ""
 
 #. translators: 1: listing title, 2: listing ID
-#: includes/rest/class-listings-controller.php:2142
+#: includes/rest/class-listings-controller.php:2144
 #, php-format
 msgid "Renewal: %1$s (#%2$d)"
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2146
+#: includes/rest/class-listings-controller.php:2148
 msgid "We couldn't renew your listing. You weren't charged. Please try again."
 msgstr ""
 
 #. translators: %s: new expiration date
-#: includes/rest/class-listings-controller.php:2247
+#: includes/rest/class-listings-controller.php:2249
 #, php-format
 msgid "Listing renewed until %s."
 msgstr ""
 
-#: includes/rest/class-listings-controller.php:2250
+#: includes/rest/class-listings-controller.php:2252
 msgid "Listing renewed. It no longer expires."
 msgstr ""
 
@@ -15680,6 +15663,14 @@ msgstr ""
 
 #: includes/rest/class-media-controller.php:113
 msgid "Please upload a JPEG, PNG, WebP or GIF image."
+msgstr ""
+
+#: includes/rest/class-moderation-controller.php:358
+msgid "Member reports are not enabled."
+msgstr ""
+
+#: includes/rest/class-moderation-controller.php:371
+msgid "You cannot report yourself."
 msgstr ""
 
 #. translators: %s: request parameter name.
@@ -15865,11 +15856,11 @@ msgstr ""
 msgid "Nothing was saved. These settings have a value that is not one of their choices: %s."
 msgstr ""
 
-#: includes/rest/class-settings-controller.php:805
+#: includes/rest/class-settings-controller.php:806
 msgid "The app is not available for this site yet. You can use the website."
 msgstr ""
 
-#: includes/rest/class-settings-controller.php:993
+#: includes/rest/class-settings-controller.php:994
 msgid "Invalid import data. Expected a JSON object with a \"settings\" key."
 msgstr ""
 
@@ -16249,9 +16240,9 @@ msgid "Add Photos"
 msgstr ""
 
 #: includes/workflow/class-email-log.php:263
-#: includes/workflow/class-notifications.php:1408
-#: includes/workflow/class-notifications.php:1413
-#: includes/workflow/class-notifications.php:1629
+#: includes/workflow/class-notifications.php:1444
+#: includes/workflow/class-notifications.php:1449
+#: includes/workflow/class-notifications.php:1665
 msgid "wp_mail() returned false."
 msgstr ""
 
@@ -16374,110 +16365,110 @@ msgstr ""
 msgid "Forever"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:371
+#: includes/workflow/class-notifications.php:372
 msgid "No reason provided."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:670
+#: includes/workflow/class-notifications.php:671
 msgid "The listing owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:796
+#: includes/workflow/class-notifications.php:797
 msgid "No additional details provided."
 msgstr ""
 
 #. translators: date format for the first day of the week, e.g. Nov 24.
-#: includes/workflow/class-notifications.php:1130
+#: includes/workflow/class-notifications.php:1131
 msgid "M j"
 msgstr ""
 
 #. translators: date format for the last day of the week, e.g. Nov 30, 2026.
-#: includes/workflow/class-notifications.php:1132
+#: includes/workflow/class-notifications.php:1133
 msgid "M j, Y"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1378
+#: includes/workflow/class-notifications.php:1414
 msgid "Invalid recipient email."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1393
+#: includes/workflow/class-notifications.php:1429
 msgid "This email has no sample to send."
 msgstr ""
 
 #. translators: %s: event key
-#: includes/workflow/class-notifications.php:1424
+#: includes/workflow/class-notifications.php:1460
 #, php-format
 msgid "Unknown notification event: %s"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1450
+#: includes/workflow/class-notifications.php:1486
 msgid "Send was attempted but no log entry was recorded."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1468
+#: includes/workflow/class-notifications.php:1504
 msgid "[Test] Sample Listing"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1470
-#: includes/workflow/class-notifications.php:1474
+#: includes/workflow/class-notifications.php:1506
+#: includes/workflow/class-notifications.php:1510
 msgid "Sample User"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1471
+#: includes/workflow/class-notifications.php:1507
 msgid "Sample Reviewer"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1472
+#: includes/workflow/class-notifications.php:1508
 msgid "Sample Claimant"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1483
+#: includes/workflow/class-notifications.php:1519
 msgid "This is a test rejection reason."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1485
+#: includes/workflow/class-notifications.php:1521
 msgid "This is a test admin note."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1487
+#: includes/workflow/class-notifications.php:1523
 msgid "Sample Review Title"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1488
+#: includes/workflow/class-notifications.php:1524
 msgid "This is the body of a sample review used to verify formatting."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1489
-#: includes/workflow/class-notifications.php:1490
+#: includes/workflow/class-notifications.php:1525
+#: includes/workflow/class-notifications.php:1526
 msgid "Thanks for your review. This is a sample owner reply."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1491
+#: includes/workflow/class-notifications.php:1527
 msgid "Sample Owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1497
-#: includes/workflow/class-notifications.php:1507
+#: includes/workflow/class-notifications.php:1533
+#: includes/workflow/class-notifications.php:1543
 msgid "Sample Visitor"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1500
-#: includes/workflow/class-notifications.php:1508
+#: includes/workflow/class-notifications.php:1536
+#: includes/workflow/class-notifications.php:1544
 msgid "Hi, is this available next Saturday for a group of six?"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1502
+#: includes/workflow/class-notifications.php:1538
 msgid "Nov 24 to Nov 30, 2026"
 msgstr ""
 
 #. translators: 1: listing title, 2: site name.
-#: includes/workflow/class-notifications.php:1779
+#: includes/workflow/class-notifications.php:1815
 #, php-format
 msgid "%1$s via %2$s"
 msgstr ""
 
 #. translators: %s: number of views.
-#: includes/workflow/class-notifications.php:1991
+#: includes/workflow/class-notifications.php:2028
 #: templates/blocks/user-dashboard/tab-listings.php:316
 #, php-format
 msgid "%s view"
@@ -16486,98 +16477,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of new reviews.
-#: includes/workflow/class-notifications.php:1999
+#: includes/workflow/class-notifications.php:2036
 #, php-format
 msgid "%s new review"
 msgid_plural "%s new reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/workflow/class-notifications.php:2001
+#: includes/workflow/class-notifications.php:2038
 #: templates/blocks/user-dashboard/overview-recent.php:21
 msgid "Your listings"
 msgstr ""
 
 #. translators: %s: listing title or "Your listings".
-#: includes/workflow/class-notifications.php:2004
+#: includes/workflow/class-notifications.php:2041
 #, php-format
 msgid "%s this week"
 msgstr ""
 
 #. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads".
-#: includes/workflow/class-notifications.php:2007
+#: includes/workflow/class-notifications.php:2044
 #, php-format
 msgid "%1$s this week: %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2023
+#: includes/workflow/class-notifications.php:2060
 #, php-format
 msgid "Re: your message to %s"
 msgstr ""
 
 #. translators: 1: sender name, 2: listing title
-#: includes/workflow/class-notifications.php:2026
+#: includes/workflow/class-notifications.php:2063
 #, php-format
 msgid "New message from %1$s about %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2032
+#: includes/workflow/class-notifications.php:2069
 #, php-format
 msgid "New listing published: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2034
+#: includes/workflow/class-notifications.php:2071
 #, php-format
 msgid "New listing submitted: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2037
+#: includes/workflow/class-notifications.php:2074
 #, php-format
 msgid "Your listing has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2039
+#: includes/workflow/class-notifications.php:2076
 #, php-format
 msgid "Your listing is live: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2041
+#: includes/workflow/class-notifications.php:2078
 #, php-format
 msgid "Your listing needs changes: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2043
+#: includes/workflow/class-notifications.php:2080
 #, php-format
 msgid "Your listing has expired: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2046
+#: includes/workflow/class-notifications.php:2083
 #, php-format
 msgid "Your listing expires tomorrow: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2054
+#: includes/workflow/class-notifications.php:2091
 #, php-format
 msgid "Your listing has been renewed: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2056
+#: includes/workflow/class-notifications.php:2093
 #, php-format
 msgid "New listing needs review: %s"
 msgstr ""
 
 #. translators: 1: listing title, 2: number of reports on it
-#: includes/workflow/class-notifications.php:2063
+#: includes/workflow/class-notifications.php:2100
 #, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
@@ -16585,73 +16576,78 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2068
+#: includes/workflow/class-notifications.php:2105
 #, php-format
 msgid "Listing reported: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2070
+#: includes/workflow/class-notifications.php:2107
+#: templates/emails/member-reported.php:19
+msgid "A member was reported"
+msgstr ""
+
+#: includes/workflow/class-notifications.php:2108
 #, php-format
 msgid "New review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2072
+#: includes/workflow/class-notifications.php:2110
 #, php-format
 msgid "A review waits for your approval: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2074
+#: includes/workflow/class-notifications.php:2112
 #, php-format
 msgid "Owner replied to your review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2082
+#: includes/workflow/class-notifications.php:2120
 #, php-format
 msgid "New claim request for: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2084
+#: includes/workflow/class-notifications.php:2122
 #, php-format
 msgid "Your claim has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2086
+#: includes/workflow/class-notifications.php:2124
 #, php-format
 msgid "Your claim was not approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2088
+#: includes/workflow/class-notifications.php:2126
 #, php-format
 msgid "Finish your listing: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2090
+#: includes/workflow/class-notifications.php:2128
 #, php-format
 msgid "You have reviews waiting for a reply on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2092
+#: includes/workflow/class-notifications.php:2130
 #, php-format
 msgid "Verify your email to publish your listing on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2097
+#: includes/workflow/class-notifications.php:2135
 #, php-format
 msgid "Notification from %s"
 msgstr ""
 
 #. translators: %s: display name of the person the email is sent to.
-#: includes/workflow/class-notifications.php:2163
+#: includes/workflow/class-notifications.php:2202
 #: templates/emails/claim-approved.php:31
 #: templates/emails/claim-rejected.php:30
 #: templates/emails/draft-reminder.php:30
@@ -16671,7 +16667,7 @@ msgid "Hi %s,"
 msgstr ""
 
 #. translators: 1: site name, 2: site URL
-#: includes/workflow/class-notifications.php:2240
+#: includes/workflow/class-notifications.php:2279
 #, php-format
 msgid "This email was sent by %1$s."
 msgstr ""
@@ -17259,7 +17255,6 @@ msgid "Most Recent"
 msgstr ""
 
 #: templates/blocks/listing-reviews/reviews.php:73
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-reviews/index.js:44
 msgid "Lowest Rated"
 msgstr ""
@@ -17347,7 +17342,6 @@ msgid "Clear search"
 msgstr ""
 
 #: templates/blocks/listing-search/search-bar.php:104
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:158
 #: src/blocks/listing-search/index.js:175
 msgid "Location..."
@@ -18567,6 +18561,7 @@ msgid "Someone reported the listing \"%s\" on your directory. Nobody else has be
 msgstr ""
 
 #: templates/emails/listing-reported.php:57
+#: templates/emails/member-reported.php:32
 msgid "Reason given:"
 msgstr ""
 
@@ -18630,6 +18625,18 @@ msgstr[1] ""
 
 #: templates/emails/listing-verify-email.php:88
 msgid "If you did not submit this listing, ignore this email. No account changes will be made."
+msgstr ""
+
+#: templates/emails/member-reported.php:28
+msgid "A member reported another member from the app. Nobody else has been told."
+msgstr ""
+
+#: templates/emails/member-reported.php:37
+msgid "Reports on this member:"
+msgstr ""
+
+#: templates/emails/member-reported.php:43
+msgid "Review this member"
 msgstr ""
 
 #. translators: %s: site name link
@@ -19107,538 +19114,10 @@ msgid "Error saving type."
 msgstr ""
 
 #: assets/js/admin/type-editor.js:1024
-#: build/admin/listing-map-picker.js:1
 #: src/utils/abortable-fetch.js:124
 msgid "Network is slow - please try again."
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/ResponsiveControl.js:7
-msgid "Desktop"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/ResponsiveControl.js:8
-msgid "Tablet"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/ResponsiveControl.js:9
-msgid "Mobile"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:14
-msgid "Top"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:15
-msgid "Right"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:16
-msgid "Bottom"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:17
-msgid "Left"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:78
-msgid "Unlink sides"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/SpacingControl.js:79
-msgid "Link sides"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:93
-#: src/shared/components/SpacingControl.js:92
-#: src/shared/components/TypographyControl.js:104
-msgid "Unit"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:28
-msgid "Box Shadow"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:38
-msgid "X"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:47
-msgid "Y"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:58
-msgid "Blur"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:67
-msgid "Spread"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BoxShadowControl.js:75
-msgid "Shadow Color"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/TypographyControl.js:34
-msgid "Uppercase"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/TypographyControl.js:35
-msgid "Lowercase"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/TypographyControl.js:36
-msgid "Capitalize"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:14
-msgid "TL"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:15
-msgid "TR"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:16
-msgid "BR"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:17
-msgid "BL"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:45
-msgid "Border Radius"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:52
-msgid "All corners"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:79
-msgid "Unlink corners"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/BorderRadiusControl.js:80
-msgid "Link corners"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/DeviceVisibility.js:12
-msgid "Device Visibility"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/DeviceVisibility.js:16
-msgid "Hide on Desktop"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/DeviceVisibility.js:22
-msgid "Hide on Tablet"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/DeviceVisibility.js:28
-msgid "Hide on Mobile"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/ListingTypeControl.js:25
-msgid "Leave as All types to show every listing."
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/ListingTypeControl.js:57
-msgid "Could not load your listing types, so enter the slug by hand - for example \"restaurant\"."
-msgstr ""
-
-#. translators: %s: the listing type slug saved on the block.
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
-#: src/shared/components/ListingTypeControl.js:79
-#, js-format
-msgid "%s (not a listing type on this site)"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
-#: src/shared/components/ListingTypeControl.js:87
-msgid "Loading your listing types…"
-msgstr ""
-
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:27
 #: src/blocks/listing-card/index.js:29
 #: src/blocks/listing-categories/index.js:29
@@ -19652,17 +19131,6 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:33
 #: src/blocks/listing-card/index.js:37
 #: src/blocks/listing-card/index.js:89
@@ -19680,17 +19148,6 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:35
 #: src/blocks/listing-card/index.js:91
 #: src/blocks/listing-categories/index.js:69
@@ -19705,17 +19162,6 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:42
 #: src/blocks/listing-card/index.js:98
 #: src/blocks/listing-categories/index.js:76
@@ -19730,17 +19176,6 @@ msgstr ""
 msgid "Margin"
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:49
 #: src/blocks/listing-card/index.js:105
 #: src/blocks/listing-categories/index.js:83
@@ -19755,17 +19190,6 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: build/blocks/listing-calendar/index.js:3
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-map/index.js:3
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
-#: build/blocks/listing-submission/index.js:3
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-calendar/index.js:71
 #: src/blocks/listing-card/index.js:127
 #: src/blocks/listing-categories/index.js:105
@@ -19780,487 +19204,447 @@ msgstr ""
 msgid "Visibility"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:31
 msgid "Listing ID"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:41
 #: src/blocks/listing-grid/index.js:71
 msgid "Compact"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:42
 msgid "Detailed"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:47
 msgid "Max Meta Fields"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:56
 msgid "Show Rating"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:61
 msgid "Show Save button"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:66
 msgid "Show Type"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:72
 #: src/blocks/listing-grid/index.js:77
 msgid "Card badge"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:73
 #: src/blocks/listing-grid/index.js:78
 msgid "What the badge on each card names."
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-card/index.js:78
 #: src/blocks/listing-grid/index.js:83
 msgid "Type and category"
 msgstr ""
 
-#: build/blocks/listing-card/index.js:1
 #: src/blocks/listing-card/index.js:84
 msgid "Show Features"
 msgstr ""
 
-#: build/blocks/listing-categories/index.js:3
 #: src/blocks/listing-categories/index.js:33
 msgid "Leave as All types to show every type's categories."
 msgstr ""
 
-#: build/blocks/listing-categories/index.js:3
-#: build/blocks/listing-featured/index.js:3
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-categories/index.js:36
 #: src/blocks/listing-featured/index.js:54
 #: src/blocks/listing-grid/index.js:51
 msgid "Columns"
 msgstr ""
 
-#: build/blocks/listing-categories/index.js:3
 #: src/blocks/listing-categories/index.js:52
 msgid "Show Count"
 msgstr ""
 
-#: build/blocks/listing-categories/index.js:3
 #: src/blocks/listing-categories/index.js:57
 msgid "Show Icon"
 msgstr ""
 
-#: build/blocks/listing-categories/index.js:3
 #: src/blocks/listing-categories/index.js:62
 msgid "Hide Empty"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:34
 msgid "Tabbed"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:35
 msgid "Accordion"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:40
 msgid "Related Listings Count"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:47
 msgid "Sections"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:49
 msgid "Show Gallery"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:54
 msgid "Show Map"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/listing-detail/index.js:59
 #: src/blocks/user-dashboard/index.js:56
 msgid "Show Reviews"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:64
 msgid "Show Related Listings"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:69
 msgid "Show Share Buttons"
 msgstr ""
 
-#: build/blocks/listing-detail/index.js:1
 #: src/blocks/listing-detail/index.js:74
 msgid "Show Claim Button"
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:33
 msgid "Leave empty for no title."
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:38
 msgid "Show the See all link"
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:47
 msgid "Count"
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:61
 msgid "Sort By"
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:71
 msgid "Follow page filters"
 msgstr ""
 
-#: build/blocks/listing-featured/index.js:3
 #: src/blocks/listing-featured/index.js:72
 msgid "Narrow this block with the filters in the page address (keyword, category, location, type fields), and carry them to the \"See all\" link. Off keeps it a showcase."
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-grid/index.js:36
 #: src/blocks/listing-reviews/index.js:31
 msgid "Per Page"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:37
 msgid "Leave empty to use the site-wide \"Listings per page\" setting."
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:58
 msgid "Default View"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:61
 msgid "Grid"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:62
 msgid "List"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:67
 msgid "Card Layout"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:72
 msgid "Horizontal"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:90
 msgid "Show View Toggle"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:95
 msgid "Show Result Count"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:100
 msgid "Show Sort"
 msgstr ""
 
-#: build/blocks/listing-grid/index.js:3
 #: src/blocks/listing-grid/index.js:105
 msgid "Show Pagination"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:36
 msgid "Map Height"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:37
 msgid "e.g. 400px"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:42
 msgid "Default Zoom"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:49
 msgid "Center Latitude"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:55
 msgid "Center Longitude"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:61
 msgid "Marker cap is configured site-wide under Listora → Settings → Maps."
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:67
 msgid "Map Controls"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:69
 msgid "Marker Clustering"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:72
 msgid "Use site setting"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:73
 msgid "On for this map"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:74
 msgid "Off for this map"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:79
 msgid "The site setting is under Listora → Settings → Maps."
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:83
 msgid "Show Near Me"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:88
 msgid "Start with the map closed"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:89
 msgid "Visitors open it with a Show map button beside Filters."
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:97
 msgid "Show Fullscreen"
 msgstr ""
 
-#: build/blocks/listing-map/index.js:3
 #: src/blocks/listing-map/index.js:102
 msgid "Search-on-pan is configured site-wide under Listora → Settings → Maps."
 msgstr ""
 
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-reviews/index.js:38
 #: src/blocks/listing-search/index.js:54
 msgid "Default Sort"
 msgstr ""
 
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-reviews/index.js:42
 msgid "Oldest"
 msgstr ""
 
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-reviews/index.js:51
 msgid "Show Summary"
 msgstr ""
 
-#: build/blocks/listing-reviews/index.js:1
 #: src/blocks/listing-reviews/index.js:56
 msgid "Show Review Form"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:33
 msgid "Search Settings"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:38
 msgid "Horizontal Bar"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:39
 msgid "Stacked"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:44
 msgid "Pre-filter by Listing Type"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:49
 msgid "Placeholder Text"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:60
 msgid "Distance"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:61
 msgid "Relevance"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:66
 msgid "Search fields"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:68
 msgid "Show Keyword Search"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:73
 msgid "Show Location Search"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:78
 msgid "Show Type Filter"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:83
 msgid "Show More Filters"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:88
 msgid "Show Near Me Button"
 msgstr ""
 
-#: build/blocks/listing-search/index.js:3
 #: src/blocks/listing-search/index.js:194
 msgid "▼ More Filters (expand on frontend)"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:53
 msgid "Form Layout"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:56
 msgid "Following Settings > Submissions > Submission form style."
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:57
 msgid "This block overrides the site-wide setting. Choose \"Site default\" to follow it again."
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:61
 msgid "Site default"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:63
 msgid "Single form"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:68
 msgid "Redirect After Submit"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:73
 msgid "Homepage"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:91
 msgid "Terms of Service link is set site-wide in Listora → Settings → Terms of service URL."
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:96
 msgid "Show Type Step"
 msgstr ""
 
-#: build/blocks/listing-submission/index.js:3
 #: src/blocks/listing-submission/index.js:105
 msgid "Show Terms"
 msgstr ""
 
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:30
 msgid "Default Tab"
 msgstr ""
 
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:43
 msgid "Limits My Listings to one type, for a dashboard page that belongs to one type. Leave as All types to show everything the member owns."
 msgstr ""
 
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:51
 msgid "Show Listings"
 msgstr ""
 
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:61
 msgid "Show Saved"
 msgstr ""
 
-#: build/blocks/user-dashboard/index.js:3
 #: src/blocks/user-dashboard/index.js:66
 msgid "Show Profile"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:14
+msgid "TL"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:15
+msgid "TR"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:16
+msgid "BR"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:17
+msgid "BL"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:45
+msgid "Border Radius"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:52
+msgid "All corners"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:79
+msgid "Unlink corners"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:80
+msgid "Link corners"
+msgstr ""
+
+#: src/shared/components/BorderRadiusControl.js:93
+#: src/shared/components/SpacingControl.js:92
+#: src/shared/components/TypographyControl.js:104
+msgid "Unit"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:28
+msgid "Box Shadow"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:38
+msgid "X"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:47
+msgid "Y"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:58
+msgid "Blur"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:67
+msgid "Spread"
+msgstr ""
+
+#: src/shared/components/BoxShadowControl.js:75
+msgid "Shadow Color"
 msgstr ""
 
 #: src/shared/components/ColorHoverControl.js:27
@@ -20269,6 +19653,88 @@ msgstr ""
 
 #: src/shared/components/ColorHoverControl.js:34
 msgid "Hover"
+msgstr ""
+
+#: src/shared/components/DeviceVisibility.js:12
+msgid "Device Visibility"
+msgstr ""
+
+#: src/shared/components/DeviceVisibility.js:16
+msgid "Hide on Desktop"
+msgstr ""
+
+#: src/shared/components/DeviceVisibility.js:22
+msgid "Hide on Tablet"
+msgstr ""
+
+#: src/shared/components/DeviceVisibility.js:28
+msgid "Hide on Mobile"
+msgstr ""
+
+#: src/shared/components/ListingTypeControl.js:25
+msgid "Leave as All types to show every listing."
+msgstr ""
+
+#: src/shared/components/ListingTypeControl.js:57
+msgid "Could not load your listing types, so enter the slug by hand - for example \"restaurant\"."
+msgstr ""
+
+#. translators: %s: the listing type slug saved on the block.
+#: src/shared/components/ListingTypeControl.js:79
+#, js-format
+msgid "%s (not a listing type on this site)"
+msgstr ""
+
+#: src/shared/components/ListingTypeControl.js:87
+msgid "Loading your listing types…"
+msgstr ""
+
+#: src/shared/components/ResponsiveControl.js:7
+msgid "Desktop"
+msgstr ""
+
+#: src/shared/components/ResponsiveControl.js:8
+msgid "Tablet"
+msgstr ""
+
+#: src/shared/components/ResponsiveControl.js:9
+msgid "Mobile"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:14
+msgid "Top"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:15
+msgid "Right"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:16
+msgid "Bottom"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:17
+msgid "Left"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:78
+msgid "Unlink sides"
+msgstr ""
+
+#: src/shared/components/SpacingControl.js:79
+msgid "Link sides"
+msgstr ""
+
+#: src/shared/components/TypographyControl.js:34
+msgid "Uppercase"
+msgstr ""
+
+#: src/shared/components/TypographyControl.js:35
+msgid "Lowercase"
+msgstr ""
+
+#: src/shared/components/TypographyControl.js:36
+msgid "Capitalize"
 msgstr ""
 
 #: src/shared/components/TypographyControl.js:67

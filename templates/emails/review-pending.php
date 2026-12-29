@@ -3,14 +3,11 @@
  * Email template: Review waiting for approval (admin notification).
  *
  * Variables available:
- *   $site_name       (string) Site name.
- *   $site_url        (string) Site home URL.
- *   $listing_title   (string) Listing title.
- *   $listing_url     (string) Listing permalink.
+ *   $site_name, $site_url (string) Site name and home URL.
+ *   $listing_title, $listing_url (string) Listing title and permalink.
  *   $reviewer_name   (string) Reviewer's display name.
  *   $review_rating   (string) Rating as stars.
- *   $review_title    (string) Review title.
- *   $review_content  (string) First 30 words of the review.
+ *   $review_title, $review_content (string) Title and first 30 words of the review.
  *   $admin_url       (string) Pending reviews in wp-admin.
  *   $colors (array), $variant ('neutral'), $is_marketing, $unsubscribe_url, $logo_url, $footer_text
  *

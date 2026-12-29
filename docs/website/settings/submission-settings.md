@@ -20,7 +20,11 @@ A member who may add listings can open Add Listing and upload photos, and with P
 - **Require admin approval** (default): new submissions stay **Pending** until you approve them.
 - **Auto-approve**: listings publish immediately. Combine it with CAPTCHA to reduce spam.
 
-With WB Listora Pro, a listing paid for with a pricing plan goes live as soon as the plan is paid, even when approval is required: paying is the trust signal. Free plans and listings without a plan follow this setting. To review paid listings too, return `false` from the `wb_listora_pro_plan_auto_publish` filter.
+With WB Listora Pro, a listing paid for with a pricing plan goes live as soon as the plan is paid, even when approval is required: paying is the trust signal. Free plans and listings without a plan follow this setting.
+
+- **Review paid listings too** (Pro, shown while Monetization is on, off by default): a listing with a paid plan also waits where approval is required. The member pays when they submit, the paid days start when you approve the listing, and nobody pays twice. A listing type that approves its listings by itself is not affected.
+
+Developers can decide per listing with the `wb_listora_pro_plan_auto_publish` filter.
 
 ## Submission form style
 

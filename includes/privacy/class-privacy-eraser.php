@@ -113,7 +113,7 @@ class Privacy_Eraser {
 		}
 
 		// The buyer's name, email and address on their credit purchases; the money rows and the balance stay.
-		if ( 1 === $page && wb_listora_credits_ready() && \Wbcom\Credits\Credits::anonymise_user( WB_LISTORA_CREDITS_SLUG, $user_id ) > 0 ) {
+		if ( 1 === $page && wb_listora_credit_anonymise( $user_id ) > 0 ) {
 			$response['items_removed'] = true;
 		}
 

@@ -562,6 +562,8 @@ class Account_Deletion {
 	 * Whether the member's job state is still a restore, read past the object cache: another request may have replaced
 	 * it with a new deletion.
 	 *
+	 * @phpstan-impure
+	 *
 	 * ponytail: a re-read, not a lock; a deletion written between this read and the next write can still be overwritten.
 	 *
 	 * @param int $user_id The member.

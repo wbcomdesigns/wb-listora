@@ -1527,8 +1527,16 @@ a.listora-stat-card:focus-visible {
 		padding: 0.5rem;
 	}
 
-	.listora-settings-pane .listora-settings-block .listora-role-limits-table td {
+	/* Each role is a card; the wide table's frame, lines and column widths go. */
+	.wb-listora-admin .listora-settings-pane .listora-settings-block .form-table .listora-role-limits-table {
+		border: 0;
+		box-shadow: none;
+	}
+
+	.wb-listora-admin .listora-settings-pane .listora-settings-block .form-table .listora-role-limits-table tr > td {
+		width: 100%;
 		padding: 0.35rem 0.5rem;
+		border: 0;
 	}
 }
 
