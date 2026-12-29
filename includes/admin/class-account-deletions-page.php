@@ -75,7 +75,7 @@ class Account_Deletions_Page {
 				array(
 					'title'       => __( 'Account deletions', 'wb-listora' ),
 					'icon'        => 'user-x',
-					'description' => __( 'Members who asked to delete their account and confirmed by email. Their account is paused until the date shown, then everything they posted is deleted. Requests not confirmed yet are in Tools > Erase Personal Data.', 'wb-listora' ),
+					'description' => __( 'Members who asked to delete their account and confirmed it. Their account is paused until the date shown, then everything they posted is deleted. Requests not confirmed yet are in Tools > Erase Personal Data.', 'wb-listora' ),
 				)
 			);
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag from our own redirect.

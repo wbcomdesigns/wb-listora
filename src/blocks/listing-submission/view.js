@@ -645,10 +645,18 @@ async function persistDraft( formEl ) {
 	// not a draft the server ignores it and runs a normal, checked update.
 	formData.set( 'status', 'draft' );
 
-	const saved = await abortableApiFetch(
-		{ path: '/listora/v1/submit', method: 'POST', body: formData },
-		60000
-	);
+	// Set before the request, so anything typed while it runs clears it again.
+	formEl.dataset.listoraSaved = '1';
+	let saved;
+	try {
+		saved = await abortableApiFetch(
+			{ path: '/listora/v1/submit', method: 'POST', body: formData },
+			60000
+		);
+	} catch ( error ) {
+		delete formEl.dataset.listoraSaved;
+		throw error;
+	}
 	adoptDraftListingId( formEl, saved );
 
 	const draftId = parseInt(
@@ -1584,10 +1592,12 @@ function validateStep( step ) {
 			// Hidden inputs can't focus — focus their visible upload trigger instead.
 			const focusTarget = firstInvalid.matches( 'input, select, textarea' )
 				? firstInvalid
-				: firstInvalid.querySelector( 'input[type="radio"]:not([disabled]), [data-wp-on--click], button, [tabindex]' ) || firstInvalid;
+				: firstInvalid.querySelector( 'input[type="radio"]:not([disabled]), input[type="checkbox"], [data-wp-on--click], button, [tabindex]' ) || firstInvalid;
 			if ( focusTarget && typeof focusTarget.focus === 'function' ) {
 				focusTarget.focus();
 			}
+			// The form's fixed button bar can cover a field the browser only just scrolled in.
+			firstInvalid.scrollIntoView( { block: 'center' } );
 		}
 	}
 
@@ -3092,7 +3102,7 @@ if ( document.readyState === 'loading' ) {
 function initUnsavedChangesGuard() {
 	window.addEventListener( 'beforeunload', ( event ) => {
 		const form = document.querySelector( '.listora-submission__form' );
-		if ( ! form || form.dataset.listoraSubmitted === '1' ) return;
+		if ( ! form || form.dataset.listoraSubmitted === '1' || form.dataset.listoraSaved === '1' ) return;
 
 		const wizard = form.closest( '.listora-submission' );
 		if ( wizard?.dataset.listoraNoDraft === '1' ) {
@@ -3145,6 +3155,7 @@ function initAutoSaveWatcher() {
 
 		const onFieldActivity = ( event ) => {
 			if ( ! event.target || 'listora_hp_field' === event.target.name ) return;
+			delete formEl.dataset.listoraSaved;
 			scheduleAutoSave( formEl );
 		};
 		wizard.addEventListener( 'input', onFieldActivity );

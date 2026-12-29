@@ -292,12 +292,12 @@ a.listora-btn--danger:hover,
 
 .listora-badge--success {
 	background: rgba(46, 164, 79, 0.1);
-	color: var(--listora-success);
+	color: var(--listora-success-fg);
 }
 
 .listora-badge--warn {
 	background: rgba(217, 119, 6, 0.1);
-	color: var(--listora-warn);
+	color: var(--listora-warning-fg);
 }
 
 .listora-badge--default {

@@ -51,7 +51,7 @@ class AdminActionsTest extends WP_UnitTestCase {
 
 		ob_start();
 		\WBListora\Admin\Menu_Prompt::render_offer( array( 1 => 'Directory' ), 'settings' );
-		$this->assertStringContainsString( esc_html( $classic->get_error_message() ), (string) ob_get_clean(), 'The setup screen says the same.' );
+		$this->assertStringContainsString( 'nav-menus.php', (string) ob_get_clean(), 'The setup screen opens the same place.' );
 
 		register_theme_directory( DIR_TESTDATA . '/themedir1' );
 		switch_theme( 'block-theme' );

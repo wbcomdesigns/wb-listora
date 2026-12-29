@@ -1221,6 +1221,17 @@ class Settings_Page {
 				<table class="form-table" role="presentation">
 					<tbody>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Terms of service', 'wb-listora' ); ?></th>
+							<td>
+								<?php
+								echo '' !== wb_listora_get_terms_url()
+									? esc_html__( 'Members accept your terms before they submit a listing.', 'wb-listora' )
+									: esc_html__( 'No terms are set, so members are not asked to accept any.', 'wb-listora' );
+								?>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=listora-settings&tab=advanced#app-terms' ) ); ?>"><?php esc_html_e( 'Choose the terms page', 'wb-listora' ); ?></a>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><?php esc_html_e( 'Who can add listings', 'wb-listora' ); ?></th>
 							<td>
 								<fieldset>

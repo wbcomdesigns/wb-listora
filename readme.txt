@@ -110,6 +110,12 @@ The mobile app shows your logo without extra setup.
 * Fix      - Right-to-left sites load the right-to-left version of each block's styles, and the listing breadcrumb shows one separator.
 * Fix      - Right to left: back and forward arrows point the way the page reads, the Featured Listings arrows scroll the right way, and credit amounts and web addresses keep their own order.
 * Fix      - The pin on the OpenStreetMap map points at the exact spot; it was 6 pixels beside it.
+* Improve  - The Listora menu shows how many listings, reviews and claims wait for a decision.
+* Improve  - Getting Started tells the owner when visitors cannot create an account.
+* Improve  - Members are asked to accept the Terms of Service only when a terms page is set, and Settings > Submissions links to it.
+* Fix      - A rejected listing the member corrects goes back to review and the owner is told; the form shows the reason and says Submit for Review.
+* Fix      - Submitting without accepting the terms takes the member to the box, and a saved draft no longer warns about unsaved changes.
+* Fix      - Setup wizard: clearer map, menu, location and demo import steps.
 * Dev      - App: `auth.password` in the app-config says whether the site allows sign-in with a WordPress password.
 * Dev      - App: `limits` in the app-config gives the longest review title, review text, display name and bio, so the app's fields stop where the site would refuse.
 * Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.

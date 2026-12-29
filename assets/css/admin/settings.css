@@ -77,7 +77,7 @@
 
 .listora-settings-sidebar .listora-settings-nav-item.is-active {
 	background: color-mix(in srgb, var(--listora-primary) 8%, var(--listora-bg-elevated));
-	color: var(--listora-primary);
+	color: var(--listora-primary-hover, var(--listora-primary));
 	font-weight: 600;
 }
 

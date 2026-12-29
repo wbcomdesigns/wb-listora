@@ -2155,6 +2155,11 @@
 }
 
 @media (max-width: 640px) {
+	/* Above "View all photos", which takes the bottom corner. */
+	.listora-detail__gallery-dots {
+		inset-block-end: calc(var(--listora-space-3) + var(--listora-tap-target, 40px));
+	}
+
 	.listora-detail__actions .listora-btn {
 		flex: 1 1 auto;
 		justify-content: center;

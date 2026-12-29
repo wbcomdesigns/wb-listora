@@ -60,7 +60,7 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 					<?php endif; ?>
 					<?php if ( ! empty( $review_content ) ) : ?>
 					<p style="margin:0;font-size:0.875rem;color:<?php echo esc_attr( $colors['text_muted'] ); ?>;line-height:1.5;">
-						<?php echo esc_html( $review_content ); ?>&hellip;
+						<?php echo esc_html( $review_content ); ?>
 					</p>
 					<?php endif; ?>
 				</td>

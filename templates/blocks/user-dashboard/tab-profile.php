@@ -96,19 +96,19 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 			</div>
 
 			<div class="listora-submission__field">
+				<label for="listora-current-password" class="listora-submission__label"><?php esc_html_e( 'Current password', 'wb-listora' ); ?></label>
+				<input type="password" id="listora-current-password" name="current_password" class="listora-input"
+					autocomplete="current-password" aria-describedby="listora-current-password-help" />
+				<p id="listora-current-password-help" class="listora-submission__field-desc"><?php esc_html_e( 'Only needed to change your email address.', 'wb-listora' ); ?></p>
+			</div>
+
+			<div class="listora-submission__field">
 				<label for="listora-phone" class="listora-submission__label"><?php esc_html_e( 'Phone', 'wb-listora' ); ?></label>
 				<input type="tel" id="listora-phone" name="phone" class="listora-input"
 					autocomplete="tel"
 					placeholder="<?php esc_attr_e( 'e.g. +1 415 555 0123', 'wb-listora' ); ?>"
 					value="<?php echo esc_attr( $listora_phone ); ?>" />
 				<p class="listora-submission__hint"><?php esc_html_e( 'Private. Not shown on your listings.', 'wb-listora' ); ?></p>
-			</div>
-
-			<div class="listora-submission__field">
-				<label for="listora-current-password" class="listora-submission__label"><?php esc_html_e( 'Current password', 'wb-listora' ); ?></label>
-				<input type="password" id="listora-current-password" name="current_password" class="listora-input"
-					autocomplete="current-password" aria-describedby="listora-current-password-help" />
-				<p id="listora-current-password-help" class="listora-submission__field-desc"><?php esc_html_e( 'Only needed to change your email address.', 'wb-listora' ); ?></p>
 			</div>
 
 			<div class="listora-submission__field listora-submission__field--full">

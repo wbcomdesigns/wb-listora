@@ -1235,6 +1235,15 @@
 	margin-block-start: var(--listora-space-2);
 }
 
+/* Why the site sent this listing back. */
+.listora-submission__reason {
+	padding: var(--listora-space-3) var(--listora-space-4);
+	background: var(--listora-warning-bg);
+	color: var(--listora-warning-fg);
+	border-radius: var(--listora-radius-md);
+	margin-block: 0 var(--listora-space-4);
+}
+
 /* ─── Mobile ─── */
 
 @media (max-width: 768px) {

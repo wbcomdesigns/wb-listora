@@ -352,7 +352,7 @@ export function fillPinAddress( address, parent ) {
  */
 function fillAddressParts( parent, addr ) {
 	const parts = {
-		city: addr.city || addr.town || addr.village || addr.municipality || addr.suburb || addr.state_district || '',
+		city: addr.city || addr.town || addr.village || addr.municipality || addr.suburb || '',
 		state: addr.state || '',
 		postal_code: addr.postcode || '',
 	};

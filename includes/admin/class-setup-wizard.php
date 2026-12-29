@@ -267,7 +267,7 @@ class Setup_Wizard {
 				$data['is_global'] = ! empty( $_POST['is_global'] );
 
 				// A named place with no usable position would leave the map on New York: ask again.
-				if ( ! $data['is_global'] && '' !== $data['country'] . $data['city'] . $data['latitude'] . $data['longitude']
+				if ( ! $data['is_global'] && '' !== ( $place['address'] ?? '' ) . $data['country'] . $data['city'] . $data['latitude'] . $data['longitude']
 					&& ! self::is_position( $data['latitude'], $data['longitude'] ) ) {
 					update_option( 'wb_listora_setup_data', $data, false );
 					wp_safe_redirect( admin_url( 'admin.php?page=listora-setup&step=location&position=missing' ) );
@@ -661,7 +661,7 @@ class Setup_Wizard {
 				<input type="radio" name="map_provider" value="osm" <?php checked( 'osm', $provider ); ?> />
 				<div>
 					<strong><?php esc_html_e( 'OpenStreetMap (Leaflet)', 'wb-listora' ); ?></strong><br/>
-					<span class="listora-wizard__option-card__desc"><?php esc_html_e( 'No API key needed. Add a tile server below to draw the map background.', 'wb-listora' ); ?></span>
+					<span class="listora-wizard__option-card__desc"><?php esc_html_e( 'Free and ready to use, no key needed.', 'wb-listora' ); ?></span>
 				</div>
 			</label>
 
@@ -700,6 +700,8 @@ class Setup_Wizard {
 
 		<div class="listora-wizard__field">
 			<?php Map_Settings_Tab::render_tile_presets( 'wb_listora_wizard_map_tile_url', 'wb_listora_wizard_map_tile_attribution', (string) $tile_url ); ?>
+			<p class="description"><?php esc_html_e( 'You can change this any time in Settings > Maps.', 'wb-listora' ); ?></p>
+			<div data-listora-tile-fields <?php echo Map_Settings_Tab::default_tile()['url'] === $tile_url ? 'hidden' : ''; ?>>
 			<label for="wb_listora_wizard_map_tile_url">
 				<strong><?php esc_html_e( 'Map tile server', 'wb-listora' ); ?></strong>
 			</label>
@@ -712,9 +714,6 @@ class Setup_Wizard {
 				value="<?php echo esc_attr( $tile_url ); ?>"
 				placeholder="https://tiles.example.com/{z}/{x}/{y}.png"
 			/>
-			<p class="description">
-				<?php esc_html_e( 'OpenStreetMap is filled in so your map works right away. It suits a small directory; when traffic grows, pick MapTiler or Stadia above (free key) or paste your own provider\'s tile URL. You can change this any time in Settings > Maps.', 'wb-listora' ); ?>
-			</p>
 
 			<label for="wb_listora_wizard_map_tile_attribution">
 				<?php esc_html_e( 'Tile attribution', 'wb-listora' ); ?>
@@ -729,6 +728,7 @@ class Setup_Wizard {
 			<p class="description">
 				<?php esc_html_e( 'The credit line your tile provider requires. Most providers state the exact wording in their terms.', 'wb-listora' ); ?>
 			</p>
+			</div>
 		</div>
 		<?php
 	}
@@ -860,7 +860,7 @@ class Setup_Wizard {
 		</ul>
 
 		<h3><?php esc_html_e( 'Optional pages', 'wb-listora' ); ?></h3>
-		<p><?php esc_html_e( 'Three more blocks ship with the plugin and have nowhere to live until you give them a page. Tick any you want and they are created when you continue.', 'wb-listora' ); ?></p>
+		<p><?php esc_html_e( 'Three more pages you can add. Tick the ones you want, and they are created when you continue.', 'wb-listora' ); ?></p>
 		<ul class="listora-wizard__pages-list">
 			<?php foreach ( $showcase as $showcase_key => $showcase_label ) : ?>
 				<?php $showcase_id = \WBListora\Core\Page_Registry::get_id( $showcase_key ); ?>
@@ -980,7 +980,7 @@ class Setup_Wizard {
 				<div class="listora-demo-pack__card">
 					<i data-lucide="heart-pulse"></i>
 					<strong><?php esc_html_e( 'Healthcare', 'wb-listora' ); ?></strong>
-					<span><?php esc_html_e( '6 clinics and doctors with Schema.org Physician markup', 'wb-listora' ); ?></span>
+					<span><?php esc_html_e( '6 clinics and doctors, ready for Google search results', 'wb-listora' ); ?></span>
 				</div>
 			</label>
 
@@ -1185,7 +1185,7 @@ class Setup_Wizard {
 			>
 				<div class="listora-import-progress__bar" style="width:0%"></div>
 			</div>
-			<p class="listora-import-progress__stats" aria-live="polite">
+			<p class="listora-import-progress__stats" aria-live="polite" hidden>
 				<span class="listora-import-progress__count">0</span>
 				<?php esc_html_e( 'items imported', 'wb-listora' ); ?>
 			</p>

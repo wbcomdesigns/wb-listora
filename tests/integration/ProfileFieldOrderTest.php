@@ -16,7 +16,7 @@ class ProfileFieldOrderTest extends WP_UnitTestCase {
 		preg_match_all( '/<input[^>]+name="(first_name|last_name|display_name|email|phone|current_password|website)"/', $tpl, $m );
 
 		$this->assertSame(
-			array( 'first_name', 'last_name', 'display_name', 'email', 'phone', 'current_password', 'website' ),
+			array( 'first_name', 'last_name', 'display_name', 'email', 'current_password', 'phone', 'website' ),
 			$m[1]
 		);
 	}
