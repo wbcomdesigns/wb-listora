@@ -152,6 +152,7 @@ class Member_Reports {
 	 * @param int $user_id Member being erased.
 	 * @return int Reports removed.
 	 */
+	// ponytail: one pass over every report this member filed; bounded by the 20/hour report limit and the 200-row cap, batch it if either is raised.
 	public static function erase_member( int $user_id ): int {
 		$removed = count( self::get( $user_id ) );
 		self::clear( $user_id );

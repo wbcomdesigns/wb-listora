@@ -160,6 +160,7 @@ class Notifications {
 		// Listing pending admin review.
 		add_action( 'wb_listora_listing_pending_admin', array( $this, 'listing_pending_admin' ), 10, 1 );
 		add_action( 'wb_listora_listing_reported', array( $this, 'listing_reported' ), 10, 3 );
+		add_action( 'wb_listora_member_reported', array( $this, 'member_reported' ), 10, 3 );
 		add_action( 'wb_listora_after_contact_form_submit', array( $this, 'lead_received' ), 10, 2 );
 		add_filter( 'wb_listora_send_lead_reply', array( $this, 'lead_reply' ), 10, 4 );
 		add_action( 'wb_listora_weekly_summary_due', array( $this, 'weekly_summary' ), 10, 2 );
@@ -1191,6 +1192,41 @@ class Notifications {
 	}
 
 	/**
+	 * Member reported - tell staff, never the member and never by name.
+	 *
+	 * The email carries the reason and a link by id; the name is resolved on the
+	 * screen it opens, so nothing in the mail log names the member after they are gone.
+	 *
+	 * @param int                 $user_id Reported member.
+	 * @param array<string,mixed> $report  The report just stored.
+	 * @param int                 $count   Reports now on the member.
+	 * @return void
+	 */
+	public function member_reported( $user_id, $report = array(), $count = 1 ): void {
+		$user_id = (int) $user_id;
+		$count   = max( 1, (int) $count );
+
+		if ( ! $this->should_notify_for_report_count( $count ) || ! $this->should_send( 'member_reported', 0, array( 'user_id' => $user_id ) ) ) {
+			return;
+		}
+
+		$key     = (string) ( $report['reason'] ?? '' );
+		$reasons = \WBListora\Core\Member_Reports::reasons();
+
+		foreach ( $this->get_listing_moderator_emails() as $recipient ) {
+			$this->send(
+				$recipient,
+				'member_reported',
+				array(
+					'admin_review_url' => admin_url( 'user-edit.php?user_id=' . $user_id ),
+					'report_reason'    => $reasons[ $key ] ?? $key,
+					'report_count'     => $count,
+				)
+			);
+		}
+	}
+
+	/**
 	 * Whether THIS report is one worth an email.
 	 *
 	 * A listing being piled on must not send one email per report. The first
@@ -1969,6 +2005,7 @@ class Notifications {
 			case 'draft_reminder':
 				return 'warning';
 			case 'listing_reported':
+			case 'member_reported':
 				return 'danger';
 			default:
 				return 'neutral';
@@ -2067,6 +2104,7 @@ class Notifications {
 				/* translators: %s: listing title */
 				: sprintf( __( 'Listing reported: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
+			'member_reported'       => __( 'A member was reported', 'wb-listora' ),
 			'review_received'       => sprintf( __( 'New review on %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
 			'review_pending'        => sprintf( __( 'A review waits for your approval: %s', 'wb-listora' ), $title ),
@@ -2124,6 +2162,7 @@ class Notifications {
 			'lead_reply',
 			'weekly_summary',
 			'listing_reported',
+			'member_reported',
 			'listing_submitted',
 			'listing_approved',
 			'listing_rejected',
