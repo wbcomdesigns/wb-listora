@@ -713,10 +713,14 @@ class Settings_Controller extends WP_REST_Controller {
 			 * Every field is optional. Clients MUST provide their own fallback.
 			 */
 			'branding'          => array(
-				'app_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
-				'accent_color' => '',
-				'logo_url'     => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
-				'login_bg_url' => '',
+				'app_name'       => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
+				'accent_color'   => '',
+				'logo_url'       => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
+				'login_bg_url'   => '',
+				// The site's own marks for the app header and sign-in, the same three fields every Wbcom app reads.
+				'site_icon_url'  => (string) get_site_icon_url( 512 ),
+				'logo_light_url' => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' ),
+				'logo_dark_url'  => self::dark_logo_url(),
 			),
 
 			/*
@@ -808,6 +812,27 @@ class Settings_Controller extends WP_REST_Controller {
 		}
 
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * The active theme's dark-mode logo, for the app's dark scheme.
+	 *
+	 * Reign keeps `reign_dark_mode_logo` (an attachment id or a URL); BuddyX and BuddyX Pro keep
+	 * `dark_mode_logo` (a URL). Theme mods belong to the active theme, so only its key holds a value.
+	 *
+	 * @return string Absolute URL, or '' when the theme has none.
+	 */
+	private static function dark_logo_url(): string {
+		$logo = get_theme_mod( 'reign_dark_mode_logo' ) ?: get_theme_mod( 'dark_mode_logo' );
+		$url  = is_numeric( $logo ) ? (string) wp_get_attachment_image_url( (int) $logo, 'full' ) : (string) $logo;
+
+		/**
+		 * Filter the dark-mode logo the app shows, so a theme Listora does not know can supply its own.
+		 *
+		 * @since 2.3.1
+		 * @param string $url Dark logo URL, or ''.
+		 */
+		return esc_url_raw( (string) apply_filters( 'wb_listora_app_dark_logo_url', $url ) );
 	}
 
 	/**
@@ -1007,7 +1032,7 @@ class Settings_Controller extends WP_REST_Controller {
 		if ( $wrong ) {
 			return $wrong;
 		}
-		$stored   = (array) get_option( 'wb_listora_settings', array() );
+		$stored = (array) get_option( 'wb_listora_settings', array() );
 
 		// A file may hold part of a group of switches; the rest of the group stays.
 		foreach ( array( 'reviews', 'notifications' ) as $group ) {

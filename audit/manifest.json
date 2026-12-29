@@ -2718,6 +2718,17 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_app_dark_logo_url",
+      "type": "filter",
+      "args_count": 1,
+      "args_signature": [
+        "string $url"
+      ],
+      "where": "includes/rest/class-settings-controller.php dark_logo_url()",
+      "purpose": "Dark-mode logo sent as app-config branding.logo_dark_url (2.3.1). Default: the active theme's reign_dark_mode_logo (attachment id or URL) or dark_mode_logo (BuddyX, BuddyX Pro); '' when none. branding also gains site_icon_url (Site Icon 512) and logo_light_url (custom_logo, full).",
+      "consumed_by": []
+    },
+    {
       "name": "wb_listora_app_config",
       "type": "filter",
       "args_count": 2,
