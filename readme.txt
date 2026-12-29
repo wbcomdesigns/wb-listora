@@ -50,6 +50,7 @@ The mobile app shows your logo without extra setup.
 * New      - The member's dashboard shows the deletion date with a Cancel deletion button, and Listora > Tools > Account deletions lists every member waiting, with Cancel.
 * Improve  - A member who signed up with Google or Apple can delete their account from the app without a password.
 * Improve  - A member's own account deletion removes their listings, reviews with their star ratings, photos, saved listings, claims and reports, in small background steps, then the account. Payment records stay, detached from the account and without their name or email, and messages they sent stay with the listing owner, from a deleted account, without the photos and files they sent in them. The `wb_listora_account_deletion_listing_strategy` filter can return `trash` for the old behavior. A staff member's WordPress posts, pages and products go to the first administrator. Photos they uploaded that no listing holds any more are deleted, and messages they sent while signed out lose their name, email and phone.
+* Improve  - The days of a listing start when it goes live. One waiting for review no longer loses days.
 * Fix      - Setup wizard: a place you typed but did not pick on the map is asked for again instead of being dropped.
 * Fix      - Setup wizard: the dot of a chosen option is centered. On a phone, the saved draft notice has no empty gap.
 * Fix      - Deleting an account, or erasing personal data, also removes the emails sent to that member, or carrying their address, from the Email Log, and their name, email and address from the credit payment log. A deletion removes their helpful votes too; the totals stay.
@@ -96,6 +97,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
 * Fix      - When the only reviews are from a blocked member, the page no longer says "No reviews yet" under a rating.
 * Fix      - Members can no longer report their own review.
+* Dev      - Filter `wb_listora_rejection_note` adds a sentence under a rejection in the email, the dashboard and the edit form.
 * Dev      - The listing detail API has `can_contact`, and the reviews API has `hidden_total`, for apps.
 * Dev      - Filter `wb_listora_review_max_length` changes the longest review.
 * Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.

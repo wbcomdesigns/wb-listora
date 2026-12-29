@@ -113,7 +113,7 @@ Sales calls, conference talks, partner briefings. Each slide is one idea. Speake
 - Lead forms replace the contact form with analytics, custom fields, and CRM-ready data
 - Verification badges + audit log + moderator team for trust at scale
 
-**Speaker notes:** "Hold-and-Commit" is worth explaining: credits are held when a plan is selected, committed when the listing activates. If activation fails, the hold cancels. No vendor gets charged for a listing that never went live.
+**Speaker notes:** "Hold-and-Commit" is worth explaining: credits are held when a plan is selected, committed when the listing activates. If activation fails, the hold cancels. No vendor gets charged for a plan that was not activated.
 
 **Suggested visual:** `credits-and-plans.png`
 

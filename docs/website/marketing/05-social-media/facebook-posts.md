@@ -30,11 +30,11 @@ What kind of directory are you thinking of building - city guide, niche vertical
 
 ### FB-02 - Why the credits system holds before it commits
 
-When we were building Pro's pricing plans, we kept hitting the same support pattern from other directories: vendor pays, listing fails moderation, refund flow. Now you owe a customer money and you owe yourself the time to issue it.
+When we were building Pro's pricing plans, we kept hitting the same support pattern from other directories: vendor pays, something goes wrong, refund flow. Now you owe a customer money and you owe yourself the time to issue it.
 
 So we built credits to HOLD before they COMMIT.
 
-A vendor submits a paid listing. The plugin checks the balance and holds the cost. The listing only debits credits when the admin (or a scoped moderator) approves it. Reject the listing and the hold releases automatically. No refund. No support ticket. No silent debit.
+A vendor submits a paid listing. The plugin checks the balance, holds the cost, activates the plan, and only then takes the credits. If the activation fails, the hold releases automatically. Reject the listing and the plan stays paid: the vendor corrects it and sends it again without paying twice, and the paid days start when you approve it.
 
 That decision shaped how the whole plan editor works.
 

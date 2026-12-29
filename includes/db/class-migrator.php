@@ -105,6 +105,7 @@ class Migrator {
 			'1.9.1.25' => array( __CLASS__, 'migrate_1_9_1_25' ),
 			'1.9.1.26' => array( __CLASS__, 'migrate_1_9_1_26' ),
 			'1.9.1.27' => array( __CLASS__, 'migrate_1_9_1_27' ),
+			'1.9.1.28' => array( __CLASS__, 'migrate_1_9_1_28' ),
 		);
 	}
 
@@ -776,6 +777,25 @@ class Migrator {
 			update_term_meta( (int) $term_id, '_listora_field_groups', $groups );
 		}
 		wp_cache_delete( 'wb_listora_type_registry', 'wb_listora' );
+	}
+
+	/**
+	 * Migration 1.9.1.28 - a listing waiting for its first review gets its full days when it is approved.
+	 *
+	 * Before 2.3.1 its end date was set on submission. WordPress keeps the GMT post date empty until a
+	 * listing leaves review for the first time, so one that was live before keeps its date.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_28(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade.
+		$ids = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} x ON x.post_id = p.ID AND x.meta_key = '_listora_expiration_date' WHERE p.post_type = 'listora_listing' AND p.post_status = 'pending' AND p.post_date_gmt = '0000-00-00 00:00:00'" );
+		foreach ( $ids as $id ) {
+			\WBListora\Workflow\Status_Manager::start_period_on_publish( (int) $id );
+		}
 	}
 
 	/**

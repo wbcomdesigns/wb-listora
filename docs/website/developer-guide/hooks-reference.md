@@ -64,6 +64,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_claimed` | action | int $listing_id, array $context | `includes/rest/class-claims-controller.php:855` | `wb-listora-pro` |
 | `wb_listora_listing_data_deleted` | action | int $post_id, \WP_Post $post | `includes/core/class-listing-data-eraser.php:137` | `wb-listora-pro` |
 | `wb_listora_listing_expiration_date` | filter | string $expiry_iso, int $post_id, array $context | `includes/rest/class-listings-controller.php:2157` | `wb-listora-pro` |
+| `wb_listora_rejection_note` | filter | string $note, int $post_id | `includes/workflow/class-status-manager.php` | `wb-listora-pro` |
 | `wb_listora_listing_expired` | action | int $post_id | `includes/workflow/class-expiration-cron.php:218` | `wb-listora-pro` |
 | `wb_listora_listing_expiring` | action | int, mixed($days) $days | `includes/admin/class-listing-columns.php:927` | - |
 | `wb_listora_listing_has_owner` | filter | _(none)_ | `includes/query-helpers.php:467` | - |

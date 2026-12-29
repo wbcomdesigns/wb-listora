@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T03:26:07+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:42:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -161,7 +161,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:355
 #: blocks/user-dashboard/render.php:452
 #: includes/class-assets.php:443
-#: includes/workflow/class-status-manager.php:879
+#: includes/workflow/class-status-manager.php:918
 msgid "Published"
 msgstr ""
 
@@ -172,7 +172,7 @@ msgstr ""
 #: blocks/listing-detail/render.php:363
 #: blocks/user-dashboard/render.php:460
 #: includes/admin/class-type-editor.php:389
-#: includes/workflow/class-status-manager.php:877
+#: includes/workflow/class-status-manager.php:916
 msgid "Draft"
 msgstr ""
 
@@ -325,7 +325,7 @@ msgstr ""
 
 #: blocks/listing-detail/render.php:653
 #: includes/admin/class-settings-page.php:575
-#: templates/blocks/user-dashboard/tab-listings.php:522
+#: templates/blocks/user-dashboard/tab-listings.php:526
 msgid "More"
 msgstr ""
 
@@ -369,8 +369,8 @@ msgstr ""
 #: includes/admin/class-settings-page.php:1621
 #: includes/class-assets.php:367
 #: templates/blocks/reviews/report-modal.php:21
-#: templates/blocks/user-dashboard/tab-listings.php:590
-#: templates/blocks/user-dashboard/tab-listings.php:793
+#: templates/blocks/user-dashboard/tab-listings.php:594
+#: templates/blocks/user-dashboard/tab-listings.php:797
 msgid "Close"
 msgstr ""
 
@@ -410,8 +410,8 @@ msgstr ""
 #: templates/blocks/listing-reviews/review-form.php:124
 #: templates/blocks/reviews/reply-form.php:56
 #: templates/blocks/reviews/report-modal.php:43
-#: templates/blocks/user-dashboard/tab-listings.php:689
-#: templates/blocks/user-dashboard/tab-listings.php:819
+#: templates/blocks/user-dashboard/tab-listings.php:693
+#: templates/blocks/user-dashboard/tab-listings.php:823
 #: assets/js/admin/type-editor.js:874
 msgid "Cancel"
 msgstr ""
@@ -627,7 +627,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1550
 #: includes/core/class-listing-type-defaults.php:1665
 #: includes/core/class-listing-type-defaults.php:1801
-#: includes/db/class-migrator.php:377
+#: includes/db/class-migrator.php:378
 #: assets/js/admin/type-editor.js:140
 msgid "Media"
 msgstr ""
@@ -649,7 +649,7 @@ msgid "Log in to see your listings, reviews and saved places."
 msgstr ""
 
 #: blocks/user-dashboard/render.php:456
-#: includes/workflow/class-status-manager.php:878
+#: includes/workflow/class-status-manager.php:917
 msgid "Pending Review"
 msgstr ""
 
@@ -1233,7 +1233,7 @@ msgstr ""
 #: includes/import-export/class-directorist-migrator.php:279
 #: includes/import-export/class-geodirectory-migrator.php:343
 #: includes/import-export/class-hivepress-migrator.php:322
-#: templates/blocks/user-dashboard/tab-listings.php:670
+#: templates/blocks/user-dashboard/tab-listings.php:674
 msgid "Categories"
 msgstr ""
 
@@ -1792,8 +1792,8 @@ msgstr ""
 #: includes/admin/class-leads-page.php:259
 #: includes/admin/class-services-metabox.php:151
 #: includes/class-assets.php:505
-#: templates/blocks/user-dashboard/tab-listings.php:546
-#: templates/blocks/user-dashboard/tab-listings.php:761
+#: templates/blocks/user-dashboard/tab-listings.php:550
+#: templates/blocks/user-dashboard/tab-listings.php:765
 msgid "Delete"
 msgstr ""
 
@@ -2575,7 +2575,7 @@ msgstr ""
 #: includes/import-export/class-csv-importer.php:59
 #: includes/import-export/class-hivepress-migrator.php:268
 #: templates/blocks/listing-submission/step-basic.php:129
-#: templates/blocks/user-dashboard/tab-listings.php:637
+#: templates/blocks/user-dashboard/tab-listings.php:641
 msgid "Description"
 msgstr ""
 
@@ -3742,7 +3742,7 @@ msgstr ""
 
 #. translators: %s: number of leads.
 #: includes/admin/class-leads-page.php:150
-#: includes/workflow/class-notifications.php:1993
+#: includes/workflow/class-notifications.php:1995
 #, php-format
 msgid "%s lead"
 msgid_plural "%s leads"
@@ -3794,7 +3794,7 @@ msgstr ""
 #: includes/admin/class-setup-wizard.php:855
 #: includes/class-assets.php:456
 #: templates/blocks/user-dashboard/overview-recent.php:83
-#: templates/blocks/user-dashboard/tab-listings.php:516
+#: templates/blocks/user-dashboard/tab-listings.php:520
 msgid "View"
 msgstr ""
 
@@ -4500,7 +4500,7 @@ msgstr ""
 
 #: includes/admin/class-pages-settings.php:62
 #: includes/helpers.php:1130
-#: includes/workflow/class-notifications.php:1011
+#: includes/workflow/class-notifications.php:1012
 msgid "Unknown"
 msgstr ""
 
@@ -4917,7 +4917,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1820
 #: includes/schema/class-schema-generator.php:345
 #: templates/blocks/listing-detail/tabs.php:112
-#: templates/blocks/user-dashboard/tab-listings.php:500
+#: templates/blocks/user-dashboard/tab-listings.php:504
 msgid "Services"
 msgstr ""
 
@@ -4941,7 +4941,7 @@ msgstr ""
 #: includes/admin/class-services-metabox.php:144
 #: includes/admin/class-services-metabox.php:204
 #: includes/admin/class-services-metabox.php:282
-#: templates/blocks/user-dashboard/tab-listings.php:621
+#: templates/blocks/user-dashboard/tab-listings.php:625
 msgid "Photo"
 msgstr ""
 
@@ -4965,7 +4965,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1492
 #: includes/core/class-listing-type-defaults.php:1712
 #: includes/import-export/class-directorist-migrator.php:249
-#: templates/blocks/user-dashboard/tab-listings.php:641
+#: templates/blocks/user-dashboard/tab-listings.php:645
 msgid "Price"
 msgstr ""
 
@@ -5053,7 +5053,7 @@ msgid "Remove"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:420
-#: templates/blocks/user-dashboard/tab-listings.php:647
+#: templates/blocks/user-dashboard/tab-listings.php:651
 msgid "Fixed"
 msgstr ""
 
@@ -5062,7 +5062,7 @@ msgid "Starting from"
 msgstr ""
 
 #: includes/admin/class-services-metabox.php:422
-#: templates/blocks/user-dashboard/tab-listings.php:649
+#: templates/blocks/user-dashboard/tab-listings.php:653
 msgid "Hourly"
 msgstr ""
 
@@ -5071,7 +5071,7 @@ msgstr ""
 #: includes/class-template-helpers.php:2099
 #: includes/class-template-helpers.php:3686
 #: includes/integrations/class-product-pages.php:177
-#: templates/blocks/user-dashboard/tab-listings.php:650
+#: templates/blocks/user-dashboard/tab-listings.php:654
 msgid "Free"
 msgstr ""
 
@@ -5982,8 +5982,8 @@ msgstr ""
 #: includes/admin/class-type-editor.php:396
 #: includes/class-assets.php:314
 #: templates/blocks/user-dashboard/overview-recent.php:78
-#: templates/blocks/user-dashboard/tab-listings.php:505
-#: templates/blocks/user-dashboard/tab-listings.php:756
+#: templates/blocks/user-dashboard/tab-listings.php:509
+#: templates/blocks/user-dashboard/tab-listings.php:760
 msgid "Edit"
 msgstr ""
 
@@ -6152,8 +6152,8 @@ msgid "Configure Settings"
 msgstr ""
 
 #: includes/admin/class-setup-wizard.php:1129
-#: templates/blocks/listing-submission/submission.php:125
-#: templates/blocks/listing-submission/submission.php:136
+#: templates/blocks/listing-submission/submission.php:130
+#: templates/blocks/listing-submission/submission.php:141
 #: templates/emails/claim-approved.php:48
 msgid "Go to Dashboard"
 msgstr ""
@@ -6949,12 +6949,12 @@ msgid "Photos & Media"
 msgstr ""
 
 #: includes/class-assets.php:320
-#: templates/blocks/user-dashboard/tab-listings.php:805
+#: templates/blocks/user-dashboard/tab-listings.php:809
 msgid "Plan"
 msgstr ""
 
 #: includes/class-assets.php:321
-#: templates/blocks/user-dashboard/tab-listings.php:807
+#: templates/blocks/user-dashboard/tab-listings.php:811
 msgid "Cost"
 msgstr ""
 
@@ -7405,7 +7405,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-assets.php:479
-#: templates/blocks/user-dashboard/tab-listings.php:461
+#: templates/blocks/user-dashboard/tab-listings.php:465
 msgid "Buy credits"
 msgstr ""
 
@@ -7477,7 +7477,7 @@ msgid "Deactivate listing?"
 msgstr ""
 
 #: includes/class-assets.php:502
-#: templates/blocks/user-dashboard/tab-listings.php:540
+#: templates/blocks/user-dashboard/tab-listings.php:544
 msgid "Deactivate"
 msgstr ""
 
@@ -7518,7 +7518,7 @@ msgid "Reactivate listing?"
 msgstr ""
 
 #: includes/class-assets.php:514
-#: templates/blocks/user-dashboard/tab-listings.php:534
+#: templates/blocks/user-dashboard/tab-listings.php:538
 msgid "Reactivate"
 msgstr ""
 
@@ -8376,7 +8376,7 @@ msgstr ""
 
 #. translators: 1: start of the range (a number or a day), 2: end of the range.
 #: includes/class-template-helpers.php:1642
-#: includes/workflow/class-notifications.php:1127
+#: includes/workflow/class-notifications.php:1128
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
@@ -9231,7 +9231,7 @@ msgid "Renew a listing. Can spend credits."
 msgstr ""
 
 #: includes/core/class-abilities.php:193
-#: templates/blocks/user-dashboard/tab-listings.php:800
+#: templates/blocks/user-dashboard/tab-listings.php:804
 msgid "Renew listing"
 msgstr ""
 
@@ -11044,8 +11044,8 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1555
 #: includes/core/class-listing-type-defaults.php:1670
 #: includes/core/class-listing-type-defaults.php:1806
-#: includes/db/class-migrator.php:336
-#: includes/db/class-migrator.php:383
+#: includes/db/class-migrator.php:337
+#: includes/db/class-migrator.php:384
 #: includes/import-export/class-directorist-migrator.php:269
 msgid "Video URL"
 msgstr ""
@@ -11277,7 +11277,7 @@ msgid "Shown with the price, for example \"$1,200 per month\"."
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:91
-#: includes/workflow/class-notifications.php:1493
+#: includes/workflow/class-notifications.php:1495
 msgid "Business"
 msgstr ""
 
@@ -11351,7 +11351,7 @@ msgstr ""
 #: includes/core/class-listing-type-defaults.php:1554
 #: includes/core/class-listing-type-defaults.php:1669
 #: includes/core/class-listing-type-defaults.php:1805
-#: includes/db/class-migrator.php:382
+#: includes/db/class-migrator.php:383
 msgid "Photo Gallery"
 msgstr ""
 
@@ -11852,7 +11852,7 @@ msgid "Salary Min"
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:1041
-#: includes/db/class-migrator.php:674
+#: includes/db/class-migrator.php:675
 msgid "Salary"
 msgstr ""
 
@@ -12095,7 +12095,7 @@ msgid "All Levels"
 msgstr ""
 
 #: includes/core/class-listing-type-defaults.php:1482
-#: templates/blocks/user-dashboard/tab-listings.php:809
+#: templates/blocks/user-dashboard/tab-listings.php:813
 msgid "Duration"
 msgstr ""
 
@@ -12608,12 +12608,12 @@ msgstr ""
 #: includes/core/class-post-types.php:137
 #: templates/blocks/user-dashboard/tab-claims.php:118
 #: templates/blocks/user-dashboard/tab-listings.php:61
-#: templates/emails/listing-rejected.php:63
+#: templates/emails/listing-rejected.php:69
 msgid "Edit Listing"
 msgstr ""
 
 #: includes/core/class-post-types.php:138
-#: templates/blocks/listing-submission/submission.php:128
+#: templates/blocks/listing-submission/submission.php:133
 #: templates/blocks/user-dashboard/tab-claims.php:122
 #: templates/emails/listing-submitted.php:72
 msgid "View Listing"
@@ -16248,9 +16248,9 @@ msgid "Add Photos"
 msgstr ""
 
 #: includes/workflow/class-email-log.php:263
-#: includes/workflow/class-notifications.php:1407
-#: includes/workflow/class-notifications.php:1412
-#: includes/workflow/class-notifications.php:1627
+#: includes/workflow/class-notifications.php:1408
+#: includes/workflow/class-notifications.php:1413
+#: includes/workflow/class-notifications.php:1629
 msgid "wp_mail() returned false."
 msgstr ""
 
@@ -16337,7 +16337,7 @@ msgid "Please wait a moment before requesting another email."
 msgstr ""
 
 #: includes/workflow/class-email-verification.php:487
-#: templates/blocks/user-dashboard/tab-listings.php:351
+#: templates/blocks/user-dashboard/tab-listings.php:355
 msgid "Resend verification email"
 msgstr ""
 
@@ -16377,106 +16377,106 @@ msgstr ""
 msgid "No reason provided."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:669
+#: includes/workflow/class-notifications.php:670
 msgid "The listing owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:795
+#: includes/workflow/class-notifications.php:796
 msgid "No additional details provided."
 msgstr ""
 
 #. translators: date format for the first day of the week, e.g. Nov 24.
-#: includes/workflow/class-notifications.php:1129
+#: includes/workflow/class-notifications.php:1130
 msgid "M j"
 msgstr ""
 
 #. translators: date format for the last day of the week, e.g. Nov 30, 2026.
-#: includes/workflow/class-notifications.php:1131
+#: includes/workflow/class-notifications.php:1132
 msgid "M j, Y"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1377
+#: includes/workflow/class-notifications.php:1378
 msgid "Invalid recipient email."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1392
+#: includes/workflow/class-notifications.php:1393
 msgid "This email has no sample to send."
 msgstr ""
 
 #. translators: %s: event key
-#: includes/workflow/class-notifications.php:1423
+#: includes/workflow/class-notifications.php:1424
 #, php-format
 msgid "Unknown notification event: %s"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1449
+#: includes/workflow/class-notifications.php:1450
 msgid "Send was attempted but no log entry was recorded."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1467
+#: includes/workflow/class-notifications.php:1468
 msgid "[Test] Sample Listing"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1469
-#: includes/workflow/class-notifications.php:1473
+#: includes/workflow/class-notifications.php:1470
+#: includes/workflow/class-notifications.php:1474
 msgid "Sample User"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1470
+#: includes/workflow/class-notifications.php:1471
 msgid "Sample Reviewer"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1471
+#: includes/workflow/class-notifications.php:1472
 msgid "Sample Claimant"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1482
+#: includes/workflow/class-notifications.php:1483
 msgid "This is a test rejection reason."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1483
+#: includes/workflow/class-notifications.php:1485
 msgid "This is a test admin note."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1485
+#: includes/workflow/class-notifications.php:1487
 msgid "Sample Review Title"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1486
+#: includes/workflow/class-notifications.php:1488
 msgid "This is the body of a sample review used to verify formatting."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1487
-#: includes/workflow/class-notifications.php:1488
+#: includes/workflow/class-notifications.php:1489
+#: includes/workflow/class-notifications.php:1490
 msgid "Thanks for your review. This is a sample owner reply."
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1489
+#: includes/workflow/class-notifications.php:1491
 msgid "Sample Owner"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1495
-#: includes/workflow/class-notifications.php:1505
+#: includes/workflow/class-notifications.php:1497
+#: includes/workflow/class-notifications.php:1507
 msgid "Sample Visitor"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1498
-#: includes/workflow/class-notifications.php:1506
+#: includes/workflow/class-notifications.php:1500
+#: includes/workflow/class-notifications.php:1508
 msgid "Hi, is this available next Saturday for a group of six?"
 msgstr ""
 
-#: includes/workflow/class-notifications.php:1500
+#: includes/workflow/class-notifications.php:1502
 msgid "Nov 24 to Nov 30, 2026"
 msgstr ""
 
 #. translators: 1: listing title, 2: site name.
-#: includes/workflow/class-notifications.php:1777
+#: includes/workflow/class-notifications.php:1779
 #, php-format
 msgid "%1$s via %2$s"
 msgstr ""
 
 #. translators: %s: number of views.
-#: includes/workflow/class-notifications.php:1989
+#: includes/workflow/class-notifications.php:1991
 #: templates/blocks/user-dashboard/tab-listings.php:316
 #, php-format
 msgid "%s view"
@@ -16485,98 +16485,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of new reviews.
-#: includes/workflow/class-notifications.php:1997
+#: includes/workflow/class-notifications.php:1999
 #, php-format
 msgid "%s new review"
 msgid_plural "%s new reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/workflow/class-notifications.php:1999
+#: includes/workflow/class-notifications.php:2001
 #: templates/blocks/user-dashboard/overview-recent.php:21
 msgid "Your listings"
 msgstr ""
 
 #. translators: %s: listing title or "Your listings".
-#: includes/workflow/class-notifications.php:2002
+#: includes/workflow/class-notifications.php:2004
 #, php-format
 msgid "%s this week"
 msgstr ""
 
 #. translators: 1: listing title or "Your listings", 2: e.g. "42 views, 3 leads".
-#: includes/workflow/class-notifications.php:2005
+#: includes/workflow/class-notifications.php:2007
 #, php-format
 msgid "%1$s this week: %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2021
+#: includes/workflow/class-notifications.php:2023
 #, php-format
 msgid "Re: your message to %s"
 msgstr ""
 
 #. translators: 1: sender name, 2: listing title
-#: includes/workflow/class-notifications.php:2024
+#: includes/workflow/class-notifications.php:2026
 #, php-format
 msgid "New message from %1$s about %2$s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2030
+#: includes/workflow/class-notifications.php:2032
 #, php-format
 msgid "New listing published: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2032
+#: includes/workflow/class-notifications.php:2034
 #, php-format
 msgid "New listing submitted: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2035
+#: includes/workflow/class-notifications.php:2037
 #, php-format
 msgid "Your listing has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2037
+#: includes/workflow/class-notifications.php:2039
 #, php-format
 msgid "Your listing is live: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2039
+#: includes/workflow/class-notifications.php:2041
 #, php-format
 msgid "Your listing needs changes: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2041
+#: includes/workflow/class-notifications.php:2043
 #, php-format
 msgid "Your listing has expired: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2044
+#: includes/workflow/class-notifications.php:2046
 #, php-format
 msgid "Your listing expires tomorrow: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2052
+#: includes/workflow/class-notifications.php:2054
 #, php-format
 msgid "Your listing has been renewed: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2054
+#: includes/workflow/class-notifications.php:2056
 #, php-format
 msgid "New listing needs review: %s"
 msgstr ""
 
 #. translators: 1: listing title, 2: number of reports on it
-#: includes/workflow/class-notifications.php:2061
+#: includes/workflow/class-notifications.php:2063
 #, php-format
 msgid "Listing reported %2$d time: %1$s"
 msgid_plural "Listing reported %2$d times: %1$s"
@@ -16584,73 +16584,73 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2066
+#: includes/workflow/class-notifications.php:2068
 #, php-format
 msgid "Listing reported: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2068
+#: includes/workflow/class-notifications.php:2070
 #, php-format
 msgid "New review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2070
+#: includes/workflow/class-notifications.php:2072
 #, php-format
 msgid "A review waits for your approval: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2072
+#: includes/workflow/class-notifications.php:2074
 #, php-format
 msgid "Owner replied to your review on %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2080
+#: includes/workflow/class-notifications.php:2082
 #, php-format
 msgid "New claim request for: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2082
+#: includes/workflow/class-notifications.php:2084
 #, php-format
 msgid "Your claim has been approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2084
+#: includes/workflow/class-notifications.php:2086
 #, php-format
 msgid "Your claim was not approved: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2086
+#: includes/workflow/class-notifications.php:2088
 #, php-format
 msgid "Finish your listing: %s"
 msgstr ""
 
 #. translators: %s: listing title
-#: includes/workflow/class-notifications.php:2088
+#: includes/workflow/class-notifications.php:2090
 #, php-format
 msgid "You have reviews waiting for a reply on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2090
+#: includes/workflow/class-notifications.php:2092
 #, php-format
 msgid "Verify your email to publish your listing on %s"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/workflow/class-notifications.php:2095
+#: includes/workflow/class-notifications.php:2097
 #, php-format
 msgid "Notification from %s"
 msgstr ""
 
 #. translators: %s: display name of the person the email is sent to.
-#: includes/workflow/class-notifications.php:2161
+#: includes/workflow/class-notifications.php:2163
 #: templates/emails/claim-approved.php:31
 #: templates/emails/claim-rejected.php:30
 #: templates/emails/draft-reminder.php:30
@@ -16658,7 +16658,7 @@ msgstr ""
 #: templates/emails/listing-approved.php:37
 #: templates/emails/listing-expired.php:30
 #: templates/emails/listing-expiring-soon.php:45
-#: templates/emails/listing-rejected.php:31
+#: templates/emails/listing-rejected.php:32
 #: templates/emails/listing-renewed.php:31
 #: templates/emails/listing-verify-email.php:40
 #: templates/emails/review-helpful.php:32
@@ -16670,7 +16670,7 @@ msgid "Hi %s,"
 msgstr ""
 
 #. translators: 1: site name, 2: site URL
-#: includes/workflow/class-notifications.php:2238
+#: includes/workflow/class-notifications.php:2240
 #, php-format
 msgid "This email was sent by %1$s."
 msgstr ""
@@ -17528,24 +17528,24 @@ msgstr ""
 msgid "This listing needs changes:"
 msgstr ""
 
-#: templates/blocks/listing-submission/submission.php:121
-#: templates/blocks/listing-submission/submission.php:132
+#: templates/blocks/listing-submission/submission.php:126
+#: templates/blocks/listing-submission/submission.php:137
 msgid "Listing Submitted!"
 msgstr ""
 
-#: templates/blocks/listing-submission/submission.php:121
+#: templates/blocks/listing-submission/submission.php:126
 msgid "Listing Updated!"
 msgstr ""
 
-#: templates/blocks/listing-submission/submission.php:122
+#: templates/blocks/listing-submission/submission.php:127
 msgid "Your listing has been updated successfully."
 msgstr ""
 
-#: templates/blocks/listing-submission/submission.php:133
+#: templates/blocks/listing-submission/submission.php:138
 msgid "Your listing has been submitted and is pending review. We'll notify you once it's approved."
 msgstr ""
 
-#: templates/blocks/listing-submission/submission.php:139
+#: templates/blocks/listing-submission/submission.php:144
 msgid "Add Another Listing"
 msgstr ""
 
@@ -17952,167 +17952,167 @@ msgid_plural "Expires in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:346
+#: templates/blocks/user-dashboard/tab-listings.php:350
 msgid "Click the link in your email to publish this listing."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:406
+#: templates/blocks/user-dashboard/tab-listings.php:410
 msgid "Paused - credits needed to activate"
 msgstr ""
 
 #. translators: 1: plan name, 2: plan cost in credits
-#: templates/blocks/user-dashboard/tab-listings.php:414
+#: templates/blocks/user-dashboard/tab-listings.php:418
 #, php-format
 msgid "Plan: %1$s - costs %2$s credit to activate."
 msgid_plural "Plan: %1$s - costs %2$s credits to activate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:423
+#: templates/blocks/user-dashboard/tab-listings.php:427
 msgid "Your balance:"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:428
+#: templates/blocks/user-dashboard/tab-listings.php:432
 msgid "Short by:"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:435
+#: templates/blocks/user-dashboard/tab-listings.php:439
 msgid "The plan this listing was created with is no longer available, so it cannot activate on its own. Please contact the site owner - buying credits will not resolve this."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:439
+#: templates/blocks/user-dashboard/tab-listings.php:443
 msgid "You already have enough credits for this plan. Activate it now - no further payment is needed."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:446
+#: templates/blocks/user-dashboard/tab-listings.php:450
 msgid "Activate now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:450
+#: templates/blocks/user-dashboard/tab-listings.php:454
 msgid "Top up credits and this listing activates automatically - no further action needed. There is no separate payment for plans; credits are the only currency."
 msgstr ""
 
 #. translators: %s: credits needed
-#: templates/blocks/user-dashboard/tab-listings.php:460
+#: templates/blocks/user-dashboard/tab-listings.php:464
 #, php-format
 msgid "Buy %s credit to resume"
 msgid_plural "Buy %s credits to resume"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:468
+#: templates/blocks/user-dashboard/tab-listings.php:472
 msgid "Why was this paused?"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:484
+#: templates/blocks/user-dashboard/tab-listings.php:488
 msgid "Renew Now"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:527
+#: templates/blocks/user-dashboard/tab-listings.php:531
 msgid "Renew"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:564
+#: templates/blocks/user-dashboard/tab-listings.php:568
 msgid "Nothing matches this filter"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:565
+#: templates/blocks/user-dashboard/tab-listings.php:569
 msgid "None of your listings are in this state right now. Choose another filter to see the rest."
 msgstr ""
 
 #. translators: %s: listing title
-#: templates/blocks/user-dashboard/tab-listings.php:598
+#: templates/blocks/user-dashboard/tab-listings.php:602
 #, php-format
 msgid "Services for \"%s\""
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:607
+#: templates/blocks/user-dashboard/tab-listings.php:611
 msgid "Add Service"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:624
+#: templates/blocks/user-dashboard/tab-listings.php:628
 msgid "Choose photo"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:629
+#: templates/blocks/user-dashboard/tab-listings.php:633
 msgid "Remove photo"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:633
+#: templates/blocks/user-dashboard/tab-listings.php:637
 msgid "Service Name"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:634
+#: templates/blocks/user-dashboard/tab-listings.php:638
 msgid "e.g., Teeth Cleaning"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:638
+#: templates/blocks/user-dashboard/tab-listings.php:642
 msgid "Describe this service..."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:645
+#: templates/blocks/user-dashboard/tab-listings.php:649
 msgid "Price Type"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:648
+#: templates/blocks/user-dashboard/tab-listings.php:652
 msgid "Starting From"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:651
+#: templates/blocks/user-dashboard/tab-listings.php:655
 msgid "Contact for Price"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:655
+#: templates/blocks/user-dashboard/tab-listings.php:659
 msgid "Duration (minutes)"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:672
+#: templates/blocks/user-dashboard/tab-listings.php:676
 msgid "No service categories yet."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:686
+#: templates/blocks/user-dashboard/tab-listings.php:690
 msgid "Save Service"
 msgstr ""
 
 #. translators: 1: hours, 2: minutes
-#: templates/blocks/user-dashboard/tab-listings.php:742
+#: templates/blocks/user-dashboard/tab-listings.php:746
 #, php-format
 msgid "%1$dh %2$dm"
 msgstr ""
 
 #. translators: %d: hours
-#: templates/blocks/user-dashboard/tab-listings.php:745
+#: templates/blocks/user-dashboard/tab-listings.php:749
 #, php-format
 msgid "%dh"
 msgstr ""
 
 #. translators: %d: minutes
-#: templates/blocks/user-dashboard/tab-listings.php:748
+#: templates/blocks/user-dashboard/tab-listings.php:752
 #, php-format
 msgid "%dm"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:773
+#: templates/blocks/user-dashboard/tab-listings.php:777
 msgid "No services yet"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:774
+#: templates/blocks/user-dashboard/tab-listings.php:778
 msgid "Click \"Add Service\" to add the first one."
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:812
+#: templates/blocks/user-dashboard/tab-listings.php:816
 msgid "Your balance"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:822
+#: templates/blocks/user-dashboard/tab-listings.php:826
 msgid "Buy more credits"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:825
+#: templates/blocks/user-dashboard/tab-listings.php:829
 msgid "Confirm renewal"
 msgstr ""
 
-#: templates/blocks/user-dashboard/tab-listings.php:844
+#: templates/blocks/user-dashboard/tab-listings.php:848
 msgid "Listings pagination"
 msgstr ""
 
@@ -18519,21 +18519,21 @@ msgstr ""
 msgid "Review Listing"
 msgstr ""
 
-#: templates/emails/listing-rejected.php:21
+#: templates/emails/listing-rejected.php:22
 msgid "Your listing needs changes"
 msgstr ""
 
 #. translators: %s: listing title
-#: templates/emails/listing-rejected.php:40
+#: templates/emails/listing-rejected.php:41
 #, php-format
 msgid "Your listing \"%s\" needs a few changes before it can be published."
 msgstr ""
 
-#: templates/emails/listing-rejected.php:49
+#: templates/emails/listing-rejected.php:50
 msgid "Feedback from our team"
 msgstr ""
 
-#: templates/emails/listing-rejected.php:58
+#: templates/emails/listing-rejected.php:64
 msgid "Please update your listing and resubmit for review."
 msgstr ""
 

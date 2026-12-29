@@ -222,7 +222,7 @@ Ten specific "I want to X" flows, each scoped to a real persona doing a real tas
 3. Connect your gateway via the SDK consumer config (Pro setup wizard step 3, or Settings → Credits).
 4. Update your submission wizard's Plan step to show your plans + cost in credits.
 5. Run a test submission yourself with a Stripe test card or PayPal sandbox account. Confirm credits land in your test user's balance.
-6. Switch the gateway from test → live. Vendors now top up + pay per listing via the Hold-and-Commit pattern - credits hold on submission, commit when the listing is approved.
+6. Switch the gateway from test → live. Vendors now top up + pay per listing via the Hold-and-Commit pattern - the credits are taken on submission, and the paid days start when the listing goes live.
 
 **Expected result:** Vendors can buy credits, pick a plan, and your directory earns revenue without you building any payment plumbing.
 

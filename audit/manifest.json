@@ -4815,6 +4815,24 @@
       ]
     },
     {
+      "name": "wb_listora_rejection_note",
+      "type": "filter",
+      "args_count": 2,
+      "args_signature": [
+        "string $note",
+        "int $post_id"
+      ],
+      "where": "includes/workflow/class-status-manager.php (Status_Manager::rejection_note)",
+      "purpose": "Sentence under a rejection in the email, the dashboard and the edit form. Pro says that the paid plan stays on the listing.",
+      "consumed_by": [
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/features/class-pricing-plans.php (Pricing_Plans::rejection_note)",
+          "kind": "add_filter"
+        }
+      ]
+    },
+    {
       "name": "wb_listora_listing_expiration_date",
       "type": "filter",
       "args_count": 3,

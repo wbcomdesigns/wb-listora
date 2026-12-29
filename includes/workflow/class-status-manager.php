@@ -429,10 +429,49 @@ class Status_Manager {
 		if ( ! $post_id || 'listora_listing' !== get_post_type( $post_id ) ) {
 			return;
 		}
-		if ( get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
+		// A listing waiting for review gets its days when it is published.
+		if ( 'publish' !== get_post_status( $post_id ) || get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
 			return;
 		}
 		self::set_expiration( $post_id );
+	}
+
+	/**
+	 * Start the period of a plan bought for a listing that is not live when it goes live, not today.
+	 *
+	 * An end date left from an earlier period would otherwise be kept on publish.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function start_period_on_publish( int $post_id ): void {
+		if ( 'publish' === get_post_status( $post_id ) ) {
+			return;
+		}
+		delete_post_meta( $post_id, '_listora_expiration_date' );
+		self::clear_expiry_reminders( $post_id );
+	}
+
+	/**
+	 * What else to tell the owner of a rejected listing, or ''.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return string
+	 */
+	public static function rejection_note( int $post_id ): string {
+		/**
+		 * Filter the sentence under a rejection, in the email, the dashboard and the edit form.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param string $note    Plain text; '' shows nothing.
+		 * @param int    $post_id Listing ID.
+		 */
+		return 'listora_rejected' === get_post_status( $post_id ) ? (string) apply_filters( 'wb_listora_rejection_note', '', $post_id ) : '';
 	}
 
 	/**
@@ -455,7 +494,7 @@ class Status_Manager {
 		if ( 'publish' !== get_post_status( $post_id ) && ! get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
 			return;
 		}
-		// A plan's period runs from the day it was bought: editing a date must not start it again.
+		// A plan's period runs from the day the listing went live: editing a date must not start it again.
 		$plan_id = (int) get_post_meta( $post_id, '_listora_plan_id', true );
 		if ( $plan_id > 0 && ( (int) get_post_meta( $plan_id, '_listora_plan_duration_days', true ) > 0 || (int) get_post_meta( $post_id, '_listora_plan_trial_days', true ) > 0 ) ) {
 			return;

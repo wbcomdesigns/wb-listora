@@ -45,6 +45,11 @@ defined( 'ABSPATH' ) || exit;
 	</p>
 	<?php endif; ?>
 
+	<?php $listora_reject_note = $is_edit_mode && $edit_listing_data instanceof \WP_Post ? \WBListora\Workflow\Status_Manager::rejection_note( (int) $edit_listing_data->ID ) : ''; ?>
+	<?php if ( '' !== $listora_reject_note ) : ?>
+	<p class="listora-submission__reason" role="note"><?php echo esc_html( $listora_reject_note ); ?></p>
+	<?php endif; ?>
+
 	<?php wb_listora_get_template( 'blocks/listing-submission/stepper.php', $view_data ); ?>
 
 	<?php

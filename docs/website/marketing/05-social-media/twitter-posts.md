@@ -208,9 +208,9 @@ WB Listora ships 6 layers, all on by default in Free:
 ---
 
 ### F-08 - Hold-and-Commit credits
-Vendors submit a paid plan, credits are HELD. When admin approves the listing, credits COMMIT.
+A vendor submits a listing on a paid plan. The credits are held, the plan is activated, then the credits COMMIT. If anything fails, they go back.
 
-If the listing is rejected, credits go back. No silent debits.
+Listing rejected? The plan stays paid. The vendor fixes the listing and sends it again without paying twice, and the paid days start when you approve it.
 
 That is Hold-and-Commit. Pro only.
 
@@ -404,26 +404,26 @@ wbcomdesigns.com
 ### Thread T-2 - How Hold-and-Commit works (4 tweets)
 
 **1/4**
-Most directory plugins charge vendors at submission, then discover the listing fails moderation. Now you owe a refund.
+A vendor pays, then the listing needs changes. On many directories the vendor now loses paid days, or wants a refund.
 
-WB Listora Pro fixes this with Hold-and-Commit credits. Here is how it works.
+WB Listora Pro handles this with Hold-and-Commit credits. Here is how it works.
 
 **2/4**
 Vendor picks a paid plan and submits.
 
-Pro checks credit balance, HOLDS the cost (does not deduct), and marks the listing as Awaiting Credits or Pending.
+Pro checks the credit balance, HOLDS the cost, activates the plan, then COMMITS the credits. If the activation fails, the hold is released.
 
 If the balance is short, the listing pauses and the vendor sees exactly how many credits they need to top up.
 
 **3/4**
-Admin reviews and approves.
+A paid listing goes live at once. One the admin rejected before waits for approval.
 
-That is when credits COMMIT (debit) and the listing goes live with the right featured entitlement.
+Admin rejects? The plan stays paid. The vendor corrects the listing and sends it again without paying twice.
 
-Admin rejects? Hold releases. Vendor's balance is untouched.
+The paid days, and the Featured days, start when the listing goes live.
 
 **4/4**
-No silent debits. No refunds. No support tickets asking "where did my credits go".
+No double charge. No lost days. No support tickets asking "where did my credits go".
 
 That is one of 32 Pro feature modules in WB Listora Pro.
 

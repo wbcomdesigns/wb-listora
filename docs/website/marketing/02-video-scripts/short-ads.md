@@ -292,14 +292,14 @@ Three lengths, thirteen scripts total. Each is written with a first-frame hook t
 **Visual sequence:**
 - 0:00-0:06: Admin defines 3 pricing plans with credit costs - Basic (free), Featured (10 credits/month), Premium (25 credits/month).
 - 0:07-0:18: Vendor buy-credits flow - selects 50-credit pack, Stripe checkout, payment completes.
-- 0:19-0:30: Vendor activates a plan - "Hold-and-Commit" text overlay explains credits reserved on activation, deducted on publish.
+- 0:19-0:30: Vendor activates a plan - "Hold-and-Commit" text overlay explains credits reserved on activation, deducted once the plan is active.
 - 0:31-0:42: Coupons admin - discount code created. Vendor applies at checkout.
 - 0:43-0:52: Transactions admin - multiple rows: vendor name, plan, amount, timestamp, status.
 - 0:53-0:57: Analytics - revenue over time chart.
 - 0:58-1:00: Logo + wbcomdesigns.com
 
 **Voiceover:**
-> Here is exactly how WB Listora Pro generates revenue. You define pricing plans - free Basic, paid Featured, premium Premium - each with a credit cost and a duration. Vendors buy credit packs through any of 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships - all bridged out of the box. Hold-and-Commit activation reserves credits when a vendor selects a plan and only deducts them when the listing publishes - so a payment interruption never leaves a listing in a broken half-published state. Add coupons with percentage or fixed discounts. Track every transaction in the Audit Log with vendor, plan, amount, and timestamp. The analytics dashboard shows revenue by time period so you can see which plans convert. This is the full monetization layer - no separate billing plugin required.
+> Here is exactly how WB Listora Pro generates revenue. You define pricing plans - free Basic, paid Featured, premium Premium - each with a credit cost and a duration. Vendors buy credit packs through any of 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships - all bridged out of the box. Hold-and-Commit activation reserves credits when a vendor selects a plan and only deducts them once the plan is active - so a payment interruption never leaves a listing in a broken half-published state. Add coupons with percentage or fixed discounts. Track every transaction in the Audit Log with vendor, plan, amount, and timestamp. The analytics dashboard shows revenue by time period so you can see which plans convert. This is the full monetization layer - no separate billing plugin required.
 
 **End CTA on screen:** "Pro at wbcomdesigns.com"
 

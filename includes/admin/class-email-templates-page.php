@@ -350,7 +350,7 @@ class Email_Templates_Page {
 				'to'           => __( 'Listing owner', 'wb-listora' ),
 				'label'        => __( 'Listing rejected', 'wb-listora' ),
 				'desc'         => __( 'Sent to listing owner with admin feedback.', 'wb-listora' ),
-				'placeholders' => array( 'listing_title', 'author_name', 'edit_url', 'rejection_reason', 'admin_notes' ),
+				'placeholders' => array( 'listing_title', 'author_name', 'edit_url', 'rejection_reason', 'rejection_note', 'admin_notes' ),
 			),
 			'listing_expired'       => array(
 				'group'        => __( 'Listings', 'wb-listora' ),

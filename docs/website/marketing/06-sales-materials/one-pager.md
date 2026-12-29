@@ -33,7 +33,7 @@ WB Listora is a Free + Pro pair built on a single codebase. Free gives you a com
 ## 5 Key Features
 
 **1. Credit-and-Plan monetization with Hold-and-Commit**
-Define credit packs and pricing plans (Basic / Featured / Premium). When a vendor submits a listing, credits are held and only committed after the listing activates - no partial charges, no manual refunds. Seven payment integrations all feed the same credit ledger, so vendors can top up via WooCommerce checkout, a MemberPress membership, or a Stripe webhook and get the same result.
+Define credit packs and pricing plans (Basic / Featured / Premium). When a vendor submits a listing, credits are held and only committed after the plan activates - no partial charges. Seven payment integrations all feed the same credit ledger, so vendors can top up via WooCommerce checkout, a MemberPress membership, or a Stripe webhook and get the same result.
 
 **2. 259 hooks + 58 Free REST routes + 73 Pro REST routes**
 Every write operation fires a before- and after-hook. Every REST response is filterable. Developers can extend behavior, build headless frontends (Next.js, Astro), or connect mobile apps without touching core files.

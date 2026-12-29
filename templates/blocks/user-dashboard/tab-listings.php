@@ -340,6 +340,10 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 					?>
 				</div>
 				<?php endif; ?>
+				<?php $listora_reject_note = \WBListora\Workflow\Status_Manager::rejection_note( (int) $listing->ID ); ?>
+				<?php if ( '' !== $listora_reject_note ) : ?>
+				<div class="listora-dashboard__listing-reason"><?php echo esc_html( $listora_reject_note ); ?></div>
+				<?php endif; ?>
 				<?php if ( 'pending_verification' === $listing->post_status ) : ?>
 				<div class="listora-dashboard__verify-note" data-listing-id="<?php echo (int) $listing->ID; ?>">
 					<p class="listora-dashboard__verify-message">

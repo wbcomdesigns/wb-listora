@@ -94,7 +94,7 @@ Free gives you a working directory. Pro gives you the financial plumbing to char
 
 ### Credit-based pricing plans - Pro adds this
 
-Define credit packs (e.g. 10 credits for $40, 50 credits for $150) and pricing plans (Basic: 5 credits/month, Featured: 15 credits/month). Vendors buy credits and activate plans. Hold-and-Commit activation means no vendor gets charged for a listing that never went live - credits are held at selection and only committed on activation success.
+Define credit packs (e.g. 10 credits for $40, 50 credits for $150) and pricing plans (Basic: 5 credits/month, Featured: 15 credits/month). Vendors buy credits and activate plans. Hold-and-Commit activation means no vendor gets charged when an activation fails - credits are held at selection and only committed on activation success.
 
 ### Seven payment paths - Pro adds this
 

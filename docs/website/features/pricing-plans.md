@@ -14,7 +14,7 @@ Each plan is a **`listora_plan`** post, so you manage plans in the WordPress adm
 
 - **Title** - what members see when they choose. An optional **Description** is sent to apps and sites that read your plans; plan cards do not show it.
 - **Plan Cost (credits)** - the credits taken when the plan is activated for a listing.
-- **Listing duration** - how many days the listing stays live before it expires.
+- **Listing duration** - how many days the listing stays live before it expires. The days start when the listing goes live, not when it is paid.
 - **Listing types and categories** - which parts of the directory the plan is offered for.
 - **Featured placement** - whether the listing is marked Featured while it is on the plan.
 - **Limits** - how many photos, how long a description and which fields a listing on the plan shows.
@@ -31,6 +31,8 @@ A few rules apply to every charge:
 
 - **A draft is never charged.** Saving a draft takes no credits. The plan is charged once, when the listing is submitted.
 - **A listing that has already paid for its plan is not charged again.**
+- **A rejected listing keeps its paid plan.** The credits are not given back on their own. The member corrects the listing and sends it again without paying, and the rejection email, the dashboard and the edit form say so. The paid days, and the Featured days of the plan, start when you approve the listing.
+- **You will never accept the listing?** Give the credits back by hand: open the member under **Users**, enter the amount under **Add credits**, and save.
 - **Featured upgrade and plans:** a listing type that sells plans does not offer the standalone Featured upgrade. The `wb_listora_pro_keep_featured_upgrade_with_plans` filter keeps both.
 - **The listing's author pays.** If an administrator verifies or submits a listing for a member, the plan is charged to that member, not to the administrator.
 - **A coupon applied on the plan step is taken off the price charged.** See [Coupons](coupons.md).

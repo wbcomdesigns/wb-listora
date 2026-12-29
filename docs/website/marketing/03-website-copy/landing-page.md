@@ -90,7 +90,7 @@ Listing grid, card, search, map, detail, reviews, submission, categories, featur
 ### Feature Card 1: Credits and Pricing Plans
 **Heading:** Charge vendors on your terms.
 
-Define credit packs and pricing plans. Vendors buy credits and activate plans. Hold-and-Commit activation means no partial charges on failed listings - credits are held at plan selection and committed only when the listing goes live.
+Define credit packs and pricing plans. Vendors buy credits and activate plans. Hold-and-Commit activation means no partial charges on failed listings - credits are held at plan selection and committed only when the plan is activated.
 
 **Image:** `credits-and-plans.png`
 

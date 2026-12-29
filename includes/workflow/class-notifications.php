@@ -369,6 +369,7 @@ class Notifications {
 				'listing_title'    => $post->post_title,
 				'author_name'      => $author->display_name,
 				'rejection_reason' => $reason ?: __( 'No reason provided.', 'wb-listora' ),
+				'rejection_note'   => Status_Manager::rejection_note( (int) $post_id ),
 				'edit_url'         => add_query_arg( 'edit', (int) $post_id, wb_listora_get_submit_url() ),
 			)
 		);
@@ -1480,6 +1481,7 @@ class Notifications {
 				'expiry_date'      => wb_listora_date_label( time(), '' ),
 				'new_expiry_date'  => wb_listora_date_label( time(), '' ),
 				'rejection_reason' => __( 'This is a test rejection reason.', 'wb-listora' ),
+				'rejection_note'   => '',
 				'admin_notes'      => __( 'This is a test admin note.', 'wb-listora' ),
 				'review_rating'    => str_repeat( '★', 5 ),
 				'review_title'     => __( 'Sample Review Title', 'wb-listora' ),
