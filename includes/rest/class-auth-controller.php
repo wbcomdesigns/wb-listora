@@ -128,23 +128,12 @@ class Auth_Controller extends WP_REST_Controller {
 			return App_Credentials::login_failed();
 		}
 
-		// Throttle BEFORE a credential is read. Two failure buckets, because
-		// one alone is not enough: the IP bucket stops one host grinding
-		// through passwords, the username bucket stops a distributed run at a
-		// single account. Only rejected CREDENTIALS count against them.
-		$ip = wb_listora_client_ip() ?: 'unknown';
+		// Throttle BEFORE a credential is read, like wp-login.php: by address and by exactly the login typed. A
+		// run is only ever refused with 429 by those two, the same for an account that exists and one that does
+		// not. Only rejected CREDENTIALS count against them.
+		$buckets = array( 'ip:' . ( wb_listora_client_ip() ?: 'unknown' ), 'typed:' . strtolower( $username ) );
 
-		// Three buckets in separate namespaces. `ip:` and `typed:` (exactly what was sent) answer 429, the same for an
-		// account that exists and one that does not. `acct:` (the resolved account) catches a run spread over
-		// spellings, but a 429 from it would say "this account exists", so it answers like a wrong password: the same
-		// 401, the same failures counted, and a password hash checked for the same time spent.
-		$said     = array( 'ip:' . $ip, 'typed:' . strtolower( $username ) );
-		$by_login = get_user_by( 'login', $username );
-		$by_email = is_email( $username ) ? get_user_by( 'email', $username ) : false;
-		$user     = $by_login ? $by_login : $by_email;
-		$account  = $user ? 'acct:' . (int) $user->ID : '';
-
-		foreach ( $said as $bucket ) {
+		foreach ( $buckets as $bucket ) {
 			$wait = App_Credentials::lockout_remaining( $bucket );
 			if ( $wait > 0 ) {
 				return new WP_Error(
@@ -157,17 +146,6 @@ class Auth_Controller extends WP_REST_Controller {
 				);
 			}
 		}
-		// One login that is also another member's email: core would try both, but one bucket cannot track both, so
-		// it is refused. Signing in as either still works by the other spelling.
-		$ambiguous = $by_login && $by_email && (int) $by_login->ID !== (int) $by_email->ID;
-		if ( $ambiguous || ( '' !== $account && App_Credentials::is_locked_out( $account ) ) ) {
-			wp_check_password( (string) $request->get_param( 'password' ), '$wp$2y$10$xnzgtEPjWQ7JXBf.9lwcCeIjm8E3lJ78btXofSrrPd1F6UbRIHn5m' /* wp_hash_password() of a throwaway string. */ );
-			foreach ( $said as $bucket ) {
-				App_Credentials::record_failure( $bucket );
-			}
-			return App_Credentials::login_failed();
-		}
-		$buckets = array_filter( array_merge( $said, array( $account ) ) );
 
 		$app_name = (string) $request->get_param( 'app_name' );
 		$app_id   = (string) $request->get_param( 'app_id' );
@@ -189,13 +167,8 @@ class Auth_Controller extends WP_REST_Controller {
 			return $result;
 		}
 
-		// Only the member who signed in: not the IP (signing in to one's own account must not reset a run against
-		// others) and not a bucket some other account shares.
-		$signed_in = get_user_by( 'login', $result['user_login'] );
-		App_Credentials::clear_failures( $said[1] );
-		if ( $signed_in ) {
-			App_Credentials::clear_failures( 'acct:' . (int) $signed_in->ID );
-		}
+		// Not the IP bucket: signing in to one's own account must not reset a run against others.
+		App_Credentials::clear_failures( $buckets[1] );
 
 		$response = new WP_REST_Response( $result, 200 );
 		$response->header( 'Cache-Control', 'no-store' );

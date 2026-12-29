@@ -115,54 +115,15 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		$this->assertSame( 200, $this->sign_in( 'member' )->get_status(), 'Listora owns sign-in: a plain member mints.' );
 	}
 
-	private function lock_account_by_email(): void {
+	public function test_five_wrong_tries_as_the_typed_login_lock_it() {
 		for ( $i = 0; $i < 5; $i++ ) {
 			$_SERVER['REMOTE_ADDR'] = '192.0.2.' . ( 100 + $i );
-			$this->sign_in( 'member@example.org', 'guess-' . $i );
+			$this->assertSame( 401, $this->sign_in( 'member', 'guess-' . $i )->get_status() );
 		}
 		$_SERVER['REMOTE_ADDR'] = '203.0.113.77';
-	}
 
-	public function test_a_locked_account_typed_exactly_answers_like_an_unknown_login() {
-		$this->lock_account_by_email();
-		$member = $this->sign_in( 'member' );
-		$ghost  = $this->sign_in( 'ghost', 'guess' );
-
-		$this->assertSame( 401, $member->get_status() );
-		$this->assertSame( $ghost->as_error()->get_error_code(), $member->as_error()->get_error_code() );
+		$this->assertSame( 429, $this->sign_in( 'member' )->get_status() );
 		$this->assertSame( 0, $this->rows() );
-	}
-
-	public function test_a_masked_refusal_counts_and_costs_like_a_wrong_password() {
-		$this->lock_account_by_email();
-		$hashed = 0;
-		add_filter(
-			'check_password',
-			static function ( $check ) use ( &$hashed ) {
-				++$hashed;
-				return $check;
-			}
-		);
-		$answers = array();
-		foreach ( array( 'member', 'ghost' ) as $login ) {
-			for ( $i = 0; $i < 6; $i++ ) {
-				$_SERVER['REMOTE_ADDR']  = '198.51.100.' . ( 10 * strlen( $login ) + $i );
-				$answers[ $login ][]     = $this->sign_in( $login, 'guess-' . $i )->get_status();
-			}
-		}
-
-		$this->assertSame( array( 401, 401, 401, 401, 401, 429 ), $answers['member'] );
-		$this->assertSame( $answers['ghost'], $answers['member'], 'The same tries reach 429 for an account and for no account.' );
-		$this->assertGreaterThanOrEqual( 5, $hashed, 'Each masked refusal checks a password hash.' );
-	}
-
-	public function test_a_login_that_is_another_members_email_is_not_tracked_by_one_bucket() {
-		$a = self::factory()->user->create( array( 'user_login' => 'shared@example.org', 'user_email' => 'a-own@example.org', 'user_pass' => self::PASSWORD ) );
-		$b = self::factory()->user->create( array( 'user_login' => 'bee', 'user_email' => 'shared@example.org', 'user_pass' => 'bee-password-1!' ) );
-
-		$this->assertSame( 401, $this->sign_in( 'shared@example.org' )->get_status() );
-		$this->assertSame( 0, count( WP_Application_Passwords::get_user_application_passwords( $a ) ) );
-		$this->assertSame( 0, count( WP_Application_Passwords::get_user_application_passwords( $b ) ) );
-		$this->assertSame( 200, $this->sign_in( 'a-own@example.org' )->get_status(), 'The other spelling still signs in.' );
+		$this->assertSame( 401, $this->sign_in( 'ghost', 'guess' )->get_status(), 'An unknown login is not locked by it.' );
 	}
 }

@@ -26,16 +26,15 @@ class AppPasswordLockoutTest extends WP_UnitTestCase {
 		return rest_do_request( $req );
 	}
 
-	public function test_login_and_email_spellings_share_one_lockout() {
+	public function test_the_typed_login_locks_after_five_wrong_tries() {
 		add_filter( 'wb_listora_rate_limit_bypass', '__return_true' );
-		$id = self::factory()->user->create( array( 'user_login' => 'lockme', 'user_email' => 'lockme@example.com' ) );
+		self::factory()->user->create( array( 'user_login' => 'lockme', 'user_email' => 'lockme@example.com' ) );
 
-		// Alternate spellings: with separate buckets neither would reach 5 failures in 8 tries.
-		foreach ( range( 1, 8 ) as $i ) {
-			$this->attempt( 0 === $i % 2 ? 'lockme' : 'lockme@example.com' );
+		foreach ( range( 1, 5 ) as $i ) {
+			$this->attempt( 'lockme' );
 		}
 
-		$this->assertGreaterThan( 0, App_Credentials::lockout_remaining( 'acct:' . $id ), wp_json_encode( $this->attempt( 'lockme' )->get_data() ) );
-		$this->assertSame( 429, $this->attempt( 'lockme@example.com' )->get_status() );
+		$this->assertGreaterThan( 0, App_Credentials::lockout_remaining( 'typed:lockme' ), wp_json_encode( $this->attempt( 'lockme' )->get_data() ) );
+		$this->assertSame( 429, $this->attempt( 'lockme' )->get_status() );
 	}
 }
