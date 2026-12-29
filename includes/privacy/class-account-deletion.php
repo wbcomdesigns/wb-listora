@@ -72,6 +72,8 @@ class Account_Deletion {
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'run_erase_job' ), 10, 2 );
 
 		// The member confirms from the core email, after core marked the request confirmed (priority 10).
+		// Proof of the request: the email link counts only when opened signed in as that member (priority 5, before core's 10).
+		add_action( 'user_request_action_confirmed', array( __CLASS__, 'confirm_needs_member' ), 5 );
 		add_action( 'user_request_action_confirmed', array( __CLASS__, 'start_wait' ), 20 );
 		// Cancel from the member's account page or the owner's Account deletions screen.
 		add_action( 'admin_post_wb_listora_cancel_account_deletion', array( __CLASS__, 'handle_cancel_post' ) );
@@ -268,6 +270,45 @@ class Account_Deletion {
 		 */
 		do_action( 'wb_listora_account_delete_cancelled', $user_id );
 		return true;
+	}
+
+	/**
+	 * The email link starts the wait only when opened signed in as the member who asked. Signed out, or signed in as
+	 * someone else, it shows "Sign in to confirm" and stops before core marks the request confirmed, so the same link
+	 * still works after sign-in. The password path fires this action while signed in as the member, so it passes.
+	 *
+	 * @param int $request_id The user_request post.
+	 * @return void
+	 */
+	public static function confirm_needs_member( $request_id ): void {
+		$request = wp_get_user_request( (int) $request_id );
+		if ( ! $request || 'request-pending' !== $request->status || 'remove_personal_data' !== $request->action_name || empty( $request->request_data[ self::APP_DELETE_FLAG ] ) ) {
+			return;
+		}
+		$user_id = (int) ( $request->request_data[ self::REQUEST_USER_KEY ] ?? 0 );
+		if ( ! $user_id ) {
+			$owner   = get_user_by( 'email', $request->email );
+			$user_id = $owner ? (int) $owner->ID : 0;
+		}
+		if ( ! $user_id || get_current_user_id() === $user_id ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- core checked the key before this action fired.
+		$key  = isset( $_GET['confirm_key'] ) ? sanitize_text_field( wp_unslash( $_GET['confirm_key'] ) ) : '';
+		$back = add_query_arg(
+			array(
+				'action'      => 'confirmaction',
+				'request_id'  => (int) $request_id,
+				'confirm_key' => $key,
+			),
+			wp_login_url()
+		);
+		wp_die(
+			'<p>' . esc_html__( 'Sign in to the account that asked to be deleted, and this link opens again. Nothing changes until then.', 'wb-listora' ) . '</p>'
+			. '<p><a class="button button-primary button-large" href="' . esc_url( wp_login_url( $back ) ) . '">' . esc_html__( 'Sign in', 'wb-listora' ) . '</a></p>',
+			esc_html__( 'Sign in to confirm', 'wb-listora' ),
+			array( 'response' => 403 )
+		);
 	}
 
 	/**
