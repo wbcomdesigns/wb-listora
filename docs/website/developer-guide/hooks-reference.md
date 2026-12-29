@@ -24,8 +24,8 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_account_deactivate_listing_statuses` | filter | _(none)_ | `includes/privacy/class-account-manager.php:185` | - |
-| `wb_listora_account_deletion_listing_strategy` | filter | string $strategy, int $user_id | `includes/privacy/class-account-deletion.php:1198` | - |
+| `wb_listora_account_deactivate_listing_statuses` | filter | _(none)_ | `includes/privacy/class-account-manager.php:187` | - |
+| `wb_listora_account_deletion_listing_strategy` | filter | string $strategy, int $user_id | `includes/privacy/class-account-deletion.php:1242` | - |
 | `wb_listora_after_approve_listing` | action | WP_Post\|int $post->ID | `wb-listora.php:1580` | - |
 | `wb_listora_after_create_listing` | action | int $post_id, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1119` | `wb-listora-pro` |
 | `wb_listora_after_dashboard_listings` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-listings.php:862` | - |
@@ -248,7 +248,7 @@ hooks have proven wiring before you rely on one.
 
 | Hook | Type | Args | Fired at | Consumed by |
 |---|---|---|---|---|
-| `wb_listora_account_deletion_reassign_user_id` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1209` | - |
+| `wb_listora_account_deletion_reassign_user_id` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1253` | - |
 | `wb_listora_after_bulk_moderate` | action | string $action, array $ok, array $failed | `includes/rest/class-listings-controller.php:557` | - |
 | `wb_listora_block_member_message` | filter | $message, $user_id | `includes/class-template-helpers.php:2853` | - |
 | `wb_listora_blocked_member_capabilities` | filter | _(none)_ | `includes/core/class-member-suspension.php:409` | - |
@@ -256,11 +256,11 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_blocked_members` | filter | $ids, $user_id | `includes/core/class-member-blocks.php:72` | - |
 | `wb_listora_can_moderate_members` | filter | _(none)_ | `includes/admin/class-user-moderation.php:72` | - |
 | `wb_listora_captcha_bypass` | filter | mixed($bypass) $bypass, mixed($provider) $provider | `includes/class-captcha.php:173` | - |
-| `wb_listora_erase_user_pass` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1171` | - |
+| `wb_listora_erase_user_pass` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1215` | - |
 | `wb_listora_is_member_suspended` | filter | _(none)_ | `includes/core/class-member-suspension.php:88` | - |
 | `wb_listora_member_blocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:227` | - |
 | `wb_listora_member_can_feature` | filter | bool $allowed, int $listing_id, int $user_id | `includes/query-helpers.php:263` | - |
-| `wb_listora_member_has_data` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:910` | - |
+| `wb_listora_member_has_data` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:954` | - |
 | `wb_listora_member_notification_events` | filter | array $events | `includes/rest/class-dashboard-controller.php:64` | `wb-listora-pro` |
 | `wb_listora_member_profile_url` | filter | mixed $user_profile_url, mixed $user_id, mixed $review_data, mixed $row, mixed $user | `includes/rest/class-reviews-controller.php:409` | `wb-listora-pro` |
 | `wb_listora_member_suspended` | action | _(none)_ | `includes/core/class-member-suspension.php:241` | - |
@@ -377,17 +377,17 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_abilities` | filter | array $rows | `includes/core/class-abilities.php:273` | - |
 | `wb_listora_ability_input_texts` | filter | array $texts | `includes/core/class-abilities.php:517` | - |
 | `wb_listora_ability_mcp_public` | filter | bool $public, string $name | `includes/core/class-abilities.php:362` | - |
-| `wb_listora_account_deactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:97` | - |
-| `wb_listora_account_delete_batch` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:488` | - |
+| `wb_listora_account_deactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:99` | - |
+| `wb_listora_account_delete_batch` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:499` | - |
 | `wb_listora_account_delete_cancelled` | action | _(none)_ | `includes/privacy/class-account-deletion.php:269` | - |
-| `wb_listora_account_delete_gap` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1128` | - |
+| `wb_listora_account_delete_gap` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1172` | - |
 | `wb_listora_account_delete_paused` | action | _(none)_ | `includes/privacy/class-account-deletion.php:349` | - |
-| `wb_listora_account_delete_post_types` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:535` | - |
+| `wb_listora_account_delete_post_types` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:579` | - |
 | `wb_listora_account_delete_wait` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:305` | - |
-| `wb_listora_account_delete_what` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:583` | - |
-| `wb_listora_account_deleted` | action | _(none)_ | `includes/privacy/class-account-deletion.php:1394` | - |
-| `wb_listora_account_deletion_eraser_ids` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1336` | - |
-| `wb_listora_account_reactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:151` | - |
+| `wb_listora_account_delete_what` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:627` | - |
+| `wb_listora_account_deleted` | action | _(none)_ | `includes/privacy/class-account-deletion.php:1438` | - |
+| `wb_listora_account_deletion_eraser_ids` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:1380` | - |
+| `wb_listora_account_reactivated` | action | _(none)_ | `includes/privacy/class-account-manager.php:153` | - |
 | `wb_listora_active_integrations` | filter | array $integrations | `includes/admin/views/integrations.php:60` | `wb-listora-pro` |
 | `wb_listora_after_add_favorite` | action | int $listing_id, int $user_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:304` | `wb-listora-pro` |
 | `wb_listora_after_bulk_edit` | action | string $action, int $ok, int $failed, int[] $ids | `includes/admin/class-listing-bulk-actions.php:322` | - |
@@ -415,7 +415,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_appointment_button` | action | int $post_id, mixed($detail_type_slug) $detail_type_slug | `templates/blocks/listing-detail/sidebar.php:199` | - |
 | `wb_listora_automation_schema_dirs` | filter | string[] $dirs -- absolute paths, trailing slash, Free's... | `includes/automation/class-schema-loader.php:49` | `wb-listora-pro` |
 | `wb_listora_before_account_delete` | filter | _(none)_ | `includes/rest/class-account-controller.php:453` | - |
-| `wb_listora_before_account_deleted` | action | _(none)_ | `includes/privacy/class-account-deletion.php:1367` | - |
+| `wb_listora_before_account_deleted` | action | _(none)_ | `includes/privacy/class-account-deletion.php:1411` | - |
 | `wb_listora_before_add_favorite` | filter | bool, int $listing_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:251` | - |
 | `wb_listora_before_calendar` | action | mixed($attributes) $attributes | `blocks/listing-calendar/render.php:200` | - |
 | `wb_listora_before_create_service` | filter | array\|mixed $data | `includes/core/class-services.php:183` | `wb-listora-pro` |
@@ -717,7 +717,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_before_post_need` | action | $view_data | `blocks/post-need/render.php:228` | - |
 | `wb_listora_pro_before_update_need` | filter | true, $need_id, $request | `includes/rest/class-needs-controller.php:740` | - |
 | `wb_listora_pro_create_need_capability` | filter | _(none)_ | `includes/features/class-reverse-listings.php:744` | - |
-| `wb_listora_pro_dashboard_needs_bundle` | filter | $out, $user_id | `includes/rest/class-need-responses-controller.php:457` | - |
+| `wb_listora_pro_dashboard_needs_bundle` | filter | $out, $user_id | `includes/rest/class-need-responses-controller.php:456` | - |
 | `wb_listora_pro_email_need_approved_subject` | filter | mixed $subject, mixed $view_data, mixed $body, mixed $headers, mixed $buyer | `includes/needs/class-need-notifier.php:447` | - |
 | `wb_listora_pro_email_need_approved_view_data` | filter | mixed $view_data, mixed $buyer, mixed $need, mixed $subject, mixed $body | `includes/needs/class-need-notifier.php:440` | - |
 | `wb_listora_pro_email_need_expired_subject` | filter | string $subject, array $view_data | `includes/needs/class-need-notifier.php:175` | - |
@@ -753,7 +753,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_pro_refund_needs_admin_attention` | action | int $user_id, float $amount, array $context | `includes/features/class-pricing-plans.php:1944` | - |
 | `wb_listora_pro_user_need_quota` | filter | mixed $raw, mixed $user_id | `includes/features/class-reverse-listings.php:268` | - |
 | `wb_listora_rest_prepare_need` | filter | $data, $post | `includes/rest/class-needs-controller.php:1121` | - |
-| `wb_listora_rest_prepare_need_response` | filter | $data, $response | `includes/rest/class-need-responses-controller.php:614` | - |
+| `wb_listora_rest_prepare_need_response` | filter | $data, $response | `includes/rest/class-need-responses-controller.php:595` | - |
 
 ### Members & Roles (7)
 

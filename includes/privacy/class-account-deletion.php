@@ -447,6 +447,7 @@ class Account_Deletion {
 		// state alone (run_erase_step()). A member who had also deactivated their account keeps that: reactivating
 		// restores the listings.
 		$state = array(
+			'kind'    => 'restore',
 			'restore' => ! wb_listora_is_account_deactivated( $user_id ),
 			'page'    => 1,
 			'tries'   => 0,
@@ -464,7 +465,9 @@ class Account_Deletion {
 
 	/**
 	 * One page of putting back a cancelled deletion: the listings the pause took offline, to the status each had, then
-	 * the member's reviews back into every rating. Queues the next page when it ends.
+	 * the member's reviews back into every rating. Queues the next page when it ends. The option and the job are shared
+	 * with a deletion, so before each write the step re-reads the option and backs off when a new deletion (or a
+	 * deactivation, which drops the restore) has taken it over.
 	 *
 	 * @param int                 $user_id The member.
 	 * @param array<string,mixed> $state   The job state.
@@ -472,6 +475,14 @@ class Account_Deletion {
 	 */
 	private static function restore_step( int $user_id, array $state ): void {
 		$key = self::erase_key( $user_id );
+		if ( ! self::still_restoring( $user_id ) ) {
+			return;
+		}
+		if ( self::is_paused( $user_id ) || wb_listora_is_account_deactivated( $user_id ) ) {
+			// Deleted again or deactivated since Cancel: their listings stay offline.
+			delete_option( $key );
+			return;
+		}
 		if ( (int) $state['tries'] >= self::STEP_TRIES ) {
 			delete_option( $key );
 			wb_listora_log( "Restoring the listings of user {$user_id} after a cancelled account deletion stopped: page {$state['page']} failed {$state['tries']} times. Their listings that are still deactivated can be republished in Listings." );
@@ -491,6 +502,9 @@ class Account_Deletion {
 				return; // Nothing on this page would go back: a failed step, its retry runs it again.
 			}
 		}
+		if ( ! self::still_restoring( $user_id ) ) {
+			return; // A new deletion took the option and the job over while this page ran.
+		}
 		self::cancel_job( $user_id );
 		if ( $restored > 0 ) {
 			$state['page']  = (int) $state['page'] + 1;
@@ -501,6 +515,36 @@ class Account_Deletion {
 		}
 		delete_option( $key );
 		self::recompute_reviewed( $user_id );
+	}
+
+	/**
+	 * Whether the member's job state is still a restore, read past the object cache: another request may have replaced
+	 * it with a new deletion.
+	 *
+	 * ponytail: a re-read, not a lock; a deletion written between this read and the next write can still be overwritten.
+	 *
+	 * @param int $user_id The member.
+	 * @return bool
+	 */
+	private static function still_restoring( int $user_id ): bool {
+		$key = self::erase_key( $user_id );
+		wp_cache_delete( $key, 'options' );
+		$state = get_option( $key );
+		return is_array( $state ) && 'restore' === ( $state['kind'] ?? '' );
+	}
+
+	/**
+	 * Drop a restore still running after a cancelled deletion, so it can't put listings back that are being taken
+	 * offline again (deactivation).
+	 *
+	 * @param int $user_id The member.
+	 * @return void
+	 */
+	public static function drop_restore( int $user_id ): void {
+		if ( self::still_restoring( $user_id ) ) {
+			delete_option( self::erase_key( $user_id ) );
+			self::cancel_job( $user_id );
+		}
 	}
 
 	/**
@@ -954,7 +998,7 @@ class Account_Deletion {
 		}
 		$key   = self::erase_key( $user_id );
 		$state = get_option( $key );
-		$state = is_array( $state ) && ! isset( $state['restore'] ) ? $state : array();
+		$state = is_array( $state ) && 'restore' !== ( $state['kind'] ?? '' ) ? $state : array();
 		// Keep the request and the delete choice of a deletion already waiting, but count pages and failures afresh.
 		$user  = get_userdata( $user_id ); // Still there: these hooks fire before the row goes.
 		$state = array_merge(
@@ -1017,7 +1061,7 @@ class Account_Deletion {
 		if ( ! is_array( $state ) || ! isset( $state['page'] ) ) {
 			return; // Cancelled or finished.
 		}
-		if ( isset( $state['restore'] ) ) {
+		if ( 'restore' === ( $state['kind'] ?? '' ) ) {
 			self::restore_step( $user_id, $state );
 			return;
 		}

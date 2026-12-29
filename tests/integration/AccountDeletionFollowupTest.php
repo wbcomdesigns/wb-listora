@@ -101,6 +101,70 @@ class AccountDeletionFollowupTest extends WP_UnitTestCase {
 		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The job is done.' );
 	}
 
+	private function pending_jobs(): int {
+		$args = array( $this->member, get_current_blog_id() );
+		$n    = function_exists( 'as_get_scheduled_actions' ) ? count(
+			as_get_scheduled_actions(
+				array(
+					'hook'     => Account_Deletion::ERASE_HOOK,
+					'args'     => $args,
+					'status'   => 'pending',
+					'per_page' => 10,
+				),
+				'ids'
+			)
+		) : 0;
+		return $n + ( wp_next_scheduled( Account_Deletion::ERASE_HOOK, $args ) ? 1 : 0 );
+	}
+
+	/** Hide three listings, Cancel, and run the first restore page (one listing a page); returns the listings. */
+	private function cancel_mid_restore(): array {
+		add_filter( 'wb_listora_account_delete_batch', static fn() => 1 );
+		$ids = array( $this->listing(), $this->listing(), $this->listing() );
+		$this->confirm();
+		for ( $i = 0; $i < 10 && empty( $this->state()['hidden'] ); $i++ ) {
+			Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		}
+		$this->assertTrue( Account_Deletion::cancel_account_deletion( $this->member ) );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		$this->assertSame( 1, $this->live( $ids ) );
+		$this->assertSame( 'restore', $this->state()['kind'] ?? '' );
+		return $ids;
+	}
+
+	public function test_deleting_again_during_the_restore_keeps_the_deletions_state_and_job(): void {
+		$this->cancel_mid_restore();
+		// The member asks to delete again while the next restore page is putting a listing back.
+		$again = function () use ( &$again, &$request_id ) {
+			remove_action( 'transition_post_status', $again );
+			$request_id = $this->confirm();
+		};
+		$request_id = 0;
+		add_action( 'transition_post_status', $again );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+
+		$this->assertGreaterThan( 0, $request_id );
+		$this->assertTrue( Account_Deletion::is_paused( $this->member ) );
+		$this->assertSame( $request_id, (int) ( $this->state()['request'] ?? 0 ), 'The new deletion keeps its state.' );
+		$this->assertSame( 1, $this->pending_jobs(), 'The new deletion keeps its job.' );
+	}
+
+	public function test_a_restore_page_stops_when_the_member_has_deactivated(): void {
+		$ids = $this->cancel_mid_restore();
+		update_user_meta( $this->member, \WBListora\Privacy\Account_Manager::DEACTIVATED_META, time() );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		$this->assertSame( 1, $this->live( $ids ), 'Nothing more goes back.' );
+		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The restore is dropped.' );
+	}
+
+	public function test_deactivating_drops_a_pending_restore(): void {
+		$ids = $this->cancel_mid_restore();
+		\WBListora\Privacy\Account_Manager::deactivate( $this->member );
+		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The restore is dropped.' );
+		$this->assertSame( 0, $this->pending_jobs(), 'Its job is gone.' );
+		$this->assertSame( 0, $this->live( $ids ) );
+	}
+
 	public function test_a_running_waits_request_survives_an_email_change_and_another_ask(): void {
 		$request_id = $this->confirm();
 		wp_update_user(

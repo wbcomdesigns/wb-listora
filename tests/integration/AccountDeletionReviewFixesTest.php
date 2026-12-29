@@ -123,7 +123,7 @@ class AccountDeletionReviewFixesTest extends WP_UnitTestCase {
 		};
 		add_action( 'transition_post_status', $cancel );
 		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
-		$this->assertTrue( isset( $this->state()['restore'] ), 'The hide page left the restore queued.' );
+		$this->assertSame( 'restore', $this->state()['kind'] ?? '', 'The hide page left the restore queued.' );
 		$this->run_until_stopped();
 		$this->assertSame( array( 'publish', 'publish' ), array_map( 'get_post_status', $ids ) );
 		$this->assertFalse( Account_Deletion::is_paused( $this->member ) );

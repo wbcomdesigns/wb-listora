@@ -78,6 +78,8 @@ class Account_Manager {
 			);
 		}
 
+		// A restore still running after a cancelled deletion would put back what this takes offline.
+		Account_Deletion::drop_restore( $user_id );
 		$hidden = self::hide_listings( $user_id );
 
 		update_user_meta( $user_id, self::DEACTIVATED_META, time() );
