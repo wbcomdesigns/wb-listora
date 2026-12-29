@@ -1339,7 +1339,17 @@ a.listora-stat-card:focus-visible {
 
 .listora-settings-pane .listora-settings-block .listora-role-limits-table th:first-child,
 .listora-settings-pane .listora-settings-block .listora-role-limits-table td:first-child {
-	width: 45%;
+	width: 40%;
+}
+
+/* Room for the word "Default" in a longer language. */
+.listora-role-limits-table .listora-limit-count {
+	min-width: 7rem;
+}
+
+/* An Unlimited role does not use the default, so it must not say so. */
+.listora-role-limits-table .listora-limit-count:disabled::placeholder {
+	color: transparent;
 }
 
 .listora-settings-pane .listora-settings-block .listora-role-limits-table th:nth-child(2),

@@ -79,7 +79,7 @@ A member with no listings left is told so when they open Add Listing, before the
 
 1. Choose a **Limit period**: **Lifetime** (every listing ever submitted), **Calendar month** (resets on the 1st) or **Rolling 30 days**.
 2. In **Per-role limits**, each role has an **Unlimited** tick box and a **Listings per period** number. Only roles that can submit listings are listed, so roles added by shop or project plugins do not clutter the table.
-3. **Default limit** applies to a member whose roles are all missing from the table, for example roles added by another plugin.
+3. **Default limit** applies to a member whose roles are all left empty in the table or missing from it, for example roles added by another plugin.
 4. With Listora Pro active, under **Beyond-limit behavior**, choose **Block submission** or **Allow with credit cost**. Without Pro a member at the limit is always blocked, so the choice is not shown. With the second option, set **Overflow cost**, the credits charged for each extra listing. An overflow cost of 0 turns the overflow path off, so the limit becomes a hard stop.
 5. Click **Save Changes**.
 

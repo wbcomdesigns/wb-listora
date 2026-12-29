@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T03:42:18+00:00\n"
+"POT-Creation-Date: 2026-12-29T04:01:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -924,7 +924,7 @@ msgstr ""
 #: blocks/user-dashboard/render.php:1002
 #: includes/admin/class-credits-settings-tab.php:440
 #: includes/admin/class-credits-settings-tab.php:482
-#: includes/admin/class-credits-settings-tab.php:529
+#: includes/admin/class-credits-settings-tab.php:530
 msgid "Unlimited"
 msgstr ""
 
@@ -2737,71 +2737,90 @@ msgstr ""
 msgid "Always unlimited"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:497
-#: includes/admin/class-credits-settings-tab.php:542
+#: includes/admin/class-credits-settings-tab.php:491
+#: includes/admin/class-type-editor.php:349
+#: build/blocks/listing-calendar/index.js:1
+#: build/blocks/listing-card/index.js:1
+#: build/blocks/listing-categories/index.js:1
+#: build/blocks/listing-detail/index.js:1
+#: build/blocks/listing-featured/index.js:1
+#: build/blocks/listing-grid/index.js:1
+#: build/blocks/listing-map/index.js:1
+#: build/blocks/listing-reviews/index.js:1
+#: build/blocks/listing-search/index.js:1
+#: build/blocks/listing-submission/index.js:1
+#: build/blocks/user-dashboard/index.js:1
+#: src/shared/components/TypographyControl.js:20
+#: src/shared/components/TypographyControl.js:33
+#: src/shared/components/TypographyControl.js:70
+msgid "Default"
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:498
+#: includes/admin/class-credits-settings-tab.php:543
 msgid "per period"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:506
-msgid "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the number applies per period."
-msgstr ""
-
-#: includes/admin/class-credits-settings-tab.php:508
-msgid "When a member holds more than one role, the most generous limit wins."
+#: includes/admin/class-credits-settings-tab.php:507
+msgid "Check \"Unlimited\" to remove the cap for a specific role. Otherwise, the number applies per period. A role left empty uses the default limit below."
 msgstr ""
 
 #: includes/admin/class-credits-settings-tab.php:509
+msgid "When a member holds more than one role, the most generous limit wins."
+msgstr ""
+
+#: includes/admin/class-credits-settings-tab.php:510
 msgid "A member who is both Subscriber (2) and Contributor (10) gets 10, and any role marked Unlimited makes them unlimited. For the same reason, setting a role to 0 does not stop a member who also holds another role listed here. Administrators are always unlimited."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:516
+#: includes/admin/class-credits-settings-tab.php:517
 #: includes/core/class-settings-registry.php:657
 msgid "Default limit"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:543
-msgid "Applied to a member whose roles are all absent from the table above - for example roles added by another plugin. A member with one listed role and one unlisted role uses the listed role's number, not this default. Check Unlimited to remove the cap."
+#: includes/admin/class-credits-settings-tab.php:544
+msgid "Applied to a member whose roles are all left empty in the table above or missing from it, for example roles added by another plugin. A member with one role that has a number and one that does not gets the number, not this default. Check Unlimited to remove the cap."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:554
+#: includes/admin/class-credits-settings-tab.php:555
 #: includes/core/class-settings-registry.php:658
 msgid "Beyond-limit behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:557
+#: includes/admin/class-credits-settings-tab.php:558
 msgid "Beyond Limit Behavior"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:568
+#: includes/admin/class-credits-settings-tab.php:569
 msgid "Block submission"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:569
+#: includes/admin/class-credits-settings-tab.php:570
 msgid "show \"You have reached your limit\" and stop the submission."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:580
+#: includes/admin/class-credits-settings-tab.php:581
 msgid "Allow with credit cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:581
+#: includes/admin/class-credits-settings-tab.php:582
 msgid "user pays the credit cost below for each additional listing."
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:590
+#: includes/admin/class-credits-settings-tab.php:591
 #: includes/core/class-settings-registry.php:659
 msgid "Overflow cost"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:593
+#: includes/admin/class-credits-settings-tab.php:594
 msgid "Off"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:593
+#: includes/admin/class-credits-settings-tab.php:594
 msgid "credits per extra listing"
 msgstr ""
 
-#: includes/admin/class-credits-settings-tab.php:594
+#: includes/admin/class-credits-settings-tab.php:595
 msgid "Charged when a user submits beyond their role limit. Tick Off to disable the overflow path (the limit becomes a hard stop)."
 msgstr ""
 
@@ -6340,24 +6359,6 @@ msgstr ""
 
 #: includes/admin/class-type-editor.php:322
 msgid "Create your first listing type to get started."
-msgstr ""
-
-#: includes/admin/class-type-editor.php:349
-#: build/blocks/listing-calendar/index.js:1
-#: build/blocks/listing-card/index.js:1
-#: build/blocks/listing-categories/index.js:1
-#: build/blocks/listing-detail/index.js:1
-#: build/blocks/listing-featured/index.js:1
-#: build/blocks/listing-grid/index.js:1
-#: build/blocks/listing-map/index.js:1
-#: build/blocks/listing-reviews/index.js:1
-#: build/blocks/listing-search/index.js:1
-#: build/blocks/listing-submission/index.js:1
-#: build/blocks/user-dashboard/index.js:1
-#: src/shared/components/TypographyControl.js:20
-#: src/shared/components/TypographyControl.js:33
-#: src/shared/components/TypographyControl.js:70
-msgid "Default"
 msgstr ""
 
 #: includes/admin/class-type-editor.php:353

@@ -488,6 +488,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 														id="<?php echo esc_attr( $field_id ); ?>"
 														name="<?php echo esc_attr( $opt ); ?>[listing_limits_per_role][<?php echo esc_attr( $role_slug ); ?>]"
 														value="<?php echo esc_attr( $num_value ); ?>"
+														placeholder="<?php esc_attr_e( 'Default', 'wb-listora' ); ?>"
 														min="0"
 														step="1"
 														class="small-text listora-limit-count"
@@ -503,7 +504,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 									?>
 								</tbody>
 							</table>
-							<p class="description"><?php esc_html_e( 'Check "Unlimited" to remove the cap for a specific role. Otherwise, the number applies per period.', 'wb-listora' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Check "Unlimited" to remove the cap for a specific role. Otherwise, the number applies per period. A role left empty uses the default limit below.', 'wb-listora' ); ?></p>
 							<p class="description">
 								<strong><?php esc_html_e( 'When a member holds more than one role, the most generous limit wins.', 'wb-listora' ); ?></strong>
 								<?php esc_html_e( 'A member who is both Subscriber (2) and Contributor (10) gets 10, and any role marked Unlimited makes them unlimited. For the same reason, setting a role to 0 does not stop a member who also holds another role listed here. Administrators are always unlimited.', 'wb-listora' ); ?>
@@ -540,7 +541,7 @@ curl -X POST "<?php echo esc_html( $webhook_url ); ?>" \
 								<?php disabled( $default_is_unlimited ); ?>
 							/>
 							<span class="description"><?php esc_html_e( 'per period', 'wb-listora' ); ?></span>
-							<p class="description"><?php esc_html_e( 'Applied to a member whose roles are all absent from the table above - for example roles added by another plugin. A member with one listed role and one unlisted role uses the listed role\'s number, not this default. Check Unlimited to remove the cap.', 'wb-listora' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Applied to a member whose roles are all left empty in the table above or missing from it, for example roles added by another plugin. A member with one role that has a number and one that does not gets the number, not this default. Check Unlimited to remove the cap.', 'wb-listora' ); ?></p>
 						</td>
 					</tr>
 
