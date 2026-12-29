@@ -117,6 +117,28 @@ class App_Connect {
 	}
 
 	/**
+	 * May the mobile app connect to this site at all?
+	 *
+	 * Free declares false: the app is a Pro benefit. Pro's licence check answers through the filter. ONE rule, read
+	 * by the app-config's `app_enabled` and by the password sign-in route, so what the app is told and what the
+	 * site enforces cannot drift.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return bool
+	 */
+	public static function app_enabled() {
+		/**
+		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid licence.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param bool $on False in Free; Pro answers true with a valid licence.
+		 */
+		return (bool) apply_filters( 'wb_listora_app_enabled', false );
+	}
+
+	/**
 	 * The `auth` block published on the app-config — the standard shape every
 	 * Wbcom product advertises, so ONE app-side reader serves the whole fleet.
 	 *

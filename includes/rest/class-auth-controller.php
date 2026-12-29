@@ -72,7 +72,8 @@ class Auth_Controller extends WP_REST_Controller {
 						'username' => array(
 							'required'          => true,
 							'type'              => 'string',
-							'sanitize_callback' => 'sanitize_text_field',
+							'maxLength'         => 100,
+							'validate_callback' => 'rest_validate_request_arg',
 							'description'       => __( 'Your email address or username.', 'wb-listora' ),
 						),
 						'password' => array(
@@ -110,20 +111,27 @@ class Auth_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function issue_app_password( WP_REST_Request $request ) {
-		// Throttle BEFORE a credential is read. Two failure buckets, because
-		// one alone is not enough: the IP bucket stops one host grinding
-		// through passwords, the username bucket stops a distributed run at a
-		// single account. Only rejected CREDENTIALS count against them.
-		$username = (string) $request->get_param( 'username' );
-		$ip       = wb_listora_client_ip() ?: 'unknown';
-
-		// One account, one bucket: WordPress signs a user in by login OR email, and counting
-		// the two spellings separately doubled the guesses an attacker got at one account.
-		$account = get_user_by( 'login', $username );
-		if ( ! $account && is_email( $username ) ) {
-			$account = get_user_by( 'email', $username );
+		// The plugin's own per-IP cap, first: every attempt counts here, bounding even a slow distributed probe,
+		// and it runs before any username work. `app_password` is a real key in Rate_Limiter::DEFAULTS; an UNKNOWN
+		// action returns true (unlimited) from config_for(), so the registry entry is what makes this enforce.
+		$coarse = Rate_Limiter::check( 'app_password' );
+		if ( is_wp_error( $coarse ) ) {
+			return $coarse;
 		}
-		$buckets = array( 'ip:' . $ip, 'user:' . strtolower( $account ? $account->user_login : $username ) );
+
+		// Core sanitizes the login again inside get_user_by() and wp_authenticate(), and one sanitize_user() pass is
+		// not idempotent (`member%4&a;1@...` becomes `member%41@...`, then `member@...`). A login it would change is
+		// refused with the uniform answer, so the bucket below is always keyed on the exact login core tries. No
+		// real login changes. Not counted as a failure; nothing is looked up.
+		$username = (string) $request->get_param( 'username' );
+		if ( strlen( $username ) > 100 || trim( sanitize_user( $username ) ) !== $username ) {
+			return App_Credentials::login_failed();
+		}
+
+		// Throttle BEFORE a credential is read, like wp-login.php: by address and by exactly the login typed. A
+		// run is only ever refused with 429 by those two, the same for an account that exists and one that does
+		// not. Only rejected CREDENTIALS count against them.
+		$buckets = array( 'ip:' . ( wb_listora_client_ip() ?: 'unknown' ), 'typed:' . strtolower( $username ) );
 
 		foreach ( $buckets as $bucket ) {
 			$wait = App_Credentials::lockout_remaining( $bucket );
@@ -137,15 +145,6 @@ class Auth_Controller extends WP_REST_Controller {
 					)
 				);
 			}
-		}
-
-		// The plugin's own per-IP cap on top — every attempt counts here,
-		// bounding even a slow distributed probe. `app_password` is a real key
-		// in Rate_Limiter::DEFAULTS; an UNKNOWN action returns true (unlimited)
-		// from config_for(), so the registry entry is what makes this enforce.
-		$coarse = Rate_Limiter::check( 'app_password' );
-		if ( is_wp_error( $coarse ) ) {
-			return $coarse;
 		}
 
 		$app_name = (string) $request->get_param( 'app_name' );
@@ -168,9 +167,8 @@ class Auth_Controller extends WP_REST_Controller {
 			return $result;
 		}
 
-		foreach ( $buckets as $bucket ) {
-			App_Credentials::clear_failures( $bucket );
-		}
+		// Not the IP bucket: signing in to one's own account must not reset a run against others.
+		App_Credentials::clear_failures( $buckets[1] );
 
 		$response = new WP_REST_Response( $result, 200 );
 		$response->header( 'Cache-Control', 'no-store' );
