@@ -43,6 +43,8 @@ class User_Moderation {
 		add_filter( 'user_row_actions', array( $this, 'add_row_actions' ), 10, 2 );
 		add_action( 'admin_init', array( $this, 'handle_row_action' ) );
 		add_action( 'admin_notices', array( $this, 'render_notice' ) );
+		add_filter( 'views_users', array( $this, 'add_reported_view' ) );
+		add_action( 'pre_get_users', array( $this, 'filter_reported' ) );
 
 		// Bulk actions: a spam wave arrives as a dozen accounts at once, and
 		// clicking one row at a time is how a moderation tool loses to the
@@ -89,6 +91,60 @@ class User_Moderation {
 		return get_current_user_id() !== $user_id
 			&& ( is_user_member_of_blog( $user_id ) || is_super_admin() )
 			&& ! user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS );
+	}
+
+	/**
+	 * Reported (N) link above the Users list.
+	 *
+	 * @param array<string,string> $views Existing views.
+	 * @return array<string,string>
+	 */
+	public function add_reported_view( $views ) {
+		if ( ! self::can_moderate() ) {
+			return $views;
+		}
+
+		$query = Member_Reports::query( 1, 1 );
+		$total = (int) $query->get_total();
+		if ( $total < 1 && ! $this->wants_reported() ) {
+			return $views;
+		}
+
+		$views['listora_reported'] = sprintf(
+			'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
+			esc_url( add_query_arg( 'listora_reported', '1', admin_url( 'users.php' ) ) ),
+			$this->wants_reported() ? ' class="current" aria-current="page"' : '',
+			esc_html__( 'Reported', 'wb-listora' ),
+			esc_html( number_format_i18n( $total ) )
+		);
+
+		return $views;
+	}
+
+	/**
+	 * Limit the Users list to reported members when that link is open.
+	 *
+	 * @param \WP_User_Query $query Query.
+	 * @return void
+	 */
+	public function filter_reported( $query ): void {
+		if ( ! is_admin() || ! $this->wants_reported() || ! self::can_moderate() ) {
+			return;
+		}
+
+		$query->set( 'meta_key', Member_Reports::META ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- indexed meta_key.
+		$query->set( 'meta_compare', 'EXISTS' );
+	}
+
+	/**
+	 * Whether the Reported link is the open view on the Users screen.
+	 *
+	 * @return bool
+	 */
+	private function wants_reported(): bool {
+		global $pagenow;
+
+		return 'users.php' === $pagenow && ! empty( $_GET['listora_reported'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only list filter.
 	}
 
 	/**

@@ -330,6 +330,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'details' => array(
 							'type'              => 'string',
 							'required'          => false,
+							'maxLength'         => 1000,
+							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),

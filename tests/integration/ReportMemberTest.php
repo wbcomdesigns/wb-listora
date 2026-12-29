@@ -107,4 +107,55 @@ class ReportMemberTest extends WP_UnitTestCase {
 
 		$this->assertSame( array( 'meta_about' => 0, 'meta_by' => 0, 'by_helper' => false ), $this->leftovers( $gone ) );
 	}
+
+	public function test_clearing_reports_needs_a_target_a_moderator_may_act_on() {
+		$mod   = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		$other = self::factory()->user->create( array( 'role' => 'administrator' ) );
+		Member_Reports::add( $mod, $this->reporter, 'spam', '' );
+		Member_Reports::add( $this->target, $this->reporter, 'spam', '' );
+		wp_set_current_user( $mod );
+		$clear = static fn ( int $id ) => rest_do_request( new WP_REST_Request( 'DELETE', '/listora/v1/members/' . $id . '/reports' ) )->get_status();
+
+		$this->assertSame( 404, $clear( 999999 ) );
+		$this->assertSame( 403, $clear( $mod ), 'Not your own.' );
+		$this->assertSame( 403, $clear( $other ), 'Not a fellow moderator.' );
+		$this->assertCount( 1, Member_Reports::get( $mod ) );
+		$this->assertSame( 200, $clear( $this->target ) );
+		$this->assertSame( array(), Member_Reports::get( $this->target ) );
+	}
+
+	public function test_report_details_are_capped_for_members_and_listings() {
+		$this->assertSame( 400, $this->report( $this->target, array( 'reason' => 'spam', 'details' => str_repeat( 'a', 1001 ) ) )->get_status() );
+		$this->assertSame( 200, $this->report( $this->target, array( 'reason' => 'spam', 'details' => str_repeat( 'a', 1000 ) ) )->get_status() );
+
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $this->target ) );
+		$request = new WP_REST_Request( 'POST', '/listora/v1/listings/' . $listing . '/report' );
+		$request->set_body_params( array( 'reason' => 'spam', 'details' => str_repeat( 'a', 1001 ) ) );
+		$this->assertSame( 400, rest_do_request( $request )->get_status() );
+	}
+
+	public function test_staff_are_emailed_without_the_members_name_and_can_filter_the_users_list() {
+		$sent = array();
+		add_filter(
+			'pre_wp_mail',
+			static function ( $null, $atts ) use ( &$sent ) {
+				$sent[] = $atts;
+				return true;
+			},
+			10,
+			2
+		);
+		wp_update_user( array( 'ID' => $this->target, 'display_name' => 'Zebediah Quux' ) );
+		$this->report( $this->target );
+
+		$this->assertNotEmpty( $sent );
+		foreach ( $sent as $mail ) {
+			$this->assertStringNotContainsString( 'Zebediah', $mail['subject'] . $mail['message'] );
+			$this->assertStringContainsString( 'user_id=' . $this->target, $mail['message'] );
+		}
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$views = ( new \WBListora\Admin\User_Moderation() )->add_reported_view( array() );
+		$this->assertStringContainsString( '(1)', $views['listora_reported'] );
+	}
 }

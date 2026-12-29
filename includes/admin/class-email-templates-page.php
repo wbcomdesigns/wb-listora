@@ -338,6 +338,13 @@ class Email_Templates_Page {
 				'desc'         => __( 'Sent to administrators and moderators when a visitor reports a listing: for the first report, then for every fifth (5th, 10th and so on). Every report is still counted in the Reports column. The listing owner is deliberately not a recipient.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'admin_review_url', 'report_reason', 'report_count' ),
 			),
+			'member_reported'       => array(
+				'group'        => __( 'Members', 'wb-listora' ),
+				'to'           => __( 'Admins and moderators', 'wb-listora' ),
+				'label'        => __( 'Member reported', 'wb-listora' ),
+				'desc'         => __( 'Sent to administrators and moderators when a member reports another member from the app: for the first report, then for every fifth. It names no one; the link opens the reported member\'s profile.', 'wb-listora' ),
+				'placeholders' => array( 'admin_review_url', 'report_reason', 'report_count' ),
+			),
 			'listing_approved'      => array(
 				'group'        => __( 'Listings', 'wb-listora' ),
 				'to'           => __( 'Listing owner', 'wb-listora' ),

@@ -134,6 +134,8 @@ class Moderation_Controller extends WP_REST_Controller {
 					'details' => array(
 						'type'              => 'string',
 						'default'           => '',
+						'maxLength'         => 1000,
+						'validate_callback' => 'rest_validate_request_arg',
 						'sanitize_callback' => 'wb_listora_clean_text',
 					),
 				),
@@ -146,7 +148,7 @@ class Moderation_Controller extends WP_REST_Controller {
 			array(
 				'methods'             => WP_REST_Server::DELETABLE,
 				'callback'            => array( $this, 'clear_member_reports' ),
-				'permission_callback' => array( $this, 'member_permissions' ),
+				'permission_callback' => array( $this, 'target_permissions' ),
 			)
 		);
 
