@@ -1118,6 +1118,7 @@ function wb_listora_credits_ready() {
 		'purchase_paths',
 		'resolve_money_currency',
 		'invalidate_cache',
+		'anonymise_user',
 	);
 
 	$ready = method_exists( '\Wbcom\Credits\Credits', 'sdk_ready' )
@@ -1580,7 +1581,9 @@ add_action(
 			do_action( 'wb_listora_after_approve_listing', $post->ID );
 		}
 		// Rejection/trash: → rejected, deactivated, or trash.
-		if ( in_array( $new_status, array( 'listora_rejected', 'listora_deactivated', 'trash' ), true ) ) {
+		// Not when the member's account is only paused: the listing can come back to review, and its reserved credits with it.
+		if ( in_array( $new_status, array( 'listora_rejected', 'listora_deactivated', 'trash' ), true )
+			&& ( 'listora_deactivated' !== $new_status || '' === \WBListora\Privacy\Account_Manager::prior_status( $post->ID ) ) ) {
 			do_action( 'wb_listora_after_reject_listing', $post->ID );
 		}
 	},

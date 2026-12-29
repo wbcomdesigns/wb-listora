@@ -103,8 +103,8 @@ class User_Moderation {
 	 * @return bool
 	 */
 	public static function can_clear_reports( int $user_id ): bool {
-		return self::can_target( $user_id )
-			|| ( get_current_user_id() !== $user_id && self::can_moderate() && current_user_can( 'edit_user', $user_id ) );
+		return self::can_moderate()
+			&& ( self::can_target( $user_id ) || ( get_current_user_id() !== $user_id && current_user_can( 'edit_user', $user_id ) ) );
 	}
 
 	/**
@@ -124,6 +124,9 @@ class User_Moderation {
 			return $views;
 		}
 
+		if ( $this->wants_reported() && isset( $views['all'] ) ) {
+			$views['all'] = str_replace( array( ' class="current"', ' aria-current="page"' ), '', $views['all'] ); // Core marks All when no role is chosen.
+		}
 		$views['listora_reported'] = sprintf(
 			'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 			esc_url( add_query_arg( 'listora_reported', '1', admin_url( 'users.php' ) ) ),

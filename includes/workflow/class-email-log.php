@@ -95,18 +95,18 @@ class Email_Log {
 	}
 
 	/**
-	 * Whether the log holds an email sent to a person, or carrying their address.
+	 * Whether the log holds anything. A user deletion asks only this, so removing many users at once never searches
+	 * every email's text; the background job does that search.
 	 *
 	 * @since 2.3.1
 	 *
-	 * @param string $email Their email.
 	 * @return bool
 	 */
-	public static function has_person( string $email ): bool {
+	public static function has_any(): bool {
 		global $wpdb;
 		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- plugin table, placeholders in PERSON_WHERE.
-		return is_email( $email ) && $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE " . self::PERSON_WHERE . ' LIMIT 1', ...self::person_args( $email ) ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table.
+		return (bool) $wpdb->get_var( "SELECT 1 FROM {$table} LIMIT 1" );
 	}
 
 	/**

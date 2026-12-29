@@ -116,6 +116,13 @@ class ReportMemberTest extends WP_UnitTestCase {
 		wp_set_current_user( $mod );
 		$clear = static fn ( int $id ) => rest_do_request( new WP_REST_Request( 'DELETE', '/listora/v1/members/' . $id . '/reports' ) )->get_status();
 
+		foreach ( array( 0, self::factory()->user->create( array( 'role' => 'subscriber' ) ) ) as $outsider ) {
+			wp_set_current_user( $outsider );
+			$this->assertSame( $outsider ? 403 : 401, $clear( $this->target ), 'Only a moderator clears reports.' );
+			$this->assertCount( 1, Member_Reports::get( $this->target ) );
+		}
+		wp_set_current_user( $mod );
+
 		$this->assertSame( 404, $clear( 999999 ) );
 		$this->assertSame( 403, $clear( $mod ), 'Not your own.' );
 		Member_Reports::add( $other, $this->reporter, 'spam', '' );

@@ -1746,7 +1746,7 @@
       "name": "wb_listora_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1535",
+      "where": "includes/privacy/class-account-deletion.php:1566",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1754,7 +1754,7 @@
       "name": "wb_listora_account_deletion_eraser_ids",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/privacy/class-account-deletion.php:1455",
+      "where": "includes/privacy/class-account-deletion.php:1508",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1774,7 +1774,7 @@
       "name": "wb_listora_account_deletion_reassign_user_id",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1298",
+      "where": "includes/privacy/class-account-deletion.php:1329",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2347,7 +2347,7 @@
       "args_signature": [
         "WP_Post|int $post->ID"
       ],
-      "where": "wb-listora.php:1584",
+      "where": "wb-listora.php:1587",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2834,7 +2834,7 @@
       "name": "wb_listora_before_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1508",
+      "where": "includes/privacy/class-account-deletion.php:1539",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -7354,7 +7354,7 @@
       "args_signature": [
         "array()"
       ],
-      "where": "includes/privacy/class-account-deletion.php:1464",
+      "where": "includes/privacy/class-account-deletion.php:1495",
       "purpose": "WordPress core filter, APPLIED here to read the registered eraser list during account deletion. Not a WB Listora extension point.",
       "consumed_by": []
     },

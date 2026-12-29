@@ -70,6 +70,7 @@ class Account_Deletion {
 		add_action( 'remove_user_from_blog', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( 'wpmu_delete_user', array( __CLASS__, 'queue_user_erase' ) );
 		add_action( self::ERASE_HOOK, array( __CLASS__, 'run_erase_job' ), 10, 2 );
+		add_action( 'wb_listora_daily_cleanup', array( __CLASS__, 'requeue_lost_jobs' ) );
 
 		// The member confirms from the core email, after core marked the request confirmed (priority 10).
 		// Proof of the request: the email link counts only when opened signed in as that member (priority 5, before core's 10).
@@ -658,7 +659,8 @@ class Account_Deletion {
 	 */
 	public static function wait_notice( int $after ): string {
 		$what = __( 'with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' )
-			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them.', 'wb-listora' );
+			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them.', 'wb-listora' )
+			. ' ' . __( 'A listing you got by claiming it goes back to its previous owner, with the text and photos you added.', 'wb-listora' );
 		/**
 		 * What a member's own deletion deletes and keeps, in the notice the app, the dashboard and the emails show. An
 		 * extension that keeps something of the member's (as Pro keeps replies to requests) says so here.
@@ -956,6 +958,34 @@ class Account_Deletion {
 	}
 
 	/**
+	 * Queue again every job that has a saved state but nothing scheduled: switching Listora off cancels its jobs, and a
+	 * member whose deletion waits would stay paused for good. A job that gave up stays stopped.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public static function requeue_lost_jobs(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one indexed range read a day.
+		$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( self::JOB_PREFIX ) . '%' ) );
+		foreach ( (array) $names as $name ) {
+			$user_id = (int) substr( (string) $name, strlen( self::JOB_PREFIX ) );
+			$state   = get_option( $name );
+			if ( $user_id < 1 || ! is_array( $state ) || ! isset( $state['page'] )
+				|| (int) ( $state['tries'] ?? 0 ) >= self::STEP_TRIES || (int) $state['page'] > self::MAX_PAGES ) {
+				continue;
+			}
+			$args = self::job_args( $user_id );
+			if ( wp_next_scheduled( self::ERASE_HOOK, $args )
+				|| ( function_exists( 'as_next_scheduled_action' ) && as_next_scheduled_action( self::ERASE_HOOK, $args, \WBListora\Workflow\Cron_Scheduler::GROUP ) ) ) {
+				continue;
+			}
+			self::queue_at( time(), $user_id );
+		}
+	}
+
+	/**
 	 * Arguments of a member's job.
 	 *
 	 * @param int $user_id The member.
@@ -982,7 +1012,8 @@ class Account_Deletion {
 				return true;
 			}
 		}
-		if ( Account_Manager::map_rows_remain( $uid ) || \WBListora\Core\Leads::has_sender( $uid, $email ) || \WBListora\Workflow\Email_Log::has_person( $email ) || Privacy_Eraser::has_reports( $uid ) ) {
+		if ( Account_Manager::map_rows_remain( $uid ) || ( Account_Manager::table_exists( \WBListora\Core\Leads::table() ) && \WBListora\Core\Leads::has_sender( $uid, $email ) )
+			|| ( Account_Manager::table_exists( \WBListora\Workflow\Email_Log::table() ) && \WBListora\Workflow\Email_Log::has_any() ) || Privacy_Eraser::has_reports( $uid ) ) {
 			return true;
 		}
 		/**

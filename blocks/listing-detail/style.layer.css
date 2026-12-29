@@ -940,6 +940,11 @@
 	flex: 1;
 }
 
+/* A long address must not squeeze the icon beside it. */
+.listora-detail__contact-item svg {
+	flex-shrink: 0;
+}
+
 /* Colored icon circles */
 .listora-detail__contact-icon {
 	display: flex;

@@ -294,6 +294,8 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 	}
 
 	public function test_nothing_is_queued_for_a_user_with_no_data(): void {
+		global $wpdb;
+		$wpdb->query( 'DELETE FROM ' . \WBListora\Workflow\Email_Log::table() ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- fixed name.
 		$empty = self::factory()->user->create();
 		wp_delete_user( $empty );
 		$this->assertSame( 0, $this->pending_jobs( $empty ) );
@@ -404,6 +406,30 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 			$req->set_param( $key, $value );
 		}
 		return rest_get_server()->dispatch( $req );
+	}
+
+	public function test_switching_listora_off_and_on_does_not_lose_a_waiting_deletion(): void {
+		$this->confirm( $this->member );
+		$this->drain_hiding( $this->member );
+		$this->assertSame( 1, $this->pending_jobs( $this->member ) );
+		\WBListora\Workflow\Cron_Scheduler::unschedule_all_jobs( array() ); // What deactivation does.
+		$this->assertSame( 0, $this->pending_jobs( $this->member ) );
+
+		Account_Deletion::requeue_lost_jobs();
+		Account_Deletion::requeue_lost_jobs();
+		$this->assertSame( 1, $this->pending_jobs( $this->member ) );
+		$this->assertNotFalse( has_action( 'wb_listora_daily_cleanup', array( Account_Deletion::class, 'requeue_lost_jobs' ) ) );
+		Account_Deletion::run_erase_job( $this->member, get_current_blog_id() );
+		$this->assertNotFalse( get_userdata( $this->member ), 'The date is kept.' );
+
+		$this->end_wait( $this->member );
+		$this->drain( $this->member );
+		$this->assertFalse( get_userdata( $this->member ) );
+
+		// A job that gave up stays stopped.
+		update_option( 'wb_listora_erase_987654', array( 'request' => 0, 'delete' => false, 'page' => 1, 'tries' => 3 ), false );
+		Account_Deletion::requeue_lost_jobs();
+		$this->assertSame( 0, $this->pending_jobs( 987654 ) );
 	}
 
 	public function test_a_claimed_listing_goes_back_instead_of_being_deleted(): void {
