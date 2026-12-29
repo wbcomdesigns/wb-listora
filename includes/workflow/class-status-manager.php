@@ -767,7 +767,7 @@ class Status_Manager {
 		}
 		$days = max( 0, (int) round( ( self::local_datetime_to_timestamp( substr( $end_date, 0, 10 ) ) - self::local_datetime_to_timestamp( $start ) ) / DAY_IN_SECONDS ) );
 		$last = self::local_datetime_to_timestamp( $until . ' +' . $days . ' days' );
-		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until;
+		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until; // time-ok: a site-local date to calculate with, not to show.
 	}
 
 	/**

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T11:16:38+00:00\n"
+"POT-Creation-Date: 2026-12-29T11:50:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -192,8 +192,8 @@ msgstr ""
 #: blocks/user-dashboard/render.php:468
 #: includes/admin/class-admin.php:1837
 #: includes/admin/class-admin.php:1986
-#: includes/admin/class-admin.php:2266
-#: includes/admin/class-admin.php:2375
+#: includes/admin/class-admin.php:2270
+#: includes/admin/class-admin.php:2384
 #: includes/admin/class-listing-columns.php:631
 msgid "Rejected"
 msgstr ""
@@ -693,7 +693,7 @@ msgid "Cancel deletion"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:643
-#: includes/rest/class-account-controller.php:397
+#: includes/rest/class-account-controller.php:396
 msgid "Deletion cancelled. Your account is back to normal."
 msgstr ""
 
@@ -817,8 +817,8 @@ msgstr ""
 #: blocks/user-dashboard/render.php:872
 #: includes/admin/class-admin.php:1835
 #: includes/admin/class-admin.php:1985
-#: includes/admin/class-admin.php:2264
-#: includes/admin/class-admin.php:2374
+#: includes/admin/class-admin.php:2268
+#: includes/admin/class-admin.php:2383
 msgid "Pending"
 msgstr ""
 
@@ -871,7 +871,7 @@ msgstr ""
 #: blocks/user-dashboard/render.php:942
 #: includes/admin/class-admin.php:528
 #: includes/admin/class-admin.php:529
-#: includes/admin/class-admin.php:2249
+#: includes/admin/class-admin.php:2253
 #: includes/admin/class-email-templates-page.php:437
 #: includes/admin/class-email-templates-page.php:444
 #: includes/admin/class-email-templates-page.php:451
@@ -1338,7 +1338,7 @@ msgid "View Full Dashboard"
 msgstr ""
 
 #: includes/admin/class-admin.php:1023
-#: includes/admin/class-admin.php:2636
+#: includes/admin/class-admin.php:2645
 #: includes/admin/class-listing-columns.php:758
 #: includes/admin/class-listing-columns.php:819
 msgid "Permission denied."
@@ -1610,7 +1610,7 @@ msgid "Approve reviews before they appear on listings, and see which ones visito
 msgstr ""
 
 #: includes/admin/class-admin.php:1834
-#: includes/admin/class-admin.php:2263
+#: includes/admin/class-admin.php:2267
 #: includes/admin/class-email-log-page.php:159
 #: includes/admin/class-leads-page.php:152
 #: templates/blocks/listing-search/filters.php:253
@@ -1622,8 +1622,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1836
 #: includes/admin/class-admin.php:1984
-#: includes/admin/class-admin.php:2265
-#: includes/admin/class-admin.php:2373
+#: includes/admin/class-admin.php:2269
+#: includes/admin/class-admin.php:2382
 #: templates/blocks/user-dashboard/tab-claims.php:34
 msgid "Approved"
 msgstr ""
@@ -1688,7 +1688,7 @@ msgstr ""
 
 #. translators: 1: the default word for one listing, 2: the default word for many listings.
 #: includes/admin/class-admin.php:1893
-#: includes/admin/class-admin.php:2285
+#: includes/admin/class-admin.php:2289
 #: includes/admin/class-leads-page.php:174
 #: includes/admin/class-leads-page.php:305
 #: includes/admin/class-settings-page.php:1164
@@ -1717,7 +1717,7 @@ msgid "Rating"
 msgstr ""
 
 #: includes/admin/class-admin.php:1902
-#: includes/admin/class-admin.php:2291
+#: includes/admin/class-admin.php:2295
 #: includes/admin/class-leads-page.php:181
 #: includes/admin/class-leads-page.php:307
 #: includes/admin/class-services-metabox.php:149
@@ -1742,8 +1742,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1911
 #: includes/admin/class-admin.php:2022
-#: includes/admin/class-admin.php:2300
-#: includes/admin/class-admin.php:2408
+#: includes/admin/class-admin.php:2304
+#: includes/admin/class-admin.php:2417
 #: includes/admin/class-listing-bulk-actions.php:203
 #: includes/admin/class-listing-columns.php:721
 msgid "Approve"
@@ -1751,8 +1751,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1912
 #: includes/admin/class-admin.php:2029
-#: includes/admin/class-admin.php:2301
-#: includes/admin/class-admin.php:2421
+#: includes/admin/class-admin.php:2305
+#: includes/admin/class-admin.php:2430
 #: includes/admin/class-listing-bulk-actions.php:204
 #: includes/admin/class-listing-columns.php:726
 msgid "Reject"
@@ -1760,8 +1760,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1913
 #: includes/admin/class-admin.php:2034
-#: includes/admin/class-admin.php:2302
-#: includes/admin/class-admin.php:2447
+#: includes/admin/class-admin.php:2306
+#: includes/admin/class-admin.php:2456
 #: includes/admin/class-leads-page.php:259
 #: includes/admin/class-services-metabox.php:151
 #: includes/class-assets.php:505
@@ -1861,8 +1861,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:2070
 #: includes/admin/class-admin.php:2100
-#: includes/admin/class-admin.php:2361
-#: includes/admin/class-admin.php:2479
+#: includes/admin/class-admin.php:2370
+#: includes/admin/class-admin.php:2488
 msgid "Deleted user"
 msgstr ""
 
@@ -1909,53 +1909,53 @@ msgstr ""
 msgid "Update reply"
 msgstr ""
 
-#: includes/admin/class-admin.php:2251
+#: includes/admin/class-admin.php:2255
 msgid "Business owners asking to take over a listing. Approving gives them the listing."
 msgstr ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2280
+#: includes/admin/class-admin.php:2284
 #, php-format
 msgid "%s claim"
 msgid_plural "%s claims"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:2283
+#: includes/admin/class-admin.php:2287
 msgid "Search by listing, name or email"
 msgstr ""
 
-#: includes/admin/class-admin.php:2286
-#: includes/admin/class-admin.php:2479
+#: includes/admin/class-admin.php:2290
+#: includes/admin/class-admin.php:2488
 #: includes/admin/class-email-templates-page.php:445
 #: includes/admin/class-email-templates-page.php:452
 msgid "Claimant"
 msgstr ""
 
-#: includes/admin/class-admin.php:2288
+#: includes/admin/class-admin.php:2292
 msgid "Proof"
 msgstr ""
 
-#: includes/admin/class-admin.php:2293
+#: includes/admin/class-admin.php:2297
 #: includes/privacy/class-privacy-exporter.php:241
 #: includes/privacy/class-privacy-exporter.php:350
 msgid "Submitted"
 msgstr ""
 
-#: includes/admin/class-admin.php:2306
+#: includes/admin/class-admin.php:2310
 msgid "No claims waiting"
 msgstr ""
 
-#: includes/admin/class-admin.php:2306
+#: includes/admin/class-admin.php:2310
 msgid "No claims yet"
 msgstr ""
 
-#: includes/admin/class-admin.php:2307
+#: includes/admin/class-admin.php:2311
 msgid "Business owners claim their listing from its page. New claims appear here."
 msgstr ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2328
+#: includes/admin/class-admin.php:2333
 #, php-format
 msgid "%s claim approved. The listing now belongs to the claimant."
 msgid_plural "%s claims approved. Each listing now belongs to its claimant."
@@ -1963,7 +1963,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2330
+#: includes/admin/class-admin.php:2335
 #, php-format
 msgid "%s claim rejected. The claimant has been told."
 msgid_plural "%s claims rejected. The claimants have been told."
@@ -1971,7 +1971,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2332
+#: includes/admin/class-admin.php:2337
 #, php-format
 msgid "%s claim deleted."
 msgid_plural "%s claims deleted."
@@ -1979,7 +1979,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2342
+#: includes/admin/class-admin.php:2347
 #, php-format
 msgid "%s claim was already decided (perhaps in another tab or by another moderator) and was left as it was."
 msgid_plural "%s claims were already decided (perhaps in another tab or by another moderator) and were left as they were."
@@ -1987,7 +1987,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of claims.
-#: includes/admin/class-admin.php:2346
+#: includes/admin/class-admin.php:2351
+#, php-format
+msgid "%s claim was skipped: that member's account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion."
+msgid_plural "%s claims were skipped: those members' accounts are waiting to be deleted, and the listings would be deleted with them. Reject the claims, or approve them if they cancel the deletion."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of claims.
+#: includes/admin/class-admin.php:2355
 #, php-format
 msgid "%s claim was skipped: that listing already has an approved claim. Reject or reverse it first."
 msgid_plural "%s claims were skipped: those listings already have an approved claim. Reject or reverse it first."
@@ -1995,7 +2003,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of other claims by the same member.
-#: includes/admin/class-admin.php:2385
+#: includes/admin/class-admin.php:2394
 #, php-format
 msgid "%d other claim"
 msgid_plural "%d other claims"
@@ -2003,37 +2011,37 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: listing title, 2: claimant name.
-#: includes/admin/class-admin.php:2413
+#: includes/admin/class-admin.php:2422
 #, php-format
 msgid "\"%1$s\" will be handed to %2$s, and any other pending claims on it are rejected. %2$s is told the claim was approved."
 msgstr ""
 
 #. translators: %s: claimant name.
-#: includes/admin/class-admin.php:2425
+#: includes/admin/class-admin.php:2434
 #, php-format
 msgid "%s is told the claim was rejected. You can add a reason below; it goes in that email."
 msgstr ""
 
-#: includes/admin/class-admin.php:2433
+#: includes/admin/class-admin.php:2442
 msgid "Reverse approval"
 msgstr ""
 
 #. translators: 1: listing title, 2: claimant name, 3: previous owner name.
-#: includes/admin/class-admin.php:2439
+#: includes/admin/class-admin.php:2448
 #, php-format
 msgid "\"%1$s\" will be taken back from %2$s and returned to %3$s. %2$s is told the claim was rejected."
 msgstr ""
 
-#: includes/admin/class-admin.php:2442
+#: includes/admin/class-admin.php:2451
 msgid "you"
 msgstr ""
 
-#: includes/admin/class-admin.php:2450
+#: includes/admin/class-admin.php:2459
 msgid "The claim record is removed. Who owns the listing does not change."
 msgstr ""
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin.php:2459
+#: includes/admin/class-admin.php:2468
 #, php-format
 msgid "%d document"
 msgid_plural "%d documents"
@@ -2041,56 +2049,56 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin.php:2459
+#: includes/admin/class-admin.php:2468
 msgid "None given"
 msgstr ""
 
-#: includes/admin/class-admin.php:2483
+#: includes/admin/class-admin.php:2492
 msgid "Proof of ownership"
 msgstr ""
 
-#: includes/admin/class-admin.php:2484
+#: includes/admin/class-admin.php:2493
 msgid "No statement given."
 msgstr ""
 
-#: includes/admin/class-admin.php:2487
+#: includes/admin/class-admin.php:2496
 msgid "Documents"
 msgstr ""
 
-#: includes/admin/class-admin.php:2497
+#: includes/admin/class-admin.php:2506
 msgid "Proof document"
 msgstr ""
 
-#: includes/admin/class-admin.php:2504
+#: includes/admin/class-admin.php:2513
 msgid "Other claims by this member"
 msgstr ""
 
-#: includes/admin/class-admin.php:2506
+#: includes/admin/class-admin.php:2515
 msgid "None. This is their only claim."
 msgstr ""
 
 #. translators: %d: number of further claims.
-#: includes/admin/class-admin.php:2515
+#: includes/admin/class-admin.php:2524
 #, php-format
 msgid "and %d more"
 msgid_plural "and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:2581
+#: includes/admin/class-admin.php:2590
 msgid "No integration specified."
 msgstr ""
 
-#: includes/admin/class-admin.php:2592
+#: includes/admin/class-admin.php:2601
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/admin/class-admin.php:2596
+#: includes/admin/class-admin.php:2605
 #: includes/integrations/class-companion-installer.php:43
 msgid "You do not have permission to install plugins."
 msgstr ""
 
-#: includes/admin/class-admin.php:2642
+#: includes/admin/class-admin.php:2651
 #: includes/rest/class-admin-actions-controller.php:505
 msgid "Migration not found."
 msgstr ""
@@ -2840,8 +2848,8 @@ msgstr ""
 #: includes/admin/class-demo-import-admin.php:190
 #: includes/import-export/class-background-import.php:1529
 #: includes/import-export/class-background-import.php:1536
-#: includes/rest/class-claims-controller.php:639
 #: includes/rest/class-claims-controller.php:647
+#: includes/rest/class-claims-controller.php:655
 #: includes/rest/class-import-export-controller.php:395
 #: includes/rest/class-import-export-controller.php:402
 #: includes/rest/class-listing-types-controller.php:318
@@ -4840,7 +4848,7 @@ msgstr ""
 
 #: includes/admin/class-report-metabox.php:58
 #: includes/class-template-helpers.php:885
-#: includes/core/class-member-reports.php:34
+#: includes/core/class-member-reports.php:33
 msgid "Something else"
 msgstr ""
 
@@ -8303,7 +8311,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-template-helpers.php:879
-#: includes/core/class-member-reports.php:30
+#: includes/core/class-member-reports.php:29
 msgid "Spam or advertising"
 msgstr ""
 
@@ -12412,19 +12420,19 @@ msgstr ""
 msgid "That member no longer exists."
 msgstr ""
 
-#: includes/core/class-member-reports.php:31
+#: includes/core/class-member-reports.php:30
 msgid "Abusive or offensive behaviour"
 msgstr ""
 
-#: includes/core/class-member-reports.php:32
+#: includes/core/class-member-reports.php:31
 msgid "Fake account or impersonation"
 msgstr ""
 
-#: includes/core/class-member-reports.php:33
+#: includes/core/class-member-reports.php:32
 msgid "Harassment or threats"
 msgstr ""
 
-#: includes/core/class-member-reports.php:64
+#: includes/core/class-member-reports.php:74
 msgid "You have already reported this member."
 msgstr ""
 
@@ -14674,43 +14682,43 @@ msgstr ""
 msgid "Your account is waiting to be deleted, so it can't post or change anything. Choose Cancel deletion under Manage account in the app, or on your dashboard, to use it again."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:658
+#: includes/privacy/class-account-deletion.php:660
 msgid "with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:659
+#: includes/privacy/class-account-deletion.php:661
 msgid "Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them."
 msgstr ""
 
 #. translators: 1: date, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:671
+#: includes/privacy/class-account-deletion.php:673
 #, php-format
 msgid "Your account will be deleted on %1$s, %2$s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:672
+#: includes/privacy/class-account-deletion.php:674
 msgid "Until then it is paused: you can't post, and others can't see your listings, reviews or profile. Changed your mind? Choose Cancel deletion in the app under Manage account, or on your dashboard, before that date."
 msgstr ""
 
 #. translators: 1: number of days, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:676
+#: includes/privacy/class-account-deletion.php:678
 #, php-format
 msgid "After you confirm, your account is paused and deleted %1$d day later, %2$s"
 msgid_plural "After you confirm, your account is paused and deleted %1$d days later, %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/privacy/class-account-deletion.php:677
+#: includes/privacy/class-account-deletion.php:679
 msgid "You can cancel any time before then in the app under Manage account, or on your dashboard."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/privacy/class-account-deletion.php:782
+#: includes/privacy/class-account-deletion.php:784
 #, php-format
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1554
+#: includes/privacy/class-account-deletion.php:1556
 msgid "You can only cancel your own account deletion."
 msgstr ""
 
@@ -14813,35 +14821,35 @@ msgstr ""
 msgid "Choose a subcategory of %s."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:103
+#: includes/rest/class-account-controller.php:102
 msgid "The account password: the wait starts at once."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:108
+#: includes/rest/class-account-controller.php:107
 msgid "email: send the confirmation link instead, for a member without a password they know."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:170
+#: includes/rest/class-account-controller.php:169
 msgid "The member to block."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:192
+#: includes/rest/class-account-controller.php:191
 msgid "The member to unblock."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:265
+#: includes/rest/class-account-controller.php:264
 msgid "You will no longer see this member’s reviews, and they cannot contact you."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:377
+#: includes/rest/class-account-controller.php:376
 msgid "Your account has no password you can enter here. Choose \"I don't know my password\" and we will email you a confirmation link."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:380
+#: includes/rest/class-account-controller.php:379
 msgid "That password is not right. If you don't know it, choose \"I don't know my password\"."
 msgstr ""
 
-#: includes/rest/class-account-controller.php:435
+#: includes/rest/class-account-controller.php:434
 msgid "Administrators delete accounts in Users, not from the app."
 msgstr ""
 
@@ -15121,18 +15129,22 @@ msgid "The claim could not be saved, so nothing was changed. Please try again."
 msgstr ""
 
 #: includes/rest/class-claims-controller.php:598
+msgid "This member's account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion."
+msgstr ""
+
+#: includes/rest/class-claims-controller.php:606
 msgid "This listing already has an approved claim. Reject or reverse it before approving another."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:616
+#: includes/rest/class-claims-controller.php:624
 msgid "Claim approved. Listing ownership transferred."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:617
+#: includes/rest/class-claims-controller.php:625
 msgid "Claim rejected."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:738
+#: includes/rest/class-claims-controller.php:748
 msgid "Auto-rejected: another claim on this listing was approved."
 msgstr ""
 
@@ -18332,7 +18344,7 @@ msgstr ""
 #: templates/emails/claim-submitted.php:29
 #: templates/emails/listing-pending-admin.php:28
 #: templates/emails/listing-submitted.php:40
-#: templates/emails/review-pending.php:31
+#: templates/emails/review-pending.php:28
 msgid "Hi Admin,"
 msgstr ""
 
@@ -18356,7 +18368,7 @@ msgstr ""
 #: templates/emails/listing-reported.php:50
 #: templates/emails/listing-submitted.php:58
 #: templates/emails/listing-verify-email.php:58
-#: templates/emails/review-pending.php:57
+#: templates/emails/review-pending.php:54
 msgid "Listing:"
 msgstr ""
 
@@ -18675,17 +18687,17 @@ msgstr ""
 msgid "View Your Review"
 msgstr ""
 
-#: templates/emails/review-pending.php:24
+#: templates/emails/review-pending.php:21
 msgid "A review waits for your approval"
 msgstr ""
 
 #. translators: 1: reviewer name, 2: listing title
-#: templates/emails/review-pending.php:37
+#: templates/emails/review-pending.php:34
 #, php-format
 msgid "%1$s reviewed the listing \"%2$s\". It stays hidden until you approve it."
 msgstr ""
 
-#: templates/emails/review-pending.php:65
+#: templates/emails/review-pending.php:62
 msgid "Check the review"
 msgstr ""
 

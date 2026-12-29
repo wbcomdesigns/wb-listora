@@ -1,5 +1,4 @@
 <?php
-// phpcs:ignoreFile -- vendored dev tool (synced from the portfolio skill), not shipped in the release zip.
 /**
  * core-first-check.php - fail when a plugin re-implements what WordPress core already offers.
  *
@@ -18,13 +17,13 @@
  * Usage:  php core-first-check.php [plugin-dir]
  * Allow:  <plugin-dir>/.core-first-allow, one "CFn path/fragment  # reason" per line; a finding
  *         is allowed when its check id matches and its file path contains the fragment.
- * Exit:   0 clean, 1 findings.
+ * Exit:   0 clean, 1 findings, 2 usage error (no such dir, or no PHP file scanned: wrong path).
  */
 
 $dir = rtrim( $argv[1] ?? '.', '/' );
 if ( ! is_dir( $dir ) ) {
-	fwrite( STDERR, "no such dir: $dir\n" );
-	exit( 1 );
+	echo "core-first: no such dir: $dir\n";
+	exit( 2 );
 }
 
 $allow = array();
@@ -37,9 +36,10 @@ if ( is_file( "$dir/.core-first-allow" ) ) {
 	}
 }
 
-$skip  = '#/(vendor|node_modules|libs|lib|tests?|bin|tools|dist|build|\.git)/#';
+$skip  = '#/(vendor|node_modules|libs|lib|tests?|bin|tools|dist|build|\.git|\.[a-z-]*cache)/#';
 $files = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
-$found = array();
+$found   = array();
+$scanned = 0;
 
 $report = static function ( $id, $file, $line, $msg ) use ( &$found, $allow, $dir ) {
 	$rel = substr( $file, strlen( $dir ) + 1 );
@@ -93,6 +93,7 @@ foreach ( $files as $file ) {
 	if ( 'php' !== $file->getExtension() || preg_match( $skip, substr( $path, strlen( $dir ) ) ) ) {
 		continue;
 	}
+	++$scanned;
 	$src    = file_get_contents( $path );
 	$tokens = token_get_all( $src );
 
@@ -146,6 +147,12 @@ foreach ( $files as $file ) {
 			$report( 'CF4', $path, $line, "$name() calls wp_cache_flush_group() unguarded; many backends cannot flush a group - move a last_changed token, or guard with wp_cache_supports( 'flush_group' )" );
 		}
 	}
+}
+
+// A gate that scanned nothing has checked nothing: a wrong path must not read as clean.
+if ( ! $scanned ) {
+	echo "core-first: no PHP files scanned under $dir - wrong path?\n";
+	exit( 2 );
 }
 
 $found = array_unique( $found );

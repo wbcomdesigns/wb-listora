@@ -76,8 +76,8 @@ class ReportMemberTest extends WP_UnitTestCase {
 	private function leftovers( int $gone ): array {
 		global $wpdb;
 		return array(
-			'meta_about' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = %s", $gone, Member_Reports::META ) ),
-			'meta_by'    => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value LIKE %s", Member_Reports::META, '%' . $wpdb->esc_like( '"user_id";i:' . $gone . ';' ) . '%' ) ),
+			'meta_about' => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key = %s", $gone, Member_Reports::meta_key() ) ),
+			'meta_by'    => (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value LIKE %s", Member_Reports::meta_key(), '%' . $wpdb->esc_like( '"user_id";i:' . $gone . ';' ) . '%' ) ),
 			'by_helper'  => Member_Reports::has_any( $gone ),
 		);
 	}
@@ -157,5 +157,24 @@ class ReportMemberTest extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$views = ( new \WBListora\Admin\User_Moderation() )->add_reported_view( array() );
 		$this->assertStringContainsString( '(1)', $views['listora_reported'] );
+	}
+
+	public function test_a_moderator_does_not_see_who_reported_them() {
+		$mod = self::factory()->user->create( array( 'role' => 'subscriber' ) );
+		get_user_by( 'id', $mod )->add_cap( 'moderate_listora_reviews' );
+		Member_Reports::add( $mod, $this->reporter, 'spam', 'About the moderator' );
+		Member_Reports::add( $this->target, $this->reporter, 'spam', '' );
+		$ids = static fn () => array_column( rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/members/reports' ) )->get_data(), 'user_id' );
+
+		wp_set_current_user( $mod );
+		$this->assertSame( array( $this->target ), $ids() );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertContains( $mod, $ids() );
+	}
+
+	public function test_reports_are_kept_per_site() {
+		Member_Reports::add( $this->target, $this->reporter, 'spam', '' );
+		$this->assertSame( '', get_user_meta( $this->target, Member_Reports::META, true ), 'A network-wide key would show them on every site.' );
+		$this->assertCount( 1, get_user_option( Member_Reports::META, $this->target ) );
 	}
 }

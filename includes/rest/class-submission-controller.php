@@ -1990,6 +1990,11 @@ class Submission_Controller extends WP_REST_Controller {
 	 * @param int|string $listing_or_type Listing ID (edit) or type slug (create).
 	 */
 	private function get_submission_status( $listing_or_type ) {
+		// A listing a person refused goes back to a person, also after it was a draft in between.
+		if ( is_int( $listing_or_type ) && \WBListora\Workflow\Status_Manager::was_refused( $listing_or_type ) && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			return 'pending';
+		}
+
 		if ( 'auto' === wb_listora_listing_moderation( $listing_or_type ) ) {
 			return 'publish';
 		}

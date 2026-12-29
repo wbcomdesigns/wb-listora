@@ -45,7 +45,7 @@ The mobile app shows your logo without extra setup.
 * New      - Members can report another member from the app; reports show on the member's profile and in the Users list.
 * New      - Staff are emailed when a member is reported, without naming anyone, and the Users list has a Reported filter.
 * New      - The site admin gets an email when a review waits for approval. Switch it off under Settings > Notifications.
-* New      - Delete my account waits 7 days: confirming from the email pauses the account and hides its listings (including ones waiting for approval), reviews, quotes and profile, and Cancel deletion brings everything back.
+* New      - Delete my account waits 7 days: confirming from the email pauses the account and hides its listings (including ones waiting for approval), reviews, quotes and profile, and Cancel deletion brings everything back. A claim by a waiting member can be rejected but not approved.
 * New      - The member's dashboard shows the deletion date with a Cancel deletion button, and Listora > Tools > Account deletions lists every member waiting, with Cancel.
 * New      - Featured Listings block: a Title field in the editor, in the theme's own heading style, and a switch to hide See all.
 * New      - AI tools can count the whole site with the `get-site-overview` ability: listings, reviews, claims and messages. Administrators only.

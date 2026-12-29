@@ -402,7 +402,7 @@ class Moderation_Controller extends WP_REST_Controller {
 	 */
 	public function get_member_reports( $request ) {
 		$per_page = (int) $request['per_page'];
-		$query    = Member_Reports::query( (int) $request['page'], $per_page );
+		$query    = Member_Reports::query( (int) $request['page'], $per_page, current_user_can( 'manage_options' ) ? 0 : get_current_user_id() );
 
 		$items = array();
 		foreach ( $query->get_results() as $user ) {

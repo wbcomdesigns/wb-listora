@@ -251,7 +251,7 @@ class Account_Deletion {
 				sprintf(
 					/* translators: %s: site name. */
 					__( '[%s] Your account deletion was cancelled', 'wb-listora' ),
-					wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES )
+					wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ) // decode-ok: an email subject is plain text.
 				),
 				__( 'The deletion of your account was cancelled. Your account is back to normal and nothing was deleted.', 'wb-listora' ) . "\n\n" . sprintf(
 					/* translators: %s: the lost-password page. */
@@ -369,7 +369,7 @@ class Account_Deletion {
 			sprintf(
 				/* translators: 1: site name, 2: date. */
 				__( '[%1$s] Your account will be deleted on %2$s', 'wb-listora' ),
-				wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ),
+				wp_specialchars_decode( (string) get_option( 'blogname' ), ENT_QUOTES ), // decode-ok: an email subject is plain text.
 				wb_listora_date_label( $after )
 			),
 			self::wait_notice( $after ) . "\n\n" . sprintf(

@@ -2546,7 +2546,7 @@
         "mixed($new_status) $new_status",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-claims-controller.php:610",
+      "where": "includes/rest/class-claims-controller.php:618",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -3547,7 +3547,7 @@
         "int $listing_id",
         "mixed($claimant) $claimant"
       ],
-      "where": "includes/rest/class-claims-controller.php:868",
+      "where": "includes/rest/class-claims-controller.php:880",
       "purpose": "Admin approval workflow",
       "consumed_by": [
         {
@@ -3576,7 +3576,7 @@
         "int $claim_id",
         "int"
       ],
-      "where": "includes/rest/class-claims-controller.php:742",
+      "where": "includes/rest/class-claims-controller.php:754",
       "purpose": "Admin approval workflow",
       "consumed_by": [
         {
@@ -4786,7 +4786,7 @@
         "int $listing_id",
         "array $context"
       ],
-      "where": "includes/rest/class-claims-controller.php:855",
+      "where": "includes/rest/class-claims-controller.php:867",
       "purpose": "Post-action hook fired after Free writes _listora_is_claimed; Pro listens to sync search-index is_claimed column (INV-12.1).",
       "consumed_by": [
         {

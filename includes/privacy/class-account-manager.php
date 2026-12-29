@@ -415,7 +415,7 @@ class Account_Manager {
 				$where .= " AND NOT ( {$same} )";
 			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- validated identifiers, prepared values.
-			if ( $wpdb->get_var( "SELECT 1 FROM {$plan['table']} WHERE {$where} LIMIT 1" ) ) {
+			if ( $wpdb->get_var( "SELECT 1 FROM {$plan['table']} WHERE {$where} LIMIT 1" ) ) { // gate-ok: $where is prepared above, the names come from the plugin's own table map.
 				return true;
 			}
 		}

@@ -61,7 +61,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_expired_listing_notice` | filter | mixed($message) $message, mixed | `blocks/listing-detail/render.php:444` | - |
 | `wb_listora_listing_actions` | filter | array $actions, int $post_id | `includes/class-template-helpers.php:1972` | - |
 | `wb_listora_listing_approved_in_space` | action | int $listing, int $space_id, int $actor_id | `includes/rest/class-space-listings-controller.php:266` | - |
-| `wb_listora_listing_claimed` | action | int $listing_id, array $context | `includes/rest/class-claims-controller.php:855` | `wb-listora-pro` |
+| `wb_listora_listing_claimed` | action | int $listing_id, array $context | `includes/rest/class-claims-controller.php:865` | `wb-listora-pro` |
 | `wb_listora_listing_data_deleted` | action | int $post_id, \WP_Post $post | `includes/core/class-listing-data-eraser.php:137` | `wb-listora-pro` |
 | `wb_listora_listing_expiration_date` | filter | string $expiry_iso, int $post_id, array $context | `includes/rest/class-listings-controller.php:2159` | `wb-listora-pro` |
 | `wb_listora_listing_expired` | action | int $post_id | `includes/workflow/class-expiration-cron.php:218` | `wb-listora-pro` |
@@ -95,7 +95,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_listing_updated` | action | int $post_id, mixed, WP_REST_Request $request | `includes/rest/class-submission-controller.php:1476` | - |
 | `wb_listora_listing_verify_email` | action | int $post_id, mixed($token) $token | `includes/workflow/class-email-verification.php:216` | - |
 | `wb_listora_listing_{$new_status}` | action | mixed $new_status, mixed $old_status, mixed $post_id, mixed $registry, mixed $type | `includes/workflow/class-status-manager.php:596` | - |
-| `wb_listora_max_stored_listing_reports` | filter | int | `includes/core/class-member-reports.php:77` | - |
+| `wb_listora_max_stored_listing_reports` | filter | int | `includes/core/class-member-reports.php:87` | - |
 | `wb_listora_media_attached_to_listing` | action | int $listing_id, array $attachment_ids, int $attached | `includes/media-helpers.php:239` | - |
 | `wb_listora_member_listing_statuses` | filter | string[] $statuses | `includes/helpers.php:389` | - |
 | `wb_listora_payment_listing_abandoned` | action | _(none)_ | `includes/workflow/class-expiration-cron.php:273` | - |
@@ -189,9 +189,9 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_dashboard_claims` | action | mixed($view_data) $view_data | `templates/blocks/user-dashboard/tab-claims.php:43` | - |
 | `wb_listora_before_delete_claim` | filter | true\|\WP_Error $check, int $id, \WP_REST_Request\|null $request | `includes/core/class-claims-model.php:86` | - |
 | `wb_listora_before_update_claim` | filter | bool, int $claim_id, WP_REST_Request $request | `includes/rest/class-claims-controller.php:566` | - |
-| `wb_listora_claim_approved` | action | int $claim_id, int $listing_id, mixed($claimant) $claimant | `includes/rest/class-claims-controller.php:868` | `wb-listora-pro` |
-| `wb_listora_claim_rejected` | action | int $claim_id, int | `includes/rest/class-claims-controller.php:742` | - |
-| `wb_listora_claim_revoked` | action | int $claim_id, int $listing_id, int $claimant | `includes/rest/class-claims-controller.php:759` | - |
+| `wb_listora_claim_approved` | action | int $claim_id, int $listing_id, mixed($claimant) $claimant | `includes/rest/class-claims-controller.php:878` | `wb-listora-pro` |
+| `wb_listora_claim_rejected` | action | int $claim_id, int | `includes/rest/class-claims-controller.php:752` | - |
+| `wb_listora_claim_revoked` | action | int $claim_id, int $listing_id, int $claimant | `includes/rest/class-claims-controller.php:769` | - |
 | `wb_listora_rest_prepare_claim` | filter | mixed($response_data) $response_data, int $claim_id, WP_REST_Request $request | `includes/rest/class-claims-controller.php:302` | - |
 
 ### Search & Filters (20)
@@ -265,7 +265,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_member_has_data` | filter | _(none)_ | `includes/privacy/class-account-deletion.php:997` | - |
 | `wb_listora_member_notification_events` | filter | array $events | `includes/rest/class-dashboard-controller.php:64` | `wb-listora-pro` |
 | `wb_listora_member_profile_url` | filter | mixed $user_profile_url, mixed $user_id, mixed $review_data, mixed $row, mixed $user | `includes/rest/class-reviews-controller.php:409` | `wb-listora-pro` |
-| `wb_listora_member_reported` | action | _(none)_ | `includes/core/class-member-reports.php:91` | - |
+| `wb_listora_member_reported` | action | _(none)_ | `includes/core/class-member-reports.php:101` | - |
 | `wb_listora_member_suspended` | action | _(none)_ | `includes/core/class-member-suspension.php:241` | - |
 | `wb_listora_member_unblocked` | action | $user_id, $target | `includes/core/class-member-blocks.php:263` | - |
 | `wb_listora_member_unsuspended` | action | _(none)_ | `includes/core/class-member-suspension.php:269` | - |

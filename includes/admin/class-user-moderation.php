@@ -132,7 +132,7 @@ class User_Moderation {
 			return;
 		}
 
-		$query->set( 'meta_key', Member_Reports::META ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- indexed meta_key.
+		$query->set( 'meta_key', Member_Reports::meta_key() ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- indexed meta_key.
 		$query->set( 'meta_compare', 'EXISTS' );
 	}
 

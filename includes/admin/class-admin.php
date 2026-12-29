@@ -2180,6 +2180,7 @@ class Admin {
 		$done    = 0;
 		$same    = 0;
 		$claimed = 0;
+		$leaving = 0;
 		foreach ( $ids as $id ) {
 			if ( 'delete' === $action ) {
 				$done += true === \WBListora\Core\Claims_Model::delete( $id ) ? 1 : 0;
@@ -2194,10 +2195,12 @@ class Admin {
 				++$same;
 			} elseif ( 'already_claimed' === $result ) {
 				++$claimed;
+			} elseif ( 'claimant_leaving' === $result ) {
+				++$leaving;
 			}
 		}
 
-		$back = remove_query_arg( array( 'claim_action', 'claim_id', 'claim_reason', '_wpnonce', 'listora_notice', 'n', 'same', 'claimed' ), wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=listora-claims' ) );
+		$back = remove_query_arg( array( 'claim_action', 'claim_id', 'claim_reason', '_wpnonce', 'listora_notice', 'n', 'same', 'claimed', 'leaving' ), wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=listora-claims' ) );
 		wp_safe_redirect(
 			add_query_arg(
 				array(
@@ -2205,6 +2208,7 @@ class Admin {
 					'n'              => $done,
 					'same'           => $same,
 					'claimed'        => $claimed,
+					'leaving'        => $leaving,
 				),
 				$back
 			)
@@ -2322,6 +2326,7 @@ class Admin {
 		$done    = isset( $_GET['n'] ) ? absint( $_GET['n'] ) : 0;
 		$same    = isset( $_GET['same'] ) ? absint( $_GET['same'] ) : 0;
 		$claimed = isset( $_GET['claimed'] ) ? absint( $_GET['claimed'] ) : 0;
+		$leaving = isset( $_GET['leaving'] ) ? absint( $_GET['leaving'] ) : 0;
 		// phpcs:enable
 		$texts = array(
 			/* translators: %s: number of claims. */
@@ -2340,6 +2345,10 @@ class Admin {
 		if ( $same ) {
 			/* translators: %s: number of claims. */
 			echo '<div class="notice notice-info listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was already decided (perhaps in another tab or by another moderator) and was left as it was.', '%s claims were already decided (perhaps in another tab or by another moderator) and were left as they were.', $same, 'wb-listora' ), number_format_i18n( $same ) ) ) . '</p></div>';
+		}
+		if ( $leaving ) {
+			/* translators: %s: number of claims. */
+			echo '<div class="notice notice-warning listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was skipped: that member\'s account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion.', '%s claims were skipped: those members\' accounts are waiting to be deleted, and the listings would be deleted with them. Reject the claims, or approve them if they cancel the deletion.', $leaving, 'wb-listora' ), number_format_i18n( $leaving ) ) ) . '</p></div>';
 		}
 		if ( $claimed ) {
 			/* translators: %s: number of claims. */

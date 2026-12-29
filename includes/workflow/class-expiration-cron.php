@@ -285,7 +285,7 @@ class Expiration_Cron {
 	 * the draft reminder notification and sets the meta to prevent re-sending.
 	 */
 	public function send_draft_reminders() {
-		$cutoff = get_date_from_gmt( gmdate( 'Y-m-d H:i:s', time() - ( 48 * HOUR_IN_SECONDS ) ) );
+		$cutoff = get_date_from_gmt( gmdate( 'Y-m-d H:i:s', time() - ( 48 * HOUR_IN_SECONDS ) ) ); // time-ok: compared with post_modified, which WordPress keeps in site time.
 
 		$this->process_in_batches(
 			array(

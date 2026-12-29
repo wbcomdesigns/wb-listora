@@ -46,6 +46,10 @@ Approving a claim transfers `post_author`, sets `_listora_is_claimed`, updates t
 - **Expect**: notice "1 claim approved. The listing now belongs to the claimant."; row under Approved; row actions now include "Reverse approval".
 - **Read-back**: step 3.
 
+### 2b. A claimant whose account waits to be deleted (2.3.1)
+- **Action**: as the claimant confirm Delete my account, then Approve their pending claim (row, bulk and `PUT /listora/v1/claims/{id}`).
+- **Expect**: a warning that the claim was skipped and why; REST answers 409 `listora_claimant_leaving`; the listing keeps its owner. Reject still works, and Approve works after Cancel deletion.
+
 ### 3. Ownership and flags
 - **Action**:
   ```bash

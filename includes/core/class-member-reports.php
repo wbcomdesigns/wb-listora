@@ -2,8 +2,7 @@
 /**
  * Reports against a member (App Store Guideline 1.2).
  *
- * Stored on the REPORTED member as user meta, the way blocks are stored on the
- * blocker: no new table or option, and WordPress drops it with the account.
+ * Stored on the REPORTED member as user meta, per site of a network; WordPress drops it with the account.
  * Same row shape and 200-row cap as listing reports.
  *
  * @package WBListora\Core
@@ -36,13 +35,24 @@ class Member_Reports {
 	}
 
 	/**
+	 * The user meta key of this site's reports.
+	 *
+	 * @return string
+	 */
+	public static function meta_key(): string {
+		global $wpdb;
+
+		return $wpdb->get_blog_prefix() . self::META;
+	}
+
+	/**
 	 * Reports on a member.
 	 *
 	 * @param int $user_id Reported member.
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function get( int $user_id ): array {
-		$raw = get_user_meta( $user_id, self::META, true );
+		$raw = get_user_meta( $user_id, self::meta_key(), true );
 
 		return is_array( $raw ) ? array_values( array_filter( $raw, 'is_array' ) ) : array();
 	}
@@ -79,7 +89,7 @@ class Member_Reports {
 			$reports = array_slice( $reports, -$max );
 		}
 
-		update_user_meta( $user_id, self::META, $reports );
+		update_user_meta( $user_id, self::meta_key(), $reports );
 
 		/**
 		 * Fires after a member is reported.
@@ -100,7 +110,7 @@ class Member_Reports {
 	 * @return void
 	 */
 	public static function clear( int $user_id ): void {
-		delete_user_meta( $user_id, self::META );
+		delete_user_meta( $user_id, self::meta_key() );
 	}
 
 	/**
@@ -108,13 +118,15 @@ class Member_Reports {
 	 *
 	 * @param int $page     Page, from 1.
 	 * @param int $per_page Page size.
+	 * @param int $without  Member to leave out: a moderator does not see who reported them.
 	 * @return \WP_User_Query
 	 */
-	public static function query( int $page = 1, int $per_page = 20 ): \WP_User_Query {
+	public static function query( int $page = 1, int $per_page = 20, int $without = 0 ): \WP_User_Query {
 		return new \WP_User_Query(
 			array(
 				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- indexed meta_key, paged.
-				'meta_key'    => self::META,
+				'meta_key'    => self::meta_key(),
+				'exclude'     => $without > 0 ? array( $without ) : array(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- one id.
 				'number'      => $per_page,
 				'paged'       => $page,
 				'orderby'     => 'ID',
@@ -138,7 +150,7 @@ class Member_Reports {
 		$ids = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value LIKE %s" . ( $limit > 0 ? ' LIMIT ' . (int) $limit : '' ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- int.
-				self::META,
+				self::meta_key(),
 				'%' . $wpdb->esc_like( '"user_id";i:' . $reporter . ';' ) . '%'
 			)
 		);
@@ -161,7 +173,7 @@ class Member_Reports {
 			$reports = self::get( $target );
 			$kept    = array_values( array_filter( $reports, static fn ( $r ) => (int) ( $r['user_id'] ?? 0 ) !== $user_id ) );
 			$removed += count( $reports ) - count( $kept );
-			$kept ? update_user_meta( $target, self::META, $kept ) : self::clear( $target );
+			$kept ? update_user_meta( $target, self::meta_key(), $kept ) : self::clear( $target );
 		}
 
 		return $removed;

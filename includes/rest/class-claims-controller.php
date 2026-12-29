@@ -592,6 +592,14 @@ class Claims_Controller extends WP_REST_Controller {
 			);
 		}
 
+		if ( 'claimant_leaving' === $change_result ) {
+			return new \WP_Error(
+				'listora_claimant_leaving',
+				__( 'This member\'s account is waiting to be deleted, and the listing would be deleted with it. Reject the claim, or approve it if they cancel the deletion.', 'wb-listora' ),
+				array( 'status' => 409 )
+			);
+		}
+
 		if ( 'already_claimed' === $change_result ) {
 			return new \WP_Error(
 				'listora_already_claimed',
@@ -673,9 +681,8 @@ class Claims_Controller extends WP_REST_Controller {
 	 * @param string      $status   'approved' or 'rejected'.
 	 * @param string      $context  Where the change came from, passed to listeners.
 	 * @param string|null $notes    Admin notes to store, or null to keep them.
-	 * @return string 'updated', 'unchanged', 'missing', 'failed' (the status write
-	 *                did not go through, nothing else was touched), or 'already_claimed'
-	 *                (another claim on the listing is already approved).
+	 * @return string 'updated', 'unchanged', 'missing', 'failed' (nothing was changed), 'already_claimed', or
+	 *                'claimant_leaving' (their account waits to be deleted, and the listing would go with it).
 	 */
 	public static function change_status( $claim_id, $status, $context, $notes = null ) {
 		global $wpdb;
@@ -699,6 +706,9 @@ class Claims_Controller extends WP_REST_Controller {
 		// existing claim first.
 		if ( 'approved' === $status && get_post_meta( $listing_id, '_listora_is_claimed', true ) ) {
 			return 'already_claimed';
+		}
+		if ( 'approved' === $status && \WBListora\Privacy\Account_Deletion::is_paused( (int) $claim['user_id'] ) ) {
+			return 'claimant_leaving';
 		}
 
 		$data = array(

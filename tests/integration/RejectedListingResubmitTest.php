@@ -194,4 +194,19 @@ class RejectedListingResubmitTest extends WP_UnitTestCase {
 		$this->assertSame( 'Settings', $submenu['listora'][2][0] );
 		list( $menu, $submenu ) = $keep;
 	}
+
+	public function test_a_refused_listing_that_became_a_draft_still_waits_for_a_person() {
+		update_option( 'wb_listora_settings', array( 'moderation' => 'auto_approve' ) );
+		wb_listora_get_setting( null, null, true );
+		$id = $this->listing( 'pending' );
+		$this->reject( $id );
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'pending' ) );
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) ); // What a failed charge leaves.
+		$this->save( $id, $this->member );
+		$this->assertSame( 'pending', get_post_status( $id ) );
+
+		$fresh = $this->listing( 'draft' );
+		$this->save( $fresh, $this->member );
+		$this->assertSame( 'publish', get_post_status( $fresh ), 'A draft nobody refused still goes live.' );
+	}
 }

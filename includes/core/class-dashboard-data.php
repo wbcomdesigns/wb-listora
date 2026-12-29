@@ -204,6 +204,17 @@ class Dashboard_Data {
 	}
 
 	/**
+	 * SQL that leaves out reviews by members whose account waits to be deleted: their pause hides them here too.
+	 *
+	 * @param int $viewer Member whose dashboard it is.
+	 * @return string '' when nobody is paused.
+	 */
+	private static function without_paused_reviewers( int $viewer ): string {
+		$paused = array_map( 'intval', \WBListora\Privacy\Account_Deletion::hidden_author_ids( $viewer ) );
+		return $paused ? ' AND r.user_id NOT IN (' . implode( ',', $paused ) . ')' : '';
+	}
+
+	/**
 	 * Approved reviews other people left on the member's listings.
 	 *
 	 * @param int $user_id Member ID.
@@ -212,7 +223,7 @@ class Dashboard_Data {
 	public static function count_reviews_received( $user_id ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- plugin table joined to posts.
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table( 'reviews' ) . " r INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved'", (int) $user_id, (int) $user_id ) );
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table( 'reviews' ) . " r INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved'" . self::without_paused_reviewers( (int) $user_id ), (int) $user_id, (int) $user_id ) );
 	}
 
 	/**
@@ -224,7 +235,7 @@ class Dashboard_Data {
 	public static function count_reviews_unreplied( $user_id ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- plugin table joined to posts.
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table( 'reviews' ) . " r INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved' AND ( r.owner_reply IS NULL OR r.owner_reply = '' )", (int) $user_id, (int) $user_id ) );
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . self::table( 'reviews' ) . " r INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved' AND ( r.owner_reply IS NULL OR r.owner_reply = '' )" . self::without_paused_reviewers( (int) $user_id ), (int) $user_id, (int) $user_id ) );
 	}
 
 	/**
@@ -278,14 +289,15 @@ class Dashboard_Data {
 		global $wpdb;
 		$reviews = self::table( 'reviews' );
 		$index   = self::table( 'search_index' );
+		$paused  = self::without_paused_reviewers( (int) $user_id );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin tables joined to posts.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT r.*, si.title AS listing_title FROM {$reviews} r
 				INNER JOIN {$wpdb->posts} p ON r.listing_id = p.ID
 				LEFT JOIN {$index} si ON r.listing_id = si.listing_id
-				WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved'
-				ORDER BY r.created_at DESC, r.id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix plus plugin constants.
+				WHERE p.post_author = %d AND r.user_id != %d AND r.status = 'approved'{$paused}
+				ORDER BY r.created_at DESC, r.id DESC LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix plus plugin constants; $paused holds integers.
 				(int) $user_id,
 				(int) $user_id,
 				(int) $per_page,
