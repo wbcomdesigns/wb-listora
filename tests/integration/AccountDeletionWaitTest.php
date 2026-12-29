@@ -801,6 +801,37 @@ class AccountDeletionWaitTest extends WP_UnitTestCase {
 		$this->assertNotNull( get_post( $other ), 'A file not uploaded through Listora goes to the admin with the rest of the site content.' );
 	}
 
+	public function test_an_admin_delete_with_reassign_deletes_the_members_loose_uploads(): void {
+		$upload = function ( int $author, bool $marked ): int {
+			$id = self::factory()->attachment->create(
+				array(
+					'post_author'    => $author,
+					'post_parent'    => 0,
+					'post_mime_type' => 'image/jpeg',
+				)
+			);
+			if ( $marked ) {
+				update_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, '1' );
+			}
+			return $id;
+		};
+		$loose  = $upload( $this->member, true );
+		$used   = $upload( $this->member, true );
+		$plain  = $upload( $this->member, false );
+		$theirs = $upload( $this->owner, true );
+		// Something that stays still shows $used.
+		update_post_meta( $this->other_listing, '_thumbnail_id', $used );
+
+		wp_delete_user( $this->member, $this->owner );
+		$this->drain( $this->member );
+
+		$this->assertNull( get_post( $loose ), 'A Listora upload no listing holds is deleted, not handed to the new owner.' );
+		$this->assertSame( $this->owner, (int) get_post( $used )->post_author, 'An upload kept content still uses stays.' );
+		$this->assertSame( $this->owner, (int) get_post( $plain )->post_author, 'A file not uploaded through Listora is reassigned like the rest.' );
+		$this->assertNotNull( get_post( $theirs ), 'Another member\'s upload is never touched.' );
+		$this->assertFalse( get_option( 'wb_listora_erase_' . $this->member ), 'The job finished.' );
+	}
+
 	public function test_messages_sent_while_signed_out_lose_the_members_details(): void {
 		global $wpdb;
 		$wpdb->insert(

@@ -1013,7 +1013,10 @@ class Account_Deletion {
 				'tries' => 0,
 			)
 		);
-		if ( empty( $state['request'] ) && ! self::has_data( $user_id, (string) $state['email'] ) ) {
+		// Note the member's own loose Listora uploads now: core hands every post of theirs, files too, to the
+		// reassign user right after this hook, and the job finds them by these ids, not by author.
+		$state['uploads'] = array_values( array_unique( array_merge( array_map( 'intval', (array) ( $state['uploads'] ?? array() ) ), self::own_uploads( $user_id ) ) ) );
+		if ( empty( $state['request'] ) && ! $state['uploads'] && ! self::has_data( $user_id, (string) $state['email'] ) ) {
 			return;
 		}
 		update_option( $key, $state, false );
@@ -1192,14 +1195,12 @@ class Account_Deletion {
 		// Emails sent to them, or carrying their address, in the Email Log.
 		$work += \WBListora\Workflow\Email_Log::erase_person( $email, $batch );
 
-		$stuck = false;
-		if ( $deleting ) {
-			$posts = self::remove_posts( $uid, max( 1, (int) ceil( $batch / 10 ) ) );
-			// Once the posts are gone, the uploads none of them holds any more.
-			$files = 0 === $posts ? self::remove_media( $uid, $batch ) : 0;
-			$stuck = $posts < 0 || $files < 0;
-			$work += max( 0, $posts ) + max( 0, $files );
-		}
+		$posts = $deleting ? self::remove_posts( $uid, max( 1, (int) ceil( $batch / 10 ) ) ) : 0;
+		// Once the posts are gone, the uploads none of them holds any more; on every path, so a wp-admin delete
+		// never leaves the member's loose uploads in the Media Library.
+		$files = 0 === $posts ? self::remove_media( $uid, $batch ) : 0;
+		$stuck = $posts < 0 || $files < 0;
+		$work += max( 0, $posts ) + max( 0, $files );
 
 		/**
 		 * Filter the rows an extension erased for a departing member in this slice (at most `$batch` per table).
@@ -1288,23 +1289,48 @@ class Account_Deletion {
 	}
 
 	/**
+	 * Ids of the member's own Listora uploads no post holds: authored by them AND marked on upload (never the mark
+	 * alone), unattached or attached to a post that is gone.
+	 *
+	 * @param int $uid   The member.
+	 * @param int $limit Rows; 0 for all (the delete_user note, bounded by the member's own loose uploads).
+	 * @return int[]
+	 */
+	private static function own_uploads( int $uid, int $limit = 0 ): array {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API selects orphaned uploads by marker; type_status_date and post_author indexes.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->posts} parent ON parent.ID = p.post_parent WHERE p.post_type = 'attachment' AND p.post_author = %d AND ( p.post_parent = 0 OR parent.ID IS NULL ) AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key IN ( %s, %s ) ) ORDER BY p.ID ASC LIMIT %d", $uid, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, \WBListora\Plugin::MEMBER_MEDIA_META, $limit > 0 ? $limit : PHP_INT_MAX ) );
+		return array_map( 'intval', (array) $ids );
+	}
+
+	/**
 	 * A page of the files the member uploaded through Listora (listing, review and need photos, marked on upload) that
 	 * no remaining post holds: deleted, or given to the first admin when something that stays still uses them. A file
-	 * still attached to a remaining post (a trashed listing) stays with that post.
+	 * still attached to a remaining post (a trashed listing) stays with that post. The ids noted at delete_user go
+	 * first (by then core may have handed them to another user); then any the member still authors.
 	 *
 	 * @param int $uid   The member.
 	 * @param int $limit Files this page.
 	 * @return int Files handled; -1 when a page was found and none of it could be handled.
 	 */
 	private static function remove_media( int $uid, int $limit ): int {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- no API selects orphaned uploads by marker; type_status_date and post_author indexes.
-		$ids   = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p LEFT JOIN {$wpdb->posts} parent ON parent.ID = p.post_parent WHERE p.post_type = 'attachment' AND p.post_author = %d AND ( p.post_parent = 0 OR parent.ID IS NULL ) AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key IN ( %s, %s ) ) ORDER BY p.ID ASC LIMIT %d", $uid, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, \WBListora\Plugin::MEMBER_MEDIA_META, $limit ) );
+		$key   = self::erase_key( $uid );
+		$state = get_option( $key );
+		$noted = is_array( $state ) ? array_map( 'intval', (array) ( $state['uploads'] ?? array() ) ) : array();
+		$ids   = $noted ? array_slice( $noted, 0, $limit ) : self::own_uploads( $uid, $limit );
 		$admin = self::first_admin_id();
 		$done  = 0;
-		foreach ( array_map( 'intval', (array) $ids ) as $id ) {
+		$kept  = array();
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			// Gone already, or since attached to a post or unmarked: not this job's any more.
+			if ( ! $post || 'attachment' !== $post->post_type || ( $post->post_parent && get_post( $post->post_parent ) )
+				|| ( '' === (string) get_post_meta( $id, \WBListora\Core\Listing_Data_Eraser::UPLOAD_META, true ) && '' === (string) get_post_meta( $id, \WBListora\Plugin::MEMBER_MEDIA_META, true ) ) ) {
+				++$done;
+				continue;
+			}
 			if ( \WBListora\Core\Listing_Data_Eraser::attachment_used_elsewhere( $id, 0 ) ) {
-				$ok = $admin && ! is_wp_error(
+				$ok = (int) $post->post_author !== $uid || ( $admin && ! is_wp_error(
 					wp_update_post(
 						array(
 							'ID'          => $id,
@@ -1312,11 +1338,19 @@ class Account_Deletion {
 						),
 						true
 					)
-				);
+				) );
 			} else {
 				$ok = (bool) wp_delete_attachment( $id, true );
 			}
 			$done += $ok ? 1 : 0;
+			if ( ! $ok ) {
+				$kept[] = $id;
+			}
+		}
+		if ( $noted ) {
+			// Handled ids leave the list; a failed one stays at the front, so its page retries and then gives up.
+			$state['uploads'] = array_merge( $kept, array_slice( $noted, $limit ) );
+			update_option( $key, $state, false );
 		}
 		return $ids && ! $done ? -1 : $done;
 	}
