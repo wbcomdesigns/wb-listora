@@ -211,6 +211,11 @@ $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'wbcom\\_cred
 // Delete all listora term meta.
 $wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE meta_key LIKE '\\_listora\\_%'" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- fixed query with no user input.
 
+// Member reports and the deletion wait are kept per site, under that site's prefix.
+foreach ( array( '_listora_member_reports', 'wb_listora_delete_after' ) as $wb_listora_site_key ) {
+	delete_metadata( 'user', 0, $wpdb->get_blog_prefix() . $wb_listora_site_key, '', true );
+}
+
 // Delete all listora user meta (one table for the whole network on multisite).
 if ( ! is_multisite() || ! empty( $GLOBALS['wb_listora_uninstall_user_meta'] ) ) {
 	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_listora\\_%' OR ( meta_key LIKE 'wb\\_listora\\_%' AND meta_key NOT LIKE 'wb\\_listora\\_pro\\_%' ) OR meta_key LIKE '\\_wb\\_listora\\_%'" ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- fixed query with no user input.
