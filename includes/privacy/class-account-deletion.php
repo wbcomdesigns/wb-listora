@@ -93,10 +93,16 @@ class Account_Deletion {
 	 * @return array{status:string,request_id:int,delete_after:int,can_cancel:bool}|\WP_Error
 	 */
 	public static function request_account_deletion( \WP_User $user, bool $proven = false ) {
+		if ( self::delete_after( (int) $user->ID ) ) {
+			// The wait has started: its confirmed request stays as it is, even at an address the member has since
+			// changed (it is matched by user id), or the job would find it gone and drop the deletion.
+			return self::deletion_status( (int) $user->ID );
+		}
 		$request_id = self::open_request_id( $user );
 		$open       = $request_id ? wp_get_user_request( $request_id ) : null;
 		if ( $open && strtolower( (string) $open->email ) !== strtolower( (string) $user->user_email ) ) {
-			// A request for an address the member no longer uses: its link went there. File a new one.
+			// A request for an address the member no longer uses, with no wait running on it: its link went there.
+			// File a new one.
 			wp_delete_post( $request_id, true );
 			$request_id = 0;
 		}
@@ -434,15 +440,111 @@ class Account_Deletion {
 	 * @return void
 	 */
 	private static function unpause( int $user_id ): void {
-		// Listings first, while still paused: a hide page running now stops at its next listing once the pause goes,
-		// and none it hid before stays offline. A member who had also deactivated their account keeps that:
-		// reactivating restores the listings.
-		if ( ! wb_listora_is_account_deactivated( $user_id ) ) {
-			Account_Manager::restore_listings( $user_id, self::content_post_types() );
-		}
 		delete_user_option( $user_id, self::PAUSE_OPTION );
 		self::$paused_memo = null;
+		// The listings come back and the ratings are recomputed a page at a time in the member's one job, never in the
+		// Cancel request. A hide page running now stops at its next listing once the pause is gone, and leaves this
+		// state alone (run_erase_step()). A member who had also deactivated their account keeps that: reactivating
+		// restores the listings.
+		$state = array(
+			'kind'    => 'restore',
+			'restore' => ! wb_listora_is_account_deactivated( $user_id ),
+			'page'    => 1,
+			'tries'   => 0,
+		);
+		update_option( self::erase_key( $user_id ), $state, false );
+		if ( ! self::queue_at( time(), $user_id ) ) {
+			// No scheduler took it: put things back here rather than leave them offline.
+			delete_option( self::erase_key( $user_id ) );
+			if ( $state['restore'] ) {
+				Account_Manager::restore_listings( $user_id, self::content_post_types() );
+			}
+			self::recompute_reviewed( $user_id );
+		}
+	}
+
+	/**
+	 * One page of putting back a cancelled deletion: the listings the pause took offline, to the status each had, then
+	 * the member's reviews back into every rating. Queues the next page when it ends. The option and the job are shared
+	 * with a deletion, so before each write the step re-reads the option and backs off when a new deletion (or a
+	 * deactivation, which drops the restore) has taken it over.
+	 *
+	 * @param int                 $user_id The member.
+	 * @param array<string,mixed> $state   The job state.
+	 * @return void
+	 */
+	private static function restore_step( int $user_id, array $state ): void {
+		$key = self::erase_key( $user_id );
+		if ( ! self::still_restoring( $user_id ) ) {
+			return;
+		}
+		if ( self::is_paused( $user_id ) || wb_listora_is_account_deactivated( $user_id ) ) {
+			// Deleted again or deactivated since Cancel: their listings stay offline.
+			delete_option( $key );
+			return;
+		}
+		if ( (int) $state['tries'] >= self::STEP_TRIES ) {
+			delete_option( $key );
+			wb_listora_log( "Restoring the listings of user {$user_id} after a cancelled account deletion stopped: page {$state['page']} failed {$state['tries']} times. Their listings that are still deactivated can be republished in Listings." );
+			return;
+		}
+		++$state['tries'];
+		update_option( $key, $state, false );
+		self::queue_at( time() + self::RETRY_AFTER * ( 2 ** ( (int) $state['tries'] - 1 ) ), $user_id );
+
+		$restored = 0;
+		$tried    = 0;
+		if ( ! empty( $state['restore'] ) ) {
+			/** This filter is documented in run_erase_step(). */
+			$batch    = max( 1, (int) apply_filters( 'wb_listora_account_delete_batch', 100 ) );
+			$restored = Account_Manager::restore_listings( $user_id, self::content_post_types(), $batch, $tried );
+			if ( 0 === $restored && $tried > 0 ) {
+				return; // Nothing on this page would go back: a failed step, its retry runs it again.
+			}
+		}
+		if ( ! self::still_restoring( $user_id ) ) {
+			return; // A new deletion took the option and the job over while this page ran.
+		}
+		self::cancel_job( $user_id );
+		if ( $restored > 0 ) {
+			$state['page']  = (int) $state['page'] + 1;
+			$state['tries'] = 0;
+			update_option( $key, $state, false );
+			self::queue_at( time() + self::gap(), $user_id );
+			return;
+		}
+		delete_option( $key );
 		self::recompute_reviewed( $user_id );
+	}
+
+	/**
+	 * Whether the member's job state is still a restore, read past the object cache: another request may have replaced
+	 * it with a new deletion.
+	 *
+	 * ponytail: a re-read, not a lock; a deletion written between this read and the next write can still be overwritten.
+	 *
+	 * @param int $user_id The member.
+	 * @return bool
+	 */
+	private static function still_restoring( int $user_id ): bool {
+		$key = self::erase_key( $user_id );
+		wp_cache_delete( $key, 'options' );
+		$state = get_option( $key );
+		return is_array( $state ) && 'restore' === ( $state['kind'] ?? '' );
+	}
+
+	/**
+	 * Drop a restore still running after a cancelled deletion, so it can't put listings back that are being taken
+	 * offline again (deactivation).
+	 *
+	 * @param int $user_id The member.
+	 * @return void
+	 */
+	public static function drop_restore( int $user_id ): void {
+		if ( self::still_restoring( $user_id ) ) {
+			delete_option( self::erase_key( $user_id ) );
+			self::cancel_job( $user_id );
+		}
 	}
 
 	/**
@@ -514,6 +616,15 @@ class Account_Deletion {
 	public static function wait_notice( int $after ): string {
 		$what = __( 'with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports.', 'wb-listora' )
 			. ' ' . __( 'Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them.', 'wb-listora' );
+		/**
+		 * What a member's own deletion deletes and keeps, in the notice the app, the dashboard and the emails show. An
+		 * extension that keeps something of the member's (as Pro keeps replies to requests) says so here.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param string $what The sentences.
+		 */
+		$what = (string) apply_filters( 'wb_listora_account_delete_what', $what );
 		if ( $after ) {
 			/* translators: 1: date, 2: what is deleted and what is kept. */
 			return sprintf( __( 'Your account will be deleted on %1$s, %2$s', 'wb-listora' ), wb_listora_date_label( $after ), $what )
@@ -617,8 +728,7 @@ class Account_Deletion {
 	 * @return array{items_removed:bool,items_retained:bool,messages:string[],done:bool}|null
 	 */
 	private static function eraser_reply_in_wait( string $email ): ?array {
-		$user  = '' !== $email ? get_user_by( 'email', $email ) : false;
-		$after = $user ? self::delete_after( (int) $user->ID ) : 0;
+		$after = self::waiting_until( $email );
 		if ( $after <= time() ) {
 			return null;
 		}
@@ -634,6 +744,46 @@ class Account_Deletion {
 			),
 			'done'           => true,
 		);
+	}
+
+	/**
+	 * When the deletion of the member behind an erasure address runs, or 0 when none waits. First the member stored on
+	 * that address's own "Delete my account" requests (so an address changed since filing still finds them), then the
+	 * account that has the address now.
+	 *
+	 * @param string $email The data subject.
+	 * @return int
+	 */
+	private static function waiting_until( string $email ): int {
+		if ( '' === $email ) {
+			return 0;
+		}
+		$ids = array();
+		foreach ( get_posts(
+			array(
+				'post_type'      => 'user_request',
+				'post_name__in'  => array( 'remove_personal_data' ),
+				'title'          => $email,
+				'post_status'    => array( 'request-pending', 'request-confirmed' ),
+				'fields'         => 'ids',
+				'posts_per_page' => 5,
+				'no_found_rows'  => true,
+			)
+		) as $request_id ) {
+			$request = wp_get_user_request( (int) $request_id );
+			if ( $request && ! empty( $request->request_data[ self::APP_DELETE_FLAG ] ) ) {
+				$ids[] = (int) ( $request->request_data[ self::REQUEST_USER_KEY ] ?? 0 );
+			}
+		}
+		$user  = get_user_by( 'email', $email );
+		$ids[] = $user ? (int) $user->ID : 0;
+		foreach ( array_unique( array_filter( $ids ) ) as $id ) {
+			$after = self::delete_after( $id );
+			if ( $after ) {
+				return $after;
+			}
+		}
+		return 0;
 	}
 
 	/**
@@ -848,7 +998,7 @@ class Account_Deletion {
 		}
 		$key   = self::erase_key( $user_id );
 		$state = get_option( $key );
-		$state = is_array( $state ) ? $state : array();
+		$state = is_array( $state ) && 'restore' !== ( $state['kind'] ?? '' ) ? $state : array();
 		// Keep the request and the delete choice of a deletion already waiting, but count pages and failures afresh.
 		$user  = get_userdata( $user_id ); // Still there: these hooks fire before the row goes.
 		$state = array_merge(
@@ -911,6 +1061,10 @@ class Account_Deletion {
 		if ( ! is_array( $state ) || ! isset( $state['page'] ) ) {
 			return; // Cancelled or finished.
 		}
+		if ( 'restore' === ( $state['kind'] ?? '' ) ) {
+			self::restore_step( $user_id, $state );
+			return;
+		}
 		$request_id = (int) $state['request'];
 		$waiting    = false;
 
@@ -964,6 +1118,9 @@ class Account_Deletion {
 			};
 			$tried  = 0;
 			$hidden = Account_Manager::hide_listings( $user_id, self::content_post_types(), $batch, self::PAUSE_STATUSES, $still, $tried );
+			if ( ! $still() ) {
+				return; // Cancelled meanwhile: the Cancel queued the restore, which puts back what this page hid.
+			}
 			if ( 0 === $hidden && $tried > 0 ) {
 				return; // A page that would not go offline is a failed step, not the end: its retry runs it again.
 			}
