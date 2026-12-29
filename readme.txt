@@ -42,6 +42,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 The mobile app shows your logo without extra setup.
 
+* New      - Members can report another member from the app; reports show on the member's profile and in the Users list.
 * Improve  - The mobile app shows your theme's logo until you set one for the app.
 * Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
 * Improve  - A number on a listing card says what it is, such as Bedrooms: 3.

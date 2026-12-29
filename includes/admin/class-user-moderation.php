@@ -17,6 +17,7 @@
 namespace WBListora\Admin;
 
 use WBListora\Core\Capabilities;
+use WBListora\Core\Member_Reports;
 use WBListora\Core\Member_Suspension;
 
 defined( 'ABSPATH' ) || exit;
@@ -124,6 +125,16 @@ class User_Moderation {
 		}
 
 		$user_id = (int) $user_id;
+		$flagged = count( Member_Reports::get( $user_id ) );
+		$note    = $flagged
+			? '<br /><span class="description">' . esc_html(
+				sprintf(
+					/* translators: %d: number of reports. */
+					_n( '%d report', '%d reports', $flagged, 'wb-listora' ),
+					$flagged
+				)
+			) . '</span>'
+			: '';
 
 		if ( Member_Suspension::is_suspended( $user_id ) ) {
 			$since  = (string) get_user_meta( $user_id, Member_Suspension::META_SINCE, true );
@@ -146,17 +157,17 @@ class User_Moderation {
 				$label .= '<br /><span class="description">' . esc_html( wp_trim_words( $reason, 12 ) ) . '</span>';
 			}
 
-			return $label;
+			return $label . $note;
 		}
 
 		if ( function_exists( 'wb_listora_is_account_deactivated' ) && wb_listora_is_account_deactivated( $user_id ) ) {
 			// Worth distinguishing: this one the MEMBER chose, so an owner
 			// should not read it as a moderation decision they forgot making.
 			return '<span class="listora-member-status listora-member-status--deactivated">'
-				. esc_html__( 'Deactivated by member', 'wb-listora' ) . '</span>';
+				. esc_html__( 'Deactivated by member', 'wb-listora' ) . '</span>' . $note;
 		}
 
-		return '&mdash;';
+		return $flagged ? '<span class="listora-member-status">' . esc_html__( 'Reported', 'wb-listora' ) . '</span>' . $note : '&mdash;';
 	}
 
 	/**
@@ -441,6 +452,28 @@ class User_Moderation {
 					</p>
 				</td>
 			</tr>
+			<?php $reports = Member_Reports::get( (int) $user->ID ); ?>
+			<?php if ( $reports ) : ?>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Reports', 'wb-listora' ); ?></th>
+				<td>
+					<ul>
+						<?php foreach ( $reports as $report ) : ?>
+							<?php $reporter = get_userdata( (int) ( $report['user_id'] ?? 0 ) ); ?>
+							<li>
+								<strong><?php echo esc_html( Member_Reports::reasons()[ $report['reason'] ?? '' ] ?? (string) ( $report['reason'] ?? '' ) ); ?></strong>
+								<?php echo $reporter ? esc_html( '- ' . $reporter->display_name ) : ''; ?>
+								<?php echo ! empty( $report['details'] ) ? '<br />' . esc_html( wb_listora_decode_text( $report['details'] ) ) : ''; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<label for="listora_member_clear_reports">
+						<input type="checkbox" name="listora_member_clear_reports" id="listora_member_clear_reports" value="1" />
+						<?php esc_html_e( 'Clear these reports when I update the profile', 'wb-listora' ); ?>
+					</label>
+				</td>
+			</tr>
+			<?php endif; ?>
 		</table>
 		<?php
 	}
@@ -468,6 +501,10 @@ class User_Moderation {
 
 		if ( user_can( $user_id, Capabilities::CAP_MODERATE_REVIEWS ) ) {
 			return;
+		}
+
+		if ( ! empty( $_POST['listora_member_clear_reports'] ) ) {
+			Member_Reports::clear( $user_id );
 		}
 
 		$wants_suspended = ! empty( $_POST['listora_member_suspended'] );

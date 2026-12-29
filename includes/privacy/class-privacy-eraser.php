@@ -188,7 +188,8 @@ class Privacy_Eraser {
 	 * @return int Reports removed.
 	 */
 	private static function erase_reports( int $user_id ): int {
-		$removed = 0;
+		// Reports about this member and reports they filed on other members (user meta, not options).
+		$removed = \WBListora\Core\Member_Reports::erase_member( $user_id );
 		foreach ( self::report_option_names( $user_id ) as $name ) {
 			$reports = get_option( $name, array() );
 			if ( ! is_array( $reports ) ) {
@@ -216,7 +217,7 @@ class Privacy_Eraser {
 	 * @return bool
 	 */
 	public static function has_reports( int $user_id ): bool {
-		return (bool) self::report_option_names( $user_id, 1 );
+		return (bool) self::report_option_names( $user_id, 1 ) || \WBListora\Core\Member_Reports::has_any( $user_id );
 	}
 
 	/**

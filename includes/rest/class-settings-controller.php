@@ -652,6 +652,7 @@ class Settings_Controller extends WP_REST_Controller {
 			'report_reasons'    => array(
 				'listing' => self::options( \WBListora\Admin\Report_Metabox::reasons() ),
 				'review'  => self::options( wb_listora_get_review_report_reasons() ),
+				'member'  => self::options( \WBListora\Core\Member_Reports::reasons() ),
 			),
 			'default_country'   => (string) wb_listora_get_setting( 'default_country', '' ),
 			'default_city'      => (string) wb_listora_get_setting( 'default_city', '' ),
