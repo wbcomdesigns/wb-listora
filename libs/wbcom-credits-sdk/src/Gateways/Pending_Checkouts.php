@@ -116,6 +116,17 @@ final class Pending_Checkouts {
 	}
 
 	/**
+	 * The order staged for the checkout being created, for a gateway to read
+	 * its item name and billing while it builds the provider request.
+	 *
+	 * @since 1.15.0
+	 * @return array<string, mixed> Order::build() parts, or empty outside a checkout.
+	 */
+	public static function staged_order(): array {
+		return self::$staged_order ?? array();
+	}
+
+	/**
 	 * Unpaid checkouts using a coupon, started at or after $since.
 	 *
 	 * Entries staged before 1.9.2 carry no start time and are not counted.
@@ -303,6 +314,30 @@ final class Pending_Checkouts {
 			},
 			$rows
 		);
+	}
+
+	/**
+	 * Remove the buyer's billing details from their unfinished checkouts. The
+	 * entry stays until it expires, so a payment already on its way is still
+	 * recorded. Use {@see \Wbcom\Credits\Credits::anonymise_user()}.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $slug    Plugin slug.
+	 * @param int    $user_id WordPress user ID.
+	 * @return int Entries changed.
+	 */
+	public static function anonymise_user( string $slug, int $user_id ): int {
+		$changed = 0;
+		foreach ( self::keys( $slug, self::SCAN_MAX ) as $key ) {
+			$entry = get_option( $key, null );
+			if ( is_array( $entry ) && (int) ( $entry['user_id'] ?? 0 ) === $user_id && ! empty( $entry['order']['billing'] ) ) {
+				$entry['order']['billing'] = array();
+				update_option( $key, $entry, false );
+				++$changed;
+			}
+		}
+		return $changed;
 	}
 
 	/**

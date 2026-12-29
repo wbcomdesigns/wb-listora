@@ -411,11 +411,13 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Place-style services: guided tours, photo experience.
+	// Tours for every place; the sunset session only where people are outdoors in the evening.
 	$services = array(
-		array( 'Guided Walking Tour', 35, 90, '90-minute small-group tour led by a local guide. Skip the lines and learn the story behind every corner.', 'Tours' ),
-		array( 'Sunset Photo Experience', 89, 75, 'Joinable group session with a pro photographer at golden hour. Includes 10 edited photos.', 'Tours' ),
+		array( 'Guided Walking Tour', 35, 90, '90-minute small-group tour led by a local guide, with the story behind what you see.', 'Tours' ),
 	);
+	if ( ! in_array( $listing_data['categories'][0], array( 'Museum', 'Market', 'Garden', 'Monument' ), true ) ) {
+		$services[] = array( 'Sunset Photo Experience', 89, 75, 'Joinable group session with a pro photographer at golden hour. Includes 10 edited photos.', 'Tours' );
+	}
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

@@ -79,48 +79,50 @@ class Privacy_Eraser {
 		$user_id = (int) $user->ID;
 		$limit   = (int) apply_filters( 'wb_listora_privacy_erase_per_page', self::PER_PAGE, $email_address, $page );
 		$limit   = max( 1, $limit );
-		$offset  = ( $page - 1 ) * $limit;
 
 		// Each domain reports whether more rows remain so `done` reflects all
 		// three. Reviews additionally report which listings need a recompute.
-		$reviews = self::anonymize_reviews( $user_id, $limit, $offset );
+		$reviews = self::anonymize_reviews( $user_id, $limit );
 		$favs    = self::delete_favorites( $user_id, $limit );
 		$claims  = self::delete_claims( $user_id, $limit );
 
 		if ( $reviews['count'] > 0 ) {
 			$response['items_removed'] = true;
-			$response['messages'][] = sprintf(
+			$response['messages'][]    = sprintf(
 				/* translators: 1: number of reviews, 2: product name. */
-				_n( 'Anonymized %1$d %2$s review (rating retained).', 'Anonymized %1$d %2$s reviews (ratings retained).', $reviews['count'], 'wb-listora' ),
+				_n( 'Anonymized or removed %1$d %2$s review. A published rating stays without a name.', 'Anonymized or removed %1$d %2$s reviews. Published ratings stay without a name.', $reviews['count'], 'wb-listora' ),
 				$reviews['count'],
 				wb_listora_brand_name()
 			);
-
-			// Keep listing rating aggregates correct via the canonical recompute
-			// entry point (f7a). Never write the aggregates here.
-			self::recompute_listings( $reviews['listing_ids'] );
 		}
 
-		if ( $favs > 0 ) {
+		if ( $favs > 0 || $claims > 0 ) {
 			$response['items_removed'] = true;
 		}
 
-		if ( $claims > 0 ) {
+		// Reports this member filed on reviews and listings, with the text they typed: options, so the
+		// table map never reaches them, whether core's tool or an account deletion is running.
+		if ( 1 === $page && self::erase_reports( $user_id ) > 0 ) {
+			$response['items_removed'] = true;
+		}
+
+		// Emails sent to them, or carrying their address, in the Email Log.
+		$emails = \WBListora\Workflow\Email_Log::erase_person( (string) $email_address, $limit );
+		if ( $emails > 0 ) {
+			$response['items_removed'] = true;
+		}
+
+		// The buyer's name, email and address on their credit purchases; the money rows and the balance stay.
+		if ( 1 === $page && wb_listora_credit_anonymise( $user_id ) > 0 ) {
 			$response['items_removed'] = true;
 		}
 
 		// The plugin-level erasure map, for everything the three domains above
 		// don't own. This path is core's Erase Personal Data tool, where the
 		// user row survives, so the `on_privacy_erasure` plan applies. Page 1
-		// only (the executor loops each table itself), and not while
-		// Account_Manager is deleting the account: it runs the map with the
-		// `on_account_deletion` plan, which retains pointer-only rows.
-		if ( 1 === $page && ! \WBListora\Privacy\Account_Manager::is_deleting_account() ) {
-			// Reports this member filed on reviews and listings (options, outside the table map).
-			if ( self::erase_reports( $user_id ) > 0 ) {
-				$response['items_removed'] = true;
-			}
-
+		// only (the executor loops each table itself). Account deletions run
+		// the `on_account_deletion` plan from Account_Deletion's job instead.
+		if ( 1 === $page ) {
 			$erased = \WBListora\Privacy\Account_Manager::run_erasure_map( $user_id, 'on_privacy_erasure' );
 
 			foreach ( $erased as $rows ) {
@@ -133,8 +135,8 @@ class Privacy_Eraser {
 			// in user meta, which the three table-domains above and the erasure map
 			// (tables only) never touch. WordPress core's Erase Personal Data tool
 			// does NOT delete the account, so this user meta would otherwise survive
-			// the request — the gap this closes. On account deletion the flag above
-			// is set and we skip it: `wp_delete_user()` clears all user meta itself.
+			// the request — the gap this closes. An account deletion skips this
+			// path: `wp_delete_user()` clears all user meta itself.
 			if ( self::delete_user_meta( $user_id ) > 0 ) {
 				$response['items_removed'] = true;
 			}
@@ -150,12 +152,30 @@ class Privacy_Eraser {
 			}
 		}
 
-		// More work remains in any domain → not done yet. Reviews paginate with
-		// an offset (rows are kept, so they don't drain); favorites + claims are
-		// deleted, so they drain from the front and never need an offset.
-		$response['done'] = ! ( $reviews['has_more'] || self::favorites_remain( $user_id ) || self::claims_remain( $user_id ) );
+		// More work remains in any domain → not done yet. Every domain drains:
+		// an anonymized review no longer carries the member's id.
+		$response['done'] = ! ( $emails >= $limit || $reviews['has_more'] || self::favorites_remain( $user_id ) || self::claims_remain( $user_id ) );
 
 		return $response;
+	}
+
+	/**
+	 * One bounded page of a member's reviews, favorites, claims and (page 1) reports, by user id, for the account
+	 * deletion job, which runs after the account may be gone.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int  $user_id      Member.
+	 * @param int  $limit        Rows per domain.
+	 * @param bool $delete       The member's own deletion: reviews and their ratings are deleted, not anonymised.
+	 * @param bool $with_reports Also remove the reports they filed (once per erase).
+	 * @return int Rows touched; 0 means nothing is left in these domains.
+	 */
+	public static function erase_user_page( int $user_id, int $limit, bool $delete, bool $with_reports ): int {
+		$work = self::anonymize_reviews( $user_id, $limit, $delete )['count']
+			+ self::delete_favorites( $user_id, $limit )
+			+ self::delete_claims( $user_id, $limit );
+		return $work + ( $with_reports ? self::erase_reports( $user_id ) : 0 );
 	}
 
 	/**
@@ -168,25 +188,14 @@ class Privacy_Eraser {
 	 * @return int Reports removed.
 	 */
 	private static function erase_reports( int $user_id ): int {
-		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the options are named by item id, so there is no API to find them by reporter.
-		$names = (array) $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT option_name FROM {$wpdb->options} WHERE ( option_name LIKE %s OR option_name LIKE %s ) AND option_value LIKE %s",
-				$wpdb->esc_like( \WBListora\Core\Reviews_Model::REPORTS_OPTION_PREFIX ) . '%',
-				$wpdb->esc_like( '_listora_listing_reports_' ) . '%',
-				'%' . $wpdb->esc_like( '"user_id";i:' . $user_id . ';' ) . '%'
-			)
-		);
-
-		$removed = 0;
-		foreach ( $names as $name ) {
+		// Reports about this member and reports they filed on other members (user meta, not options).
+		$removed = \WBListora\Core\Member_Reports::erase_member( $user_id );
+		foreach ( self::report_option_names( $user_id ) as $name ) {
 			$reports = get_option( $name, array() );
 			if ( ! is_array( $reports ) ) {
 				continue;
 			}
-			$kept    = array_values(
+			$kept     = array_values(
 				array_filter(
 					$reports,
 					static fn ( $report ) => ! is_array( $report ) || (int) ( $report['user_id'] ?? 0 ) !== $user_id
@@ -200,6 +209,39 @@ class Privacy_Eraser {
 	}
 
 	/**
+	 * Whether the member filed a report still on file.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $user_id Member.
+	 * @return bool
+	 */
+	public static function has_reports( int $user_id ): bool {
+		return (bool) self::report_option_names( $user_id, 1 ) || \WBListora\Core\Member_Reports::has_any( $user_id );
+	}
+
+	/**
+	 * Names of the report options that hold a report by this member.
+	 *
+	 * @param int $user_id Member.
+	 * @param int $limit   At most this many; 0 = all.
+	 * @return string[]
+	 */
+	private static function report_option_names( int $user_id, int $limit = 0 ): array {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the options are named by item id, so there is no API to find them by reporter.
+		return (array) $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT option_name FROM {$wpdb->options} WHERE ( option_name LIKE %s OR option_name LIKE %s ) AND option_value LIKE %s" . ( $limit > 0 ? ' LIMIT ' . (int) $limit : '' ), // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- int.
+				$wpdb->esc_like( \WBListora\Core\Reviews_Model::REPORTS_OPTION_PREFIX ) . '%',
+				$wpdb->esc_like( '_listora_listing_reports_' ) . '%',
+				'%' . $wpdb->esc_like( '"user_id";i:' . $user_id . ';' ) . '%'
+			)
+		);
+	}
+
+	/**
 	 * Anonymize a bounded page of the user's reviews in place.
 	 *
 	 * Strips the reviewer's identity + free-text PII but retains the row and its
@@ -207,12 +249,12 @@ class Privacy_Eraser {
 	 * (`owner_reply`) is the owner's content, not the data subject's PII, so it
 	 * is preserved.
 	 *
-	 * @param int $user_id Resolved user ID.
-	 * @param int $limit   Max rows this page.
-	 * @param int $offset  Row offset for this page.
+	 * @param int  $user_id Resolved user ID.
+	 * @param int  $limit   Max rows this page.
+	 * @param bool $delete  Delete every review with its rating (a member's own account deletion).
 	 * @return array{count: int, listing_ids: array<int, int>, has_more: bool}
 	 */
-	private static function anonymize_reviews( $user_id, $limit, $offset ) {
+	private static function anonymize_reviews( $user_id, $limit, bool $delete = false ) {
 		global $wpdb;
 
 		$table = self::reviews_table();
@@ -221,10 +263,9 @@ class Privacy_Eraser {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix + a fixed constant.
-				"SELECT id, listing_id, photos FROM {$table} WHERE user_id = %d ORDER BY id ASC LIMIT %d OFFSET %d",
+				"SELECT r.id, r.listing_id, r.photos, r.status, EXISTS ( SELECT 1 FROM {$table} g WHERE g.user_id = 0 AND g.listing_id = r.listing_id ) AS taken FROM {$table} r WHERE r.user_id = %d ORDER BY r.id ASC LIMIT %d",
 				$user_id,
-				$limit,
-				$offset
+				$limit
 			),
 			ARRAY_A
 		);
@@ -240,47 +281,52 @@ class Privacy_Eraser {
 		}
 
 		$listing_ids = array();
+		$done        = 0;
 		foreach ( $rows as $row ) {
 			$review_id = (int) $row['id'];
 
 			// The photos are the member's own uploads: erase them with the text.
 			\WBListora\Core\Listing_Data_Eraser::delete_review_photos( $row['photos'] ?? null, (int) $user_id );
 
-			// Strip identity + free-text PII; retain overall_rating + status so
-			// the row still counts toward the listing aggregate.
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-			$updated = $wpdb->update(
-				$table,
-				array(
-					'user_id'          => 0,
-					'title'            => '',
-					'content'          => '',
-					'photos'           => null,
-					'criteria_ratings' => null,
-					'ip_address'       => '',
-				),
-				array( 'id' => $review_id ),
-				array( '%d', '%s', '%s', '%s', '%s', '%s' ),
-				array( '%d' )
-			);
-
 			/*
-			 * The anonymise UPDATE can fail: UNIQUE(user_id, listing_id) makes a
-			 * second erased review on the same listing collide on user_id = 0.
-			 * The PII must go either way, so delete the row on collision; the
-			 * listing is still recomputed below.
+			 * Only a published rating is kept, without identity or text. A review nobody has
+			 * seen would be a blank row for the moderator. UNIQUE(user_id, listing_id) allows
+			 * one such row per listing, so a second one is deleted: the personal data goes either way.
 			 */
-			if ( false === $updated ) {
+			$kept = ! $delete && 'approved' === $row['status'] && ! $row['taken']
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
-				$wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
-				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', (int) $review_id );
+				&& false !== $wpdb->update(
+					$table,
+					array(
+						'user_id'          => 0,
+						'title'            => '',
+						'content'          => '',
+						'photos'           => null,
+						'criteria_ratings' => null,
+						'ip_address'       => '',
+					),
+					array( 'id' => $review_id ),
+					array( '%d', '%s', '%s', '%s', '%s', '%s' ),
+					array( '%d' )
+				);
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+			$gone = ! $kept && $wpdb->delete( $table, array( 'id' => $review_id ), array( '%d' ) );
+			if ( $gone ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+				$wpdb->delete( $wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'review_votes', array( 'review_id' => $review_id ), array( '%d' ) );
+				delete_option( \WBListora\Core\Reviews_Model::REPORTS_OPTION_PREFIX . $review_id );
+				\WBListora\Workflow\Suite_Notifications::announce_removed( 'review', $review_id );
 			}
+			// A row the database refused is not counted, so a stuck delete can't keep the job going.
+			$done += ( $kept || $gone ) ? 1 : 0;
 
 			$listing_ids[] = (int) $row['listing_id'];
 		}
 
-		// Is there another page of this user's reviews after the one we just did?
-		// Rows are kept (anonymized), so the next page is offset + limit.
+		// Keep listing rating aggregates correct through the one recompute entry point.
+		self::recompute_listings( array_values( array_unique( array_filter( $listing_ids ) ) ) );
+
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
 		$remaining = (int) $wpdb->get_var(
 			$wpdb->prepare(
@@ -292,9 +338,9 @@ class Privacy_Eraser {
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 		return array(
-			'count'       => count( $rows ),
+			'count'       => $done,
 			'listing_ids' => array_values( array_unique( array_filter( $listing_ids ) ) ),
-			'has_more'    => ( $offset + count( $rows ) ) < $remaining,
+			'has_more'    => $remaining > 0,
 		);
 	}
 

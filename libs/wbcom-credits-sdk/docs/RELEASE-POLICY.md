@@ -26,7 +26,7 @@ Bumping the version for every fix is right for a library: consumers can see exac
 
 | Consumer | Release | Frozen at | Since |
 |---|---|---|---|
-| WB Ad Manager Pro | 3.2.0 | 1.9.4 | 2026-09-28 |
+| WB Ad Manager Pro | 3.2.0 | 1.15.1 | 2026-12-06 |
 
 Remove a row when that product release ships.
 
@@ -34,4 +34,12 @@ WB Ad Manager Pro 3.2.0 was first frozen at 1.9.2. It moved to **1.9.4**
 with owner approval (2026-09-28): 1.9.3 fixes a release blocker (a site
 running Pro next to WB Listora's SDK 1.7.2 fataled on every request), and
 1.9.4 differs from 1.9.3 only in Consumer charging, which Pro never calls.
+It moved to **1.14.0** on 2026-12-05 to take its ledger reads off raw SQL
+(card 10510738049): 1.14.0 adds the query args and the ranked grouped sum
+those reads need. It moves to **1.15.0** with owner approval (2026-12-06):
+the direct-pay checkout names the ad, pre-fills the buyer's billing, keeps
+the billing address on the receipt and charges the exact shortfall to the
+cent. It moves to **1.15.1** with owner approval (2026-12-06): the ledger
+query takes row ids (`ids`, `exclude_ids`) and `exclude_reason`, so the
+Held and Paid tabs page every row in SQL instead of a capped read of 500.
 Nothing else changes before 3.2.0 ships.

@@ -55,7 +55,7 @@ Capability and role checks use WordPress's standard `current_user_can()` system.
 | Import / Export | Yes | Yes | - |
 | OpenStreetMap (no API key) | Yes | Yes | - |
 | Google Maps + Places autocomplete | - | Yes | [Google Maps](features/google-maps.md) - requires a Google Cloud API key |
-| Credit-based payment system | - | Yes | [Credits and Plans](features/credits-and-plans.md) - webhook-based, works with Stripe/PayPal/Paddle |
+| Credit-based payment system | - | Yes | [Credits and Plans](features/credits-and-plans.md) - Stripe and PayPal built in, or WooCommerce, Paid Memberships Pro and MemberPress |
 | Pricing plans | - | Yes | [Credits and Plans](features/credits-and-plans.md) - listing tiers with duration, perks, and featured placement |
 | Coupons | - | Yes | [Coupons](features/coupons.md) - discount codes for plan credit costs |
 | Per-listing analytics | - | Yes | [Analytics](features/analytics.md) - cookie-free views and click tracking |

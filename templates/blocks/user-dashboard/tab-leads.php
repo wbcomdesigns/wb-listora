@@ -20,6 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php if ( count( $listings ) > 1 ) : ?>
 	<form class="listora-dashboard__filters" method="get" action="<?php echo esc_url( wb_listora_get_dashboard_url() ); ?>" role="search">
+		<?php wb_listora_url_query_fields( wb_listora_get_dashboard_url() ); ?>
 		<input type="hidden" name="tab" value="<?php echo esc_attr( $tab_id ); ?>" />
 		<label for="listora-lead-listing" class="listora-sr-only"><?php esc_html_e( 'Listing', 'wb-listora' ); ?></label>
 		<select id="listora-lead-listing" name="lead_listing" class="listora-input listora-dashboard__filter-select">
@@ -79,6 +80,7 @@ defined( 'ABSPATH' ) || exit;
 					<p class="listora-dashboard__lead-message" data-listora-lead-sent-text><?php echo esc_html( $lead['reply'] ); ?></p>
 				</div>
 
+				<?php if ( '' !== $lead['email'] ) : // A deleted account has no address to answer. ?>
 				<details class="listora-dashboard__lead-reply" <?php echo '' === $lead['replied_at'] && 0 === $listora_lead_index ? 'open' : ''; ?>>
 					<summary class="listora-btn listora-btn--primary listora-btn--sm" data-again-text="<?php esc_attr_e( 'Reply again', 'wb-listora' ); ?>"><?php echo esc_html( '' === $lead['reply'] ? __( 'Reply', 'wb-listora' ) : __( 'Reply again', 'wb-listora' ) ); ?></summary>
 					<form class="listora-dashboard__lead-reply-form" data-rest-url="<?php echo esc_url( rest_url( WB_LISTORA_REST_NAMESPACE . '/leads/' . $lead['id'] . '/reply' ) ); ?>" data-rest-nonce="<?php echo esc_attr( $listora_rest_nonce ); ?>" data-sent-text="<?php /* translators: %s: date the reply was sent. */ echo esc_attr( sprintf( __( 'Replied %s', 'wb-listora' ), wb_listora_date_label( time() ) ) ); ?>">
@@ -94,6 +96,7 @@ defined( 'ABSPATH' ) || exit;
 						<p class="listora-dashboard__lead-note"><?php echo esc_html( sprintf( __( 'Their answer comes straight to your email, so %s will see your email address.', 'wb-listora' ), $lead['name'] ) ); ?></p>
 					</form>
 				</details>
+				<?php endif; ?>
 			</div>
 		</li>
 		<?php endforeach; ?>

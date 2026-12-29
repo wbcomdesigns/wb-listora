@@ -646,10 +646,13 @@ class Settings_Controller extends WP_REST_Controller {
 			// Credits" - a word instead of an instruction for someone whose listing
 			// is parked for credits).
 			'listing_statuses'  => $listing_statuses,
+			// The longest text each member field takes; Pro adds `review_photos` here.
+			'limits'            => wb_listora_text_limits(),
 			// The lists the two report routes check, so a client never offers a reason that is refused.
 			'report_reasons'    => array(
 				'listing' => self::options( \WBListora\Admin\Report_Metabox::reasons() ),
 				'review'  => self::options( wb_listora_get_review_report_reasons() ),
+				'member'  => self::options( \WBListora\Core\Member_Reports::reasons() ),
 			),
 			'default_country'   => (string) wb_listora_get_setting( 'default_country', '' ),
 			'default_city'      => (string) wb_listora_get_setting( 'default_city', '' ),
@@ -702,9 +705,9 @@ class Settings_Controller extends WP_REST_Controller {
 
 			/*
 			 * Branding for the app shell. `app_name` is the site title, which
-			 * the app's sign-in names the site by. Free has no other branding
-			 * settings, so it leaves the rest empty — Pro's white label feature
-			 * fills them through the filter. Free never reads Pro's options
+			 * the app's sign-in names the site by, `logo_url` the theme's own
+			 * logo. Free has no other branding settings, so it leaves the rest
+			 * empty. Pro's white label feature fills them through the filter. Free never reads Pro's options
 			 * (INV-1: no runtime dependency on Pro).
 			 *
 			 * Every field is optional. Clients MUST provide their own fallback.
@@ -712,7 +715,7 @@ class Settings_Controller extends WP_REST_Controller {
 			'branding'          => array(
 				'app_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
 				'accent_color' => '',
-				'logo_url'     => '',
+				'logo_url'     => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
 				'login_bg_url' => '',
 			),
 
@@ -726,6 +729,12 @@ class Settings_Controller extends WP_REST_Controller {
 				'terms_url'                => (string) esc_url_raw( wb_listora_get_terms_url() ),
 				'community_guidelines_url' => (string) esc_url_raw( (string) wb_listora_get_setting( 'legal_community_guidelines_url', '' ) ),
 				'abuse_contact_email'      => (string) sanitize_email( (string) wb_listora_get_setting( 'legal_abuse_contact_email', '' ) ),
+			),
+
+			// What "Delete my account" does on this site, in the plugin's words: the app shows them, it decides nothing.
+			'account_deletion'  => array(
+				'wait_days' => (int) round( (int) apply_filters( 'wb_listora_account_delete_wait', WEEK_IN_SECONDS, 0 ) / DAY_IN_SECONDS ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- documented in Account_Deletion::start_wait().
+				'notice'    => \WBListora\Privacy\Account_Deletion::wait_notice( 0 ),
 			),
 
 			/*

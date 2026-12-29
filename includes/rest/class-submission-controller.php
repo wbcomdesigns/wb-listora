@@ -658,10 +658,12 @@ class Submission_Controller extends WP_REST_Controller {
 		 *
 		 * @since 1.6.0
 		 *
+		 * @since 2.3.1 Defaults to false while the site has no terms page or address.
+		 *
 		 * @param bool             $required Whether acceptance is required.
 		 * @param \WP_REST_Request $request  The submission request.
 		 */
-		if ( ! apply_filters( 'wb_listora_require_terms_acceptance', true, $request ) ) {
+		if ( ! apply_filters( 'wb_listora_require_terms_acceptance', '' !== wb_listora_get_terms_url(), $request ) ) {
 			return true;
 		}
 
@@ -968,7 +970,7 @@ class Submission_Controller extends WP_REST_Controller {
 			// be worse than the bug that motivated the exemption — the preview
 			// step reads this meta to PRE-TICK the checkbox, so the member
 			// would be shown their own agreement to something they never saw.
-			if ( $terms_accepted ) {
+			if ( $terms_accepted && '' !== wb_listora_get_terms_url() ) {
 				update_post_meta( $post_id, self::TERMS_META_KEY, current_time( 'mysql', true ) );
 			}
 
@@ -1309,7 +1311,7 @@ class Submission_Controller extends WP_REST_Controller {
 		// consent on file (made in wp-admin, imported) was asked again on every
 		// edit because ticking the box was never recorded.
 		$terms_given = ! $terms_default || wp_validate_boolean( $request->get_param( 'agree_terms' ) );
-		if ( $terms_given && ! get_post_meta( $post_id, self::TERMS_META_KEY, true ) ) {
+		if ( $terms_given && '' !== wb_listora_get_terms_url() && ! get_post_meta( $post_id, self::TERMS_META_KEY, true ) ) {
 			update_post_meta( $post_id, self::TERMS_META_KEY, current_time( 'mysql', true ) );
 		}
 
@@ -1358,11 +1360,16 @@ class Submission_Controller extends WP_REST_Controller {
 		// or an edit to an already-live listing. Only the publish transition
 		// runs the monetization path below, so an already-live listing is never
 		// re-charged or downgraded through this endpoint.
-		$was_draft            = ( 'draft' === $post->post_status );
-		// Only a draft can be saved as one. On any other listing "draft" is ignored,
-		// so it never skips the checks below.
-		$saving_as_draft      = $was_draft && 'draft' === $request->get_param( 'status' );
-		$is_submit_transition = $was_draft && ! $saving_as_draft;
+		$was_draft = ( 'draft' === $post->post_status );
+		$was_rejected = 'listora_rejected' === $post->post_status;
+		// Only a draft can be saved as one, and a rejected listing keeps its status when it is only
+		// saved (Buy Credits does that). On any other listing "draft" is ignored, so it never skips
+		// the checks below.
+		$saving_as_draft = ( $was_draft || $was_rejected ) && 'draft' === $request->get_param( 'status' );
+		// A member who corrects a rejected listing is submitting it again. A moderator's
+		// edit decides nothing: they approve it with the moderation buttons.
+		$resubmits            = $was_rejected && ! $saving_as_draft && ! current_user_can( 'edit_others_listora_listings' );
+		$is_submit_transition = $resubmits || ( $was_draft && ! $saving_as_draft );
 
 		// Taking a draft live is the request that proves a person: drafts skip
 		// CAPTCHA, so PUT /submit/{id} must not publish one without it.
@@ -1390,6 +1397,9 @@ class Submission_Controller extends WP_REST_Controller {
 			$update_data['post_status'] = $saving_as_draft
 				? 'draft'
 				: $this->get_submission_status( (int) $post_id );
+		} elseif ( $resubmits ) {
+			// Always back to review, also where new listings go live by themselves: a person refused this one.
+			$update_data['post_status'] = 'pending';
 		}
 
 		// Submitting a saved draft pays like a new submission. Fail fast here
@@ -1481,7 +1491,7 @@ class Submission_Controller extends WP_REST_Controller {
 			'id'        => $post_id,
 			'status'    => $status_now,
 			'url'       => get_permalink( $post_id ),
-			// Submitting a saved draft is a submission, not an edit.
+			// Submitting a saved draft or a corrected rejected listing is a submission, not an edit.
 			'message'   => $is_submit_transition ? self::submission_message( $status_now ) : __( 'Your listing has been updated.', 'wb-listora' ),
 			'submitted' => (bool) $is_submit_transition,
 		);
@@ -1980,6 +1990,11 @@ class Submission_Controller extends WP_REST_Controller {
 	 * @param int|string $listing_or_type Listing ID (edit) or type slug (create).
 	 */
 	private function get_submission_status( $listing_or_type ) {
+		// A listing a person refused goes back to a person, also after it was a draft in between.
+		if ( is_int( $listing_or_type ) && \WBListora\Workflow\Status_Manager::was_refused( $listing_or_type ) && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			return 'pending';
+		}
+
 		if ( 'auto' === wb_listora_listing_moderation( $listing_or_type ) ) {
 			return 'publish';
 		}

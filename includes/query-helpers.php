@@ -431,6 +431,43 @@ if ( ! function_exists( 'wb_listora_listing_is_interactable' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wb_listora_listing_has_owner' ) ) {
+	/**
+	 * Whether a listing already has an owner, so nobody may claim it.
+	 *
+	 * A claimed listing has one, and so does a listing a member listed
+	 * themselves. A listing put up by the directory's staff (or by a removed
+	 * account) has none: that is the listing a business claims. Every claim
+	 * surface asks this: the Claim button, the claim route and the REST
+	 * detail the app reads.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param \WP_Post|int $post Listing post or ID.
+	 * @return bool
+	 */
+	function wb_listora_listing_has_owner( $post ) {
+		$post = get_post( $post );
+		if ( ! $post ) {
+			return false;
+		}
+
+		$author = (int) $post->post_author;
+		$owned  = (bool) get_post_meta( $post->ID, '_listora_is_claimed', true )
+			|| ( $author > 0 && get_userdata( $author ) && ! wb_listora_user_can_moderate_listings( $author ) );
+
+		/**
+		 * Filters whether a listing has an owner (and so cannot be claimed).
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param bool     $owned Whether the listing has an owner.
+		 * @param \WP_Post $post  The listing.
+		 */
+		return (bool) apply_filters( 'wb_listora_listing_has_owner', $owned, $post );
+	}
+}
+
 if ( ! function_exists( 'wb_listora_expand_category_ids_with_descendants' ) ) {
 	/**
 	 * A set of `listora_listing_cat` term IDs, plus every descendant of each.

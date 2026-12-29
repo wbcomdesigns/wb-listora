@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,104 @@ WB Listora Pro adds Google Maps, a credit-based payment economy, pricing plans, 
 Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
+
+= 2.3.1 - January 2027 =
+
+The mobile app shows your logo without extra setup.
+
+* New      - Members can report another member from the app; reports show on the member's profile and in the Users list.
+* New      - Administrators are emailed when a member is reported, without naming anyone, and the Users list has a Reported filter.
+* New      - The site admin gets an email when a review waits for approval. Switch it off under Settings > Notifications.
+* New      - Delete my account waits 7 days: confirming from the email pauses the account and hides its listings (including ones waiting for approval), reviews, quotes and profile, and Cancel deletion brings everything back. A claim by a waiting member can be rejected but not approved.
+* New      - The member's dashboard shows the deletion date with a Cancel deletion button, and Listora > Tools > Account deletions lists every member waiting, with Cancel.
+* New      - Featured Listings block: a Title field in the editor, in the theme's own heading style, and a switch to hide See all.
+* New      - AI tools can count the whole site with the `get-site-overview` ability: listings, reviews, claims and messages. Administrators only.
+* New      - A property for rent can say what its price is for: per night, week, month or year.
+* New      - The listing details in the REST API say whether the app may open the owner's other listings: not for an account that is deactivated or waiting to be deleted, or a member the viewer has blocked or been blocked by.
+* Improve  - The mobile app shows your theme's logo until you set one for the app.
+* Improve  - Listing prices and salaries show in full ($6,500) instead of shortened ($6.5K). Developers can shorten them with the `wb_listora_abbreviate_price` filter.
+* Improve  - A number on a listing card says what it is, such as Bedrooms: 3.
+* Improve  - A member who signed up with Google or Apple can delete their account from the app without a password.
+* Improve  - A member's own account deletion removes their listings, reviews with their star ratings, photos, saved listings, claims and reports, in small background steps, then the account. Payment records stay, detached from the account and without their name or email, and messages they sent stay with the listing owner, from a deleted account, without the photos and files they sent in them. The `wb_listora_account_deletion_listing_strategy` filter can return `trash` for the old behavior. A staff member's WordPress posts, pages and products go to the first administrator. Photos they uploaded that no listing holds any more are deleted, and messages they sent while signed out lose their name, email and phone.
+* Improve  - A claimed listing goes back to its previous owner, or to the first administrator, when the member who claimed it deletes their account. It stays in the directory with its reviews and what the member wrote on it.
+* Improve  - The days of a listing start when it goes live. One waiting for review no longer loses days.
+* Improve  - The listing limits tab says that a role left empty uses the default limit.
+* Improve  - Deleting a user in wp-admin or WP-CLI clears their Listora data in background steps instead of inside the delete request. A step that fails three times is marked failed in Tools > Scheduled Actions, and an account WordPress could not delete stays paused until the retry finishes it.
+* Improve  - Tools > Erase Personal Data keeps contact messages with the listing owner, from a deleted account, instead of deleting them.
+* Improve  - A hotel's price on a listing card says "per night".
+* Improve  - Each listing in the sample packs has services that suit it.
+* Improve  - Settings > Credits > Payments starts with the ways members can pay. The webhook for a custom payment system is last, in its own section, and no longer looks like the one for Stripe or PayPal.
+* Improve  - The low balance warning waits for the first purchase, and a credit pack shows the name you gave it.
+* Improve  - The Listora menu shows how many listings, reviews and claims wait for a decision.
+* Improve  - Getting Started tells the owner when visitors cannot create an account.
+* Improve  - Members are asked to accept the Terms of Service only when a terms page is set, and Settings > Submissions links to it.
+* Fix      - Setup wizard: a place you typed but did not pick on the map is asked for again instead of being dropped.
+* Fix      - Setup wizard: the dot of a chosen option is centered. On a phone, the saved draft notice has no empty gap.
+* Fix      - Deleting an account, or erasing personal data, also removes the emails sent to that member, or carrying their address, from the Email Log, and their name, email and address from the credit payment log. A deletion removes their helpful votes too; the totals stay.
+* Fix      - Delete my account asks for the account password and pauses the account at once, on the dashboard and in the app; I don't know my password emails a confirmation link instead. Password tries and links are limited per member, the wait email links to Cancel deletion, cancelling emails the member, and an erasure request the site owner filed comes back as it was.
+* Fix      - Tools > Erase Personal Data on a member waiting out their own deletion keeps their data and names the date, and the deletion still finishes then. Changing the account email drops a deletion link that was not opened yet.
+* Fix      - The mobile app in a web browser can save and re-read on a site without BuddyNext; the site now allows its request headers across origins.
+* Fix      - Claim is offered only on listings with no owner: not on one a member listed themselves, on the website, in the app and through the API.
+* Fix      - The reason for a rejected listing shows in the owner's dashboard, on the listing and in the app, not only in the email, and an old reason is no longer repeated.
+* Fix      - Dark mode: buttons, active tabs and other filled parts are a deep shade of your brand color with white text; they were pale with dark text.
+* Fix      - Messages and finished steps on the Add Listing form are readable in dark mode.
+* Fix      - The stars to pick in Write a Review are easy to see before you choose, and empty stars in a rating are gray, in light and dark mode.
+* Fix      - In the wp-admin listing editor, a field that depends on another answer (such as an event's Repeat Until) appears when that answer is chosen; it stayed hidden.
+* Fix      - The setup guide has a margin on both sides on a phone.
+* Fix      - The table with listing limits per role is tidy on a phone.
+* Fix      - A listing without opening hours reports its own timezone instead of the site's.
+* Fix      - A member with no listings left is told when they open Add Listing, not after filling in the form.
+* Fix      - After a confirmed payment, the credit history on the page shows it without a reload.
+* Fix      - Moving the map pin keeps the street address you typed or saved. It fills the box only when that is empty.
+* Fix      - Copy Monday to all days and Copy Monday to weekdays work in the wp-admin listing editor, as on the Add Listing form.
+* Fix      - The "finish your listing" reminder is sent 48 hours after a draft was last changed. A draft made over the API or by an AI tool was marked as reminded at once.
+* Fix      - The listings API gives a new draft a real `updated_at` date.
+* Fix      - A review title or display name that is too long, and an empty review title, are refused with the reason. A long one was reported as saved and then lost.
+* Fix      - A review and the owner's reply hold up to 5,000 characters and a member's bio up to 2,000, so one text cannot fill a page.
+* Fix      - An empty owner reply is refused. It erased the reply that was there.
+* Fix      - Saving a review without changing it no longer tells the listing owner about it again.
+* Fix      - A review counts as new from the moment it is approved, so an owner who looked at the notifications while it waited still sees it.
+* Fix      - A listing owner gets no notification or email about reviews from a member they blocked.
+* Fix      - Deleting an account or erasing personal data removes reviews that still wait for approval. They stayed in the queue as blank reviews.
+* Fix      - Deleting an account also removes the reports that member filed on listings and reviews, with the text they typed.
+* Fix      - The Blocked Members list and the emails about a review, a reply or a message no longer show a member's login name; they use the name shown on reviews.
+* Fix      - Many texts that were still in English are translated in the ten languages the plugin ships.
+* Fix      - Erasing personal data covers every review of a member with more than 100 reviews.
+* Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.
+* Fix      - When the only reviews are from a blocked member, the page no longer says "No reviews yet" under a rating.
+* Fix      - Members can no longer report their own review.
+* Fix      - On a phone, the map credit on a listing page goes under the theme's fixed header with the rest of the map.
+* Fix      - The Getting Started progress bar fills to the percentage beside it.
+* Fix      - Add pages to menu: a classic theme without a menu is told to create one under Appearance, Menus. It was sent to the site editor, which it does not have.
+* Fix      - When a limit is reached, the message says how long to wait, such as "You can try again in 42 minutes".
+* Fix      - Imports read opening hours, prices and social links written as text ("Daily 8am to 6pm", "$20"). A value that cannot be read, or a price such as 1.250 that can mean two things, is named in the result.
+* Fix      - Credits: the same listing sent twice at the same moment is charged once, and a cancelled or refunded hold gives its credits back once.
+* Fix      - Credits: a coupon works until the end of its last day in the site's timezone, and receipts show the date in the site's timezone. PayPal checkout does not ask for a shipping address.
+* Fix      - A searched map area stays when a visitor picks a type or category, sorts, changes page, reloads or goes back. A new location, Near Me or Clear All Filters replaces it.
+* Fix      - Search this area stays in place when pressed, the Location field shows its full outline, and the open features list says "Show fewer".
+* Fix      - Google, Kakao, Naver and AMap popups and controls keep their own look on the directory map. Needs WB Listora Pro 2.3.1.
+* Fix      - Search this area replaces a Near Me search instead of looking only within its radius.
+* Fix      - On plain permalinks, searching the directory or filtering the dashboard stays on the page. A search also keeps other parts of the address, such as a language or campaign tag.
+* Fix      - Buy Credits is readable when a member's credits are low, and the low balance warning and the menu number update after a purchase without a reload.
+* Fix      - A payment message from Stripe that arrives after the buyer is back is accepted, so Stripe does not switch its messages off.
+* Fix      - The listing name in the map popup and the number on a map cluster are readable in dark mode.
+* Fix      - The Location field's outline is complete in every theme.
+* Fix      - Right-to-left sites load the right-to-left version of each block's styles, and the listing breadcrumb shows one separator.
+* Fix      - Right to left: back and forward arrows point the way the page reads, the Featured Listings arrows scroll the right way, and credit amounts and web addresses keep their own order.
+* Fix      - The pin on the OpenStreetMap map points at the exact spot; it was 6 pixels beside it.
+* Fix      - The Filters panel shows a field with a Category condition only for the matching categories, and a choice in a field that goes away no longer filters.
+* Fix      - A rejected listing the member corrects goes back to review and the owner is told; the form shows the reason and says Submit for Review. Buy Credits on that form saves the corrections first.
+* Fix      - Submitting without accepting the terms takes the member to the box, and a saved draft no longer warns about unsaved changes.
+* Fix      - Setup wizard: clearer map, menu, location and demo import steps.
+* Security - The rule that stops suspended and paused members posting also covers API addresses typed in capitals.
+* Security - Deleting an account from the app allows five password tries per 15 minutes, and asks for a fresh email confirmation when an earlier request was confirmed for another reason.
+* Security - The license library no longer stores the license holder's name and email, and removes them where an older version stored them.
+* Dev      - Filter `wb_listora_rejection_note` adds a sentence under a rejection in the email, the dashboard and the edit form.
+* Dev      - The listing detail API has `can_contact`, and the reviews API has `hidden_total`, for apps.
+* Dev      - Filter `wb_listora_review_max_length` changes the longest review.
+* Dev      - App: `auth.password` in the app-config says whether the site allows sign-in with a WordPress password.
+* Dev      - App: `limits` in the app-config gives the longest review title, review text, display name and bio, so the app's fields stop where the site would refuse.
+* Compat   - Released together with WB Listora Pro 2.3.1. Install both updates together.
 
 = 2.3.0 - December 2026 =
 

@@ -142,12 +142,21 @@ final class Stripe extends Abstract_Gateway {
 			'line_items[0][quantity]'                       => '1',
 			'line_items[0][price_data][currency]'           => strtolower( $currency ),
 			'line_items[0][price_data][unit_amount]'        => (string) $price_cents,
-			'line_items[0][price_data][product_data][name]' => sprintf(
-				/* translators: %d: credit count */
-				__( '%d credits', 'wbcom-credits-sdk' ),
-				$credits
-			),
+			'line_items[0][price_data][product_data][name]' => self::checkout_item_name( $credits, $price_cents, $currency ),
 		);
+
+		// Pre-fill the page from the billing the consumer already collected
+		// (1.15.0): a Customer carries name, email and address, so Stripe
+		// does not ask again or guess the country from the buyer's IP.
+		$billing  = self::checkout_billing();
+		$customer = $this->customer_for( $secret, $slug, $user_id, $billing );
+		if ( '' !== $customer ) {
+			$body['customer']                   = $customer;
+			$body['customer_update[address]']   = 'auto';
+			$body['customer_update[name]']      = 'auto';
+		} elseif ( ! empty( $billing['billing_email'] ) ) {
+			$body['customer_email'] = $billing['billing_email'];
+		}
 
 		$response = wp_remote_post(
 			'https://api.stripe.com/v1/checkout/sessions',
@@ -384,6 +393,73 @@ final class Stripe extends Abstract_Gateway {
 		$decoded = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		return is_array( $decoded )
 			&& 'succeeded' === ( $decoded['status'] ?? '' );
+	}
+
+	/**
+	 * The buyer's Stripe Customer, holding their billing name, email and
+	 * address, or '' when there is no email or Stripe refuses. One per site
+	 * user and slug: found by email and our metadata, updated with the
+	 * current billing, else created. A Customer the SDK did not create (same
+	 * email, another integration) is never changed. Never blocks checkout.
+	 *
+	 * @since 1.15.0
+	 * @param string                $secret  Secret key.
+	 * @param string                $slug    Plugin slug.
+	 * @param int                   $user_id Buyer.
+	 * @param array<string, string> $billing Billing snapshot (Billing keys).
+	 * @return string Customer id (cus_...), or ''.
+	 */
+	private function customer_for( string $secret, string $slug, int $user_id, array $billing ): string {
+		$email = (string) ( $billing['billing_email'] ?? '' );
+		if ( '' === $email ) { // Billing::save() sanitized it.
+			return '';
+		}
+		$auth = array( 'Authorization' => 'Bearer ' . $secret );
+
+		$params = array_filter(
+			array(
+				'email'                 => $email,
+				'name'                  => trim( ( $billing['billing_first_name'] ?? '' ) . ' ' . ( $billing['billing_last_name'] ?? '' ) ),
+				'address[country]'      => $billing['billing_country'] ?? '',
+				'address[line1]'        => $billing['billing_address_1'] ?? '',
+				'address[line2]'        => $billing['billing_address_2'] ?? '',
+				'address[city]'         => $billing['billing_city'] ?? '',
+				'address[state]'        => $billing['billing_state'] ?? '',
+				'address[postal_code]'  => $billing['billing_postcode'] ?? '',
+				'metadata[wbcom_slug]'  => $slug,
+				'metadata[wbcom_user_id]' => (string) $user_id,
+			),
+			static fn ( string $v ): bool => '' !== $v
+		);
+
+		$found = wp_remote_get(
+			'https://api.stripe.com/v1/customers?' . http_build_query( array( 'email' => $email, 'limit' => 10 ), '', '&' ),
+			array( 'headers' => $auth, 'timeout' => 15 )
+		);
+		$list  = is_wp_error( $found ) ? null : json_decode( (string) wp_remote_retrieve_body( $found ), true );
+		if ( ! is_array( $list ) || ! isset( $list['data'] ) ) {
+			return '';
+		}
+		$url = 'https://api.stripe.com/v1/customers';
+		foreach ( (array) $list['data'] as $candidate ) {
+			$meta = is_array( $candidate ) ? (array) ( $candidate['metadata'] ?? array() ) : array();
+			if ( (string) ( $meta['wbcom_slug'] ?? '' ) === $slug && (string) ( $meta['wbcom_user_id'] ?? '' ) === (string) $user_id && ! empty( $candidate['id'] ) ) {
+				$url .= '/' . rawurlencode( (string) $candidate['id'] );
+				break;
+			}
+		}
+
+		$saved   = wp_remote_post(
+			$url,
+			array(
+				'headers' => $auth + array( 'Content-Type' => 'application/x-www-form-urlencoded' ),
+				'body'    => http_build_query( $params, '', '&' ),
+				'timeout' => 15,
+			)
+		);
+		$decoded = is_wp_error( $saved ) ? null : json_decode( (string) wp_remote_retrieve_body( $saved ), true );
+
+		return is_array( $decoded ) && isset( $decoded['id'] ) && str_starts_with( (string) $decoded['id'], 'cus_' ) ? (string) $decoded['id'] : '';
 	}
 
 	/**

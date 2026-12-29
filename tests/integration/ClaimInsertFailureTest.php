@@ -24,7 +24,7 @@ class ClaimInsertFailureTest extends WP_UnitTestCase {
 	public function test_failed_insert_is_an_error_and_fires_no_hook() {
 		update_option( 'wb_listora_settings', array_merge( (array) get_option( 'wb_listora_settings', array() ), array( 'enable_claims' => true ) ) );
 		wp_set_current_user( self::factory()->user->create() );
-		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => self::factory()->user->create() ) );
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => self::factory()->user->create( array( 'role' => 'administrator' ) ) ) );
 
 		$fired = 0;
 		add_action( 'wb_listora_claim_submitted', static function () use ( &$fired ) { ++$fired; } );

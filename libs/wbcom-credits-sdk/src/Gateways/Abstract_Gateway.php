@@ -104,6 +104,10 @@ abstract class Abstract_Gateway implements GatewayInterface {
 	protected function process_checkout_completed( string $slug, Gateway_Event $event ): \WP_REST_Response {
 		$expected = Pending_Checkouts::get( $slug, $event->session_id );
 		if ( null === $expected ) {
+			// The buyer's return already credited it: a 404 makes the provider retry, then switch the webhook off.
+			if ( null !== Transaction_Log::find_checkout( $slug, $this->get_id(), $event->session_id ) ) {
+				return new \WP_REST_Response( array( 'received' => true, 'duplicate' => true ), 200 );
+			}
 			return new \WP_REST_Response( array( 'error' => 'unknown_session' ), 404 );
 		}
 		if ( $event->amount_cents !== $expected['price_cents'] || strtoupper( $event->currency ) !== $expected['currency'] ) {
@@ -228,10 +232,16 @@ abstract class Abstract_Gateway implements GatewayInterface {
 
 				// Work in LEDGER units (minor units for a money consumer):
 				// prorating a major-unit credit count floored away the cents.
+				// The top-up row holds what was credited exactly (an amount-mode
+				// purchase is not a whole number of credits, 1.15.0); the credit
+				// count is the fallback for a log row with no ledger link.
 				$is_money         = Credits::is_money( $slug );
-				$orig_ledger      = $is_money
-					? \Wbcom\Credits\Money::to_minor( $orig_credits, Credits::resolve_money_currency( $slug ) )
-					: $orig_credits;
+				$topup_row        = (int) ( $parent['ledger_id'] ?? 0 ) > 0 ? Credits::get_ledger_row( $slug, (int) $parent['ledger_id'] ) : null;
+				$orig_ledger      = null !== $topup_row && (int) $topup_row->amount > 0
+					? (int) $topup_row->amount
+					: ( $is_money
+						? \Wbcom\Credits\Money::to_minor( $orig_credits, Credits::resolve_money_currency( $slug ) )
+						: $orig_credits );
 				$ledger_to_revoke = $orig_amount > 0
 					? (int) floor( $orig_ledger * $refund_amount / $orig_amount )
 					: 0;
@@ -239,6 +249,11 @@ abstract class Abstract_Gateway implements GatewayInterface {
 				// A refund only takes back what the buyer has not spent (1.8.0
 				// refund policy): cap at the current balance, read live and
 				// locking under this lock.
+				// User 0 is a deleted account (1.15.5): its rows share that ID
+				// with every other deleted account's, so nothing is taken back.
+				if ( $user_id <= 0 ) {
+					$ledger_to_revoke = 0;
+				}
 				if ( $ledger_to_revoke > 0 ) {
 					$ledger_to_revoke = max( 0, min( $ledger_to_revoke, Credits::get_balance( $slug, $user_id ) ) );
 				}
@@ -432,6 +447,48 @@ abstract class Abstract_Gateway implements GatewayInterface {
 		}
 
 		return $this->process_checkout_completed( $slug, $event );
+	}
+
+	// -------------------------------------------------------------------------
+	// Checkout page text — shared across providers
+	// -------------------------------------------------------------------------
+
+	/**
+	 * What the provider's page says is being bought: the order's item name
+	 * (the consumer's ad, listing, ...), else the amount for an amount-mode
+	 * order, else the credit count. Capped at 127 characters, PayPal's
+	 * description limit.
+	 *
+	 * @since 1.15.0
+	 * @param int    $credits     Credits being bought.
+	 * @param int    $price_cents Charge, minor units.
+	 * @param string $currency    ISO 4217 code.
+	 * @return string
+	 */
+	final protected static function checkout_item_name( int $credits, int $price_cents, string $currency ): string {
+		$order = Pending_Checkouts::staged_order();
+		$name  = trim( (string) ( $order['item_name'] ?? '' ) );
+		if ( '' === $name && (int) ( $order['ledger_units'] ?? 0 ) > 0 ) {
+			/* translators: %s: amount added to the balance, e.g. $99.99 */
+			$name = sprintf( __( '%s top-up', 'wbcom-credits-sdk' ), \Wbcom\Credits\Receipt::format( (int) $order['ledger_units'], $currency ) );
+		}
+		if ( '' === $name ) {
+			/* translators: %d: credit count */
+			$name = sprintf( __( '%d credits', 'wbcom-credits-sdk' ), $credits );
+		}
+		return mb_substr( $name, 0, 127 );
+	}
+
+	/**
+	 * The buyer's billing snapshot of the order being created (Billing keys),
+	 * for pre-filling the provider's page. Empty values are dropped.
+	 *
+	 * @since 1.15.0
+	 * @return array<string, string>
+	 */
+	final protected static function checkout_billing(): array {
+		$billing = (array) ( Pending_Checkouts::staged_order()['billing'] ?? array() );
+		return array_filter( array_map( 'strval', $billing ), static fn ( string $v ): bool => '' !== trim( $v ) );
 	}
 
 	// -------------------------------------------------------------------------

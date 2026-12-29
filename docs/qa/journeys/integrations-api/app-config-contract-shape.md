@@ -72,7 +72,7 @@ So: Free's resolver emits exactly the free keys and never a Pro key, even though
   - `contract_version` is the integer `1` (`Settings_Controller::APP_CONTRACT_VERSION`, `:37`); `min_app_version` is `'0.0.0'` unless the site raised the floor.
   - `branding` keys exactly `accent_color`, `app_name` (the site title, `Tom & Jerry` and never `Tom &amp; Jerry`), `login_bg_url`, `logo_url`; `legal` keys exactly `abuse_contact_email`, `community_guidelines_url`, `privacy_policy_url`, `terms_url`.
   - `listing_statuses` is an ordered list of `{slug, label}` (`draft`, `pending`, `publish`, ... from `Status_Manager::get_statuses()`); `currency_symbol` / `currency_position` / `decimals` agree with `wb_listora_get_currency_format()` (read both, assert equal); `near_me_radius` equals the Settings > General start value (`wb_listora_get_setting`).
-  - `auth` carries `social_providers`, `twofactor`, `register`, `app_passwords_available`, `connect_url`, `connect_schemes`; `password_login` is a boolean.
+  - `auth` carries `social_providers`, `twofactor`, `register`, `password` (equal to `password_login`), `app_passwords_available`, `connect_url`, `connect_schemes`; `password_login` is a boolean.
   - `contact_path` is `/listings/{id}/contact-form` (the single contact route since 2.0.0; Pro's old `/contact` is deprecated).
   - `types ok: True True True True True True`.
 - **On fail**: a key was dropped from `$data` in `get_app_config()` (`:540-680`), or a filter callback returned a partial array instead of merging.

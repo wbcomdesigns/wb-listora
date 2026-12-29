@@ -363,9 +363,10 @@
 	white-space: nowrap;
 }
 
-.listora-card__meta-item + .listora-card__meta-item::before {
+/* After an item, so a wrapped line never starts with the dot. */
+.listora-card__meta-item:not(:last-child)::after {
 	content: '·';
-	margin-inline-end: 0.4em;
+	margin-inline-start: 0.4em;
 	color: var(--listora-fg-faint);
 }
 

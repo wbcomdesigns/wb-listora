@@ -3,7 +3,7 @@
  * Plugin Name: WB Listora
  * Plugin URI:  https://wbcomdesigns.com/downloads/listora/
  * Description: The complete WordPress directory plugin. Create any type of listing directory - business, restaurant, hotel, real estate, jobs, events, and more.
- * Version:     2.3.0
+ * Version:     2.3.1
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Author:      Wbcom Designs
@@ -19,8 +19,8 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'WB_LISTORA_VERSION', '2.3.0' );
-define( 'WB_LISTORA_DB_VERSION', '1.9.1.26' );
+define( 'WB_LISTORA_VERSION', '2.3.1' );
+define( 'WB_LISTORA_DB_VERSION', '1.9.1.28' );
 define( 'WB_LISTORA_PLUGIN_FILE', __FILE__ );
 define( 'WB_LISTORA_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WB_LISTORA_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -457,6 +457,43 @@ function wb_listora_should_show_member_credits() {
 	 * @param bool $show Whether credit surfaces should render.
 	 */
 	return (bool) apply_filters( 'wb_listora_show_credits', $show );
+}
+
+/**
+ * The longest a review, or the owner's reply to it, may be, in characters.
+ *
+ * @since 2.3.1
+ *
+ * @return int
+ */
+function wb_listora_review_max_length(): int {
+	/**
+	 * Filter the longest review text. Above 16,000 it would not fit its column.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $max Characters.
+	 */
+	return min( 16000, max( 1, (int) apply_filters( 'wb_listora_review_max_length', 5000 ) ) );
+}
+
+/**
+ * The longest text a member may type in each field the API takes, in characters.
+ *
+ * The forms on the site and the app read them, so a field stops where the server would refuse.
+ * The title, name and bio limits are their columns' sizes.
+ *
+ * @since 2.3.1
+ *
+ * @return array{review_title: int, review_content: int, display_name: int, bio: int}
+ */
+function wb_listora_text_limits(): array {
+	return array(
+		'review_title'   => 500,
+		'review_content' => wb_listora_review_max_length(),
+		'display_name'   => 250,
+		'bio'            => 2000,
+	);
 }
 
 /**
@@ -942,6 +979,9 @@ add_action(
 					 * inside the bounds gets a 500 from the SDK and the purchase is
 					 * refused; no fallback price on a money path.
 					 */
+					// Packs only. A money ledger also takes `amount_money` (SDK 1.15.0), one credit per unit
+					// of currency whatever the packs cost; a floor nobody can reach refuses it.
+					'min_amount'             => PHP_INT_MAX,
 					'min_credits'            => $listora_pack_credits ? min( $listora_pack_credits ) : 1,
 					'max_credits'            => $listora_pack_credits ? max( $listora_pack_credits ) : 1,
 				),
@@ -1078,6 +1118,7 @@ function wb_listora_credits_ready() {
 		'purchase_paths',
 		'resolve_money_currency',
 		'invalidate_cache',
+		'anonymise_user',
 	);
 
 	$ready = method_exists( '\Wbcom\Credits\Credits', 'sdk_ready' )
@@ -1540,7 +1581,9 @@ add_action(
 			do_action( 'wb_listora_after_approve_listing', $post->ID );
 		}
 		// Rejection/trash: → rejected, deactivated, or trash.
-		if ( in_array( $new_status, array( 'listora_rejected', 'listora_deactivated', 'trash' ), true ) ) {
+		// Not when the member's account is only paused: the listing can come back to review, and its reserved credits with it.
+		if ( in_array( $new_status, array( 'listora_rejected', 'listora_deactivated', 'trash' ), true )
+			&& ( 'listora_deactivated' !== $new_status || '' === \WBListora\Privacy\Account_Manager::prior_status( $post->ID ) ) ) {
 			do_action( 'wb_listora_after_reject_listing', $post->ID );
 		}
 	},
@@ -1548,14 +1591,10 @@ add_action(
 	3
 );
 
-// The submission-cost consumer settles or releases on these, never on a
-// listing a Pro plan pays for: the SDK consumer acts on every open hold on the
-// item, so on approval it consumed Pro's plan hold, Pro's own settle then
-// failed and the plan was charged again on the next top-up.
-// SDK-WORKAROUND: Consumer::settle_holds()/release_holds() are not scoped to
-// the consumer's own hold id - remove when the bundled SDK settles by hold id.
-// ponytail: a listing given a plan after its submission hold was placed keeps
-// that hold open; settle by hold id upstream closes that too.
+// The submission-cost consumer settles or releases on these, never on a listing a Pro plan pays for.
+// Since SDK 1.15.3 a consumer acts only on the holds it placed. An item held before that has no list of
+// its holds: there the submission consumer would settle the plan's hold, and the plan would be charged
+// again on the next top-up. So this check stays.
 add_action(
 	'wb_listora_after_approve_listing',
 	static function ( $post_id ): void {

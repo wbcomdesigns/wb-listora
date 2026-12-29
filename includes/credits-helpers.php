@@ -111,6 +111,18 @@ function wb_listora_credit_ledger_count( int $user_id ): int {
 }
 
 /**
+ * Take a member's name, email and address off their credit purchases. The money rows and the balance stay.
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id User ID.
+ * @return int Rows changed.
+ */
+function wb_listora_credit_anonymise( int $user_id ): int {
+	return $user_id > 0 && wb_listora_credits_ready() ? (int) \Wbcom\Credits\Credits::anonymise_user( WB_LISTORA_CREDITS_SLUG, $user_id ) : 0;
+}
+
+/**
  * One page of a member's ledger, newest first.
  *
  * @since 2.1.2
@@ -191,4 +203,41 @@ function wb_listora_credit_gateways(): array {
  */
 function wb_listora_credit_adapters() {
 	return class_exists( '\Wbcom\Credits\Adapters\AdapterRegistry' ) ? new \Wbcom\Credits\Adapters\AdapterRegistry( WB_LISTORA_CREDITS_SLUG, 'listora' ) : null;
+}
+
+/**
+ * A price in MINOR units of any currency as MAJOR units. For ledger amounts use wb_listora_credit_to_major().
+ *
+ * @since 2.3.1
+ *
+ * @param int    $minor    Price in MINOR units.
+ * @param string $currency ISO code of the price.
+ * @return float MAJOR units.
+ */
+function wb_listora_price_to_major( int $minor, string $currency ): float {
+	return (float) \Wbcom\Credits\Money::to_major( $minor, $currency );
+}
+
+/**
+ * The payment gateways with their settings, as the owner's screens show them. Saved keys come back empty.
+ *
+ * @since 2.3.1
+ *
+ * @return array<int, array<string, mixed>> The SDK's gateway views: id, available, webhook_url, fields, values, saved.
+ */
+function wb_listora_credit_gateway_views(): array {
+	return \Wbcom\Credits\Gateways\Gateway_Settings::views( WB_LISTORA_CREDITS_SLUG );
+}
+
+/**
+ * Save the settings of one payment gateway. An empty key keeps the saved one.
+ *
+ * @since 2.3.1
+ *
+ * @param string               $gateway Gateway id.
+ * @param array<string, mixed> $values  Every field of the gateway.
+ * @return void
+ */
+function wb_listora_save_credit_gateway( string $gateway, array $values ): void {
+	\Wbcom\Credits\Gateways\Gateway_Settings::save( WB_LISTORA_CREDITS_SLUG, array( $gateway => $values ) );
 }

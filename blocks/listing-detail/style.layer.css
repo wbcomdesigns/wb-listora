@@ -419,6 +419,11 @@
 	border-color: var(--listora-danger-fg, #b91c1c);
 }
 
+.listora-detail__owner-bar-reason {
+	flex-basis: 100%;
+	overflow-wrap: anywhere;
+}
+
 .listora-detail__owner-bar-actions {
 	display: inline-flex;
 	gap: 0.4rem;
@@ -935,6 +940,11 @@
 	flex: 1;
 }
 
+/* A long address must not squeeze the icon beside it. */
+.listora-detail__contact-item svg {
+	flex-shrink: 0;
+}
+
 /* Colored icon circles */
 .listora-detail__contact-icon {
 	display: flex;
@@ -1286,7 +1296,7 @@
 .listora-reviews__star-svg {
 	width: 1.75rem;
 	height: 1.75rem;
-	color: var(--listora-border);
+	color: var(--listora-rating-empty);
 	transition: color var(--listora-transition-fast), transform var(--listora-transition-fast);
 }
 
@@ -1305,7 +1315,7 @@
    before it, and dim any to its right that aren't also hovered. */
 .listora-reviews__star-input:hover .listora-reviews__star-label:has(input:checked) .listora-reviews__star-svg,
 .listora-reviews__star-input:hover .listora-reviews__star-label:has(~ .listora-reviews__star-label input:checked) .listora-reviews__star-svg {
-	color: var(--listora-border);
+	color: var(--listora-rating-empty);
 }
 
 .listora-reviews__star-label:hover .listora-reviews__star-svg,
@@ -1555,6 +1565,8 @@
 	border-radius: var(--listora-radius-xl);
 	overflow: hidden;
 	height: 300px;
+	/* Keep Leaflet's controls (z-index 1000) below the theme's sticky header. */
+	isolation: isolate;
 }
 
 .listora-detail__map-actions {
@@ -2150,6 +2162,11 @@
 }
 
 @media (max-width: 640px) {
+	/* Above "View all photos", which takes the bottom corner. */
+	.listora-detail__gallery-dots {
+		inset-block-end: calc(var(--listora-space-3) + var(--listora-tap-target, 40px));
+	}
+
 	.listora-detail__actions .listora-btn {
 		flex: 1 1 auto;
 		justify-content: center;

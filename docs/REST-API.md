@@ -122,7 +122,7 @@ Available filters:
 |---|---|---|---|
 | GET | `/listings` | List listings (paginated, filterable) | public |
 | GET | `/listings/{id}` | Single listing | public |
-| GET | `/listings/{id}/detail` | Enriched listing (for app detail view). A guest also gets `contact_token` when the contact form is on (send it as `_wpnonce` in a JSON body to `/contact-form`) and, with Pro analytics, `track_token` (send it as `analytics_nonce` to `/analytics/track`). Both live 12 to 24 hours; on a 403 load the listing again | public |
+| GET | `/listings/{id}/detail` | Enriched listing (for app detail view). `can_contact` says whether to offer Message: false when the contact form is off, the owner's account is gone, it is the member's own listing, or a block stands between them. A guest also gets `contact_token` when the contact form is on (send it as `_wpnonce` in a JSON body to `/contact-form`) and, with Pro analytics, `track_token` (send it as `analytics_nonce` to `/analytics/track`). Both live 12 to 24 hours; on a 403 load the listing again | public |
 | GET | `/listings/{id}/related` | Related listings | public |
 | DELETE | `/listings/{id}` | Soft-delete owned listing | owner |
 | POST | `/listings/{id}/feature` | Upgrade listing to Featured. 403 `listora_feature_unavailable` when Featured upgrade cost is 0 and the caller is not listing staff | owner |
@@ -220,7 +220,8 @@ Review rows in `/listings/{id}/reviews` and `/dashboard/reviews` carry `photos` 
 `id`, `small`, `large` and `alt`. Photos follow their review: while it waits, was refused, or its author is
 blocked, only the author and moderators get them. Pro fills the list through `wb_listora_review_photos`.
 `limits.review_photos` (`max`, `max_bytes`, `mime`) in `/settings/app-config` is
-sent only to a signed-in member who may add photos.
+sent only to a signed-in member who may add photos. `limits.review_title`, `limits.review_content`, `limits.display_name` and
+`limits.bio` (since 2.3.1) are sent to everyone: the longest text each field takes, in characters.
 
 ### Listing types
 

@@ -772,6 +772,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 			if ( '' === trim( sanitize_text_field( (string) $request->get_param( 'display_name' ) ) ) ) {
 				return new \WP_Error( 'listora_display_name_required', __( 'Please enter a display name.', 'wb-listora' ), array( 'status' => 400 ) );
 			}
+			if ( mb_strlen( (string) $request->get_param( 'display_name' ) ) > wb_listora_text_limits()['display_name'] ) {
+				return new \WP_Error( 'listora_display_name_too_long', __( 'The display name is too long. Use 250 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
+			}
 			$data['display_name'] = $request->get_param( 'display_name' );
 		}
 
@@ -785,6 +788,12 @@ class Dashboard_Controller extends WP_REST_Controller {
 
 		if ( $request->has_param( 'description' ) ) {
 			$data['description'] = $request->get_param( 'description' );
+			// A longer bio saved before 2.3.1 does not stop the member changing something else. The stored
+			// one is cleaned like the sent one; wp-admin stores CR LF, browsers send LF.
+			$same = normalize_whitespace( wb_listora_clean_text( $user->description ) ) === normalize_whitespace( (string) $data['description'] );
+			if ( ! $same && mb_strlen( (string) $data['description'] ) > wb_listora_text_limits()['bio'] ) {
+				return new \WP_Error( 'listora_bio_too_long', __( 'The bio is too long. Use 2,000 characters or fewer.', 'wb-listora' ), array( 'status' => 400 ) );
+			}
 		}
 
 		if ( $request->has_param( 'website' ) ) {
@@ -911,7 +920,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 	 * Every event a member is told about, as one SQL source with one row per event, dates in UTC.
 	 *
 	 * The list and the unread count both read it, so they cannot disagree. A published listing
-	 * counts from its publish date: an edit is not a new approval.
+	 * counts from its publish date: an edit is not a new approval. A review counts from the moment
+	 * it became visible (`updated_at`, set on approval), not from when it was written. Reviews and
+	 * replies by a member blocked either way are left out, as in the reviews list.
 	 *
 	 * @param int $user_id Member.
 	 * @return string Prepared SQL: type, object_id, listing_id, rating, event_at.
@@ -919,16 +930,18 @@ class Dashboard_Controller extends WP_REST_Controller {
 	private function notification_events_sql( int $user_id ): string {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$hidden = implode( ',', array_map( 'intval', wb_listora_hidden_review_authors( $user_id ) ) );
+		$hidden = '' !== $hidden ? $hidden : '0';
 
 		return (string) $wpdb->prepare(
-			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix
-			"SELECT 'review_received' AS type, r.id AS object_id, r.listing_id, r.overall_rating AS rating, r.created_at AS event_at
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are the site table prefix, $hidden is a list of integers
+			"SELECT 'review_received' AS type, r.id AS object_id, r.listing_id, r.overall_rating AS rating, r.updated_at AS event_at
 				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
-				WHERE p.post_author = %d AND r.user_id <> %d AND r.status = 'approved'
+				WHERE p.post_author = %d AND r.user_id <> %d AND r.status = 'approved' AND ( r.user_id = 0 OR r.user_id NOT IN ( {$hidden} ) )
 			UNION ALL
 			SELECT 'review_reply', r.id, r.listing_id, 0, r.owner_reply_at
 				FROM {$prefix}reviews r JOIN {$wpdb->posts} p ON p.ID = r.listing_id
-				WHERE r.user_id = %d AND p.post_author <> %d AND r.status = 'approved' AND r.owner_reply_at IS NOT NULL AND r.owner_reply <> ''
+				WHERE r.user_id = %d AND p.post_author <> %d AND p.post_author NOT IN ( {$hidden} ) AND r.status = 'approved' AND r.owner_reply_at IS NOT NULL AND r.owner_reply <> ''
 			UNION ALL
 			SELECT CASE c.status WHEN 'approved' THEN 'claim_approved' WHEN 'rejected' THEN 'claim_rejected' ELSE 'claim_submitted' END,
 				c.id, c.listing_id, 0, CASE c.status WHEN 'pending' THEN c.created_at ELSE c.updated_at END
@@ -1016,7 +1029,7 @@ class Dashboard_Controller extends WP_REST_Controller {
 		$counts = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM( event_at > %s ) AS unread FROM ( {$events} ) e", $read_at ), ARRAY_A );
 		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, false );
+		_prime_post_caches( array_map( 'intval', array_column( $rows, 'listing_id' ) ), false, true );
 
 		$notifications = array();
 		foreach ( $rows as $row ) {
@@ -1034,6 +1047,9 @@ class Dashboard_Controller extends WP_REST_Controller {
 			);
 			if ( in_array( $row['type'], array( 'review_received', 'review_reply' ), true ) ) {
 				$item['review_id'] = (int) $row['object_id'];
+			}
+			if ( 'listing_rejected' === $row['type'] && $listing ) {
+				$item['rejection_reason'] = \WBListora\Workflow\Status_Manager::rejection_reason( $listing );
 			}
 			$notifications[] = $item;
 		}

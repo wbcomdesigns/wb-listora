@@ -31,6 +31,8 @@ WB Listora's search system lets visitors find listings by keyword, type, categor
 
 **Location search:** Type an address into the location field, or click **Near Me** to use your device's GPS. Results are filtered by distance from that point.
 
+**Search this area:** Move the map and click **Search this area** to see only the listings in view. The area stays while visitors pick a type or category, sort or change page. A new location, **Near Me** or **Clear All Filters** replaces it.
+
 **Type chips:** The row of chips under the search bar is the type picker. Click **All** or a type (Restaurant, Hotel, and so on) to show only that type. When there are more chips than fit, the row scrolls and arrows appear at its ends. Only types that have published listings get a chip, and a type set to **Draft** is never shown.
 
 **Advanced filters:** Click the filters button to expand the panel. Available filters depend on your listing types:
@@ -48,7 +50,7 @@ WB Listora's search system lets visitors find listings by keyword, type, categor
 
 **One member's listings:** `?listora_author=12` shows only the listings of the member with that ID. A "By <name>" chip above the results removes the filter and keeps the others. The chip uses the member's public name; when **Owner Name** is off, the member has no published listing, or never chose a public name, it says "By one member". Developers get the address from `wb_listora_get_author_listings_url( $user_id )`, which returns an empty string when there is no directory page or no such member. To switch the filter off on the page and in REST, return false from `wb_listora_search_author_filter_enabled`.
 
-**Type field filters in the address:** once a listing type is chosen (with `listora_type`, or a type pinned on the block), the filterable fields of that type ride the address as `listora_<field key>`, for example `listora_cuisine=italian`. A range field takes `listora_<field key>_min` and `listora_<field key>_max`, and several values are separated by commas. The directory applies them the same way the search API does, so a shared link opens already narrowed.
+**Type field filters in the address:** once a listing type is chosen (with `listora_type`, or a type pinned on the block), the filterable fields of that type ride the address as `listora_<field key>`, for example `listora_cuisine=italian`. A range field takes `listora_<field key>_min` and `listora_<field key>_max`, and several values are separated by commas. The directory applies them the same way the search API does, so a shared link opens already narrowed. A field that shows only for some categories (**Show this field only when** the Category matches) appears in the panel, and filters, only while such a category is chosen.
 
 **Active filter pills:** Applied filters appear as removable pills below the search bar. Click the × on any pill to remove that filter.
 

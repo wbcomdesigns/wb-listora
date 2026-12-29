@@ -1001,12 +1001,23 @@ async function refreshCreditsBalanceAfterCheckout() {
 		// not rise during this page view (credited before render, or a reload).
 		if ( newBalance > startBalance || claim === 'credited' ) {
 			balanceEl.textContent = formatBalance( newBalance );
+			// The same balance, said twice more on this page.
+			const badge = document.querySelector( '#dash-tab-credits .listora-dashboard__nav-count' );
+			if ( badge ) {
+				badge.textContent = balanceEl.textContent;
+			}
+			if ( newBalance >= 0 && newBalance >= Number( banner.getAttribute( 'data-low-below' ) ) ) {
+				const card = balanceEl.closest( '.listora-dashboard__balance-card' );
+				card.classList.remove( 'listora-dashboard__balance-card--low' );
+				card.querySelector( '.listora-dashboard__balance-warning' )?.remove();
+			}
 			/*
 			 * Confirm, rather than blanking the line. The banner above now says
 			 * "Adding N credits…", so clearing this left the member on a
 			 * half-finished sentence with no statement that it worked.
 			 */
 			balanceLabel.textContent = banner.getAttribute( 'data-confirmed-text' ) || '';
+			refreshCreditHistory();
 			return true;
 		}
 		return false;
@@ -1032,6 +1043,19 @@ async function refreshCreditsBalanceAfterCheckout() {
 			}
 		}
 	}, 3000 );
+}
+
+/**
+ * The history was rendered before the payment was confirmed: show it with the new entry.
+ * If the page cannot be read again, the list stays as it is until a reload.
+ */
+async function refreshCreditHistory() {
+	const pick = ( doc ) => doc.querySelector( '[aria-labelledby="listora-credit-history-heading"]' );
+	try {
+		const page = await fetch( window.location.href, { credentials: 'same-origin' } );
+		const next = page.ok && pick( new DOMParser().parseFromString( await page.text(), 'text/html' ) );
+		if ( next ) pick( document )?.replaceWith( next );
+	} catch {}
 }
 
 if ( document.readyState === 'loading' ) {

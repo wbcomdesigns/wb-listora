@@ -338,6 +338,23 @@ if ( ! function_exists( 'wb_listora_get_dashboard_url' ) ) {
 	}
 }
 
+/**
+ * Print a URL's query args as hidden fields, for a GET form that submits to it.
+ *
+ * A browser drops the query of a GET form's action, and on plain permalinks
+ * that query is the page itself (`?page_id=6`).
+ *
+ * @since 2.3.1
+ *
+ * @param string $url URL the form submits to.
+ */
+function wb_listora_url_query_fields( string $url ): void {
+	foreach ( array_filter( explode( '&', (string) wp_parse_url( $url, PHP_URL_QUERY ) ) ) as $pair ) {
+		list( $name, $value ) = array_map( 'urldecode', explode( '=', $pair, 2 ) + array( '', '' ) );
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
+	}
+}
+
 if ( ! function_exists( 'wb_listora_get_submission_return_url' ) ) {
 
 	/**
@@ -1605,9 +1622,15 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 	if ( '' !== $start && '' !== (string) ( $meta[ $start ] ?? '' ) ) {
 		return null; // Shown with its start.
 	}
+	if ( 'rent_period' === $field->get_key() ) {
+		return null; // Shown with the price.
+	}
 
 	$label = $field->get_label();
 	$value = wb_listora_format_card_value( $field, $meta[ $field->get_key() ] ?? '', $full );
+	if ( 'price' === $field->get_key() && preg_match( '/\d/', $value ) ) {
+		$value = wb_listora_rent_price( $value, $meta, $type );
+	}
 	$aria  = '';
 	$end   = (string) $field->get( 'range_end' );
 	if ( '' !== $end && '' !== $value ) {
@@ -1626,6 +1649,36 @@ function wb_listora_field_display( $field, array $meta, $type = null, $full = fa
 		'value' => $value,
 		'aria'  => $aria,
 	);
+}
+
+/**
+ * A rental's price with the period it is for: "$6,500 per month".
+ *
+ * @since 2.3.1
+ *
+ * @param string                            $price The price as shown.
+ * @param array<string, mixed>              $meta  The listing's field values.
+ * @param \WBListora\Core\Listing_Type|null $type  The listing's type.
+ * @return string The price alone when the listing is not a rental or names no period.
+ */
+function wb_listora_rent_price( string $price, array $meta, $type ): string {
+	$field  = $type ? $type->get_field( 'rent_period' ) : null;
+	$period = $field && $field->check_conditional( $meta ) ? (string) ( $meta['rent_period'] ?? '' ) : '';
+	if ( '' === $period ) {
+		return $price;
+	}
+	$formats = array(
+		/* translators: %s: price, such as $750. */
+		'night' => __( '%s per night', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'week'  => __( '%s per week', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'month' => __( '%s per month', 'wb-listora' ),
+		/* translators: %s: price, such as $750. */
+		'year'  => __( '%s per year', 'wb-listora' ),
+	);
+	// A period the owner added to the field shows by its own name.
+	return isset( $formats[ $period ] ) ? sprintf( $formats[ $period ], $price ) : $price . ' (' . wb_listora_format_card_value( $field, $period ) . ')';
 }
 
 /**
@@ -1648,7 +1701,7 @@ function wb_listora_card_fields( $type, array $meta ): array {
 		$rows[] = array(
 			'key'           => $field->get_key(),
 			'label'         => $shown['label'],
-			'display_value' => $shown['value'],
+			'display_value' => wb_listora_price_with_period( $field, $shown['value'] ),
 			'aria_label'    => '' !== $shown['aria'] ? $shown['label'] . ' ' . $shown['aria'] : '',
 			'badge_class'   => in_array( $field->get_type(), array( 'checkbox', 'toggle' ), true ) ? 'listora-card__meta-item--badge' : '',
 		);
@@ -1674,11 +1727,27 @@ function wb_listora_card_price( $type, array $meta ): string {
 		if ( 'price' === $field->get_type() || $field->get( 'currency' ) || 'priceRange' === $field->get( 'schema_prop' ) ) {
 			$shown = wb_listora_field_display( $field, $meta, $type );
 			if ( $shown && '' !== $shown['value'] ) {
-				return $shown['value'];
+				return wb_listora_price_with_period( $field, $shown['value'] );
 			}
 		}
 	}
 	return '';
+}
+
+/**
+ * A card shows a price without its label, so a nightly price says so itself.
+ *
+ * @since 2.3.1
+ *
+ * @param \WBListora\Core\Field $field Field.
+ * @param string                $value The price as shown.
+ * @return string
+ */
+function wb_listora_price_with_period( $field, string $value ): string {
+	return 'price_per_night' === $field->get_key() && preg_match( '/\d/', $value )
+		/* translators: %s: price, such as $750. */
+		? sprintf( __( '%s per night', 'wb-listora' ), $value )
+		: $value;
 }
 
 /**
@@ -2452,7 +2521,7 @@ if ( ! function_exists( 'wb_listora_format_currency' ) ) {
 	 * @param float  $amount   Amount.
 	 * @param string $currency Currency code.
 	 * @param bool   $exact    True: never abbreviate and always show the currency's decimals.
-	 * @param bool   $compact  False: never abbreviate as K / M (plan prices, need budgets).
+	 * @param bool   $compact  False: never abbreviate as K / M, even when the filter below turns it on (plan prices, need budgets).
 	 * @return string
 	 */
 	function wb_listora_format_currency( $amount, $currency = '', $exact = false, $compact = true ) {
@@ -2500,18 +2569,17 @@ if ( ! function_exists( 'wb_listora_format_currency' ) ) {
 		/**
 		 * Whether to abbreviate large amounts as K / M at all.
 		 *
-		 * Abbreviation trades precision for width, which is the wrong trade in
-		 * a directory where the exact figure is the point — real estate, plant
-		 * hire, anything where two listings differ by less than the rounding
-		 * step. Return false to always print the full amount.
+		 * Off by default: a visitor comparing prices needs the exact figure.
+		 * Return true to save width with "$6.5K" and "$1.2M".
 		 *
 		 * @since 1.5.0
+		 * @since 2.3.1 Default is false.
 		 *
 		 * @param bool   $abbreviate Whether to abbreviate.
 		 * @param float  $amount     The amount being formatted.
 		 * @param string $currency   Currency code.
 		 */
-		$abbreviate = $compact && (bool) apply_filters( 'wb_listora_abbreviate_price', true, (float) $amount, (string) $currency );
+		$abbreviate = $compact && (bool) apply_filters( 'wb_listora_abbreviate_price', false, (float) $amount, (string) $currency );
 
 		/*
 		 * Truncate, never round: the abbreviated figure must never overstate the
@@ -2706,13 +2774,40 @@ if ( ! function_exists( 'wb_listora_max_hours_slots' ) ) {
 	}
 }
 
+/**
+ * Members paused for account deletion whose content the viewer must not see: all of them but the viewer; none for a
+ * site admin. For extensions that list member content (Pro's need responses).
+ *
+ * @since 2.3.1
+ *
+ * @param int $viewer Viewer. Defaults to the current user.
+ * @return int[]
+ */
+function wb_listora_paused_member_ids( $viewer = 0 ) {
+	return \WBListora\Privacy\Account_Deletion::hidden_author_ids( (int) ( $viewer ? $viewer : get_current_user_id() ) );
+}
+
+/**
+ * Whether a member is paused for account deletion: they are sent nothing and can't change anything until they cancel.
+ * For extensions that email or act for a member (Pro's emails and need responses).
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id The member.
+ * @return bool
+ */
+function wb_listora_is_member_paused( $user_id ) {
+	return \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id );
+}
+
 if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 
 	/**
 	 * User IDs whose content should be hidden from the current viewer.
 	 *
 	 * Shared by both review read paths (Listing_Data::get_reviews() and the REST
-	 * list) so they cannot drift. Empty for guests and members with no blocks.
+	 * list) so they cannot drift: members the viewer blocked, and members whose
+	 * account is paused for deletion.
 	 *
 	 * @since 1.5.0
 	 *
@@ -2720,11 +2815,12 @@ if ( ! function_exists( 'wb_listora_hidden_review_authors' ) ) {
 	 * @return int[]
 	 */
 	function wb_listora_hidden_review_authors( $viewer = 0 ) {
-		if ( ! class_exists( '\WBListora\Core\Member_Blocks' ) ) {
-			return array();
-		}
+		$viewer = (int) ( $viewer ? $viewer : get_current_user_id() );
+		// Members paused for deletion are hidden from everyone but themselves and site admins.
+		$paused = \WBListora\Privacy\Account_Deletion::hidden_author_ids( $viewer );
+		$blocks = class_exists( '\WBListora\Core\Member_Blocks' ) ? \WBListora\Core\Member_Blocks::hidden_from( $viewer ) : array();
 
-		return \WBListora\Core\Member_Blocks::hidden_from( (int) $viewer );
+		return array_values( array_unique( array_map( 'intval', array_merge( $blocks, $paused ) ) ) );
 	}
 }
 

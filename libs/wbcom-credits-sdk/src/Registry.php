@@ -371,6 +371,15 @@ final class Registry {
 		$booted = true;
 
 		add_action( 'template_redirect', array( Receipt::class, 'maybe_render' ) );
+		// A deleted account leaves its purchases without the buyer's billing details, in every plugin.
+		add_action(
+			'deleted_user',
+			static function ( $user_id ): void {
+				foreach ( self::instance()->get_slugs() as $slug ) {
+					Credits::anonymise_user( (string) $slug, (int) $user_id );
+				}
+			}
+		);
 		add_action( Expiry::CRON_HOOK, array( Expiry::class, 'run_all' ) );
 		add_action( Gateways\Reconciler::CRON_HOOK, array( Gateways\Reconciler::class, 'run_all' ) );
 		add_action(

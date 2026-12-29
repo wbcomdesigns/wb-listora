@@ -104,6 +104,8 @@ class Migrator {
 			'1.9.1.24' => array( __CLASS__, 'migrate_1_9_1_24' ),
 			'1.9.1.25' => array( __CLASS__, 'migrate_1_9_1_25' ),
 			'1.9.1.26' => array( __CLASS__, 'migrate_1_9_1_26' ),
+			'1.9.1.27' => array( __CLASS__, 'migrate_1_9_1_27' ),
+			'1.9.1.28' => array( __CLASS__, 'migrate_1_9_1_28' ),
 		);
 	}
 
@@ -740,6 +742,59 @@ class Migrator {
 		$ids = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} r ON r.post_id = p.ID AND r.meta_key = '_listora_recurrence_type' AND r.meta_value IN ( 'daily', 'weekly', 'monthly' ) JOIN {$wpdb->postmeta} x ON x.post_id = p.ID AND x.meta_key = '_listora_expiration_date' WHERE p.post_type = 'listora_listing' AND p.post_status = 'publish'" );
 		foreach ( $ids as $id ) {
 			\WBListora\Workflow\Status_Manager::correct_repeat_expiry( (int) $id );
+		}
+	}
+
+	/**
+	 * Migration 1.9.1.27 - rentals can say what the price is for.
+	 *
+	 * Adds the optional Rent Period field after the price on saved types that offer "For Rent" and have
+	 * no such field. No listing changes: a rental without a period keeps showing its price alone.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_27(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade; taxonomy not registered yet.
+		$terms = $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s", 'listora_listing_type' ) );
+		foreach ( $terms as $term_id ) {
+			$groups = get_term_meta( (int) $term_id, '_listora_field_groups', true );
+			$fields = is_array( $groups ) ? array_column( array_merge( ...array_values( array_map( static fn( $group ) => array_values( (array) ( $group['fields'] ?? array() ) ), $groups ) ) ), null, 'key' ) : array();
+			$rent   = in_array( 'rent', array_column( (array) ( $fields['listing_action']['options'] ?? array() ), 'value' ), true );
+			if ( ! $rent || isset( $fields['rent_period'] ) || 'price' !== ( $fields['price']['type'] ?? '' ) ) {
+				continue;
+			}
+			foreach ( $groups as $g => $group ) {
+				$at = array_search( 'price', array_column( (array) ( $group['fields'] ?? array() ), 'key' ), true );
+				if ( false !== $at ) {
+					$list = array_values( $group['fields'] );
+					array_splice( $list, $at + 1, 0, array( \WBListora\Core\Listing_Type_Defaults::rent_period_field() ) );
+					$groups[ $g ]['fields'] = $list;
+				}
+			}
+			update_term_meta( (int) $term_id, '_listora_field_groups', $groups );
+		}
+		wp_cache_delete( 'wb_listora_type_registry', 'wb_listora' );
+	}
+
+	/**
+	 * Migration 1.9.1.28 - a listing waiting for its first review gets its full days when it is approved.
+	 *
+	 * Before 2.3.1 its end date was set on submission. WordPress keeps the GMT post date empty until a
+	 * listing leaves review for the first time, so one that was live before keeps its date.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public static function migrate_1_9_1_28(): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off upgrade.
+		$ids = $wpdb->get_col( "SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} x ON x.post_id = p.ID AND x.meta_key = '_listora_expiration_date' WHERE p.post_type = 'listora_listing' AND p.post_status = 'pending' AND p.post_date_gmt = '0000-00-00 00:00:00'" );
+		foreach ( $ids as $id ) {
+			\WBListora\Workflow\Status_Manager::start_period_on_publish( (int) $id );
 		}
 	}
 

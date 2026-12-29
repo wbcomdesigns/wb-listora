@@ -77,6 +77,21 @@ class UninstallTest extends WP_UnitTestCase {
 		$this->assertNotNull( get_post( $photo ), 'The site\'s own media stays.' );
 	}
 
+	public function test_opted_in_uninstall_removes_what_members_keep_per_site() {
+		update_option( 'wb_listora_settings', array( 'delete_on_uninstall' => true ) );
+		$member = self::factory()->user->create();
+		\WBListora\Core\Member_Reports::add( $member, self::factory()->user->create(), 'spam', 'Free text' );
+		update_user_option( $member, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, time() );
+		update_user_option( $member, 'someone_elses', 'kept' );
+
+		$this->run_uninstall();
+
+		wp_cache_flush();
+		$this->assertFalse( get_user_option( \WBListora\Core\Member_Reports::META, $member ) );
+		$this->assertFalse( get_user_option( \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, $member ) );
+		$this->assertSame( 'kept', get_user_option( 'someone_elses', $member ) );
+	}
+
 	public function test_without_opt_in_nothing_is_removed() {
 		update_option( 'wb_listora_settings', array( 'delete_on_uninstall' => false ) );
 		$file = $this->seed();

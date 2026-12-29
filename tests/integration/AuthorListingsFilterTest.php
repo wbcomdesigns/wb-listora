@@ -89,4 +89,40 @@ class AuthorListingsFilterTest extends WP_UnitTestCase {
 		add_filter( 'wb_listora_page_url', '__return_empty_string' );
 		$this->assertSame( '', wb_listora_get_author_listings_url( $this->member ) );
 	}
+
+	public function test_the_member_view_is_held_back_for_hidden_and_blocked_members() {
+		$viewer = self::factory()->user->create();
+		wp_set_current_user( $viewer );
+		$this->assertTrue( wb_listora_author_listings_open( $this->member ) );
+		$this->assertFalse( wb_listora_author_listings_open( 99999999 ), 'no such member' );
+
+		\WBListora\Core\Member_Blocks::block( $this->member, $viewer );
+		$this->assertFalse( wb_listora_author_listings_open( $this->member ), 'the member blocked the viewer' );
+		\WBListora\Core\Member_Blocks::unblock( $this->member, $viewer );
+		\WBListora\Core\Member_Blocks::block( $viewer, $this->member );
+		$this->assertFalse( wb_listora_author_listings_open( $this->member ), 'the viewer blocked the member' );
+		\WBListora\Core\Member_Blocks::unblock( $viewer, $this->member );
+		$this->assertTrue( wb_listora_author_listings_open( $this->member ) );
+
+		update_user_option( $this->member, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, time() + DAY_IN_SECONDS );
+		$this->assertFalse( wb_listora_author_listings_open( $this->member ), 'paused for deletion' );
+		delete_user_option( $this->member, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION );
+
+		update_user_meta( $this->member, '_listora_account_deactivated', 1 );
+		$this->assertFalse( wb_listora_author_listings_open( $this->member ), 'deactivated' );
+		delete_user_meta( $this->member, '_listora_account_deactivated' );
+
+		add_filter( 'wb_listora_search_author_filter_enabled', '__return_false' );
+		$this->assertFalse( wb_listora_author_listings_open( $this->member ), 'the site switched the filter off' );
+	}
+
+	public function test_the_listing_detail_tells_the_app_whether_to_offer_the_member_view() {
+		$listing = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_status' => 'publish', 'post_author' => $this->member ) );
+		$author  = static fn() => rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/listings/' . $listing . '/detail' ) )->get_data()['author'] ?? array();
+		$this->assertSame( $this->member, $author()['id'] ?? null );
+		$this->assertTrue( $author()['listings'] ?? null, wp_json_encode( $author() ) );
+
+		update_user_option( $this->member, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, time() + DAY_IN_SECONDS );
+		$this->assertFalse( $author()['listings'] ?? null );
+	}
 }

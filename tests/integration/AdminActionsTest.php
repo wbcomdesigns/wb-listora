@@ -41,6 +41,24 @@ class AdminActionsTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'deleted' => true ), $this->ask( 'delete-term', array( 'taxonomy' => 'category', 'id' => $term['id'], 'confirm' => true ) ) );
 	}
 
+	public function test_the_no_menu_answer_fits_the_theme() {
+		set_theme_mod( 'nav_menu_locations', array() );
+		add_theme_support( 'menus' );
+		$classic = $this->ask( 'add-pages-to-menu' );
+		$this->assertSame( 'listora_no_menu', $classic->get_error_code() );
+		$this->assertStringContainsString( 'Appearance, Menus', $classic->get_error_message() );
+		$this->assertStringNotContainsStringIgnoringCase( 'site editor', $classic->get_error_message() );
+
+		ob_start();
+		\WBListora\Admin\Menu_Prompt::render_offer( array( 1 => 'Directory' ), 'settings' );
+		$this->assertStringContainsString( 'nav-menus.php', (string) ob_get_clean(), 'The setup screen opens the same place.' );
+
+		register_theme_directory( DIR_TESTDATA . '/themedir1' );
+		switch_theme( 'block-theme' );
+		_remove_theme_support( 'menus' );
+		$this->assertStringContainsString( 'Site Editor', $this->ask( 'add-pages-to-menu' )->get_error_message() );
+	}
+
 	public function test_listing_actions() {
 		$id = $this->listing();
 		$this->assertWPError( $this->ask( 'restore-listing', array( 'id' => $id ) ) );

@@ -80,8 +80,8 @@ class Advanced_Settings_Tab {
 
 			<section class="listora-settings-block">
 				<div class="listora-settings-block__head">
-					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Mobile app: legal links', 'wb-listora' ); ?></h3>
-					<p class="listora-settings-block__desc"><?php esc_html_e( 'Only needed if you publish the Listora mobile app. The app shows these links, and the app stores ask for them. Your privacy policy comes from Settings > Privacy.', 'wb-listora' ); ?></p>
+					<h3 class="listora-settings-block__title"><?php esc_html_e( 'Terms and legal links', 'wb-listora' ); ?></h3>
+					<p class="listora-settings-block__desc"><?php esc_html_e( 'Members accept your terms of service before they submit a listing. The other links are only needed if you publish the Listora mobile app. Your privacy policy comes from Settings > Privacy.', 'wb-listora' ); ?></p>
 				</div>
 				<?php self::render_missing_app_links(); ?>
 				<table class="form-table" role="presentation">
@@ -168,7 +168,7 @@ class Advanced_Settings_Tab {
 										?>
 									</p>
 								<?php endif; ?>
-								<p class="description"><?php esc_html_e( 'Choose the terms page this site already has. Members must accept these terms to submit a listing, and the mobile app links to the same page.', 'wb-listora' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Choose the terms page this site already has. Members must accept these terms to submit a listing, and the mobile app links to the same page. While nothing is chosen here, members are not asked.', 'wb-listora' ); ?></p>
 
 								<p style="margin-top:.75rem;">
 									<label for="legal_terms_url"><?php esc_html_e( 'Or an external URL', 'wb-listora' ); ?></label><br />

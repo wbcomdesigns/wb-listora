@@ -85,7 +85,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field">
 				<label for="listora-display-name" class="listora-submission__label"><?php esc_html_e( 'Display Name', 'wb-listora' ); ?> <span class="required">*</span></label>
-				<input type="text" id="listora-display-name" name="display_name" class="listora-input" required
+				<input type="text" id="listora-display-name" name="display_name" class="listora-input" maxlength="<?php echo esc_attr( (string) wb_listora_text_limits()['display_name'] ); ?>" required
 					value="<?php echo esc_attr( $user->display_name ); ?>" />
 			</div>
 
@@ -96,19 +96,19 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 			</div>
 
 			<div class="listora-submission__field">
+				<label for="listora-current-password" class="listora-submission__label"><?php esc_html_e( 'Current password', 'wb-listora' ); ?></label>
+				<input type="password" id="listora-current-password" name="current_password" class="listora-input"
+					autocomplete="current-password" aria-describedby="listora-current-password-help" />
+				<p id="listora-current-password-help" class="listora-submission__field-desc"><?php esc_html_e( 'Only needed to change your email address.', 'wb-listora' ); ?></p>
+			</div>
+
+			<div class="listora-submission__field">
 				<label for="listora-phone" class="listora-submission__label"><?php esc_html_e( 'Phone', 'wb-listora' ); ?></label>
 				<input type="tel" id="listora-phone" name="phone" class="listora-input"
 					autocomplete="tel"
 					placeholder="<?php esc_attr_e( 'e.g. +1 415 555 0123', 'wb-listora' ); ?>"
 					value="<?php echo esc_attr( $listora_phone ); ?>" />
 				<p class="listora-submission__hint"><?php esc_html_e( 'Private. Not shown on your listings.', 'wb-listora' ); ?></p>
-			</div>
-
-			<div class="listora-submission__field">
-				<label for="listora-current-password" class="listora-submission__label"><?php esc_html_e( 'Current password', 'wb-listora' ); ?></label>
-				<input type="password" id="listora-current-password" name="current_password" class="listora-input"
-					autocomplete="current-password" aria-describedby="listora-current-password-help" />
-				<p id="listora-current-password-help" class="listora-submission__field-desc"><?php esc_html_e( 'Only needed to change your email address.', 'wb-listora' ); ?></p>
 			</div>
 
 			<div class="listora-submission__field listora-submission__field--full">
@@ -121,7 +121,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 
 			<div class="listora-submission__field listora-submission__field--full">
 				<label for="listora-bio" class="listora-submission__label"><?php esc_html_e( 'Bio', 'wb-listora' ); ?></label>
-				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3"><?php echo esc_html( $user->description ); ?></textarea>
+				<textarea id="listora-bio" name="description" class="listora-input listora-submission__textarea" rows="3" maxlength="<?php echo esc_attr( (string) wb_listora_text_limits()['bio'] ); ?>"><?php echo esc_html( $user->description ); ?></textarea>
 			</div>
 		</div>
 
@@ -276,7 +276,10 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 		?>
 		<?php if ( ! empty( $listora_blocked ) ) : ?>
 			<ul class="listora-dashboard__blocked-list">
-				<?php foreach ( $listora_blocked as $listora_blocked_user ) : ?>
+				<?php
+				foreach ( $listora_blocked as $listora_blocked_user ) :
+					$listora_blocked_name = wb_listora_review_author_name( (int) $listora_blocked_user->ID ); // As on their reviews: never the login.
+					?>
 				<li class="listora-dashboard__blocked-row">
 					<img
 						class="listora-dashboard__blocked-avatar"
@@ -286,7 +289,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 						height="24"
 						loading="lazy"
 					/>
-					<span class="listora-dashboard__blocked-name"><?php echo esc_html( $listora_blocked_user->display_name ); ?></span>
+					<span class="listora-dashboard__blocked-name"><?php echo esc_html( $listora_blocked_name ); ?></span>
 					<button
 						type="button"
 						class="listora-btn listora-btn--secondary listora-dashboard__unblock-btn"
@@ -297,7 +300,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 							wp_json_encode(
 								array(
 									'unblockUserId'   => (int) $listora_blocked_user->ID,
-									'unblockUserName' => $listora_blocked_user->display_name,
+									'unblockUserName' => $listora_blocked_name,
 								)
 							)
 						);
@@ -306,7 +309,7 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 						aria-label="
 						<?php
 						/* translators: %s: member display name. */
-						echo esc_attr( sprintf( __( 'Unblock %s', 'wb-listora' ), $listora_blocked_user->display_name ) );
+						echo esc_attr( sprintf( __( 'Unblock %s', 'wb-listora' ), $listora_blocked_name ) );
 						?>
 						"
 					>
@@ -324,6 +327,58 @@ do_action( 'wb_listora_before_dashboard_profile', $view_data );
 			</button>
 		</div>
 	</form>
+
+	<?php
+	// "Delete my account" (Account Deletion Standard): the warning, then the account password or an
+	// emailed link. Once requested, the date and Cancel deletion. Administrators delete accounts in Users.
+	if ( ! user_can( $user, 'manage_options' ) ) :
+		$listora_deletion = \WBListora\Privacy\Account_Deletion::payload( (int) $user_id );
+		$listora_has_pw   = \WBListora\Privacy\Account_Deletion::has_usable_password( $user );
+		?>
+	<section class="listora-dashboard__section listora-dashboard__delete" aria-labelledby="listora-delete-title">
+		<h3 class="listora-dashboard__section-title" id="listora-delete-title"><?php esc_html_e( 'Delete account', 'wb-listora' ); ?></h3>
+		<?php if ( 'none' !== $listora_deletion['status'] ) : ?>
+			<p class="listora-dashboard__section-desc" role="status"><?php echo esc_html( $listora_deletion['message'] ); ?></p>
+			<?php if ( 'pending' === $listora_deletion['status'] ) : // Once paused, the dashboard header carries the date and Cancel. ?>
+				<?php if ( $listora_has_pw ) : // Waiting for the link: the password starts the wait now instead. ?>
+			<form class="listora-dashboard__delete-form" novalidate data-wp-on--submit="actions.confirmAccountDeletion">
+				<div class="listora-submission__field">
+					<label class="listora-submission__label" for="listora-delete-password"><?php esc_html_e( 'Or enter your password to confirm now', 'wb-listora' ); ?></label>
+					<input class="listora-input" type="password" id="listora-delete-password" name="password" autocomplete="current-password" required>
+				</div>
+				<p class="listora-dashboard__delete-error" role="alert" hidden></p>
+				<div class="listora-dashboard__delete-actions">
+					<button type="submit" class="listora-btn listora-btn--danger"><?php esc_html_e( 'Permanently delete my account', 'wb-listora' ); ?></button>
+					<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( \WBListora\Privacy\Account_Deletion::cancel_url( (int) $user_id ) ); ?>"><?php esc_html_e( 'Cancel deletion', 'wb-listora' ); ?></a>
+				</div>
+			</form>
+				<?php else : ?>
+			<a class="listora-btn listora-btn--secondary" href="<?php echo esc_url( \WBListora\Privacy\Account_Deletion::cancel_url( (int) $user_id ) ); ?>"><?php esc_html_e( 'Cancel deletion', 'wb-listora' ); ?></a>
+				<?php endif; ?>
+			<?php endif; ?>
+		<?php else : ?>
+			<p class="listora-dashboard__section-desc"><?php echo esc_html( \WBListora\Privacy\Account_Deletion::wait_notice( 0 ) ); ?></p>
+			<button type="button" class="listora-btn listora-btn--danger" aria-expanded="false" aria-controls="listora-delete-form" data-wp-on--click="actions.openAccountDeletion"><?php esc_html_e( 'Delete my account', 'wb-listora' ); ?></button>
+			<form class="listora-dashboard__delete-form" id="listora-delete-form" hidden novalidate data-wp-on--submit="actions.confirmAccountDeletion">
+				<?php if ( $listora_has_pw ) : ?>
+				<div class="listora-submission__field">
+					<label class="listora-submission__label" for="listora-delete-password"><?php esc_html_e( 'Enter your password to confirm', 'wb-listora' ); ?></label>
+					<input class="listora-input" type="password" id="listora-delete-password" name="password" autocomplete="current-password" required>
+				</div>
+				<?php else : ?>
+				<p class="listora-dashboard__section-desc"><?php esc_html_e( 'Your account has no password you can enter here. We will email you a confirmation link instead.', 'wb-listora' ); ?></p>
+				<?php endif; ?>
+				<p class="listora-dashboard__delete-error" role="alert" hidden></p>
+				<div class="listora-dashboard__delete-actions">
+					<?php if ( $listora_has_pw ) : ?>
+					<button type="submit" class="listora-btn listora-btn--danger"><?php esc_html_e( 'Permanently delete my account', 'wb-listora' ); ?></button>
+					<?php endif; ?>
+					<button type="button" class="listora-btn <?php echo $listora_has_pw ? 'listora-btn--ghost' : 'listora-btn--danger'; ?>" data-wp-on--click="actions.sendAccountDeletionLink"><?php $listora_has_pw ? esc_html_e( 'I don\'t know my password', 'wb-listora' ) : esc_html_e( 'Email me a confirmation link', 'wb-listora' ); ?></button>
+				</div>
+			</form>
+		<?php endif; ?>
+	</section>
+	<?php endif; ?>
 </div>
 <?php
 do_action( 'wb_listora_after_dashboard_profile', $view_data );

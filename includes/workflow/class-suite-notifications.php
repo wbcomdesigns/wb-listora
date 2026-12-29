@@ -357,7 +357,8 @@ class Suite_Notifications {
 	 */
 	private function fire( $recipient_id, $type, callable $message, $listing_id, $actor_id, $object_id, $anchor = '' ): void {
 		$recipient_id = (int) $recipient_id;
-		if ( $recipient_id <= 0 ) {
+		// A member paused for deletion is told nothing (bell, push) until they cancel.
+		if ( $recipient_id <= 0 || \WBListora\Privacy\Account_Deletion::is_paused( $recipient_id ) ) {
 			return;
 		}
 

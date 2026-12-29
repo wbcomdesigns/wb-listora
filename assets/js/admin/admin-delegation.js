@@ -97,6 +97,11 @@
 		if ( note ) {
 			note.textContent = opt.getAttribute( 'data-note' ) || '';
 		}
+		// Setup wizard: OpenStreetMap needs no address or credit line from the owner.
+		var fields = document.querySelector( '[data-listora-tile-fields]' );
+		if ( fields ) {
+			fields.hidden = 'osm' === select.value;
+		}
 		if ( ! opt.getAttribute( 'data-url' ) ) {
 			if ( 'custom' === select.value && url ) {
 				url.focus();

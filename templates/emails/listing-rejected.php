@@ -8,6 +8,7 @@
  *   $listing_title     (string) Listing title.
  *   $author_name       (string) Listing author's display name.
  *   $rejection_reason  (string) Reason for rejection.
+ *   $rejection_note    (string) What else the owner should know, such as that the plan stays paid; or ''.
  *   $edit_url          (string) Frontend edit URL.
  *   $colors (array), $variant ('danger'), $is_marketing, $unsubscribe_url, $logo_url, $footer_text
  *
@@ -54,6 +55,11 @@ wb_listora_get_template( 'emails/parts/header.php', compact( 'colors', 'variant'
 				</td>
 			</tr>
 		</table>
+		<?php if ( ! empty( $rejection_note ) ) : ?>
+		<p style="margin:0 0 0.75rem;font-size:0.9rem;color:<?php echo esc_attr( $colors['text'] ); ?>;">
+			<?php echo esc_html( $rejection_note ); ?>
+		</p>
+		<?php endif; ?>
 		<p style="margin:0 0 0.75rem;font-size:0.9rem;color:<?php echo esc_attr( $colors['text_muted'] ); ?>;">
 			<?php esc_html_e( 'Please update your listing and resubmit for review.', 'wb-listora' ); ?>
 		</p>

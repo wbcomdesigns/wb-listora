@@ -102,6 +102,11 @@
 	background: var(--listora-border);
 }
 
+/* The divider would cut the start edge of the focused field's outline. */
+.listora-search__field:focus-within::before {
+	visibility: hidden;
+}
+
 /* ─── Inline utility buttons (Clear "X" + Near-Me location) ───
  *
  * Specificity boost: `.listora-search .listora-search__clear` lands at
@@ -444,9 +449,9 @@
 }
 
 .listora-search .listora-search__type-tab.is-active {
-	color: var(--listora-fg-inverse, #ffffff);
-	background-color: var(--listora-type-color, var(--listora-primary));
-	border-color: var(--listora-type-color, var(--listora-primary));
+	color: var(--listora-primary-fg);
+	background-color: var(--listora-type-color, var(--listora-primary-fill, var(--listora-primary)));
+	border-color: var(--listora-type-color, var(--listora-primary-fill, var(--listora-primary)));
 	box-shadow: var(--listora-shadow-sm);
 }
 
@@ -611,6 +616,15 @@
 
 .listora-search__filter-more[open] > summary {
 	margin-block-end: var(--listora-space-2);
+}
+
+.listora-search__filter-more-less,
+.listora-search__filter-more[open] .listora-search__filter-more-show {
+	display: none;
+}
+
+.listora-search__filter-more[open] .listora-search__filter-more-less {
+	display: inline;
 }
 
 .listora-search__filter-more > .listora-search__filter-checkbox {

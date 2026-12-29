@@ -480,6 +480,23 @@ class Listing_Fields_Metabox {
 
 		self::enqueue_map_picker_assets();
 		self::enqueue_hours_builder_assets();
+		self::enqueue_built( 'listing-conditions' );
+	}
+
+	/**
+	 * Enqueue one of our built admin scripts (src/admin/).
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param string $name File name without extension.
+	 */
+	private static function enqueue_built( string $name ): void {
+		$file  = \WB_LISTORA_PLUGIN_DIR . "build/admin/{$name}.asset.php";
+		$asset = file_exists( $file ) ? require $file : array(
+			'dependencies' => array(),
+			'version'      => \WB_LISTORA_VERSION,
+		);
+		wp_enqueue_script( "wb-listora-{$name}", \WB_LISTORA_PLUGIN_URL . "build/admin/{$name}.js", $asset['dependencies'], $asset['version'], true );
 	}
 
 	/**

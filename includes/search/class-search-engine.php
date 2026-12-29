@@ -1162,7 +1162,7 @@ class Search_Engine implements Search_Engine_Interface {
 	 * @param string $taxonomy Taxonomy slug.
 	 * @return int Term ID, or 0 when nothing matches.
 	 */
-	private function resolve_term_id( $value, $taxonomy ) {
+	public static function resolve_term_id( $value, $taxonomy ) {
 		if ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) ) ) {
 			$candidate = (int) $value;
 			if ( $candidate > 0 ) {

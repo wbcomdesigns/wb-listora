@@ -91,6 +91,14 @@ function wb_listora_features_registry() {
 			'default'  => true,
 			'icon'     => 'flag',
 		),
+		'report_members' => array(
+			'category' => 'core',
+			'store'    => 'free',
+			'label'    => __( 'Report Members', 'wb-listora' ),
+			'desc'     => __( 'Let signed-in members report another member from the app. Reports appear on that member\'s profile and in the Users list.', 'wb-listora' ),
+			'default'  => true,
+			'icon'     => 'flag',
+		),
 		// ─── SEO & Meta ───────────────────────────────────────────────
 		'schema'      => array(
 			'category' => 'seo',

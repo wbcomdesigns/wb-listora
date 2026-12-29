@@ -20,7 +20,11 @@ A member who may add listings can open Add Listing and upload photos, and with P
 - **Require admin approval** (default): new submissions stay **Pending** until you approve them.
 - **Auto-approve**: listings publish immediately. Combine it with CAPTCHA to reduce spam.
 
-With WB Listora Pro, a listing paid for with a pricing plan goes live as soon as the plan is paid, even when approval is required: paying is the trust signal. Free plans and listings without a plan follow this setting. To review paid listings too, return `false` from the `wb_listora_pro_plan_auto_publish` filter.
+With WB Listora Pro, a listing paid for with a pricing plan goes live as soon as the plan is paid, even when approval is required: paying is the trust signal. Free plans and listings without a plan follow this setting.
+
+- **Review paid listings too** (Pro, shown while Monetization is on, off by default): a listing with a paid plan also waits where approval is required. The member pays when they submit, the paid days start when you approve the listing, and nobody pays twice. A listing type that approves its listings by itself is not affected.
+
+Developers can decide per listing with the `wb_listora_pro_plan_auto_publish` filter.
 
 ## Submission form style
 
@@ -71,11 +75,15 @@ These live on the **General** tab. See [General Settings](general-settings.md).
 
 ## Listing limits per role
 
+With Pro active and Monetization off, the tab is called **Listing limits** and stands next to Submissions.
+
+A member with no listings left is told so when they open Add Listing, before they fill in the form.
+
 **Listora > Settings > Credits > Limits** controls how many listings each role may submit.
 
 1. Choose a **Limit period**: **Lifetime** (every listing ever submitted), **Calendar month** (resets on the 1st) or **Rolling 30 days**.
 2. In **Per-role limits**, each role has an **Unlimited** tick box and a **Listings per period** number. Only roles that can submit listings are listed, so roles added by shop or project plugins do not clutter the table.
-3. **Default limit** applies to a member whose roles are all missing from the table, for example roles added by another plugin.
+3. **Default limit** applies to a member whose roles are all left empty in the table or missing from it, for example roles added by another plugin.
 4. With Listora Pro active, under **Beyond-limit behavior**, choose **Block submission** or **Allow with credit cost**. Without Pro a member at the limit is always blocked, so the choice is not shown. With the second option, set **Overflow cost**, the credits charged for each extra listing. An overflow cost of 0 turns the overflow path off, so the limit becomes a hard stop.
 5. Click **Save Changes**.
 

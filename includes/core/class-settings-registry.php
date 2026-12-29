@@ -673,7 +673,7 @@ final class Settings_Registry {
 	 * @return array<string, array<string, mixed>>
 	 */
 	private static function advanced(): array {
-		$legal = __( 'Mobile app: legal links', 'wb-listora' );
+		$legal = __( 'Terms and legal links', 'wb-listora' );
 		return array(
 			'app_password_login'             => self::row( 'advanced', __( 'App sign-in', 'wb-listora' ), __( 'Password sign-in', 'wb-listora' ), 'boolean', __( 'When this is off, the app sends members to the site to sign in instead. Their existing app sign-ins keep working either way.', 'wb-listora' ), array( 'option' => 'wb_listora_app_password_login', 'default' => true ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- one row per line.
 			'legal_terms_page_id'            => self::row( 'advanced', $legal, __( 'Terms of service page', 'wb-listora' ), 'page', __( 'Members must accept these terms to submit a listing, and the mobile app links to the same page.', 'wb-listora' ), array( 'default' => 0 ) ),

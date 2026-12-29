@@ -338,6 +338,13 @@ class Email_Templates_Page {
 				'desc'         => __( 'Sent to administrators and moderators when a visitor reports a listing: for the first report, then for every fifth (5th, 10th and so on). Every report is still counted in the Reports column. The listing owner is deliberately not a recipient.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'admin_review_url', 'report_reason', 'report_count' ),
 			),
+			'member_reported'       => array(
+				'group'        => __( 'Members', 'wb-listora' ),
+				'to'           => __( 'Admins', 'wb-listora' ),
+				'label'        => __( 'Member reported', 'wb-listora' ),
+				'desc'         => __( 'Sent to administrators, and other staff who can open the member\'s profile, when a member reports another member from the app: for the first report, then for every fifth. It names no one; the link opens the reported member\'s profile.', 'wb-listora' ),
+				'placeholders' => array( 'admin_review_url', 'report_reason', 'report_count' ),
+			),
 			'listing_approved'      => array(
 				'group'        => __( 'Listings', 'wb-listora' ),
 				'to'           => __( 'Listing owner', 'wb-listora' ),
@@ -350,7 +357,7 @@ class Email_Templates_Page {
 				'to'           => __( 'Listing owner', 'wb-listora' ),
 				'label'        => __( 'Listing rejected', 'wb-listora' ),
 				'desc'         => __( 'Sent to listing owner with admin feedback.', 'wb-listora' ),
-				'placeholders' => array( 'listing_title', 'author_name', 'edit_url', 'rejection_reason', 'admin_notes' ),
+				'placeholders' => array( 'listing_title', 'author_name', 'edit_url', 'rejection_reason', 'rejection_note', 'admin_notes' ),
 			),
 			'listing_expired'       => array(
 				'group'        => __( 'Listings', 'wb-listora' ),
@@ -388,6 +395,13 @@ class Email_Templates_Page {
 				'label'        => __( 'New review received', 'wb-listora' ),
 				'desc'         => __( 'Sent to listing owner when they receive a new review.', 'wb-listora' ),
 				'placeholders' => array( 'listing_title', 'listing_url', 'reviewer_name', 'review_rating', 'review_title', 'review_content', 'author_name' ),
+			),
+			'review_pending'        => array(
+				'group'        => __( 'Reviews', 'wb-listora' ),
+				'to'           => __( 'Site admin', 'wb-listora' ),
+				'label'        => __( 'Review waiting for approval', 'wb-listora' ),
+				'desc'         => __( 'Sent to admin when a new or edited review waits for approval. Not sent when reviews are approved automatically.', 'wb-listora' ),
+				'placeholders' => array( 'listing_title', 'listing_url', 'reviewer_name', 'review_rating', 'review_title', 'review_content', 'admin_url' ),
 			),
 			'review_reply'          => array(
 				'group'        => __( 'Reviews', 'wb-listora' ),

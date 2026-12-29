@@ -86,7 +86,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			);
 			foreach ( $filter_cats as $fcat ) :
 				?>
-				<option value="<?php echo esc_attr( $fcat->slug ); ?>"<?php selected( $url_category ?? '', $fcat->slug ); ?>><?php echo esc_html( $fcat->name ); ?></option>
+				<option value="<?php echo esc_attr( $fcat->slug ); ?>" data-listora-category-ids="<?php echo esc_attr( implode( ',', \WBListora\Core\Field::category_condition_values( array( $fcat->term_id ) ) ) ); ?>"<?php selected( $url_category ?? '', $fcat->slug ); ?>><?php echo esc_html( $fcat->name ); ?></option>
 				<?php
 			endforeach;
 			?>
@@ -172,10 +172,13 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 					?>
 					<details class="listora-search__filter-more"<?php echo array_intersect( wp_list_pluck( $listora_chunk, 'slug' ), array_keys( (array) $url_features ) ) ? ' open' : ''; ?>>
 						<summary>
-							<?php
-							/* translators: %s: number of features in the full list. */
-							echo esc_html( sprintf( __( 'Show all features (%s)', 'wb-listora' ), number_format_i18n( count( $filter_features ) ) ) );
-							?>
+							<span class="listora-search__filter-more-show">
+								<?php
+								/* translators: %s: number of features in the full list. */
+								echo esc_html( sprintf( __( 'Show all features (%s)', 'wb-listora' ), number_format_i18n( count( $filter_features ) ) ) );
+								?>
+							</span>
+							<span class="listora-search__filter-more-less"><?php esc_html_e( 'Show fewer', 'wb-listora' ); ?></span>
 						</summary>
 					<?php
 				endif;
@@ -228,8 +231,14 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			if ( ! $has_control ) {
 				continue;
 			}
+			$filter_condition = $filter['category_condition'] ?? null;
 			?>
-			<div class="listora-search__filter-group">
+			<div class="listora-search__filter-group"
+				<?php if ( $filter_condition ) : ?>
+				data-listora-category-condition="<?php echo esc_attr( (string) wp_json_encode( $filter_condition ) ); ?>" data-listora-filter-key="<?php echo esc_attr( 'business_hours' === $filter_type ? 'open_now' : $filter_key ); ?>"
+				<?php endif; ?>
+				<?php echo empty( $filter['hidden'] ) ? '' : 'hidden'; ?>
+			>
 				<span class="listora-search__filter-label" id="<?php echo esc_attr( $id_prefix . 'filter-' . $filter_key . '-label' ); ?>">
 					<?php echo esc_html( $filter_label ); ?>
 				</span>

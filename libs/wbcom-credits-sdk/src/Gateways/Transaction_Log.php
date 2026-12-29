@@ -369,6 +369,26 @@ final class Transaction_Log {
 	}
 
 	/**
+	 * Remove the buyer's billing details from their rows. Use
+	 * {@see \Wbcom\Credits\Credits::anonymise_user()}.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $slug    Plugin slug.
+	 * @param int    $user_id WordPress user ID.
+	 * @param bool   $unlink  Also set user_id to 0.
+	 * @return int Rows changed.
+	 */
+	public static function anonymise_user( string $slug, int $user_id, bool $unlink ): int {
+		global $wpdb;
+		$table = self::table_name( self::resolve_prefix( $slug ) );
+		$sql   = $unlink
+			? "UPDATE {$table} SET billing = NULL, user_id = 0 WHERE user_id = %d"
+			: "UPDATE {$table} SET billing = NULL WHERE user_id = %d AND billing IS NOT NULL";
+		return (int) $wpdb->query( $wpdb->prepare( $sql, $user_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	/**
 	 * List gateway-log rows for a consumer, newest first, paginated + filtered.
 	 *
 	 * The read side of the append-only gateway log. A consuming plugin surfaces

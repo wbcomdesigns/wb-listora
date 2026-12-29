@@ -769,12 +769,22 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Hotel services: airport transfers, spa, late checkout.
-	$services = array(
-		array( 'Airport Shuttle Transfer', 35, 45, 'One-way airport pickup or drop-off in a private vehicle. Add to your stay during booking.', 'Transport' ),
-		array( '90-min Spa Massage', 145, 90, 'Full-body massage with a choice of Swedish, deep tissue, or hot stone. Robe and slippers provided.', 'Wellness' ),
-		array( 'Late Checkout (until 4pm)', 25, 0, 'Extend your stay until 4pm without a full extra night charge — subject to availability.', 'Stay Add-ons' ),
-	);
+	// Services that suit the class of hotel.
+	$services = match ( $listing_data['categories'][0] ) {
+		'Luxury', 'Resort' => array(
+			array( 'Private Airport Transfer', 95, 60, 'One-way airport pickup or drop-off in a private car. Add it to your stay during booking.', 'Transport' ),
+			array( '90-min Spa Massage', 145, 90, 'Full-body massage with a choice of Swedish, deep tissue, or hot stone. Robe and slippers provided.', 'Wellness' ),
+			array( 'Late Checkout (until 4pm)', 75, 0, 'Keep your room until 4pm without a full extra night charge, subject to availability.', 'Stay Add-ons' ),
+		),
+		'Budget' => array(
+			array( 'Early Check-in', 15, 0, 'Get your room from noon when one is ready. Ask on the day before you arrive.', 'Stay Add-ons' ),
+			array( 'Luggage Storage', 5, 0, 'Leave your bags at the front desk before check-in or after checkout. Price per bag, per day.', 'Stay Add-ons' ),
+		),
+		default => array(
+			array( 'Breakfast in Your Room', 28, 0, 'Hot breakfast brought to your room between 7 and 10am. Order the evening before.', 'Dining' ),
+			array( 'Late Checkout (until 2pm)', 35, 0, 'Keep your room until 2pm, subject to availability.', 'Stay Add-ons' ),
+		),
+	};
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

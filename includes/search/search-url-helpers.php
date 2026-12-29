@@ -175,15 +175,40 @@ function wb_listora_author_filter_label( int $author_id ): string {
 }
 
 /**
+ * Whether one member's listings are offered as a view of their own (the
+ * directory link, the app's "Listed by" button).
+ *
+ * Not for a member who does not exist, an account deactivated or paused for
+ * deletion, or when the viewer and the member have blocked each other. Their
+ * listings stay in the directory: listings are businesses, only the member
+ * view is held back. Not when the site switched the author filter off.
+ *
+ * @since 2.3.1
+ *
+ * @param int $user_id Member ID.
+ * @param int $viewer  Viewer, the current user by default.
+ * @return bool
+ */
+function wb_listora_author_listings_open( int $user_id, int $viewer = 0 ): bool {
+	$viewer = $viewer ? $viewer : get_current_user_id();
+
+	return get_userdata( $user_id )
+		&& wb_listora_resolve_author_filter( $user_id )
+		&& ! wb_listora_is_account_deactivated( $user_id )
+		&& ! \WBListora\Privacy\Account_Deletion::is_paused( $user_id )
+		&& ! ( $viewer && \WBListora\Core\Member_Blocks::is_blocked_pair( $viewer, $user_id ) );
+}
+
+/**
  * The directory, narrowed to one member's listings.
  *
  * @since 2.2.0
  *
  * @param int $user_id Member ID.
- * @return string '' when there is no directory page, no such member, or the site switched the author filter off.
+ * @return string '' when there is no directory page, or {@see wb_listora_author_listings_open()} says no.
  */
 function wb_listora_get_author_listings_url( int $user_id ): string {
-	if ( '' === wb_listora_get_page_url( 'directory' ) || ! get_userdata( $user_id ) || ! wb_listora_resolve_author_filter( $user_id ) ) {
+	if ( '' === wb_listora_get_page_url( 'directory' ) || ! wb_listora_author_listings_open( $user_id ) ) {
 		return '';
 	}
 
@@ -366,20 +391,33 @@ function wb_listora_only_listing_type(): string {
 }
 
 /**
+ * A searched category (id, slug or name) as a field condition reads it: its id and every parent above it.
+ *
+ * @since 2.3.1
+ *
+ * @param int|string $category Category id, slug or name; empty for all categories.
+ * @return string[]
+ */
+function wb_listora_search_category_ids( $category ): array {
+	return \WBListora\Core\Field::category_condition_values( array( \WBListora\Search\Search_Engine::resolve_term_id( $category, 'listora_listing_cat' ) ) );
+}
+
+/**
  * Per-type field filters from a set of request params.
  *
- * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter; `<key>_min` / `<key>_max`
- * make a range and a comma list a multi-value. The one parser behind the REST search route and the
- * directory page URL, so a filter that works in one works in the other.
+ * Any param named after a filterable field of the type (see wb_listora_field_filter_param()) becomes a filter;
+ * `<key>_min` / `<key>_max` make a range and a comma list a multi-value. Used by the REST search route and the page URL.
  *
  * @since 2.1.1
  *
  * @param string               $type   Listing type slug; '' means the directory's only type, or no filters when it has several.
  * @param array<string, mixed> $params Raw params. On a page URL the keys carry the `listora_` prefix;
  *                                     the bare key is read too.
+ * @param int|string|null      $category Category searched in, '' for all. A field that is not shown for it does not
+ *                                     filter. null reads every field.
  * @return array<string, mixed> Field key => value | list | {min, max}.
  */
-function wb_listora_field_filters( $type, array $params ) {
+function wb_listora_field_filters( $type, array $params, $category = null ) {
 	$type         = '' === $type ? wb_listora_only_listing_type() : $type;
 	$listing_type = '' === $type ? null : \WBListora\Core\Listing_Type_Registry::instance()->get( $type );
 	if ( ! $listing_type ) {
@@ -395,8 +433,12 @@ function wb_listora_field_filters( $type, array $params ) {
 		return null;
 	};
 
-	$filters = array();
+	$category_ids = null === $category ? null : wb_listora_search_category_ids( $category );
+	$filters      = array();
 	foreach ( $listing_type->get_filterable_fields() as $field ) {
+		if ( null !== $category_ids && ! $field->applies_to_category( $category_ids ) ) {
+			continue;
+		}
 		$key   = $field->get_key();
 		$param = wb_listora_field_filter_param( $key );
 		$value = $read( $param );
@@ -481,7 +523,7 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 		// filter panel showed the choice and the grid ignored it.
 		if ( ! isset( $merged['field_filters'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
-			$merged['field_filters'] = wb_listora_field_filters( (string) ( $merged['type'] ?? '' ), wp_unslash( $_GET ) );
+			$merged['field_filters'] = wb_listora_field_filters( (string) ( $merged['type'] ?? '' ), wp_unslash( $_GET ), $merged['category'] ?? '' );
 		}
 
 		return $merged;

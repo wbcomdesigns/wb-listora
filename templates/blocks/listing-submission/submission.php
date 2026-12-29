@@ -37,6 +37,19 @@ defined( 'ABSPATH' ) || exit;
 <?php echo $block_css; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block_CSS::render builds the style tag and strips '<' from it. ?>
 <div <?php echo $wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes its output. ?>>
 
+	<?php $listora_reject_reason = $is_edit_mode && $edit_listing_data instanceof \WP_Post ? \WBListora\Workflow\Status_Manager::rejection_reason( $edit_listing_data ) : ''; ?>
+	<?php if ( '' !== $listora_reject_reason ) : ?>
+	<p class="listora-submission__reason" role="note">
+		<strong><?php esc_html_e( 'This listing needs changes:', 'wb-listora' ); ?></strong>
+		<?php echo esc_html( $listora_reject_reason ); ?>
+	</p>
+	<?php endif; ?>
+
+	<?php $listora_reject_note = $is_edit_mode && $edit_listing_data instanceof \WP_Post ? \WBListora\Workflow\Status_Manager::rejection_note( (int) $edit_listing_data->ID ) : ''; ?>
+	<?php if ( '' !== $listora_reject_note ) : ?>
+	<p class="listora-submission__reason" role="note"><?php echo esc_html( $listora_reject_note ); ?></p>
+	<?php endif; ?>
+
 	<?php wb_listora_get_template( 'blocks/listing-submission/stepper.php', $view_data ); ?>
 
 	<?php

@@ -280,11 +280,12 @@ class Expiration_Cron {
 	 * Send draft reminder emails for abandoned draft listings.
 	 *
 	 * Queries listings with status 'draft' where post_modified is older than
-	 * 48 hours and _listora_draft_reminded meta is not set, then fires
+	 * 48 hours (site time: WordPress leaves post_modified_gmt at zero on a draft
+	 * that was never updated) and _listora_draft_reminded meta is not set, then fires
 	 * the draft reminder notification and sets the meta to prevent re-sending.
 	 */
 	public function send_draft_reminders() {
-		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( 48 * HOUR_IN_SECONDS ) );
+		$cutoff = get_date_from_gmt( gmdate( 'Y-m-d H:i:s', time() - ( 48 * HOUR_IN_SECONDS ) ) ); // time-ok: compared with post_modified, which WordPress keeps in site time.
 
 		$this->process_in_batches(
 			array(
@@ -292,7 +293,8 @@ class Expiration_Cron {
 				'post_status' => 'draft',
 				'date_query'  => array(
 					array(
-						'column' => 'post_modified_gmt',
+						'column' => 'post_modified',
+						'after'  => '1970-01-01', // An empty date is not an old one.
 						'before' => $cutoff,
 					),
 				),

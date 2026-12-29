@@ -175,6 +175,155 @@ final class Hours_Mapper {
 	}
 
 	/**
+	 * Read English opening hours written as text: "Daily 8am to 6pm", "Mon-Fri 9:00-17:00, Sat 10am-2pm; Sun closed".
+	 *
+	 * Nothing is guessed: when any part cannot be read, or can mean two things ("9-5"), the answer is empty
+	 * and the caller reports the value.
+	 *
+	 * @param string $text Hours text.
+	 * @return array<int, array<string, mixed>> Canonical entries, empty when unreadable.
+	 */
+	public static function from_text( string $text ): array {
+		$text = strtolower( (string) preg_replace( array( '/[\p{Z}\s]+/u', '/\p{Pd}/u' ), array( ' ', '-' ), $text ) );
+		$text = trim( str_replace( array( 'a.m.', 'p.m.', '12 noon', 'noon', '12 midnight', 'midnight' ), array( 'am', 'pm', '12pm', '12pm', '12am', '12am' ), $text ), ' .,;' );
+		if ( '24/7' === $text || 'open 24/7' === $text ) {
+			$text = 'daily 24 hours';
+		}
+
+		$day    = '(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?|mo|tu|we|th|fr|sa|su';
+		$days   = "(?<all>daily|every ?day)|(?<weekdays>weekdays)|(?<weekend>weekends?)|(?<from>$day)(?: ?(?:-|to|through|thru|until|till) ?(?<to>$day))?";
+		$time   = '(\d{1,2})(?:[:.](\d{2}))? ?([ap]m)?';
+		$tokens = array(
+			'closed_on' => "/\\Gclosed(?: on)? (?:$days)\\b/",
+			'days'      => "/\\G(?:$days)\\b/",
+			'closed'    => '/\G(?:closed|off)\b/',
+			'is_24h'    => '/\G(?:open )?24 ?(?:hours|hrs|h)\b/',
+			'range'     => "/\\G$time ?(?:-|to|until|till) ?$time(?![\\d:])/",
+			'gap'       => '/\G(?:[ ,;|:.&+\/]+|(?:and|from|open)\b)/',
+		);
+
+		$week  = array(); // Day => its entries, and how many days the group they came from has.
+		$group = array();
+		$last  = 'value';
+		$at    = 0;
+		$end   = strlen( $text );
+
+		while ( $at < $end ) {
+			$found = '';
+			foreach ( $tokens as $name => $pattern ) {
+				// "Sun closed Mon 9am-5pm": the word belongs to the day before it when that has no hours yet.
+				if ( ( 'closed_on' !== $name || 'value' === $last ) && preg_match( $pattern, $text, $m, 0, $at ) ) {
+					$found = $name;
+					$at   += strlen( $m[0] );
+					break;
+				}
+			}
+			if ( '' === $found ) {
+				return array();
+			}
+			if ( 'gap' === $found ) {
+				continue;
+			}
+
+			if ( 'days' === $found || 'closed_on' === $found ) {
+				$group = array_merge( 'value' === $last ? array() : $group, self::days_from_match( $m ) );
+				$last  = 'days';
+				if ( 'days' === $found ) {
+					continue;
+				}
+			}
+			if ( ! $group ) {
+				return array();
+			}
+
+			$entry = 'range' === $found ? self::range_from_match( array_pad( $m, 7, '' ) ) : array( 'is_24h' === $found ? 'is_24h' : 'closed' => true );
+			if ( ! $entry ) {
+				return array();
+			}
+			foreach ( $group as $index ) {
+				// "Daily 9am-5pm, Sun closed": the narrower group wins. The same size adds a second shift.
+				if ( ! isset( $week[ $index ] ) || $week[ $index ]['size'] > count( $group ) ) {
+					$week[ $index ] = array(
+						'size'    => count( $group ),
+						'entries' => array(),
+					);
+				}
+				$week[ $index ]['entries'][] = array( 'day' => $index ) + $entry;
+			}
+			$last = 'value';
+		}
+
+		ksort( $week );
+		$entries = array_merge( array(), ...array_column( $week, 'entries' ) );
+		return 'value' === $last && true === wb_listora_validate_business_hours( $entries ) ? $entries : array();
+	}
+
+	/**
+	 * The day indexes a day match of from_text() stands for.
+	 *
+	 * @param array<int|string,string> $m Match groups.
+	 * @return int[]
+	 */
+	private static function days_from_match( array $m ): array {
+		if ( ! empty( $m['all'] ) ) {
+			return range( 0, 6 );
+		}
+		if ( ! empty( $m['weekdays'] ) ) {
+			return range( 1, 5 );
+		}
+		if ( ! empty( $m['weekend'] ) ) {
+			return array( 6, 0 );
+		}
+		$day  = (int) self::day_index( $m['from'] );
+		$to   = empty( $m['to'] ) ? $day : (int) self::day_index( $m['to'] );
+		$days = array( $day );
+		while ( $day !== $to ) {
+			$day    = ( $day + 1 ) % 7;
+			$days[] = $day;
+		}
+		return $days;
+	}
+
+	/**
+	 * Open and close times of a range match of from_text().
+	 *
+	 * @param string[] $m Match groups: open hour, minutes, am or pm; then the same for close.
+	 * @return array<string,mixed>|null Null when the times are wrong or can mean two things.
+	 */
+	private static function range_from_match( array $m ): ?array {
+		list( , $open, $open_min, $open_half, $close, $close_min, $close_half ) = $m;
+
+		$marked = '' !== $open_half || '' !== $close_half;
+		if ( ! $marked && ( ( '' === $open_min && '' === $close_min ) || ( (int) $close <= (int) $open && (int) $open < 12 ) ) ) {
+			return null; // "9-5" and "9:00-5:00" may leave out a pm.
+		}
+		foreach ( array( array( $open, $open_half ), array( $close, $close_half ) ) as list( $hour, $half ) ) {
+			if ( '' !== $half && ( (int) $hour < 1 || (int) $hour > 12 ) ) {
+				return null;
+			}
+		}
+
+		$minutes = static fn( string $hour, string $min, string $half ): int => 60 * ( '' === $half ? (int) $hour : (int) $hour % 12 + ( 'pm' === $half ? 12 : 0 ) ) + (int) $min;
+		$start   = $minutes( $open, $open_min, $open_half );
+		$stop    = $minutes( $close, $close_min, $close_half );
+		// One side says am or pm: the other takes the half that makes the shorter range ("8-6pm" is 8am, "9am-5" is 5pm).
+		if ( '' === $open_half && $marked && (int) $open <= 12 ) {
+			$start = $minutes( $open, $open_min, 'am' );
+			$start = ( $stop - $start - 720 + 1440 ) % 1440 < ( $stop - $start + 1440 ) % 1440 && $stop !== $start + 720 ? $start + 720 : $start;
+		} elseif ( '' === $close_half && $marked && (int) $close <= 12 ) {
+			$stop = $minutes( $close, $close_min, 'am' );
+			$stop = ( $stop + 720 - $start + 1440 ) % 1440 < ( $stop - $start + 1440 ) % 1440 && $start !== $stop + 720 ? $stop + 720 : $stop;
+		}
+		if ( $start >= 1440 || $stop > 1440 || (int) $open_min > 59 || (int) $close_min > 59 ) {
+			return null;
+		}
+
+		$entry = self::range_entry( 0, sprintf( '%02d:%02d', intdiv( $start, 60 ), $start % 60 ), sprintf( '%02d:%02d', intdiv( $stop, 60 ) % 24, $stop % 60 ) );
+		unset( $entry['day'] );
+		return $entry;
+	}
+
+	/**
 	 * Resolve a day key to Listora's 0-6 index.
 	 *
 	 * Accepts short names (Mo), full names (Monday), and numeric keys. Numeric

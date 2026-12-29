@@ -620,6 +620,13 @@
 	color: var(--listora-primary-text);
 }
 
+.listora-dashboard__listing-reason {
+	margin-block-start: 0.35rem;
+	font-size: var(--listora-text-size-sm);
+	color: var(--listora-fg-default);
+	overflow-wrap: anywhere;
+}
+
 .listora-dashboard__listing-meta {
 	display: flex;
 	gap: 0.5rem;
@@ -1203,20 +1210,10 @@
 	flex-shrink: 0;
 }
 
-.listora-dashboard__balance-actions .listora-btn--primary {
-	background: var(--listora-fg-inverse, var(--listora-bg-elevated));
-	color: var(--listora-primary-text);
-	border-color: var(--listora-fg-inverse, var(--listora-bg-elevated));
-}
-
-.listora-dashboard__balance-card--low .listora-dashboard__balance-actions .listora-btn--primary {
-	color: var(--listora-warning);
-}
-
-.listora-dashboard__balance-actions .listora-btn--primary:hover,
-.listora-dashboard__balance-actions .listora-btn--primary:focus-visible {
-	background: rgba(255, 255, 255, 0.92);
-	color: inherit;
+/* On the amber card the site's colour can clash or fade: a plain button in the card's own text pair. */
+.listora-dashboard__balance-card--low .listora-dashboard__balance-actions a.listora-btn--primary {
+	background: var(--listora-bg-elevated);
+	color: var(--listora-fg-default);
 }
 
 /* Credits sections */
@@ -2106,11 +2103,13 @@
 }
 
 .listora-dashboard__toast--success {
-	background: var(--listora-success, var(--listora-success));
+	background: var(--listora-success-fill);
+	color: #ffffff;
 }
 
 .listora-dashboard__toast--error {
-	background: var(--listora-danger, var(--listora-danger));
+	background: var(--listora-danger-fill, var(--listora-danger));
+	color: #ffffff;
 }
 
 .listora-dashboard__toast.is-fading {
@@ -2547,11 +2546,20 @@
 	margin: 0;
 	padding: var(--listora-space-3) var(--listora-space-4);
 	border: 1px solid var(--listora-border-default);
-	border-inline-start: 3px solid var(--listora-warning, var(--listora-primary));
 	border-radius: var(--listora-radius-md);
 	background: var(--listora-bg-elevated);
 	color: var(--listora-fg-default);
 	font-size: var(--listora-text-size-sm);
+}
+
+/* Account deletion pending: the date, with Cancel beside it (below it on a phone). */
+.listora-dashboard__notice--deletion {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--listora-space-3);
+	border-color: var(--listora-danger, var(--listora-warning));
 }
 
 /* ─── Overview: next steps ─── */
@@ -2560,7 +2568,6 @@
 	padding: var(--listora-space-4);
 	background: var(--listora-bg-elevated);
 	border: 1px solid var(--listora-border-default);
-	border-inline-start: 3px solid var(--listora-primary);
 	border-radius: var(--listora-radius-lg);
 	margin-block-end: var(--listora-space-4);
 }
@@ -2999,5 +3006,31 @@
 
 #listora-notifications {
 	scroll-margin-block-start: 7rem;
+}
+
+/* Delete account (Profile tab): the warning, then the password or the emailed link. */
+.listora-dashboard__delete-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--listora-space-3);
+	margin-block-start: var(--listora-space-3);
+}
+
+.listora-dashboard__delete-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--listora-space-2);
+}
+
+.listora-dashboard__delete-error {
+	margin: 0;
+	color: var(--listora-danger-fg);
+}
+
+@media (max-width: 480px) {
+
+	.listora-dashboard__delete-actions .listora-btn {
+		flex: 1 1 100%;
+	}
 }
 }

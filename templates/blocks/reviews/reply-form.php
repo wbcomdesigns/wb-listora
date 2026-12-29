@@ -27,6 +27,7 @@ defined( 'ABSPATH' ) || exit;
 		id="listora-reply-<?php echo esc_attr( $review_id ); ?>"
 		class="listora-input listora-dashboard__reply-textarea"
 		rows="3"
+		maxlength="<?php echo esc_attr( (string) wb_listora_review_max_length() ); ?>"
 		required
 		placeholder="<?php esc_attr_e( 'Write a public reply that will appear under this review…', 'wb-listora' ); ?>"
 		data-wp-bind--value="context.replyText"

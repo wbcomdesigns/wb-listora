@@ -187,6 +187,18 @@ function featuredPageWidth( track ) {
 }
 
 /**
+ * Sideways distance of a number of carousel pages. Right to left, forward is a negative scroll.
+ *
+ * @param {HTMLElement} track The carousel track.
+ * @param {number}      pages Pages, negative to go back.
+ * @return {number} Pixels for scrollBy() or scrollTo().
+ */
+function featuredPages( track, pages ) {
+	const dir = 'rtl' === getComputedStyle( track ).direction ? -1 : 1;
+	return dir * pages * featuredPageWidth( track );
+}
+
+/**
  * Mirror the gallery's current photo into the lightbox dialog.
  *
  * @param {HTMLElement} detail The `.listora-detail` root.
@@ -302,13 +314,37 @@ function initDetailMap( mapEl ) {
 function showTypeFilters( slug ) {
 	document.querySelectorAll( '[data-listora-type-filters]' ).forEach( ( group ) => {
 		group.hidden = group.dataset.listoraTypeFilters !== slug;
-		group.querySelectorAll( 'input, select' ).forEach( ( input ) => {
-			if ( 'checkbox' === input.type ) {
-				input.checked = false;
-			} else {
-				input.value = '';
-			}
-		} );
+		group.querySelectorAll( 'input, select' ).forEach( resetInput );
+	} );
+}
+
+function resetInput( input ) {
+	if ( 'checkbox' === input.type ) {
+		input.checked = false;
+	} else {
+		input.value = '';
+	}
+}
+
+/**
+ * Show only the fields that belong to the chosen category. A field that goes loses its choice, so
+ * nothing hidden keeps filtering. Same rule as Field::applies_to_category() on the server.
+ *
+ * @param {HTMLSelectElement} select The panel's category select.
+ */
+function applyCategoryConditions( select ) {
+	const ids = ( select.selectedOptions[ 0 ]?.dataset.listoraCategoryIds || '' ).split( ',' );
+	const group = select.closest( '.listora-search__filters-panel' )?.querySelector( '[data-listora-type-filters]:not([hidden])' );
+
+	group?.querySelectorAll( '[data-listora-category-condition]' ).forEach( ( field ) => {
+		const { operator, value } = JSON.parse( field.dataset.listoraCategoryCondition );
+		field.hidden = ids.includes( String( value ) ) !== ( 'contains' === operator );
+		if ( ! field.hidden ) return;
+
+		field.querySelectorAll( 'input, select' ).forEach( resetInput );
+		const key = field.dataset.listoraFilterKey;
+		const { [ key ]: _value, [ key + '_min' ]: _min, [ key + '_max' ]: _max, ...rest } = state.filters;
+		state.filters = rest;
 	} );
 }
 
@@ -370,6 +406,26 @@ const URL_PREFIX = 'listora_';
 function readUrlParam( params, name ) {
 	const value = params.get( URL_PREFIX + name );
 	return null !== value ? value : params.get( name );
+}
+
+// The old bare names, all of which the address above replaces. `bounds` arrives as `bounds[...]`.
+const BARE_NAMES = [ 'keyword', 'type', 'category', 'location', 'features', 'tags', 'min_rating', 'open_now', 'featured', 'sort', 'page', 'date_filter', 'date_from', 'date_to', 'lat', 'lng', 'radius', 'bounds' ];
+
+/**
+ * What the page address holds besides our filters: `page_id` on plain permalinks, a language, a campaign tag.
+ *
+ * @return {URLSearchParams} A new set to add the filters to.
+ */
+function otherPageParams() {
+	const bare = new Set( BARE_NAMES );
+	for ( const { key } of Object.values( state.typeFilters ).flat() ) {
+		bare.add( key ).add( key + '_min' ).add( key + '_max' );
+	}
+	const params = new URLSearchParams( window.location.search );
+	for ( const name of [ ...params.keys() ] ) {
+		if ( name.startsWith( URL_PREFIX ) || bare.has( name.split( '[' )[ 0 ] ) ) params.delete( name );
+	}
+	return params;
 }
 
 const VIEW_MODE_KEY = 'listora_view_mode';
@@ -526,6 +582,52 @@ function copyText( text ) {
 	copied();
 }
 
+/**
+ * "Delete my account" from the dashboard: the password starts the wait at once, so reload to show the date and
+ * Cancel; the email path waits for the link, so its answer replaces the form.
+ *
+ * @param {HTMLFormElement} form The delete form.
+ * @param {Object}          data `{ password }` or `{ method: 'email' }`.
+ */
+async function requestAccountDeletion( form, data ) {
+	const error = form.querySelector( '.listora-dashboard__delete-error' );
+	const buttons = form.querySelectorAll( 'button' );
+	buttons.forEach( ( b ) => ( b.disabled = true ) );
+	error.hidden = true;
+	try {
+		const result = await abortableApiFetch( {
+			path: '/listora/v1/account/delete',
+			method: 'POST',
+			data,
+		} );
+		if ( result && 'pending' !== result.status ) {
+			window.location.reload();
+			return;
+		}
+		const done = document.createElement( 'p' );
+		done.className = 'listora-dashboard__section-desc';
+		done.setAttribute( 'role', 'status' );
+		done.setAttribute( 'tabindex', '-1' );
+		done.textContent = ( result && result.message ) || '';
+		// The answer carries the whole notice; the one above the form would say it twice (the server leaves it out
+		// once a deletion is requested, too).
+		form.parentElement
+			.querySelectorAll( ':scope > .listora-dashboard__section-desc' )
+			.forEach( ( desc ) => {
+				desc.hidden = 'none' !== result?.status;
+			} );
+		form.replaceWith( done );
+		done.focus();
+	} catch ( e ) {
+		buttons.forEach( ( b ) => ( b.disabled = false ) );
+		error.textContent =
+			isAbortError( e ) || ! e?.message
+				? NETWORK_SLOW_MESSAGE
+				: e.message;
+		error.hidden = false;
+	}
+}
+
 const { state, actions, callbacks } = store( 'listora/directory', {
 	state: {
 		// ─── Search ───
@@ -551,8 +653,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		// pagination chip in the toolbar (and "next page" would compute
 		// 1+1=2 instead of 3+1=4).
 
-		// ─── Geo ───
-		mapBounds: null,
+		// mapBounds is server-injected too, from the address.
 
 		// ─── Results ───
 		// totalResults, totalPages, pageFrom, pageTo are injected by the
@@ -645,6 +746,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				!! state.dateFrom ||
 				!! state.dateTo ||
 				state.hasUserLocation ||
+				!! state.mapBounds ||
 				!! state.featuredOnly ||
 				Object.keys( state.filters ).length > 0
 			);
@@ -673,6 +775,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			// of the three keys is set (preset, from-only, to-only, both).
 			if ( state.dateFilter || state.dateFrom || state.dateTo ) count++;
 			if ( state.hasUserLocation ) count++;
+			if ( state.mapBounds ) count++;
 			if ( state.featuredOnly ) count++;
 			for ( const key in state.filters ) {
 				// The dropdowns also write their selected* key, counted above (type never counts).
@@ -944,7 +1047,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Progressive enhancement: navigate via URL so the server re-renders
 			// with filtered results. This ensures server-rendered cards match the query.
-			const params = new URLSearchParams();
+			const params = otherPageParams();
 			const set = ( name, value ) => params.set( URL_PREFIX + name, value );
 			if ( state.searchQuery ) set( 'keyword', state.searchQuery );
 			if ( state.selectedType ) set( 'type', state.selectedType );
@@ -971,9 +1074,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 			// Carry the map viewport ("Search this area") through the navigation
 			// so the server re-renders both the grid AND the map markers within
-			// the drawn bounds. Without this the bounds were dropped on the
-			// full-page reload and the map reset to the initial unfiltered view.
-			// Only present after searchMapArea() ran.
+			// the drawn bounds.
 			if ( state.mapBounds ) {
 				set( 'bounds[ne_lat]', state.mapBounds.ne_lat );
 				set( 'bounds[ne_lng]', state.mapBounds.ne_lng );
@@ -1061,6 +1162,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 
 		setLocation( event ) {
 			state.selectedLocation = event.target.value;
+			state.mapBounds = null; // A new place replaces the map area.
 			state.currentPage = 1;
 		},
 
@@ -1167,8 +1269,10 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			// (the "All Categories" reset must actually reset).
 			if ( 'category' === filterKey ) {
 				state.selectedCategory = ( '' === value || 'all' === value ) ? '' : value;
+				applyCategoryConditions( event.target );
 			} else if ( 'location' === filterKey ) {
 				state.selectedLocation = ( '' === value || 'all' === value ) ? '' : value;
+				state.mapBounds = null;
 			} else if ( 'type' === filterKey ) {
 				state.selectedType = ( '' === value || 'all' === value ) ? '' : value;
 			}
@@ -1232,6 +1336,13 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			actions.searchImmediate();
 		},
 
+		clearUserLocation() {
+			state.userLat = null;
+			state.userLng = null;
+			// "Nearest" means nothing without a centre.
+			if ( state.sortBy === 'distance' ) state.sortBy = '';
+		},
+
 		clearAllFilters() {
 			state.searchQuery = '';
 			state.selectedCategory = '';
@@ -1240,11 +1351,9 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			state.dateFilter = '';
 			state.dateFrom = '';
 			state.dateTo = '';
-			state.userLat = null;
-			state.userLng = null;
+			actions.clearUserLocation();
+			state.mapBounds = null;
 			state.featuredOnly = false;
-			// "Nearest" means nothing without a centre.
-			if ( state.sortBy === 'distance' ) state.sortBy = '';
 			state.currentPage = 1;
 			actions.searchImmediate();
 		},
@@ -1362,6 +1471,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 				} );
 				state.userLat = pos.coords.latitude;
 				state.userLng = pos.coords.longitude;
+				state.mapBounds = null;
 				state.sortBy = 'distance';
 				state.currentPage = 1;
 				actions.searchImmediate();
@@ -1835,6 +1945,42 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 					submitBtn.classList.remove( 'is-loading' );
 				}
 			}
+		},
+
+		// ─── Delete my account (dashboard Profile tab) ───
+		// The words are the site's (server-rendered, or the REST answer's message).
+		openAccountDeletion( event ) {
+			const btn = event.currentTarget;
+			const form = btn.parentElement.querySelector(
+				'.listora-dashboard__delete-form'
+			);
+			btn.hidden = true;
+			btn.setAttribute( 'aria-expanded', 'true' );
+			form.hidden = false;
+			(
+				form.querySelector( 'input' ) || form.querySelector( 'button' )
+			).focus();
+		},
+
+		confirmAccountDeletion( event ) {
+			event.preventDefault();
+			const form = event.currentTarget;
+			const pw = form.querySelector( '[name="password"]' );
+			if ( ! pw ) {
+				return requestAccountDeletion( form, { method: 'email' } );
+			}
+			if ( ! pw.value ) {
+				pw.focus();
+				return;
+			}
+			return requestAccountDeletion( form, { password: pw.value } );
+		},
+
+		sendAccountDeletionLink( event ) {
+			return requestAccountDeletion(
+				event.currentTarget.closest( 'form' ),
+				{ method: 'email' }
+			);
 		},
 
 		// ─── Modals ───
@@ -2686,14 +2832,14 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		scrollFeaturedNext() {
 			const track = getElement().ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				track.scrollBy( { left: featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollBy( { left: featuredPages( track, 1 ), behavior: 'smooth' } );
 			}
 		},
 
 		scrollFeaturedPrev() {
 			const track = getElement().ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				track.scrollBy( { left: -featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollBy( { left: featuredPages( track, -1 ), behavior: 'smooth' } );
 			}
 		},
 
@@ -2736,8 +2882,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const el = getElement();
 			const track = el.ref.closest( '.listora-featured' )?.querySelector( '.listora-featured__track' );
 			if ( track ) {
-				const rtl = 'rtl' === getComputedStyle( track ).direction;
-				track.scrollTo( { left: ( rtl ? -1 : 1 ) * ctx.dotIndex * featuredPageWidth( track ), behavior: 'smooth' } );
+				track.scrollTo( { left: featuredPages( track, ctx.dotIndex ), behavior: 'smooth' } );
 
 				// The scroll listener syncs too, but not until the animation ends.
 				const dots = el.ref.closest( '.listora-featured__dots' )?.querySelectorAll( '.listora-featured__dot' );
@@ -3607,7 +3752,7 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 		syncURLParams() {
 			if ( typeof window === 'undefined' ) return;
 
-			const params = new URLSearchParams();
+			const params = otherPageParams();
 			const set = ( name, value ) => params.set( URL_PREFIX + name, value );
 
 			if ( state.searchQuery ) set( 'keyword', state.searchQuery );
@@ -3668,7 +3813,8 @@ const { state, actions, callbacks } = store( 'listora/directory', {
 			const filterType = state.selectedType || state.onlyType;
 			if ( filterType && state.typeFilters[ filterType ] ) {
 				// Range filters ride the URL as <key>_min / <key>_max.
-				const typeFilterKeys = state.typeFilters[ filterType ].flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
+				// A field the category hides is ignored by the server, so it is not restored either.
+				const typeFilterKeys = state.typeFilters[ filterType ].filter( ( f ) => ! f.hidden ).flatMap( ( f ) => [ f.key, f.key + '_min', f.key + '_max' ] );
 				for ( const key of typeFilterKeys ) {
 					const val = get( key );
 					if ( val ) {

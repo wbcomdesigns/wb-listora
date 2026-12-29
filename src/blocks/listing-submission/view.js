@@ -13,9 +13,9 @@ import { initMapPickers } from '../../utils/map-picker.js';
 import {
 	initBusinessHoursBuilder,
 	initBusinessHoursPickers,
-	renumberHoursRanges,
 } from '../../utils/business-hours-builder.js';
 import { captchaFields, resetCaptcha } from '../../utils/captcha.js';
+import { evaluateConditionals, clearHiddenConditionalFields } from '../../utils/conditional-fields.js';
 import {
 	abortableApiFetch,
 	abortableFetch,
@@ -367,6 +367,7 @@ store( 'listora/directory', {
 				if ( dupStep ) dupStep.hidden = true;
 
 				dismissDraftNotice( form );
+				form.querySelector( '.listora-submission__reason' )?.remove();
 
 				// Verification-required path — show the "Check your email" card
 				// instead of the regular success message.
@@ -645,10 +646,18 @@ async function persistDraft( formEl ) {
 	// not a draft the server ignores it and runs a normal, checked update.
 	formData.set( 'status', 'draft' );
 
-	const saved = await abortableApiFetch(
-		{ path: '/listora/v1/submit', method: 'POST', body: formData },
-		60000
-	);
+	// Set before the request, so anything typed while it runs clears it again.
+	formEl.dataset.listoraSaved = '1';
+	let saved;
+	try {
+		saved = await abortableApiFetch(
+			{ path: '/listora/v1/submit', method: 'POST', body: formData },
+			60000
+		);
+	} catch ( error ) {
+		delete formEl.dataset.listoraSaved;
+		throw error;
+	}
 	adoptDraftListingId( formEl, saved );
 
 	const draftId = parseInt(
@@ -1584,10 +1593,12 @@ function validateStep( step ) {
 			// Hidden inputs can't focus — focus their visible upload trigger instead.
 			const focusTarget = firstInvalid.matches( 'input, select, textarea' )
 				? firstInvalid
-				: firstInvalid.querySelector( 'input[type="radio"]:not([disabled]), [data-wp-on--click], button, [tabindex]' ) || firstInvalid;
+				: firstInvalid.querySelector( 'input[type="radio"]:not([disabled]), input[type="checkbox"], [data-wp-on--click], button, [tabindex]' ) || firstInvalid;
 			if ( focusTarget && typeof focusTarget.focus === 'function' ) {
 				focusTarget.focus();
 			}
+			// The form's fixed button bar can cover a field the browser only just scrolled in.
+			firstInvalid.scrollIntoView( { block: 'center' } );
 		}
 	}
 
@@ -2067,86 +2078,6 @@ if ( document.readyState === 'loading' ) {
 } else {
 	initCategoryPickers();
 }
-
-/**
- * "Copy Monday to all days / weekdays" for the hours builder.
- * The first card is Monday; each target gets Monday's
- * range rows cloned (names re-keyed to its own day), its toggles copied,
- * and its pickers re-attached.
- */
-document.addEventListener( 'click', ( event ) => {
-	const btn = event.target.closest && event.target.closest( '[data-listora-hours-copy]' );
-	if ( ! btn ) return;
-	const builder = btn.closest( '.listora-submission__hours-builder' );
-	if ( ! builder ) return;
-	event.preventDefault();
-
-	const cards = Array.from( builder.querySelectorAll( '.listora-submission__hours-card' ) );
-	const source = cards[ 0 ];
-	if ( ! source ) return;
-	const limit = 'weekdays' === btn.dataset.listoraHoursCopy ? 5 : cards.length;
-	const patterns = {
-		open: builder.dataset.tplOpen || '%1$s opening time %2$d',
-		close: builder.dataset.tplClose || '%1$s closing time %2$d',
-		remove: builder.dataset.tplRemove || 'Remove %1$s time %2$d',
-	};
-	const sourceRows = Array.from( source.querySelectorAll( '.listora-submission__hours-times' ) );
-	const src24 = source.querySelector( '.listora-submission__hours-24h' );
-	const srcClosed = source.querySelector( '.listora-submission__hours-closed' );
-
-	cards.slice( 1, limit ).forEach( ( card ) => {
-		const ranges = card.querySelector( '.listora-submission__hours-ranges' );
-		const firstInput = card.querySelector( 'input[name*="[ranges]"]' );
-		const dayMatch = firstInput && firstInput.name.match( /\[(\d+)\]\[ranges]/ );
-		if ( ! ranges || ! dayMatch ) return;
-		const day = dayMatch[ 1 ];
-		const addBtn = ranges.querySelector( '.listora-submission__hours-add' );
-
-		ranges.querySelectorAll( '.listora-submission__hours-times' ).forEach( ( row ) => row.remove() );
-		sourceRows.forEach( ( row, index ) => {
-			const clone = row.cloneNode( true );
-			clone.querySelectorAll( 'input' ).forEach( ( input, i ) => {
-				input.name = input.name.replace( /\[\d+\]\[ranges]/, '[' + day + '][ranges]' );
-				input.value = row.querySelectorAll( 'input' )[ i ].value;
-				input.disabled = false;
-				delete input.dataset.listoraFlatpickrAttached;
-				input.classList.remove( 'flatpickr-input' );
-				input.removeAttribute( 'readonly' );
-			} );
-			if ( index > 0 && ! clone.querySelector( '.listora-submission__hours-remove' ) ) {
-				const remove = document.createElement( 'button' );
-				remove.type = 'button';
-				remove.className = 'listora-submission__hours-remove';
-				remove.textContent = '\u00d7';
-				clone.appendChild( remove );
-			}
-			if ( 0 === index ) {
-				const remove = clone.querySelector( '.listora-submission__hours-remove' );
-				if ( remove ) remove.remove();
-			}
-			if ( addBtn ) {
-				ranges.insertBefore( clone, addBtn );
-			} else {
-				ranges.appendChild( clone );
-			}
-		} );
-
-		const dayEl = card.querySelector( '.listora-submission__hours-day' );
-		renumberHoursRanges( ranges, dayEl ? dayEl.textContent.trim() : '', patterns );
-		initBusinessHoursPickers( card );
-
-		const cb24 = card.querySelector( '.listora-submission__hours-24h' );
-		const cbClosed = card.querySelector( '.listora-submission__hours-closed' );
-		if ( cbClosed ) {
-			cbClosed.checked = !! ( srcClosed && srcClosed.checked );
-			cbClosed.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-		}
-		if ( cb24 ) {
-			cb24.checked = !! ( src24 && src24.checked );
-			cb24.dispatchEvent( new Event( 'change', { bubbles: true } ) );
-		}
-	} );
-} );
 
 /**
  * Featured image Replace, and gallery reorder.
@@ -3126,177 +3057,6 @@ document.addEventListener( 'click', function ( event ) {
 	}
 } );
 
-
-
-/**
- * Evaluate conditional fields within a form.
- *
- * Reads `data-listora-condition` attributes from field wrappers and
- * shows/hides them based on the current values of trigger fields.
- *
- * Condition format: { "field": "meta_key", "operator": "equals", "value": "rent" }
- *
- * @param {HTMLElement} form The form element.
- */
-function evaluateConditionals( form ) {
-	const conditionalFields = form.querySelectorAll( '[data-listora-condition]' );
-
-	conditionalFields.forEach( ( wrapper ) => {
-		try {
-			const condition = JSON.parse( wrapper.dataset.listoraCondition );
-			if ( ! condition || ! condition.field ) return;
-
-			if ( '_category' === condition.field ) {
-				applyCondition( wrapper, evaluateCondition( selectedCategoryIds( form ), condition.operator || 'contains', String( condition.value || '' ) ) );
-				return;
-			}
-
-			// Find the trigger field by name (meta_ prefix).
-			// Field names may contain brackets (e.g. business_hours[1][open]),
-			// so escape before composing the attribute selector — without
-			// CSS.escape, querySelector throws SyntaxError on those names.
-			const triggerName = 'meta_' + condition.field;
-			let triggerInput = null;
-			let groupInputs = [];
-			try {
-				triggerInput = form.querySelector( `[name="${ CSS.escape( triggerName ) }"]` );
-				// A multiple-choice field posts as meta_key[]: its answer is the list of ticked boxes.
-				groupInputs = Array.from( form.querySelectorAll( `[name="${ CSS.escape( triggerName + '[]' ) }"]` ) );
-			} catch ( _err ) {
-				return;
-			}
-			if ( ! triggerInput && ! groupInputs.length ) return;
-
-			// Get the current value of the trigger field.
-			let currentValue = '';
-			if ( ! triggerInput ) {
-				currentValue = groupInputs.filter( ( i ) => i.checked || i.selected ).map( ( i ) => i.value );
-			} else if ( triggerInput.type === 'checkbox' ) {
-				currentValue = triggerInput.checked ? '1' : '';
-			} else if ( triggerInput.type === 'radio' ) {
-				let checked = null;
-				try {
-					checked = form.querySelector(
-						`[name="${ CSS.escape( triggerName ) }"]:checked`
-					);
-				} catch ( _err ) {
-					checked = null;
-				}
-				currentValue = checked ? checked.value : '';
-			} else {
-				currentValue = triggerInput.value;
-			}
-
-			applyCondition( wrapper, evaluateCondition( currentValue, condition.operator || 'equals', condition.value || '' ) );
-		} catch {
-			// Invalid JSON — skip this field.
-		}
-	} );
-}
-
-/**
- * The chosen category and every parent above it, so a subcategory counts as its parent.
- * The select lists parents before children with data-depth, so parents are found by walking up.
- *
- * @param {HTMLElement} form The form element.
- * @return {string[]} Category ids.
- */
-function selectedCategoryIds( form ) {
-	const select = form.querySelector( '[name="category"]' );
-	if ( ! select || select.selectedIndex < 0 || ! select.value ) {
-		return [];
-	}
-	const ids = [ select.value ];
-	let depth = Number( select.options[ select.selectedIndex ].dataset.depth ) || 0;
-	for ( let i = select.selectedIndex - 1; i >= 0 && depth > 0; i-- ) {
-		const d = Number( select.options[ i ].dataset.depth ) || 0;
-		if ( d < depth && select.options[ i ].value ) {
-			ids.push( select.options[ i ].value );
-			depth = d;
-		}
-	}
-	return ids;
-}
-
-/**
- * Show or hide one conditional field, keeping native required only on what is shown.
- *
- * @param {HTMLElement} wrapper    Field wrapper.
- * @param {boolean}     shouldShow Whether the condition holds.
- */
-function applyCondition( wrapper, shouldShow ) {
-	if ( shouldShow ) {
-		wrapper.classList.remove( 'listora-submission__field--conditional-hidden' );
-		// Restore required attribute on inputs that originally had it.
-		wrapper.querySelectorAll( '[data-listora-required-original]' ).forEach( ( inp ) => {
-			inp.setAttribute( 'required', 'required' );
-		} );
-	} else {
-		wrapper.classList.add( 'listora-submission__field--conditional-hidden' );
-		// Strip native required from hidden fields so the browser's
-		// own form validation does not block submission on inputs the
-		// user cannot see. Mark them so we can restore on un-hide.
-		wrapper.querySelectorAll( '[required]' ).forEach( ( inp ) => {
-			inp.dataset.listoraRequiredOriginal = '1';
-			inp.removeAttribute( 'required' );
-		} );
-	}
-}
-
-/**
- * Evaluate a single condition.
- *
- * @param {string} actual   Current field value.
- * @param {string} operator Condition operator.
- * @param {string} target   Expected value.
- * @return {boolean}
- */
-function evaluateCondition( actual, operator, target ) {
-	switch ( operator ) {
-		case 'equals':
-			return actual === target;
-		case 'not_equals':
-			return actual !== target;
-		case 'contains':
-			return actual.includes( target );
-		case 'not_contains':
-			return ! actual.includes( target );
-		case 'not_empty':
-			return actual !== '' && actual !== null && actual !== undefined && ! ( Array.isArray( actual ) && ! actual.length );
-		case 'empty':
-			return actual === '' || actual === null || actual === undefined || ( Array.isArray( actual ) && ! actual.length );
-		case 'greater_than':
-			return parseFloat( actual ) > parseFloat( target );
-		case 'less_than':
-			return parseFloat( actual ) < parseFloat( target );
-		default:
-			return true;
-	}
-}
-
-/**
- * Clear values of hidden conditional fields before form submission.
- *
- * This ensures that fields hidden by conditions do not send stale data
- * to the server.
- *
- * @param {HTMLElement} formEl The form element.
- */
-function clearHiddenConditionalFields( formEl ) {
-	const hiddenFields = formEl.querySelectorAll( '.listora-submission__field--conditional-hidden' );
-
-	hiddenFields.forEach( ( wrapper ) => {
-		const inputs = wrapper.querySelectorAll( 'input, select, textarea' );
-		inputs.forEach( ( input ) => {
-			if ( input.type === 'checkbox' || input.type === 'radio' ) {
-				input.checked = false;
-			} else {
-				input.value = '';
-			}
-		} );
-	} );
-}
-
 /**
  * Initialize conditional field watchers.
  *
@@ -3343,7 +3103,7 @@ if ( document.readyState === 'loading' ) {
 function initUnsavedChangesGuard() {
 	window.addEventListener( 'beforeunload', ( event ) => {
 		const form = document.querySelector( '.listora-submission__form' );
-		if ( ! form || form.dataset.listoraSubmitted === '1' ) return;
+		if ( ! form || form.dataset.listoraSubmitted === '1' || form.dataset.listoraSaved === '1' ) return;
 
 		const wizard = form.closest( '.listora-submission' );
 		if ( wizard?.dataset.listoraNoDraft === '1' ) {
@@ -3396,6 +3156,7 @@ function initAutoSaveWatcher() {
 
 		const onFieldActivity = ( event ) => {
 			if ( ! event.target || 'listora_hp_field' === event.target.name ) return;
+			delete formEl.dataset.listoraSaved;
 			scheduleAutoSave( formEl );
 		};
 		wizard.addEventListener( 'input', onFieldActivity );
@@ -4410,4 +4171,3 @@ function startResendCooldown( btn, label, seconds ) {
 	};
 	tick();
 }
-

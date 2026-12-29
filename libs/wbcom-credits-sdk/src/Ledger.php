@@ -188,6 +188,23 @@ final class Ledger {
 	}
 
 	/**
+	 * Take a deleted account's ID off its ledger rows. Amounts, types and
+	 * notes stay. Use {@see Credits::anonymise_user()}.
+	 *
+	 * @since 1.15.5
+	 *
+	 * @param string $prefix  Plugin prefix.
+	 * @param int    $user_id WordPress user ID.
+	 * @return int Rows changed.
+	 */
+	public static function unlink_user( string $prefix, int $user_id ): int {
+		global $wpdb;
+		$table = self::table_name( $prefix );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->query( $wpdb->prepare( "UPDATE {$table} SET user_id = 0 WHERE user_id = %d", $user_id ) );
+	}
+
+	/**
 	 * Get recent ledger entries for a user.
 	 *
 	 * @since 1.0.0
@@ -514,9 +531,15 @@ final class Ledger {
 	 * @return void
 	 */
 	public static function cancel_hold( string $prefix, int $user_id, int $item_id ): void {
-		foreach ( self::open_holds( $prefix, $user_id, $item_id ) as $open ) {
-			self::delete_hold_row( $prefix, $user_id, (int) $open->id );
-		}
+		self::with_user_lock(
+			$prefix,
+			$user_id,
+			static function () use ( $prefix, $user_id, $item_id ): void {
+				foreach ( self::open_holds( $prefix, $user_id, $item_id ) as $open ) {
+					self::delete_hold_row( $prefix, $user_id, (int) $open->id );
+				}
+			}
+		);
 	}
 
 	/**
@@ -531,9 +554,17 @@ final class Ledger {
 	 * @return void
 	 */
 	public static function cancel_hold_by_id( string $prefix, int $user_id, int $hold_id ): void {
-		if ( null !== self::find_open_hold( $prefix, $user_id, $hold_id ) ) {
-			self::delete_hold_row( $prefix, $user_id, $hold_id );
-		}
+		// Read under the lock settle() takes: a hold settled in between would be
+		// deleted from under its charge, giving the credits back.
+		self::with_user_lock(
+			$prefix,
+			$user_id,
+			static function () use ( $prefix, $user_id, $hold_id ): void {
+				if ( null !== self::find_open_hold( $prefix, $user_id, $hold_id ) ) {
+					self::delete_hold_row( $prefix, $user_id, $hold_id );
+				}
+			}
+		);
 	}
 
 	/**
@@ -824,12 +855,20 @@ final class Ledger {
 	/**
 	 * Rows matching a filter, or their count or amount total.
 	 *
-	 * Filters (all optional): user_id, user_ids (list), item_id, entry_type,
-	 * reason (string or list), reference, hold_id, since / until (UTC
-	 * 'Y-m-d H:i:s', since inclusive, until exclusive). Paging: limit
-	 * (default 50, max 500), offset, order ('DESC' default, or 'ASC').
+	 * Filters (all optional): user_id, user_ids (list), item_id, entry_type
+	 * (string, or list since 1.14.0), reason (string or list), reference,
+	 * hold_id, since / until (UTC 'Y-m-d H:i:s', since inclusive, until
+	 * exclusive). Since 1.14.0: item_linked (true: item_id is not 0; false:
+	 * item_id is 0) and note_like (case-insensitive substring of the stored
+	 * note). Since 1.15.1: ids (row ids; a given but empty list matches no
+	 * row), exclude_ids (row ids to leave out) and exclude_reason (string or
+	 * list). Paging: limit (default 50, max 500), offset, orderby ('id'
+	 * default, 'created_at', 'amount', 'user_id' or 'entry_type'; since
+	 * 1.14.0, ties broken by id), order ('DESC' default, or 'ASC').
 	 * Mode 'grouped' (1.9.2) returns key => {total, count} per group_by
-	 * (reason, user_id, entry_type or item_id).
+	 * (reason, user_id, entry_type or item_id). With orderby 'total'
+	 * (1.14.0) the groups come ordered by total (order, ties by the group
+	 * value) and paged by limit / offset; otherwise all groups, unordered.
 	 *
 	 * @since 1.9.0
 	 *
@@ -858,15 +897,52 @@ final class Ledger {
 			$where[]  = 'user_id IN (' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ')';
 			$params   = array_merge( $params, $ids );
 		}
-		foreach ( array( 'entry_type', 'reference' ) as $col ) {
-			if ( isset( $args[ $col ] ) && '' !== (string) $args[ $col ] ) {
-				$where[]  = "{$col} = %s";
-				$params[] = (string) $args[ $col ];
+		// Row ids (1.15.1): a consumer that works out which rows it wants from
+		// its own tables passes them here. A given but empty list matches no
+		// row, never every row. Both use the primary key.
+		if ( isset( $args['ids'] ) ) {
+			$ids      = array_values( array_unique( array_filter( array_map( 'intval', (array) $args['ids'] ), static fn ( int $id ): bool => $id > 0 ) ) );
+			$ids      = $ids ? $ids : array( 0 );
+			$where[]  = 'id IN (' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ')';
+			$params   = array_merge( $params, $ids );
+		}
+		if ( ! empty( $args['exclude_ids'] ) ) {
+			$ids = array_values( array_unique( array_filter( array_map( 'intval', (array) $args['exclude_ids'] ), static fn ( int $id ): bool => $id > 0 ) ) );
+			if ( $ids ) {
+				$where[]  = 'id NOT IN (' . implode( ', ', array_fill( 0, count( $ids ), '%d' ) ) . ')';
+				$params   = array_merge( $params, $ids );
 			}
+		}
+		if ( is_array( $args['entry_type'] ?? null ) ) {
+			$types = array_values( array_filter( array_map( 'strval', $args['entry_type'] ), static fn ( string $t ): bool => '' !== $t ) );
+			if ( $types ) {
+				$where[]  = 'entry_type IN (' . implode( ', ', array_fill( 0, count( $types ), '%s' ) ) . ')';
+				$params   = array_merge( $params, $types );
+			}
+		} elseif ( isset( $args['entry_type'] ) && '' !== (string) $args['entry_type'] ) {
+			$where[]  = 'entry_type = %s';
+			$params[] = (string) $args['entry_type'];
+		}
+		if ( isset( $args['reference'] ) && '' !== (string) $args['reference'] ) {
+			$where[]  = 'reference = %s';
+			$params[] = (string) $args['reference'];
+		}
+		if ( isset( $args['item_linked'] ) ) {
+			$where[] = $args['item_linked'] ? 'item_id > 0' : 'item_id = 0';
+		}
+		if ( isset( $args['note_like'] ) && '' !== (string) $args['note_like'] ) {
+			// LOWER() on both sides: case-insensitive whatever the column collation.
+			$where[]  = 'LOWER( note ) LIKE LOWER( %s )';
+			$params[] = '%' . $wpdb->esc_like( (string) $args['note_like'] ) . '%';
 		}
 		if ( ! empty( $args['reason'] ) ) {
 			$reasons  = array_values( array_map( 'sanitize_key', (array) $args['reason'] ) );
 			$where[]  = 'reason IN (' . implode( ', ', array_fill( 0, count( $reasons ), '%s' ) ) . ')';
+			$params   = array_merge( $params, $reasons );
+		}
+		if ( ! empty( $args['exclude_reason'] ) ) {
+			$reasons  = array_values( array_map( 'sanitize_key', (array) $args['exclude_reason'] ) );
+			$where[]  = 'reason NOT IN (' . implode( ', ', array_fill( 0, count( $reasons ), '%s' ) ) . ')';
 			$params   = array_merge( $params, $reasons );
 		}
 		if ( ! empty( $args['since'] ) ) {
@@ -883,6 +959,13 @@ final class Ledger {
 		if ( 'grouped' === $mode ) {
 			$group = in_array( $args['group_by'] ?? 'reason', array( 'reason', 'user_id', 'entry_type', 'item_id' ), true ) ? $args['group_by'] : 'reason';
 			$sql   = "SELECT {$group} AS group_key, COALESCE( SUM( amount ), 0 ) AS total, COUNT(*) AS row_count FROM {$table} WHERE {$where_sql} GROUP BY {$group}";
+			if ( 'total' === ( $args['orderby'] ?? '' ) ) {
+				// Ranked page of groups (1.14.0), ties broken by the group value.
+				$order    = 'ASC' === strtoupper( (string) ( $args['order'] ?? 'DESC' ) ) ? 'ASC' : 'DESC';
+				$sql     .= " ORDER BY total {$order}, {$group} {$order} LIMIT %d OFFSET %d";
+				$params[] = max( 1, min( 500, (int) ( $args['limit'] ?? 50 ) ) );
+				$params[] = max( 0, (int) ( $args['offset'] ?? 0 ) );
+			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
 			$rows = $wpdb->get_results( $params ? $wpdb->prepare( $sql, $params ) : $sql );
 			$out  = array();
@@ -903,13 +986,16 @@ final class Ledger {
 		}
 
 		$order    = 'ASC' === strtoupper( (string) ( $args['order'] ?? 'DESC' ) ) ? 'ASC' : 'DESC';
+		$orderby  = $args['orderby'] ?? 'id';
+		$orderby  = in_array( $orderby, array( 'id', 'created_at', 'amount', 'user_id', 'entry_type' ), true ) ? $orderby : 'id';
+		$order_by = 'id' === $orderby ? "id {$order}" : "{$orderby} {$order}, id {$order}";
 		$params[] = max( 1, min( 500, (int) ( $args['limit'] ?? 50 ) ) );
 		$params[] = max( 0, (int) ( $args['offset'] ?? 0 ) );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT id, user_id, item_id, entry_type, amount, note, reason, reference, hold_id, created_at FROM {$table} WHERE {$where_sql} ORDER BY id {$order} LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT id, user_id, item_id, entry_type, amount, note, reason, reference, hold_id, created_at FROM {$table} WHERE {$where_sql} ORDER BY {$order_by} LIMIT %d OFFSET %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$params
 			)
 		);

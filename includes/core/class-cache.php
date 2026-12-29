@@ -72,6 +72,8 @@ class Cache {
 		add_action( 'wb_listora_after_create_review', array( __CLASS__, 'bump_reviews' ) );
 		add_action( 'wb_listora_after_update_review', array( __CLASS__, 'bump_reviews' ) );
 		add_action( 'wb_listora_after_delete_review', array( __CLASS__, 'bump_reviews' ) );
+		add_action( 'wb_listora_account_delete_paused', array( __CLASS__, 'bump_reviews' ) );
+		add_action( 'wb_listora_account_delete_cancelled', array( __CLASS__, 'bump_reviews' ) );
 
 		// Favorite writes → bust dashboard (favorite counts).
 		add_action( 'wb_listora_after_add_favorite', array( __CLASS__, 'bump_dashboard' ) );

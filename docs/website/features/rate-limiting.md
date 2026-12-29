@@ -13,7 +13,7 @@ How the limits work:
 - **Two counters.** A signed-in member is counted by account. A visitor who is not signed in is counted by network address. A signed-in member is not also counted against the address, so one shared office or school network does not lock out every member on it.
 - **Fixed windows.** The window starts at the first request. Once the limit is reached, further requests are refused until the window ends, then the count starts again.
 - **Stored in the database.** Counts are kept in WordPress transients and expire on their own. They use no extra tables.
-- **Refusal.** A limited request gets HTTP status `429` and the error `listora_rate_limit`. The response carries a `Retry-After` header with the seconds to wait. Members see "Too many requests. Please wait a moment before trying again."; visitors see "Too many requests from this network. Please try again later."
+- **Refusal.** A limited request gets HTTP status `429` and the error `listora_rate_limit`. The response carries a `Retry-After` header with the seconds to wait. The message says how long to wait: members see "Too many requests. You can try again in 42 minutes."; visitors see "Too many requests from this network. You can try again in 42 minutes."
 
 ### Default limits
 
@@ -39,7 +39,7 @@ Per hour unless stated.
 | Sign in with an application password | - | 20 |
 | Resend or confirm an email verification, unsubscribe | 100 | 30 |
 | Deactivate your account | 10 | 20 |
-| Delete your account | 5 | 10 |
+| Delete your account (member: per 15 minutes, each password try counts) | 5 | 10 |
 
 The listing, review, claim, favourite and search limits apply to the REST API, so they also cover the mobile app and any integration that calls it.
 

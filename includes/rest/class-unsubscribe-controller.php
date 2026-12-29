@@ -171,11 +171,13 @@ class Unsubscribe_Controller {
 		$gate = \WBListora\Rate_Limiter::check( 'unsubscribe' );
 		if ( is_wp_error( $gate ) ) {
 			// This page is printed directly, so rest_post_dispatch never adds the header.
-			header( 'Retry-After: ' . (int) ( $gate->get_error_data()['retry_after'] ?? 0 ) );
+			$wait = (int) ( $gate->get_error_data()['retry_after'] ?? 0 );
+			header( 'Retry-After: ' . $wait );
 			$this->render_page(
 				false,
 				__( 'Too many requests', 'wb-listora' ),
-				__( 'Too many unsubscribe requests from your network. Please wait a moment, then use the link from your email again.', 'wb-listora' ),
+				/* translators: %s: a length of time, such as "42 minutes". */
+				sprintf( __( 'Too many unsubscribe requests from your network. Wait %s, then use the link from your email again.', 'wb-listora' ), \WBListora\Rate_Limiter::wait_label( $wait ) ),
 				429
 			);
 			return;

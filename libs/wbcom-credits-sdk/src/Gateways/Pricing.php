@@ -16,7 +16,14 @@
  *      Frontend POSTs `pack_id`. SDK looks up the tuple. Client never sees
  *      or controls any number after the button render.
  *
- *   2. Callback mode (for adjustable-quantity flows):
+ *   2. Amount mode (1.15.0, money consumers only):
+ *      Frontend POSTs `amount_money`, an exact amount in major units
+ *      (99.99). The buyer pays that amount and the ledger gets exactly
+ *      the same minor units: no rounding to whole credits. The minimum
+ *      and maximum are `min_amount` / `max_amount` (minor units) when
+ *      registered, else the price of `min_credits` / `max_credits`.
+ *
+ *   3. Callback mode (for adjustable-quantity flows):
  *      Consumer registers `credits_to_price_cents` callable plus
  *      `min_credits` / `max_credits` bounds. Frontend POSTs `credits`.
  *      SDK enforces bounds, calls the callable, uses the result.
@@ -32,6 +39,8 @@ declare( strict_types=1 );
 
 namespace Wbcom\Credits\Gateways;
 
+use Wbcom\Credits\Credits;
+use Wbcom\Credits\Money;
 use Wbcom\Credits\Registry;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,9 +51,11 @@ final class Pricing {
 	 * Resolve credits + price_cents + currency for a checkout request.
 	 *
 	 * @param string $slug   Consumer slug (e.g. 'wp-career-board').
-	 * @param array  $params Request params — recognised: `pack_id`, `credits`.
+	 * @param array  $params Request params — recognised: `pack_id`, `amount_money`
+	 *                       (major units, money consumers), `credits`.
 	 *                       Any `price_cents` key is ignored.
-	 * @return array{credits:int, price_cents:int, currency:string, mode:string, pack_id?:string}
+	 * @return array{credits:int, price_cents:int, currency:string, mode:string, pack_id?:string, ledger_units?:int}
+	 *         price_cents: minor units. ledger_units (amount mode): what the ledger is credited, minor units.
 	 * @throws PricingException When pricing is missing/invalid or params fail bounds.
 	 */
 	public static function resolve( string $slug, array $params ): array {
@@ -92,6 +103,11 @@ final class Pricing {
 			);
 		}
 
+		$amount_raw = $params['amount_money'] ?? null;
+		if ( null !== $amount_raw && '' !== $amount_raw ) {
+			return self::resolve_amount( $slug, $pricing, $currency, $amount_raw );
+		}
+
 		$credits = isset( $params['credits'] ) ? (int) $params['credits'] : 0;
 		if ( $credits <= 0 ) {
 			throw new PricingException(
@@ -135,6 +151,54 @@ final class Pricing {
 			'price_cents' => $cents,
 			'currency'    => $currency,
 			'mode'        => 'callback',
+		);
+	}
+
+	/**
+	 * Amount mode: the buyer pays an exact money amount and the ledger gets
+	 * the same minor units (ledger credit = cash paid).
+	 *
+	 * @since 1.15.0
+	 * @param string               $slug     Consumer slug.
+	 * @param array<string, mixed> $pricing  Registered pricing config.
+	 * @param string               $currency Pricing currency.
+	 * @param mixed                $raw      Amount in major units, e.g. 99.99.
+	 * @return array{credits:int, price_cents:int, currency:string, mode:string, ledger_units:int}
+	 * @throws PricingException When the consumer is not money-mode, the currency differs, or the amount is out of bounds.
+	 */
+	private static function resolve_amount( string $slug, array $pricing, string $currency, $raw ): array {
+		if ( ! Credits::is_money( $slug ) ) {
+			throw new PricingException( 'amount_not_supported', "Consumer '{$slug}' is not money-denominated; send 'credits' or 'pack_id'.", 400 );
+		}
+		if ( strtoupper( Credits::resolve_money_currency( $slug ) ) !== $currency ) {
+			throw new PricingException( 'currency_mismatch', "Pricing currency {$currency} differs from the ledger currency of '{$slug}'.", 500 );
+		}
+		if ( ! is_numeric( $raw ) ) {
+			throw new PricingException( 'invalid_amount', 'amount_money must be a number in major units.', 400 );
+		}
+		// A float past the integer range casts to an arbitrary int.
+		if ( abs( (float) $raw ) * Money::factor_for( $currency ) >= PHP_INT_MAX ) {
+			throw new PricingException( 'amount_out_of_bounds', 'amount_money is too large.', 400 );
+		}
+
+		$minor    = Money::to_minor( $raw, $currency );
+		$callback = $pricing['credits_to_price_cents'] ?? null;
+		$price_of = static fn ( string $key, int $fallback ): int => isset( $pricing[ $key ] ) && is_callable( $callback ) ? (int) call_user_func( $callback, max( 1, (int) $pricing[ $key ] ) ) : $fallback;
+		$min      = max( 1, isset( $pricing['min_amount'] ) ? (int) $pricing['min_amount'] : $price_of( 'min_credits', 1 ) );
+		$max      = max( $min, isset( $pricing['max_amount'] ) ? (int) $pricing['max_amount'] : $price_of( 'max_credits', PHP_INT_MAX ) );
+
+		if ( $minor < $min || $minor > $max ) {
+			throw new PricingException( 'amount_out_of_bounds', "Amount {$minor} out of bounds [{$min}..{$max}] (minor units).", 400 );
+		}
+
+		return array(
+			// Whole major units, for the hooks and log column that carry a
+			// credit count; never less than 1, which the gateways require.
+			'credits'      => max( 1, (int) floor( Money::to_major( $minor, $currency ) ) ),
+			'price_cents'  => $minor,
+			'currency'     => $currency,
+			'mode'         => 'amount',
+			'ledger_units' => $minor,
 		);
 	}
 }

@@ -58,6 +58,58 @@ class Email_Log {
 	}
 
 	/**
+	 * SQL that finds a person's address in the recipient, headers or text, and never inside a longer address.
+	 */
+	private const PERSON_WHERE = '( recipient = %s OR ( headers LIKE %s AND headers REGEXP %s ) OR ( body LIKE %s AND body REGEXP %s ) )';
+
+	/**
+	 * Values for PERSON_WHERE.
+	 *
+	 * @param string $email Their email.
+	 * @return string[]
+	 */
+	private static function person_args( string $email ): array {
+		global $wpdb;
+		$like   = '%' . $wpdb->esc_like( $email ) . '%';
+		$regexp = '(^|[^A-Za-z0-9._%+-])' . (string) preg_replace( '/[^A-Za-z0-9@_-]/', '[$0]', $email ) . '([^A-Za-z0-9-]|$)';
+		return array( $email, $like, $regexp, $like, $regexp );
+	}
+
+	/**
+	 * Delete a page of the emails sent to a person, or carrying their address in the headers or text.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param string $email Their email.
+	 * @param int    $limit Most rows.
+	 * @return int Rows deleted.
+	 */
+	public static function erase_person( string $email, int $limit ): int {
+		global $wpdb;
+		if ( ! is_email( $email ) ) {
+			return 0;
+		}
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- plugin table, placeholders in PERSON_WHERE.
+		return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE " . self::PERSON_WHERE . ' LIMIT %d', ...array_merge( self::person_args( $email ), array( $limit ) ) ) );
+	}
+
+	/**
+	 * Whether the log holds anything. A user deletion asks only this, so removing many users at once never searches
+	 * every email's text; the background job does that search.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return bool
+	 */
+	public static function has_any(): bool {
+		global $wpdb;
+		$table = self::table();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table.
+		return (bool) $wpdb->get_var( "SELECT 1 FROM {$table} LIMIT 1" );
+	}
+
+	/**
 	 * One row.
 	 *
 	 * @param int $id Row ID.

@@ -19,6 +19,7 @@ class Admin {
 	 */
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'register_menus' ) );
+		add_action( 'admin_menu', array( $this, 'show_waiting_counts' ), 1000 ); // After Admin_Hubs::group_menu().
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_location_help' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'search_block_preview' ) );
@@ -296,6 +297,7 @@ class Admin {
 				'listora-reviews',
 				'listora-claims',
 				'listora-email-log',
+				'listora-account-deletions',
 				'listora-leads',
 				'listora-webhooks',
 				'listora-listing-types',
@@ -373,6 +375,52 @@ class Admin {
 			);
 
 			wp_localize_script( 'listora-type-editor', 'listoraTypeEditor', $localize_data );
+		}
+	}
+
+	/**
+	 * Show how much waits for a decision in the menu, the way WordPress does for comments.
+	 *
+	 * Runs after registration: a number in the menu title would change the screen IDs.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return void
+	 */
+	public function show_waiting_counts(): void {
+		global $menu, $submenu, $wpdb;
+
+		$prefix  = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		$waiting = array();
+		if ( current_user_can( 'edit_others_listora_listings' ) ) {
+			$waiting['edit.php?post_type=listora_listing'] = (int) ( wp_count_posts( 'listora_listing' )->pending ?? 0 );
+		}
+		foreach ( array(
+			'reviews' => 'moderate_listora_reviews',
+			'claims'  => 'manage_listora_claims',
+		) as $table => $cap ) {
+			if ( current_user_can( $cap ) ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom table; idx_status covers it.
+				$waiting[ 'listora-' . $table ] = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s', $prefix . $table, 'pending' ) );
+			}
+		}
+
+		$total = array_sum( $waiting );
+		// Reviews is the menu's "Moderation" entry, with Claims as a tab inside it.
+		if ( isset( $waiting['listora-reviews'] ) ) {
+			$waiting['listora-reviews'] += $waiting['listora-claims'] ?? 0;
+		}
+
+		$bubble = static fn( int $count ): string => sprintf( ' <span class="awaiting-mod count-%1$d"><span class="pending-count" aria-hidden="true">%2$s</span><span class="screen-reader-text">%3$s</span></span>', $count, number_format_i18n( $count ), /* translators: %s: how many listings, reviews or claims wait for a decision. */ esc_html( sprintf( _n( '%s waiting', '%s waiting', $count, 'wb-listora' ), number_format_i18n( $count ) ) ) );
+		foreach ( (array) ( $submenu['listora'] ?? array() ) as $i => $item ) {
+			if ( ! empty( $waiting[ $item[2] ] ) ) {
+				$submenu['listora'][ $i ][0] .= $bubble( $waiting[ $item[2] ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the only way to change a menu label after registration.
+			}
+		}
+		foreach ( (array) $menu as $i => $item ) {
+			if ( $total && 'listora' === $item[2] ) {
+				$menu[ $i ][0] .= $bubble( $total ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- as above.
+			}
 		}
 	}
 
@@ -504,6 +552,16 @@ class Admin {
 			'manage_listora_settings',
 			'listora-email-log',
 			array( Email_Log_Page::class, 'render' )
+		);
+
+		// Account deletions: members paused before their own deletion, with Cancel.
+		add_submenu_page(
+			'listora',
+			__( 'Account deletions', 'wb-listora' ),
+			__( 'Account deletions', 'wb-listora' ),
+			'manage_listora_settings',
+			Account_Deletions_Page::SLUG,
+			array( Account_Deletions_Page::class, 'render' )
 		);
 
 		// Leads: every contact-form message, beside the listings they were about.
@@ -1219,6 +1277,11 @@ class Admin {
 			echo '</li>';
 		}
 		echo '</ul>';
+
+		// Not a step: a directory can be closed on purpose.
+		if ( ! is_multisite() && current_user_can( 'manage_options' ) && ! get_option( 'users_can_register' ) ) {
+			echo '<p>' . esc_html__( 'Visitors cannot create an account on this site. Only people you add can write reviews or manage listings.', 'wb-listora' ) . ' <a href="' . esc_url( admin_url( 'options-general.php#users_can_register' ) ) . '">' . esc_html__( 'Allow sign-up: tick "Anyone can register"', 'wb-listora' ) . '</a></p>';
+		}
 
 		echo '</div>'; // .listora-card__body
 		echo '</div>'; // .listora-card
@@ -2117,6 +2180,7 @@ class Admin {
 		$done    = 0;
 		$same    = 0;
 		$claimed = 0;
+		$leaving = 0;
 		foreach ( $ids as $id ) {
 			if ( 'delete' === $action ) {
 				$done += true === \WBListora\Core\Claims_Model::delete( $id ) ? 1 : 0;
@@ -2131,10 +2195,12 @@ class Admin {
 				++$same;
 			} elseif ( 'already_claimed' === $result ) {
 				++$claimed;
+			} elseif ( 'claimant_leaving' === $result ) {
+				++$leaving;
 			}
 		}
 
-		$back = remove_query_arg( array( 'claim_action', 'claim_id', 'claim_reason', '_wpnonce', 'listora_notice', 'n', 'same', 'claimed' ), wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=listora-claims' ) );
+		$back = remove_query_arg( array( 'claim_action', 'claim_id', 'claim_reason', '_wpnonce', 'listora_notice', 'n', 'same', 'claimed', 'leaving' ), wp_get_referer() ? wp_get_referer() : admin_url( 'admin.php?page=listora-claims' ) );
 		wp_safe_redirect(
 			add_query_arg(
 				array(
@@ -2142,6 +2208,7 @@ class Admin {
 					'n'              => $done,
 					'same'           => $same,
 					'claimed'        => $claimed,
+					'leaving'        => $leaving,
 				),
 				$back
 			)
@@ -2259,6 +2326,7 @@ class Admin {
 		$done    = isset( $_GET['n'] ) ? absint( $_GET['n'] ) : 0;
 		$same    = isset( $_GET['same'] ) ? absint( $_GET['same'] ) : 0;
 		$claimed = isset( $_GET['claimed'] ) ? absint( $_GET['claimed'] ) : 0;
+		$leaving = isset( $_GET['leaving'] ) ? absint( $_GET['leaving'] ) : 0;
 		// phpcs:enable
 		$texts = array(
 			/* translators: %s: number of claims. */
@@ -2277,6 +2345,10 @@ class Admin {
 		if ( $same ) {
 			/* translators: %s: number of claims. */
 			echo '<div class="notice notice-info listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was already decided (perhaps in another tab or by another moderator) and was left as it was.', '%s claims were already decided (perhaps in another tab or by another moderator) and were left as they were.', $same, 'wb-listora' ), number_format_i18n( $same ) ) ) . '</p></div>';
+		}
+		if ( $leaving ) {
+			/* translators: %s: number of claims. */
+			echo '<div class="notice notice-warning listora-notice is-dismissible"><p>' . esc_html( sprintf( _n( '%s claim was skipped: that member\'s account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion.', '%s claims were skipped: those members\' accounts are waiting to be deleted. Reject the claims, or approve them if they cancel the deletion.', $leaving, 'wb-listora' ), number_format_i18n( $leaving ) ) ) . '</p></div>';
 		}
 		if ( $claimed ) {
 			/* translators: %s: number of claims. */

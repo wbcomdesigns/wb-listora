@@ -330,6 +330,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 						'details' => array(
 							'type'              => 'string',
 							'required'          => false,
+							'maxLength'         => 1000,
+							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
@@ -757,7 +759,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		// ISO-8601 timestamps for headless clients: the stock schema has no
 		// stable RFC-3339 GMT fields, so expose `created_at` / `updated_at`.
 		$data['created_at'] = mysql_to_rfc3339( get_gmt_from_date( $post->post_date ) ); // A draft has no post_date_gmt.
-		$data['updated_at'] = mysql_to_rfc3339( $post->post_modified_gmt );
+		$data['updated_at'] = mysql_to_rfc3339( get_gmt_from_date( $post->post_modified ) );
 
 		// Add taxonomy terms.
 		$data['listing_categories'] = $this->get_terms_for_response( $post->ID, 'listora_listing_cat' );
@@ -854,10 +856,15 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			'date'           => $post->post_date,
 			'modified'       => $post->post_modified,
 			'created_at'     => mysql_to_rfc3339( get_gmt_from_date( $post->post_date ) ), // A draft has no post_date_gmt.
-			'updated_at'     => mysql_to_rfc3339( $post->post_modified_gmt ),
+			'updated_at'     => mysql_to_rfc3339( get_gmt_from_date( $post->post_modified ) ),
 			'featured_image' => $featured_image,
 			'url'            => get_permalink( $post_id ),
 		);
+
+		// Only its owner and moderators get this far with a rejected listing (404 above).
+		if ( 'listora_rejected' === $post->post_status ) {
+			$data['rejection_reason'] = \WBListora\Workflow\Status_Manager::rejection_reason( $post );
+		}
 
 		// Full content only in detail mode — cuts card payload by 10–50 KB.
 		if ( ! $card_mode ) {
@@ -970,6 +977,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 
 		// --- Claim status ---
 		$data['is_claimed'] = (bool) get_post_meta( $post_id, '_listora_is_claimed', true );
+		$data['has_owner']  = wb_listora_listing_has_owner( $post_id );
 		$data['claimed_by'] = null;
 
 		if ( $data['is_claimed'] && is_user_logged_in() ) {
@@ -1074,6 +1082,8 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			'id'           => (int) $post->post_author,
 			'display_name' => ( $author && wb_listora_user_can_edit_listing( $post_id ) ) ? $author->display_name : wb_listora_get_listing_owner_name( $post_id ),
 			'avatar_url'   => get_avatar_url( $post->post_author, array( 'size' => 96 ) ),
+			// Whether the app may open this member's other listings (`author` on GET /search).
+			'listings'     => wb_listora_author_listings_open( (int) $post->post_author ),
 		);
 
 		// --- Flags ---
@@ -1087,6 +1097,11 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			$data['schema'] = $schema ? $schema->get_data() : null;
 		} else {
 			$data['schema'] = null;
+		}
+
+		// Whether to offer Message: a listing without an owner's account has nobody to receive it.
+		if ( ! $card_mode ) {
+			$data['can_contact'] = wb_listora_feature_enabled( 'contact_form' ) && \WBListora\Contact_Form::can_receive( $post_id );
 		}
 
 		// A member's sign-in is proof enough; a guest needs the token the page prints.
@@ -1533,10 +1548,13 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 			);
 		}
 
+		// Back to where it was before the account was deactivated or paused (a pending listing goes back to review),
+		// or published when the owner switched just this listing off.
+		$prior  = \WBListora\Privacy\Account_Manager::prior_status( $post_id );
 		$result = wp_update_post(
 			array(
 				'ID'          => $post_id,
-				'post_status' => 'publish',
+				'post_status' => '' !== $prior ? $prior : 'publish',
 			),
 			true
 		);
@@ -1544,6 +1562,7 @@ class Listings_Controller extends WP_REST_Posts_Controller {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
+		delete_post_meta( $post_id, \WBListora\Privacy\Account_Manager::LISTING_PRIOR_STATUS_META );
 
 		if ( 'listora_expired' === get_post_status( $post_id ) ) {
 			return new \WP_Error(

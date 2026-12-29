@@ -1423,12 +1423,22 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Restaurant services: seasonal tasting menu, private dining, catering.
-	$services = array(
-		array( "Chef's Tasting Menu — 7 courses", 95, 120, 'A multi-course seasonal tasting menu paired with optional wine flights. Prepared table-side by our head chef.', 'Dining' ),
-		array( 'Private Dining Room', 250, 180, 'Reserve our private dining room for groups of 8–20 with a custom menu, dedicated server, and printed menus.', 'Events' ),
-		array( 'Off-Site Catering', 45, 0, 'Per-person catering for corporate lunches, weddings, and private events. Includes service staff and rentals on request.', 'Catering' ),
-	);
+	// Services that suit the kind of place.
+	$services = match ( $listing_data['categories'][0] ) {
+		'Fine Dining' => array(
+			array( "Chef's Tasting Menu — 7 courses", 95, 120, 'A multi-course seasonal tasting menu paired with optional wine flights. Prepared table-side by our head chef.', 'Dining' ),
+			array( 'Private Dining Room', 250, 180, 'Reserve our private dining room for groups of 8–20 with a custom menu, dedicated server, and printed menus.', 'Events' ),
+			array( 'Off-Site Catering', 45, 0, 'Per-person catering for corporate lunches, weddings, and private events. Includes service staff and rentals on request.', 'Catering' ),
+		),
+		'Cafe', 'Fast Food' => array(
+			array( 'Office Order for 10', 85, 0, 'A mix of our most ordered items, packed for the office and ready when you arrive. Order one day ahead.', 'Takeout' ),
+			array( 'Order Ahead Pickup', 0, 10, 'Order by phone and skip the line. Your food is ready at the counter in about ten minutes.', 'Takeout' ),
+		),
+		default => array(
+			array( 'Group Table (8 or more)', 0, 120, 'Reserve a large table for a birthday or a team night. No fee, two days of notice please.', 'Dining' ),
+			array( 'Party Tray for 10', 120, 0, 'A tray of house favorites for a party at home. Order one day ahead and pick it up warm.', 'Catering' ),
+		),
+	};
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

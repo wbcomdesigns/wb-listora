@@ -1,6 +1,6 @@
 # Template Overrides
 
-Override any WB Listora frontend or email template from your theme - WooCommerce-style. Drop a file at `{theme}/wb-listora/{template-name}.php` and your version wins. Works for block templates (cards, detail, dashboard), email templates (15 Free + 13 Pro), and the full-width page-template the plugin registers for its shortcode pages.
+Override any WB Listora frontend or email template from your theme - WooCommerce-style. Drop a file at `{theme}/wb-listora/{template-name}.php` and your version wins. Works for block templates (cards, detail, dashboard), email templates (16 Free + 13 Pro), and the full-width page-template the plugin registers for its shortcode pages.
 
 ## What it is
 
@@ -65,7 +65,7 @@ templates/single-listora_listing.php
 templates/template-listora-full-width.php
 ```
 
-### Email templates (15 Free)
+### Email templates (16 Free)
 
 ```
 templates/emails/parts/header.php
@@ -83,6 +83,7 @@ templates/emails/listing-renewed.php
 templates/emails/listing-submitted.php
 templates/emails/listing-verify-email.php
 templates/emails/review-helpful.php
+templates/emails/review-pending.php
 templates/emails/review-received.php
 templates/emails/review-reply.php
 ```

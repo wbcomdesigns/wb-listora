@@ -135,7 +135,7 @@ class Business_Hours {
 	/**
 	 * Get the timezone the listing's hours are expressed in.
 	 *
-	 * Returns an empty string when the listing has no hours rows — we do not
+	 * Returns an empty string when neither the hours rows nor the listing itself has a zone — we do not
 	 * invent one. A client with no hours cannot compute "Open now" anyway, and
 	 * substituting the site or device timezone would silently produce wrong
 	 * answers for listings in another region. Callers that want a fallback can
@@ -151,7 +151,8 @@ class Business_Hours {
 			}
 		}
 
-		return '';
+		// A listing without opening hours can still have a zone of its own.
+		return (string) get_post_meta( (int) $listing_id, '_listora_timezone', true );
 	}
 
 	/**

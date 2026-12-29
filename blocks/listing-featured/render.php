@@ -149,7 +149,7 @@ echo \WBListora\Block_CSS::render( $unique_id, $attributes ); // phpcs:ignore Wo
 $view_data = array(
 	'wrapper_attrs'             => $wrapper_attrs,
 	'title'                     => $title,
-	'archive_link'              => $archive_link,
+	'archive_link'              => ( $attributes['showSeeAll'] ?? true ) ? $archive_link : '',
 	'ids'                       => $ids,
 	'columns'                   => $columns,
 	'dot_count'                 => $dot_count,

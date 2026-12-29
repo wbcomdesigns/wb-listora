@@ -18,7 +18,7 @@ We built WB Listora to do all three.
 
 Free is the complete public directory. Eleven native Gutenberg blocks. A denormalized search index that scales to six-figure listing counts. Geo radius and "search this area" map bounds. Reviews with helpful votes. Business claims. A multi-step frontend submission wizard with auto-save. Hierarchical locations. Anti-spam in six layers. Fifty-five REST endpoints. Eight WP-CLI commands. You could launch a niche city guide tomorrow on Free alone and never need to upgrade.
 
-Pro adds the business model layer. Credit-based pricing plans with Hold-and-Commit activation so you never owe a refund. Lead capture with analytics. Verification badges. Multi-criteria photo reviews. A moderators team with their own capability scope. Side-by-side comparison. Saved searches with alerts. BuddyPress activity sync. Outgoing webhooks. An inbound payment receiver that bridges Stripe, PayPal, WooCommerce, WooSubscriptions, MemberPress, PMPro and WooMemberships. Plus the reverse Needs Marketplace where buyers post requests and businesses respond with quotes.
+Pro adds the business model layer. Credit-based pricing plans with Hold-and-Commit activation, so a failed activation never costs the vendor credits. Lead capture with analytics. Verification badges. Multi-criteria photo reviews. A moderators team with their own capability scope. Side-by-side comparison. Saved searches with alerts. BuddyPress activity sync. Outgoing webhooks. An inbound payment receiver that bridges Stripe, PayPal, WooCommerce, WooSubscriptions, MemberPress, PMPro and WooMemberships. Plus the reverse Needs Marketplace where buyers post requests and businesses respond with quotes.
 
 Built on native Gutenberg blocks and the Interactivity API. No page builder lock-in. No jQuery soup. No template hacks. Designed for site owners who want a product, not a project.
 
@@ -50,17 +50,17 @@ CTA: Read the architecture notes at https://wbcomdesigns.com/downloads/listora/ 
 
 ### LI-03 - Hold-and-Commit credits explained
 
-Most directory plugins charge vendors at submission. The listing then fails moderation. Now you owe a refund and a support email.
+A vendor pays for a listing. The listing then needs changes. Now the vendor loses paid days, or asks for a refund.
 
 WB Listora Pro avoids that with a Hold-and-Commit credit pattern, verified in `class-pricing-plans.php`.
 
-When a vendor selects a paid plan and submits a listing, the plugin checks the credit balance. If credits are sufficient, the cost is HELD on the listing, not deducted. If credits are short, the listing pauses with status "Awaiting Credits" and the vendor sees the exact shortfall plus a one-click link to the credit packs.
+When a vendor selects a paid plan and submits a listing, the plugin checks the credit balance. If credits are sufficient, the cost is HELD, the plan is activated, and the credits COMMIT. If credits are short, the listing pauses with status "Awaiting Credits" and the vendor sees the exact shortfall plus a one-click link to the credit packs.
 
-The vendor tops up. The hold remains.
+The vendor tops up. The listing is activated on its own.
 
-When the admin (or a moderator with the right cap) approves the listing, credits COMMIT. That is the only point at which the balance changes. The listing publishes with the right featured entitlement.
+If the activation fails, the hold releases automatically and the vendor's balance is untouched. The paid days and the Featured days start when the listing goes live.
 
-If the admin rejects the listing, the hold releases automatically. The vendor's balance is untouched. No refund flow, no chargeback, no support ticket.
+If the admin rejects the listing, the plan stays paid. The vendor corrects the listing and sends it again without paying twice. If you will never accept it, you can add the credits back on the member's profile.
 
 This is one of thirty-two Pro feature modules, but it is the one that determines whether a paid directory survives its first hundred vendors.
 

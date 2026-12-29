@@ -81,7 +81,7 @@ When a listing changes hands, through a claim or an author change, its leads mov
 ## Retention and privacy
 
 - Leads are kept for **12 months** by default. Change it with **Keep leads for** at the top of **Listora > Listings > Leads**: 3, 6, 12 or 24 months, or **Until deleted**. Saving a shorter period removes older leads straight away; the daily cleanup also removes them as they age out.
-- Leads are included in the WordPress personal data tools. **Tools > Export Personal Data** adds a "contact messages" group (listing, name, phone, message, date) for the sender's email address, and **Tools > Erase Personal Data** deletes every lead sent from that email address or by that member.
+- Leads are included in the WordPress personal data tools. **Tools > Export Personal Data** adds a "contact messages" group (listing, name, phone, message, date) for the sender's email address, and **Tools > Erase Personal Data** removes the name, email and phone from every lead sent from that email address or by that member. The message stays with the listing owner, shown as from "Deleted account", the same as when the member deletes their account.
 - Deleting a listing deletes its leads.
 - A lead stores the sender's name, email, phone, message and send time, plus the member ID when the sender was logged in.
 

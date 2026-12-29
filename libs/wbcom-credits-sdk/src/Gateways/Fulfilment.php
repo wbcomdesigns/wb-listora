@@ -50,10 +50,17 @@ final class Fulfilment {
 		// amount by definition (single-boundary rule, 1.5.1).
 		// Credit and log together: joins the caller's transaction (the
 		// gateway's claim), or is its own for a free order.
+		// An amount-mode order (1.15.0) carries its exact minor units: the
+		// ledger gets what was bought, to the cent.
+		$exact = Credits::is_money( $slug ) ? (int) ( $order['ledger_units'] ?? 0 ) : 0;
 		\Wbcom\Credits\Ledger::begin();
-		$ledger_id = Credits::is_money( $slug )
-			? Credits::topup_money( $slug, $user_id, $credits, '', $note, $expires, 'purchase', $note )
-			: Credits::topup( $slug, $user_id, $credits, $note, $expires, 'purchase', $note );
+		if ( $exact > 0 ) {
+			$ledger_id = Credits::topup( $slug, $user_id, $exact, $note, $expires, 'purchase', $note );
+		} else {
+			$ledger_id = Credits::is_money( $slug )
+				? Credits::topup_money( $slug, $user_id, $credits, '', $note, $expires, 'purchase', $note )
+				: Credits::topup( $slug, $user_id, $credits, $note, $expires, 'purchase', $note );
+		}
 		if ( false === $ledger_id ) {
 			\Wbcom\Credits\Ledger::rollback();
 			return null;

@@ -10,7 +10,7 @@ covers: [claim-modal, claims-rest, login-gate, claim-anon-cta, modal-getter-patt
 prerequisites:
   - "Site reachable at $SITE_URL; dev auto-login mu-plugin installed"
   - "Features > Claims ON (`wb_listora_features.claims`, default on)"
-  - "One published, UNCLAIMED {listing} (no `_listora_is_claimed`) owned by {owner}. CLAIMANT = {other}; THIRD = a third member; {editor}; {admin}"
+  - "One published, UNCLAIMED {listing} (no `_listora_is_claimed`) put up by directory staff ({admin} as post_author: a listing a member listed themselves has an owner and offers no Claim). CLAIMANT = {other}; THIRD = a third member; {editor}; {admin}"
   - "Debug logging on (`wp-content/debug.log`); a tiny PNG/JPEG/PDF under 5 MB for the proof file"
 estimated_runtime_minutes: 9
 last_verified: 2026-10-12
@@ -83,12 +83,17 @@ Claiming is how an owner takes over a listing and almost every first visit is lo
 ### 9. POSITIVE CONTROL: approval flips the flag
 - **Action**: {admin} `PUT /claims/CLAIM_ID {"status":"approved"}` (full screen contract: `claims-verification/approve-claim.md`).
 - **Expect**: `200 {"id":N,"status":"approved","message":"Claim approved. Listing ownership transferred."}`; `_listora_is_claimed=1`; `post_author` = CLAIMANT; a third member no longer sees "Claim" and `POST /claims` returns `409 listora_already_claimed`.
-- **Read-back**: restore `post_author` to {owner}, delete `_listora_is_claimed`, `_listora_pre_claim_author` and the claim row before re-running.
+- **Read-back**: restore `post_author` to {admin}, delete `_listora_is_claimed`, `_listora_pre_claim_author` and the claim row before re-running.
 
 ### 10. A claimed listing offers nothing to anyone
 - **Action**: `wp post meta update LISTING_ID _listora_is_claimed 1`; reload as {guest}, {other}, {owner}.
 - **Expect**: no Claim button and no claim modal in any of the three; sidebar badge "Claimed & Verified Business". Then delete the meta.
 - **Read-back**: probe `claim:false, claimModal:false`. Control: step 1 (CTA on) on the same listing/session.
+
+### 10b. A listing a member listed themselves offers no Claim
+- **Action**: set `post_author` of LISTING_ID to a subscriber or author (not staff); reload as {guest} and {other}; `POST /claims` as {other}; `GET /listings/LISTING_ID/detail`.
+- **Expect**: no Claim button or modal; `409 listora_has_owner`; detail `has_owner: true` (the app hides its claim row on it). Restore `post_author` to {admin}.
+- **Read-back**: `wb_listora_listing_has_owner( LISTING_ID )` is true, false again after the restore. **fails_on**: e31c5d81 (before the has-owner rule).
 
 ### 11. Layout
 - **Action**: steps 1, 3, 5 at 390x844 and in dark mode.

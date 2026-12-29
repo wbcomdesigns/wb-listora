@@ -72,7 +72,7 @@ class Admin_Hubs {
 			'moderation'   => array( __( 'Moderation', 'wb-listora' ), array( 'listora-reviews', 'listora-claims', 'listora-needs', 'listora-moderators' ) ),
 			'monetization' => array( __( 'Monetization', 'wb-listora' ), array( 'edit.php?post_type=listora_plan', 'listora-coupons', 'listora-transactions' ) ),
 			'analytics'    => array( __( 'Analytics', 'wb-listora' ), array( 'listora-analytics' ) ),
-			'tools'        => array( __( 'Tools', 'wb-listora' ), array( 'listora-audit-log', 'listora-email-log', 'listora-webhooks' ) ),
+			'tools'        => array( __( 'Tools', 'wb-listora' ), array( 'listora-audit-log', 'listora-email-log', 'listora-account-deletions', 'listora-webhooks' ) ),
 			'settings'     => array( __( 'Settings', 'wb-listora' ), array( 'listora-settings' ) ),
 		);
 	}

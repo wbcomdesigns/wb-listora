@@ -37,8 +37,11 @@ defined( 'ABSPATH' ) || exit;
 		<button type="submit" class="listora-btn listora-btn--primary listora-submission__submit-btn is-hidden" hidden>
 			<?php echo \WBListora\Core\Lucide_Icons::render( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Lucide_Icons::render emits a controlled SVG literal. ?>
 			<?php
-			// A saved draft is still being submitted, not updated.
-			if ( $is_edit_mode && 'draft' !== get_post_status( (int) ( $edit_listing_id ?? 0 ) ) ) {
+			$listora_edit_status = $is_edit_mode ? get_post_status( (int) ( $edit_listing_id ?? 0 ) ) : 'draft';
+			// A saved draft is still being submitted, and a rejected listing goes back to review.
+			if ( 'listora_rejected' === $listora_edit_status && ! current_user_can( 'edit_others_listora_listings' ) ) {
+				esc_html_e( 'Submit for Review', 'wb-listora' );
+			} elseif ( 'draft' !== $listora_edit_status ) {
 				esc_html_e( 'Update Listing', 'wb-listora' );
 			} else {
 				esc_html_e( 'Submit Listing', 'wb-listora' );

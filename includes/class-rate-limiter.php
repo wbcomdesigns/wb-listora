@@ -117,6 +117,12 @@ class Rate_Limiter {
 			'ip_max'      => 20,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),
+		'member_report'       => array(
+			'user_max'    => 20,
+			'user_window' => HOUR_IN_SECONDS,
+			'ip_max'      => 20,
+			'ip_window'   => HOUR_IN_SECONDS,
+		),
 		'listing_report'      => array(
 			'user_max'    => 50,
 			'user_window' => HOUR_IN_SECONDS,
@@ -135,8 +141,16 @@ class Rate_Limiter {
 			'ip_max'      => 20,
 			'ip_window'   => HOUR_IN_SECONDS,
 		),
+		// "Delete my account": password tries, counted before the password is checked.
 		'account_delete'      => array(
 			'user_max'    => 5,
+			'user_window' => HOUR_IN_SECONDS,
+			'ip_max'      => 10,
+			'ip_window'   => HOUR_IN_SECONDS,
+		),
+		// "Delete my account" confirmation emails ("I don't know my password").
+		'account_delete_link' => array(
+			'user_max'    => 3,
 			'user_window' => HOUR_IN_SECONDS,
 			'ip_max'      => 10,
 			'ip_window'   => HOUR_IN_SECONDS,
@@ -462,6 +476,20 @@ class Rate_Limiter {
 	}
 
 	/**
+	 * A wait in words, such as "42 minutes". Rounded up, so waiting that long is always enough.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $wait Seconds until the window resets.
+	 * @return string
+	 */
+	public static function wait_label( int $wait ): string {
+		$unit = $wait > HOUR_IN_SECONDS ? HOUR_IN_SECONDS : ( $wait > MINUTE_IN_SECONDS ? MINUTE_IN_SECONDS : 1 );
+		$now  = time();
+		return human_time_diff( $now, $now + (int) ceil( $wait / $unit ) * $unit );
+	}
+
+	/**
 	 * Build the standard WP_Error returned when a limit is hit.
 	 *
 	 * @param string $action Action key.
@@ -471,12 +499,14 @@ class Rate_Limiter {
 	 */
 	private static function error( $action, $scope, $wait ) {
 		$message = ( 'user' === $scope )
-			? __( 'Too many requests. Please wait a moment before trying again.', 'wb-listora' )
-			: __( 'Too many requests from this network. Please try again later.', 'wb-listora' );
+			/* translators: %s: a length of time, such as "42 minutes". */
+			? __( 'Too many requests. You can try again in %s.', 'wb-listora' )
+			/* translators: %s: a length of time, such as "42 minutes". */
+			: __( 'Too many requests from this network. You can try again in %s.', 'wb-listora' );
 
 		return new \WP_Error(
 			'listora_rate_limit',
-			$message,
+			sprintf( $message, self::wait_label( $wait ) ),
 			array(
 				'status'      => 429,
 				'action'      => $action,

@@ -12,9 +12,9 @@ A directory does not monetize evenly. A basic free listing is fine for indexing,
 
 Each plan is a **`listora_plan`** post, so you manage plans in the WordPress admin like any other content. A plan carries:
 
-- **Title and description** - what members see when they choose.
+- **Title** - what members see when they choose. An optional **Description** is sent to apps and sites that read your plans; plan cards do not show it.
 - **Plan Cost (credits)** - the credits taken when the plan is activated for a listing.
-- **Listing duration** - how many days the listing stays live before it expires.
+- **Listing duration** - how many days the listing stays live before it expires. The days start when the listing goes live, not when it is paid.
 - **Listing types and categories** - which parts of the directory the plan is offered for.
 - **Featured placement** - whether the listing is marked Featured while it is on the plan.
 - **Limits** - how many photos, how long a description and which fields a listing on the plan shows.
@@ -24,13 +24,15 @@ Each plan is a **`listora_plan`** post, so you manage plans in the WordPress adm
 
 1. A member submits a listing and picks a plan.
 2. Listora checks the author's credit balance and the charge is taken in one step. Two listings activated at the same moment cannot take the balance below zero.
-3. If the balance covers a paid plan, the listing goes live at once, even if you moderate new listings: paying is the trust signal. A free plan goes live or to review, following your moderation setting. To review paid listings too, return `false` from the `wb_listora_pro_plan_auto_publish` filter.
-4. If the balance is short, the listing is saved as **Awaiting Credits**. The member sees a **Buy Credits** link. When they top up, the listing is activated on its own and goes live as above.
+3. If the balance covers a paid plan, the listing goes live at once, even if you moderate new listings: paying is the trust signal. A listing you rejected before always waits for your approval, paid or not. A free plan goes live or to review, following your moderation setting. To review paid listings too, tick **Review paid listings too** under **Settings > Submissions > Moderation**.
+4. If the balance is short, the listing is saved as **Awaiting Credits**. The member sees a **Buy Credits** link. When they top up, the listing is activated on its own and goes live, or waits for your approval, as above.
 
 A few rules apply to every charge:
 
 - **A draft is never charged.** Saving a draft takes no credits. The plan is charged once, when the listing is submitted.
 - **A listing that has already paid for its plan is not charged again.**
+- **A rejected listing keeps its paid plan.** The credits are not given back on their own. The member corrects the listing and sends it again without paying, and the rejection email, the dashboard and the edit form say so. The paid days, and the Featured days of the plan, start when you approve the listing.
+- **You will never accept the listing?** Give the credits back by hand: open the member under **Users**, enter the amount under **Add credits**, and save.
 - **Featured upgrade and plans:** a listing type that sells plans does not offer the standalone Featured upgrade. The `wb_listora_pro_keep_featured_upgrade_with_plans` filter keeps both.
 - **The listing's author pays.** If an administrator verifies or submits a listing for a member, the plan is charged to that member, not to the administrator.
 - **A coupon applied on the plan step is taken off the price charged.** See [Coupons](coupons.md).
@@ -58,8 +60,6 @@ Administrators and moderators are not held to this. If you want authors to publi
 1. Go to **Listora → Monetization → Pricing Plans** and click **Add New**.
 2. Add a title and a description.
 3. In **Plan Settings**, fill in:
-   - **Listing types** - the types the plan is offered for. Select none for every type. Hold Ctrl (Cmd on Mac) to pick more than one, and use **Clear selection** to start again.
-   - **Categories** - limit the plan to listings in certain categories. A plan set to a parent category also covers its child categories. Select none for every category.
    - **Plan Cost (credits)** - `0` makes it a free plan.
    - **Display Price** - an optional label such as "$29/month". It is for display only. The member pays in credits.
    - **Listing duration** - days the listing stays live. Leave it at `0` to use your standard listing expiration from **Settings → General → Default expiration**. Listings never expire when that is `0` too. Set a number of days for plans that should run for a fixed period.
@@ -68,8 +68,10 @@ Administrators and moderators are not held to this. If you want authors to publi
    - **Max Renewals** - the most times a listing on this plan can be renewed. `0` is unlimited.
    - **Listings per purchase** - sells a bundle, for example one charge for five listings. Leave it at `1` for one charge per listing.
    - **Sort Order** - lower numbers appear first on the plan step.
-   - **Recommended plan** - highlights the plan card as the recommended one. It is only a visual badge: it does not make listings Featured.
+   - **Recommended plan** - shows a "Recommended" label on the plan card, or your own **Badge Text**. It does not make listings Featured.
    - **Badge Text** - a short label on the plan card, such as "Most Popular" or "Best Value".
+   - **Listing types** - the types the plan is offered for. Select none for every type. Hold Ctrl (Cmd on Mac) to pick more than one, and use **Clear selection** to start again.
+   - **Categories** - limit the plan to listings in certain categories. A plan set to a parent category also covers its child categories. Select none for every category.
    - **Listing placement** - **Mark listings bought on this plan as Featured** marks listings on this plan as Featured. This is enforced when the plan is activated.
    - **What's included** - one point per line. Each line shows on the plan card with the duration and the Featured placement that Listora adds itself. Listora does not enforce these points, so list only what you really provide.
    - **What this plan includes** - the limits Listora enforces. See [Plan limits](#plan-limits).

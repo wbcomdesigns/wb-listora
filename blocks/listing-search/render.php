@@ -59,6 +59,7 @@ $search_url_type       = $search_url_args['type'];
 $listora_only_type     = $search_url_type || $active_type_slug ? '' : wb_listora_only_listing_type();
 $listora_selected_type = $search_url_type ?: $active_type_slug ?: $listora_only_type;
 $type_filters_by_type  = array();
+$listora_category_ids  = wb_listora_search_category_ids( $search_url_args['category'] );
 $listora_filter_types  = $types;
 // A type named by the URL or the block has no tab when it has no listings yet; its filters still show.
 if ( $listora_selected_type && ! isset( $listora_filter_types[ $listora_selected_type ] ) && $registry->get( $listora_selected_type ) ) {
@@ -66,7 +67,7 @@ if ( $listora_selected_type && ! isset( $listora_filter_types[ $listora_selected
 }
 foreach ( $listora_filter_types as $listora_type_slug => $listora_type_obj ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filtering; the helper sanitises every value.
-	$url_field_values = $listora_type_slug === $listora_selected_type ? wb_listora_field_filters( $listora_type_slug, wp_unslash( $_GET ) ) : array();
+	$url_field_values = $listora_type_slug === $listora_selected_type ? wb_listora_field_filters( $listora_type_slug, wp_unslash( $_GET ), $search_url_args['category'] ) : array();
 	$listora_filters  = array();
 	foreach ( $listora_type_obj->get_filterable_fields() as $field ) {
 		$ftype = $field->get_type();
@@ -74,14 +75,18 @@ foreach ( $listora_filter_types as $listora_type_slug => $listora_type_obj ) {
 		if ( in_array( $ftype, array( 'map_location', 'gallery', 'wysiwyg', 'social_links', 'file', 'video' ), true ) ) {
 			continue;
 		}
+		$listora_condition = $field->get_condition();
 		$listora_filters[] = array(
 			// The param, not the raw key: the panel, URL and REST search all use this name.
-			'key'     => wb_listora_field_filter_param( $field->get_key() ),
-			'label'   => $field->get_label(),
-			'type'    => $ftype,
-			'options' => $field->get( 'options' ) ?: array(),
+			'key'                => wb_listora_field_filter_param( $field->get_key() ),
+			'label'              => $field->get_label(),
+			'type'               => $ftype,
+			'options'            => $field->get( 'options' ) ?: array(),
 			// String, list of strings, or {min, max} for a range, as wb_listora_field_filters() reads it.
-			'value'   => $url_field_values[ $field->get_key() ] ?? '',
+			'value'              => $url_field_values[ $field->get_key() ] ?? '',
+			// Shown for some categories only: the rule, and whether the category in the URL fits it.
+			'category_condition' => \WBListora\Core\Field::CATEGORY_SOURCE === ( $listora_condition['field'] ?? '' ) ? $listora_condition : null,
+			'hidden'             => ! $field->applies_to_category( $listora_category_ids ),
 		);
 	}
 	if ( $listora_filters ) {

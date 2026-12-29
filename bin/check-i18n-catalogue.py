@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
-"""Translation gate: the .pot covers every string in the code, every .po matches the .pot,
-and every locale is at least MIN_PERCENT translated. Run from local CI and before a release.
+"""Translation gate: the .pot covers every string in the code. Run from local CI and before a release.
 
-  python3 bin/check-i18n-catalogue.py            # check
-  python3 bin/check-i18n-catalogue.py --min=95   # change the floor
+The locales are a report only: a release ships the template, and texts new to a locale show in English
+until its translator adds them.
 """
 import glob, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = os.path.basename(ROOT)
-MIN = 95
-for a in sys.argv[1:]:
-    if a.startswith('--min='):
-        MIN = int(a[6:])
 EXCLUDE = 'node_modules,vendor,libs,tests,build,dist,demo'
 
 
@@ -63,16 +58,13 @@ with tempfile.TemporaryDirectory() as tmp:
 
 for po in sorted(glob.glob(os.path.join(ROOT, 'languages', SLUG + '-*.po'))):
     name = os.path.basename(po)
-    if keys(po) != pot:
-        fails.append(name + ': msgids differ from the .pot')
+    missing = len(pot - keys(po))
     st = subprocess.run(['msgfmt', '--statistics', '-o', '/dev/null', po], capture_output=True, text=True).stderr
     nums = [int(n) for n in re.findall(r'(\d+) (?:translated|fuzzy|untranslated)', st)]
     tr = int((re.search(r'(\d+) translated', st) or [0, 0])[1])
     total = sum(nums)
     pct = 100.0 * tr / total if total else 0
-    print('  %-34s %5.1f%%  (%d/%d)' % (name, pct, tr, total))
-    if pct < MIN:
-        fails.append('%s is %.1f%% translated, floor is %d%%' % (name, pct, MIN))
+    print('  %-34s %5.1f%%  (%d/%d), %d new text(s) not in it yet' % (name, pct, tr, total, missing))
 
 def bag_keys():
     """Top-level keys of every PHP array localized as `listoraI18n`, or None when the plugin has none."""
@@ -128,4 +120,4 @@ if fails:
     for f in fails:
         print(' -', f)
     sys.exit(1)
-print('i18n catalogue gate: ok (floor %d%%)' % MIN)
+print('i18n catalogue gate: ok')

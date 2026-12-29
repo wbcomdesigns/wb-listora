@@ -60,7 +60,7 @@ $listora_review_required   = $listora_review_min_length > 0;
 
 		<div class="listora-submission__field">
 			<label for="<?php echo esc_attr( $form_id ); ?>-title" class="listora-submission__label"><?php esc_html_e( 'Review Title', 'wb-listora' ); ?> <span class="required">*</span></label>
-			<input type="text" id="<?php echo esc_attr( $form_id ); ?>-title" name="title" class="listora-input" required
+			<input type="text" id="<?php echo esc_attr( $form_id ); ?>-title" name="title" class="listora-input" maxlength="<?php echo esc_attr( (string) wb_listora_text_limits()['review_title'] ); ?>" required
 				placeholder="<?php esc_attr_e( 'Summarize your experience', 'wb-listora' ); ?>"
 				data-wp-on--blur="actions.validateFieldOnBlur" />
 		</div>
@@ -72,7 +72,7 @@ $listora_review_required   = $listora_review_min_length > 0;
 				<span class="required">*</span>
 				<?php endif; ?>
 			</label>
-			<textarea id="<?php echo esc_attr( $form_id ); ?>-content" name="content" class="listora-input listora-submission__textarea" rows="5"
+			<textarea id="<?php echo esc_attr( $form_id ); ?>-content" name="content" class="listora-input listora-submission__textarea" rows="5" maxlength="<?php echo esc_attr( (string) wb_listora_review_max_length() ); ?>"
 				<?php if ( $listora_review_required ) : ?>
 				required minlength="<?php echo esc_attr( $listora_review_min_length ); ?>"
 				<?php endif; ?>

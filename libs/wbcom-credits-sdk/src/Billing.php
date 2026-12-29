@@ -31,6 +31,13 @@ defined( 'ABSPATH' ) || exit;
 final class Billing {
 
 	/**
+	 * Postal address keys: asked for in 'full' mode, accepted in either.
+	 *
+	 * @var string[]
+	 */
+	private const ADDRESS_KEYS = array( 'billing_address_1', 'billing_address_2', 'billing_city', 'billing_state', 'billing_postcode' );
+
+	/**
 	 * Field definitions for a slug, keyed by user meta key.
 	 *
 	 * @deprecated 1.10.0 The `label` key goes in 2.0.0; use schema() and label
@@ -123,16 +130,21 @@ final class Billing {
 
 	/**
 	 * Save the submitted fields to the user, sanitised per type. Only the
-	 * slug's fields are written; a country must be a known ISO code.
+	 * slug's fields and the postal address are written; a country must be a
+	 * known ISO code.
 	 *
 	 * @since 1.9.0
+	 * @since 1.15.0 Address fields are saved in 'basic' mode too, when sent.
 	 * @param int                  $user_id User ID.
 	 * @param array<string, mixed> $input   Field key => raw value.
 	 * @param string               $slug    Plugin slug.
 	 * @return void
 	 */
 	public static function save( int $user_id, array $input, string $slug ): void {
-		foreach ( self::fields( $slug ) as $key => $field ) {
+		// A 'basic' slug does not ask for the address, but keeps one the
+		// buyer gave, so the order snapshot (and its receipt) carries it.
+		$fields = self::fields( $slug ) + array_fill_keys( self::ADDRESS_KEYS, array( 'type' => 'text' ) );
+		foreach ( $fields as $key => $field ) {
 			if ( ! array_key_exists( $key, $input ) ) {
 				continue;
 			}
@@ -149,6 +161,27 @@ final class Billing {
 			}
 			update_user_meta( $user_id, $key, $value );
 		}
+	}
+
+	/**
+	 * What an order keeps of the buyer's billing: get() plus the saved postal
+	 * address, which a 'basic' slug does not ask for but the buyer may have
+	 * given. The gateway pre-fills its page from it and the receipt shows it.
+	 *
+	 * @since 1.15.0
+	 * @param int    $user_id User ID.
+	 * @param string $slug    Plugin slug.
+	 * @return array<string, string>
+	 */
+	public static function snapshot( int $user_id, string $slug ): array {
+		$out = self::get( $user_id, $slug );
+		foreach ( self::ADDRESS_KEYS as $key ) {
+			$value = (string) get_user_meta( $user_id, $key, true );
+			if ( '' !== $value || isset( $out[ $key ] ) ) {
+				$out[ $key ] = $value;
+			}
+		}
+		return $out;
 	}
 
 	/**

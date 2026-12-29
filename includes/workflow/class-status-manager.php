@@ -50,7 +50,8 @@ class Status_Manager {
 			),
 			'listora_expired'      => array(
 				'label'       => _x( 'Expired', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft', 'listora_payment' ),
+				// Deactivated: a deactivated or paused account takes its expired listings (still reachable by URL) offline too.
+				'transitions' => array( 'publish', 'draft', 'listora_payment', 'listora_deactivated' ),
 				'register'    => array(
 					'public'                    => true,
 					'publicly_queryable'        => true,
@@ -63,7 +64,7 @@ class Status_Manager {
 			),
 			'listora_deactivated'  => array(
 				'label'       => _x( 'Deactivated', 'post status', 'wb-listora' ),
-				'transitions' => array( 'publish', 'draft', 'listora_expired' ),
+				'transitions' => array( 'publish', 'draft', 'listora_expired', 'pending' ),
 				'register'    => array(
 					'public'                    => false,
 					// The owner and editors can open it (to see why and fix it); visitors get a 404.
@@ -124,7 +125,8 @@ class Status_Manager {
 			'draft'   => array( 'pending', 'publish', 'listora_payment', 'pending_verification' ),
 			// Awaiting credits: a submission whose plan the member cannot afford
 			// (from pending), and a paid listing whose payment was refunded (from publish).
-			'pending' => array( 'publish', 'listora_rejected', 'draft', 'listora_payment' ),
+			// Deactivated: an account paused for deletion takes its listings waiting for approval out of the queue.
+			'pending' => array( 'publish', 'listora_rejected', 'draft', 'listora_payment', 'listora_deactivated' ),
 			'publish' => array( 'listora_expired', 'listora_deactivated', 'draft', 'pending', 'listora_payment' ),
 		);
 		foreach ( self::custom_statuses() as $slug => $cfg ) {
@@ -265,8 +267,13 @@ class Status_Manager {
 			return $data;
 		}
 
-		// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
 		if ( 'listora_deactivated' === $old && 'publish' === $new && ! current_user_can( 'edit_others_listora_listings' ) ) {
+			// It was waiting for review when it went offline: only a moderator publishes it.
+			if ( 'pending' === \WBListora\Privacy\Account_Manager::prior_status( $post_id ) ) {
+				$data['post_status'] = 'pending';
+				return $data;
+			}
+			// Its period ran out while it was off: it comes back expired, so its owner renews it like any other.
 			$expiry = self::expiry_timestamp( $post_id );
 			if ( $expiry > 0 && $expiry <= time() ) {
 				$data['post_status'] = 'listora_expired';
@@ -422,10 +429,69 @@ class Status_Manager {
 		if ( ! $post_id || 'listora_listing' !== get_post_type( $post_id ) ) {
 			return;
 		}
-		if ( get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
+		// A listing waiting for review gets its days when it is published.
+		if ( 'publish' !== get_post_status( $post_id ) || get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
 			return;
 		}
 		self::set_expiration( $post_id );
+	}
+
+	/**
+	 * Start the period of a plan bought for a listing that is not live when it goes live, not today.
+	 *
+	 * An end date left from an earlier period would otherwise be kept on publish.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function start_period_on_publish( int $post_id ): void {
+		if ( 'publish' === get_post_status( $post_id ) ) {
+			return;
+		}
+		delete_post_meta( $post_id, '_listora_expiration_date' );
+		self::clear_expiry_reminders( $post_id );
+	}
+
+	/**
+	 * Start the days of a plan just paid for a listing that is already live. A later end date stays, and so
+	 * does a listing that never expires or ends with its own event or deadline.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return void
+	 */
+	public static function start_period_when_live( int $post_id ): void {
+		$before = (string) get_post_meta( $post_id, '_listora_expiration_date', true );
+		if ( '' === $before || 'publish' !== get_post_status( $post_id ) || ! self::renewable( $post_id ) ) {
+			return;
+		}
+		self::set_expiration( $post_id );
+		if ( strtotime( $before . ' UTC' ) > strtotime( get_post_meta( $post_id, '_listora_expiration_date', true ) . ' UTC' ) ) {
+			update_post_meta( $post_id, '_listora_expiration_date', $before );
+		}
+	}
+
+	/**
+	 * What else to tell the owner of a rejected listing, or ''.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return string
+	 */
+	public static function rejection_note( int $post_id ): string {
+		/**
+		 * Filter the sentence under a rejection, in the email, the dashboard and the edit form.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param string $note    Plain text; '' shows nothing.
+		 * @param int    $post_id Listing ID.
+		 */
+		return 'listora_rejected' === get_post_status( $post_id ) ? (string) apply_filters( 'wb_listora_rejection_note', '', $post_id ) : '';
 	}
 
 	/**
@@ -448,7 +514,7 @@ class Status_Manager {
 		if ( 'publish' !== get_post_status( $post_id ) && ! get_post_meta( $post_id, '_listora_expiration_date', true ) ) {
 			return;
 		}
-		// A plan's period runs from the day it was bought: editing a date must not start it again.
+		// A plan's period runs from the day the listing went live: editing a date must not start it again.
 		$plan_id = (int) get_post_meta( $post_id, '_listora_plan_id', true );
 		if ( $plan_id > 0 && ( (int) get_post_meta( $plan_id, '_listora_plan_duration_days', true ) > 0 || (int) get_post_meta( $post_id, '_listora_plan_trial_days', true ) > 0 ) ) {
 			return;
@@ -493,6 +559,14 @@ class Status_Manager {
 	public function on_transition( $new_status, $old_status, $post ) {
 		if ( 'listora_listing' !== $post->post_type || $new_status === $old_status ) {
 			return;
+		}
+
+		// The reason belongs to one rejection: a later one without a reason must not repeat it.
+		// The emptied entry stays until the listing is live: it says a person refused it (was_refused()).
+		if ( 'publish' === $new_status ) {
+			delete_post_meta( $post->ID, '_listora_rejection_reason' );
+		} elseif ( 'listora_rejected' === $old_status ) {
+			update_post_meta( $post->ID, '_listora_rejection_reason', '' );
 		}
 
 		// A save that bypassed the guards below (or one they let through) still
@@ -713,7 +787,7 @@ class Status_Manager {
 		}
 		$days = max( 0, (int) round( ( self::local_datetime_to_timestamp( substr( $end_date, 0, 10 ) ) - self::local_datetime_to_timestamp( $start ) ) / DAY_IN_SECONDS ) );
 		$last = self::local_datetime_to_timestamp( $until . ' +' . $days . ' days' );
-		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until;
+		return $last ? wp_date( 'Y-m-d', $last ) . substr( $end_date, 10 ) : $until; // time-ok: a site-local date to calculate with, not to show.
 	}
 
 	/**
@@ -811,6 +885,28 @@ class Status_Manager {
 			true
 		);
 		return is_wp_error( $res ) ? $res : true;
+	}
+
+	/**
+	 * Why a rejected listing was rejected, for its owner and moderators only: callers check who asks.
+	 *
+	 * @param \WP_Post $post Listing.
+	 * @return string '' when it is not rejected or no reason was given.
+	 */
+	public static function rejection_reason( \WP_Post $post ): string {
+		return 'listora_rejected' === $post->post_status ? (string) get_post_meta( $post->ID, '_listora_rejection_reason', true ) : '';
+	}
+
+	/**
+	 * Did a person refuse this listing since it was last live? Then only a person may let it go live.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $post_id Listing ID.
+	 * @return bool
+	 */
+	public static function was_refused( int $post_id ): bool {
+		return 'listora_rejected' === get_post_status( $post_id ) || metadata_exists( 'post', $post_id, '_listora_rejection_reason' );
 	}
 
 	/**

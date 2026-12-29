@@ -224,6 +224,7 @@ fi
 # shipped past stages 1.x-2.5 because none of them follow a link.
 if [ -f bin/dead-end-crawl.mjs ] && [ "$MODE" != "quick" ]; then
   run_stage "2.6" "Dead-end crawl checks (self-test)" node --test bin/dead-end-crawl.test.mjs
+  run_stage "2.6" "JS tests" node --test tests/js/*.test.mjs
   if curl -fsS "$SITE_URL" > /dev/null 2>&1; then
     run_stage "2.6" "Dead-end crawl ($SITE_URL)" node bin/dead-end-crawl.mjs --site "$SITE_URL"
   else
@@ -250,7 +251,7 @@ fi
 # Translation gate: the .pot covers every string in the code, every .po matches it,
 # every locale is at least 95% translated, and no placeholder or tag is corrupted.
 if [ -f bin/check-i18n-catalogue.py ] && [ "$MODE" != "quick" ] && command -v wp >/dev/null 2>&1; then
-  run_stage "2.8" "Translations: .pot complete, locales at 95%+" python3 bin/check-i18n-catalogue.py
+  run_stage "2.8" "Translations: .pot complete" python3 bin/check-i18n-catalogue.py
 fi
 
 # ─── 3.x — Manifest freshness ────────────────────────────────────────────────

@@ -52,7 +52,8 @@ $layout_mode = (string) apply_filters( 'wb_listora_submission_layout_mode', $lay
 // Submitting a listing always requires an account; the former `requireLogin`
 // block attribute is a no-op kept only for saved-block back-compat (its editor
 // control was removed). The login gate below is unconditional.
-$show_terms = $attributes['showTerms'] ?? true;
+// No box while the site has no terms to read (Settings > Advanced, Terms of service).
+$show_terms = ( $attributes['showTerms'] ?? true ) && '' !== wb_listora_get_terms_url();
 $redirect   = $attributes['redirectAfterSubmit'] ?? 'dashboard';
 
 // ─── Edit mode: detect ?edit=ID or dashboard's ?action=edit&id=N and verify ownership ───
@@ -209,6 +210,31 @@ if ( ! $is_guest && ! current_user_can( 'submit_listora_listing' ) ) {
 		</div>
 	</div>
 	<?php
+	return;
+}
+
+// No listings left: say it before the member fills in the form. The server refuses it as well.
+$limit_error = $is_edit_mode ? null : \WBListora\Core\Listing_Limits::limit_error( get_current_user_id() );
+if ( $limit_error ) {
+	$limit_data = (array) $limit_error->get_error_data();
+	$limit_buy  = (string) ( $limit_data['purchase_url'] ?? '' );
+	$limit_dash = array(
+		'label' => __( 'Go to My Listings', 'wb-listora' ),
+		'url'   => wb_listora_get_dashboard_url( 'listings' ),
+	);
+	wb_listora_render_empty_state(
+		array(
+			'icon'          => 'info',
+			'title'         => __( 'You cannot add another listing now', 'wb-listora' ),
+			'description'   => '' !== $limit_buy ? $limit_error->get_error_message() : \WBListora\Core\Listing_Limits::reached_text(),
+			'class'         => 'listora-block listora-submission__limit',
+			'cta'           => '' !== $limit_buy ? array(
+				'label' => __( 'Buy Credits', 'wb-listora' ),
+				'url'   => $limit_buy,
+			) : $limit_dash,
+			'secondary_cta' => '' !== $limit_buy ? $limit_dash : null,
+		)
+	);
 	return;
 }
 
@@ -477,10 +503,11 @@ if (
 	// as credits rather than the ledger's minor units.
 	$credit_balance = wb_listora_credit_balance( get_current_user_id() );
 	// What submitting this form charges, by the save routes' rule: a new listing pays the member's
-	// cost, a saved draft pays when submitted, and editing a listing already submitted is free.
+	// cost, a saved draft or a rejected listing (its credits were given back) pays when submitted,
+	// and any other edit is free.
 	if ( ! $is_edit_mode ) {
 		$credit_default_cost = wb_listora_member_listing_cost( get_current_user_id(), 1 );
-	} elseif ( 'draft' === get_post_status( $edit_listing_id ) ) {
+	} elseif ( in_array( get_post_status( $edit_listing_id ), array( 'draft', 'listora_rejected' ), true ) ) {
 		$credit_default_cost = wb_listora_listing_submission_cost( $edit_listing_id );
 	}
 	$credit_purchase_url = function_exists( 'wb_listora_get_credits_purchase_url' )

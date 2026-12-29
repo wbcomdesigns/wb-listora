@@ -47,6 +47,17 @@ class ReadyToShowFieldsTest extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_a_nightly_price_says_so_where_it_has_no_label(): void {
+		$this->save_type( array( array( 'key' => 'price_per_night', 'label' => 'Price Per Night', 'type' => 'price', 'show_in_card' => true ) ) );
+		$hotel = Listing_Type_Registry::instance()->get( self::TYPE );
+		$this->assertSame( '$750 per night', wb_listora_card_price( $hotel, array( 'price_per_night' => array( 'amount' => 750 ) ) ) );
+		$this->assertSame( 'Free', wb_listora_card_price( $hotel, array( 'price_per_night' => array( 'amount' => 0 ) ) ) );
+		$rows = array_column( wb_listora_card_fields( $hotel, array( 'price_per_night' => array( 'amount' => 750 ) ) ), 'display_value', 'key' );
+		$this->assertSame( '$750 per night', $rows['price_per_night'] );
+		$row = wb_listora_detail_field( $hotel->get_field( 'price_per_night' ), array( 'price_per_night' => array( 'amount' => 750 ) ), $hotel );
+		$this->assertSame( '$750', $row['value'], 'The label beside it already says per night.' );
+	}
+
 	private function save_type( array $fields ): void {
 		$registry = Listing_Type_Registry::instance();
 		$registry->save_type(

@@ -107,6 +107,28 @@ class SubmissionPaymentOrderTest extends WP_UnitTestCase {
 		$this->assertSame( 'draft', get_post_status( (int) ( $response->get_data()['data']['listing_id'] ?? 0 ) ) );
 	}
 
+	public function test_a_cancelled_account_deletion_keeps_the_listing_cost_reserved() {
+		add_filter( 'pre_wp_mail', '__return_true' );
+		\Wbcom\Credits\Credits::topup_money( 'wb-listora', $this->member, 20 );
+		$this->submit();
+		$id = (int) get_posts( array( 'post_type' => 'listora_listing', 'author' => $this->member, 'post_status' => 'pending', 'fields' => 'ids' ) )[0];
+		$this->assertSame( 'pending', get_post_status( $id ) );
+		$this->assertEquals( 15, wb_listora_credit_balance( $this->member ) );
+
+		\WBListora\Privacy\Account_Manager::hide_listings( $this->member, array( 'listora_listing' ), 0, array( 'publish', 'pending' ) );
+		$this->assertSame( 'listora_deactivated', get_post_status( $id ) );
+		\WBListora\Privacy\Account_Manager::restore_listings( $this->member );
+		$this->assertSame( 'pending', get_post_status( $id ) );
+		$this->assertEquals( 15, wb_listora_credit_balance( $this->member ), 'Still reserved.' );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) );
+		$this->assertSame( 'publish', get_post_status( $id ) );
+		$this->assertEquals( 15, wb_listora_credit_balance( $this->member ), 'Charged once.' );
+		wp_delete_post( $id, true ); // The charge committed it, so the clean-up is committed too.
+		self::commit_transaction();
+	}
+
 	public function test_a_paid_submission_announces_after_the_payment_step() {
 		\Wbcom\Credits\Credits::topup_money( 'wb-listora', $this->member, 20 );
 

@@ -113,6 +113,74 @@ class NotificationFeedTest extends WP_UnitTestCase {
 		$this->assertSame( array( 0, 0, 0, false ), array( $none['unread_count'], $none['total'], $none['pages'], $none['has_more'] ) );
 	}
 
+	public function test_a_review_is_news_when_it_is_approved_not_when_it_was_written() {
+		$this->listing( array( 'post_author' => $this->admin ) );
+		$review = $this->review( $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) ), $this->guest, array( 'status' => 'pending', 'created_at' => gmdate( 'Y-m-d H:i:s', time() - 120 ) ) );
+		$this->read_a_minute_ago( $this->owner );
+		$this->assertSame( 0, $this->feed( $this->owner )['unread_count'] );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", array( 'status' => 'approved' ) )->get_status() );
+		$this->assertSame( 1, $this->feed( $this->owner )['unread_count'] );
+	}
+
+	public function test_saving_a_review_without_changes_is_no_news() {
+		global $wpdb;
+		$this->listing( array( 'post_author' => $this->admin ) );
+		$review = $this->review( $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) ), $this->guest, array( 'updated_at' => gmdate( 'Y-m-d H:i:s', time() - 120 ) ) );
+		$this->read_a_minute_ago( $this->owner );
+		$same = $wpdb->get_row( "SELECT overall_rating, title, content, status FROM {$wpdb->prefix}listora_reviews WHERE id = $review", ARRAY_A );
+		$told = 0;
+		add_action( 'wb_listora_review_status_changed', static function () use ( &$told ) { $told++; } );
+		$this->assertSame( 200, $this->call( $this->guest, 'PUT', "/reviews/$review", array_diff_key( $same, array( 'status' => 1 ) ) )->get_status() );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", $same )->get_status() );
+		$this->assertSame( array( 0, 0 ), array( $this->feed( $this->owner )['unread_count'], $told ) );
+		$this->assertSame( 200, $this->call( $this->admin, 'PUT', "/reviews/$review", array( 'overall_rating' => 2 ) )->get_status() );
+		$this->assertSame( 1, $this->feed( $this->owner )['unread_count'] );
+	}
+
+	public function test_a_blocked_reviewer_is_not_in_the_feed_and_sends_no_email() {
+		$listing = $this->listing( array( 'post_date_gmt' => '2026-01-05 10:00:00' ) );
+		$review  = $this->review( $listing, $this->guest );
+		$this->assertSame( 2, $this->feed( $this->owner )['total'] );
+		$mails = 0;
+		add_filter( 'pre_wp_mail', static function ( $sent ) use ( &$mails ) { $mails++; return $sent; } );
+		$emails = new \WBListora\Workflow\Notifications();
+		$emails->review_received( $review, $listing, $this->guest );
+		$this->assertSame( 1, $mails );
+
+		$this->assertSame( 201, $this->call( $this->owner, 'POST', '/me/blocks', array( 'user_id' => $this->guest ) )->get_status() );
+		$this->assertSame( array( 'listing_approved' ), array_column( $this->feed( $this->owner )['notifications'], 'type' ) );
+		$emails->review_received( $review, $listing, $this->guest );
+		$this->assertSame( 1, $mails );
+	}
+
+	public function test_a_blank_reply_keeps_the_one_that_is_there() {
+		global $wpdb;
+		$review = $this->review( $this->listing(), $this->guest );
+		$this->assertSame( 200, $this->call( $this->owner, 'POST', "/reviews/$review/reply", array( 'content' => 'Thank you.' ) )->get_status() );
+		$this->assertSame( 400, $this->call( $this->owner, 'POST', "/reviews/$review/reply", array( 'content' => "  \n " ) )->get_status() );
+		$this->assertSame( 'Thank you.', $wpdb->get_var( "SELECT owner_reply FROM {$wpdb->prefix}listora_reviews WHERE id = $review" ) );
+	}
+
+	public function test_erasing_covers_every_page_and_leaves_no_blank_pending_review() {
+		global $wpdb;
+		add_filter( 'wb_listora_privacy_erase_per_page', static fn() => 2 );
+		$first = $this->listing();
+		$this->review( $first, 0 );
+		$this->review( $first, $this->guest );
+		$this->review( $this->listing(), $this->guest, array( 'status' => 'pending' ) );
+		for ( $i = 0; $i < 3; $i++ ) {
+			$this->review( $this->listing(), $this->guest );
+		}
+		$email = get_userdata( $this->guest )->user_email;
+		$page  = 1;
+		do {
+			$done = \WBListora\Privacy\Privacy_Eraser::erase( $email, $page )['done'];
+		} while ( ! $done && ++$page < 9 );
+		$left = $wpdb->get_results( "SELECT user_id, status, COUNT(*) AS n FROM {$wpdb->prefix}listora_reviews GROUP BY user_id, status", ARRAY_A );
+		$this->assertEquals( array( array( 'user_id' => 0, 'status' => 'approved', 'n' => 4 ) ), $left );
+		$this->assertSame( '', $wpdb->last_error );
+	}
+
 	public function test_a_later_page_costs_no_more_queries() {
 		global $wpdb;
 		for ( $i = 0; $i < 6; $i++ ) {
@@ -203,6 +271,22 @@ class NotificationFeedTest extends WP_UnitTestCase {
 			$this->call( $this->owner, 'PUT', '/dashboard/notifications/read' );
 			wp_delete_post( $listing, true );
 		}
+	}
+
+	public function test_the_owner_reads_why_a_listing_was_rejected() {
+		$id     = $this->listing( array( 'post_status' => 'pending', 'post_title' => 'Corner Bakery' ) );
+		$reject = array( 'ids' => array( $id ), 'action' => 'reject' );
+		$this->assertSame( 200, $this->call( $this->admin, 'POST', '/listings/bulk-moderate', $reject + array( 'reason' => 'Photos are missing' ) )->get_status() );
+
+		$this->assertSame( 'Photos are missing', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data()['rejection_reason'] );
+		$this->assertSame( 'Photos are missing', $this->call( $this->owner, 'GET', '/dashboard/notifications' )->get_data()['notifications'][0]['rejection_reason'] );
+		$this->assertSame( 404, $this->call( $this->guest, 'GET', "/listings/{$id}/detail" )->get_status() );
+
+		// Sent again and rejected without a reason: the first reason is not repeated.
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'pending' ) );
+		$this->assertArrayNotHasKey( 'rejection_reason', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data() );
+		$this->assertSame( 200, $this->call( $this->admin, 'POST', '/listings/bulk-moderate', $reject )->get_status() );
+		$this->assertSame( '', $this->call( $this->owner, 'GET', "/listings/{$id}/detail" )->get_data()['rejection_reason'] );
 	}
 
 	public function test_a_listing_that_was_live_keeps_its_date_through_a_rejection() {

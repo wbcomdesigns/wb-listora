@@ -48,7 +48,7 @@
 	background: none !important;
 	border: none !important;
 	box-shadow: none !important;
-	display: flex;
+	display: flex !important; /* Leaflet's own rule for its markers is display: block. */
 	align-items: flex-end;
 	justify-content: center;
 }
@@ -60,6 +60,11 @@
 
 .listora-marker:hover svg {
 	transform: scale(1.15);
+}
+
+/* The bubbles stay green, amber or orange in dark mode, so their number stays dark. */
+.listora-map .marker-cluster {
+	color: var(--listora-on-rating);
 }
 
 /* ─── Rich Popup Card ─── */
@@ -136,12 +141,13 @@
 	margin-block-end: 0.3rem;
 }
 
-.listora-map__popup-title a {
+/* Two classes, to win over Leaflet's `.leaflet-container a` blue. */
+.listora-map__popup .listora-map__popup-title a {
 	color: var(--listora-text, var(--listora-wp-admin-text-strong));
 	text-decoration: none;
 }
 
-.listora-map__popup-title a:hover {
+.listora-map__popup .listora-map__popup-title a:hover {
 	color: var(--listora-primary-text);
 }
 
@@ -171,6 +177,27 @@
 	text-decoration: none;
 	margin-block-start: 0.6rem;
 	font-size: var(--listora-text-size-sm);
+}
+
+/* In a map provider's own popup, which stays white in dark mode: the light text colours again. */
+[data-listora-sdk-map] .listora-map__popup {
+	--listora-fg-default: #1a1a1a;
+	--listora-text: #1a1a1a;
+	--listora-text-l-min: 0;
+	--listora-text-l-max: 0.48;
+	--listora-primary-text: color-mix(in srgb, var(--listora-primary) 65%, #000000);
+	color: var(--listora-text);
+}
+
+/* Google's popup pads only the start edge. */
+[data-listora-sdk-map="google"] .listora-map__popup {
+	margin-inline-end: 12px;
+	margin-block-end: 12px;
+}
+
+/* The popup clips an outline drawn outside the link it focuses on opening. */
+[data-listora-sdk-map="google"] .listora-map__popup a:focus-visible {
+	outline-offset: -2px;
 }
 
 /* ─── Map Controls (Glass Effect) ─── */
@@ -218,9 +245,10 @@
 	   `left:50%` put it on top of Near Me. Basecamp #9895489254. */
 	position: absolute;
 	top: 0.75rem;
-	left: 50%;
-	transform: translateX(-50%);
-	inset-inline-end: auto;
+	/* Centred by margins: .listora-btn:active replaces any transform. */
+	inset-inline: 0;
+	margin-inline: auto;
+	width: fit-content;
 	z-index: 1000;
 	white-space: nowrap;
 }

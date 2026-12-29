@@ -303,12 +303,22 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Healthcare services: new patient intake, telemedicine consult.
-	$services = array(
-		array( 'New Patient Intake (60 min)', 175, 60, 'Comprehensive new-patient evaluation including medical history, exam, and personalized care plan.', 'Visits' ),
-		array( 'Telemedicine Follow-up', 95, 20, 'A 20-minute virtual follow-up for established patients — meds, labs, and brief check-ins.', 'Visits' ),
-		array( 'Annual Wellness Visit', 0, 30, 'Covered annual preventive visit for most insurance plans. Vitals, screenings, and goal-setting.', 'Visits' ),
-	);
+	// Services that suit the practice.
+	$services = match ( $listing_data['categories'][0] ) {
+		'Dentist' => array(
+			array( 'New Patient Exam and X-rays', 145, 60, 'Full exam, X-rays, and a written treatment plan for new patients.', 'Visits' ),
+			array( 'Teeth Cleaning', 110, 45, 'Routine cleaning and polish with a hygienist.', 'Visits' ),
+		),
+		'General Practitioner', 'Pediatrician' => array(
+			array( 'New Patient Visit', 175, 60, 'Comprehensive first visit including medical history, exam, and personalized care plan.', 'Visits' ),
+			array( 'Telemedicine Follow-up', 95, 20, 'A 20-minute virtual follow-up for established patients — meds, labs, and brief check-ins.', 'Visits' ),
+			array( 'Annual Wellness Visit', 0, 30, 'Covered annual preventive visit for most insurance plans. Vitals, screenings, and goal-setting.', 'Visits' ),
+		),
+		default => array(
+			array( 'First Consultation', 250, 60, 'A first visit with the specialist to go over your history, questions, and next steps.', 'Visits' ),
+			array( 'Telemedicine Follow-up', 120, 20, 'A 20-minute virtual follow-up for established patients.', 'Visits' ),
+		),
+	};
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

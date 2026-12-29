@@ -26,14 +26,18 @@ For the how-to (bundle, register, take money in, charge, refund, report), see
   `Ledger::insert()` or write to `{prefix}_credit_ledger` yourself: direct
   writes skip the hooks, the cache and the units rule.
 - Read through `Credits::*`: `query_ledger()`, `count_ledger_rows()` and
-  `sum_ledger()` filter by user, reason, reference and UTC date range.
+  `sum_ledger()` filter by user, entry type, reason, reference, item link,
+  note text and UTC date range, and sort by an allowlisted column (the full
+  list is in INTEGRATION-GUIDE §8).
   If you need a query they do not offer, add it to the SDK first.
 - Pass a `reason` and `reference` when you top up or adjust
   (`purchase` + order id, `admin_adjust`, `gateway_refund`).
 - Give money back for an item with `Credits::credit()` (1.9.2): it does
   not fire the purchase event `wbcom_credits_topped_up`.
-- Totals for many users, or per reason: `sum_ledger_grouped()`. One row:
-  `get_ledger_row()`.
+- Totals for many users, or per reason: `sum_ledger_grouped()`. Row counts
+  per group: `count_ledger_grouped()` (1.14.0). Members sorted by balance,
+  one page at a time: `sum_ledger_grouped()` with `'orderby' => 'total'`
+  grouped by `user_id` (1.14.0). One row: `get_ledger_row()`.
 - What a payment's refunds already settled of a purchase top-up:
   `topup_refunded()`. Read it before any "take back credits" action, so a
   refunded purchase is never taken twice.
@@ -48,6 +52,9 @@ For the how-to (bundle, register, take money in, charge, refund, report), see
   currencies have 0 or 3 decimals.
 - Every function that takes or returns an amount says its unit in the
   docblock: `ledger units`, `minor units` or `major units`.
+- To sell an exact money amount through the Stripe / PayPal checkout, send
+  `amount_money` (1.15.0). Never round a shortfall up to whole credits: the
+  ledger credit must equal the cash paid.
 
 ## 4. Spend safely (1.9.0+)
 - Charge with an approval step: `try_hold()`, keep the id, then

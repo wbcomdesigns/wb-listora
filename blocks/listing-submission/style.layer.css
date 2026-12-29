@@ -49,7 +49,7 @@
 }
 
 .listora-submission__step-line.is-completed {
-	background: var(--listora-success);
+	background: var(--listora-success-fill);
 }
 
 /* Step dot — holds the step number (pending/current) OR a Lucide
@@ -89,9 +89,9 @@
 }
 
 .listora-submission__step-indicator.is-completed .listora-submission__step-dot {
-	border-color: var(--listora-success);
-	background: var(--listora-success);
-	color: var(--listora-fg-inverse, var(--listora-bg-elevated));
+	border-color: var(--listora-success-fill);
+	background: var(--listora-success-fill);
+	color: #ffffff;
 }
 
 /* On the completed state, hide the number + show the check icon. */
@@ -1174,6 +1174,10 @@
 		align-items: stretch;
 	}
 
+	.listora-submission__draft-resume p {
+		flex-basis: auto;
+	}
+
 	.listora-submission__draft-resume-actions {
 		justify-content: flex-end;
 	}
@@ -1233,6 +1237,15 @@
 	border-radius: var(--listora-radius-md);
 	font-size: var(--listora-card-meta-size);
 	margin-block-start: var(--listora-space-2);
+}
+
+/* Why the site sent this listing back. */
+.listora-submission__reason {
+	padding: var(--listora-space-3) var(--listora-space-4);
+	background: var(--listora-warning-bg);
+	color: var(--listora-warning-fg);
+	border-radius: var(--listora-radius-md);
+	margin-block: 0 var(--listora-space-4);
 }
 
 /* ─── Mobile ─── */
@@ -1661,8 +1674,8 @@
 	width: 64px;
 	height: 64px;
 	border-radius: 50%;
-	background: var(--listora-success, var(--listora-success));
-	color: var(--listora-fg-inverse, var(--listora-bg-elevated));
+	background: var(--listora-success-fill);
+	color: #ffffff;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;

@@ -90,12 +90,12 @@ Thirteen focused short videos. Each stands alone for social, paid ads, or "featu
 - 0:00 - "Your directory is worth real money"
 - 0:10 - "Define plans with credit costs and entitlements"
 - 0:25 - "7 payment integrations - Stripe, PayPal, WooCommerce, and more"
-- 0:42 - "Hold-and-Commit - credits reserved, not charged until publish"
+- 0:42 - "Hold-and-Commit - credits reserved, not charged until the plan is active"
 
 **Hook:** "Your directory is worth real money. Charge for it."
 
 **Body:**
-> Pro's credit-and-plan system is the business model layer. Define plans - Basic free, Featured for 10 credits, Premium for 25. Vendors buy credit packs through any of 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships - all bridged out of the box. Hold-and-Commit activation means credits are reserved when a plan is selected and only deducted on publish - a half-paid listing never half-publishes. Refunds revert the credits cleanly.
+> Pro's credit-and-plan system is the business model layer. Define plans - Basic free, Featured for 10 credits, Premium for 25. Vendors buy credit packs through any of 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships - all bridged out of the box. Hold-and-Commit activation means credits are reserved when a plan is selected and only deducted once the plan is active - a half-paid listing never half-publishes. Refunds revert the credits cleanly.
 
 **CTA:** "Add Pro to your Free install. wbcomdesigns.com."
 

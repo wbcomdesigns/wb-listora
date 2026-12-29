@@ -63,7 +63,11 @@
 			track.setAttribute( 'aria-valuenow', String( percent ) );
 		}
 		if ( count ) {
-			count.textContent = String( parseInt( data.imported, 10 ) || 0 );
+			const imported = parseInt( data.imported, 10 ) || 0;
+			const total = parseInt( data.total, 10 ) || 0;
+			count.textContent = total > imported ? imported + ' / ' + total : String( imported );
+			// "0 items imported" before the first one lands reads as a failure.
+			count.closest( '.listora-import-progress__stats' ).hidden = ! imported;
 		}
 
 		if ( data.done ) {

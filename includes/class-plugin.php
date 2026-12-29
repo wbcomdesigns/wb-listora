@@ -499,6 +499,7 @@ final class Plugin {
 		add_filter( 'rest_request_before_callbacks', array( \WBListora\Rate_Limiter::class, 'limit_public_reads' ), 10, 3 );
 		add_filter( 'rest_post_dispatch', array( \WBListora\Rate_Limiter::class, 'retry_after_header' ) );
 		add_filter( 'rest_request_after_callbacks', array( \WBListora\REST\Conditional_Get::class, 'after_callbacks' ), 100, 3 );
+		\WBListora\REST\Cors::register();
 
 		// Development builds (version ending -dev): every Listora asset URL carries
 		// its file's modification time, so a tester never runs yesterday's cached JS.
@@ -600,8 +601,8 @@ final class Plugin {
 		// \WBListora\Privacy\Privacy_Eraser (f7c) — we only hand core their callbacks here.
 		add_filter( 'wp_privacy_personal_data_exporters', array( $this, 'register_privacy_exporters' ) );
 		add_filter( 'wp_privacy_personal_data_erasers', array( $this, 'register_privacy_erasers' ) );
-		// Every account deletion clears what the erasers clear, not only the member's own (Account_Manager::delete()).
-		add_action( 'delete_user', array( \WBListora\Privacy\Account_Manager::class, 'erase_on_user_delete' ), 5 );
+		// "Delete my account" (pause, wait, delete in steps) and the paged erase every account deletion queues.
+		( new \WBListora\Privacy\Account_Deletion() )->init();
 
 		// A deactivated member's profile must stop being linkable. Free fires
 		// `wb_listora_member_profile_url` at every site that renders a member
@@ -687,7 +688,7 @@ final class Plugin {
 	 * @return string Empty string when the member is deactivated.
 	 */
 	public function hide_deactivated_member_profile_url( $url, $user_id ) {
-		if ( function_exists( 'wb_listora_is_account_deactivated' ) && wb_listora_is_account_deactivated( (int) $user_id ) ) {
+		if ( wb_listora_is_account_deactivated( (int) $user_id ) || \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id ) ) {
 			return '';
 		}
 
@@ -1042,8 +1043,8 @@ final class Plugin {
 	 * files alongside every hand-authored stylesheet, so this loop turns the swap
 	 * on for every Listora-owned handle in one place — no per-enqueue changes.
 	 *
-	 * Block stylesheets registered through block.json are handled by WP core
-	 * automatically (see wp-includes/blocks.php) and don't need this.
+	 * Block stylesheets registered through block.json need this too: core looks
+	 * for a `.min.css` name in them (see register_block_style_handle()).
 	 *
 	 * @return void
 	 */
@@ -1075,6 +1076,8 @@ final class Plugin {
 			}
 
 			wp_style_add_data( $handle, 'rtl', 'replace' );
+			// Core marks a block's stylesheet as `.min.css` unless SCRIPT_DEBUG is on; ours is not, so the swap found nothing to replace.
+			wp_style_add_data( $handle, 'suffix', '' );
 		}
 	}
 

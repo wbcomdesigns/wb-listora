@@ -28,6 +28,17 @@ registerBlockType( metadata.name, {
 			<>
 				<InspectorControls>
 					<PanelBody title={ __( 'Content', 'wb-listora' ) }>
+						<TextControl
+							label={ __( 'Title', 'wb-listora' ) }
+							help={ __( 'Leave empty for no title.', 'wb-listora' ) }
+							value={ attributes.title }
+							onChange={ ( title ) => setAttributes( { title } ) }
+						/>
+						<ToggleControl
+							label={ __( 'Show the See all link', 'wb-listora' ) }
+							checked={ attributes.showSeeAll }
+							onChange={ ( showSeeAll ) => setAttributes( { showSeeAll } ) }
+						/>
 						<ListingTypeControl
 							value={ attributes.listingType }
 							onChange={ ( listingType ) => setAttributes( { listingType } ) }

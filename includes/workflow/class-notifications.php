@@ -160,6 +160,7 @@ class Notifications {
 		// Listing pending admin review.
 		add_action( 'wb_listora_listing_pending_admin', array( $this, 'listing_pending_admin' ), 10, 1 );
 		add_action( 'wb_listora_listing_reported', array( $this, 'listing_reported' ), 10, 3 );
+		add_action( 'wb_listora_member_reported', array( $this, 'member_reported' ), 10, 3 );
 		add_action( 'wb_listora_after_contact_form_submit', array( $this, 'lead_received' ), 10, 2 );
 		add_filter( 'wb_listora_send_lead_reply', array( $this, 'lead_reply' ), 10, 4 );
 		add_action( 'wb_listora_weekly_summary_due', array( $this, 'weekly_summary' ), 10, 2 );
@@ -169,6 +170,8 @@ class Notifications {
 		// approval hook.
 		add_action( 'wb_listora_review_submitted', array( $this, 'review_received' ), 10, 3 );
 		add_action( 'wb_listora_review_status_changed', array( $this, 'review_approved_notify' ), 10, 3 );
+		add_action( 'wb_listora_review_submitted', array( $this, 'review_pending' ), 10, 2 );
+		add_action( 'wb_listora_review_status_changed', array( $this, 'review_status_pending' ), 10, 3 );
 		add_action( 'wb_listora_review_reply', array( $this, 'review_reply' ), 10, 1 );
 
 		// Review helpful milestone.
@@ -367,6 +370,7 @@ class Notifications {
 				'listing_title'    => $post->post_title,
 				'author_name'      => $author->display_name,
 				'rejection_reason' => $reason ?: __( 'No reason provided.', 'wb-listora' ),
+				'rejection_note'   => Status_Manager::rejection_note( (int) $post_id ),
 				'edit_url'         => add_query_arg( 'edit', (int) $post_id, wb_listora_get_submit_url() ),
 			)
 		);
@@ -498,7 +502,7 @@ class Notifications {
 
 		$author   = get_user_by( 'id', $post->post_author );
 		$reviewer = get_user_by( 'id', $reviewer_id );
-		if ( ! $author || ! $reviewer ) {
+		if ( ! $author || ! $reviewer || wb_listora_members_blocked( $author->ID, $reviewer->ID ) ) {
 			return;
 		}
 
@@ -520,12 +524,78 @@ class Notifications {
 				'listing_title'  => $post->post_title,
 				'listing_url'    => get_permalink( $listing_id ) . '#reviews',
 				'author_name'    => $author->display_name,
-				'reviewer_name'  => $reviewer->display_name,
+				'reviewer_name'  => wb_listora_review_author_name( (int) $reviewer->ID ),
 				'review_rating'  => str_repeat( '★', (int) $review['overall_rating'] ),
 				'review_title'   => $review['title'],
 				'review_content' => wp_trim_words( $review['content'], 30 ),
 			)
 		);
+	}
+
+	/**
+	 * A review waits for approval: tell the site admin. The listing owner hears of it once it is approved.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int $review_id  Review ID.
+	 * @param int $listing_id Listing ID.
+	 */
+	public function review_pending( $review_id, $listing_id ): void {
+		$post = get_post( $listing_id );
+		if ( ! $post || current_user_can( 'moderate_listora_reviews' ) ) {
+			return; // A moderator's own review or change is no news to them.
+		}
+
+		global $wpdb;
+		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$review = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT * FROM {$prefix}reviews WHERE id = %d AND status = 'pending'", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix plus a plugin constant.
+				$review_id
+			),
+			ARRAY_A
+		);
+
+		if ( ! $review || ! $this->should_send(
+			'review_pending',
+			0,
+			array(
+				'review_id'  => $review_id,
+				'listing_id' => $listing_id,
+			)
+		) ) {
+			return;
+		}
+
+		$this->send(
+			get_option( 'admin_email' ),
+			'review_pending',
+			array(
+				'listing_title'  => $post->post_title,
+				'listing_url'    => get_permalink( $listing_id ),
+				'reviewer_name'  => wb_listora_review_author_name( (int) $review['user_id'] ),
+				'review_rating'  => str_repeat( '★', (int) $review['overall_rating'] ),
+				'review_title'   => $review['title'],
+				'review_content' => wp_trim_words( $review['content'], 30 ),
+				'admin_url'      => admin_url( 'admin.php?page=listora-reviews&status=pending' ),
+			)
+		);
+	}
+
+	/**
+	 * A member edited an approved review, so it waits for approval again.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @param int    $review_id  Review ID.
+	 * @param string $status     New status.
+	 * @param int    $listing_id Listing ID.
+	 */
+	public function review_status_pending( $review_id, $status, $listing_id ): void {
+		if ( 'pending' === $status ) {
+			$this->review_pending( $review_id, $listing_id );
+		}
 	}
 
 	/**
@@ -588,7 +658,7 @@ class Notifications {
 			return;
 		}
 
-		$owner = get_user_by( 'id', $post->post_author );
+		$owner_name = wb_listora_get_listing_owner_name( $post->ID );
 
 		$this->send(
 			$reviewer->user_email,
@@ -598,7 +668,7 @@ class Notifications {
 				'listing_url'   => get_permalink( $review['listing_id'] ) . '#review-' . $review_id,
 				'reviewer_name' => $reviewer->display_name,
 				'reply_text'    => $review['owner_reply'],
-				'owner_name'    => $owner ? $owner->display_name : __( 'The listing owner', 'wb-listora' ),
+				'owner_name'    => '' !== $owner_name ? $owner_name : __( 'The listing owner', 'wb-listora' ),
 				'owner_reply'   => $review['owner_reply'],
 			)
 		);
@@ -978,7 +1048,7 @@ class Notifications {
 	/**
 	 * Mail an owner's (or a site manager's) reply to the person who sent a lead.
 	 *
-	 * Always sent: the owner pressed Send, so there is no notification toggle.
+	 * The owner pressed Send, so no toggle is offered; should_send() still holds it for a paused sender.
 	 * Hooked to the `wb_listora_send_lead_reply` filter that Leads::reply() asks.
 	 *
 	 * @param bool                 $sent       Whether an earlier listener sent it.
@@ -996,6 +1066,12 @@ class Notifications {
 		if ( ! $post || ! is_email( (string) $lead['email'] ) ) {
 			return false;
 		}
+		// The same gates as every member email: a sender waiting out their account deletion gets nothing.
+		$account   = get_user_by( 'email', (string) $lead['email'] );
+		$recipient = (int) ( $lead['sender_id'] ?? 0 ) ?: ( $account ? (int) $account->ID : 0 );
+		if ( ! self::should_send( 'lead_reply', $recipient, array( 'lead_id' => (int) ( $lead['id'] ?? 0 ) ) ) ) {
+			return false;
+		}
 		// The visitor's answer goes to whoever wrote: a manager replying never hands out the owner's address.
 		$writer = (int) $replier_id !== (int) $post->post_author ? get_userdata( (int) $replier_id ) : $owner;
 		return $this->send(
@@ -1007,9 +1083,9 @@ class Notifications {
 				'sender_name'   => (string) $lead['name'],
 				'message'       => (string) $lead['message'],
 				'reply_text'    => (string) $reply,
-				'owner_name'    => $owner ? $owner->display_name : '',
+				'owner_name'    => wb_listora_get_listing_owner_name( $post->ID ),
 				'owner_email'   => $owner ? $owner->user_email : '',
-				'answer_name'   => $writer ? $writer->display_name : '',
+				'answer_name'   => wb_listora_user_public_name( $writer ),
 				'answer_email'  => $writer ? $writer->user_email : '',
 				'replier_id'    => (int) $replier_id,
 				'post_id'       => (int) $post->ID,
@@ -1109,6 +1185,47 @@ class Notifications {
 					'listing_url'      => (string) get_permalink( $listing_id ),
 					'admin_review_url' => admin_url( 'post.php?post=' . $listing_id . '&action=edit' ),
 					'report_reason'    => $reason,
+					'report_count'     => $count,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Member reported - tell staff, never the member and never by name.
+	 *
+	 * The email carries the reason and a link by id; the name is resolved on the
+	 * screen it opens, so nothing in the mail log names the member after they are gone.
+	 *
+	 * @param int                 $user_id Reported member.
+	 * @param array<string,mixed> $report  The report just stored.
+	 * @param int                 $count   Reports now on the member.
+	 * @return void
+	 */
+	public function member_reported( $user_id, $report = array(), $count = 1 ): void {
+		$user_id = (int) $user_id;
+		$count   = max( 1, (int) $count );
+
+		if ( ! $this->should_notify_for_report_count( $count ) || ! $this->should_send( 'member_reported', 0, array( 'user_id' => $user_id ) ) ) {
+			return;
+		}
+
+		$key     = (string) ( $report['reason'] ?? '' );
+		$reasons = \WBListora\Core\Member_Reports::reasons();
+
+		foreach ( $this->get_listing_moderator_emails() as $recipient ) {
+			// The link opens the member's profile: skip staff who may not open it, and the reported person.
+			// An address without an account (the site's admin email) stays.
+			$staff = get_user_by( 'email', $recipient );
+			if ( $staff && ! user_can( $staff, 'manage_options' ) && ( $user_id === (int) $staff->ID || ! user_can( $staff, 'edit_user', $user_id ) ) ) {
+				continue;
+			}
+			$this->send(
+				$recipient,
+				'member_reported',
+				array(
+					'admin_review_url' => admin_url( 'user-edit.php?user_id=' . $user_id ),
+					'report_reason'    => $reasons[ $key ] ?? $key,
 					'report_count'     => $count,
 				)
 			);
@@ -1217,6 +1334,13 @@ class Notifications {
 			 * @param array  $context   Caller-provided context.
 			 */
 			do_action( 'wb_listora_notification_skipped', $event_key, 'admin_disabled', $context );
+			return false;
+		}
+
+		// A member paused for deletion gets nothing (email or push) until Cancel; the deletion's own emails go direct.
+		if ( $user_id > 0 && \WBListora\Privacy\Account_Deletion::is_paused( (int) $user_id ) ) {
+			/** This hook is documented above. */
+			do_action( 'wb_listora_notification_skipped', $event_key, 'paused', $context );
 			return false;
 		}
 
@@ -1399,6 +1523,7 @@ class Notifications {
 				'expiry_date'      => wb_listora_date_label( time(), '' ),
 				'new_expiry_date'  => wb_listora_date_label( time(), '' ),
 				'rejection_reason' => __( 'This is a test rejection reason.', 'wb-listora' ),
+				'rejection_note'   => '',
 				'admin_notes'      => __( 'This is a test admin note.', 'wb-listora' ),
 				'review_rating'    => str_repeat( '★', 5 ),
 				'review_title'     => __( 'Sample Review Title', 'wb-listora' ),
@@ -1886,6 +2011,7 @@ class Notifications {
 			case 'draft_reminder':
 				return 'warning';
 			case 'listing_reported':
+			case 'member_reported':
 				return 'danger';
 			default:
 				return 'neutral';
@@ -1984,7 +2110,10 @@ class Notifications {
 				/* translators: %s: listing title */
 				: sprintf( __( 'Listing reported: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
+			'member_reported'       => __( 'A member was reported', 'wb-listora' ),
 			'review_received'       => sprintf( __( 'New review on %s', 'wb-listora' ), $title ),
+			/* translators: %s: listing title */
+			'review_pending'        => sprintf( __( 'A review waits for your approval: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
 			'review_reply'          => sprintf( __( 'Owner replied to your review on %s', 'wb-listora' ), $title ),
 			'review_helpful'        => sprintf(
@@ -2039,6 +2168,7 @@ class Notifications {
 			'lead_reply',
 			'weekly_summary',
 			'listing_reported',
+			'member_reported',
 			'listing_submitted',
 			'listing_approved',
 			'listing_rejected',
@@ -2047,6 +2177,7 @@ class Notifications {
 			'listing_renewed',
 			'listing_pending_admin',
 			'review_received',
+			'review_pending',
 			'review_reply',
 			'review_helpful',
 			'claim_submitted',

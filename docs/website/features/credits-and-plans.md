@@ -29,10 +29,10 @@ WB Listora Pro includes a credit-based payment system. Users purchase credits (v
 
 ## Why you'd use it
 
-- Monetize your directory without a WooCommerce store - credits work with any payment gateway via webhook.
+- Monetize your directory without a WooCommerce store - Stripe and PayPal are built in.
 - Pricing plans give you flexible packaging: a free basic plan, a paid featured plan, and a premium plan can all coexist.
 - Credits are reusable - users can top up once and submit multiple listings over time.
-- The webhook-based topup system is payment-processor-agnostic: Stripe, PayPal, Paddle, or any custom solution works.
+- Members pay through Stripe, PayPal, a payment plugin, or your own system through a [signed webhook](payment-webhooks.md).
 
 ![Transactions admin - credit purchases + plan activations with gateway, amount, and status](../images/transactions.webp)
 
@@ -54,9 +54,8 @@ Go to **Listora → Settings → Credits**. The tab has five sub-tabs: **Pricing
 
 **Step 1: Connect a payment path**
 
-On the **Payments** sub-tab: If neither path is configured yet, the tab
-opens on a **Connect a payment path** card that offers both and explains which
-suits you.
+On the **Payments** sub-tab: the tab opens with **How members pay**, which names both ways
+and links to each.
 
 *Direct packs:* enter your Stripe or PayPal keys in the gateway fields on that
 same tab, then use **Add Direct Pack (Stripe / PayPal)** to define each pack -
@@ -70,7 +69,7 @@ Buying that product credits the customer.
 
 **The credit rate**
 
-On the **Payments** sub-tab, **Credits granted per 1 USD paid** sets how many credits a member gets for each unit of your store currency paid through a payment webhook. The label shows your currency code, so it reads "per 1 EUR paid" on a euro site. The default is 1. A change applies to new payments only. Past payments keep the rate they were made at, so refunds stay correct.
+Only for a [custom payment system](payment-webhooks.md). On the **Payments** sub-tab, under **Custom payment system (for developers)**, **Credits granted per 1 USD paid** sets how many credits a member gets for each unit of your store currency paid through a payment webhook. The label shows your currency code, so it reads "per 1 EUR paid" on a euro site. The default is 1. A change applies to new payments only. Past payments keep the rate they were made at, so refunds stay correct.
 
 If any pack grants a different number of credits than its price buys at this rate, a warning reads **Some packs do not match this rate.** and lists each pack, for example "Starter gives 100 credits for $10.00; the rate gives 10 credits". A member would get one amount from the pack and another from a webhook payment of the same price. Change the rate or the packs until they agree.
 
@@ -102,9 +101,9 @@ The return from Stripe or PayPal claims the credits on its own, so a purchase
 completes without a webhook. Adding one is still worth it: it syncs refunds and
 credits the buyer even if they close the tab before the redirect lands.
 
-1. Copy the **Webhook URL** and **Webhook Secret** from the Credits tab.
-2. In Stripe or PayPal, create a webhook that fires on payment success and posts
-   to that URL, using the secret as the HMAC key.
+1. In the **Stripe** or **PayPal** section, copy the **Webhook URL**. Each has its own.
+2. In Stripe or PayPal, add a webhook with that URL and the events named under the field.
+3. Paste Stripe's **signing secret** or PayPal's **webhook ID** back into the same section and save.
 
 **Step 4: Set the Credits page**
 
@@ -138,13 +137,13 @@ If your balance is too low for a plan, the listing is saved as **Awaiting Credit
 
 ## Low balance alerts
 
-**Where:** the **Low Balance Alert** field in Listora's credit settings. Default: 5 credits. Set it to `0` to switch the alert off entirely.
+**Where:** the **Low Balance Alert** field under **Settings > Credits > Pricing**. Default: 5 credits. Set it to `0` to switch the alert off entirely.
 
 When a member's balance falls to the threshold, they are emailed once. The setting has existed for some time; until Pro 1.6.0 nothing acted on it, so the field promised an email that was never sent.
 
 The alert is **once per crossing, not once ever**. The member is marked as notified when the mail goes out, and that mark is cleared as soon as their balance climbs back above the threshold. So a member who runs low, tops up, and later runs low again is warned both times - but a member sitting below the threshold for a month is not emailed every day. The email always states the balance in credits.
 
-Requires Pro: the notifier that sends the mail ships in Pro, so **Low Balance Alert** and the **Payments** sub-tab are shown in **Settings > Credits** only while Pro is active. Without Pro the tab shows only the **Limits** sub-tab (**Listing Limits per Role**) and a note on what Pro adds. Members cannot see or buy credits without Pro, so the **Pricing** sub-tab with the credit costs appears only once Pro is active. The same goes for **Renewal cost** in the listing lifecycle settings.
+Requires Pro: the notifier that sends the mail ships in Pro, so **Low Balance Alert** and the **Payments** sub-tab are shown in **Settings > Credits** only while Pro is active and **Monetization** is on. Without Pro the tab shows only the **Limits** sub-tab (**Listing Limits per Role**) and a note on what Pro adds. Members cannot see or buy credits without Pro, so the **Pricing** sub-tab with the credit costs appears only once Pro is active. The same goes for **Renewal cost** in the listing lifecycle settings.
 
 ## Transactions
 
@@ -219,7 +218,7 @@ A paused listing waits for credits. When the member tops up, it is activated aga
 | Symptom | Fix |
 |---------|-----|
 | Plan step not appearing in submission form | Confirm Monetization is on, and that at least one plan is published and **On sale** under **Listora → Monetization → Pricing Plans** |
-| Credits not added after payment | Check the webhook URL and secret are entered correctly in your payment platform |
+| Credits not added after payment | Check that Stripe or PayPal has the Webhook URL from its own section, not the one for a custom payment system |
 | User sees "Not enough credits" on all plans | The user's balance is 0 - direct them to the credits purchase page |
 | Plan duration not applying | A plan with **Listing duration** `0` uses your standard expiration from **Settings → General**. Set a number of days on the plan to override it. |
 | A member cannot buy credits | Check Monetization is on and at least one pack is on sale. Direct packs also need a connected Stripe or PayPal gateway. |

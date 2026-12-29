@@ -185,6 +185,11 @@ class Claims_Controller extends WP_REST_Controller {
 			return new WP_Error( 'listora_own_listing', __( 'You already own this listing.', 'wb-listora' ), array( 'status' => 409 ) );
 		}
 
+		// A listing its member listed themselves is theirs, not open to claim.
+		if ( wb_listora_listing_has_owner( $post ) ) {
+			return new WP_Error( 'listora_has_owner', __( 'This listing already has an owner.', 'wb-listora' ), array( 'status' => 409 ) );
+		}
+
 		// Check for pending claim by this user.
 		$existing = $wpdb->get_var(
 			$wpdb->prepare(
@@ -587,6 +592,14 @@ class Claims_Controller extends WP_REST_Controller {
 			);
 		}
 
+		if ( 'claimant_leaving' === $change_result ) {
+			return new \WP_Error(
+				'listora_claimant_leaving',
+				__( 'This member\'s account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion.', 'wb-listora' ),
+				array( 'status' => 409 )
+			);
+		}
+
 		if ( 'already_claimed' === $change_result ) {
 			return new \WP_Error(
 				'listora_already_claimed',
@@ -668,9 +681,8 @@ class Claims_Controller extends WP_REST_Controller {
 	 * @param string      $status   'approved' or 'rejected'.
 	 * @param string      $context  Where the change came from, passed to listeners.
 	 * @param string|null $notes    Admin notes to store, or null to keep them.
-	 * @return string 'updated', 'unchanged', 'missing', 'failed' (the status write
-	 *                did not go through, nothing else was touched), or 'already_claimed'
-	 *                (another claim on the listing is already approved).
+	 * @return string 'updated', 'unchanged', 'missing', 'failed' (nothing was changed), 'already_claimed', or
+	 *                'claimant_leaving' (their account waits to be deleted).
 	 */
 	public static function change_status( $claim_id, $status, $context, $notes = null ) {
 		global $wpdb;
@@ -694,6 +706,9 @@ class Claims_Controller extends WP_REST_Controller {
 		// existing claim first.
 		if ( 'approved' === $status && get_post_meta( $listing_id, '_listora_is_claimed', true ) ) {
 			return 'already_claimed';
+		}
+		if ( 'approved' === $status && \WBListora\Privacy\Account_Deletion::is_paused( (int) $claim['user_id'] ) ) {
+			return 'claimant_leaving';
 		}
 
 		$data = array(
@@ -788,7 +803,7 @@ class Claims_Controller extends WP_REST_Controller {
 	 * @param int $listing_id Listing ID.
 	 * @param int $claimant   Claimant's user ID.
 	 */
-	private static function reverse_approval( $listing_id, $claimant ): void {
+	public static function reverse_approval( $listing_id, $claimant ): void {
 		global $wpdb;
 		$prefix = $wpdb->prefix . WB_LISTORA_TABLE_PREFIX;
 

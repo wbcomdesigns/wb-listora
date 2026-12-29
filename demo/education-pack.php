@@ -302,11 +302,16 @@ foreach ( $listings as $idx => $listing_data ) {
 		}
 	}
 
-	// Education services: info session, 1:1 advising.
-	$services = array(
-		array( 'Free Info Session', 0, 45, 'A 45-minute live overview of the curriculum, outcomes, and admissions process. Q&A with current students.', 'Admissions' ),
-		array( '1:1 Career Advising', 0, 30, '30-minute call with a career advisor to map your goals to the right program track.', 'Advising' ),
-	);
+	// Lessons start with a trial, programs with an info session.
+	$services = in_array( $listing_data['categories'][0], array( 'Language School', 'Tutoring', 'K-12' ), true )
+		? array(
+			array( 'Free Trial Lesson', 0, 30, 'A short first lesson to meet the teacher and see if it is a good fit.', 'Lessons' ),
+			array( 'Level Check', 0, 20, 'A quick check of what the student already knows, so the first lesson starts in the right place.', 'Lessons' ),
+		)
+		: array(
+			array( 'Free Info Session', 0, 45, 'A 45-minute live overview of the curriculum, outcomes, and admissions process. Q&A with current students.', 'Admissions' ),
+			array( '1:1 Career Advising', 0, 30, '30-minute call with a career advisor to map your goals to the right program track.', 'Advising' ),
+		);
 
 	Demo_Seeder::seed_pack_extras( $post_id, $idx, $services );
 }

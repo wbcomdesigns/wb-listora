@@ -49,9 +49,12 @@ History + audit:
 
 ### As a site owner - work the queue daily
 
+The number next to **Listora** in the admin menu is everything that waits for you. **Listings** shows pending listings, **Moderation** shows pending reviews and claims.
+
 1. **Listings:** WP Admin → Listora → All Listings → filter by **Pending**. The list view shows row actions: Approve / Reject / Edit / Feature / Unfeature.
 - **Approve** = one-click transition to `publish`. Sends the listing-approved notification automatically.
 - **Reject** = one-click transition to `listora_rejected`. Prompts for an optional rejection note that's included in the email.
+- **After a rejection**, the member sees the note on the edit form, corrects the listing and clicks **Submit for Review**. The listing goes back to Pending and you get the new-listing email again. It never goes live by itself, also when Moderation is set to Auto-approve or the member picks a paid plan. On a site that charges for listings, the member pays as for a new submission: what they paid before was given back when you rejected it.
 2. **Reviews:** Listora > Moderation > Reviews, then open **Pending**. Approve / Reject / Edit / Delete row actions.
 3. **Claims:** Listora > Moderation > Claims, then open **Pending**. Approve transfers `post_author` to the claimant and notifies; Reject sends a polite rejection.
 4. **Bulk:** select multiple rows, pick an action from **Bulk actions**, and click **Apply**. The Reviews and Claims lists work like every other Listora list; see [Admin Menu and Lists](admin-menu-and-lists.md).

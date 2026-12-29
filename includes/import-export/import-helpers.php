@@ -326,3 +326,88 @@ function wb_listora_import_incomplete_message( string $where, array $missing ): 
 	/* translators: 1: row reference such as "Row 12", 2: comma-separated field names */
 	return sprintf( __( '%1$s: imported as a draft, missing %2$s. Fill them in and publish.', 'wb-listora' ), $where, implode( ', ', $missing ) );
 }
+
+/**
+ * Before an import saves a row: the fields whose value cannot be read. A value that is lost whole is taken
+ * out of the row, so it neither looks filled in nor clears what a listing already has.
+ *
+ * @since 2.3.1
+ *
+ * @param array<string,mixed> $fields    Row values by field key.
+ * @param string              $type_slug Listing type of the row.
+ * @param string              $prefix    What the field keys start with; other keys are left alone.
+ * @return string[] Field labels; empty when all is read.
+ */
+function wb_listora_import_unread( array &$fields, string $type_slug = '', string $prefix = '' ): array {
+	$unread   = array();
+	$registry = \WBListora\Core\Listing_Type_Registry::instance();
+	$types    = array_filter( array_merge( array( $registry->get( $type_slug ) ), array_values( $registry->get_all() ) ) );
+	$blank    = static function ( $value ): bool {
+		$filled = false;
+		$value  = is_string( $value ) ? json_decode( $value, true ) ?? $value : $value;
+		$value  = (array) $value;
+		array_walk_recursive(
+			$value,
+			static function ( $leaf, $key ) use ( &$filled ) {
+				// A day or a currency on its own says nothing.
+				$filled = $filled || ( ! in_array( $key, array( 'day', 'currency' ), true ) && is_scalar( $leaf ) && false !== $leaf && '' !== trim( (string) $leaf ) );
+			}
+		);
+		return ! $filled;
+	};
+
+	foreach ( $fields as $key => $value ) {
+		if ( ! str_starts_with( (string) $key, $prefix ) || $blank( $value ) ) {
+			continue;
+		}
+		$name  = substr( (string) $key, strlen( $prefix ) );
+		$field = null;
+		foreach ( $types as $type ) {
+			$field = $type->get_field( $name );
+			if ( $field ) {
+				break;
+			}
+		}
+		if ( ! $field || 'checkbox' === $field->get_type() ) {
+			continue;
+		}
+
+		$clean = call_user_func( $field->get_sanitize_callback(), $value );
+		$lost  = $blank( $clean );
+		$part  = false;
+		if ( 'price' === $field->get_type() ) {
+			// "1.250" may be a thousand or one and a quarter, so a file's plain number is not guessed either.
+			$lost = $lost || ( is_string( $value ) && preg_match( '/^[1-9]\d{0,2}\.\d{3}$/', trim( $value ) ) );
+		} elseif ( 'business_hours' === $field->get_type() ) {
+			$lost = ! wb_listora_normalize_hours( $clean );
+		} elseif ( 'file' === $field->get_type() ) {
+			$lost = ! $clean;
+		} elseif ( 'social_links' === $field->get_type() ) {
+			$links = is_string( $value ) ? json_decode( $value, true ) : $value;
+			$links = is_array( $links ) ? array_filter( $links ) : preg_grep( '/\w\.\w/', (array) preg_split( '/[\s,;|]+/', (string) $value ) );
+			$part  = count( $clean ) < count( (array) $links );
+		}
+
+		if ( $lost ) {
+			unset( $fields[ $key ] );
+		}
+		if ( $lost || $part ) {
+			$unread[] = $field->get_label();
+		}
+	}
+	return $unread;
+}
+
+/**
+ * The report line for values wb_listora_import_unread() could not read.
+ *
+ * @since 2.3.1
+ *
+ * @param string   $where  "Row 12", "Feature 3" or the listing's title.
+ * @param string[] $unread Field labels.
+ * @return string
+ */
+function wb_listora_import_unread_message( string $where, array $unread ): string {
+	/* translators: 1: row reference such as "Row 12", 2: comma-separated field names */
+	return sprintf( __( '%1$s: could not read %2$s in full. Check the listing and complete it by hand.', 'wb-listora' ), $where, implode( ', ', $unread ) );
+}

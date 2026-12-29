@@ -56,4 +56,21 @@ class ClaimApprovalOrderTest extends WP_UnitTestCase {
 		$this->assertSame( 'updated', Claims_Controller::change_status( $claim, 'approved', 'test' ) );
 		$this->assertSame( $claimant, (int) get_post_field( 'post_author', $listing ) );
 	}
+
+	public function test_a_claim_by_a_member_waiting_for_deletion_is_not_approved() {
+		$owner    = self::factory()->user->create();
+		$claimant = self::factory()->user->create();
+		$listing  = self::factory()->post->create( array( 'post_type' => 'listora_listing', 'post_author' => $owner ) );
+		$claim    = $this->claim( $listing, $claimant );
+		update_user_option( $claimant, \WBListora\Privacy\Account_Deletion::PAUSE_OPTION, time() + WEEK_IN_SECONDS );
+
+		$this->assertSame( 'claimant_leaving', Claims_Controller::change_status( $claim, 'approved', 'test' ) );
+		$this->assertSame( $owner, (int) get_post_field( 'post_author', $listing ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$request = new WP_REST_Request( 'PUT', '/listora/v1/claims/' . $claim );
+		$request->set_body_params( array( 'status' => 'approved' ) );
+		$this->assertSame( 409, rest_do_request( $request )->get_status() );
+		$this->assertSame( 'updated', Claims_Controller::change_status( $claim, 'rejected', 'test' ), 'It can still be rejected.' );
+	}
 }

@@ -54,6 +54,12 @@
 	--listora-bg-muted:     color-mix(in srgb, var(--wp--preset--color--contrast, #1a1a1a) 7%, var(--wp--preset--color--base, #ffffff));
 	--listora-bg-subtle:    color-mix(in srgb, var(--wp--preset--color--contrast, #1a1a1a) 4%, var(--wp--preset--color--base, #ffffff));
 
+	/* ── Buttons ──────────────────────────────────────────────────
+	   Same colour as BuddyNext's buttons where it runs (it owns the brand
+	   colour then, and --listora-primary follows it), else the theme's own. */
+	--listora-button-bg:       var(--bn-accent-solid, var(--reign-site-button-bg-color, var(--listora-primary)));
+	--listora-button-bg-hover: var(--bn-accent-700, var(--reign-site-button-bg-hover-color, var(--listora-primary-hover)));
+
 	/* ── Borders ──────────────────────────────────────────────────
 	   default from Reign's border token; subtle / divider lighten toward
 	   the surface, strong darkens toward the text. card/input tokens carry
@@ -65,5 +71,10 @@
 	--listora-border-strong:   color-mix(in srgb, var(--reign-site-border-color, var(--global-border-color, #e0e0e0)) 65%, var(--wp--preset--color--contrast, #1a1a1a));
 	--listora-card-border:     1px solid var(--reign-site-border-color, var(--reign-site-border-color, var(--global-border-color, #e0e0e0)));
 	--listora-input-border:    1px solid var(--reign-site-border-color, var(--global-border-color, #c3c4c7));
+}
+
+/* Dark: Reign lightens its brand colour for text, so fills start from its button colour. */
+:is(.wp-theme-reign-theme, .wp-theme-reign):is(.dark-scheme, .dark-mode) {
+	--listora-fill-source: var(--bn-accent-solid, var(--reign-site-button-bg-color, var(--listora-primary)));
 }
 }

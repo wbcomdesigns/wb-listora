@@ -168,6 +168,18 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		$this->assertDoesNotMatchRegularExpression( '/<option value="offered"\s+selected/', $html );
 	}
 
+	public function test_the_map_area_in_the_address_reaches_the_script() {
+		$area = array( 'ne_lat' => 51.6, 'ne_lng' => 0.1, 'sw_lat' => 51.4, 'sw_lng' => -0.3 );
+
+		$_GET = array( 'listora_bounds' => array_map( 'strval', $area ) );
+		( new \WBListora\Assets() )->enqueue_frontend();
+		$this->assertSame( $area, wp_interactivity_state( 'listora/directory' )['mapBounds'] ?? null );
+
+		$_GET = array();
+		( new \WBListora\Assets() )->enqueue_frontend();
+		$this->assertNull( wp_interactivity_state( 'listora/directory' )['mapBounds'] );
+	}
+
 	public function test_the_fields_route_names_each_filters_search_param() {
 		do_action( 'rest_api_init' );
 		$response = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/listing-types/' . self::TYPE . '/fields' ) );
@@ -176,5 +188,38 @@ class FieldFiltersFromUrlTest extends WP_UnitTestCase {
 		// The store fetches this route on a type-chip switch; a raw `type` would be read as the listing type.
 		$this->assertSame( 'field_type', $params['type'] ?? null );
 		$this->assertSame( 'cuisine', $params['cuisine'] ?? null );
+	}
+
+	public function test_a_field_with_a_category_condition_filters_only_for_that_category() {
+		$hostels = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Hostels', 'slug' => 'hostels-t' ) );
+		$small   = self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Small hostels', 'slug' => 'small-hostels-t', 'parent' => $hostels ) );
+		self::factory()->term->create( array( 'taxonomy' => 'listora_listing_cat', 'name' => 'Rentals', 'slug' => 'rentals-t' ) );
+		$field = static fn( string $key, $condition ) => array( 'key' => $key, 'type' => 'text', 'label' => $key, 'filterable' => true, 'conditional' => $condition );
+		\WBListora\Core\Listing_Type_Registry::instance()->register(
+			'cond-test',
+			new \WBListora\Core\Listing_Type(
+				'cond-test',
+				array( 'name' => 'Condition test' ),
+				array(
+					array(
+						'key'    => 'main',
+						'label'  => 'Main',
+						'fields' => array(
+							$field( 'meals', null ),
+							$field( 'dorm', array( 'field' => '_category', 'operator' => 'contains', 'value' => (string) $hostels ) ),
+							$field( 'garden', array( 'field' => '_category', 'operator' => 'not_contains', 'value' => (string) $hostels ) ),
+						),
+					),
+				)
+			)
+		);
+		$params = array( 'listora_meals' => 'a', 'listora_dorm' => 'b', 'listora_garden' => 'c' );
+		$keys   = static fn( $category ) => array_keys( wb_listora_field_filters( 'cond-test', $params, $category ) );
+
+		$this->assertSame( array( 'meals', 'dorm' ), $keys( 'hostels-t' ) );
+		$this->assertSame( array( 'meals', 'dorm' ), $keys( $small ), 'A subcategory counts as its parent.' );
+		$this->assertSame( array( 'meals', 'garden' ), $keys( 'rentals-t' ) );
+		$this->assertSame( array( 'meals', 'garden' ), $keys( '' ), 'All categories.' );
+		$this->assertSame( array( 'meals', 'dorm', 'garden' ), $keys( null ), 'An app that names no category.' );
 	}
 }

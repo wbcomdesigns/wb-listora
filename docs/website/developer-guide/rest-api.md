@@ -57,7 +57,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 | `POST` | `/listora/v1/listings/bulk` | Public | `Listings_Controller::get_bulk` | Fetch up to 50 listings by ID (offline cache) |
 | `DELETE` | `/listora/v1/listings/{id}` | `delete_listing_permissions` | `Listings_Controller::delete_listing` | Owner soft-delete |
 | `POST` | `/listora/v1/listings/{id}/deactivate` | `deactivate_listing_permissions` | `Listings_Controller::deactivate_listing` | Owner hides their listing from the directory (sets listor… |
-| `GET` | `/listora/v1/listings/{id}/detail` | Public | `Listings_Controller::get_listing` | Single listing detail (card or full). Carries `owner: { name, url }` - the public "Listed by" name. The key is ABSENT, not null, when the Show Who Listed It feature is off. List and card payloads omit it deliberately, to avoid a user lookup per row. `fields` lists the listing page's rows as text ready to show: `key`, `label`, `value`, `type`, `url` (links, phones, emails, files, videos; else empty) and `group` (the tab's label). `actions` lists what a visitor can do, main action first: `key`, `label`, `url`, `kind` (`external`, `phone` or `email`), and `in_person` on `tickets` and `enroll`. `meta` stays raw. |
+| `GET` | `/listora/v1/listings/{id}/detail` | Public | `Listings_Controller::get_listing` | Single listing detail (card or full). Carries `owner: { name, url }` - the public "Listed by" name. The key is ABSENT, not null, when the Show Who Listed It feature is off. List and card payloads omit it deliberately, to avoid a user lookup per row. `fields` lists the listing page's rows as text ready to show: `key`, `label`, `value`, `type`, `url` (links, phones, emails, files, videos; else empty) and `group` (the tab's label). `actions` lists what a visitor can do, main action first: `key`, `label`, `url`, `kind` (`external`, `phone` or `email`), and `in_person` on `tickets` and `enroll`. `meta` stays raw. A rejected listing, which only its owner and moderators can read, has `rejection_reason` (empty when none was given). |
 | `POST` | `/listora/v1/listings/{id}/feature` | `feature_listing_permissions` | `Listings_Controller::feature_listing` | Upgrade listing to Featured |
 | `GET` | `/listora/v1/listings/{id}/related` | Public | `Listings_Controller::get_related` | Related listings |
 | `POST` | `/listora/v1/listings/{id}/renew` | `renew_listing_permissions` | `Listings_Controller::renew_listing` | Renew expired listing |
@@ -111,7 +111,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409. Each review sends `author_exists`: `false` when the author's account was deleted or erased, so there is nobody to block. It also sends `user_voted`: `true` when the signed-in member already marked that review helpful, `false` for a guest |
+| `GET, POST` | `/listora/v1/listings/{listing_id}/reviews` | Auth | `Reviews_Controller::get_listing_reviews / create_review` | List reviews / submit new review. `hidden_total` counts reviews in the rating that a block hides from this member. A title is required, up to 500 characters. The text holds up to 5,000 characters (filter `wb_listora_review_max_length`). The list sends `viewer_review`: the signed-in member's own review here as `{ id, status }` (`approved`, `pending` or `rejected`), or `null` when they have none. With one, a new review is refused with 409. Each review sends `author_exists`: `false` when the author's account was deleted or erased, so there is nobody to block. It also sends `user_voted`: `true` when the signed-in member already marked that review helpful, `false` for a guest |
 
 ## Search (2)
 
@@ -154,7 +154,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
-| `GET` | `/listora/v1/dashboard/notifications` | `logged_in_permissions` | `Dashboard_Controller::get_notifications` | In-app notifications, in pages (`page`, `per_page` up to 50, since 2.2.0) |
+| `GET` | `/listora/v1/dashboard/notifications` | `logged_in_permissions` | `Dashboard_Controller::get_notifications` | In-app notifications, in pages (`page`, `per_page` up to 50, since 2.2.0). A `listing_rejected` row has `rejection_reason` |
 | `PUT` | `/listora/v1/dashboard/notifications/read` | `logged_in_permissions` | `Dashboard_Controller::mark_notifications_read` | Mark notifications read |
 | `GET, PUT` | `/listora/v1/dashboard/profile` | `logged_in_permissions` | `Dashboard_Controller::get_profile / update_profile` | Dashboard profile (name, bio). `notification_events` lists the `key` and `name` of each email the member can switch off; a kind the site turned off is left out (since 2.2.0). `deactivated` says whether the member deactivated their account (since 2.3.0) |
 | `GET` | `/listora/v1/dashboard/stats` | `logged_in_permissions` | `Dashboard_Controller::get_stats` | User dashboard stats (60s transient) |
@@ -173,7 +173,7 @@ App config, listing types, search, listing detail and favorites send an `ETag` h
 | Method | Route | Auth | Handler | Purpose |
 |---|---|---|---|---|
 | `GET, PUT, DELETE` | `/listora/v1/settings` | Admin | `Settings_Controller::get_all_settings / update_settings / reset_settings` | Plugin settings CRUD. PUT saves nothing and answers 400 when a key is not a setting (`listora_unknown_setting`) or a value is not one of a setting's choices (`listora_invalid_setting`). |
-| `GET` | `/listora/v1/settings/app-config` | Public | `Settings_Controller::get_app_config` | Public bootstrap config (app/frontend). `report_reasons.listing` and `report_reasons.review` list the reasons the two report routes accept, and `branding.app_name` is the site title as plain text (since 2.2.0) |
+| `GET` | `/listora/v1/settings/app-config` | Public | `Settings_Controller::get_app_config` | Public bootstrap config (app/frontend). `report_reasons.listing` and `report_reasons.review` list the reasons the two report routes accept, `branding.app_name` is the site title as plain text (since 2.2.0), `auth.password` is false when the site switched off sign-in with a WordPress password, and `limits` gives the longest `review_title`, `review_content`, `display_name` and `bio` in characters (both since 2.3.1) |
 | `GET` | `/listora/v1/settings/export` | Admin | `Settings_Controller::export_settings` | Export settings JSON |
 | `POST` | `/listora/v1/settings/import` | Admin | `Settings_Controller::import_settings` | Import settings JSON |
 | `GET` | `/listora/v1/settings/maps` | Public | `Settings_Controller::get_map_settings` | Public map config |
@@ -405,6 +405,10 @@ For the Listora app, since 2.2.0. The app config sends `features.native_push: tr
 
 | Method | Route | Permission | Purpose |
 |---|---|---|---|
+| GET | `/account/delete` | auth | Where the member's own deletion stands: `status` (`none`, `pending` until the email link is opened, `scheduled` while the account is paused, `deleting` once it started), `delete_after` (UTC), `delete_after_label`, `can_cancel` and `message` |
+| POST | `/account/delete` | auth | Ask to delete the account. Body: `confirm` = `DELETE` and the account `password` (not needed for an account with no password). Emails a confirmation link; opening it pauses the account for 7 days (filter `wb_listora_account_delete_wait`), then everything the member posted is deleted in small background steps and the account goes. Administrators get 403 |
+| POST | `/account/delete/cancel` | auth | Cancel before the deleting starts: the account and everything in it come back. 409 once deleting has started or when there is nothing to cancel |
+| DELETE | `/me` | auth | Older app versions: `confirm` = `DELETE`. Files the same request as POST `/account/delete` (the email link is the consent); nothing is deleted at once |
 | POST | `/me/push-tokens` | auth | Add this phone. Body: `token`, an Expo push token such as `ExponentPushToken[xxxx]`. Answers 201. The phone moves to this member if someone else used it before. A member keeps the five newest phones |
 | DELETE | `/me/push-tokens` | auth | Remove this phone, same `token`. Send it before the member signs out |
 
@@ -529,6 +533,8 @@ wp eval 'foreach ( rest_get_server()->get_routes() as $r => $h ) { if ( 0 === st
 | `GET, POST` | `/listora/v1/manage/setup` | `permission` |
 | `GET, POST` | `/listora/v1/manage/terms` | closure |
 | `POST, PUT, PATCH, DELETE` | `/listora/v1/manage/terms/{id}` | closure |
+| `GET, POST` | `/listora/v1/account/delete` | `logged_in_permissions` |
+| `POST` | `/listora/v1/account/delete/cancel` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me` | `logged_in_permissions` |
 | `GET, POST` | `/listora/v1/me/blocks` | `logged_in_permissions` |
 | `DELETE` | `/listora/v1/me/blocks/{user_id}` | `logged_in_permissions` |

@@ -102,7 +102,7 @@ A scripted, scene-by-scene walkthrough showing what a real Listora directory loo
 **Reference screenshots:** `pricing-plans-admin.png`, `credits-and-plans.png`, `buy-credits-page.png`, `transactions.png`, `coupons.png`
 
 **Voiceover:**
-> Pro adds the business model. Define pricing plans - free Basic, paid Featured, premium Premium - with credit costs, durations, and entitlements. Vendors buy credit packs through any of the 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships bridged out of the box. Hold-and-Commit activation means credits are reserved on plan start and only deducted on publish - a half-paid listing never half-publishes. Add coupons. Track every transaction in the audit log.
+> Pro adds the business model. Define pricing plans - free Basic, paid Featured, premium Premium - with credit costs, durations, and entitlements. Vendors buy credit packs through any of the 7 payment integrations: Stripe and PayPal direct, plus WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, and WooMemberships bridged out of the box. Hold-and-Commit activation means credits are reserved on plan start and only deducted once the plan is active - a half-paid listing never half-publishes. Add coupons. Track every transaction in the audit log.
 
 **Pacing note:** Name-drop the payment integrations quickly - one breath. The Hold-and-Commit sentence gets a natural pause before it, then deliver it clean.
 

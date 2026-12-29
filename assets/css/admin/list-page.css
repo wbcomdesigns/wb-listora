@@ -52,7 +52,7 @@
 
 .listora-filter-tab.is-active .listora-filter-tab__count {
 	background: color-mix(in srgb, var(--listora-accent) 14%, transparent);
-	color: var(--listora-accent);
+	color: var(--listora-accent-hover, var(--listora-accent));
 }
 
 /* ─── Filter Bar ─── */
@@ -238,10 +238,6 @@
 .listora-review-excerpt__full .listora-rating {
 	display: inline-flex;
 	color: var(--listora-warning);
-}
-
-.listora-review-excerpt__full .listora-rating__star--empty {
-	opacity: 0.3;
 }
 
 /* ─── Table Footer ─── */

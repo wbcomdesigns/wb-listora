@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 use WBListora\Admin\Report_Metabox;
 use WBListora\Admin\User_Moderation;
+use WBListora\Core\Member_Reports;
 use WBListora\Core\Member_Suspension;
 use WBListora\Core\Reviews_Model;
 use WP_REST_Controller;
@@ -108,6 +109,51 @@ class Moderation_Controller extends WP_REST_Controller {
 
 		register_rest_route(
 			$this->namespace,
+			'/members/reports',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_member_reports' ),
+				'permission_callback' => array( $this, 'member_permissions' ),
+				'args'                => $paging,
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/members/(?P<user_id>[\d]+)/report',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'report_member' ),
+				'permission_callback' => array( $this, 'report_member_permissions' ),
+				'args'                => array(
+					'reason'  => array(
+						'type'     => 'string',
+						'required' => true,
+						'enum'     => array_keys( Member_Reports::reasons() ),
+					),
+					'details' => array(
+						'type'              => 'string',
+						'default'           => '',
+						'maxLength'         => 1000,
+						'validate_callback' => 'rest_validate_request_arg',
+						'sanitize_callback' => 'wb_listora_clean_text',
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
+			'/members/(?P<user_id>[\d]+)/reports',
+			array(
+				'methods'             => WP_REST_Server::DELETABLE,
+				'callback'            => array( $this, 'clear_member_reports' ),
+				'permission_callback' => array( $this, 'clear_member_permissions' ),
+			)
+		);
+
+		register_rest_route(
+			$this->namespace,
 			'/members/suspended',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -194,6 +240,17 @@ class Moderation_Controller extends WP_REST_Controller {
 			return new \WP_Error( 'listora_not_found', __( 'Member not found.', 'wb-listora' ), array( 'status' => 404 ) );
 		}
 		return User_Moderation::can_target( $user_id );
+	}
+
+	/**
+	 * Moderator, and a member whose reports they may clear.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return bool|\WP_Error
+	 */
+	public function clear_member_permissions( $request ) {
+		$allowed = $this->target_permissions( $request );
+		return false === $allowed ? User_Moderation::can_clear_reports( (int) $request['user_id'] ) : $allowed;
 	}
 
 	/**
@@ -297,6 +354,94 @@ class Moderation_Controller extends WP_REST_Controller {
 			array(
 				'listing_id' => $id,
 				'cleared'    => $cleared,
+			)
+		);
+	}
+
+	/**
+	 * Who may report a member: a signed-in member, never about themselves, while the site has it on.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return bool|\WP_Error
+	 */
+	public function report_member_permissions( $request ) {
+		if ( ! wb_listora_feature_enabled( 'report_members' ) ) {
+			return new \WP_Error( 'listora_reports_disabled', __( 'Member reports are not enabled.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+
+		$member = wb_listora_require_logged_in();
+		if ( is_wp_error( $member ) ) {
+			return $member;
+		}
+
+		if ( ! get_userdata( (int) $request['user_id'] ) ) {
+			return new \WP_Error( 'listora_not_found', __( 'Member not found.', 'wb-listora' ), array( 'status' => 404 ) );
+		}
+
+		if ( (int) $request['user_id'] === get_current_user_id() ) {
+			return new \WP_Error( 'listora_forbidden', __( 'You cannot report yourself.', 'wb-listora' ), array( 'status' => 403 ) );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Report a member.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|\WP_Error
+	 */
+	public function report_member( $request ) {
+		$rate_check = \WBListora\Rate_Limiter::check( 'member_report' );
+		if ( is_wp_error( $rate_check ) ) {
+			return $rate_check;
+		}
+
+		$stored = Member_Reports::add( (int) $request['user_id'], get_current_user_id(), (string) $request['reason'], (string) $request['details'] );
+		if ( is_wp_error( $stored ) ) {
+			return $stored;
+		}
+
+		return new WP_REST_Response( array( 'reported' => true ), 200 );
+	}
+
+	/**
+	 * Reported members with their reports, one page.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function get_member_reports( $request ) {
+		$per_page = (int) $request['per_page'];
+		$query    = Member_Reports::query( (int) $request['page'], $per_page, current_user_can( 'manage_options' ) ? 0 : get_current_user_id() );
+
+		$items = array();
+		foreach ( $query->get_results() as $user ) {
+			$items[] = array(
+				'user_id'      => (int) $user->ID,
+				'display_name' => $user->display_name,
+				'reports'      => self::plain_reports( Member_Reports::get( (int) $user->ID ) ),
+			);
+		}
+
+		return $this->paged( $items, (int) $query->get_total(), $per_page );
+	}
+
+	/**
+	 * Clear a member's reports.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function clear_member_reports( $request ) {
+		$id      = (int) $request['user_id'];
+		$cleared = count( Member_Reports::get( $id ) );
+		Member_Reports::clear( $id );
+
+		return new WP_REST_Response(
+			array(
+				'user_id' => $id,
+				'cleared' => $cleared,
 			)
 		);
 	}

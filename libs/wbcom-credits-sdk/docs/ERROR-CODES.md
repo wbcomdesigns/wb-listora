@@ -32,6 +32,10 @@ Always keep a generic fallback message for a code you do not recognise.
 | `unknown_pack` | 404 | The `pack_id` is not one of the slug's packs (removed, or a stale page). | That credit pack is no longer available. Please refresh. |
 | `missing_input` | 400 | Neither `pack_id` nor `credits` was sent. | Select a credit pack or enter a custom amount. |
 | `credits_out_of_bounds` | 400 | A custom amount is outside the slug's minimum and maximum. | Enter a number of credits within the allowed range. |
+| `amount_out_of_bounds` | 400 | An `amount_money` is below the slug's minimum top-up or above its maximum (1.15.0). | Enter an amount within the allowed range. |
+| `invalid_amount` | 400 | `amount_money` is not a number (1.15.0). | Enter a valid amount. |
+| `amount_not_supported` | 400 | `amount_money` was sent to a credits-mode (not money-mode) slug (1.15.0). A consumer set-up fault. | Generic fallback. |
+| `currency_mismatch` | 500 | The slug's pricing currency differs from its money currency, so an exact amount cannot be credited 1:1 (1.15.0). A consumer set-up fault. | Generic fallback. |
 | `plugin_not_registered` | 404 | The slug is not registered with the SDK. A consumer set-up fault. | Generic fallback. |
 | `pricing_not_configured` | 503 | The slug registered no pricing. A consumer set-up fault. | Generic fallback. |
 | `callback_not_configured` | 503 | A custom amount was sent but the slug has no price callback. | Generic fallback. |
