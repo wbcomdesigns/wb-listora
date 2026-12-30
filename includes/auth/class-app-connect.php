@@ -140,6 +140,33 @@ class App_Connect {
 	}
 
 	/**
+	 * Why the app is off, when Pro is the reason.
+	 *
+	 * One answer for the app-config `disabled` block, the sign-in route's 403 and the App sign-in notice on
+	 * Settings > Advanced, so the owner and the app read the same cause.
+	 *
+	 * @since 2.3.3
+	 *
+	 * @return string 'pro_inactive', 'licence_inactive', or '' when the app is on or a site filter closed it.
+	 */
+	public static function off_reason(): string {
+		if ( self::app_enabled() ) {
+			return '';
+		}
+		if ( ! defined( 'WB_LISTORA_PRO_VERSION' ) ) {
+			return 'pro_inactive';
+		}
+		/**
+		 * Filter whether this site holds a valid WB Listora Pro licence. Pro answers it; fail closed.
+		 *
+		 * @since 2.3.3
+		 *
+		 * @param bool $licensed False until Pro says otherwise.
+		 */
+		return apply_filters( 'wb_listora_pro_licensed', false ) ? '' : 'licence_inactive';
+	}
+
+	/**
 	 * The `auth` block published on the app-config — the standard shape every
 	 * Wbcom product advertises, so ONE app-side reader serves the whole fleet.
 	 *
