@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T16:27:24+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:58:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -297,7 +297,7 @@ msgstr ""
 
 #: blocks/listing-detail/render.php:571
 #: blocks/listing-detail/render.php:1110
-#: blocks/user-dashboard/render.php:908
+#: blocks/user-dashboard/render.php:912
 #: includes/class-template-helpers.php:503
 #: includes/privacy/class-privacy-exporter.php:442
 #: templates/blocks/user-dashboard/nav.php:173
@@ -565,7 +565,7 @@ msgid "You cannot add another listing now"
 msgstr ""
 
 #: blocks/listing-submission/render.php:232
-#: blocks/user-dashboard/render.php:1032
+#: blocks/user-dashboard/render.php:1036
 #: includes/class-template-helpers.php:719
 #: templates/blocks/user-dashboard/tab-credits.php:254
 #: templates/blocks/user-dashboard/tab-credits.php:307
@@ -670,7 +670,7 @@ msgid "Hello, %s!"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:591
-#: blocks/user-dashboard/render.php:797
+#: blocks/user-dashboard/render.php:801
 #: includes/admin/class-admin.php:1518
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -681,31 +681,31 @@ msgid "Add Listing"
 msgstr ""
 
 #. translators: %s: date
-#: blocks/user-dashboard/render.php:636
+#: blocks/user-dashboard/render.php:637
 #, php-format
 msgid "Your account is paused and will be deleted on %s, with everything you posted."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:640
-#: includes/admin/class-account-deletions-page.php:63
+#: blocks/user-dashboard/render.php:644
+#: includes/admin/class-account-deletions-page.php:65
 #: templates/blocks/user-dashboard/tab-profile.php:352
 #: templates/blocks/user-dashboard/tab-profile.php:356
 msgid "Cancel deletion"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:643
+#: blocks/user-dashboard/render.php:647
 #: includes/rest/class-account-controller.php:396
 msgid "Deletion cancelled. Your account is back to normal."
 msgstr ""
 
 #. translators: %s: the section name from the link
-#: blocks/user-dashboard/render.php:651
+#: blocks/user-dashboard/render.php:655
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
 msgstr ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:690
+#: blocks/user-dashboard/render.php:694
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
 msgid_plural "%d listings are paused and need credits to go live"
@@ -713,7 +713,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:703
+#: blocks/user-dashboard/render.php:707
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
 msgid_plural "%d listings are waiting for you to verify your email"
@@ -721,7 +721,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:716
+#: blocks/user-dashboard/render.php:720
 #, php-format
 msgid "%d listing is awaiting review by the site team"
 msgid_plural "%d listings are awaiting review by the site team"
@@ -729,7 +729,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of messages
-#: blocks/user-dashboard/render.php:733
+#: blocks/user-dashboard/render.php:737
 #, php-format
 msgid "%d message is waiting for your reply"
 msgid_plural "%d messages are waiting for your reply"
@@ -737,7 +737,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of reviews
-#: blocks/user-dashboard/render.php:741
+#: blocks/user-dashboard/render.php:745
 #, php-format
 msgid "%d review of your listings has no reply"
 msgid_plural "%d reviews of your listings have no reply"
@@ -745,7 +745,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:749
+#: blocks/user-dashboard/render.php:753
 #, php-format
 msgid "%d listing expires soon"
 msgid_plural "%d listings expire soon"
@@ -753,7 +753,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:762
+#: blocks/user-dashboard/render.php:766
 #, php-format
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
@@ -761,7 +761,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of claims
-#: blocks/user-dashboard/render.php:775
+#: blocks/user-dashboard/render.php:779
 #, php-format
 msgid "%d claim is awaiting a decision"
 msgid_plural "%d claims are awaiting a decision"
@@ -769,38 +769,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: credit balance
-#: blocks/user-dashboard/render.php:782
+#: blocks/user-dashboard/render.php:786
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:794
+#: blocks/user-dashboard/render.php:798
 msgid "Add your first listing"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:795
+#: blocks/user-dashboard/render.php:799
 msgid "Your listings, reviews and messages will show here."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:803
+#: blocks/user-dashboard/render.php:807
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:808
+#: blocks/user-dashboard/render.php:812
 msgid "Next steps"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:822
+#: blocks/user-dashboard/render.php:826
 msgid "Dashboard summary - click a card to open its tab"
 msgstr ""
 
 #. translators: %d: count of active listings
-#: blocks/user-dashboard/render.php:844
+#: blocks/user-dashboard/render.php:848
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:852
+#: blocks/user-dashboard/render.php:856
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: includes/integrations/class-product-pages.php:179
@@ -810,12 +810,12 @@ msgid "Active"
 msgstr ""
 
 #. translators: %d: count of listings not live yet
-#: blocks/user-dashboard/render.php:864
+#: blocks/user-dashboard/render.php:868
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:872
+#: blocks/user-dashboard/render.php:876
 #: includes/admin/class-admin.php:1835
 #: includes/admin/class-admin.php:1985
 #: includes/admin/class-admin.php:2268
@@ -824,12 +824,12 @@ msgid "Pending"
 msgstr ""
 
 #. translators: %d: count of reviews
-#: blocks/user-dashboard/render.php:882
+#: blocks/user-dashboard/render.php:886
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:890
+#: blocks/user-dashboard/render.php:894
 #: includes/admin/class-admin.php:518
 #: includes/admin/class-admin.php:519
 #: includes/admin/class-admin.php:979
@@ -852,24 +852,24 @@ msgid "Reviews"
 msgstr ""
 
 #. translators: %d: count of saved listings
-#: blocks/user-dashboard/render.php:900
+#: blocks/user-dashboard/render.php:904
 #, php-format
 msgid "Saved listings: %d. Open Saved tab."
 msgstr ""
 
 #. translators: 1: total claims, 2: claims awaiting review
-#: blocks/user-dashboard/render.php:925
+#: blocks/user-dashboard/render.php:929
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
 msgstr ""
 
 #. translators: %d: claims awaiting review
-#: blocks/user-dashboard/render.php:938
+#: blocks/user-dashboard/render.php:942
 #, php-format
 msgid "Claims (%d pending)"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:942
+#: blocks/user-dashboard/render.php:946
 #: includes/admin/class-admin.php:528
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:2253
@@ -880,50 +880,50 @@ msgstr ""
 msgid "Claims"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:976
 msgid "Your listings this month"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:978
 msgid "Your listings (last 30 days)"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:976
+#: blocks/user-dashboard/render.php:980
 msgid "Your Listings"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:986
+#: blocks/user-dashboard/render.php:990
 msgid "Active + Pending"
 msgstr ""
 
 #. translators: period label such as "this month" or "in last 30 days".
-#: blocks/user-dashboard/render.php:989
+#: blocks/user-dashboard/render.php:993
 #, php-format
 msgid "Used %s"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:996
+#: blocks/user-dashboard/render.php:1000
 msgid "∞"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:998
+#: blocks/user-dashboard/render.php:1002
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:1002
+#: blocks/user-dashboard/render.php:1006
 #: includes/admin/class-credits-settings-tab.php:440
 #: includes/admin/class-credits-settings-tab.php:482
 #: includes/admin/class-credits-settings-tab.php:530
 msgid "Unlimited"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:1004
+#: blocks/user-dashboard/render.php:1008
 msgid "Remaining"
 msgstr ""
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1017
+#: blocks/user-dashboard/render.php:1021
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural "You have reached your limit. Submit another listing for %d credits."
@@ -931,7 +931,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: period label, 2: credits cost.
-#: blocks/user-dashboard/render.php:1023
+#: blocks/user-dashboard/render.php:1027
 #, php-format
 msgid "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural "You have reached your limit %1$s. Submit another listing for %2$d credits."
@@ -939,53 +939,57 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1039
+#: blocks/user-dashboard/render.php:1043
 #, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-account-deletions-page.php:59
+#: includes/admin/class-account-deletions-page.php:54
+msgid "Starts soon"
+msgstr ""
+
+#: includes/admin/class-account-deletions-page.php:61
 msgid "Being deleted now"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:66
+#: includes/admin/class-account-deletions-page.php:68
 msgid "The account is unpaused and everything the member posted comes back. They can ask again from the app."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:76
+#: includes/admin/class-account-deletions-page.php:78
 #: includes/admin/class-admin.php:560
 #: includes/admin/class-admin.php:561
 msgid "Account deletions"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:78
+#: includes/admin/class-account-deletions-page.php:80
 msgid "Members who asked to delete their account and confirmed it. Their account is paused until the date shown, then everything they posted is deleted. Requests not confirmed yet are in Tools > Erase Personal Data."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:84
+#: includes/admin/class-account-deletions-page.php:86
 msgid "Deletion cancelled. The account is back to normal."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:86
+#: includes/admin/class-account-deletions-page.php:88
 msgid "That deletion has already started or was already cancelled."
 msgstr ""
 
 #. translators: %s: number of members.
-#: includes/admin/class-account-deletions-page.php:95
+#: includes/admin/class-account-deletions-page.php:97
 #, php-format
 msgid "%s member waiting"
 msgid_plural "%s members waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-account-deletions-page.php:97
+#: includes/admin/class-account-deletions-page.php:99
 #: includes/class-template-helpers.php:3018
 msgid "Member"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:99
+#: includes/admin/class-account-deletions-page.php:101
 #: includes/admin/class-email-log-page.php:183
 #: includes/admin/class-leads-page.php:303
 #: includes/admin/class-settings-page.php:1585
@@ -1006,15 +1010,15 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:102
+#: includes/admin/class-account-deletions-page.php:104
 msgid "Deleted on"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:106
+#: includes/admin/class-account-deletions-page.php:108
 msgid "No account is waiting to be deleted"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:107
+#: includes/admin/class-account-deletions-page.php:109
 msgid "When a member confirms Delete my account, they appear here until the wait ends."
 msgstr ""
 

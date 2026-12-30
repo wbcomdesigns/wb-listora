@@ -102,6 +102,21 @@ class BoardFixes233Test extends WP_UnitTestCase {
 		$this->assertSame( 'publish', get_post_status( $this->listing ) );
 	}
 
+	public function test_a_late_deletion_shows_cancel_on_the_dashboard_and_the_admin_screen(): void {
+		$this->pause();
+		$this->end_wait();
+		$dashboard = do_blocks( '<!-- wp:listora/user-dashboard /-->' );
+		$this->assertStringContainsString( 'has not started', $dashboard );
+		$this->assertStringContainsString( 'listora-dashboard__notice--deletion', $dashboard );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		ob_start();
+		\WBListora\Admin\Account_Deletions_Page::render();
+		$screen = (string) ob_get_clean();
+		$this->assertStringContainsString( 'Starts soon', $screen );
+		$this->assertStringContainsString( 'Cancel deletion', $screen );
+	}
+
 	public function test_once_the_job_has_started_there_is_no_way_back(): void {
 		add_filter( 'wb_listora_account_delete_batch', static fn() => 1 );
 		$this->listing_by( $this->member );

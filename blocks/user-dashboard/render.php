@@ -624,18 +624,22 @@ if ( isset( $listora_tab_shown[ $default_tab ] ) && ! $listora_tab_shown[ $defau
 
 		<?php
 		// Account deletion pending: the date, and Cancel (the same service as the app and the owner's screen).
-		$listora_delete_after = \WBListora\Privacy\Account_Deletion::delete_after( (int) $user_id );
+		$listora_deletion = \WBListora\Privacy\Account_Deletion::payload( (int) $user_id );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display flag from our own redirect.
 		$listora_deletion_flag = isset( $_GET['listora_deletion'] ) ? sanitize_key( wp_unslash( $_GET['listora_deletion'] ) ) : '';
-		if ( $listora_delete_after > time() ) :
+		if ( 'scheduled' === $listora_deletion['status'] ) :
 			?>
 		<p class="listora-dashboard__notice listora-dashboard__notice--deletion" role="status">
 			<?php
-			printf(
-				/* translators: %s: date */
-				esc_html__( 'Your account is paused and will be deleted on %s, with everything you posted.', 'wb-listora' ),
-				esc_html( wb_listora_date_label( $listora_delete_after ) )
-			);
+			if ( strtotime( $listora_deletion['delete_after'] ) > time() ) {
+				printf(
+					/* translators: %s: date */
+					esc_html__( 'Your account is paused and will be deleted on %s, with everything you posted.', 'wb-listora' ),
+					esc_html( $listora_deletion['delete_after_label'] )
+				);
+			} else {
+				echo esc_html( $listora_deletion['message'] );
+			}
 			?>
 			<a class="listora-btn listora-btn--secondary listora-btn--sm" href="<?php echo esc_url( \WBListora\Privacy\Account_Deletion::cancel_url( (int) $user_id ) ); ?>"><?php esc_html_e( 'Cancel deletion', 'wb-listora' ); ?></a>
 		</p>
