@@ -69,11 +69,9 @@ class Auth_Controller extends WP_REST_Controller {
 					'permission_callback' => '__return_true',
 					'args'                => array(
 						'username' => array(
-							'required'          => true,
-							'type'              => 'string',
-							'maxLength'         => 100,
-							'validate_callback' => 'rest_validate_request_arg',
-							'description'       => __( 'Your email address or username.', 'wb-listora' ),
+							'required'    => true,
+							'type'        => 'string',
+							'description' => __( 'Your email address or username.', 'wb-listora' ),
 						),
 						'password' => array(
 							'required'    => true,
@@ -114,7 +112,7 @@ class Auth_Controller extends WP_REST_Controller {
 		// not idempotent (`member%4&a;1@...` becomes `member%41@...`, then `member@...`). A login it would change is
 		// refused with the uniform answer, so the bucket below is always keyed on the exact login core tries. No
 		// real login changes. Not counted as a failure; nothing is looked up.
-		$username = (string) $request->get_param( 'username' );
+		$username = trim( (string) $request->get_param( 'username' ) ); // A phone keyboard adds a space after an email.
 		// Core's cookie check treats empty() fields ("0" too) as "use the login cookie"; refuse them the same way.
 		if ( empty( $username ) || empty( trim( (string) $request->get_param( 'password' ) ) ) || strlen( $username ) > 100 || trim( sanitize_user( $username ) ) !== $username ) {
 			return App_Credentials::login_failed();

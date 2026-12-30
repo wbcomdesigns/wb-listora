@@ -36,11 +36,13 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		foreach ( array( '\\BuddyNext\\Auth\\TwoFactorService' => array( 'enabled', 'required' ), '\\WordfenceLS\\Controller_Users' => array( 'active', 'required' ), '\\WP2FA\\Admin\\Helpers\\User_Helper' => array( 'enforced' ), 'ITSEC_Two_Factor' => array( 'required' ) ) as $class => $props ) {
 			if ( class_exists( $class ) ) {
 				foreach ( $props as $prop ) {
-					$class::$$prop = array();
+					if ( property_exists( $class, $prop ) ) {
+						$class::$$prop = array();
+					}
 				}
 			}
 		}
-		if ( class_exists( 'ITSEC_Two_Factor' ) ) {
+		if ( class_exists( 'ITSEC_Two_Factor' ) && property_exists( 'ITSEC_Two_Factor', 'broken' ) ) {
 			\ITSEC_Two_Factor::$broken = false;
 		}
 		parent::tear_down();
@@ -90,7 +92,7 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 	public function test_spellings_core_would_rewrite_never_reach_the_account() {
 		// Each of these signs in as this member through core (some sanitize twice), so with a fresh bucket each would
 		// be a free run of guesses. They are refused, even with the right password, before any lookup.
-		$variants = array( 'member@example.org&amp;', 'member@example.org&nbsp;', 'member@example.org&#160;', ' member ', 'member&#039;', 'member%4&a;1@example.org', 'member%4%4&a;11' );
+		$variants = array( 'member@example.org&amp;', 'member@example.org&nbsp;', 'member@example.org&#160;', 'member&#039;', 'member%4&a;1@example.org', 'member%4%4&a;11' );
 		foreach ( $variants as $variant ) {
 			$response = $this->sign_in( $variant );
 			$this->assertSame( 401, $response->get_status(), $variant );
@@ -100,10 +102,16 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		$this->assertSame( 200, $this->sign_in( 'member@example.org' )->get_status(), 'The real spellings still sign in.' );
 	}
 
+	public function test_a_padded_login_is_trimmed_and_tried_as_the_trimmed_login() {
+		$this->assertSame( 200, $this->sign_in( ' member ' )->get_status() );
+		$this->assertSame( 1, $this->rows() );
+	}
+
 	public function test_an_over_long_login_is_refused_before_any_lookup() {
 		$response = $this->sign_in( str_repeat( 'a', 101 ) );
 
-		$this->assertSame( 400, $response->get_status(), 'The route schema caps the login at 100 characters.' );
+		$this->assertSame( 401, $response->get_status(), 'The callback answers like a wrong password, not a schema 400.' );
+		$this->assertSame( 'wb_listora_login_failed', $response->as_error()->get_error_code() );
 		$this->assertSame( 0, $this->rows() );
 	}
 
@@ -288,5 +296,63 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertSame( 'no-store', $response->get_headers()['Cache-Control'] ?? '' );
+	}
+
+	public function test_a_success_mid_run_keeps_the_address_count() {
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.202';
+		for ( $i = 0; $i < 29; $i++ ) {
+			$this->sign_in( 'nobody' . $i, 'wrong' );
+		}
+		$this->assertSame( 200, $this->sign_in( 'member' )->get_status(), 'The 30th try is allowed and right.' );
+		$this->assertSame( 401, $this->sign_in( 'nobody-last', 'wrong' )->get_status(), 'The 31st counts...' );
+
+		// ...so the address is now locked: a success did not reset it.
+		$this->assertSame( 429, $this->sign_in( 'member' )->get_status() );
+	}
+
+	public function test_a_success_clears_the_typed_login() {
+		for ( $i = 0; $i < 3; $i++ ) {
+			$_SERVER['REMOTE_ADDR'] = '198.51.100.' . ( 210 + $i );
+			$this->sign_in( 'member', 'wrong-' . $i );
+		}
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.220';
+		$this->assertSame( 200, $this->sign_in( 'member' )->get_status() );
+
+		// The login's three failures are gone: four more wrong tries do not lock it.
+		for ( $i = 0; $i < 4; $i++ ) {
+			$_SERVER['REMOTE_ADDR'] = '198.51.100.' . ( 230 + $i );
+			$this->assertSame( 401, $this->sign_in( 'member', 'wrong-' . $i )->get_status() );
+		}
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.240';
+		$this->assertSame( 200, $this->sign_in( 'member' )->get_status() );
+	}
+
+	public function test_the_app_config_says_whether_the_password_form_will_be_answered() {
+		update_option( 'wb_listora_app_password_login', 0 );
+		$this->assertFalse( \WBListora\Auth\App_Connect::auth_block()['password'] );
+
+		update_option( 'wb_listora_app_password_login', 1 );
+		$this->assertTrue( \WBListora\Auth\App_Connect::auth_block()['password'] );
+
+		add_filter( 'wp_is_application_passwords_available', '__return_false', 99 );
+		$this->assertFalse( \WBListora\Auth\App_Connect::auth_block()['password'], 'No secure connection, no password form.' );
+	}
+
+	/**
+	 * A two-factor plugin whose class is here but whose method is not (a version we do not know) is asked in vain,
+	 * so the member goes to the website. Last in the class on purpose: the class cannot be undefined, and from here
+	 * on every member of this process is sent to the website.
+	 */
+	public function test_a_two_factor_plugin_we_cannot_ask_counts_as_yes() {
+		$this->assertSame( 200, $this->sign_in( 'member' )->get_status(), 'Before the plugin appears, the member signs in.' );
+		foreach ( WP_Application_Passwords::get_user_application_passwords( $this->user_id ) as $row ) {
+			WP_Application_Passwords::delete_application_password( $this->user_id, $row['uuid'] );
+		}
+
+		require_once dirname( __DIR__ ) . '/stubs/two-factor-incomplete-two-factor.php'; // A Two_Factor_Core with no methods.
+
+		$response = $this->sign_in( 'member' );
+		$this->assertSame( 409, $response->get_status() );
+		$this->assertSame( 0, $this->rows() );
 	}
 }
