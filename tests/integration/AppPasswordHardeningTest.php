@@ -170,15 +170,28 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		$this->assertSame( 200, $this->sign_in( 'member' )->get_status() );
 	}
 
-	public function test_a_request_with_no_readable_address_still_meets_the_ceiling() {
+	public function test_correct_sign_ins_never_count_against_an_address() {
+		// Members on shared Wi-Fi: 25 right passwords from one address all succeed.
 		remove_filter( 'wb_listora_rate_limit_bypass', '__return_true' );
-		unset( $_SERVER['REMOTE_ADDR'] );
-		$last = 0;
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.200';
+		$failed                 = 0;
 		for ( $i = 0; $i < 25; $i++ ) {
-			$last = $this->sign_in( 'member' )->get_status(); // Right password: only the per-address ceiling can stop these.
+			$failed += 200 === $this->sign_in( 'member' )->get_status() ? 0 : 1;
 		}
 
-		$this->assertSame( 429, $last );
+		$this->assertSame( 0, $failed );
+	}
+
+	public function test_thirty_wrong_tries_from_one_address_lock_it_on_the_thirty_first() {
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.201';
+		$statuses               = array();
+		for ( $i = 0; $i < 31; $i++ ) {
+			$statuses[] = $this->sign_in( 'nobody' . $i, 'wrong' )->get_status();
+		}
+
+		$this->assertSame( 429, $statuses[30] );
+		$this->assertCount( 30, array_keys( $statuses, 401, true ) );
+		$this->assertSame( 429, $this->sign_in( 'member' )->get_status(), 'A locked address refuses even the right password.' );
 	}
 
 	public function test_buddynext_two_factor_is_honoured_when_the_plugin_owns_sign_in() {
