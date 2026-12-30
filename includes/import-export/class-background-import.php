@@ -295,7 +295,14 @@ class Background_Import {
 			$percent = 100;
 		}
 
-		$done    = in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true );
+		$done = in_array( $state['status'] ?? '', array( self::STATUS_DONE, self::STATUS_FAILED ), true );
+
+		// A demo run's total is a guess (queue_demo() counts 20 per pack, and a re-run skips listings that exist):
+		// once it ends, the total is what it imported, so "6 / 20" never reads as a failure.
+		if ( $done && 'demo' === ( $state['kind'] ?? '' ) ) {
+			$total = (int) ( $state['imported'] ?? 0 );
+		}
+
 		$created = array_filter( array_map( 'intval', (array) ( $state['created'] ?? array() ) ) );
 
 		return array(
