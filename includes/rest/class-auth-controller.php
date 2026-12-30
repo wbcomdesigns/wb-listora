@@ -69,11 +69,9 @@ class Auth_Controller extends WP_REST_Controller {
 					'permission_callback' => '__return_true',
 					'args'                => array(
 						'username' => array(
-							'required'          => true,
-							'type'              => 'string',
-							'maxLength'         => 100,
-							'validate_callback' => 'rest_validate_request_arg',
-							'description'       => __( 'Your email address or username.', 'wb-listora' ),
+							'required'    => true,
+							'type'        => 'string',
+							'description' => __( 'Your email address or username.', 'wb-listora' ),
 						),
 						'password' => array(
 							'required'    => true,
