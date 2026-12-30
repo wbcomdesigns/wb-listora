@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.2
+Stable tag: 2.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,14 @@ WB Listora Pro adds Google Maps, a credit-based payment economy, pricing plans, 
 Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
+
+= 2.3.3 - December 2026 =
+
+* Improve  - App sign-in says when the mobile app needs WB Listora Pro or an active Pro license, in Settings > Advanced and in the app's sign-in answer.
+* Fix      - A listing type stays active after a demo import, even when the setup wizard finishes while the import is still running.
+* Fix      - A finished demo import shows the number of listings it imported instead of the size of the demo pack.
+* Fix      - Rejecting a listing asks for the reason in an accessible dialog with a labelled field, keyboard support and Escape to cancel, instead of the browser prompt.
+* Compat   - Released together with WB Listora Pro 2.3.3. Install both updates together.
 
 = 2.3.2 - December 2026 =
 

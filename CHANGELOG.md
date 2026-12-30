@@ -2,6 +2,14 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.3.3] - December 2026
+
+- Improve  - App sign-in says when the mobile app needs WB Listora Pro or an active Pro license, in Settings > Advanced and in the app's sign-in answer.
+- Fix      - A listing type stays active after a demo import, even when the setup wizard finishes while the import is still running.
+- Fix      - A finished demo import shows the number of listings it imported instead of the size of the demo pack.
+- Fix      - Rejecting a listing asks for the reason in an accessible dialog with a labelled field, keyboard support and Escape to cancel, instead of the browser prompt.
+- Compat   - Released together with WB Listora Pro 2.3.3. Install both updates together.
+
 ## [2.3.2] - December 2026
 
 - Fix      - App sign-in with a password sends administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA) to the website, closes when the app is off or Pro is not licensed, and refuses logins WordPress would rewrite so they cannot dodge the lockout.
