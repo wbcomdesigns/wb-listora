@@ -413,11 +413,11 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_app_config` | filter | array $data, WP_REST_Request $request | `includes/rest/class-settings-controller.php:802` | `pro` |
 | `wb_listora_app_connect_bridge` | filter | array $info {owner, connect_url, connect_schemes} | `includes/auth/class-app-connect.php:116` | - |
 | `wb_listora_app_connect_schemes` | filter | string[] $schemes | `includes/auth/class-app-connect.php:72` | - |
-| `wb_listora_app_credential_issued` | action | int $user_id, string $app_id, string $app_name | `includes/auth/class-app-credentials.php:214` | - |
+| `wb_listora_app_credential_issued` | action | int $user_id, string $app_id, string $app_name | `includes/auth/class-app-credentials.php:216` | - |
 | `wb_listora_app_dark_logo_url` | filter | string $url | `includes/rest/class-settings-controller.php:842` | - |
 | `wb_listora_app_enabled` | filter | _(none)_ | `includes/auth/class-app-connect.php:139` | - |
 | `wb_listora_app_password_login_enabled` | filter | bool $on | `includes/auth/class-app-credentials.php:92` | - |
-| `wb_listora_app_password_requires_interactive` | filter | _(none)_ | `includes/auth/class-app-credentials.php:382` | - |
+| `wb_listora_app_password_requires_interactive` | filter | _(none)_ | `includes/auth/class-app-credentials.php:384` | - |
 | `wb_listora_app_scheme` | filter | string $scheme | `includes/auth/class-app-authorize-access.php:84` | - |
 | `wb_listora_appointment_button` | action | int $post_id, mixed($detail_type_slug) $detail_type_slug | `templates/blocks/listing-detail/sidebar.php:199` | - |
 | `wb_listora_automation_schema_dirs` | filter | string[] $dirs -- absolute paths, trailing slash, Free's... | `includes/automation/class-schema-loader.php:49` | `wb-listora-pro` |
