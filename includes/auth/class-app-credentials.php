@@ -29,9 +29,14 @@ use WP_User;
 class App_Credentials {
 
 	/**
-	 * Failed attempts allowed per bucket before lockout.
+	 * Failed attempts allowed for one typed login before lockout.
 	 */
 	const MAX_FAILURES = 5;
+
+	/**
+	 * Failed attempts allowed for one address before lockout: more, because members share addresses.
+	 */
+	const MAX_IP_FAILURES = 30;
 
 	/**
 	 * Failure-count window (and lockout length) in seconds.
@@ -210,12 +215,13 @@ class App_Credentials {
 	 *
 	 * @since 2.0.0
 	 *
-	 * @param string $bucket Bucket key (e.g. "ip:1.2.3.4" or "user:alice").
+	 * @param string $bucket Bucket key (e.g. "ip:1.2.3.4" or "typed:alice").
 	 * @return int
 	 */
 	public static function lockout_remaining( $bucket ) {
 		$data = get_transient( self::failure_key( $bucket ) );
-		if ( ! is_array( $data ) || (int) ( $data['count'] ?? 0 ) < self::MAX_FAILURES ) {
+		$max  = str_starts_with( $bucket, 'ip:' ) ? self::MAX_IP_FAILURES : self::MAX_FAILURES;
+		if ( ! is_array( $data ) || (int) ( $data['count'] ?? 0 ) < $max ) {
 			return 0;
 		}
 		return max( 0, self::FAILURE_WINDOW - ( time() - (int) ( $data['start'] ?? 0 ) ) );

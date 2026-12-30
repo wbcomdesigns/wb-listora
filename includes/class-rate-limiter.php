@@ -33,20 +33,6 @@ class Rate_Limiter {
 	 * @var array<string,array<string,int>>
 	 */
 	const DEFAULTS = array(
-		// The mobile app's credential exchange (POST /auth/app-password). The
-		// caller is anonymous by definition — it is asking for its FIRST
-		// credential — so only the IP counter can bind, and it must, because
-		// the route accepts a real account password. This entry is what makes
-		// the cap enforce at all: config_for() returns empty for an unknown
-		// action and check() then returns true, i.e. unlimited password
-		// guesses. App_Credentials keeps its own failure-only lockout on top;
-		// this is the coarse ceiling that bounds even a slow probe.
-		'app_password'        => array(
-			'user_max'    => 0,
-			'user_window' => HOUR_IN_SECONDS,
-			'ip_max'      => 20,
-			'ip_window'   => HOUR_IN_SECONDS,
-		),
 		// Logged-out reads of listing data: bounds bulk scraping of contact
 		// fields. Members and the signed-in app are not counted.
 		'public_read'         => array(
@@ -294,10 +280,6 @@ class Rate_Limiter {
 		// members behind one shared address (office, campus, carrier) must not
 		// share a budget. Applies to guests and to actions with no per-user limit.
 		$ip          = self::client_ip();
-		// A request with no readable address still shares one ceiling for sign-in, instead of skipping it.
-		if ( '' === $ip && 'app_password' === $action ) {
-			$ip = 'unknown';
-		}
 		$counts_user = $user_id > 0 && ! empty( $config['user_max'] );
 
 		/**

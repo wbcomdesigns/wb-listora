@@ -21,7 +21,6 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 use WBListora\Auth\App_Credentials;
-use WBListora\Rate_Limiter;
 
 /**
  * Serves the app-password exchange.
@@ -111,14 +110,6 @@ class Auth_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function issue_app_password( WP_REST_Request $request ) {
-		// The plugin's own per-IP cap, first: every attempt counts here, bounding even a slow distributed probe,
-		// and it runs before any username work. `app_password` is a real key in Rate_Limiter::DEFAULTS; an UNKNOWN
-		// action returns true (unlimited) from config_for(), so the registry entry is what makes this enforce.
-		$coarse = Rate_Limiter::check( 'app_password' );
-		if ( is_wp_error( $coarse ) ) {
-			return $coarse;
-		}
-
 		// Core sanitizes the login again inside get_user_by() and wp_authenticate(), and one sanitize_user() pass is
 		// not idempotent (`member%4&a;1@...` becomes `member%41@...`, then `member@...`). A login it would change is
 		// refused with the uniform answer, so the bucket below is always keyed on the exact login core tries. No
@@ -129,9 +120,10 @@ class Auth_Controller extends WP_REST_Controller {
 			return App_Credentials::login_failed();
 		}
 
-		// Throttle BEFORE a credential is read, like wp-login.php: by address and by exactly the login typed. A
-		// run is only ever refused with 429 by those two, the same for an account that exists and one that does
-		// not. Only rejected CREDENTIALS count against them.
+		// Throttle BEFORE a credential is read, like wp-login.php: by address (30 wrong tries in 15 minutes, so a shared
+		// network is not locked out by members signing in) and by exactly the login typed (5). A run is only ever
+		// refused with 429 by those two, the same for an account that exists and one that does not. Only rejected
+		// CREDENTIALS count against them; a success counts for nothing.
 		$buckets = array( 'ip:' . ( wb_listora_client_ip() ?: 'unknown' ), 'typed:' . strtolower( $username ) );
 
 		foreach ( $buckets as $bucket ) {
