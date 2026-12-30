@@ -41,6 +41,7 @@ Your WB Listora Pro license key unlocks all Pro features and enables automatic p
 
 The License settings page shows:
 - **Status:** **Active**, **Expired** or **Not activated**.
+  A license whose end date passed more than 7 days ago, while the store could not be reached, shows **Expired** with that date. In those 7 days it stays **Active** and says the date has passed while the site checks with the store.
 - **Key**, **Product** and **Licensed to**.
 - **Expires:** when the current license period ends.
 - **Sites:** how many sites this key is activated on, for example "1 of 3 used".
