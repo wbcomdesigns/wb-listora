@@ -680,21 +680,19 @@ class Settings_Controller extends WP_REST_Controller {
 			'contact_path'      => '/listings/{id}/contact-form',
 
 			/*
-			 * Pro-only gate for the native app.
-			 *
-			 * The mobile app is a Pro benefit, so Free always declares false.
-			 * WB Listora Pro flips this true via the `wb_listora_app_config`
-			 * filter, and ONLY when the site holds a valid Pro license. When
-			 * false the app shows a "requires WB Listora Pro" screen and
-			 * refuses to sign in, so it never runs against a free-only or
-			 * unlicensed install. Fail closed.
+			 * Pro-only gate for the native app. Free declares false; WB Listora
+			 * Pro flips it true via the `wb_listora_app_enabled` filter
+			 * (App_Connect::app_enabled(), also read by the password sign-in
+			 * route), and ONLY with a valid Pro license. When false the app
+			 * shows a "requires WB Listora Pro" screen and refuses to sign in,
+			 * so it never runs against a free-only or unlicensed install.
 			 *
 			 * This gates the CLIENT, not the DATA. It is a public boolean and
 			 * therefore trivially spoofable — it is a licensing/product gate,
 			 * never an authorization gate. Per-user authorization stays in the
 			 * REST permission callbacks.
 			 */
-			'app_enabled'       => false,
+			'app_enabled'       => \WBListora\Auth\App_Connect::app_enabled(),
 
 			/*
 			 * Minimum app build the site will serve. Lets us retire a broken
@@ -713,10 +711,14 @@ class Settings_Controller extends WP_REST_Controller {
 			 * Every field is optional. Clients MUST provide their own fallback.
 			 */
 			'branding'          => array(
-				'app_name'     => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
-				'accent_color' => '',
-				'logo_url'     => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
-				'login_bg_url' => '',
+				'app_name'       => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), // decode-ok: plain text for the app, which draws it as text.
+				'accent_color'   => '',
+				'logo_url'       => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ),
+				'login_bg_url'   => '',
+				// The site's own marks for the app header and sign-in, the same three fields every Wbcom app reads.
+				'site_icon_url'  => (string) get_site_icon_url( 512 ),
+				'logo_light_url' => (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' ),
+				'logo_dark_url'  => self::dark_logo_url(),
 			),
 
 			/*
@@ -799,6 +801,14 @@ class Settings_Controller extends WP_REST_Controller {
 		 */
 		$data = (array) apply_filters( 'wb_listora_app_config', $data, $request );
 
+		// After the filter, so it follows Pro's White Label: the owner's own logo is the app's light logo,
+		// with no dark logo so dark mode shows the same tile. The theme's logos stay only while logo_url is the theme's.
+		$own_logo = (string) ( $data['branding']['logo_url'] ?? '' );
+		if ( '' !== $own_logo && $own_logo !== (string) wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'medium' ) ) {
+			$data['branding']['logo_light_url'] = $own_logo;
+			$data['branding']['logo_dark_url']  = '';
+		}
+
 		// After the filter, so it follows what Pro and the site decided.
 		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) ) {
 			$data['disabled'] = array(
@@ -808,6 +818,27 @@ class Settings_Controller extends WP_REST_Controller {
 		}
 
 		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * The active theme's dark-mode logo, for the app's dark scheme.
+	 *
+	 * Reign keeps `reign_dark_mode_logo` (an attachment id or a URL); BuddyX and BuddyX Pro keep
+	 * `dark_mode_logo` (a URL). Theme mods belong to the active theme, so only its key holds a value.
+	 *
+	 * @return string Absolute URL, or '' when the theme has none.
+	 */
+	private static function dark_logo_url(): string {
+		$logo = get_theme_mod( 'reign_dark_mode_logo' ) ?: get_theme_mod( 'dark_mode_logo' );
+		$url  = is_numeric( $logo ) ? (string) wp_get_attachment_image_url( (int) $logo, 'full' ) : (string) $logo;
+
+		/**
+		 * Filter the dark-mode logo the app shows, so a theme Listora does not know can supply its own.
+		 *
+		 * @since 2.3.1
+		 * @param string $url Dark logo URL, or ''.
+		 */
+		return esc_url_raw( (string) apply_filters( 'wb_listora_app_dark_logo_url', $url ) );
 	}
 
 	/**
@@ -1007,7 +1038,7 @@ class Settings_Controller extends WP_REST_Controller {
 		if ( $wrong ) {
 			return $wrong;
 		}
-		$stored   = (array) get_option( 'wb_listora_settings', array() );
+		$stored = (array) get_option( 'wb_listora_settings', array() );
 
 		// A file may hold part of a group of switches; the rest of the group stays.
 		foreach ( array( 'reviews', 'notifications' ) as $group ) {

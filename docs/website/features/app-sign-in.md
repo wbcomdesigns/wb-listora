@@ -43,7 +43,9 @@ This route is the front door to every account on the site, so it is worth statin
 - **TLS required.** The route refuses to trade a credential over a plaintext connection.
 - **Throttled per address and per account**, and the throttle runs *before* any credential is read. Only wrong passwords count toward the limit, so a member who mistypes a username is not locked out by someone else's failures.
 - **Uniform failure response.** A wrong username and a wrong password answer identically, so the endpoint cannot be used to discover which accounts exist.
-- **Two-factor is never bypassed.** On a site running 2FA, the app is handed back to the browser flow so the second factor can complete. Password sign-in does not become a way around it.
+- **Two-factor is never bypassed.** Administrators and editors always sign in on the website, as does anyone with two-factor sign-in from BuddyNext, Two Factor, Wordfence Login Security, WP 2FA, Solid Security, All-In-One Security, Shield, miniOrange or Loginizer (the last two count when two-factor is on for the site), and every member on a site where another plugin owns sign-in. A plugin that cannot answer counts as yes. If you use any other two-factor plugin, turn password sign-in off in Settings > Advanced, or return `true` from the filter below. They get a 409 and the app opens the browser flow, so the second factor can complete. For any other plugin, return `true` from the `wb_listora_app_password_requires_interactive` filter (`$needs`, `$user`). This is not counted as a failed attempt.
+- **Closed when the app is off.** Password sign-in only works while the app itself is available (Pro active with a valid licence); the app-config's `app_enabled` and this route read the same rule, filterable as `wb_listora_app_enabled`.
+- **One spelling per account.** A login that WordPress would rewrite (HTML entities, escaped characters; surrounding spaces are trimmed) or longer than 100 characters is refused with the same wrong-login answer, so variants cannot dodge the lockout. Only wrong tries count: 5 for one typed login and 30 for one address, in 15 minutes, then 429. Correct sign-ins never count, so many members on one shared network can sign in. A lockout never reveals that an account exists: only the address and the typed login answer 429.
 
 ## Settings & options
 
@@ -57,5 +59,5 @@ Site owners who want the switch driven by policy rather than the UI can filter `
 
 - [Activating Pro](../getting-started/activating-pro.md) - the licence gate on connected apps
 - [REST API](../developer-guide/rest-api.md) - the app-config payload and the auth route
-- [Rate Limiting](rate-limiting.md) - the throttling layer this route uses
+- [Rate Limiting](rate-limiting.md) - the throttling layer other routes use
 - [Advanced Settings](../settings/advanced-settings.md)

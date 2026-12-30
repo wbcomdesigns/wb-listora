@@ -3,7 +3,7 @@ Contributors: wbcom
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,17 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
 
-= 2.3.1 - January 2027 =
+= 2.3.2 - December 2026 =
+
+* Fix      - App sign-in with a password sends administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA) to the website, closes when the app is off or Pro is not licensed, and refuses logins WordPress would rewrite so they cannot dodge the lockout.
+* Fix      - App sign-in with a password answers an empty login or password like a wrong password, refuses suspended members, and still applies the per-address limit when the address is unknown.
+* Fix      - The app is told whether password sign-in will be answered (it no longer shows a form that always fails), and a two-factor plugin we cannot ask counts as yes.
+* Fix      - App sign-in with a password counts only wrong tries against a shared network (30 in 15 minutes) and against a login (5), so members signing in on shared Wi-Fi are no longer locked out.
+* Fix      - App sign-in with a password no longer lets a login cookie stand in for the password, and sends members of more two-factor plugins (Solid Security, All-In-One Security, Shield, miniOrange, Loginizer, Wordfence and WP 2FA role requirements) to the website.
+* Security - An app key can no longer be turned into a website login, which would skip the second sign-in step.
+* Compat   - Released together with WB Listora Pro 2.3.2. Install both updates together.
+
+= 2.3.1 - December 2026 =
 
 The mobile app shows your logo without extra setup.
 

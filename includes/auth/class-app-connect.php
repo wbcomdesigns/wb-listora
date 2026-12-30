@@ -117,6 +117,29 @@ class App_Connect {
 	}
 
 	/**
+	 * May the mobile app connect to this site at all?
+	 *
+	 * The app is a Pro benefit: Free alone answers false, and with Pro active it answers true until Pro's licence
+	 * check, hooked on the filter, says otherwise. ONE rule, read
+	 * by the app-config's `app_enabled` and by the password sign-in route, so what the app is told and what the
+	 * site enforces cannot drift.
+	 *
+	 * @since 2.3.1
+	 *
+	 * @return bool
+	 */
+	public static function app_enabled() {
+		/**
+		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid licence.
+		 *
+		 * @since 2.3.1
+		 *
+		 * @param bool $on True only while Pro is active; Pro ANDs a valid licence.
+		 */
+		return (bool) apply_filters( 'wb_listora_app_enabled', defined( 'WB_LISTORA_PRO_VERSION' ) );
+	}
+
+	/**
 	 * The `auth` block published on the app-config — the standard shape every
 	 * Wbcom product advertises, so ONE app-side reader serves the whole fleet.
 	 *
@@ -138,8 +161,9 @@ class App_Connect {
 			// the truth the app can act on (it opens the site's own
 			// registration page in the browser).
 			'register'                => (bool) get_option( 'users_can_register' ),
-			// Off closes only the password form; the approval screen in the browser still works, so the next key stays true.
-			'password'                => App_Credentials::is_enabled(),
+			// Whether the form will be answered: the route's own reader plus the secure connection it needs. Off closes only the
+			// password form; the approval screen in the browser still works, so the next key stays true.
+			'password'                => App_Credentials::is_enabled() && wp_is_application_passwords_available(),
 			'app_passwords_available' => wp_is_application_passwords_available(),
 			'connect_url'             => (string) ( isset( $bridge['connect_url'] ) ? $bridge['connect_url'] : '' ),
 			'connect_schemes'         => array_values( (array) ( isset( $bridge['connect_schemes'] ) ? $bridge['connect_schemes'] : array() ) ),
