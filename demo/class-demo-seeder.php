@@ -341,6 +341,7 @@ class Demo_Seeder {
 		}
 
 		update_post_meta( $post_id, '_listora_demo_content', true );
+		self::activate_type( $data['type'] );
 		update_post_meta( $post_id, '_listora_timezone', 'America/New_York' );
 
 		// Spread publish dates over the last 60 days (stable per title) so a demo
@@ -590,13 +591,28 @@ class Demo_Seeder {
 		}
 		self::track_created_terms();
 		\WBListora\Core\Listing_Type_Registry::instance()->install_default( $slug );
-		// A draft type is hidden from members while its demo listings would be public.
+		self::$types_ready[ $slug ] = true;
+	}
+
+	/**
+	 * A type that holds a demo listing is active: a draft type is hidden from members while its listings are public.
+	 *
+	 * Runs for every listing, after its type and demo flag are saved, and reads the status fresh. The setup wizard's
+	 * last step drafts unticked types that have no demo listing yet, in another request, at any moment of the import.
+	 * Either it sees this listing, or this check runs after its draft and turns the type back on.
+	 *
+	 * @param string $slug Listing type slug.
+	 */
+	private static function activate_type( $slug ) {
 		$term = get_term_by( 'slug', $slug, 'listora_listing_type' );
-		if ( $term && 'draft' === get_term_meta( $term->term_id, '_listora_status', true ) ) {
+		if ( ! $term ) {
+			return;
+		}
+		wp_cache_delete( $term->term_id, 'term_meta' );
+		if ( 'draft' === get_term_meta( $term->term_id, '_listora_status', true ) ) {
 			update_term_meta( $term->term_id, '_listora_status', 'active' );
 			\WBListora\Core\Listing_Type_Registry::instance()->flush();
 		}
-		self::$types_ready[ $slug ] = true;
 	}
 
 	/**

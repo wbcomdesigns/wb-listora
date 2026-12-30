@@ -69,7 +69,7 @@ class SmokeFixes213Test extends WP_UnitTestCase {
 		$ready = new ReflectionProperty( \WBListora\Demo\Demo_Seeder::class, 'types_ready' );
 		$ready->setAccessible( true );
 		$ready->setValue( null, array() );
-		$method = new ReflectionMethod( \WBListora\Demo\Demo_Seeder::class, 'ensure_type' );
+		$method = new ReflectionMethod( \WBListora\Demo\Demo_Seeder::class, 'activate_type' );
 		$method->setAccessible( true );
 
 		$method->invoke( null, 'education' );

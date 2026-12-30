@@ -1390,10 +1390,14 @@ class Setup_Wizard {
 				if ( ! $term || is_wp_error( $term ) ) {
 					continue;
 				}
-				// A demo pack imported during this run keeps its types visible.
-				$active = in_array( $type->get_slug(), $selected, true )
-					|| ( ! empty( $data['import_demo'] ) && self::has_demo_listings( $term->term_id ) );
+				$active = in_array( $type->get_slug(), $selected, true );
 				update_term_meta( $term->term_id, '_listora_status', $active ? 'active' : 'draft' );
+				// A demo pack imported during this run keeps its types visible. Look after the write: the import may
+				// still be running in another request, and Demo_Seeder::activate_type() looks after its own write, so
+				// whichever finishes last sees the other and the type ends up active.
+				if ( ! $active && ! empty( $data['import_demo'] ) && self::has_demo_listings( $term->term_id ) ) {
+					update_term_meta( $term->term_id, '_listora_status', 'active' );
+				}
 			}
 		}
 
