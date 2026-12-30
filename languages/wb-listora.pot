@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T15:11:20+00:00\n"
+"POT-Creation-Date: 2026-12-30T16:27:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -2866,8 +2866,8 @@ msgstr ""
 #: includes/admin/class-demo-import-admin.php:190
 #: includes/import-export/class-background-import.php:1536
 #: includes/import-export/class-background-import.php:1543
-#: includes/rest/class-claims-controller.php:647
-#: includes/rest/class-claims-controller.php:655
+#: includes/rest/class-claims-controller.php:649
+#: includes/rest/class-claims-controller.php:657
 #: includes/rest/class-import-export-controller.php:395
 #: includes/rest/class-import-export-controller.php:402
 #: includes/rest/class-listing-types-controller.php:318
@@ -2876,8 +2876,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1274
-#: includes/rest/class-reviews-controller.php:1355
+#: includes/rest/class-reviews-controller.php:1280
+#: includes/rest/class-reviews-controller.php:1361
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -7635,7 +7635,7 @@ msgid "Unable to save profile."
 msgstr ""
 
 #: includes/class-assets.php:558
-#: includes/rest/class-reviews-controller.php:992
+#: includes/rest/class-reviews-controller.php:998
 msgid "Please write a reply."
 msgstr ""
 
@@ -7945,7 +7945,7 @@ msgstr ""
 
 #: includes/class-contact-form.php:228
 #: includes/rest/class-admin-actions-controller.php:226
-#: includes/rest/class-claims-controller.php:174
+#: includes/rest/class-claims-controller.php:176
 #: includes/rest/class-favorites-controller.php:241
 #: includes/rest/class-listings-controller.php:808
 #: includes/rest/class-listings-controller.php:825
@@ -7958,8 +7958,8 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:1732
 #: includes/rest/class-listings-controller.php:2035
 #: includes/rest/class-listings-controller.php:2056
-#: includes/rest/class-reviews-controller.php:235
-#: includes/rest/class-reviews-controller.php:482
+#: includes/rest/class-reviews-controller.php:237
+#: includes/rest/class-reviews-controller.php:484
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-services-controller.php:304
 #: includes/rest/class-space-listings-controller.php:159
@@ -9876,7 +9876,7 @@ msgid "That document is no longer available."
 msgstr ""
 
 #: includes/core/class-claims-model.php:74
-#: includes/rest/class-claims-controller.php:556
+#: includes/rest/class-claims-controller.php:558
 msgid "Claim not found."
 msgstr ""
 
@@ -14668,107 +14668,111 @@ msgstr ""
 msgid "Use your password, or ask the site admin."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:222
+#: includes/privacy/class-account-deletion.php:232
 msgid "Your account is already being deleted, so it can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:222
+#: includes/privacy/class-account-deletion.php:232
 msgid "There is no account deletion to cancel."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/privacy/class-account-deletion.php:254
+#: includes/privacy/class-account-deletion.php:269
 #, php-format
 msgid "[%s] Your account deletion was cancelled"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:257
+#: includes/privacy/class-account-deletion.php:272
 msgid "The deletion of your account was cancelled. Your account is back to normal and nothing was deleted."
 msgstr ""
 
 #. translators: %s: the lost-password page.
-#: includes/privacy/class-account-deletion.php:259
+#: includes/privacy/class-account-deletion.php:274
 #, php-format
 msgid "If this wasn't you, change your password: %s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:308
+#: includes/privacy/class-account-deletion.php:370
 msgid "Sign in to the account that asked to be deleted, and this link opens again. Nothing changes until then."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:309
+#: includes/privacy/class-account-deletion.php:371
 msgid "Sign in"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:310
+#: includes/privacy/class-account-deletion.php:372
 msgid "Sign in to confirm"
 msgstr ""
 
 #. translators: 1: site name, 2: date.
-#: includes/privacy/class-account-deletion.php:372
+#: includes/privacy/class-account-deletion.php:434
 #, php-format
 msgid "[%1$s] Your account will be deleted on %2$s"
 msgstr ""
 
 #. translators: %s: link to the member's dashboard profile.
-#: includes/privacy/class-account-deletion.php:378
+#: includes/privacy/class-account-deletion.php:440
 #, php-format
 msgid "To keep your account, choose Cancel deletion on your dashboard: %s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:405
+#: includes/privacy/class-account-deletion.php:467
 msgid "We sent a confirmation link to your email. Nothing is deleted until you open it."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:407
+#: includes/privacy/class-account-deletion.php:468
+msgid "The date for deleting your account has passed, but deleting has not started yet. To keep your account, choose Cancel deletion now."
+msgstr ""
+
+#: includes/privacy/class-account-deletion.php:469
 msgid "Your account and everything you posted are being deleted. This can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:475
+#: includes/privacy/class-account-deletion.php:537
 msgid "Your account is waiting to be deleted, so it can't post or change anything. Choose Cancel deletion under Manage account in the app, or on your dashboard, to use it again."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:661
+#: includes/privacy/class-account-deletion.php:723
 msgid "with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:662
+#: includes/privacy/class-account-deletion.php:724
 msgid "Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:663
+#: includes/privacy/class-account-deletion.php:725
 msgid "A listing you got by claiming it goes back to its previous owner, with the text and photos you added."
 msgstr ""
 
 #. translators: 1: date, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:675
+#: includes/privacy/class-account-deletion.php:737
 #, php-format
 msgid "Your account will be deleted on %1$s, %2$s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:676
+#: includes/privacy/class-account-deletion.php:738
 msgid "Until then it is paused: you can't post, and others can't see your listings, reviews or profile. Changed your mind? Choose Cancel deletion in the app under Manage account, or on your dashboard, before that date."
 msgstr ""
 
 #. translators: 1: number of days, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:680
+#: includes/privacy/class-account-deletion.php:742
 #, php-format
 msgid "After you confirm, your account is paused and deleted %1$d day later, %2$s"
 msgid_plural "After you confirm, your account is paused and deleted %1$d days later, %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/privacy/class-account-deletion.php:681
+#: includes/privacy/class-account-deletion.php:743
 msgid "You can cancel any time before then in the app under Manage account, or on your dashboard."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/privacy/class-account-deletion.php:786
+#: includes/privacy/class-account-deletion.php:848
 #, php-format
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1607
+#: includes/privacy/class-account-deletion.php:1675
 msgid "You can only cancel your own account deletion."
 msgstr ""
 
@@ -14850,14 +14854,14 @@ msgid "%s saved listings"
 msgstr ""
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1266
-#: includes/rest/class-reviews-controller.php:1347
+#: includes/rest/class-reviews-controller.php:1272
+#: includes/rest/class-reviews-controller.php:1353
 msgid "Review not found."
 msgstr ""
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1194
-#: includes/rest/class-reviews-controller.php:1213
+#: includes/rest/class-reviews-controller.php:1200
+#: includes/rest/class-reviews-controller.php:1219
 msgid "Reviews are currently disabled on this site."
 msgstr ""
 
@@ -15125,76 +15129,76 @@ msgstr ""
 msgid "Listora app"
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:167
+#: includes/rest/class-claims-controller.php:169
 #: includes/rest/class-dashboard-controller.php:562
 msgid "Claiming is not enabled."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:180
+#: includes/rest/class-claims-controller.php:182
 msgid "This listing has already been claimed."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:185
+#: includes/rest/class-claims-controller.php:187
 msgid "You already own this listing."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:190
+#: includes/rest/class-claims-controller.php:192
 msgid "This listing already has an owner."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:203
+#: includes/rest/class-claims-controller.php:205
 msgid "You already have a pending claim for this listing."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:253
+#: includes/rest/class-claims-controller.php:255
 msgid "Your claim could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:279
+#: includes/rest/class-claims-controller.php:281
 msgid "Your claim has been submitted and is under review."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:326
+#: includes/rest/class-claims-controller.php:328
 msgid "No proof file received."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:336
+#: includes/rest/class-claims-controller.php:338
 msgid "Proof file must be 5 MB or smaller."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:354
+#: includes/rest/class-claims-controller.php:356
 msgid "Invalid file type. Accepted formats: JPEG, PNG, GIF, WebP, PDF."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:580
+#: includes/rest/class-claims-controller.php:582
 msgid "This claim was already approved."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:581
+#: includes/rest/class-claims-controller.php:583
 msgid "This claim was already rejected."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:590
+#: includes/rest/class-claims-controller.php:592
 msgid "The claim could not be saved, so nothing was changed. Please try again."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:598
+#: includes/rest/class-claims-controller.php:600
 msgid "This member's account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:606
+#: includes/rest/class-claims-controller.php:608
 msgid "This listing already has an approved claim. Reject or reverse it before approving another."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:624
+#: includes/rest/class-claims-controller.php:626
 msgid "Claim approved. Listing ownership transferred."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:625
+#: includes/rest/class-claims-controller.php:627
 msgid "Claim rejected."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:748
+#: includes/rest/class-claims-controller.php:750
 msgid "Auto-rejected: another claim on this listing was approved."
 msgstr ""
 
@@ -15750,72 +15754,73 @@ msgstr ""
 msgid "Per-criterion star ratings keyed by criterion slug (values 1-5)."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:487
+#: includes/rest/class-reviews-controller.php:489
 msgid "You cannot review your own listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:511
+#: includes/rest/class-reviews-controller.php:513
 msgid "You have already reviewed this listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:597
+#: includes/rest/class-reviews-controller.php:599
 msgid "Failed to submit review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:649
+#: includes/rest/class-reviews-controller.php:651
 msgid "Review published!"
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:650
+#: includes/rest/class-reviews-controller.php:652
 msgid "Review submitted and pending approval."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:741
+#: includes/rest/class-reviews-controller.php:743
 msgid "You do not have permission to change review status."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:769
+#: includes/rest/class-reviews-controller.php:771
 msgid "Your changes could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:817
+#: includes/rest/class-reviews-controller.php:819
 msgid "Your changes were saved. This review is awaiting approval again before it shows publicly."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:868
+#: includes/rest/class-reviews-controller.php:870
 msgid "The review could not be deleted. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:923
+#: includes/rest/class-reviews-controller.php:925
+#: includes/rest/class-reviews-controller.php:945
 msgid "You have already voted on this review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:928
+#: includes/rest/class-reviews-controller.php:930
 msgid "You cannot vote on your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1015
+#: includes/rest/class-reviews-controller.php:1021
 msgid "Your reply could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1051
+#: includes/rest/class-reviews-controller.php:1057
 msgid "You cannot report your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1063
+#: includes/rest/class-reviews-controller.php:1069
 msgid "You have already reported this review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1091
+#: includes/rest/class-reviews-controller.php:1097
 msgid "Please give your review a title."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1094
+#: includes/rest/class-reviews-controller.php:1100
 msgid "The review title is too long. Use 500 characters or fewer."
 msgstr ""
 
 #. translators: %d: minimum number of characters required for a review.
-#: includes/rest/class-reviews-controller.php:1131
+#: includes/rest/class-reviews-controller.php:1137
 #, php-format
 msgid "Review must be at least %d character."
 msgid_plural "Review must be at least %d characters."
@@ -15823,12 +15828,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: maximum number of characters.
-#: includes/rest/class-reviews-controller.php:1157
+#: includes/rest/class-reviews-controller.php:1163
 #, php-format
 msgid "This text is too long. Use %s characters or fewer."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1323
+#: includes/rest/class-reviews-controller.php:1329
 msgid "Owner replies are currently disabled on this site."
 msgstr ""
 

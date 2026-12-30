@@ -209,6 +209,8 @@ class Reviews_Controller extends WP_REST_Controller {
 						'details' => array(
 							'type'              => 'string',
 							'default'           => '',
+							'maxLength'         => 1000,
+							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 					),
@@ -928,16 +930,20 @@ class Reviews_Controller extends WP_REST_Controller {
 			return new WP_Error( 'listora_own_review', __( 'You cannot vote on your own review.', 'wb-listora' ), array( 'status' => 403 ) );
 		}
 
-		// Insert vote.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom plugin table, no WP API, table name is the site table prefix
-		$wpdb->insert(
-			"{$prefix}review_votes",
-			array(
-				'user_id'    => $user_id,
-				'review_id'  => $review_id,
-				'created_at' => current_time( 'mysql', true ),
+		// Insert vote. The (user, review) key decides when two requests arrive together: only the row that went in counts.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API
+		$inserted = $wpdb->query(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is the site table prefix
+				"INSERT IGNORE INTO {$prefix}review_votes ( user_id, review_id, created_at ) VALUES ( %d, %d, %s )",
+				$user_id,
+				$review_id,
+				current_time( 'mysql', true )
 			)
 		);
+		if ( ! $inserted ) {
+			return new WP_Error( 'listora_already_voted', __( 'You have already voted on this review.', 'wb-listora' ), array( 'status' => 409 ) );
+		}
 
 		// Update helpful count.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom plugin table, no WP API

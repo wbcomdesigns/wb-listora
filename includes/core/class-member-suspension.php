@@ -350,8 +350,10 @@ class Member_Suspension {
 			return true;
 		}
 
-		// Self-deactivated members may reactivate; suspended members may not.
-		if ( '/listora/v1/me/reactivate' === $route && ! self::is_suspended() ) {
+		// Self-deactivated members may reactivate; suspended members may not, nor one waiting for their account to be
+		// deleted: it would put the hidden listings back on the site. They cancel the deletion first.
+		$own_state = ! self::is_suspended() && ! \WBListora\Privacy\Account_Deletion::is_paused( get_current_user_id() );
+		if ( '/listora/v1/me/reactivate' === $route && $own_state ) {
 			return true;
 		}
 
@@ -361,7 +363,7 @@ class Member_Suspension {
 		 * a SUSPENDED member, who could otherwise replace the moderator's
 		 * decision with one of their own and then undo it.
 		 */
-		if ( '/listora/v1/me/deactivate' === $route && ! self::is_suspended() ) {
+		if ( '/listora/v1/me/deactivate' === $route && $own_state ) {
 			return true;
 		}
 
