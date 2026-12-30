@@ -124,9 +124,8 @@ class Auth_Controller extends WP_REST_Controller {
 		// refused with the uniform answer, so the bucket below is always keyed on the exact login core tries. No
 		// real login changes. Not counted as a failure; nothing is looked up.
 		$username = (string) $request->get_param( 'username' );
-		// An empty login or password would reach core's cookie check inside wp_authenticate(): the wrong-password
-		// answer comes first.
-		if ( '' === $username || '' === trim( (string) $request->get_param( 'password' ) ) || strlen( $username ) > 100 || trim( sanitize_user( $username ) ) !== $username ) {
+		// Core's cookie check treats empty() fields ("0" too) as "use the login cookie"; refuse them the same way.
+		if ( empty( $username ) || empty( trim( (string) $request->get_param( 'password' ) ) ) || strlen( $username ) > 100 || trim( sanitize_user( $username ) ) !== $username ) {
 			return App_Credentials::login_failed();
 		}
 

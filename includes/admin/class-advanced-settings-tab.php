@@ -70,7 +70,7 @@ class Advanced_Settings_Tab {
 									<?php esc_html_e( 'Let members sign in to the app with their WordPress password', 'wb-listora' ); ?>
 								</label>
 								<p class="description">
-									<?php esc_html_e( 'Administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security or WP 2FA) always sign in on your website. When this is off, the app sends every member there instead. Existing app sign-ins keep working either way.', 'wb-listora' ); ?>
+									<?php esc_html_e( 'Administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA, Solid Security, All-In-One Security, Shield, miniOrange or Loginizer) always sign in on your website. If you use another two-factor plugin, turn this off. When this is off, the app sends every member to your website instead. Existing app sign-ins keep working either way.', 'wb-listora' ); ?>
 								</p>
 							</td>
 						</tr>
