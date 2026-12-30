@@ -24,6 +24,11 @@ class DemoTypeStatusRaceTest extends WP_UnitTestCase {
 		\WBListora\Core\Listing_Type_Registry::instance()->install_default( 'education' );
 	}
 
+	public function tear_down() {
+		Demo_Seeder::set_skip_images( false ); // A static: other tests expect demo photos.
+		parent::tear_down();
+	}
+
 	private function status( string $slug ): string {
 		$term = get_term_by( 'slug', $slug, 'listora_listing_type' );
 		return (string) get_term_meta( $term->term_id, '_listora_status', true );
