@@ -680,15 +680,12 @@ class Settings_Controller extends WP_REST_Controller {
 			'contact_path'      => '/listings/{id}/contact-form',
 
 			/*
-			 * Pro-only gate for the native app.
-			 *
-			 * The mobile app is a Pro benefit, so Free declares false.
-			 * WB Listora Pro flips this true via the `wb_listora_app_enabled`
-			 * filter (App_Connect::app_enabled(), also read by the password
-			 * sign-in route), and ONLY when the site holds a valid Pro license. When
-			 * false the app shows a "requires WB Listora Pro" screen and
-			 * refuses to sign in, so it never runs against a free-only or
-			 * unlicensed install. Fail closed.
+			 * Pro-only gate for the native app. Free declares false; WB Listora
+			 * Pro flips it true via the `wb_listora_app_enabled` filter
+			 * (App_Connect::app_enabled(), also read by the password sign-in
+			 * route), and ONLY with a valid Pro license. When false the app
+			 * shows a "requires WB Listora Pro" screen and refuses to sign in,
+			 * so it never runs against a free-only or unlicensed install.
 			 *
 			 * This gates the CLIENT, not the DATA. It is a public boolean and
 			 * therefore trivially spoofable — it is a licensing/product gate,

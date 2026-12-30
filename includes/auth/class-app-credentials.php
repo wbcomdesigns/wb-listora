@@ -398,27 +398,40 @@ class App_Credentials {
 				if ( ! class_exists( '\WordfenceLS\Controller_Users' ) ) {
 					return false;
 				}
-				if ( ! is_callable( array( '\WordfenceLS\Controller_Users', 'shared' ) ) ) {
+				$shared = array( '\WordfenceLS\Controller_Users', 'shared' );
+				if ( ! is_callable( $shared ) ) {
 					return true;
 				}
-				$wf = call_user_func( array( '\WordfenceLS\Controller_Users', 'shared' ) );
+				$wf       = $shared();
+				$active   = array( $wf, 'has_2fa_active' );
+				$required = array( $wf, 'requires_2fa' );
 				// Set up, or required for one of the member's roles and not set up yet; a version that cannot say counts as yes.
-				return ! is_callable( array( $wf, 'has_2fa_active' ) ) || $wf->has_2fa_active( $user )
-					|| ! is_callable( array( $wf, 'requires_2fa' ) ) || $wf->requires_2fa( $user );
+				return ! is_callable( $active ) || $active( $user )
+					|| ! is_callable( $required ) || $required( $user );
 			},
 			static fn(): bool => $call( array( '\WP2FA\Admin\Helpers\User_Helper', 'is_user_using_two_factor' ), $id )
 				|| $call( array( '\WP2FA\Admin\Helpers\User_Helper', 'is_enforced' ), $id, true ),
 			static function () use ( $id ): bool {
-				if ( ! is_callable( array( 'ITSEC_Two_Factor', 'get_instance' ) ) ) {
+				$instance = array( 'ITSEC_Two_Factor', 'get_instance' );
+				if ( ! is_callable( $instance ) ) {
 					return false;
 				}
-				$solid = call_user_func( array( 'ITSEC_Two_Factor', 'get_instance' ) );
+				$solid = $instance();
 				return (bool) $solid->is_user_using_two_factor( $id ) || (bool) $solid->user_requires_two_factor( $id );
 			},
 			static function () use ( $id ): bool {
 				$tfa = $GLOBALS['simba_two_factor_authentication'] ?? null; // All-In-One Security and Simba's own plugin.
-				return is_object( $tfa ) && $tfa->is_activated_for_user( $id )
-					&& ( $tfa->is_activated_by_user( $id ) || $tfa->is_required_for_user( $id ) );
+				if ( ! is_object( $tfa ) ) {
+					return false;
+				}
+				$on       = array( $tfa, 'is_activated_for_user' );
+				$by       = array( $tfa, 'is_activated_by_user' );
+				$required = array( $tfa, 'is_required_for_user' );
+				// A version without these methods cannot say: yes.
+				if ( ! is_callable( $on ) || ! is_callable( $by ) || ! is_callable( $required ) ) {
+					return true;
+				}
+				return $on( $id ) && ( $by( $id ) || $required( $id ) );
 			},
 			static function () use ( $user ): bool {
 				if ( ! function_exists( 'shield_security_get_plugin' ) ) {

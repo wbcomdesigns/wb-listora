@@ -45,9 +45,10 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - The app is told whether password sign-in will be answered (it no longer shows a form that always fails), and a two-factor plugin we cannot ask counts as yes.
 * Fix      - App sign-in with a password counts only wrong tries against a shared network (30 in 15 minutes) and against a login (5), so members signing in on shared Wi-Fi are no longer locked out.
 * Fix      - App sign-in with a password no longer lets a login cookie stand in for the password, and sends members of more two-factor plugins (Solid Security, All-In-One Security, Shield, miniOrange, Loginizer, Wordfence and WP 2FA role requirements) to the website.
+* Security - An app key can no longer be turned into a website login, which would skip the second sign-in step.
 * Compat   - Released together with WB Listora Pro 2.3.2. Install both updates together.
 
-= 2.3.1 - January 2027 =
+= 2.3.1 - December 2026 =
 
 The mobile app shows your logo without extra setup.
 
