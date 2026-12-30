@@ -53,7 +53,7 @@ The number next to **Listora** in the admin menu is everything that waits for yo
 
 1. **Listings:** WP Admin → Listora → All Listings → filter by **Pending**. The list view shows row actions: Approve / Reject / Edit / Feature / Unfeature.
 - **Approve** = one-click transition to `publish`. Sends the listing-approved notification automatically.
-- **Reject** = one-click transition to `listora_rejected`. Prompts for an optional rejection note that's included in the email.
+- **Reject** = transition to `listora_rejected`. A dialog asks for an optional reason, which goes into the email and the owner's dashboard. Cancel or Escape leaves the listing as it is.
 - **After a rejection**, the member sees the note on the edit form, corrects the listing and clicks **Submit for Review**. The listing goes back to Pending and you get the new-listing email again. It never goes live by itself, also when Moderation is set to Auto-approve or the member picks a paid plan. On a site that charges for listings, the member pays as for a new submission: what they paid before was given back when you rejected it.
 2. **Reviews:** Listora > Moderation > Reviews, then open **Pending**. Approve / Reject / Edit / Delete row actions.
 3. **Claims:** Listora > Moderation > Claims, then open **Pending**. Approve transfers `post_author` to the claimant and notifies; Reject sends a polite rejection.
