@@ -115,6 +115,11 @@
             "id": "hook-consumed-never-fired:wb_listora_pro_send_push",
             "reason": "Queued by Cron_Scheduler::enqueue_async( self::HOOK ) in Push::queue(); the name comes from a class constant, which the scan cannot follow.",
             "severity": "error"
+        },
+        {
+            "id": "hook-consumed-never-fired:wb_listora_erase_user",
+            "reason": "scheduled via `Cron_Scheduler::schedule_single(self::ERASE_HOOK)` at `includes/privacy/class-account-deletion.php:943`",
+            "severity": "error"
         }
     ]
 }
