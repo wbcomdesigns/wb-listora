@@ -432,9 +432,9 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_before_delete_service` | filter | int $service_id | `includes/core/class-services.php:386` | - |
 | `wb_listora_before_remove_favorite` | filter | bool, int $listing_id, WP_REST_Request $request | `includes/rest/class-favorites-controller.php:344` | - |
 | `wb_listora_before_update_service` | filter | array\|mixed $data, int $service_id | `includes/core/class-services.php:297` | `wb-listora-pro` |
-| `wb_listora_bg_import_batch` | action | string $run_id | `includes/import-export/class-background-import.php:1674` | `wb-listora` |
-| `wb_listora_bg_import_finalize` | action | string $run_id | `includes/import-export/class-background-import.php:1684` | `wb-listora` |
-| `wb_listora_bg_import_use_async` | filter | bool $use_async, array $state | `includes/import-export/class-background-import.php:1601` | - |
+| `wb_listora_bg_import_batch` | action | string $run_id | `includes/import-export/class-background-import.php:1681` | `wb-listora` |
+| `wb_listora_bg_import_finalize` | action | string $run_id | `includes/import-export/class-background-import.php:1691` | `wb-listora` |
+| `wb_listora_bg_import_use_async` | filter | bool $use_async, array $state | `includes/import-export/class-background-import.php:1608` | - |
 | `wb_listora_blocks_ignore_group_width` | filter | bool $ignore | `includes/class-plugin.php:804` | - |
 | `wb_listora_bot_signatures` | filter | string[] $signatures | `includes/class-bot-detection.php:135` | - |
 | `wb_listora_brand_name` | filter | string $name | `includes/helpers.php:1231` | `wb-listora-pro` |
@@ -489,7 +489,7 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_field_types` | filter | mixed($types) $types | `includes/core/class-field-registry.php:208` | - |
 | `wb_listora_follow_theme_style` | filter | bool $follow | `includes/class-assets.php:151` | - |
 | `wb_listora_fullwidth_blocks` | filter | mixed, WP_Post\|int $post | `includes/core/class-theme-defenses.php:268` | - |
-| `wb_listora_import_json_max_bytes` | filter | _(none)_ | `includes/import-export/class-background-import.php:1957` | - |
+| `wb_listora_import_json_max_bytes` | filter | _(none)_ | `includes/import-export/class-background-import.php:1964` | - |
 | `wb_listora_import_location_as_place` | filter | bool $as_place, string $text, int $post_id | `includes/import-export/class-term-helper.php:279` | - |
 | `wb_listora_is_account_deactivated` | filter | _(none)_ | `includes/privacy/privacy-helpers.php:313` | - |
 | `wb_listora_is_bot_request` | filter | bool $is_bot=false, string $ua | `includes/class-bot-detection.php:91` | - |
