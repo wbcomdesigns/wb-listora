@@ -85,6 +85,7 @@ class ManageSettingsTest extends WP_UnitTestCase {
 
 	public function test_the_app_reads_password_sign_in_from_the_auth_block() {
 		add_filter( 'wb_listora_app_enabled', '__return_true' ); // The switch only counts while the app itself is on.
+		add_filter( 'wp_is_application_passwords_available', '__return_true' ); // And on a secure connection; the test stack is plain http.
 		foreach ( array( 0, 1 ) as $on ) {
 			update_option( 'wb_listora_app_password_login', $on );
 			$config = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data();

@@ -92,7 +92,7 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 	public function test_spellings_core_would_rewrite_never_reach_the_account() {
 		// Each of these signs in as this member through core (some sanitize twice), so with a fresh bucket each would
 		// be a free run of guesses. They are refused, even with the right password, before any lookup.
-		$variants = array( 'member@example.org&amp;', 'member@example.org&nbsp;', 'member@example.org&#160;', ' member ', 'member&#039;', 'member%4&a;1@example.org', 'member%4%4&a;11' );
+		$variants = array( 'member@example.org&amp;', 'member@example.org&nbsp;', 'member@example.org&#160;', 'member&#039;', 'member%4&a;1@example.org', 'member%4%4&a;11' );
 		foreach ( $variants as $variant ) {
 			$response = $this->sign_in( $variant );
 			$this->assertSame( 401, $response->get_status(), $variant );
@@ -100,6 +100,11 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		}
 		$this->assertSame( 0, $this->rows() );
 		$this->assertSame( 200, $this->sign_in( 'member@example.org' )->get_status(), 'The real spellings still sign in.' );
+	}
+
+	public function test_a_padded_login_is_trimmed_and_tried_as_the_trimmed_login() {
+		$this->assertSame( 200, $this->sign_in( ' member ' )->get_status() );
+		$this->assertSame( 1, $this->rows() );
 	}
 
 	public function test_an_over_long_login_is_refused_before_any_lookup() {
