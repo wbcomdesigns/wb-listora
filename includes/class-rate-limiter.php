@@ -294,6 +294,10 @@ class Rate_Limiter {
 		// members behind one shared address (office, campus, carrier) must not
 		// share a budget. Applies to guests and to actions with no per-user limit.
 		$ip          = self::client_ip();
+		// A request with no readable address still shares one ceiling for sign-in, instead of skipping it.
+		if ( '' === $ip && 'app_password' === $action ) {
+			$ip = 'unknown';
+		}
 		$counts_user = $user_id > 0 && ! empty( $config['user_max'] );
 
 		/**

@@ -99,6 +99,7 @@ The mobile app shows your logo without extra setup.
 * Fix      - Deleting an account also removes the reports that member filed on listings and reviews, with the text they typed.
 * Fix      - The Blocked Members list and the emails about a review, a reply or a message no longer show a member's login name; they use the name shown on reviews.
 * Fix      - App sign-in with a password sends administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA) to the website, closes when the app is off or Pro is not licensed, and refuses logins WordPress would rewrite so they cannot dodge the lockout.
+* Fix      - App sign-in with a password answers an empty login or password like a wrong password, refuses suspended members, and still applies the per-address limit when the address is unknown.
 * Fix      - Many texts that were still in English are translated in the ten languages the plugin ships.
 * Fix      - Erasing personal data covers every review of a member with more than 100 reviews.
 * Fix      - A listing whose owner's account is gone no longer shows a contact form that cannot be sent.

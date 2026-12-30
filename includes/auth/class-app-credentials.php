@@ -126,6 +126,13 @@ class App_Credentials {
 		// credential it gets back IS the session.
 		wp_clear_auth_cookie();
 
+		// A suspended or role-less member must not walk away with a fresh working credential; a member whose account
+		// only waits to be deleted signs in, because the app is where they cancel it.
+		$block = \WBListora\Core\Member_Suspension::block_details( (int) $user->ID );
+		if ( null !== $block && 'listora_account_paused' !== $block['code'] ) {
+			return new WP_Error( $block['code'], $block['message'], array( 'status' => 403 ) );
+		}
+
 		// A password is one factor. A member who set up a second one goes through core's authorize screen, where
 		// their two-factor plugin runs; minting here would walk them past it. Not a failed attempt: the password was right.
 		if ( self::requires_interactive( $user ) ) {

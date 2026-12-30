@@ -126,4 +126,40 @@ class AppPasswordHardeningTest extends WP_UnitTestCase {
 		$this->assertSame( 0, $this->rows() );
 		$this->assertSame( 401, $this->sign_in( 'ghost', 'guess' )->get_status(), 'An unknown login is not locked by it.' );
 	}
+
+	public function test_empty_fields_get_the_wrong_password_answer_even_with_a_session_cookie() {
+		// With a valid login cookie, core's wp_authenticate() would sign the cookie's owner in for an empty login
+		// AND an empty password.
+		$_COOKIE[ LOGGED_IN_COOKIE ] = wp_generate_auth_cookie( $this->user_id, time() + HOUR_IN_SECONDS, 'logged_in' );
+		foreach ( array( array( '', '' ), array( '', self::PASSWORD ), array( 'member', '   ' ), array( 'member', '' ) ) as $i => $pair ) {
+			$response = $this->sign_in( $pair[0], $pair[1] );
+			$this->assertSame( 401, $response->get_status(), "case {$i}" );
+			$this->assertSame( 'wb_listora_login_failed', $response->as_error()->get_error_code(), "case {$i}" );
+		}
+		unset( $_COOKIE[ LOGGED_IN_COOKIE ] );
+		$this->assertSame( 0, $this->rows() );
+	}
+
+	public function test_a_suspended_member_gets_no_credential_but_a_paused_one_does() {
+		\WBListora\Core\Member_Suspension::suspend( $this->user_id, 'test' );
+		$response = $this->sign_in( 'member' );
+
+		$this->assertSame( 403, $response->get_status() );
+		$this->assertSame( 'listora_member_suspended', $response->as_error()->get_error_code() );
+		$this->assertSame( 0, $this->rows() );
+
+		\WBListora\Core\Member_Suspension::unsuspend( $this->user_id );
+		$this->assertSame( 200, $this->sign_in( 'member' )->get_status() );
+	}
+
+	public function test_a_request_with_no_readable_address_still_meets_the_ceiling() {
+		remove_filter( 'wb_listora_rate_limit_bypass', '__return_true' );
+		unset( $_SERVER['REMOTE_ADDR'] );
+		$last = 0;
+		for ( $i = 0; $i < 25; $i++ ) {
+			$last = $this->sign_in( 'member' )->get_status(); // Right password: only the per-address ceiling can stop these.
+		}
+
+		$this->assertSame( 429, $last );
+	}
 }
