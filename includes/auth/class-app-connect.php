@@ -119,7 +119,8 @@ class App_Connect {
 	/**
 	 * May the mobile app connect to this site at all?
 	 *
-	 * Free declares false: the app is a Pro benefit. Pro's licence check answers through the filter. ONE rule, read
+	 * The app is a Pro benefit: Free alone answers false, and with Pro active it answers true until Pro's licence
+	 * check, hooked on the filter, says otherwise. ONE rule, read
 	 * by the app-config's `app_enabled` and by the password sign-in route, so what the app is told and what the
 	 * site enforces cannot drift.
 	 *
@@ -133,9 +134,9 @@ class App_Connect {
 		 *
 		 * @since 2.3.1
 		 *
-		 * @param bool $on False in Free; Pro answers true with a valid licence.
+		 * @param bool $on True only while Pro is active; Pro ANDs a valid licence.
 		 */
-		return (bool) apply_filters( 'wb_listora_app_enabled', false );
+		return (bool) apply_filters( 'wb_listora_app_enabled', defined( 'WB_LISTORA_PRO_VERSION' ) );
 	}
 
 	/**
