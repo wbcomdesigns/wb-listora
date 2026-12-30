@@ -52,15 +52,21 @@ class Advanced_Settings_Tab {
 				<?php $app_off = \WBListora\Auth\App_Connect::off_reason(); ?>
 				<?php if ( 'pro_inactive' === $app_off ) : ?>
 					<div class="notice listora-notice notice-warning inline">
-						<p><?php esc_html_e( 'The mobile app needs WB Listora Pro with a valid licence. Until Pro is active, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ); ?></p>
+						<p>
+							<?php
+							/* translators: %s: product name */
+							echo esc_html( sprintf( __( 'The mobile app needs %s Pro with a valid licence. Until Pro is active, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ), wb_listora_brand_name() ) );
+							?>
+						</p>
 					</div>
 				<?php elseif ( 'licence_inactive' === $app_off ) : ?>
 					<div class="notice listora-notice notice-warning inline">
 						<p>
 							<?php
 							printf(
-								/* translators: %s: link to the License tab. */
-								esc_html__( 'The mobile app needs a valid WB Listora Pro licence. Until you activate it under %s, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ),
+								/* translators: 1: product name, 2: link to the License tab. */
+								esc_html__( 'The mobile app needs a valid %1$s Pro licence. Until you activate it under %2$s, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ),
+								esc_html( wb_listora_brand_name() ),
 								'<a href="' . esc_url( admin_url( 'admin.php?page=listora-settings&tab=license' ) ) . '">' . esc_html__( 'License', 'wb-listora' ) . '</a>'
 							);
 							?>

@@ -44,13 +44,13 @@ class AppOffReasonTest extends WP_UnitTestCase {
 		$error = $this->sign_in()->as_error();
 		$this->assertSame( 403, $error->get_error_data()['status'] );
 		$this->assertSame( 'pro_inactive', $error->get_error_data()['reason'] );
-		$this->assertStringContainsString( 'WB Listora Pro', $error->get_error_message() );
+		$this->assertStringContainsString( 'Listora Pro', $error->get_error_message() );
 		$this->assertStringNotContainsString( 'turned off', $error->get_error_message() );
 
 		$config = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data();
 		$this->assertSame( 'pro_inactive', $config['disabled']['code'] );
 
-		$this->assertStringContainsString( 'The mobile app needs WB Listora Pro with a valid licence.', $this->advanced_tab() );
+		$this->assertStringContainsString( 'The mobile app needs Listora Pro with a valid licence.', $this->advanced_tab() );
 		$this->assertSame( '1', get_option( 'wb_listora_app_password_login' ), 'The saved switch is kept.' );
 	}
 
