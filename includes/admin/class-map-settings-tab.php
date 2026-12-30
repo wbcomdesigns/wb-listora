@@ -89,7 +89,7 @@ class Map_Settings_Tab {
 										<?php endif; ?>
 									</div>
 								</fieldset>
-								<p class="description"><?php esc_html_e( 'Google Maps requires the Pro add-on and a key with Maps JavaScript API + Places API + Geocoding API enabled.', 'wb-listora' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Google Maps requires the Pro add-on and a key with Maps JavaScript API, Places API (New) and Geocoding API enabled.', 'wb-listora' ); ?></p>
 							</td>
 						</tr>
 						<tr>

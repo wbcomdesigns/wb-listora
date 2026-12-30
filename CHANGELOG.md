@@ -12,6 +12,7 @@ All notable changes to WB Listora will be documented in this file.
 - Fix      - An account deletion can be cancelled until the deleting really starts, also when the site's scheduled tasks run late.
 - Fix      - Two helpful votes sent at the same moment by one member count once.
 - Fix      - Details in a review report are limited to 1,000 characters and claim proof to 5,000.
+- Dev      - Map providers get `addressSearch`, `fillAddressParts` and `useOsm` on the Add Listing picker: the shared address box with its list of matches, and a switch to the OpenStreetMap map when the service refuses the site.
 - Compat   - Released together with WB Listora Pro 2.3.3. Install both updates together.
 
 ## [2.3.2] - December 2026

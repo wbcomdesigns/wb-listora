@@ -37,6 +37,9 @@ import { abortableFetch } from './abortable-fetch.js';
  *         reverseGeocode,     // fn( lat, lng, parent ) — fills address fields from coords
  *         fillPinAddress,     // fn( address, parent ) — street address after a pin move; keeps a typed or saved one
  *         forwardGeocode,     // fn( addressString, mapRef, markerRef, parent ) — Leaflet-only; pass own geocoder
+ *         fillAddressParts,   // fn( parent, address ) — city, state, postcode, country from a geocoder result
+ *         addressSearch,      // fn( place, { lookup, suggest } ) — the address box with its list of matches
+ *         useOsm,             // fn() — the service refused the site: swap this map for the OpenStreetMap one
  *     } )
  *
  * The initializer OWNS the element from that point: it must build the map,
@@ -75,14 +78,21 @@ if ( typeof window.wbListoraMapPickers === 'undefined' ) {
  * No option is active until the member moves to one, so Enter on a fresh
  * list never swaps what they typed for a match they did not choose.
  *
- * @param {HTMLInputElement} input  The address field.
- * @param {L.Map}            map    Leaflet map instance.
- * @param {L.Marker}         marker Leaflet marker instance.
- * @param {HTMLElement}      parent The .listora-submission__map-field container.
+ * A map service that allows type-ahead passes `suggest`: matches then also
+ * show while typing. A result with `load()` fetches its details when chosen.
+ *
+ * @param {HTMLInputElement} input             The address field.
+ * @param {Function}         place             fn( lat, lng ) - puts the pin there and shows it.
+ * @param {HTMLElement}      parent            The .listora-submission__map-field container.
+ * @param {Object}           [service]         Where matches come from.
+ * @param {Function}         [service.lookup]  fn( query ) => Promise<Array>, for Enter and Find.
+ * @param {Function}         [service.suggest] fn( query ) => Promise<Array>, while typing.
  */
-function initAddressSearch( input, map, marker, parent ) {
-	if ( input.dataset.listoraAddressSearch ) return;
-	input.dataset.listoraAddressSearch = '1';
+function initAddressSearch( input, place, parent, service = {} ) {
+	if ( input.listoraAddressSearch ) {
+		input.listoraAddressSearch( place, service ); // Another map took over: keep the box, change what is behind it.
+		return;
+	}
 
 	const i18n = ( window.listoraI18n || {} );
 	const listId = `listora-address-matches-${ Math.random().toString( 36 ).slice( 2, 9 ) }`;
@@ -119,6 +129,15 @@ function initAddressSearch( input, map, marker, parent ) {
 	wrap.appendChild( list );
 
 	let active = -1;
+	let latest = 0; // An answer to an older question is dropped.
+	let searching = false;
+	let timer;
+
+	input.listoraAddressSearch = ( newPlace, newService ) => {
+		place = newPlace;
+		service = newService;
+		if ( searching ) search();
+	};
 
 	function close() {
 		list.hidden = true;
@@ -142,57 +161,79 @@ function initAddressSearch( input, map, marker, parent ) {
 		} );
 	}
 
-	function choose( result ) {
-		applyGeocodeResult( result, map, marker, parent );
-		// A street address, not the geocoder's full display name: the match
-		// list showed the long form to pick from, but the listing stores and
-		// shows the short one.
-		const formatted = formatStreetAddress( result );
-		if ( formatted ) input.value = formatted;
+	function say( text ) {
+		status.hidden = ! text;
+		status.textContent = text;
+	}
+
+	function noMatches() {
+		say( i18n.noAddressMatches || 'No matching addresses. Try a different spelling, or drop the pin on the map.' );
+	}
+
+	function choose( picked ) {
+		latest++;
 		close();
-		status.hidden = true;
 		input.focus();
+		Promise.resolve( picked.load ? picked.load() : picked ).then( ( result ) => {
+			applyGeocodeResult( result, place, parent );
+			// A street address, not the geocoder's full display name: the match
+			// list showed the long form to pick from, but the listing stores and
+			// shows the short one.
+			const formatted = formatStreetAddress( result );
+			if ( formatted ) input.value = formatted;
+			say( '' );
+		} ).catch( noMatches );
+	}
+
+	function show( results ) {
+		close();
+		if ( ! results.length ) return;
+
+		results.forEach( ( result, index ) => {
+			const option = document.createElement( 'li' );
+			option.id = `${ listId }-${ index }`;
+			option.className = 'listora-address-search__match';
+			option.setAttribute( 'role', 'option' );
+			option.setAttribute( 'aria-selected', 'false' );
+			option.tabIndex = -1;
+			option.textContent = result.display_name || '';
+			option.addEventListener( 'click', () => choose( result ) );
+			list.appendChild( option );
+		} );
+
+		list.hidden = false;
+		input.setAttribute( 'aria-expanded', 'true' );
 	}
 
 	function search() {
 		const query = input.value.trim();
+		const asked = ++latest;
+		clearTimeout( timer );
 
 		if ( query.length < 3 ) {
 			close();
 			return;
 		}
 
-		status.hidden = false;
-		status.textContent = i18n.searchingAddress || 'Searching…';
+		say( i18n.searchingAddress || 'Searching…' );
 		button.disabled = true;
+		searching = true;
 
-		geocodeAddress( query ).then( ( results ) => {
+		( service.lookup || geocodeAddress )( query ).catch( () => [] ).then( ( results ) => {
+			if ( asked !== latest ) return;
 			button.disabled = false;
-			close();
-
-			if ( ! results.length ) {
-				status.hidden = false;
-				status.textContent = i18n.noAddressMatches || 'No matching addresses. Try a different spelling, or drop the pin on the map.';
-				return;
-			}
-
-			status.hidden = true;
-
-			results.forEach( ( result, index ) => {
-				const option = document.createElement( 'li' );
-				option.id = `${ listId }-${ index }`;
-				option.className = 'listora-address-search__match';
-				option.setAttribute( 'role', 'option' );
-				option.setAttribute( 'aria-selected', 'false' );
-				option.tabIndex = -1;
-				option.textContent = result.display_name || '';
-				option.addEventListener( 'click', () => choose( result ) );
-				list.appendChild( option );
-			} );
-
-			list.hidden = false;
-			input.setAttribute( 'aria-expanded', 'true' );
+			searching = false;
+			say( '' );
+			show( results );
+			if ( ! results.length ) noMatches();
 		} );
+	}
+
+	function suggest() {
+		const asked = ++latest;
+		service.suggest( input.value.trim() ).then( ( results ) => {
+			if ( asked === latest && document.activeElement === input ) show( results );
+		} ).catch( () => {} ); // Enter and Find still look the address up.
 	}
 
 	button.addEventListener( 'click', search );
@@ -224,9 +265,23 @@ function initAddressSearch( input, map, marker, parent ) {
 		}
 	} );
 
-	// Typing again invalidates the list, but must NOT fire a request.
+	// Typing again invalidates the list, but must NOT fire a request unless
+	// the service allows type-ahead.
 	input.addEventListener( 'input', () => {
-		if ( ! list.hidden ) close();
+		clearTimeout( timer );
+		latest++;
+		button.disabled = false;
+		if ( searching ) say( '' );
+		searching = false;
+		if ( service.suggest && input.value.trim().length > 2 ) {
+			timer = setTimeout( suggest, 300 );
+		} else if ( ! list.hidden ) {
+			close();
+		}
+	} );
+
+	wrap.addEventListener( 'focusout', ( event ) => {
+		if ( event.relatedTarget && ! wrap.contains( event.relatedTarget ) ) close();
 	} );
 
 	document.addEventListener( 'click', ( event ) => {
@@ -239,7 +294,8 @@ function initAddressSearch( input, map, marker, parent ) {
  * 10118". The geocoder's display_name lists every administrative layer
  * ("..., Koreatown, Manhattan Community Board 5, Manhattan, New York
  * County, ..."), which is what the listing page then showed.
- * Falls back to display_name when the parts are missing.
+ * Falls back to display_name when the parts are missing. A service that writes
+ * the postal address itself (Google) sends it as formatted_address.
  *
  * @param {Object} result Nominatim result with an `address` object.
  * @return {string} Formatted address.
@@ -255,7 +311,7 @@ export function formatStreetAddress( result ) {
 	const place = street ? '' : ( result && result.name ) || a.suburb || a.quarter || '';
 	const region = [ a.state, a.postcode ].filter( Boolean ).join( ' ' );
 	const parts = [ street || place, city, region, a.country ].filter( Boolean );
-	const formatted = parts.filter( ( part, i ) => parts.indexOf( part ) === i ).join( ', ' );
+	const formatted = ( result && result.formatted_address ) || parts.filter( ( part, i ) => parts.indexOf( part ) === i ).join( ', ' );
 	const fallback = formatted || ( result && result.display_name ) || '';
 
 	// Sites reshape it (drop the country on a one-country directory, local
@@ -387,24 +443,35 @@ function trackEditedAddressParts( parent ) {
 }
 
 /**
- * Forward-geocode an address string via Nominatim and move the marker.
+ * Move a Leaflet pin to a found place.
  *
- * @param {string}       query  Address string.
- * @param {L.Map}        map    Leaflet map instance.
- * @param {L.Marker}     marker Leaflet marker instance.
- * @param {HTMLElement}  parent The .listora-submission__map-field container.
+ * @param {L.Map}    map    Leaflet map instance.
+ * @param {L.Marker} marker Leaflet marker instance.
+ * @return {Function} fn( lat, lng ).
  */
-function applyGeocodeResult( result, map, marker, parent ) {
+function leafletPlace( map, marker ) {
+	return ( lat, lng ) => {
+		const latlng = L.latLng( lat, lng );
+		if ( marker ) marker.setLatLng( latlng );
+		if ( marker && map ) marker.addTo( map );
+		if ( map ) map.setView( latlng, 15 );
+	};
+}
+
+/**
+ * Put a found place on the map and in the form.
+ *
+ * @param {Object}      result Geocoder result.
+ * @param {Function}    place  fn( lat, lng ) - puts the pin there.
+ * @param {HTMLElement} parent The .listora-submission__map-field container.
+ */
+function applyGeocodeResult( result, place, parent ) {
 	const lat = parseFloat( result.lat );
 	const lng = parseFloat( result.lon );
 
 	if ( Number.isNaN( lat ) || Number.isNaN( lng ) ) return;
 
-	const latlng = L.latLng( lat, lng );
-
-	if ( marker ) marker.setLatLng( latlng );
-	if ( marker && map ) marker.addTo( map );
-	if ( map ) map.setView( latlng, 15 );
+	place( lat, lng );
 
 	if ( ! parent ) return;
 	parent.querySelector( '.listora-map-picker__note' )?.remove();
@@ -482,7 +549,7 @@ function preferAddresses( results ) {
 function forwardGeocode( query, map, marker, parent ) {
 	geocodeAddress( query ).then( ( results ) => {
 		if ( results.length ) {
-			applyGeocodeResult( results[ 0 ], map, marker, parent );
+			applyGeocodeResult( results[ 0 ], leafletPlace( map, marker ), parent );
 		}
 	} );
 }
@@ -603,6 +670,22 @@ export function initMapPickers( step ) {
 				reverseGeocode,
 				fillPinAddress,
 				forwardGeocode,
+				fillAddressParts,
+				addressSearch: ( place, service ) => {
+					const addressInput = parent && parent.querySelector( '[name$="[address]"]' );
+					if ( addressInput ) initAddressSearch( addressInput, place, parent, service );
+				},
+				useOsm: () => {
+					if ( ! el.isConnected ) return; // Already swapped: the service can refuse twice.
+					const fresh = el.cloneNode( false );
+					fresh.removeAttribute( 'style' );
+					fresh.dataset.provider = 'osm';
+					delete fresh.dataset.providerMapInit;
+					delete fresh.dataset.listoraSdkMap;
+					parent?.querySelector( '.listora-map-picker__note' )?.remove();
+					el.replaceWith( fresh );
+					initMapPickers( fresh.parentElement );
+				},
 			} );
 			if ( handled ) {
 				el.dataset.providerMapInit = '1';
@@ -674,7 +757,7 @@ export function initMapPickers( step ) {
 		if ( parent ) {
 			const addressInput = parent.querySelector( '[name$="[address]"]' );
 			if ( addressInput ) {
-				initAddressSearch( addressInput, map, marker, parent );
+				initAddressSearch( addressInput, leafletPlace( map, marker ), parent );
 			}
 		}
 
