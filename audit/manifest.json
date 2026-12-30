@@ -2236,7 +2236,7 @@
         "int $post_id",
         "mixed($new_status) $new_status"
       ],
-      "where": "includes/admin/class-listing-columns.php:848",
+      "where": "includes/admin/class-listing-columns.php:854",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -4887,7 +4887,7 @@
         "int",
         "mixed($days) $days"
       ],
-      "where": "includes/admin/class-listing-columns.php:927",
+      "where": "includes/admin/class-listing-columns.php:933",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -4979,7 +4979,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/admin/class-listing-columns.php:865",
+      "where": "includes/admin/class-listing-columns.php:871",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {

@@ -59,6 +59,14 @@
 	color: var( --listora-fg-muted, #475569 );
 }
 
+.listora-confirm__label {
+	display: block;
+	margin: 0 0 0.375rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var( --listora-fg-default, #1a1a1a );
+}
+
 .listora-confirm__input {
 	display: block;
 	width: 100%;
