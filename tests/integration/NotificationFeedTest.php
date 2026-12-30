@@ -41,6 +41,9 @@ class NotificationFeedTest extends WP_UnitTestCase {
 
 	private function review( int $listing, int $user, array $more = array() ): int {
 		global $wpdb;
+		$now = gmdate( 'Y-m-d H:i:s' );
+		// Both times from PHP's clock, as every product write sets them: the column's DEFAULT CURRENT_TIMESTAMP
+		// is the database server's clock, which can run behind PHP's and make a new review look already read.
 		$wpdb->insert(
 			$wpdb->prefix . WB_LISTORA_TABLE_PREFIX . 'reviews',
 			$more + array(
@@ -50,7 +53,8 @@ class NotificationFeedTest extends WP_UnitTestCase {
 				'title'          => 'Good',
 				'content'        => 'Good place, friendly people.',
 				'status'         => 'approved',
-				'created_at'     => gmdate( 'Y-m-d H:i:s' ),
+				'created_at'     => $now,
+				'updated_at'     => $now,
 			)
 		);
 		return (int) $wpdb->insert_id;
