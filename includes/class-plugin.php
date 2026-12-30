@@ -496,6 +496,13 @@ final class Plugin {
 	private function init_hooks() {
 		// REST API.
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
+		// A request signed in with an application password never gets website login cookies.
+		add_action(
+			'application_password_did_authenticate',
+			static function (): void {
+				add_filter( 'send_auth_cookies', array( \WBListora\Auth\App_Credentials::class, 'block_auth_cookies' ), PHP_INT_MAX );
+			}
+		);
 		add_filter( 'rest_request_before_callbacks', array( \WBListora\Rate_Limiter::class, 'limit_public_reads' ), 10, 3 );
 		add_filter( 'rest_post_dispatch', array( \WBListora\Rate_Limiter::class, 'retry_after_header' ) );
 		add_filter( 'rest_request_after_callbacks', array( \WBListora\REST\Conditional_Get::class, 'after_callbacks' ), 100, 3 );
