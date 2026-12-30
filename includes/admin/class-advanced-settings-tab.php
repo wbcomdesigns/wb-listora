@@ -49,6 +49,30 @@ class Advanced_Settings_Tab {
 					<h3 class="listora-settings-block__title"><?php esc_html_e( 'App sign-in', 'wb-listora' ); ?></h3>
 					<p class="listora-settings-block__desc"><?php esc_html_e( 'Whether members may sign in to the mobile app by typing their WordPress password. Turning this off leaves the browser-based sign-in, which is the flow a site running two-factor authentication should prefer.', 'wb-listora' ); ?></p>
 				</div>
+				<?php $app_off = \WBListora\Auth\App_Connect::off_reason(); ?>
+				<?php if ( 'pro_inactive' === $app_off ) : ?>
+					<div class="notice listora-notice notice-warning inline">
+						<p>
+							<?php
+							/* translators: %s: product name */
+							echo esc_html( sprintf( __( 'The mobile app needs %s Pro with a valid licence. Until Pro is active, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ), wb_listora_brand_name() ) );
+							?>
+						</p>
+					</div>
+				<?php elseif ( 'licence_inactive' === $app_off ) : ?>
+					<div class="notice listora-notice notice-warning inline">
+						<p>
+							<?php
+							printf(
+								/* translators: 1: product name, 2: link to the License tab. */
+								esc_html__( 'The mobile app needs a valid %1$s Pro licence. Until you activate it under %2$s, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below.', 'wb-listora' ),
+								esc_html( wb_listora_brand_name() ),
+								'<a href="' . esc_url( admin_url( 'admin.php?page=listora-settings&tab=license' ) ) . '">' . esc_html__( 'License', 'wb-listora' ) . '</a>'
+							);
+							?>
+						</p>
+					</div>
+				<?php endif; ?>
 				<table class="form-table" role="presentation">
 					<tbody>
 						<tr>

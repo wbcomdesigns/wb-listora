@@ -104,10 +104,21 @@ class App_Credentials {
 	 */
 	public static function exchange( $username, $password, $app_name, $app_id ) {
 		if ( ! self::is_enabled() ) {
+			// Name the real cause: a missing Pro or licence is not the owner's switch.
+			$reason = App_Connect::off_reason();
 			return new WP_Error(
 				'wb_listora_app_passwords_off',
-				__( 'This site has turned off app sign-in. Ask the site owner to enable it.', 'wb-listora' ),
-				array( 'status' => 403 )
+				match ( $reason ) {
+					/* translators: %s: product name */
+					'pro_inactive'     => sprintf( __( 'App sign-in needs %s Pro, which is not active on this site. Ask the site owner.', 'wb-listora' ), wb_listora_brand_name() ),
+					/* translators: %s: product name */
+					'licence_inactive' => sprintf( __( 'App sign-in needs an active %s Pro licence on this site. Ask the site owner.', 'wb-listora' ), wb_listora_brand_name() ),
+					default            => __( 'This site has turned off app sign-in. Ask the site owner to enable it.', 'wb-listora' ),
+				},
+				array(
+					'status' => 403,
+					'reason' => '' !== $reason ? $reason : 'switched_off',
+				)
 			);
 		}
 
