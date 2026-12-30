@@ -278,7 +278,7 @@ class Admin {
 		wp_enqueue_script(
 			'listora-admin-delegation',
 			$plugin_url . 'assets/js/admin/admin-delegation.js',
-			array(),
+			array( 'listora-confirm' ),
 			$version,
 			true
 		);

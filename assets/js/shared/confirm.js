@@ -84,6 +84,15 @@
 			overlay.setAttribute( 'aria-describedby', msgId );
 		}
 		if ( input ) {
+			// A visible label: the placeholder goes away as soon as someone types.
+			input.id = 'listora-confirm-input-' + Date.now();
+			var label = document.createElement( 'label' );
+			label.className = 'listora-confirm__label';
+			label.htmlFor = input.id;
+			label.textContent = o.input;
+			input.removeAttribute( 'aria-label' );
+			input.placeholder = '';
+			dialog.appendChild( label );
 			dialog.appendChild( input );
 		}
 
@@ -174,7 +183,8 @@
 			// confirm a destructive action.
 			setTimeout( function () {
 				parts.overlay.classList.add( 'is-visible' );
-				( 'danger' === o.tone ? parts.cancel : parts.confirm ).focus();
+				// A reason box gets the focus: Enter there adds a line, it never confirms.
+				( parts.input || ( 'danger' === o.tone ? parts.cancel : parts.confirm ) ).focus();
 			}, 10 );
 		} );
 	};
