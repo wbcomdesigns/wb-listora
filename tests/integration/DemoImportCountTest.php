@@ -20,6 +20,11 @@ class DemoImportCountTest extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 	}
 
+	public function tear_down() {
+		\WBListora\Demo\Demo_Seeder::set_skip_images( false ); // A static: other tests expect demo photos.
+		parent::tear_down();
+	}
+
 	private function import(): array {
 		$run_id = Background_Import::queue_demo( array( 'healthcare' ) );
 		return Background_Import::get_progress( $run_id );
