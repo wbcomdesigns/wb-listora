@@ -4066,7 +4066,7 @@
         "int $max",
         "string $type"
       ],
-      "where": "demo/class-demo-seeder.php:853",
+      "where": "demo/class-demo-seeder.php:857",
       "purpose": "Filter the max gallery image count seeded per demo listing type.",
       "consumed_by": []
     },
@@ -4078,7 +4078,7 @@
         "int $timeout",
         "string $url"
       ],
-      "where": "demo/class-demo-seeder.php:721",
+      "where": "demo/class-demo-seeder.php:725",
       "purpose": "Filter the per-image download timeout used by the demo seeder (default 10s).",
       "consumed_by": []
     },

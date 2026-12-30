@@ -141,8 +141,8 @@ hooks have proven wiring before you rely on one.
 | `wb_listora_attachment_in_use` | filter | bool $used, int $attachment_id, int $exclude_id | `includes/core/class-listing-data-eraser.php:461` | - |
 | `wb_listora_before_card_image` | action | mixed($view_data) $view_data | `templates/blocks/listing-card/card-image.php:47` | - |
 | `wb_listora_before_detail_gallery` | action | mixed($view_data) $view_data | `templates/blocks/listing-detail/gallery.php:53` | - |
-| `wb_listora_demo_gallery_max` | filter | int $max, string $type | `demo/class-demo-seeder.php:853` | - |
-| `wb_listora_demo_image_timeout` | filter | int $timeout, string $url | `demo/class-demo-seeder.php:721` | - |
+| `wb_listora_demo_gallery_max` | filter | int $max, string $type | `demo/class-demo-seeder.php:857` | - |
+| `wb_listora_demo_image_timeout` | filter | int $timeout, string $url | `demo/class-demo-seeder.php:725` | - |
 | `wb_listora_hide_member_media` | filter | bool $hide | `includes/class-plugin.php:303` | - |
 | `wb_listora_restrict_media_to_own_uploads` | filter | _(none)_ | `includes/class-plugin.php:201` | - |
 
