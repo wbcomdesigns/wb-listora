@@ -50,7 +50,7 @@ class AppOffReasonTest extends WP_UnitTestCase {
 		$config = rest_do_request( new WP_REST_Request( 'GET', '/listora/v1/settings/app-config' ) )->get_data();
 		$this->assertSame( 'pro_inactive', $config['disabled']['code'] );
 
-		$this->assertStringContainsString( 'The mobile app needs Listora Pro with a valid licence.', $this->advanced_tab() );
+		$this->assertStringContainsString( 'The mobile app needs Listora Pro with a valid license.', $this->advanced_tab() );
 		$this->assertSame( '1', get_option( 'wb_listora_app_password_login' ), 'The saved switch is kept.' );
 	}
 

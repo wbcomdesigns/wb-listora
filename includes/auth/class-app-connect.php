@@ -130,11 +130,11 @@ class App_Connect {
 	 */
 	public static function app_enabled() {
 		/**
-		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid licence.
+		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid license.
 		 *
 		 * @since 2.3.1
 		 *
-		 * @param bool $on True only while Pro is active; Pro ANDs a valid licence.
+		 * @param bool $on True only while Pro is active; Pro ANDs a valid license.
 		 */
 		return (bool) apply_filters( 'wb_listora_app_enabled', defined( 'WB_LISTORA_PRO_VERSION' ) );
 	}
@@ -157,7 +157,7 @@ class App_Connect {
 			return 'pro_inactive';
 		}
 		/**
-		 * Filter whether this site holds a valid WB Listora Pro licence. Pro answers it; fail closed.
+		 * Filter whether this site holds a valid WB Listora Pro license. Pro answers it; fail closed.
 		 *
 		 * @since 2.3.3
 		 *

@@ -29,7 +29,7 @@ Cache invalidation is automatic on any write: a new listing publish bumps the ca
 ### Setup wizard, app sign-in and legal links
 
 - **Setup wizard > Re-run setup** walks through the first-run setup again: listing types, pages, map and demo content. Nothing you already set is removed.
-- **App sign-in > Password sign-in** lets members sign in to the mobile app with their WordPress password. Turn it off to send them to the site to sign in instead, which suits sites that use two-factor authentication. App sign-ins that already exist keep working. The mobile app needs WB Listora Pro with a valid licence; without it, this section says so and password sign-in stays closed even when ticked.
+- **App sign-in > Password sign-in** lets members sign in to the mobile app with their WordPress password. Turn it off to send them to the site to sign in instead, which suits sites that use two-factor authentication. App sign-ins that already exist keep working. The mobile app needs WB Listora Pro with a valid license; without it, this section says so and password sign-in stays closed even when ticked.
 - **Terms and legal links** holds your terms of service page. Members accept it before they submit a listing; while no page is chosen, they are not asked. The other links matter only if you publish the Listora mobile app.
   - **Terms of service**: choose the terms page your site already has. Members must accept it to submit a listing, and the app links to the same page. If your terms live on another site, use **Or an external URL** instead. The selected page wins when both are set.
   - **Privacy policy URL** is read from **Settings > Privacy** in WordPress and cannot be changed here. The page tells you when none is set or the page is not published.
