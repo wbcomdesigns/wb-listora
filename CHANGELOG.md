@@ -2,6 +2,15 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.3.2] - December 2026
+
+- Fix      - App sign-in with a password sends administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA) to the website, closes when the app is off or Pro is not licensed, and refuses logins WordPress would rewrite so they cannot dodge the lockout.
+- Fix      - App sign-in with a password answers an empty login or password like a wrong password, refuses suspended members, and still applies the per-address limit when the address is unknown.
+- Fix      - The app is told whether password sign-in will be answered (it no longer shows a form that always fails), and a two-factor plugin we cannot ask counts as yes.
+- Fix      - App sign-in with a password counts only wrong tries against a shared network (30 in 15 minutes) and against a login (5), so members signing in on shared Wi-Fi are no longer locked out.
+- Fix      - App sign-in with a password no longer lets a login cookie stand in for the password, and sends members of more two-factor plugins (Solid Security, All-In-One Security, Shield, miniOrange, Loginizer, Wordfence and WP 2FA role requirements) to the website.
+- Compat   - Released together with WB Listora Pro 2.3.2. Install both updates together.
+
 ## [2.3.0] - 2026-12-24
 
 - New      - A CSV import that failed can be continued for one day. Only the row it stopped at is left out.
