@@ -32,10 +32,10 @@ WB Listora Pro replaces your Settings > Maps tile source with Google Maps. Every
 
 **Step 2: Enter the key in WB Listora Pro**
 
-1. Go to **Listora → Settings → Map**.
-2. Set **Map Provider** to **Google Maps**.
-3. Paste your API key into the **Google Maps API Key** field.
-4. Click **Save Settings**.
+1. Go to **Listora → Settings → Maps**.
+2. Under **Map Provider**, choose **Google Maps**.
+3. Paste your API key into the **API key** box under **Google Maps API**.
+4. Click **Save Changes**.
 
 **Step 3: Verify**
 
@@ -43,11 +43,10 @@ Visit any page with a map block. The map should now show Google Maps tiles inste
 
 **Marker clustering:** Clustering is enabled by default. Zoom in on the map to expand clusters into individual markers.
 
-**Custom map styles:** To apply a custom color style (e.g., a dark mode map or brand colors):
+**Custom map styles:** There is no settings box for this. To apply a color style (e.g., a dark map or brand colors), ask your developer to:
 
-1. Generate a style JSON array from [snazzymaps.com](https://snazzymaps.com) or [Google's Map Styling Wizard](https://mapstyle.withgoogle.com/).
-2. Go to **Listora → Settings → Map** and paste the JSON into the **Custom Map Styles** field.
-3. Save. The style applies to all maps on your site.
+1. Generate a style JSON array from [snazzymaps.com](https://snazzymaps.com) or [Google's Map Styling Wizard](https://mapstyle.withgoogle.com/), and save it as `style.json`.
+2. Run `wp option update wb_listora_pro_map_styles "$(cat style.json)"`. The style applies to all Google maps on your site.
 
 ## Tips
 
@@ -55,6 +54,7 @@ Visit any page with a map block. The map should now show Google Maps tiles inste
 - Google Maps usage is billed by Google after a monthly free tier. For most directories, the free tier is sufficient - check [Google Maps Platform pricing](https://cloud.google.com/maps-platform/pricing) to estimate costs before going live.
 - If you don't need suggestions while typing, you can leave Places API (New) off. Members then type the address, press **Enter** and pick from the matches.
 - A key from before March 2025 may have the older **Places API** only. Switch on **Places API (New)** in the same Google project to keep suggestions while typing.
+- Google Import works with a key limited to your site's domain, as long as **Places API (New)** is on.
 - Google Import returns up to 20 places per search on Places API (New). Pick a business type or a smaller radius, then move the location to find more.
 - Marker clustering is handled by the open-source `@googlemaps/markerclusterer` library bundled with Pro - no additional API cost.
 - The map provider setting applies globally to all map blocks. You cannot mix Google Maps on one page and another tile source on another.
@@ -63,7 +63,7 @@ Visit any page with a map block. The map should now show Google Maps tiles inste
 
 | Symptom | Fix |
 |---------|-----|
-| Map shows a gray box with "For development purposes only" watermark | The API key is not entered or is incorrect - check **Listora → Settings → Map** |
+| Map shows a gray box with "For development purposes only" watermark | The API key is not entered or is incorrect - check **Listora → Settings → Maps** |
 | No address suggestions while typing on the submission form | Enable **Places API (New)** in Google Cloud Console for your key |
 | The submission form shows an OpenStreetMap map instead of Google | Google refused the key or one of its services. Enable the three APIs above, and check that billing is on and the key allows your site's address |
 | Map loads but markers don't appear | Geocoding may have failed on some listings; re-save those listings to trigger geocoding |
