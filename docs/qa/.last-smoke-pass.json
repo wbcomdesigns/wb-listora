@@ -1,14 +1,14 @@
 {
- "release_version": "2.3.3",
- "pro_version": "2.3.3",
+ "release_version": "2.3.4",
+ "pro_version": "2.3.4",
  "mode": "combo",
  "modes_run": [
   "combo",
   "free"
  ],
- "free_commit": "33634c58d2d93919de3b9745925fc91b98f1143b",
- "pro_commit": "cd719962e5685e338f0f55c1e152e43dc4e498d5",
- "ran_at": "2026-12-31T05:34:21Z",
+ "free_commit": "d39760a8ebe801ea053689431ad2a0b59d1a3199",
+ "pro_commit": "3e164e454abcb7349dca2ddfbc53fd0c97f247f3",
+ "ran_at": "2026-12-31T13:42:00Z",
  "tester": "QA",
  "env": {
   "wordpress": "7.2",
@@ -34,7 +34,7 @@
    "skipped": 31
   },
   "D_regression_guards": {
-   "pass": 137,
+   "pass": 141,
    "fail": 0,
    "skipped": 405
   },
@@ -72,25 +72,15 @@
   "not_executed": []
  },
  "release_d_rows": {
-  "version": "2.3.3",
+  "version": "2.3.4",
   "executed": [
-   "D.wizard-type-stays-active",
-   "D.demo-import-count",
-   "D.app-needs-pro-said",
-   "D.reject-dialog",
-   "D.deactivate-while-deleting",
-   "D.late-deletion-cancel",
-   "D.helpful-votes-in-parallel",
-   "D.text-limits",
-   "D.refused-coupon-detached",
-   "D.coupon-opens-plan",
-   "D.audit-changed-fields",
-   "D.license-expired-by-date",
-   "D.google-refused-uses-osm",
-   "D.google-import-new-service"
+   "D.paused-listing-keeps-coupon",
+   "D.map-featured-no-photo",
+   "D.google-import-auto-type",
+   "D.license-refused-on-test-site"
   ],
   "not_executed": [],
-  "note": "The Google rows were walked with Google's real refusal and with stand-in answers. Real successful answers from Google were not tested: see manual_required."
+  "note": "Google and store answers were stand-ins: see manual_required."
  },
  "row_evidence": {
   "A1": {
@@ -154,8 +144,8 @@
    "how": "2.3.1 full walk; later changes diff-read, none alters this row"
   },
   "E.pro-version-lockstep": {
-   "passed_at": "Free 33634c58, Pro cd71996",
-   "how": "both read 2.3.3 on the updated site"
+   "passed_at": "Free d39760a8, Pro 3e164e4",
+   "how": "both headers and the Pro minimum Free version read 2.3.4 (code read)"
   },
   "A3": {
    "passed_at": "Free fe7633e1, Pro cc5c926f",
@@ -238,8 +228,8 @@
    "how": "2.3.1 full walk; later changes diff-read, none alters this row"
   },
   "E.pro-setup-wizard": {
-   "passed_at": "Free fe7633e1, Pro cc5c926f",
-   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+   "passed_at": "Free fe062f67, Pro e82dbff",
+   "how": "2.3.4: license step walked; rest from the 2.3.1 walk"
   },
   "E.pro-admin-pages": {
    "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
@@ -344,10 +334,26 @@
   "D.google-import-new-service": {
    "passed_at": "Free 33634c58, Pro cd71996",
    "how": "browser with stand-in Google answers; real answers are under manual_required"
+  },
+  "D.paused-listing-keeps-coupon": {
+   "passed_at": "Free fe062f67, Pro e1d1ba7",
+   "how": "QA: browser at 1440 and 390 and the real submit route; later changes diff-read"
+  },
+  "D.map-featured-no-photo": {
+   "passed_at": "Free fe062f67, Pro e1d1ba7",
+   "how": "QA: OpenStreetMap, without a photo at 1440 and with one at 390; no real Google map"
+  },
+  "D.google-import-auto-type": {
+   "passed_at": "Free fe062f67, Pro e1d1ba7",
+   "how": "QA: a locksmith on screen, a place with website and hours and the other types by code, with stand-in Google answers"
+  },
+  "D.license-refused-on-test-site": {
+   "passed_at": "Free fe062f67, Pro e82dbff",
+   "how": "QA: License screen at 1440 and wizard at 390, with stand-in store answers"
   }
  },
  "rows_covered_by_automated_tests": {
-  "source": "developer full suites: Free 1191 at 33634c58, Pro 444 at b542686, Google tests 9 at cd71996, no failures; not re-run by QA",
+  "source": "developer full suites: Free 1191 at d39760a8, Pro 457 at 3e164e4, no failures; not re-run by QA",
   "rows": [
    "D.admin-credits-on-edit-user",
    "D.admin-listing-media-fields",
@@ -475,10 +481,10 @@
   "NOT RUN: Google Import with a key limited to the website, photo included. Google billing is off for our test project, so Google answers no request.",
   "App: sign-in was checked on the server only (right and wrong password, two devices, lockout after 5, no website cookie), with the license check forced on. Two-factor sites and the phone app were not walked.",
   "License: no real key was tried against the store.",
-  "Coupon: an expired code was not tried.",
   "F: Firefox and Safari not run, only Chrome was available.",
   "Multisite was not run."
  ],
- "walk_commits": "Full walk on 2.3.1 (Free fe7633e1, Pro cc5c926f). For 2.3.2 and 2.3.3 only changed behaviour was walked. row_evidence gives the commit for each row.",
- "verdict": "pass"
+ "walk_commits": "Full walk on 2.3.1 (Free fe7633e1, Pro cc5c926f). For 2.3.2, 2.3.3 and 2.3.4 only changed behaviour was walked. row_evidence gives the commit for each row.",
+ "verdict": "pass",
+ "version": "2.3.4"
 }
