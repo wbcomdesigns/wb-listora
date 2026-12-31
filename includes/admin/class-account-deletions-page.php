@@ -49,16 +49,18 @@ class Account_Deletions_Page {
 
 		$rows = array();
 		foreach ( $users as $user ) {
-			$after  = Account_Deletion::delete_after( (int) $user->ID );
-			$rows[] = array(
+			$deletion = Account_Deletion::deletion_status( (int) $user->ID );
+			$after    = $deletion['delete_after'];
+			$date     = $after > time() ? wb_listora_date_label( $after ) : __( 'Starts soon', 'wb-listora' );
+			$rows[]   = array(
 				'id'      => (int) $user->ID,
 				'label'   => $user->display_name,
 				'cells'   => array(
 					'member' => '<a href="' . esc_url( get_edit_user_link( (int) $user->ID ) ) . '">' . esc_html( $user->display_name ) . '</a>',
 					'email'  => esc_html( $user->user_email ),
-					'date'   => $after > time() ? esc_html( wb_listora_date_label( $after ) ) : esc_html__( 'Being deleted now', 'wb-listora' ),
+					'date'   => esc_html( $deletion['can_cancel'] ? $date : __( 'Being deleted now', 'wb-listora' ) ),
 				),
-				'actions' => $after > time() ? array(
+				'actions' => $deletion['can_cancel'] ? array(
 					array(
 						'label'   => __( 'Cancel deletion', 'wb-listora' ),
 						'url'     => Account_Deletion::cancel_url( (int) $user->ID ),

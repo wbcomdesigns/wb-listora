@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WB Listora 2.3.2\n"
+"Project-Id-Version: WB Listora 2.3.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wb-listora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T05:52:22+00:00\n"
+"POT-Creation-Date: 2026-12-30T19:31:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wb-listora\n"
@@ -297,7 +297,7 @@ msgstr ""
 
 #: blocks/listing-detail/render.php:571
 #: blocks/listing-detail/render.php:1110
-#: blocks/user-dashboard/render.php:908
+#: blocks/user-dashboard/render.php:912
 #: includes/class-template-helpers.php:503
 #: includes/privacy/class-privacy-exporter.php:442
 #: templates/blocks/user-dashboard/nav.php:173
@@ -402,6 +402,7 @@ msgstr ""
 
 #: blocks/listing-detail/render.php:1042
 #: blocks/listing-detail/render.php:1080
+#: includes/admin/class-listing-columns.php:731
 #: includes/class-assets.php:440
 #: includes/class-assets.php:560
 #: templates/blocks/listing-reviews/review-form.php:124
@@ -564,7 +565,7 @@ msgid "You cannot add another listing now"
 msgstr ""
 
 #: blocks/listing-submission/render.php:232
-#: blocks/user-dashboard/render.php:1032
+#: blocks/user-dashboard/render.php:1036
 #: includes/class-template-helpers.php:719
 #: templates/blocks/user-dashboard/tab-credits.php:254
 #: templates/blocks/user-dashboard/tab-credits.php:307
@@ -669,7 +670,7 @@ msgid "Hello, %s!"
 msgstr ""
 
 #: blocks/user-dashboard/render.php:591
-#: blocks/user-dashboard/render.php:797
+#: blocks/user-dashboard/render.php:801
 #: includes/admin/class-admin.php:1518
 #: includes/admin/class-health-check.php:451
 #: includes/admin/class-list-screen-header.php:40
@@ -680,31 +681,31 @@ msgid "Add Listing"
 msgstr ""
 
 #. translators: %s: date
-#: blocks/user-dashboard/render.php:636
+#: blocks/user-dashboard/render.php:637
 #, php-format
 msgid "Your account is paused and will be deleted on %s, with everything you posted."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:640
-#: includes/admin/class-account-deletions-page.php:63
+#: blocks/user-dashboard/render.php:644
+#: includes/admin/class-account-deletions-page.php:65
 #: templates/blocks/user-dashboard/tab-profile.php:352
 #: templates/blocks/user-dashboard/tab-profile.php:356
 msgid "Cancel deletion"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:643
+#: blocks/user-dashboard/render.php:647
 #: includes/rest/class-account-controller.php:396
 msgid "Deletion cancelled. Your account is back to normal."
 msgstr ""
 
 #. translators: %s: the section name from the link
-#: blocks/user-dashboard/render.php:651
+#: blocks/user-dashboard/render.php:655
 #, php-format
 msgid "There is no \"%s\" section in your dashboard. Showing Overview instead."
 msgstr ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:690
+#: blocks/user-dashboard/render.php:694
 #, php-format
 msgid "%d listing is paused and needs credits to go live"
 msgid_plural "%d listings are paused and need credits to go live"
@@ -712,7 +713,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:703
+#: blocks/user-dashboard/render.php:707
 #, php-format
 msgid "%d listing is waiting for you to verify your email"
 msgid_plural "%d listings are waiting for you to verify your email"
@@ -720,7 +721,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:716
+#: blocks/user-dashboard/render.php:720
 #, php-format
 msgid "%d listing is awaiting review by the site team"
 msgid_plural "%d listings are awaiting review by the site team"
@@ -728,7 +729,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of messages
-#: blocks/user-dashboard/render.php:733
+#: blocks/user-dashboard/render.php:737
 #, php-format
 msgid "%d message is waiting for your reply"
 msgid_plural "%d messages are waiting for your reply"
@@ -736,7 +737,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of reviews
-#: blocks/user-dashboard/render.php:741
+#: blocks/user-dashboard/render.php:745
 #, php-format
 msgid "%d review of your listings has no reply"
 msgid_plural "%d reviews of your listings have no reply"
@@ -744,7 +745,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:749
+#: blocks/user-dashboard/render.php:753
 #, php-format
 msgid "%d listing expires soon"
 msgid_plural "%d listings expire soon"
@@ -752,7 +753,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of listings
-#: blocks/user-dashboard/render.php:762
+#: blocks/user-dashboard/render.php:766
 #, php-format
 msgid "%d listing has expired and can be renewed"
 msgid_plural "%d listings have expired and can be renewed"
@@ -760,7 +761,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of claims
-#: blocks/user-dashboard/render.php:775
+#: blocks/user-dashboard/render.php:779
 #, php-format
 msgid "%d claim is awaiting a decision"
 msgid_plural "%d claims are awaiting a decision"
@@ -768,38 +769,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: credit balance
-#: blocks/user-dashboard/render.php:782
+#: blocks/user-dashboard/render.php:786
 #, php-format
 msgid "Your credit balance is low (%s). Top up so listings keep running."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:794
+#: blocks/user-dashboard/render.php:798
 msgid "Add your first listing"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:795
+#: blocks/user-dashboard/render.php:799
 msgid "Your listings, reviews and messages will show here."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:803
+#: blocks/user-dashboard/render.php:807
 msgid "You are all caught up. Nothing is waiting for you."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:808
+#: blocks/user-dashboard/render.php:812
 msgid "Next steps"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:822
+#: blocks/user-dashboard/render.php:826
 msgid "Dashboard summary - click a card to open its tab"
 msgstr ""
 
 #. translators: %d: count of active listings
-#: blocks/user-dashboard/render.php:844
+#: blocks/user-dashboard/render.php:848
 #, php-format
 msgid "Active listings: %d. Open My Listings."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:852
+#: blocks/user-dashboard/render.php:856
 #: includes/admin/class-services-metabox.php:446
 #: includes/admin/class-type-editor.php:388
 #: includes/integrations/class-product-pages.php:179
@@ -809,12 +810,12 @@ msgid "Active"
 msgstr ""
 
 #. translators: %d: count of listings not live yet
-#: blocks/user-dashboard/render.php:864
+#: blocks/user-dashboard/render.php:868
 #, php-format
 msgid "Pending: %d. Open My Listings."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:872
+#: blocks/user-dashboard/render.php:876
 #: includes/admin/class-admin.php:1835
 #: includes/admin/class-admin.php:1985
 #: includes/admin/class-admin.php:2268
@@ -823,12 +824,12 @@ msgid "Pending"
 msgstr ""
 
 #. translators: %d: count of reviews
-#: blocks/user-dashboard/render.php:882
+#: blocks/user-dashboard/render.php:886
 #, php-format
 msgid "Reviews: %d. Open Reviews tab."
 msgstr ""
 
-#: blocks/user-dashboard/render.php:890
+#: blocks/user-dashboard/render.php:894
 #: includes/admin/class-admin.php:518
 #: includes/admin/class-admin.php:519
 #: includes/admin/class-admin.php:979
@@ -851,24 +852,24 @@ msgid "Reviews"
 msgstr ""
 
 #. translators: %d: count of saved listings
-#: blocks/user-dashboard/render.php:900
+#: blocks/user-dashboard/render.php:904
 #, php-format
 msgid "Saved listings: %d. Open Saved tab."
 msgstr ""
 
 #. translators: 1: total claims, 2: claims awaiting review
-#: blocks/user-dashboard/render.php:925
+#: blocks/user-dashboard/render.php:929
 #, php-format
 msgid "Claims: %1$d, %2$d awaiting review. Open Claims tab."
 msgstr ""
 
 #. translators: %d: claims awaiting review
-#: blocks/user-dashboard/render.php:938
+#: blocks/user-dashboard/render.php:942
 #, php-format
 msgid "Claims (%d pending)"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:942
+#: blocks/user-dashboard/render.php:946
 #: includes/admin/class-admin.php:528
 #: includes/admin/class-admin.php:529
 #: includes/admin/class-admin.php:2253
@@ -879,50 +880,50 @@ msgstr ""
 msgid "Claims"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:972
+#: blocks/user-dashboard/render.php:976
 msgid "Your listings this month"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:974
+#: blocks/user-dashboard/render.php:978
 msgid "Your listings (last 30 days)"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:976
+#: blocks/user-dashboard/render.php:980
 msgid "Your Listings"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:986
+#: blocks/user-dashboard/render.php:990
 msgid "Active + Pending"
 msgstr ""
 
 #. translators: period label such as "this month" or "in last 30 days".
-#: blocks/user-dashboard/render.php:989
+#: blocks/user-dashboard/render.php:993
 #, php-format
 msgid "Used %s"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:996
+#: blocks/user-dashboard/render.php:1000
 msgid "∞"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:998
+#: blocks/user-dashboard/render.php:1002
 #: src/blocks/listing-categories/index.js:43
 msgid "Limit"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:1002
+#: blocks/user-dashboard/render.php:1006
 #: includes/admin/class-credits-settings-tab.php:440
 #: includes/admin/class-credits-settings-tab.php:482
 #: includes/admin/class-credits-settings-tab.php:530
 msgid "Unlimited"
 msgstr ""
 
-#: blocks/user-dashboard/render.php:1004
+#: blocks/user-dashboard/render.php:1008
 msgid "Remaining"
 msgstr ""
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1017
+#: blocks/user-dashboard/render.php:1021
 #, php-format
 msgid "You have reached your limit. Submit another listing for %d credit."
 msgid_plural "You have reached your limit. Submit another listing for %d credits."
@@ -930,7 +931,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: period label, 2: credits cost.
-#: blocks/user-dashboard/render.php:1023
+#: blocks/user-dashboard/render.php:1027
 #, php-format
 msgid "You have reached your limit %1$s. Submit another listing for %2$d credit."
 msgid_plural "You have reached your limit %1$s. Submit another listing for %2$d credits."
@@ -938,53 +939,57 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: credits cost.
-#: blocks/user-dashboard/render.php:1039
+#: blocks/user-dashboard/render.php:1043
 #, php-format
 msgid "Submit for %d credit"
 msgid_plural "Submit for %d credits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-account-deletions-page.php:59
+#: includes/admin/class-account-deletions-page.php:54
+msgid "Starts soon"
+msgstr ""
+
+#: includes/admin/class-account-deletions-page.php:61
 msgid "Being deleted now"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:66
+#: includes/admin/class-account-deletions-page.php:68
 msgid "The account is unpaused and everything the member posted comes back. They can ask again from the app."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:76
+#: includes/admin/class-account-deletions-page.php:78
 #: includes/admin/class-admin.php:560
 #: includes/admin/class-admin.php:561
 msgid "Account deletions"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:78
+#: includes/admin/class-account-deletions-page.php:80
 msgid "Members who asked to delete their account and confirmed it. Their account is paused until the date shown, then everything they posted is deleted. Requests not confirmed yet are in Tools > Erase Personal Data."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:84
+#: includes/admin/class-account-deletions-page.php:86
 msgid "Deletion cancelled. The account is back to normal."
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:86
+#: includes/admin/class-account-deletions-page.php:88
 msgid "That deletion has already started or was already cancelled."
 msgstr ""
 
 #. translators: %s: number of members.
-#: includes/admin/class-account-deletions-page.php:95
+#: includes/admin/class-account-deletions-page.php:97
 #, php-format
 msgid "%s member waiting"
 msgid_plural "%s members waiting"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-account-deletions-page.php:97
+#: includes/admin/class-account-deletions-page.php:99
 #: includes/class-template-helpers.php:3018
 msgid "Member"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:99
+#: includes/admin/class-account-deletions-page.php:101
 #: includes/admin/class-email-log-page.php:183
 #: includes/admin/class-leads-page.php:303
 #: includes/admin/class-settings-page.php:1585
@@ -1005,15 +1010,15 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:102
+#: includes/admin/class-account-deletions-page.php:104
 msgid "Deleted on"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:106
+#: includes/admin/class-account-deletions-page.php:108
 msgid "No account is waiting to be deleted"
 msgstr ""
 
-#: includes/admin/class-account-deletions-page.php:107
+#: includes/admin/class-account-deletions-page.php:109
 msgid "When a member confirms Delete my account, they appear here until the wait ends."
 msgstr ""
 
@@ -1339,8 +1344,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:1023
 #: includes/admin/class-admin.php:2645
-#: includes/admin/class-listing-columns.php:758
-#: includes/admin/class-listing-columns.php:819
+#: includes/admin/class-listing-columns.php:764
+#: includes/admin/class-listing-columns.php:825
 msgid "Permission denied."
 msgstr ""
 
@@ -1754,7 +1759,8 @@ msgstr ""
 #: includes/admin/class-admin.php:2305
 #: includes/admin/class-admin.php:2430
 #: includes/admin/class-listing-bulk-actions.php:204
-#: includes/admin/class-listing-columns.php:726
+#: includes/admin/class-listing-columns.php:730
+#: includes/admin/class-listing-columns.php:732
 msgid "Reject"
 msgstr ""
 
@@ -2121,234 +2127,250 @@ msgstr ""
 msgid "Whether members may sign in to the mobile app by typing their WordPress password. Turning this off leaves the browser-based sign-in, which is the flow a site running two-factor authentication should prefer."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:55
+#. translators: %s: product name
+#: includes/admin/class-advanced-settings-tab.php:58
+#, php-format
+msgid "The mobile app needs %s Pro with a valid license. Until Pro is active, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below."
+msgstr ""
+
+#. translators: 1: product name, 2: link to the License tab.
+#: includes/admin/class-advanced-settings-tab.php:68
+#, php-format
+msgid "The mobile app needs a valid %1$s Pro license. Until you activate it under %2$s, the app cannot connect to this site and password sign-in stays closed, even when it is ticked below."
+msgstr ""
+
+#: includes/admin/class-advanced-settings-tab.php:70
+msgid "License"
+msgstr ""
+
+#: includes/admin/class-advanced-settings-tab.php:79
 #: includes/core/class-settings-registry.php:678
 msgid "Password sign-in"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:70
+#: includes/admin/class-advanced-settings-tab.php:94
 msgid "Let members sign in to the app with their WordPress password"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:73
+#: includes/admin/class-advanced-settings-tab.php:97
 #: includes/core/class-settings-registry.php:678
 msgid "Administrators, editors and members with two-factor sign-in (BuddyNext, Two Factor, Wordfence Login Security, WP 2FA, Solid Security, All-In-One Security, Shield, miniOrange or Loginizer) always sign in on your website. If you use another two-factor plugin, turn this off. When this is off, the app sends every member to your website instead. Existing app sign-ins keep working either way."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:83
+#: includes/admin/class-advanced-settings-tab.php:107
 #: includes/core/class-settings-registry.php:676
 msgid "Terms and legal links"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:84
+#: includes/admin/class-advanced-settings-tab.php:108
 msgid "Members accept your terms of service before they submit a listing. The other links are only needed if you publish the Listora mobile app. Your privacy policy comes from Settings > Privacy."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:90
+#: includes/admin/class-advanced-settings-tab.php:114
 msgid "Privacy policy URL"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:100
-#: includes/admin/class-advanced-settings-tab.php:161
+#: includes/admin/class-advanced-settings-tab.php:124
+#: includes/admin/class-advanced-settings-tab.php:185
 msgid "Page selected but not published."
 msgstr ""
 
 #. translators: 1: page title, 2: link to edit the page.
-#: includes/admin/class-advanced-settings-tab.php:104
+#: includes/admin/class-advanced-settings-tab.php:128
 #, php-format
 msgid "\"%1$s\" is not public yet, so the app has no privacy policy to link to. %2$s"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:106
-#: includes/admin/class-advanced-settings-tab.php:166
+#: includes/admin/class-advanced-settings-tab.php:130
+#: includes/admin/class-advanced-settings-tab.php:190
 msgid "Publish it"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:110
+#: includes/admin/class-advanced-settings-tab.php:134
 msgid "Not set."
 msgstr ""
 
 #. translators: %s: link to WP Privacy settings.
-#: includes/admin/class-advanced-settings-tab.php:114
+#: includes/admin/class-advanced-settings-tab.php:138
 #, php-format
 msgid "The app will have no privacy policy - set one under %s to avoid App Store rejection."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:115
-#: includes/admin/class-advanced-settings-tab.php:123
+#: includes/admin/class-advanced-settings-tab.php:139
+#: includes/admin/class-advanced-settings-tab.php:147
 msgid "Settings → Privacy"
 msgstr ""
 
 #. translators: %s: link to WP Privacy settings.
-#: includes/admin/class-advanced-settings-tab.php:122
+#: includes/admin/class-advanced-settings-tab.php:146
 #, php-format
 msgid "Pulled from %s. Change it there."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:131
-#: includes/admin/class-advanced-settings-tab.php:330
+#: includes/admin/class-advanced-settings-tab.php:155
+#: includes/admin/class-advanced-settings-tab.php:354
 #: includes/admin/class-settings-page.php:1224
 msgid "Terms of service"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:153
+#: includes/admin/class-advanced-settings-tab.php:177
 msgid "- Select your terms page -"
 msgstr ""
 
 #. translators: %s: link to edit the page.
-#: includes/admin/class-advanced-settings-tab.php:165
+#: includes/admin/class-advanced-settings-tab.php:189
 #, php-format
 msgid "Members and the app get no terms link until it is public. %s"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:171
+#: includes/admin/class-advanced-settings-tab.php:195
 msgid "Choose the terms page this site already has. Members must accept these terms to submit a listing, and the mobile app links to the same page. While nothing is chosen here, members are not asked."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:174
+#: includes/admin/class-advanced-settings-tab.php:198
 msgid "Or an external URL"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:177
+#: includes/admin/class-advanced-settings-tab.php:201
 msgid "Only needed if your terms live outside this site. The selected page wins when both are set."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:181
-#: includes/admin/class-advanced-settings-tab.php:331
+#: includes/admin/class-advanced-settings-tab.php:205
+#: includes/admin/class-advanced-settings-tab.php:355
 #: includes/core/class-settings-registry.php:681
 msgid "Community guidelines URL"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:184
+#: includes/admin/class-advanced-settings-tab.php:208
 msgid "Optional. Rules for reviews and user submissions - strengthens the user-generated-content story at app review."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:188
-#: includes/admin/class-advanced-settings-tab.php:332
+#: includes/admin/class-advanced-settings-tab.php:212
+#: includes/admin/class-advanced-settings-tab.php:356
 #: includes/core/class-settings-registry.php:682
 msgid "Abuse contact email"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:191
+#: includes/admin/class-advanced-settings-tab.php:215
 #: includes/core/class-settings-registry.php:682
 msgid "Where people report objectionable content. The app stores require one."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:200
+#: includes/admin/class-advanced-settings-tab.php:224
 #: includes/core/class-settings-registry.php:685
 msgid "Cache"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:201
+#: includes/admin/class-advanced-settings-tab.php:225
 msgid "Time-to-live for cached search results and facet counts. Higher values improve performance but delay new-listing visibility."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:206
+#: includes/admin/class-advanced-settings-tab.php:230
 #: includes/core/class-settings-registry.php:685
 msgid "Search results TTL"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:209
+#: includes/admin/class-advanced-settings-tab.php:233
 msgid "minutes"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:210
+#: includes/admin/class-advanced-settings-tab.php:234
 msgid "How long cached search result sets are kept. Set to 0 to disable caching for search queries."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:219
+#: includes/admin/class-advanced-settings-tab.php:243
 msgid "Maintenance"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:220
+#: includes/admin/class-advanced-settings-tab.php:244
 msgid "Rebuild the search index and manage demo data."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:225
+#: includes/admin/class-advanced-settings-tab.php:249
 #: includes/admin/class-health-check.php:328
 msgid "Search index"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:228
+#: includes/admin/class-advanced-settings-tab.php:252
 msgid "Rebuild Search Index"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:230
+#: includes/admin/class-advanced-settings-tab.php:254
 msgid "Rebuilds what search looks through. Run it after bulk-editing listings or changing custom fields."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:240
+#: includes/admin/class-advanced-settings-tab.php:264
 #: includes/core/class-settings-registry.php:686
 msgid "Debug"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:241
+#: includes/admin/class-advanced-settings-tab.php:265
 msgid "Developer tools for tracing plugin behavior. Leave disabled on production unless actively troubleshooting."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:246
+#: includes/admin/class-advanced-settings-tab.php:270
 #: includes/core/class-settings-registry.php:686
 msgid "Debug logging"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:251
+#: includes/admin/class-advanced-settings-tab.php:275
 msgid "Log plugin actions and queries to debug.log"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:253
+#: includes/admin/class-advanced-settings-tab.php:277
 #: includes/core/class-settings-registry.php:686
 msgid "Requires WP_DEBUG and WP_DEBUG_LOG in wp-config.php. Output appears in wp-content/debug.log."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:262
+#: includes/admin/class-advanced-settings-tab.php:286
 msgid "Data Management"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/admin/class-advanced-settings-tab.php:263
+#: includes/admin/class-advanced-settings-tab.php:287
 #, php-format
 msgid "Control what happens to plugin data when %s is uninstalled."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:268
+#: includes/admin/class-advanced-settings-tab.php:292
 msgid "Uninstall"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/admin/class-advanced-settings-tab.php:273
+#: includes/admin/class-advanced-settings-tab.php:297
 #, php-format
 msgid "Permanently delete all %s data on plugin uninstall"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:275
+#: includes/admin/class-advanced-settings-tab.php:299
 msgid "Warning: this removes every listing, review, saved listing, claim, custom table, and setting. Cannot be undone."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:279
+#: includes/admin/class-advanced-settings-tab.php:303
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:289
+#: includes/admin/class-advanced-settings-tab.php:313
 msgid "Export Personal Data"
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:292
+#: includes/admin/class-advanced-settings-tab.php:316
 msgid "Erase Personal Data"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/admin/class-advanced-settings-tab.php:294
+#: includes/admin/class-advanced-settings-tab.php:318
 #, php-format
 msgid "%s registers its listings, reviews, saved listings, and claims with the WordPress privacy tools. Use the core Export / Erase Personal Data screens to fulfill GDPR data requests - plugin data is included automatically."
 msgstr ""
 
 #. translators: %s: list of links to the empty settings.
-#: includes/admin/class-advanced-settings-tab.php:351
+#: includes/admin/class-advanced-settings-tab.php:375
 #, php-format
 msgid "The app is on for this site, but these are empty: %s."
 msgstr ""
 
-#: includes/admin/class-advanced-settings-tab.php:353
+#: includes/admin/class-advanced-settings-tab.php:377
 msgid "Without an abuse contact, members have no address to report content to. We never show the admin's email instead."
 msgstr ""
 
@@ -2846,10 +2868,10 @@ msgstr ""
 
 #: includes/admin/class-demo-import-admin.php:120
 #: includes/admin/class-demo-import-admin.php:190
-#: includes/import-export/class-background-import.php:1529
 #: includes/import-export/class-background-import.php:1536
-#: includes/rest/class-claims-controller.php:647
-#: includes/rest/class-claims-controller.php:655
+#: includes/import-export/class-background-import.php:1543
+#: includes/rest/class-claims-controller.php:649
+#: includes/rest/class-claims-controller.php:657
 #: includes/rest/class-import-export-controller.php:395
 #: includes/rest/class-import-export-controller.php:402
 #: includes/rest/class-listing-types-controller.php:318
@@ -2858,8 +2880,8 @@ msgstr ""
 #: includes/rest/class-listing-types-controller.php:352
 #: includes/rest/class-listing-types-controller.php:370
 #: includes/rest/class-listing-types-controller.php:378
-#: includes/rest/class-reviews-controller.php:1274
-#: includes/rest/class-reviews-controller.php:1355
+#: includes/rest/class-reviews-controller.php:1280
+#: includes/rest/class-reviews-controller.php:1361
 #: includes/rest/class-services-controller.php:540
 #: includes/rest/class-services-controller.php:568
 #: includes/rest/class-settings-controller.php:268
@@ -4115,33 +4137,47 @@ msgstr ""
 msgid "Mark verified"
 msgstr ""
 
-#: includes/admin/class-listing-columns.php:754
-#: includes/admin/class-listing-columns.php:815
+#. translators: %s: listing title.
+#: includes/admin/class-listing-columns.php:727
+#, php-format
+msgid "Reject \"%s\"?"
+msgstr ""
+
+#: includes/admin/class-listing-columns.php:728
+msgid "The owner is told by email and sees the reason in their dashboard."
+msgstr ""
+
+#: includes/admin/class-listing-columns.php:729
+msgid "Reason (optional, shown to the owner)"
+msgstr ""
+
+#: includes/admin/class-listing-columns.php:760
+#: includes/admin/class-listing-columns.php:821
 msgid "Invalid request."
 msgstr ""
 
-#: includes/admin/class-listing-columns.php:878
+#: includes/admin/class-listing-columns.php:884
 #: includes/core/class-abilities.php:242
 msgid "Send renewal reminder"
 msgstr ""
 
 #. translators: %d: number of reminder emails sent
-#: includes/admin/class-listing-columns.php:945
+#: includes/admin/class-listing-columns.php:951
 #, php-format
 msgid "Sent renewal reminder to %d listing owner."
 msgid_plural "Sent renewal reminders to %d listing owners."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-listing-columns.php:958
+#: includes/admin/class-listing-columns.php:964
 msgid "Listing marked verified."
 msgstr ""
 
-#: includes/admin/class-listing-columns.php:959
+#: includes/admin/class-listing-columns.php:965
 msgid "Listing approved and published."
 msgstr ""
 
-#: includes/admin/class-listing-columns.php:960
+#: includes/admin/class-listing-columns.php:966
 msgid "Listing rejected."
 msgstr ""
 
@@ -4239,7 +4275,7 @@ msgid "requires the Pro add-on."
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:92
-msgid "Google Maps requires the Pro add-on and a key with Maps JavaScript API + Places API + Geocoding API enabled."
+msgid "Google Maps requires the Pro add-on and a key with Maps JavaScript API, Places API (New) and Geocoding API enabled."
 msgstr ""
 
 #: includes/admin/class-map-settings-tab.php:97
@@ -6657,27 +6693,39 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:93
+#. translators: %s: product name
+#: includes/auth/class-app-credentials.php:113
+#, php-format
+msgid "App sign-in needs %s Pro, which is not active on this site. Ask the site owner."
+msgstr ""
+
+#. translators: %s: product name
+#: includes/auth/class-app-credentials.php:115
+#, php-format
+msgid "App sign-in needs an active %s Pro license on this site. Ask the site owner."
+msgstr ""
+
+#: includes/auth/class-app-credentials.php:116
 msgid "This site has turned off app sign-in. Ask the site owner to enable it."
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:104
+#: includes/auth/class-app-credentials.php:131
 msgid "This site cannot issue app passwords. It needs a secure (https) connection."
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:153
+#: includes/auth/class-app-credentials.php:180
 msgid "App sign-in is not available for this account."
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:172
+#: includes/auth/class-app-credentials.php:199
 msgid "This site could not issue an app password. Ask the site owner to check their settings."
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:310
+#: includes/auth/class-app-credentials.php:338
 msgid "The username or password you entered is incorrect."
 msgstr ""
 
-#: includes/auth/class-app-credentials.php:323
+#: includes/auth/class-app-credentials.php:351
 msgid "This site needs another step to sign you in. Use the WordPress approval screen instead."
 msgstr ""
 
@@ -7591,7 +7639,7 @@ msgid "Unable to save profile."
 msgstr ""
 
 #: includes/class-assets.php:558
-#: includes/rest/class-reviews-controller.php:992
+#: includes/rest/class-reviews-controller.php:998
 msgid "Please write a reply."
 msgstr ""
 
@@ -7901,7 +7949,7 @@ msgstr ""
 
 #: includes/class-contact-form.php:228
 #: includes/rest/class-admin-actions-controller.php:226
-#: includes/rest/class-claims-controller.php:174
+#: includes/rest/class-claims-controller.php:176
 #: includes/rest/class-favorites-controller.php:241
 #: includes/rest/class-listings-controller.php:808
 #: includes/rest/class-listings-controller.php:825
@@ -7914,8 +7962,8 @@ msgstr ""
 #: includes/rest/class-listings-controller.php:1732
 #: includes/rest/class-listings-controller.php:2035
 #: includes/rest/class-listings-controller.php:2056
-#: includes/rest/class-reviews-controller.php:235
-#: includes/rest/class-reviews-controller.php:482
+#: includes/rest/class-reviews-controller.php:237
+#: includes/rest/class-reviews-controller.php:484
 #: includes/rest/class-services-controller.php:228
 #: includes/rest/class-services-controller.php:304
 #: includes/rest/class-space-listings-controller.php:159
@@ -8091,22 +8139,22 @@ msgstr ""
 msgid "Listing member media"
 msgstr ""
 
-#: includes/class-plugin.php:1338
+#: includes/class-plugin.php:1345
 msgid "This listing has expired and may no longer be accurate. Please contact the listing owner for current information."
 msgstr ""
 
-#: includes/class-plugin.php:1417
+#: includes/class-plugin.php:1424
 msgid "Listora Full Width"
 msgstr ""
 
 #. translators: %s: a length of time, such as "42 minutes".
-#: includes/class-rate-limiter.php:507
+#: includes/class-rate-limiter.php:489
 #, php-format
 msgid "Too many requests. You can try again in %s."
 msgstr ""
 
 #. translators: %s: a length of time, such as "42 minutes".
-#: includes/class-rate-limiter.php:509
+#: includes/class-rate-limiter.php:491
 #, php-format
 msgid "Too many requests from this network. You can try again in %s."
 msgstr ""
@@ -9832,7 +9880,7 @@ msgid "That document is no longer available."
 msgstr ""
 
 #: includes/core/class-claims-model.php:74
-#: includes/rest/class-claims-controller.php:556
+#: includes/rest/class-claims-controller.php:558
 msgid "Claim not found."
 msgstr ""
 
@@ -13511,36 +13559,36 @@ msgstr ""
 msgid "No migrator is registered for that source."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:501
+#: includes/import-export/class-background-import.php:508
 msgid "The site is busy. Please try again."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:528
+#: includes/import-export/class-background-import.php:535
 msgid "Only a file import that failed can be continued."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:535
+#: includes/import-export/class-background-import.php:542
 msgid "This import cannot be continued: its file was deleted. A file is kept for one day after an import fails."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:543
+#: includes/import-export/class-background-import.php:550
 msgid "The import file could not be opened. Please try again."
-msgstr ""
-
-#. translators: %d: row number.
-#: includes/import-export/class-background-import.php:559
-#, php-format
-msgid "Row %d was added, but it may be incomplete. Check this listing."
 msgstr ""
 
 #. translators: %d: row number.
 #: includes/import-export/class-background-import.php:566
 #, php-format
+msgid "Row %d was added, but it may be incomplete. Check this listing."
+msgstr ""
+
+#. translators: %d: row number.
+#: includes/import-export/class-background-import.php:573
+#, php-format
 msgid "Row %d was left out. Add it by hand."
 msgstr ""
 
 #. translators: %d: number of rows.
-#: includes/import-export/class-background-import.php:711
+#: includes/import-export/class-background-import.php:718
 #, php-format
 msgid "The first %d row is done: remove it from the file before you import the rest, or it is added again."
 msgid_plural "The first %d rows are done: remove them from the file before you import the rest, or they are added again."
@@ -13548,7 +13596,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of failed attempts at the same import chunk.
-#: includes/import-export/class-background-import.php:727
+#: includes/import-export/class-background-import.php:734
 #, php-format
 msgid "Import failed after %d attempt at the same chunk."
 msgid_plural "Import failed after %d attempts at the same chunk."
@@ -13556,93 +13604,93 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: row number.
-#: includes/import-export/class-background-import.php:735
+#: includes/import-export/class-background-import.php:742
 #, php-format
 msgid "The import stopped several times at row %d. The first listing in the file is row 1. Continue goes on with the next row. The file is kept for one day."
 msgstr ""
 
 #. translators: %d: row number.
-#: includes/import-export/class-background-import.php:738
+#: includes/import-export/class-background-import.php:745
 #, php-format
 msgid "The import stopped several times at row %d. The first listing in the file is row 1. Continue leaves this row out and goes on with the next one. The file is kept for one day."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:760
+#: includes/import-export/class-background-import.php:767
 msgid "The import was interrupted and continues where it stopped."
 msgstr ""
 
 #. translators: %s: demo pack slug
-#: includes/import-export/class-background-import.php:853
+#: includes/import-export/class-background-import.php:860
 #, php-format
 msgid "Demo pack \"%s\" not found, skipped."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:888
+#: includes/import-export/class-background-import.php:895
 msgid "Import source file is missing."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1041
+#: includes/import-export/class-background-import.php:1048
 msgid "The migration source is no longer available."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1323
+#: includes/import-export/class-background-import.php:1330
 msgid "Background import run identifier."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1363
+#: includes/import-export/class-background-import.php:1370
 #: includes/rest/class-import-export-controller.php:105
 #: includes/rest/class-import-export-controller.php:140
 #: includes/rest/class-import-export-controller.php:166
 msgid "Listing type slug for imported listings."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1371
+#: includes/import-export/class-background-import.php:1378
 msgid "Column index to field key mapping, JSON-encoded."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1400
+#: includes/import-export/class-background-import.php:1407
 #: includes/rest/class-import-export-controller.php:222
 msgid "No CSV file uploaded. Send the file as \"file\" in multipart/form-data."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1411
+#: includes/import-export/class-background-import.php:1418
 #: includes/rest/class-import-export-controller.php:234
 msgid "Invalid file type. Please upload a CSV file."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1426
+#: includes/import-export/class-background-import.php:1433
 #: includes/rest/class-import-export-controller.php:254
 msgid "Invalid or empty column mapping. Map at least one column to a listing field."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1513
+#: includes/import-export/class-background-import.php:1520
 msgid "Import run not found. It may have completed and been cleaned up."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1889
+#: includes/import-export/class-background-import.php:1896
 msgid "The import source file could not be read."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1903
+#: includes/import-export/class-background-import.php:1910
 msgid "Could not create the import staging directory."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1930
-#: includes/import-export/class-background-import.php:1998
+#: includes/import-export/class-background-import.php:1937
+#: includes/import-export/class-background-import.php:2005
 msgid "Could not stage the import file for background processing."
 msgstr ""
 
 #. translators: %s: human-readable size limit.
-#: includes/import-export/class-background-import.php:1964
+#: includes/import-export/class-background-import.php:1971
 #, php-format
 msgid "This JSON file is too large to import safely. Split it into smaller files or export as CSV (limit: %s)."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1975
+#: includes/import-export/class-background-import.php:1982
 msgid "Could not read the uploaded JSON file."
 msgstr ""
 
-#: includes/import-export/class-background-import.php:1985
+#: includes/import-export/class-background-import.php:1992
 msgid "The uploaded file is not valid JSON."
 msgstr ""
 
@@ -14624,107 +14672,111 @@ msgstr ""
 msgid "Use your password, or ask the site admin."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:222
+#: includes/privacy/class-account-deletion.php:232
 msgid "Your account is already being deleted, so it can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:222
+#: includes/privacy/class-account-deletion.php:232
 msgid "There is no account deletion to cancel."
 msgstr ""
 
 #. translators: %s: site name.
-#: includes/privacy/class-account-deletion.php:254
+#: includes/privacy/class-account-deletion.php:269
 #, php-format
 msgid "[%s] Your account deletion was cancelled"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:257
+#: includes/privacy/class-account-deletion.php:272
 msgid "The deletion of your account was cancelled. Your account is back to normal and nothing was deleted."
 msgstr ""
 
 #. translators: %s: the lost-password page.
-#: includes/privacy/class-account-deletion.php:259
+#: includes/privacy/class-account-deletion.php:274
 #, php-format
 msgid "If this wasn't you, change your password: %s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:308
+#: includes/privacy/class-account-deletion.php:370
 msgid "Sign in to the account that asked to be deleted, and this link opens again. Nothing changes until then."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:309
+#: includes/privacy/class-account-deletion.php:371
 msgid "Sign in"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:310
+#: includes/privacy/class-account-deletion.php:372
 msgid "Sign in to confirm"
 msgstr ""
 
 #. translators: 1: site name, 2: date.
-#: includes/privacy/class-account-deletion.php:372
+#: includes/privacy/class-account-deletion.php:434
 #, php-format
 msgid "[%1$s] Your account will be deleted on %2$s"
 msgstr ""
 
 #. translators: %s: link to the member's dashboard profile.
-#: includes/privacy/class-account-deletion.php:378
+#: includes/privacy/class-account-deletion.php:440
 #, php-format
 msgid "To keep your account, choose Cancel deletion on your dashboard: %s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:405
+#: includes/privacy/class-account-deletion.php:467
 msgid "We sent a confirmation link to your email. Nothing is deleted until you open it."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:407
+#: includes/privacy/class-account-deletion.php:468
+msgid "The date for deleting your account has passed, but deleting has not started yet. To keep your account, choose Cancel deletion now."
+msgstr ""
+
+#: includes/privacy/class-account-deletion.php:469
 msgid "Your account and everything you posted are being deleted. This can no longer be cancelled."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:475
+#: includes/privacy/class-account-deletion.php:537
 msgid "Your account is waiting to be deleted, so it can't post or change anything. Choose Cancel deletion under Manage account in the app, or on your dashboard, to use it again."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:661
+#: includes/privacy/class-account-deletion.php:723
 msgid "with everything you posted: your listings, reviews and their star ratings, photos, saved listings, claims and reports."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:662
+#: includes/privacy/class-account-deletion.php:724
 msgid "Payment records are kept for accounting, without your name or email. Messages you sent to listing owners stay with them, from a deleted account, without the photos and files you sent in them."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:663
+#: includes/privacy/class-account-deletion.php:725
 msgid "A listing you got by claiming it goes back to its previous owner, with the text and photos you added."
 msgstr ""
 
 #. translators: 1: date, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:675
+#: includes/privacy/class-account-deletion.php:737
 #, php-format
 msgid "Your account will be deleted on %1$s, %2$s"
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:676
+#: includes/privacy/class-account-deletion.php:738
 msgid "Until then it is paused: you can't post, and others can't see your listings, reviews or profile. Changed your mind? Choose Cancel deletion in the app under Manage account, or on your dashboard, before that date."
 msgstr ""
 
 #. translators: 1: number of days, 2: what is deleted and what is kept.
-#: includes/privacy/class-account-deletion.php:680
+#: includes/privacy/class-account-deletion.php:742
 #, php-format
 msgid "After you confirm, your account is paused and deleted %1$d day later, %2$s"
 msgid_plural "After you confirm, your account is paused and deleted %1$d days later, %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/privacy/class-account-deletion.php:681
+#: includes/privacy/class-account-deletion.php:743
 msgid "You can cancel any time before then in the app under Manage account, or on your dashboard."
 msgstr ""
 
 #. translators: %s: date.
-#: includes/privacy/class-account-deletion.php:786
+#: includes/privacy/class-account-deletion.php:848
 #, php-format
 msgid "Kept for now: this member asked to delete their account, and everything they posted is deleted on %s."
 msgstr ""
 
-#: includes/privacy/class-account-deletion.php:1607
+#: includes/privacy/class-account-deletion.php:1675
 msgid "You can only cancel your own account deletion."
 msgstr ""
 
@@ -14806,14 +14858,14 @@ msgid "%s saved listings"
 msgstr ""
 
 #: includes/query-helpers.php:191
-#: includes/rest/class-reviews-controller.php:1266
-#: includes/rest/class-reviews-controller.php:1347
+#: includes/rest/class-reviews-controller.php:1272
+#: includes/rest/class-reviews-controller.php:1353
 msgid "Review not found."
 msgstr ""
 
 #: includes/query-helpers.php:194
-#: includes/rest/class-reviews-controller.php:1194
-#: includes/rest/class-reviews-controller.php:1213
+#: includes/rest/class-reviews-controller.php:1200
+#: includes/rest/class-reviews-controller.php:1219
 msgid "Reviews are currently disabled on this site."
 msgstr ""
 
@@ -15057,100 +15109,100 @@ msgstr ""
 msgid "There is no such item in this list."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:77
+#: includes/rest/class-auth-controller.php:74
 msgid "Your email address or username."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:82
+#: includes/rest/class-auth-controller.php:79
 msgid "Your account password."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:88
+#: includes/rest/class-auth-controller.php:85
 msgid "Name shown beside this credential in your profile."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:94
+#: includes/rest/class-auth-controller.php:91
 msgid "Stable per-install id, so a repeat sign-in replaces the row instead of adding another."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:142
+#: includes/rest/class-auth-controller.php:132
 msgid "Too many sign-in attempts. Please wait a few minutes and try again."
 msgstr ""
 
-#: includes/rest/class-auth-controller.php:157
+#: includes/rest/class-auth-controller.php:147
 msgid "Listora app"
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:167
+#: includes/rest/class-claims-controller.php:169
 #: includes/rest/class-dashboard-controller.php:562
 msgid "Claiming is not enabled."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:180
+#: includes/rest/class-claims-controller.php:182
 msgid "This listing has already been claimed."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:185
+#: includes/rest/class-claims-controller.php:187
 msgid "You already own this listing."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:190
+#: includes/rest/class-claims-controller.php:192
 msgid "This listing already has an owner."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:203
+#: includes/rest/class-claims-controller.php:205
 msgid "You already have a pending claim for this listing."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:253
+#: includes/rest/class-claims-controller.php:255
 msgid "Your claim could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:279
+#: includes/rest/class-claims-controller.php:281
 msgid "Your claim has been submitted and is under review."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:326
+#: includes/rest/class-claims-controller.php:328
 msgid "No proof file received."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:336
+#: includes/rest/class-claims-controller.php:338
 msgid "Proof file must be 5 MB or smaller."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:354
+#: includes/rest/class-claims-controller.php:356
 msgid "Invalid file type. Accepted formats: JPEG, PNG, GIF, WebP, PDF."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:580
+#: includes/rest/class-claims-controller.php:582
 msgid "This claim was already approved."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:581
+#: includes/rest/class-claims-controller.php:583
 msgid "This claim was already rejected."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:590
+#: includes/rest/class-claims-controller.php:592
 msgid "The claim could not be saved, so nothing was changed. Please try again."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:598
+#: includes/rest/class-claims-controller.php:600
 msgid "This member's account is waiting to be deleted. Reject the claim, or approve it if they cancel the deletion."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:606
+#: includes/rest/class-claims-controller.php:608
 msgid "This listing already has an approved claim. Reject or reverse it before approving another."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:624
+#: includes/rest/class-claims-controller.php:626
 msgid "Claim approved. Listing ownership transferred."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:625
+#: includes/rest/class-claims-controller.php:627
 msgid "Claim rejected."
 msgstr ""
 
-#: includes/rest/class-claims-controller.php:748
+#: includes/rest/class-claims-controller.php:750
 msgid "Auto-rejected: another claim on this listing was approved."
 msgstr ""
 
@@ -15706,72 +15758,73 @@ msgstr ""
 msgid "Per-criterion star ratings keyed by criterion slug (values 1-5)."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:487
+#: includes/rest/class-reviews-controller.php:489
 msgid "You cannot review your own listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:511
+#: includes/rest/class-reviews-controller.php:513
 msgid "You have already reviewed this listing."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:597
+#: includes/rest/class-reviews-controller.php:599
 msgid "Failed to submit review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:649
+#: includes/rest/class-reviews-controller.php:651
 msgid "Review published!"
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:650
+#: includes/rest/class-reviews-controller.php:652
 msgid "Review submitted and pending approval."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:741
+#: includes/rest/class-reviews-controller.php:743
 msgid "You do not have permission to change review status."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:769
+#: includes/rest/class-reviews-controller.php:771
 msgid "Your changes could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:817
+#: includes/rest/class-reviews-controller.php:819
 msgid "Your changes were saved. This review is awaiting approval again before it shows publicly."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:868
+#: includes/rest/class-reviews-controller.php:870
 msgid "The review could not be deleted. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:923
+#: includes/rest/class-reviews-controller.php:925
+#: includes/rest/class-reviews-controller.php:945
 msgid "You have already voted on this review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:928
+#: includes/rest/class-reviews-controller.php:930
 msgid "You cannot vote on your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1015
+#: includes/rest/class-reviews-controller.php:1021
 msgid "Your reply could not be saved. Please try again."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1051
+#: includes/rest/class-reviews-controller.php:1057
 msgid "You cannot report your own review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1063
+#: includes/rest/class-reviews-controller.php:1069
 msgid "You have already reported this review."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1091
+#: includes/rest/class-reviews-controller.php:1097
 msgid "Please give your review a title."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1094
+#: includes/rest/class-reviews-controller.php:1100
 msgid "The review title is too long. Use 500 characters or fewer."
 msgstr ""
 
 #. translators: %d: minimum number of characters required for a review.
-#: includes/rest/class-reviews-controller.php:1131
+#: includes/rest/class-reviews-controller.php:1137
 #, php-format
 msgid "Review must be at least %d character."
 msgid_plural "Review must be at least %d characters."
@@ -15779,12 +15832,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: maximum number of characters.
-#: includes/rest/class-reviews-controller.php:1157
+#: includes/rest/class-reviews-controller.php:1163
 #, php-format
 msgid "This text is too long. Use %s characters or fewer."
 msgstr ""
 
-#: includes/rest/class-reviews-controller.php:1323
+#: includes/rest/class-reviews-controller.php:1329
 msgid "Owner replies are currently disabled on this site."
 msgstr ""
 
@@ -15874,11 +15927,11 @@ msgstr ""
 msgid "Nothing was saved. These settings have a value that is not one of their choices: %s."
 msgstr ""
 
-#: includes/rest/class-settings-controller.php:819
+#: includes/rest/class-settings-controller.php:817
 msgid "The app is not available for this site yet. You can use the website."
 msgstr ""
 
-#: includes/rest/class-settings-controller.php:1028
+#: includes/rest/class-settings-controller.php:1026
 msgid "Invalid import data. Expected a JSON object with a \"settings\" key."
 msgstr ""
 

@@ -220,7 +220,7 @@ Push directory events to any external system: listing.created, review.created, c
 
 ### Google Maps - Pro adds this
 
-Replace Leaflet/OSM with Google Maps API. Custom map styles, marker clustering, and the full Google Places autocomplete experience. API key configured once in Pro settings.
+Replace Leaflet/OSM with Google Maps API. Marker clustering and the full Google Places autocomplete experience. API key configured once in Pro settings.
 
 **Image:** `google-maps.png`
 

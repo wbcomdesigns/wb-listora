@@ -66,7 +66,7 @@ The throwaway member above stands in for {owner}; never use a real account.
   credential; nothing on the path may keep a copy.
 - **Assert the account password is NOT echoed** anywhere in the response body.
 - **Fail means**: the app cannot sign anyone in, or a credential is being cached by proxies.
-- **Preconditions that return 403 `wb_listora_app_passwords_off` instead**: the switch is off ("This site has turned off app sign-in. Ask the site owner to enable it."), the site is not https and not a `local` environment ("This site cannot issue app passwords. It needs a secure (https) connection."), or the account may not use app passwords ("App sign-in is not available for this account.").
+- **Preconditions that return 403 `wb_listora_app_passwords_off` instead**: WB Listora Pro is not active (reason `pro_inactive`: "App sign-in needs Listora Pro, which is not active on this site. Ask the site owner."), Pro has no valid license (reason `licence_inactive`: "App sign-in needs an active Listora Pro license on this site. Ask the site owner."), the switch is off (reason `switched_off`: "This site has turned off app sign-in. Ask the site owner to enable it."), the site is not https and not a `local` environment ("This site cannot issue app passwords. It needs a secure (https) connection."), or the account may not use app passwords ("App sign-in is not available for this account.").
 
 ### 2. The account password never reaches a log
 - **Action**: with `WP_DEBUG_LOG` on, repeat step 1, then `grep -c "$PASS" wp-content/debug.log`.

@@ -59,6 +59,8 @@ class Claims_Controller extends WP_REST_Controller {
 						'proof_text' => array(
 							'type'              => 'string',
 							'required'          => true,
+							'maxLength'         => 5000,
+							'validate_callback' => 'rest_validate_request_arg',
 							'sanitize_callback' => 'wb_listora_clean_text',
 						),
 						'role'       => array(

@@ -16,10 +16,12 @@
  *                                  export-settings  → window.listoraExportSettings()
  *                                  import-settings  → window.listoraImportSettings()
  *
- *   .listora-reject-listing      Prompts for an optional rejection reason before
- *                                following the Reject row-action link, so the
- *                                author's rejection email can say why instead of
- *                                always reading "No reason provided".
+ *   .listora-reject-listing      Opens the shared Listora dialog (listoraConfirm)
+ *                                with an optional reason box before following the
+ *                                Reject row-action link, so the author's rejection
+ *                                email can say why instead of always reading
+ *                                "No reason provided". Labels come from the link's
+ *                                data-* attributes (translated in PHP).
  *
  * The submit-lock pattern lives in assets/js/shared/submit-lock.js so it works on
  * both admin and frontend templates.
@@ -52,15 +54,24 @@
 		var rejectLink = target.closest( '.listora-reject-listing' );
 		if ( rejectLink ) {
 			event.preventDefault();
-			var reason = window.prompt( rejectLink.dataset.promptText || 'Reason for rejecting this listing (optional, shown to the owner):', '' );
-			if ( null === reason ) {
-				return; // Cancelled.
-			}
-			var url = rejectLink.href;
-			if ( reason ) {
-				url += ( url.indexOf( '?' ) === -1 ? '?' : '&' ) + 'reason=' + encodeURIComponent( reason );
-			}
-			window.location.href = url;
+			var d = rejectLink.dataset;
+			window.listoraConfirm( {
+				title: d.dialogTitle || '',
+				message: d.dialogMessage || '',
+				input: d.inputLabel || 'Reason (optional, shown to the owner)',
+				confirmLabel: d.confirmLabel || 'Reject',
+				cancelLabel: d.cancelLabel || 'Cancel',
+				tone: 'danger',
+			} ).then( function ( answer ) {
+				if ( ! answer ) {
+					return; // Cancel, Escape or a click outside changes nothing.
+				}
+				var url = rejectLink.href;
+				if ( answer.value ) {
+					url += ( url.indexOf( '?' ) === -1 ? '?' : '&' ) + 'reason=' + encodeURIComponent( answer.value );
+				}
+				window.location.href = url;
+			} );
 			return;
 		}
 

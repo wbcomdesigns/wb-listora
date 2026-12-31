@@ -47,7 +47,7 @@ Displays the review summary (average rating, distribution chart), the review lis
 
 ### Listing Map
 
-An interactive map with marker clustering. Free uses OpenStreetMap with the tile source you pick in **Settings > Maps**. Pro upgrades this to Google Maps with custom styles. When more listings match than the **Max markers** limit, the map says how many it is showing, for example **Showing 500 of 812 on the map, zoom in to see more**. The **Search on drag** option re-runs the query as the user pans the map.
+An interactive map with marker clustering. Free uses OpenStreetMap with the tile source you pick in **Settings > Maps**. Pro upgrades this to Google Maps. When more listings match than the **Max markers** limit, the map says how many it is showing, for example **Showing 500 of 812 on the map, zoom in to see more**. The **Search on drag** option re-runs the query as the user pans the map.
 
 **Block settings:** Map height, default zoom level, clustering on/off, and **Start with the map closed**. With that on, the page opens without the map and visitors open it with a **Show map** button beside **Filters** (**Hide map** closes it again).
 

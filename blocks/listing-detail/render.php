@@ -1029,7 +1029,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 				<div class="listora-detail__claim-body">
 					<div class="listora-submission__field">
 						<label for="listora-claim-proof" class="listora-submission__label"><?php esc_html_e( 'Proof of Ownership', 'wb-listora' ); ?> *</label>
-						<textarea id="listora-claim-proof" name="proof_text" class="listora-input" rows="4" required
+						<textarea id="listora-claim-proof" name="proof_text" class="listora-input" rows="4" maxlength="5000" required
 							placeholder="<?php esc_attr_e( 'Explain how you are connected to this business (e.g., I am the owner, I manage the location at...)', 'wb-listora' ); ?>"></textarea>
 					</div>
 					<div class="listora-submission__field">
@@ -1073,7 +1073,7 @@ $wrapper_attrs = get_block_wrapper_attributes(
 					</div>
 					<div class="listora-submission__field">
 						<label for="listora-report-details" class="listora-submission__label"><?php esc_html_e( 'Details (optional)', 'wb-listora' ); ?></label>
-						<textarea id="listora-report-details" name="details" class="listora-input" rows="3" placeholder="<?php esc_attr_e( 'Add anything that helps us review this listing.', 'wb-listora' ); ?>"></textarea>
+						<textarea id="listora-report-details" name="details" class="listora-input" rows="3" maxlength="1000" placeholder="<?php esc_attr_e( 'Add anything that helps us review this listing.', 'wb-listora' ); ?>"></textarea>
 					</div>
 					<div class="listora-detail__report-actions">
 						<button type="submit" class="listora-btn listora-btn--primary"><?php esc_html_e( 'Submit Report', 'wb-listora' ); ?></button>

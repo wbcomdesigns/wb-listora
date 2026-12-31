@@ -31,7 +31,7 @@ A provider reports its `slug()`, `label()`, `kind()` (`tiles` for a Leaflet tile
 
 Register your picker and detail map on the existing objects, so the blocks find them by slug:
 
-- `window.wbListoraMapPickers[ slug ]` - the Add Listing location picker.
+- `window.wbListoraMapPickers[ slug ]` - the Add Listing location picker. It is called with the element and an object of helpers. `addressSearch( place, { lookup, suggest } )` turns the address field into a search box with a list of matches: `place( lat, lng )` moves your pin, `lookup( query )` answers Enter and Find, and `suggest( query )` answers while typing, if your service allows it. Call `useOsm()` when the service refuses the site, and the member gets the OpenStreetMap map.
 - `window.wbListoraDetailMaps[ slug ]` - the listing detail map.
 - `window.wbListoraGeocoder` - address search.
 

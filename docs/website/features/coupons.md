@@ -64,7 +64,8 @@ Use **Delete** in the row. Redemptions already made stay valid. The code cannot 
 1. On the **Choose your plan** step of the submission form, find **Have a coupon?**.
 2. Type the code and click **Apply**.
 3. If the code is valid for the selected plan, a message shows the discount, for example "Coupon applied! 20% off".
-4. Continue and submit. The discounted price is the price charged.
+4. A plan that costs more credits than you have shows **Not enough credits**. When the coupon brings its price within your balance, **Apply** opens that plan and shows the new price. If you had not chosen a plan yet, it is chosen for you.
+5. Continue and submit. The discounted price is the price charged.
 
 A coupon applied on the plan step is taken off the amount charged when the listing is submitted. Saving the listing as a draft charges nothing and does not use up the coupon. A coupon can be used once for each listing.
 

@@ -721,8 +721,14 @@ class Listing_Columns {
 				esc_html__( 'Approve', 'wb-listora' )
 			);
 			$actions['listora_reject']  = sprintf(
-				'<a href="%s" class="listora-reject-listing" style="color:#b32d2e;">%s</a>',
+				'<a href="%s" class="listora-reject-listing" style="color:#b32d2e;" data-dialog-title="%s" data-dialog-message="%s" data-input-label="%s" data-confirm-label="%s" data-cancel-label="%s">%s</a>',
 				esc_url( $reject_url ),
+				/* translators: %s: listing title. */
+				esc_attr( sprintf( __( 'Reject "%s"?', 'wb-listora' ), get_the_title( $post ) ) ),
+				esc_attr__( 'The owner is told by email and sees the reason in their dashboard.', 'wb-listora' ),
+				esc_attr__( 'Reason (optional, shown to the owner)', 'wb-listora' ),
+				esc_attr__( 'Reject', 'wb-listora' ),
+				esc_attr__( 'Cancel', 'wb-listora' ),
 				esc_html__( 'Reject', 'wb-listora' )
 			);
 		}

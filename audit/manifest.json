@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.3.2",
+    "version": "2.3.3",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -1746,7 +1746,7 @@
       "name": "wb_listora_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1566",
+      "where": "includes/privacy/class-account-deletion.php:1634",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1754,7 +1754,7 @@
       "name": "wb_listora_account_deletion_eraser_ids",
       "type": "filter",
       "args_count": 3,
-      "where": "includes/privacy/class-account-deletion.php:1508",
+      "where": "includes/privacy/class-account-deletion.php:1576",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -1774,7 +1774,7 @@
       "name": "wb_listora_account_deletion_reassign_user_id",
       "type": "filter",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1329",
+      "where": "includes/privacy/class-account-deletion.php:1397",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2000,7 +2000,7 @@
         "int $listing_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:641",
+      "where": "includes/rest/class-reviews-controller.php:645",
       "purpose": "Post-action hook for extension",
       "consumed_by": [
         {
@@ -2236,7 +2236,7 @@
         "int $post_id",
         "mixed($new_status) $new_status"
       ],
-      "where": "includes/admin/class-listing-columns.php:848",
+      "where": "includes/admin/class-listing-columns.php:854",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2845,7 +2845,7 @@
       "name": "wb_listora_before_account_deleted",
       "type": "action",
       "args_count": 2,
-      "where": "includes/privacy/class-account-deletion.php:1539",
+      "where": "includes/privacy/class-account-deletion.php:1607",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -2957,7 +2957,7 @@
         "int $listing_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:526",
+      "where": "includes/rest/class-reviews-controller.php:530",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3334,7 +3334,7 @@
         "int $review_id",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:681",
+      "where": "includes/rest/class-reviews-controller.php:685",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -3363,7 +3363,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1674",
+      "where": "includes/import-export/class-background-import.php:1681",
       "purpose": "Action Scheduler single-action (group wb-listora) that the canonical Background_Import engine self-queues to process ONE chunk of an import run, then re-queues itself while rows/units remain. Re-fired from enqueue_batch via Cron_Scheduler::enqueue_async; handled by Background_Import::run_batch (bound on init, class-background-import.php:122). Resumable: reads the persisted cursor so an AS retry continues from the last committed offset rather than restarting.",
       "consumed_by": [
         {
@@ -3380,7 +3380,7 @@
       "args_signature": [
         "string $run_id"
       ],
-      "where": "includes/import-export/class-background-import.php:1684",
+      "where": "includes/import-export/class-background-import.php:1691",
       "purpose": "Action Scheduler single-action (group wb-listora) queued once a Background_Import run's source is exhausted; rebuilds the search index for the run's newly created listings, drops the stashed source file, and marks the run done. Re-fired from enqueue_finalize via Cron_Scheduler::enqueue_async; handled by Background_Import::run_finalize (bound on init, class-background-import.php:123).",
       "consumed_by": [
         {
@@ -3398,7 +3398,7 @@
         "bool $use_async",
         "array $state"
       ],
-      "where": "includes/import-export/class-background-import.php:1601",
+      "where": "includes/import-export/class-background-import.php:1608",
       "purpose": "Filters whether a given Background_Import run executes asynchronously over Action Scheduler. Returning false forces the synchronous fallback (the canonical engine also runs inline when Action Scheduler is unavailable or the item count is at/below SYNC_THRESHOLD=10). Lets hosts opt tiny packs out of a cron round-trip or force inline draining for debugging.",
       "consumed_by": []
     },
@@ -3951,7 +3951,7 @@
       "args_signature": [
         "int $user_id"
       ],
-      "where": "blocks/user-dashboard/render.php:1229",
+      "where": "blocks/user-dashboard/render.php:1233",
       "purpose": "Dashboard section rendering",
       "consumed_by": [
         {
@@ -4066,7 +4066,7 @@
         "int $max",
         "string $type"
       ],
-      "where": "demo/class-demo-seeder.php:853",
+      "where": "demo/class-demo-seeder.php:857",
       "purpose": "Filter the max gallery image count seeded per demo listing type.",
       "consumed_by": []
     },
@@ -4078,7 +4078,7 @@
         "int $timeout",
         "string $url"
       ],
-      "where": "demo/class-demo-seeder.php:721",
+      "where": "demo/class-demo-seeder.php:725",
       "purpose": "Filter the per-image download timeout used by the demo seeder (default 10s).",
       "consumed_by": []
     },
@@ -4654,7 +4654,7 @@
       "name": "wb_listora_import_json_max_bytes",
       "type": "filter",
       "args_count": 1,
-      "where": "includes/import-export/class-background-import.php:1957",
+      "where": "includes/import-export/class-background-import.php:1964",
       "purpose": "Hook for extension",
       "consumed_by": []
     },
@@ -4887,7 +4887,7 @@
         "int",
         "mixed($days) $days"
       ],
-      "where": "includes/admin/class-listing-columns.php:927",
+      "where": "includes/admin/class-listing-columns.php:933",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -4979,7 +4979,7 @@
       "args_signature": [
         "int $post_id"
       ],
-      "where": "includes/admin/class-listing-columns.php:865",
+      "where": "includes/admin/class-listing-columns.php:871",
       "purpose": "Plugin extension hook",
       "consumed_by": [
         {
@@ -5455,7 +5455,7 @@
         "mixed $row",
         "mixed $user"
       ],
-      "where": "includes/rest/class-reviews-controller.php:408",
+      "where": "includes/rest/class-reviews-controller.php:411",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": [
         {
@@ -6289,7 +6289,7 @@
         "WP_REST_Request $request",
         "array $row"
       ],
-      "where": "includes/rest/class-reviews-controller.php:441",
+      "where": "includes/rest/class-reviews-controller.php:444",
       "purpose": "Review submission/management",
       "consumed_by": [
         {
@@ -6422,7 +6422,7 @@
         "int $review_id",
         "mixed($new_count) $new_count"
       ],
-      "where": "includes/rest/class-reviews-controller.php:969",
+      "where": "includes/rest/class-reviews-controller.php:975",
       "purpose": "Review helpful vote milestone",
       "consumed_by": [
         {
@@ -6469,7 +6469,7 @@
       "args_signature": [
         "int $review_id"
       ],
-      "where": "includes/rest/class-reviews-controller.php:1018",
+      "where": "includes/rest/class-reviews-controller.php:1024",
       "purpose": "Review reply submission",
       "consumed_by": [
         {
@@ -6514,7 +6514,7 @@
         "mixed($review_photos) $review_photos",
         "WP_REST_Request $request"
       ],
-      "where": "includes/rest/class-reviews-controller.php:632",
+      "where": "includes/rest/class-reviews-controller.php:636",
       "purpose": "Submission event lifecycle",
       "consumed_by": [
         {
@@ -7365,7 +7365,7 @@
       "args_signature": [
         "array()"
       ],
-      "where": "includes/privacy/class-account-deletion.php:1495",
+      "where": "includes/privacy/class-account-deletion.php:1563",
       "purpose": "WordPress core filter, APPLIED here to read the registered eraser list during account deletion. Not a WB Listora extension point.",
       "consumed_by": []
     },

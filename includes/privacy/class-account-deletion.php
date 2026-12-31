@@ -186,16 +186,19 @@ class Account_Deletion {
 	 *
 	 * @param int $user_id The member.
 	 * @return array{status:string,request_id:int,delete_after:int,can_cancel:bool} status: none, pending (email not
-	 *     confirmed), scheduled (paused until delete_after, UTC) or deleting (started; no way back).
+	 *     confirmed), scheduled (paused; past delete_after only when the site's scheduler has not run the job yet) or
+	 *     deleting (started; no way back).
 	 */
 	public static function deletion_status( int $user_id ): array {
 		$user       = get_userdata( $user_id );
-		$stored     = (int) ( ( (array) get_option( self::erase_key( $user_id ), array() ) )['request'] ?? 0 );
+		$erase      = (array) get_option( self::erase_key( $user_id ), array() );
+		$stored     = (int) ( $erase['request'] ?? 0 );
 		$request_id = $stored && self::member_to_delete( $stored, $user_id ) ? $stored : ( $user ? self::open_request_id( $user, true ) : 0 );
 		$after      = self::delete_after( $user_id );
 		$status     = 'none';
 		if ( $after ) {
-			$status = time() < $after ? 'scheduled' : 'deleting';
+			$started = ! empty( $erase['deleting'] ) || (int) ( $erase['page'] ?? 1 ) > 1;
+			$status  = time() >= $after && $started ? 'deleting' : 'scheduled';
 		} elseif ( $request_id && 'request-pending' === get_post_status( $request_id ) && $user && strtolower( (string) ( wp_get_user_request( $request_id ) ?: null )?->email ) === strtolower( (string) $user->user_email ) ) {
 			// Its link went to the member's current address; one sent to an old address is replaced on the next request.
 			$status = 'pending';
@@ -215,8 +218,15 @@ class Account_Deletion {
 	 * @return true|\WP_Error 409 once deleting has started, or when there is nothing to cancel.
 	 */
 	public static function cancel_account_deletion( int $user_id ) {
+		$after   = self::delete_after( $user_id );
+		$overdue = $after && time() >= $after;
+		if ( $overdue ) {
+			// The job may start this very moment: whoever takes the lock first wins (claim_delete()).
+			self::lock( $user_id );
+		}
 		$state = self::deletion_status( $user_id );
 		if ( ! $state['can_cancel'] ) {
+			self::unlock( $user_id );
 			return new \WP_Error(
 				'listora_delete_not_cancellable',
 				'deleting' === $state['status'] ? __( 'Your account is already being deleted, so it can no longer be cancelled.', 'wb-listora' ) : __( 'There is no account deletion to cancel.', 'wb-listora' ),
@@ -229,6 +239,11 @@ class Account_Deletion {
 			delete_option( self::erase_key( $user_id ) );
 		}
 		self::unpause( $user_id );
+		if ( $overdue ) {
+			self::unlock( $user_id );
+			// The scheduler is late on this site: put the first page of listings back now rather than wait for it.
+			self::run_erase_step( $user_id );
+		}
 		$request = $state['request_id'] ? wp_get_user_request( $state['request_id'] ) : null;
 		if ( $request && isset( $request->request_data[ self::ADOPTED_KEY ] ) ) {
 			// The site owner filed it: give it back as it was, without the member's own deletion on it.
@@ -271,6 +286,53 @@ class Account_Deletion {
 		 */
 		do_action( 'wb_listora_account_delete_cancelled', $user_id );
 		return true;
+	}
+
+	/**
+	 * Take the member's deletion lock and read their state past the object cache.
+	 *
+	 * @param int $user_id The member.
+	 * @return bool False when another request holds it.
+	 */
+	private static function lock( int $user_id ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a named lock has no WP API.
+		$got = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 10 )', $wpdb->prefix . self::erase_key( $user_id ) ) );
+		wp_cache_delete( self::erase_key( $user_id ), 'options' );
+		wp_cache_delete( $user_id, 'user_meta' );
+		return '0' !== $got;
+	}
+
+	/**
+	 * Release the member's deletion lock.
+	 *
+	 * @param int $user_id The member.
+	 * @return void
+	 */
+	private static function unlock( int $user_id ): void {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a named lock has no WP API.
+		$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $wpdb->prefix . self::erase_key( $user_id ) ) );
+	}
+
+	/**
+	 * Mark a member's deletion as started, unless they cancelled it first. From here on it cannot be cancelled.
+	 *
+	 * @param int $user_id The member.
+	 * @return bool Whether the job may delete.
+	 */
+	private static function claim_delete( int $user_id ): bool {
+		if ( ! self::lock( $user_id ) ) {
+			return false;
+		}
+		$key   = self::erase_key( $user_id );
+		$state = get_option( $key );
+		$mine  = is_array( $state ) && ! empty( $state['request'] ) && self::is_paused( $user_id );
+		if ( $mine ) {
+			update_option( $key, array( 'deleting' => true ) + $state, false );
+		}
+		self::unlock( $user_id );
+		return $mine;
 	}
 
 	/**
@@ -403,7 +465,7 @@ class Account_Deletion {
 		$words = array(
 			'none'      => '',
 			'pending'   => __( 'We sent a confirmation link to your email. Nothing is deleted until you open it.', 'wb-listora' ) . ' ' . self::wait_notice( 0 ),
-			'scheduled' => self::wait_notice( $after ),
+			'scheduled' => time() < $after ? self::wait_notice( $after ) : __( 'The date for deleting your account has passed, but deleting has not started yet. To keep your account, choose Cancel deletion now.', 'wb-listora' ),
 			'deleting'  => __( 'Your account and everything you posted are being deleted. This can no longer be cancelled.', 'wb-listora' ),
 		);
 		return array(
@@ -1164,6 +1226,12 @@ class Account_Deletion {
 			if ( $waiting && ! empty( $state['hidden'] ) ) {
 				self::queue_at( $after, $user_id );
 				return;
+			}
+			if ( ! $waiting && empty( $state['deleting'] ) ) {
+				if ( ! self::claim_delete( $user_id ) ) {
+					return;
+				}
+				$state['deleting'] = true;
 			}
 		}
 

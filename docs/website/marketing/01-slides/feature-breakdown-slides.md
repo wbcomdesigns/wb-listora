@@ -63,7 +63,7 @@ Per-feature slides for product demos, technical sales calls, and partner webinar
 
 **Bullets:**
 - Photo gallery, business hours with timezone, contact info, social links (7 platforms)
-- Embedded map with draggable pin - Leaflet/OSM in Free, Google Maps with custom styles in Pro
+- Embedded map with draggable pin - Leaflet/OSM in Free, Google Maps in Pro
 - Schema.org JSON-LD - 10 types including LocalBusiness, Restaurant, Hotel, JobPosting
 - Related listings carousel, services tab, reviews tab - all in the same block
 - Pro adds: verification badge, lead form, multi-criteria reviews, quick-view modal

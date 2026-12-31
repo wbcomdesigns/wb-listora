@@ -810,9 +810,10 @@ class Settings_Controller extends WP_REST_Controller {
 		}
 
 		// After the filter, so it follows what Pro and the site decided.
-		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) ) {
+		$off_reason = \WBListora\Auth\App_Connect::off_reason();
+		if ( empty( $data['app_enabled'] ) && empty( $data['disabled'] ) && '' !== $off_reason ) {
 			$data['disabled'] = array(
-				'code'    => defined( 'WB_LISTORA_PRO_VERSION' ) ? 'licence_inactive' : 'pro_inactive',
+				'code'    => $off_reason,
 				'message' => __( 'The app is not available for this site yet. You can use the website.', 'wb-listora' ),
 			);
 		}

@@ -130,13 +130,40 @@ class App_Connect {
 	 */
 	public static function app_enabled() {
 		/**
-		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid licence.
+		 * Filter whether the mobile app may connect to this site. Pro ANDs a valid license.
 		 *
 		 * @since 2.3.1
 		 *
-		 * @param bool $on True only while Pro is active; Pro ANDs a valid licence.
+		 * @param bool $on True only while Pro is active; Pro ANDs a valid license.
 		 */
 		return (bool) apply_filters( 'wb_listora_app_enabled', defined( 'WB_LISTORA_PRO_VERSION' ) );
+	}
+
+	/**
+	 * Why the app is off, when Pro is the reason.
+	 *
+	 * One answer for the app-config `disabled` block, the sign-in route's 403 and the App sign-in notice on
+	 * Settings > Advanced, so the owner and the app read the same cause.
+	 *
+	 * @since 2.3.3
+	 *
+	 * @return string 'pro_inactive', 'licence_inactive', or '' when the app is on or a site filter closed it.
+	 */
+	public static function off_reason(): string {
+		if ( self::app_enabled() ) {
+			return '';
+		}
+		if ( ! defined( 'WB_LISTORA_PRO_VERSION' ) ) {
+			return 'pro_inactive';
+		}
+		/**
+		 * Filter whether this site holds a valid WB Listora Pro license. Pro answers it; fail closed.
+		 *
+		 * @since 2.3.3
+		 *
+		 * @param bool $licensed False until Pro says otherwise.
+		 */
+		return apply_filters( 'wb_listora_pro_licensed', false ) ? '' : 'licence_inactive';
 	}
 
 	/**
