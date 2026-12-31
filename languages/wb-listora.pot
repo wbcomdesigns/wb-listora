@@ -16626,6 +16626,14 @@ msgstr ""
 msgid "Your listing expires tomorrow: %s"
 msgstr ""
 
+#. translators: 1: listing title, 2: number of days until expiration
+#: includes/workflow/class-notifications.php:2096
+#, php-format
+msgid "Your listing expires in %2$d day: %1$s"
+msgid_plural "Your listing expires in %2$d days: %1$s"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: listing title
 #: includes/workflow/class-notifications.php:2097
 #, php-format
@@ -16674,6 +16682,14 @@ msgstr ""
 #, php-format
 msgid "Owner replied to your review on %s"
 msgstr ""
+
+#. translators: 1: listing title, 2: milestone number
+#: includes/workflow/class-notifications.php:2125
+#, php-format
+msgid "Your review of %1$s reached %2$s helpful vote!"
+msgid_plural "Your review of %1$s reached %2$s helpful votes!"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: listing title
 #: includes/workflow/class-notifications.php:2126

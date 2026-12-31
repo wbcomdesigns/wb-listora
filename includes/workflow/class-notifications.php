@@ -2060,6 +2060,10 @@ class Notifications {
 	private function get_subject( $event, $vars ) {
 		$title = $vars['listing_title'] ?? '';
 
+		// In variables first: the template builder skips a plural whose count holds brackets of its own.
+		$days      = (int) ( $vars['days'] ?? 7 );
+		$milestone = (int) ( $vars['milestone'] ?? 0 );
+
 		$subjects = array(
 			'weekly_summary'        => self::weekly_subject( $vars ),
 			/* translators: %s: listing title */
@@ -2084,14 +2088,14 @@ class Notifications {
 			'listing_rejected'      => sprintf( __( 'Your listing needs changes: %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
 			'listing_expired'       => sprintf( __( 'Your listing has expired: %s', 'wb-listora' ), $title ),
-			'listing_expiring_soon' => ( (int) ( $vars['days'] ?? 7 ) <= 1 )
+			'listing_expiring_soon' => ( $days <= 1 )
 				/* translators: %s: listing title */
 				? sprintf( __( 'Your listing expires tomorrow: %s', 'wb-listora' ), $title )
 				: sprintf(
 					/* translators: 1: listing title, 2: number of days until expiration */
-					_n( 'Your listing expires in %2$d day: %1$s', 'Your listing expires in %2$d days: %1$s', (int) ( $vars['days'] ?? 7 ), 'wb-listora' ),
+					_n( 'Your listing expires in %2$d day: %1$s', 'Your listing expires in %2$d days: %1$s', $days, 'wb-listora' ),
 					$title,
-					(int) ( $vars['days'] ?? 7 )
+					$days
 				),
 			/* translators: %s: listing title */
 			'listing_renewed'       => sprintf( __( 'Your listing has been renewed: %s', 'wb-listora' ), $title ),
@@ -2118,9 +2122,9 @@ class Notifications {
 			'review_reply'          => sprintf( __( 'Owner replied to your review on %s', 'wb-listora' ), $title ),
 			'review_helpful'        => sprintf(
 				/* translators: 1: listing title, 2: milestone number */
-				_n( 'Your review of %1$s reached %2$s helpful vote!', 'Your review of %1$s reached %2$s helpful votes!', (int) ( $vars['milestone'] ?? 0 ), 'wb-listora' ),
+				_n( 'Your review of %1$s reached %2$s helpful vote!', 'Your review of %1$s reached %2$s helpful votes!', $milestone, 'wb-listora' ),
 				$title,
-				number_format_i18n( $vars['milestone'] ?? 0 )
+				number_format_i18n( $milestone )
 			),
 			/* translators: %s: listing title */
 			'claim_submitted'       => sprintf( __( 'New claim request for: %s', 'wb-listora' ), $title ),
