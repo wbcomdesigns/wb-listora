@@ -1,9 +1,9 @@
 === WB Listora ===
 Contributors: wbcom
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.3.3
+Stable tag: 2.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,13 @@ WB Listora Pro adds Google Maps, a credit-based payment economy, pricing plans, 
 Requirements: WordPress 6.9+, PHP 8.1+.
 
 == Changelog ==
+
+= 2.3.4 - January 2027 =
+
+* Fix      - On a map popup, the Featured label sits on its own line above the title when the listing has no photo.
+* Fix      - A paused listing in My Listings shows the credits it will really cost, with its coupon taken off.
+* Dev      - New filter `wb_listora_paused_plan_cost` ( cost, listing ID, plan ID ) for the price shown on a paused listing.
+* Compat   - Released together with WB Listora Pro 2.3.4. Install both updates together.
 
 = 2.3.3 - December 2026 =
 

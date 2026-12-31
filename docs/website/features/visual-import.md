@@ -11,7 +11,7 @@ Visual Import loads listings from a CSV, JSON or GeoJSON file. You upload the fi
 Go to **Listora → Settings → Import / Export**. With Pro active the tab shows three cards:
 
 - **Visual Import** - this page.
-- **Google Import** - search Google Places and import places as listings. It needs a Google Maps API key set under **Settings → Maps**.
+- **Google Import** - search Google Places and import places as listings. It needs a Google Maps API key set under **Settings → Maps**. With **Import as Listing Type** on **Auto**, each place gets the type that matches it (Restaurant, Hotel, Healthcare and so on), or Business.
 - **Competitor Migration** - move listings from another directory plugin. See [Migrating from another plugin](#migrating-from-another-directory-plugin).
 
 The CSV **Export** card from Free is still there. Only the basic CSV importer is replaced.
