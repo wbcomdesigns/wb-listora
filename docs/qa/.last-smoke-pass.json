@@ -1,145 +1,484 @@
 {
-  "mode": "assembled from existing passes, not a new walk",
-  "release_version": "2.3.0",
-  "pro_version": "2.3.0",
-  "ran_at": "2026-12-24T03:00:31Z",
-  "commits": {
-    "free": "7af7b1c0",
-    "pro": "fe5b666"
+ "release_version": "2.3.3",
+ "pro_version": "2.3.3",
+ "mode": "combo",
+ "modes_run": [
+  "combo",
+  "free"
+ ],
+ "free_commit": "33634c58d2d93919de3b9745925fc91b98f1143b",
+ "pro_commit": "cd719962e5685e338f0f55c1e152e43dc4e498d5",
+ "ran_at": "2026-12-31T05:34:21Z",
+ "tester": "QA",
+ "env": {
+  "wordpress": "7.2",
+  "php": "8.5",
+  "themes": "BuddyX, BuddyX Pro, Reign",
+  "sites": "clean Free; Free and Pro; update from published 2.3.2 with data",
+  "browser": "Chrome"
+ },
+ "sections": {
+  "A_fresh_install": {
+   "pass": 8,
+   "fail": 0,
+   "skipped": 0
   },
-  "zips_sha256": {
-    "wb-listora-2.3.0.zip": "d45277551d711bf9c3316fddf5cf0df9d4ac52fdf71dcf3b64238c1c84262efb",
-    "wb-listora-pro-2.3.0.zip": "987a56d6a4c42dcebfd9a2318017cc9e6c659b792e159136e4ad9347ae956529"
+  "B_upgrade": {
+   "pass": 2,
+   "fail": 0,
+   "skipped": 2
   },
-  "source": "The passes were made on zips numbered 2.3.1; the same code is now released as 2.3.0 (retag, number and changelog changed only). BN QA's pass list of 2026-12-24. Base: the combo walk of the first 2.3.0 build (Free c95b05be, Pro b978012). A pass counts while the code behind it has not changed; what changed since was checked on the cards named here.",
-  "sections": {
-    "A_fresh_install": {
-      "pass": 4,
-      "fail": 0,
-      "skipped": 4
-    },
-    "B_upgrade": {
-      "pass": 1,
-      "fail": 0,
-      "skipped": 3
-    },
-    "C_core_flows": {
-      "pass": 9,
-      "fail": 0,
-      "skipped": 39
-    },
-    "D_regression_guards": {
-      "pass": 105,
-      "fail": 0,
-      "skipped": 414
-    },
-    "E_pro_smoke": {
-      "pass": 3,
-      "fail": 0,
-      "skipped": 35
-    },
-    "F_cross_browser": {
-      "pass": 1,
-      "fail": 0,
-      "skipped": 4
-    }
+  "C_core_flows": {
+   "pass": 17,
+   "fail": 0,
+   "skipped": 31
   },
-  "core_rows": {
-    "total": 16,
-    "executed": 16,
-    "not_executed": [],
-    "ids": [
-      "A1",
-      "A2",
-      "A5",
-      "A6",
-      "C.anon.directory-home",
-      "C.anon.listing-detail",
-      "C.anon.search-facets",
-      "C.member.submit-listing",
-      "C.member.dashboard",
-      "C.member.review-create",
-      "C.member.favorites",
-      "C.admin.settings-each-tab",
-      "C.rest.contract",
-      "E.monetization",
-      "E.credit-system",
-      "E.pro-version-lockstep"
-    ],
-    "evidence": {
-      "A1": "final zips, clean install and update",
-      "A2": "final zips, clean install and update",
-      "A5": "final zips, clean install and update",
-      "A6": "2.3.0 walk; no capability code changed, roles identical after the update",
-      "C.anon.directory-home": "2.3.0 walk",
-      "C.anon.listing-detail": "2.3.0 walk",
-      "C.anon.search-facets": "2.3.0 walk",
-      "C.member.favorites": "2.3.0 walk",
-      "C.member.submit-listing": "10635194697, browser",
-      "C.member.dashboard": "2.3.0 walk + 10634806417, API and browser",
-      "C.member.review-create": "2.3.0 walk + 10634806417, API and browser",
-      "C.rest.contract": "2.3.0 walk + 10634806417, API and browser",
-      "C.admin.settings-each-tab": "2.3.0 walk + 10634806417, 10635096158, 10634806188, browser",
-      "E.monetization": "2.3.0 walk + 10634806188, 10634806264, real WooCommerce orders",
-      "E.credit-system": "2.3.0 walk + 10634806188, 10634806264, real WooCommerce orders",
-      "E.pro-version-lockstep": "final zips"
-    }
+  "D_regression_guards": {
+   "pass": 137,
+   "fail": 0,
+   "skipped": 405
   },
-  "release_d_rows": {
-    "executed": [
-      "D.import-continues",
-      "D.import-picture-stops",
-      "D.export-pages",
-      "D.migration-background",
-      "D.defaults-once",
-      "D.new-listing-email-status",
-      "D.import-phone-columns",
-      "D.member-text-as-typed",
-      "D.visual-import-continues",
-      "D.coupon-percent-limit",
-      "D.one-pack-per-product",
-      "D.plan-keeps-description",
-      "D.new-site-moderator-role"
-    ],
-    "not_executed": [],
-    "evidence": {
-      "D.import-continues": "10635036073, browser, API, killed process",
-      "D.import-picture-stops": "10634806352, killed process",
-      "D.export-pages": "10634806417, 6998 listings in 14 pages",
-      "D.migration-background": "10634806417, browser and API",
-      "D.defaults-once": "10635194661, 10635221875, six requests at once on new sites",
-      "D.new-listing-email-status": "10635194697, browser, mails read",
-      "D.import-phone-columns": "10635096158, browser at 390",
-      "D.member-text-as-typed": "10634806417, API and browser",
-      "D.visual-import-continues": "10634806352, 10635029961, browser",
-      "D.coupon-percent-limit": "10634806264, API and admin form",
-      "D.one-pack-per-product": "10634806188, API, admin form, real orders",
-      "D.plan-keeps-description": "10634806417",
-      "D.new-site-moderator-role": "10634515767, real network, browser and API"
-    }
+  "E_pro_smoke": {
+   "pass": 11,
+   "fail": 0,
+   "skipped": 27
   },
-  "failures": [],
-  "hard_fails": [],
-  "how_rows_ran": "The 13 new rows were run live on the cards named. The 92 older D rows counted are the ones whose named PHPUnit test class is in the full suites that passed on this code (Free 949, Pro 382); they were not walked in a browser. F is Chromium, which the runbook counts through sections A to E.",
-  "upgrade": "First 2.3.0 build to the zips numbered 2.3.1, both plugins and WordPress's own updater, 39 listings and one open import: the import went on to 60 of 60, nothing twice, settings, roles and database version unchanged.",
-  "untested": [
-    "Firefox, Safari on iPhone, right-to-left and accessibility were not run on this build",
-    "Every C, D and E row not named or counted here"
+  "F_cross_browser": {
+   "pass": 3,
+   "fail": 0,
+   "skipped": 2
+  }
+ },
+ "core_rows": {
+  "total": 16,
+  "executed": [
+   "A1",
+   "A2",
+   "A5",
+   "A6",
+   "C.anon.directory-home",
+   "C.anon.listing-detail",
+   "C.anon.search-facets",
+   "C.member.submit-listing",
+   "C.member.dashboard",
+   "C.member.review-create",
+   "C.member.favorites",
+   "C.admin.settings-each-tab",
+   "C.rest.contract",
+   "E.monetization",
+   "E.credit-system",
+   "E.pro-version-lockstep"
   ],
-  "debug_log_issues": [],
-  "debug_log_note": "The update test site cannot reach WordPress.org and WP-CLI writes its own notices; nothing in the log is from Listora.",
-  "coverage": {
-    "core": "16/16",
-    "release_d": "13/13",
-    "older_d_by_test": 92,
-    "viewports": [
-      1440,
-      390
-    ]
-  },
-  "manual_required": [
-    "F.firefox-desktop",
-    "F.safari-ios"
+  "not_executed": []
+ },
+ "release_d_rows": {
+  "version": "2.3.3",
+  "executed": [
+   "D.wizard-type-stays-active",
+   "D.demo-import-count",
+   "D.app-needs-pro-said",
+   "D.reject-dialog",
+   "D.deactivate-while-deleting",
+   "D.late-deletion-cancel",
+   "D.helpful-votes-in-parallel",
+   "D.text-limits",
+   "D.refused-coupon-detached",
+   "D.coupon-opens-plan",
+   "D.audit-changed-fields",
+   "D.license-expired-by-date",
+   "D.google-refused-uses-osm",
+   "D.google-import-new-service"
   ],
-  "verdict": "PASS"
+  "not_executed": [],
+  "note": "The Google rows were walked with Google's real refusal and with stand-in answers. Real successful answers from Google were not tested: see manual_required."
+ },
+ "row_evidence": {
+  "A1": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A2": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A5": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A6": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.anon.directory-home": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.anon.listing-detail": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.anon.search-facets": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.member.submit-listing": {
+   "passed_at": "Free 7d1a3b52, Pro c290ccb",
+   "how": "2.3.3: address box walked again with both maps; OpenStreetMap search and pick with Free alone at 33634c58"
+  },
+  "C.member.dashboard": {
+   "passed_at": "Free b870e87a, Pro 9776c8f",
+   "how": "2.3.3: deletion notice walked at 1440 and 390; rest from the 2.3.1 walk"
+  },
+  "C.member.review-create": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "2.3.3: helpful votes and report limit walked; writing a review from the 2.3.1 walk"
+  },
+  "C.member.favorites": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.admin.settings-each-tab": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "2.3.3: Advanced, Maps and Import tabs walked; other tabs from the 2.3.1 walk"
+  },
+  "C.rest.contract": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.monetization": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.credit-system": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.pro-version-lockstep": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "both read 2.3.3 on the updated site"
+  },
+  "A3": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A4": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A7": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "A8": {
+   "passed_at": "Free 8c35796f, Pro 6617bea",
+   "how": "2.3.3: wizard with demo import walked on two new sites; diff read to Free 96f95ffc, Pro 77d2eb3f"
+  },
+  "B1": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "published 2.3.2 to these commits on a site with data: 23 tables, listings by status, settings and roles unchanged; pages load; no new log lines"
+  },
+  "B2": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "settings and feature options identical before and after that update"
+  },
+  "C.member.claim": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "2.3.3: proof limit walked; the claim itself from the 2.3.1 walk"
+  },
+  "C.anon.contact-owner-lead": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.member.renewal": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.member.compare": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.admin.cpt-list": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "2.3.3: Reject dialog walked; rest from the 2.3.1 walk"
+  },
+  "C.admin.cpt-edit": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.admin.claims-approval": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "C.notifications": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.compare": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.pricing-plans": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "2.3.3: coupon and plan step walked to a live listing"
+  },
+  "E.needs": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.reverse-listings": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.quick-view": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.coming-soon": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.pro-setup-wizard": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "E.pro-admin-pages": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "2.3.3: Audit Log walked, License at 6617bea; rest from the 2.3.1 walk"
+  },
+  "F.chromium": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "F.rtl": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "F.a11y": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.delete-account-review": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.review-paid-listings": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.rejected-paid-listing": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.paid-days-start-live": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.member-reports": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.map-area-filters": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.category-only-filters": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.role-limits-phone": {
+   "passed_at": "Free fe7633e1, Pro cc5c926f",
+   "how": "2.3.1 full walk; later changes diff-read, none alters this row"
+  },
+  "D.wizard-type-stays-active": {
+   "passed_at": "Free 8c35796f, Pro 6617bea",
+   "how": "browser, diff read to Free 96f95ffc, Pro 77d2eb3f"
+  },
+  "D.demo-import-count": {
+   "passed_at": "Free 8c35796f, Pro 6617bea",
+   "how": "browser, diff read to Free 96f95ffc, Pro 77d2eb3f"
+  },
+  "D.app-needs-pro-said": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "browser and REST"
+  },
+  "D.reject-dialog": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "browser and mail"
+  },
+  "D.deactivate-while-deleting": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "browser and REST"
+  },
+  "D.late-deletion-cancel": {
+   "passed_at": "Free b870e87a, Pro 9776c8f",
+   "how": "browser"
+  },
+  "D.helpful-votes-in-parallel": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "REST"
+  },
+  "D.text-limits": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "browser and REST"
+  },
+  "D.refused-coupon-detached": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "browser to a live listing"
+  },
+  "D.coupon-opens-plan": {
+   "passed_at": "Free 44e16ae5, Pro 050c8f9",
+   "how": "browser"
+  },
+  "D.audit-changed-fields": {
+   "passed_at": "Free 96f95ffc, Pro 77d2eb3f",
+   "how": "browser"
+  },
+  "D.license-expired-by-date": {
+   "passed_at": "Free 8c35796f, Pro 6617bea",
+   "how": "browser, diff read to Free 96f95ffc, Pro 77d2eb3f"
+  },
+  "D.google-refused-uses-osm": {
+   "passed_at": "Free 7d1a3b52, Pro c290ccb",
+   "how": "browser with Google's real refusal"
+  },
+  "D.google-import-new-service": {
+   "passed_at": "Free 33634c58, Pro cd71996",
+   "how": "browser with stand-in Google answers; real answers are under manual_required"
+  }
+ },
+ "rows_covered_by_automated_tests": {
+  "source": "developer full suites: Free 1191 at 33634c58, Pro 444 at b542686, Google tests 9 at cd71996, no failures; not re-run by QA",
+  "rows": [
+   "D.admin-credits-on-edit-user",
+   "D.admin-listing-media-fields",
+   "D.api-mirrors-the-page",
+   "D.author-listings",
+   "D.awaiting-credits-follows-switch",
+   "D.blank-number-stays-blank",
+   "D.block-asks-first",
+   "D.captcha-draft-reuse",
+   "D.card-category-badge",
+   "D.card-no-photo",
+   "D.charged-once-in-parallel",
+   "D.claim-proof-upload-no-recursion",
+   "D.competitor-migration-runs",
+   "D.content-wall",
+   "D.coupon-percent-limit",
+   "D.credit-purchase-mixed-adapters",
+   "D.credits-settings-need-pro",
+   "D.css-concat-keeps-isolation",
+   "D.currency-decimals-from-sdk",
+   "D.dashboard-listing-type",
+   "D.dashboard-one-data-source",
+   "D.defaults-once",
+   "D.delete-others-listing",
+   "D.demo-image-owner",
+   "D.demo-types-and-reminders",
+   "D.direct-pack-not-no-packs",
+   "D.empty-state-invite-only-when-open",
+   "D.essential-pages-on-activation",
+   "D.expiry-email-no-renew-for-events",
+   "D.export-pages",
+   "D.failed-import-file",
+   "D.field-key-collides-with-arg",
+   "D.grid-pinned-type-empty-state",
+   "D.guest-contact-token",
+   "D.helpers-overridable",
+   "D.hidden-address",
+   "D.hidden-page-out-of-sitemap",
+   "D.import-broken-row",
+   "D.import-continues",
+   "D.import-picture-stops",
+   "D.import-wrong-types",
+   "D.lead-counted-without-analytics",
+   "D.lead-counting-and-contact-switch",
+   "D.listing-already-flags",
+   "D.listing-owner-name",
+   "D.listing-reported-notification",
+   "D.listing-surfaces-agree",
+   "D.local-dates-display-as-entered",
+   "D.member-listing-statuses-shared",
+   "D.member-text-as-typed",
+   "D.migration-background",
+   "D.moderator-activate-role",
+   "D.moderator-sees-the-catalog",
+   "D.new-listing-email-status",
+   "D.new-site-moderator-role",
+   "D.notifications-paged",
+   "D.number-fields",
+   "D.off-feature-post-types-known",
+   "D.one-pack-per-product",
+   "D.one-path-delete-and-money",
+   "D.one-startup-notice",
+   "D.open-now-one-rule",
+   "D.other-site-people",
+   "D.pages-notice-settings-only",
+   "D.parent-category-allows-children",
+   "D.per-type-moderation-and-reviews",
+   "D.photo-location-removed",
+   "D.plan-featured-reach",
+   "D.plan-ineligible-not-paused",
+   "D.plan-keeps-description",
+   "D.plan-required-on-submit",
+   "D.plural-forms",
+   "D.price-sort",
+   "D.privacy-policy-url-draft-state",
+   "D.private-reviews-lists",
+   "D.pro-wizard-first-step-saves",
+   "D.product-schema",
+   "D.ratings-reviews-off",
+   "D.receipt-links-open-logged-out",
+   "D.refund-low-balance",
+   "D.renew-quote-balance-and-codes",
+   "D.require-subcategory",
+   "D.review-share-type",
+   "D.role-stripped-account-cannot-write",
+   "D.same-date-pages",
+   "D.save-draft-announces-once",
+   "D.search-engine-extension-seams",
+   "D.security-review-213",
+   "D.select-settings-keep-listed-values",
+   "D.seo-head-closed",
+   "D.seo-page-og-type",
+   "D.seo-pages-routing",
+   "D.services-box-double-save",
+   "D.services-per-listing-type",
+   "D.settings-import-keeps",
+   "D.settings-import-refused",
+   "D.settings-put-refuses-bad-choice",
+   "D.settings-rest-notice",
+   "D.settings-tabs-keep-other-options",
+   "D.showcase-pages",
+   "D.signin-keeps-tab",
+   "D.space-queue-pagination",
+   "D.space-removal-context",
+   "D.stored-captcha-provider-invalid",
+   "D.template-view-data-defined",
+   "D.term-removed-search",
+   "D.theme-excerpt-limit",
+   "D.times-one-helper",
+   "D.two-grids-independent-load-more",
+   "D.upload-limit",
+   "D.visibility-scope-and-leaks",
+   "D.visual-import-continues",
+   "D.visual-import-fields",
+   "D.white-label-plugin-rows",
+   "D.wizard-location"
+  ]
+ },
+ "failures": [],
+ "debug_log_issues": [],
+ "manual_required": [
+  "NOT RUN: Google address suggestions while typing, and picking one. Google billing is off for our test project, so Google answers no request.",
+  "NOT RUN: Google full address search with Enter. Google billing is off for our test project, so Google answers no request.",
+  "NOT RUN: one real Google Import with hours, description and photo. Google billing is off for our test project, so Google answers no request.",
+  "NOT RUN: Google Import with a key limited to the website, photo included. Google billing is off for our test project, so Google answers no request.",
+  "App: sign-in was checked on the server only (right and wrong password, two devices, lockout after 5, no website cookie), with the license check forced on. Two-factor sites and the phone app were not walked.",
+  "License: no real key was tried against the store.",
+  "Coupon: an expired code was not tried.",
+  "F: Firefox and Safari not run, only Chrome was available.",
+  "Multisite was not run."
+ ],
+ "walk_commits": "Full walk on 2.3.1 (Free fe7633e1, Pro cc5c926f). For 2.3.2 and 2.3.3 only changed behaviour was walked. row_evidence gives the commit for each row.",
+ "verdict": "pass"
 }
