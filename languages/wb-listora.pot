@@ -16652,12 +16652,12 @@ msgstr[1] ""
 msgid "Listing reported: %s"
 msgstr ""
 
-#. translators: %s: listing title
 #: includes/workflow/class-notifications.php:2113
 #: templates/emails/member-reported.php:19
 msgid "A member was reported"
 msgstr ""
 
+#. translators: %s: listing title
 #: includes/workflow/class-notifications.php:2114
 #, php-format
 msgid "New review on %s"

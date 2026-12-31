@@ -2109,8 +2109,8 @@ class Notifications {
 				)
 				/* translators: %s: listing title */
 				: sprintf( __( 'Listing reported: %s', 'wb-listora' ), $title ),
-			/* translators: %s: listing title */
 			'member_reported'       => __( 'A member was reported', 'wb-listora' ),
+			/* translators: %s: listing title */
 			'review_received'       => sprintf( __( 'New review on %s', 'wb-listora' ), $title ),
 			/* translators: %s: listing title */
 			'review_pending'        => sprintf( __( 'A review waits for your approval: %s', 'wb-listora' ), $title ),
