@@ -66,9 +66,9 @@ This is a block setting, not a tab setting. Edit your directory page, select the
 
 With Google Maps selected:
 
-- **API Key**: your Google Maps JavaScript API key.
-- **Map Style**: a preset or your own JSON.
-- **Places Autocomplete**: address suggestions in search and on the submission form.
+- **API key**: your Google key. It needs Maps JavaScript API, Places API (New) and Geocoding API. See [Google Maps](../features/google-maps.md).
+
+The same key gives address suggestions on the submission form and runs Google Import.
 
 When Google Maps is live (Google selected, a key saved, and the Pro Google Maps feature on), the directory map loads only Google. Leaflet and its tiles are not loaded on that page. If the key is missing, the site keeps using OpenStreetMap.
 

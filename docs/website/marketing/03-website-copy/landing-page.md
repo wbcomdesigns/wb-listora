@@ -160,7 +160,7 @@ Grant team members exactly the moderation capabilities they need - nothing more.
 | Themes | Any block theme or classic theme with template override support |
 | Payment gateways | Stripe (direct), PayPal (direct), WooCommerce, WooCommerce Subscriptions, MemberPress, Paid Memberships Pro, WooMemberships |
 | Community | BuddyPress activity sync |
-| Maps | Leaflet/OSM (Free), Google Maps with custom styles (Pro) |
+| Maps | Leaflet/OSM (Free), Google Maps (Pro) |
 | Internationalization | Translation-ready (`wb-listora` text domain), RTL stylesheets included |
 | Multisite | Supported |
 | Headless | Next.js, Astro, mobile apps via REST |

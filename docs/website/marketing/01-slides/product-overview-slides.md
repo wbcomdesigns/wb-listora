@@ -213,7 +213,7 @@ Sales calls, conference talks, partner briefings. Each slide is one idea. Speake
 
 **Bullets:**
 - BuddyPress activity sync - listing actions appear in the social activity stream
-- Google Maps API (Pro) with custom styles + marker clustering
+- Google Maps API (Pro) with address suggestions + marker clustering
 - Multisite, RTL, headless (Next.js / Astro / mobile app via REST)
 - WordPress 6.9+ / PHP 8.1+ / works with any modern block theme
 

@@ -13,7 +13,6 @@ WB Listora Pro replaces your Settings > Maps tile source with Google Maps. Every
 - Google Maps is the map most visitors recognize and trust.
 - Marker clustering groups nearby listings into a single bubble, keeping the map readable when many listings are in the same area.
 - Google Places autocomplete on address fields helps submitters enter accurate addresses with fewer errors.
-- Custom map styles let you match the map's color palette to your brand.
 
 ## How to use it
 
@@ -43,11 +42,6 @@ Visit any page with a map block. The map should now show Google Maps tiles inste
 
 **Marker clustering:** Clustering is enabled by default. Zoom in on the map to expand clusters into individual markers.
 
-**Custom map styles:** There is no settings box for this. To apply a color style (e.g., a dark map or brand colors), ask your developer to:
-
-1. Generate a style JSON array from [snazzymaps.com](https://snazzymaps.com) or [Google's Map Styling Wizard](https://mapstyle.withgoogle.com/), and save it as `style.json`.
-2. Run `wp option update wb_listora_pro_map_styles "$(cat style.json)"`. The style applies to all Google maps on your site.
-
 ## Tips
 
 - Restrict your API key to your production domain only. Use a separate unrestricted key for local development.
@@ -67,7 +61,6 @@ Visit any page with a map block. The map should now show Google Maps tiles inste
 | No address suggestions while typing on the submission form | Enable **Places API (New)** in Google Cloud Console for your key |
 | The submission form shows an OpenStreetMap map instead of Google | Google refused the key or one of its services. Enable the three APIs above, and check that billing is on and the key allows your site's address |
 | Map loads but markers don't appear | Geocoding may have failed on some listings; re-save those listings to trigger geocoding |
-| Custom styles not applying | Validate your style JSON at [jsonlint.com](https://jsonlint.com) - invalid JSON is silently ignored |
 
 ## Related features
 
