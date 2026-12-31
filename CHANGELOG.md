@@ -2,6 +2,13 @@
 
 All notable changes to WB Listora will be documented in this file.
 
+## [2.3.4] - January 2027
+
+- Fix      - On a map popup, the Featured label sits on its own line above the title when the listing has no photo.
+- Fix      - A paused listing in My Listings shows the credits it will really cost, with its coupon taken off.
+- Dev      - New filter `wb_listora_paused_plan_cost` ( cost, listing ID, plan ID ) for the price shown on a paused listing.
+- Compat   - Released together with WB Listora Pro 2.3.4. Install both updates together.
+
 ## [2.3.3] - December 2026
 
 - Improve  - App sign-in says when the mobile app needs WB Listora Pro or an active Pro license, in Settings > Advanced and in the app's sign-in answer.

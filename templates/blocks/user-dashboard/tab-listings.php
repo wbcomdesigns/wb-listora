@@ -392,7 +392,16 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							$pending_plan_name = $pending_plan_post->post_title;
 							// Canonical plan-cost meta after the duplicate
 							// _listora_plan_credit_cost was retired in Pro 1.5.0.
-							$pending_plan_cost = (int) get_post_meta( $pending_plan_id, '_listora_plan_credits', true );
+							/**
+							 * Filter what a paused listing costs to activate (a coupon it was submitted with, for example).
+							 *
+							 * @since 2.3.4
+							 *
+							 * @param int|float $cost       Credits, the plan's price.
+							 * @param int       $listing_id Paused listing.
+							 * @param int       $plan_id    Plan it waits on.
+							 */
+							$pending_plan_cost = (float) apply_filters( 'wb_listora_paused_plan_cost', (int) get_post_meta( $pending_plan_id, '_listora_plan_credits', true ), (int) $listing->ID, $pending_plan_id );
 						}
 					}
 
@@ -417,7 +426,7 @@ do_action( 'wb_listora_before_dashboard_listings', $view_data );
 							/* translators: 1: plan name, 2: plan cost in credits */
 							esc_html( _n( 'Plan: %1$s - costs %2$s credit to activate.', 'Plan: %1$s - costs %2$s credits to activate.', wb_listora_plural_n( $pending_plan_cost ), 'wb-listora' ) ),
 							'<strong>' . esc_html( $pending_plan_name ) . '</strong>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
-							'<strong>' . esc_html( number_format_i18n( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
+							'<strong>' . esc_html( wb_listora_format_credits( $pending_plan_cost ) ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- value is escaped with esc_html(), only the strong tag is literal.
 						);
 						?>
 					</p>
