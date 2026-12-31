@@ -45,7 +45,7 @@ The wizard has these steps. Each one has a **Skip This Step** button.
 ## Tips
 
 - Do not delete WB Listora (Free) after installing Pro - Pro is an add-on, not a replacement.
-- Local development environments (Local by Flywheel, DevKinsta, etc.) skip remote license validation automatically. You'll see a "local mode" notice instead of an error.
+- On a test site (a `.local`, `.test` or `.localhost` address) that cannot reach our store, the key is saved in "local mode" so you can keep working. A key the store refuses is refused there too.
 - If you manage multiple sites, each site requires a separate license activation. Deactivate on one site before activating on another if your license has a site limit.
 - Auto-updates: once your license is active, Pro updates appear in **Dashboard → Updates** alongside your other plugins.
 
@@ -54,7 +54,7 @@ The wizard has these steps. Each one has a **Skip This Step** button.
 | Symptom | Fix |
 |---------|-----|
 | Pro menu items not appearing | Ensure WB Listora (Free) is active - Pro requires it |
-| Pro shows a notice and stays off after an update | Pro 2.3.3 needs WB Listora 2.3.3 or later. Update WB Listora (Free) and Pro together; Pro turns on again once Free is current. |
+| Pro shows a notice and stays off after an update | Pro 2.3.4 needs WB Listora 2.3.4 or later. Update WB Listora (Free) and Pro together; Pro turns on again once Free is current. |
 | "Invalid license key" error | Double-check the key from your account at wbcomdesigns.com; copy-paste rather than typing |
 | ZIP upload fails | Check `upload_max_filesize` in your PHP settings; increase to at least 32MB |
 | Pro settings tabs missing | Deactivate and reactivate WB Listora Pro. **SEO** and **White Label** show only while their feature is switched on under **Settings → Features**. |

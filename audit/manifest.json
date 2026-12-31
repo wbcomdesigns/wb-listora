@@ -22,7 +22,7 @@
   "plugin": {
     "slug": "wb-listora",
     "name": "WB Listora",
-    "version": "2.3.3",
+    "version": "2.3.4",
     "namespace": "WBListora",
     "main_file": "wb-listora.php",
     "text_domain": "wb-listora",
@@ -8115,6 +8115,25 @@
       "consumed_by": []
     },
     {
+      "name": "wb_listora_paused_plan_cost",
+      "type": "filter",
+      "args_count": 3,
+      "args_signature": [
+        "int $cost",
+        "int $listing_id",
+        "int $plan_id"
+      ],
+      "where": "templates/blocks/user-dashboard/tab-listings.php:404",
+      "purpose": "Credits a listing waiting for credits will really cost. Pro takes its coupon off.",
+      "consumed_by": [
+        {
+          "plugin": "wb-listora-pro",
+          "where": "includes/features/class-pricing-plans.php",
+          "kind": "filter_listener"
+        }
+      ]
+    },
+    {
       "name": "wb_listora_plan_entitlements",
       "type": "filter",
       "args_count": 2,
@@ -9502,7 +9521,7 @@
     ]
   },
   "generated_at": "2026-12-23",
-  "hooks_fired_count": 462,
+  "hooks_fired_count": 463,
   "static_utilities": [
     {
       "class": "WBListora\\Core\\Photo_Cleaner",

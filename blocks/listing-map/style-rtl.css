@@ -120,13 +120,24 @@
 	object-fit: cover;
 }
 
-/* Featured badge — overlay the image's top-inline-start corner instead of
-   sitting in flow (where it straddled the image/body boundary). */
+/* Featured badge: over the photo's start corner when there is one, else on its own line above the title. */
 .listora-map__popup > .listora-badge--featured {
+	margin-block-start: 0.75rem;
+	margin-inline: 0.75rem;
+}
+
+.listora-map__popup > .listora-map__popup-image + .listora-badge--featured {
 	position: absolute;
 	top: 0.5rem;
 	inset-inline-start: 0.5rem;
 	z-index: 1;
+	margin-block-start: 0;
+	margin-inline: 0;
+}
+
+/* The provider popup pads its own content. */
+[data-listora-sdk-map] .listora-map__popup > .listora-badge--featured {
+	margin-inline: 0;
 }
 
 .listora-map__popup-body {

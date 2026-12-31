@@ -59,7 +59,7 @@ The License settings page shows:
 - Keep the license key stored somewhere safe (e.g., your password manager). You can always retrieve it from [your wbcomdesigns.com account](https://wbcomdesigns.com/my-account/?tab=licenses).
 - If you're moving your site to a new domain, deactivate the license on the old domain first, then activate on the new domain.
 - WB Listora validates the license remotely once per week. If your server blocks outbound HTTPS requests, the validation may fail - whitelist `wbcomdesigns.com` in your firewall rules.
-- On local development environments, remote validation is skipped. The license activates in local mode and shows a notice confirming this.
+- On a test site (a `.local`, `.test` or `.localhost` address) that cannot reach our store, the license activates in local mode and shows a notice confirming this. A key the store refuses is refused there too. A `.dev` address counts as a live site.
 
 ## Common issues
 
