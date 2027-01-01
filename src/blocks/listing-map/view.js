@@ -11,20 +11,17 @@ import { store, getContext, getElement } from '@wordpress/interactivity';
 import '../../interactivity/store.js';
 import { t } from '../../utils/i18n.js';
 
-/** @type {L.Map|null} */
-let map = null;
+/**
+ * Every Leaflet map on the page, by its canvas element. One entry holds:
+ * `map`, `layer` (the marker layer), `pins` (marker by listing ID), `markers` (the data drawn),
+ * `wrapper`, `popupOpen`, and `ignoreMovesUntil`: moves before that time come from code, not the visitor.
+ *
+ * @type {Map<HTMLElement, Object>}
+ */
+const maps = new Map();
 
-/** @type {L.MarkerClusterGroup|L.LayerGroup|null} */
-let markerLayer = null;
-
-/** @type {Object<number, L.Marker>} Marker lookup by listing ID */
-const markerMap = {};
-
-/** @type {boolean} Prevent search-on-drag loop */
-let isDragging = false;
-// Moves before this time come from code (fit, popup pan), not the visitor.
-let ignoreMovesUntil = 0;
-let popupOpen = false;
+/** Signature of the marker set last drawn, so only a new search redraws the maps. */
+let drawnSet = '';
 
 const { state, actions } = store( 'listora/directory', {
 	actions: {
@@ -35,7 +32,8 @@ const { state, actions } = store( 'listora/directory', {
 			const btn = getElement().ref;
 			const mapEl = btn.closest( '.listora-map-wrapper' ).querySelector( '.listora-map' );
 			// An engine other than Leaflet leaves its own reader on the element.
-			const area = map ? leafletBounds() : mapEl.listoraBounds?.();
+			const entry = maps.get( mapEl );
+			const area = entry ? leafletBounds( entry.map ) : mapEl.listoraBounds?.();
 			if ( ! area ) return;
 
 			state.mapBounds = area;
@@ -63,10 +61,10 @@ const { state, actions } = store( 'listora/directory', {
 			const el = getElement();
 			const mapContainer = el.ref;
 
-			if ( ! mapContainer || map ) return;
+			if ( ! mapContainer || maps.has( mapContainer ) ) return;
 
 			// Initialize map.
-			map = L.map( mapContainer, {
+			const map = L.map( mapContainer, {
 				center: [ config.centerLat, config.centerLng ],
 				zoom: config.zoom,
 				scrollWheelZoom: true,
@@ -80,8 +78,9 @@ const { state, actions } = store( 'listora/directory', {
 			} ).addTo( map );
 
 			// Create marker layer (with or without clustering).
+			let layer;
 			if ( config.clustering && typeof L.markerClusterGroup === 'function' ) {
-				markerLayer = L.markerClusterGroup( {
+				layer = L.markerClusterGroup( {
 					maxClusterRadius: 50,
 					spiderfyOnMaxZoom: true,
 					showCoverageOnHover: false,
@@ -94,37 +93,46 @@ const { state, actions } = store( 'listora/directory', {
 				// so the non-clustering branch threw
 				// "markerLayer.getBounds is not a function" and the map never
 				// fit to its markers.
-				markerLayer = L.featureGroup();
+				layer = L.featureGroup();
 			}
 
-			map.addLayer( markerLayer );
+			map.addLayer( layer );
+
+			const entry = {
+				map,
+				layer,
+				pins: {},
+				markers: [],
+				wrapper: mapContainer.closest( '.listora-map-wrapper' ),
+				popupOpen: false,
+				ignoreMovesUntil: 0,
+			};
+			maps.set( mapContainer, entry );
 
 			// Add initial markers.
-			if ( config.markers && config.markers.length > 0 ) {
-				addMarkers( config.markers );
-			}
-			fitMarkersInView( config.markers );
+			addMarkers( entry, config.markers || [] );
+			fitMarkersInView( entry );
 
 			// Search on drag (viewport search).
 			if ( config.searchOnDrag ) {
-				map.on( 'moveend', onMapMoveEnd );
+				map.on( 'moveend', () => onMapMoveEnd( entry ) );
 				// Opening a popup pans the map; that is not the visitor moving it.
 				map.on( 'autopanstart', () => {
-					ignoreMovesUntil = Date.now() + 1000;
+					entry.ignoreMovesUntil = Date.now() + 1000;
 				} );
 				// On a phone-height map an open popup cannot clear the button,
 				// so the button steps aside while a popup is open.
 				map.on( 'popupopen', () => {
-					popupOpen = true;
-					const btn = document.querySelector( '.listora-map__search-area-btn' );
+					entry.popupOpen = true;
+					const btn = areaButton( entry );
 					if ( btn && 'none' !== btn.style.display && '' !== btn.style.display ) {
 						btn.dataset.popupHidden = '1';
 						btn.style.display = 'none';
 					}
 				} );
 				map.on( 'popupclose', () => {
-					popupOpen = false;
-					const btn = document.querySelector( '.listora-map__search-area-btn' );
+					entry.popupOpen = false;
+					const btn = areaButton( entry );
 					if ( btn && btn.dataset.popupHidden ) {
 						delete btn.dataset.popupHidden;
 						btn.style.display = 'inline-flex';
@@ -136,11 +144,17 @@ const { state, actions } = store( 'listora/directory', {
 			state.mapReady = true;
 			state.markers = config.markers || [];
 
-			// Watch for active marker changes (card hover → marker bounce).
-			watchActiveMarker();
+			// This map's own markers are drawn; only a later change is a new search.
+			drawnSet = markerSignature( state.markers );
 
-			// Redraw when a client-side search replaces the result set.
-			watchMarkerSet();
+			// One watcher of each kind serves every map on the page.
+			if ( 1 === maps.size ) {
+				// Watch for active marker changes (card hover → marker bounce).
+				watchActiveMarker();
+
+				// Redraw when a client-side search replaces the result set.
+				watchMarkerSet();
+			}
 		},
 	},
 } );
@@ -151,9 +165,10 @@ window.listoraMapState = state;
 /**
  * The part of the world the Leaflet map shows, in the shape the search takes.
  *
+ * @param {L.Map} map Leaflet map.
  * @return {{ne_lat: number, ne_lng: number, sw_lat: number, sw_lng: number}} Corners.
  */
-function leafletBounds() {
+function leafletBounds( map ) {
 	const bounds = map.getBounds();
 	return {
 		ne_lat: bounds.getNorthEast().lat,
@@ -161,6 +176,16 @@ function leafletBounds() {
 		sw_lat: bounds.getSouthWest().lat,
 		sw_lng: bounds.getSouthWest().lng,
 	};
+}
+
+/**
+ * A map's own "Search this area" button.
+ *
+ * @param {Object} entry Map entry.
+ * @return {HTMLElement|null|undefined} Button.
+ */
+function areaButton( entry ) {
+	return entry.wrapper?.querySelector( '.listora-map__search-area-btn' );
 }
 
 /**
@@ -182,10 +207,11 @@ document.querySelectorAll( '.listora-map-toggle' ).forEach( ( button ) => {
 		button.querySelector( '.listora-map-toggle__label' ).textContent = open
 			? button.dataset.hide
 			: button.dataset.show;
-		if ( open && map ) {
+		const entry = maps.get( canvas );
+		if ( open && entry ) {
 			// Leaflet measured a hidden box; measure again and refit.
-			map.invalidateSize();
-			fitMarkersInView( state.markers );
+			entry.map.invalidateSize();
+			fitMarkersInView( entry );
 		} else if ( open ) {
 			window.dispatchEvent( new Event( 'resize' ) );
 		}
@@ -193,20 +219,20 @@ document.querySelectorAll( '.listora-map-toggle' ).forEach( ( button ) => {
 } );
 
 /**
- * Add markers to the map.
+ * Draw a marker set on one map, replacing what it shows.
  *
- * @param {Array} markers Marker data array.
+ * @param {Object} entry   Map entry.
+ * @param {Array}  markers Marker data array.
  */
-function addMarkers( markers ) {
-	if ( ! markerLayer ) return;
-
-	markerLayer.clearLayers();
-	Object.keys( markerMap ).forEach( ( k ) => delete markerMap[ k ] );
+function addMarkers( entry, markers ) {
+	entry.layer.clearLayers();
+	entry.pins = {};
+	entry.markers = markers;
 
 	markers.forEach( ( data ) => {
 		const marker = createMarker( data );
-		markerLayer.addLayer( marker );
-		markerMap[ data.id ] = marker;
+		entry.layer.addLayer( marker );
+		entry.pins[ data.id ] = marker;
 	} );
 }
 
@@ -352,11 +378,11 @@ function createMarker( data ) {
  *
  * @param {Array} markers Marker data array.
  */
-function fitMarkersInView( markers ) {
-	if ( ! map || ! markerLayer ) return;
+function fitMarkersInView( entry ) {
+	const { map, layer, markers } = entry;
 
 	// The fit is not the visitor moving the map: its moves must not surface "Search this area".
-	ignoreMovesUntil = Date.now() + 1500;
+	entry.ignoreMovesUntil = Date.now() + 1500;
 
 	// The visitor chose this area: keep it on screen, whatever is in it.
 	const area = state.mapBounds;
@@ -381,9 +407,9 @@ function fitMarkersInView( markers ) {
 	// Defensive guard. A plain L.layerGroup (or any custom
 	// layer a theme/Pro swaps in) has no getBounds(); only featureGroup /
 	// markerClusterGroup do. Bail quietly instead of throwing.
-	if ( typeof markerLayer.getBounds !== 'function' ) return;
+	if ( typeof layer.getBounds !== 'function' ) return;
 
-	const bounds = markerLayer.getBounds();
+	const bounds = layer.getBounds();
 	if ( bounds.isValid() ) {
 		map.fitBounds( bounds, { padding: [ 30, 30 ], maxZoom: 15 } );
 	}
@@ -394,10 +420,11 @@ function fitMarkersInView( markers ) {
  * the pins: it reads "Showing <drawn> of <total>" from the template the
  * server rendered, and hides when nothing is held back.
  *
- * @param {number} drawn Markers on the map.
+ * @param {Object} entry Map entry.
  */
-function updateMapNotice( drawn ) {
-	const notice = document.querySelector( '.listora-map__notice' );
+function updateMapNotice( entry ) {
+	const drawn = entry.markers.length;
+	const notice = entry.wrapper?.querySelector( '.listora-map__notice' );
 	if ( ! notice ) return;
 
 	const total = Number( state.totalResults ) || 0;
@@ -415,19 +442,20 @@ function updateMapNotice( drawn ) {
 
 /**
  * Handle map move end — show "Search this area" button.
+ *
+ * @param {Object} entry Map entry.
  */
-function onMapMoveEnd() {
-	if ( Date.now() < ignoreMovesUntil ) {
+function onMapMoveEnd( entry ) {
+	if ( Date.now() < entry.ignoreMovesUntil ) {
 		return;
 	}
-	if ( isDragging ) return;
 
-	const btn = document.querySelector( '.listora-map__search-area-btn' );
+	const btn = areaButton( entry );
 	if ( ! btn ) {
 		return;
 	}
 	// While a popup is open the button waits for it to close.
-	if ( popupOpen ) {
+	if ( entry.popupOpen ) {
 		btn.dataset.popupHidden = '1';
 		return;
 	}
@@ -435,8 +463,15 @@ function onMapMoveEnd() {
 }
 
 /**
- * Watch state.activeMarker and bounce the corresponding map marker.
+ * What a marker set is, for comparing: its length and its IDs in order.
+ *
+ * @param {Array} list Marker data.
+ * @return {string} Signature.
  */
+function markerSignature( list ) {
+	return Array.isArray( list ) ? list.length + ':' + list.map( ( m ) => m && m.id ).join( ',' ) : '';
+}
+
 /**
  * Redraw the pins when the search result set changes.
  *
@@ -451,25 +486,25 @@ function onMapMoveEnd() {
  * re-render of the same set does not clear and re-add every pin.
  */
 function watchMarkerSet() {
-	const signature = ( list ) =>
-		Array.isArray( list ) ? list.length + ':' + list.map( ( m ) => m && m.id ).join( ',' ) : '';
-
-	let previous = signature( state.markers );
-
 	setInterval( () => {
-		const current = signature( state.markers );
+		const current = markerSignature( state.markers );
 
-		if ( current === previous ) {
+		if ( current === drawnSet ) {
 			return;
 		}
 
-		previous = current;
+		drawnSet = current;
 		const list = Array.isArray( state.markers ) ? state.markers : [];
-		addMarkers( list );
-		updateMapNotice( list.length );
+		maps.forEach( ( entry ) => {
+			addMarkers( entry, list );
+			updateMapNotice( entry );
+		} );
 	}, 400 );
 }
 
+/**
+ * Watch state.activeMarker and bounce the corresponding marker on every map that shows it.
+ */
 function watchActiveMarker() {
 	let previousActive = null;
 
@@ -478,16 +513,14 @@ function watchActiveMarker() {
 		const current = state.activeMarker;
 
 		if ( current !== previousActive ) {
-			// Un-bounce previous.
-			if ( previousActive && markerMap[ previousActive ] ) {
-				markerMap[ previousActive ].setZIndexOffset( 0 );
-			}
+			maps.forEach( ( { pins } ) => {
+				// Un-bounce previous.
+				pins[ previousActive ]?.setZIndexOffset( 0 );
 
-			// Bounce current.
-			if ( current && markerMap[ current ] ) {
-				markerMap[ current ].setZIndexOffset( 1000 );
-				markerMap[ current ].openPopup();
-			}
+				// Bounce current.
+				pins[ current ]?.setZIndexOffset( 1000 );
+				pins[ current ]?.openPopup();
+			} );
 
 			previousActive = current;
 		}

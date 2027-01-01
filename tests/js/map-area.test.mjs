@@ -8,6 +8,7 @@ const AREA = { ne_lat: 51.6, ne_lng: 0.1, sw_lat: 51.4, sw_lng: -0.3 };
 const server = { mapBounds: AREA, searchQuery: '', selectedType: '', selectedCategory: '', selectedLocation: '', sortBy: '', filters: {}, userLat: null, userLng: null, searchRadius: 25, currentPage: 1 };
 const merged = { state: server, actions: {}, callbacks: {} };
 let ref;
+let context = {};
 globalThis.iapi = {
 	store: ( ns, given = {} ) => {
 		for ( const part of [ 'state', 'actions', 'callbacks' ] ) {
@@ -15,7 +16,7 @@ globalThis.iapi = {
 		}
 		return merged;
 	},
-	getContext: () => ( {} ),
+	getContext: () => context,
 	getElement: () => ( { ref } ),
 };
 registerHooks( {
@@ -25,6 +26,9 @@ registerHooks( {
 } );
 
 globalThis.window = globalThis;
+// The page's watchers never stop on their own: do not let them hold the test run open.
+const every = globalThis.setInterval;
+globalThis.setInterval = ( ...args ) => every( ...args ).unref();
 globalThis.location = { pathname: '/listings/', href: '', search: '' };
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, addEventListener() {}, documentElement: { lang: 'en' }, readyState: 'complete' };
 globalThis.addEventListener ??= () => {};
@@ -85,4 +89,40 @@ test( 'a search keeps the page and other plugins args, and drops our old ones', 
 	const names = [ ...new URLSearchParams( location.href.split( '?' )[ 1 ] ).keys() ].filter( ( name ) => ! name.startsWith( 'listora_bounds' ) );
 	assert.deepEqual( names, [ 'page_id', 'lang', 'listora_keyword' ] );
 	location.search = '';
+} );
+
+test( 'every map block on a page draws its own map, and a search redraws them all', async () => {
+	const drawn = [];
+	const layer = () => ( { pins: [], clearLayers() { this.pins = []; }, addLayer( pin ) { this.pins.push( pin ); } } );
+	globalThis.L = {
+		map: ( el ) => {
+			const map = { el, addLayer( l ) { this.layer = l; }, fitBounds() {} };
+			drawn.push( map );
+			return map;
+		},
+		tileLayer: () => ( { addTo() {} } ),
+		featureGroup: layer,
+		divIcon: () => ( {} ),
+		marker: ( at ) => ( { at, on() {}, bindPopup() {} } ),
+	};
+	const pin = ( id ) => ( { id, lat: id, lng: id, title: 'Place ' + id } );
+	const mount = ( markers ) => {
+		context = { mapConfig: { markers } };
+		ref = { closest: () => null };
+		merged.callbacks.onMapInit();
+		return ref;
+	};
+
+	const first = mount( [ pin( 1 ) ] );
+	const second = mount( [ pin( 2 ), pin( 3 ) ] );
+	assert.deepEqual( drawn.map( ( map ) => map.el ), [ first, second ] );
+
+	// The second map's markers are not a search: the first keeps its own.
+	const pins = () => drawn.map( ( map ) => map.layer.pins.length );
+	await new Promise( ( done ) => setTimeout( done, 500 ) );
+	assert.deepEqual( pins(), [ 1, 2 ] );
+
+	state.markers = [ pin( 4 ), pin( 5 ), pin( 6 ) ];
+	await new Promise( ( done ) => setTimeout( done, 500 ) );
+	assert.deepEqual( pins(), [ 3, 3 ] );
 } );

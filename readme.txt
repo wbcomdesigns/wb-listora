@@ -42,6 +42,7 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 
 * Fix      - On a map popup, the Featured label sits on its own line above the title when the listing has no photo.
 * Fix      - A paused listing in My Listings shows the credits it will really cost, with its coupon taken off.
+* Fix      - Two Listing Map blocks on one page each draw their own map. Only the first one did.
 * Dev      - New filter `wb_listora_paused_plan_cost` ( cost, listing ID, plan ID ) for the price shown on a paused listing.
 * Compat   - Released together with WB Listora Pro 2.3.4. Install both updates together.
 
