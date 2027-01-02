@@ -42,8 +42,9 @@
  * @package WBListora
  */
 
-.wp-theme-reign-theme,
-.wp-theme-reign {
+/* html body: heavier than body.dark-scheme in listora-base.css, which loads later and would bring its neutral dark
+   surfaces back. */
+html body:is(.wp-theme-reign-theme, .wp-theme-reign) {
 	/* ── Backgrounds / surfaces ───────────────────────────────────
 	   base = page + elevated cards (Reign uses one surface token).
 	   muted / subtle are derived as a low mix of text into base so they
@@ -51,6 +52,7 @@
 	--listora-bg-base:      var(--wp--preset--color--base, #ffffff);
 	--listora-bg-elevated:  var(--wp--preset--color--base, #ffffff);
 	--listora-bg-surface:   var(--wp--preset--color--base, #ffffff);
+	--listora-input-bg:     var(--wp--preset--color--base, #ffffff);
 	--listora-bg-muted:     color-mix(in srgb, var(--wp--preset--color--contrast, #1a1a1a) 7%, var(--wp--preset--color--base, #ffffff));
 	--listora-bg-subtle:    color-mix(in srgb, var(--wp--preset--color--contrast, #1a1a1a) 4%, var(--wp--preset--color--base, #ffffff));
 

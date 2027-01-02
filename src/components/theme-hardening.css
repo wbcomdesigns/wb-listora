@@ -192,15 +192,13 @@
 	text-shadow: none;
 }
 .listora-search__type-tab.listora-search__type-tab.is-active,
-.listora-grid__view-btn.listora-grid__view-btn.is-active,
 .listora-dashboard__nav-item.listora-dashboard__nav-item.is-active {
 	background: color-mix(in srgb, var(--listora-primary) 10%, transparent);
 	/*
 	 * The doubled-class selector here (0,2,0) outranks the block stylesheets,
-	 * so this is the rule that actually paints the active state on all three
-	 * controls — the directory type pill, the grid view toggle and the
-	 * dashboard nav item, which is why they all measured alike (3.18-3.39:1)
-	 * on the raw brand (BC 10208336512). Background and border keep the true
+	 * so this is the rule that actually paints the active state on both
+	 * controls, the directory type pill and the dashboard nav item, which is
+	 * why they measured alike (3.18-3.39:1) on the raw brand (BC 10208336512). Background and border keep the true
 	 * brand; only the label darkens.
 	 */
 	color: var(--listora-primary-text);
@@ -210,11 +208,12 @@
 	color: var(--listora-danger, #dc2626);
 }
 
-/* Hovering the active view button deepens the tint. It used to swap to the solid
- * brand fill while the icon kept the brand text colour, which made the icon the
- * same colour as its background. */
+/* The view in use has the brand fill: a tint is lost on a dark results bar, and the other button then looks pressed.
+ * Same colours on hover, so the icon never matches its background. */
+.listora-grid__view-btn.listora-grid__view-btn.is-active,
 .listora-grid__view-btn.listora-grid__view-btn.is-active:hover {
-	background: color-mix(in srgb, var(--listora-primary) 18%, transparent);
+	background: var(--listora-primary-fill, var(--listora-primary));
+	color: var(--listora-primary-fg);
 }
 
 /* ------------------------------------------------------------------
