@@ -501,7 +501,7 @@ if ( ! function_exists( 'wb_listora_search_args_from_url' ) ) {
 			// Tag chips on a listing detail page link to `?listora_tags=<slug>`;
 			// read here so the server render is already filtered, without JS.
 			'tags'          => $text( 'tags' ),
-			'min_rating'    => (int) $text( 'min_rating' ),
+			'min_rating'    => wb_listora_feature_enabled( 'reviews' ) ? (int) $text( 'min_rating' ) : 0,
 			'date_filter'   => $key( 'date_filter' ),
 			'date_from'     => $text( 'date_from' ),
 			'date_to'       => $text( 'date_to' ),
@@ -603,6 +603,10 @@ if ( ! function_exists( 'wb_listora_search_sort_from_url' ) ) {
 	 */
 	function wb_listora_search_sort_from_url( $default = 'featured' ) {
 		$allowed = array( 'featured', 'newest', 'rating', 'price_asc', 'price_desc', 'most_reviewed', 'alphabetical', 'distance', 'relevance' );
+
+		if ( ! wb_listora_feature_enabled( 'reviews' ) ) {
+			$allowed = array_diff( $allowed, array( 'rating', 'most_reviewed' ) );
+		}
 
 		$sort = wb_listora_url_arg( 'sort' );
 		$sort = is_array( $sort ) ? '' : sanitize_key( $sort );

@@ -18,19 +18,18 @@ The CSV **Export** card from Free is still there. Only the basic CSV importer is
 
 ## How to use it
 
-1. In **Visual Import**, drag your file into the box or click **Choose File**. CSV, JSON and GeoJSON files are supported.
-2. Choose the **Listing Type** the rows belong to. The list shows the listing types that are active on your site, so a type you have added or renamed appears here.
-3. Set the options:
+1. In **Visual Import**, choose the **Listing Type** the rows belong to first: adding the file starts the upload. The list shows the listing types that are active on your site, so a type you have added or renamed appears here.
+2. Set the options:
    - **First row contains column headers** - leave it ticked for most CSV files.
    - **Update existing listings (match by title)** - tick it to update a listing with the same title instead of creating a duplicate.
    - **Default status** - the status new listings get.
-4. If you saved a mapping before, pick it under **Saved Templates** and click **Load**.
-5. Click **Upload & Map**.
-6. On the **Map Fields** step, each **Source Column** is matched to a **Listora Field**. The **Status** column says whether a match was made automatically (**Auto**), by you (**Manual**) or skipped (**Skipped**). Change any match you disagree with. A **Data Preview (first 3 rows)** shows what your file holds.
-7. To reuse the mapping, tick **Save this mapping as template** and give it a **Template name**.
-8. Click **Preview**. The preview counts the rows that are **valid**, have **warnings** or have **errors**, so you can fix the file before anything is written.
-9. Click **Start Import**. The **Import** step shows progress. You can **Cancel Import** while it runs.
-10. When it finishes, the screen reports how many rows were **imported**, how many had **errors** and how many were **skipped**. Use **View Imported Listings** to see them, **Download Error Report** for the rows that failed, **Retry Import** if the run failed, or **Import Another File**.
+3. If you saved a mapping before, pick it under **Saved Templates** and click **Load**.
+4. Drag your file into the box or click **Choose File**. CSV, JSON and GeoJSON files are supported. The upload starts by itself and opens the **Map Fields** step. If the type was wrong, click **Back**, choose the right one and add the file again.
+5. On the **Map Fields** step, each **Source Column** is matched to a **Listora Field**. The **Status** column says whether a match was made automatically (**Auto**), by you (**Manual**) or skipped (**Skipped**). Change any match you disagree with. A **Data Preview (first 3 rows)** shows what your file holds.
+6. To reuse the mapping, tick **Save this mapping as template** and give it a **Template name**.
+7. Click **Preview**. The preview counts the rows that are **valid**, have **warnings** or have **errors**, so you can fix the file before anything is written.
+8. Click **Start Import**. The **Import** step shows progress. You can **Cancel Import** while it runs.
+9. When it finishes, the screen reports how many rows were **imported**, how many had **errors** and how many were **skipped**. Use **View Imported Listings** to see them, **Download Error Report** for the rows that failed, **Retry Import** if the run failed, or **Import Another File**.
 
 A row with no title is skipped and reported as "Missing title, skipped."
 

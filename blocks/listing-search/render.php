@@ -33,6 +33,9 @@ $show_near_me  = $attributes['showNearMe'] ?? true;
 $layout        = $attributes['layout'] ?? 'horizontal';
 $placeholder   = ! empty( $attributes['placeholder'] ) ? $attributes['placeholder'] : __( 'Search listings...', 'wb-listora' );
 $default_sort  = $attributes['defaultSort'] ?? 'featured';
+if ( in_array( $default_sort, array( 'rating', 'most_reviewed' ), true ) && ! wb_listora_feature_enabled( 'reviews' ) ) {
+	$default_sort = 'featured';
+}
 
 // Get listing types for type selector.
 $registry = \WBListora\Core\Listing_Type_Registry::instance();

@@ -12,6 +12,7 @@
  * @var int    $edit_thumbnail_id  Featured image ID in edit mode.
  * @var string $edit_gallery_ids   Comma-separated gallery IDs in edit mode.
  * @var string $edit_video         Video URL in edit mode.
+ * @var string $listing_type       Listing type of the form, or empty while the member chooses one.
  * @var array  $edit_gallery       Gallery image IDs array in edit mode.
  * @var array  $view_data          Full view data array (all variables).
  */
@@ -130,10 +131,23 @@ defined( 'ABSPATH' ) || exit;
 		<input type="hidden" name="gallery" value="<?php echo esc_attr( $is_edit_mode ? $edit_gallery_ids : '' ); ?>" />
 	</div>
 
-	<div class="listora-submission__field">
+	<?php
+	// A type whose owner deleted its video field does not ask for one. While no type is chosen yet,
+	// mountTypeFields() in view.js shows or hides the box for the chosen one.
+	$registry    = \WBListora\Core\Listing_Type_Registry::instance();
+	$video_types = array();
+	foreach ( empty( $listing_type ) ? $registry->get_active() : array_filter( array( $registry->get( $listing_type ) ) ) as $video_type ) {
+		if ( $video_type->get_field( 'video' ) ) {
+			$video_types[] = $video_type->get_slug();
+		}
+	}
+	if ( $video_types ) :
+		?>
+	<div class="listora-submission__field" data-listora-video-types="<?php echo esc_attr( implode( ' ', $video_types ) ); ?>">
 		<label for="listora-video" class="listora-submission__label"><?php esc_html_e( 'Video URL (optional)', 'wb-listora' ); ?></label>
 		<input type="url" id="listora-video" name="video" class="listora-input"
 			placeholder="<?php esc_attr_e( 'https://youtube.com/watch?v=...', 'wb-listora' ); ?>"
 			value="<?php echo esc_url( $is_edit_mode ? $edit_video : '' ); ?>" />
 	</div>
+	<?php endif; ?>
 </div>

@@ -618,6 +618,59 @@ class Field {
 	}
 
 	/**
+	 * Read what a person or a file wrote as this field's options: by value or by label, in any case.
+	 *
+	 * A multi-select written as text is a list parted by commas, semicolons, bars or lines. A
+	 * multi-select without options takes any text.
+	 *
+	 * @since 2.3.4
+	 *
+	 * @param mixed $value Text, JSON list or array.
+	 * @return array{0: string[], 1: string[]} Option values, and the entries no option matches.
+	 */
+	public function match_options( $value ): array {
+		$list  = is_string( $value ) ? json_decode( $value, true ) : $value;
+		$list  = array_map( static fn( $entry ) => trim( (string) $entry ), array_filter( is_array( $list ) ? $list : array( $value ), 'is_scalar' ) );
+		$multi = 'multiselect' === $this->get_type();
+		$exact = array();
+		$loose = array();
+		// Stored values go first, so a label that equals another option's value never takes its place.
+		foreach ( array( 'value', 'label' ) as $part ) {
+			foreach ( array_merge( (array) $this->get( 'options' ), $this->props['options'] ) as $option ) {
+				$text = (string) $option[ $part ];
+
+				$exact[ trim( $text ) ]               ??= (string) $option['value'];
+				$loose[ self::option_value( $text ) ] ??= (string) $option['value'];
+			}
+		}
+		unset( $loose[''] ); // "$$" has no slug: it only matches as written.
+		$find  = static fn( string $text ) => $exact[ $text ] ?? $loose[ self::option_value( $text ) ] ?? null;
+		$split = static function ( array $entries, string $marks ) use ( $find ): array {
+			$out = array();
+			foreach ( $entries as $entry ) {
+				// A label may hold a comma itself, so the whole entry is tried first.
+				$out = array_merge( $out, null === $find( $entry ) ? array_map( static fn( $part ) => trim( (string) $part ), (array) preg_split( $marks, $entry ) ) : array( $entry ) );
+			}
+			return $out;
+		};
+		if ( $multi ) {
+			$list = $split( $split( $list, '/[|;\r\n]+/' ), '/,/' );
+		}
+
+		$found  = array();
+		$others = array();
+		foreach ( array_filter( $list, static fn( string $entry ): bool => '' !== $entry ) as $entry ) {
+			$stored = $exact ? $find( $entry ) : sanitize_text_field( $entry );
+			if ( null === $stored ) {
+				$others[] = $entry;
+			} else {
+				$found[] = $stored;
+			}
+		}
+		return array( array_values( array_unique( $found ) ), $others );
+	}
+
+	/**
 	 * @param mixed $value Checkbox value.
 	 * @return bool
 	 */
