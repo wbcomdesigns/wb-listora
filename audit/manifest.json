@@ -2079,7 +2079,7 @@
       "args_signature": [
         "mixed($view_data) $view_data"
       ],
-      "where": "templates/blocks/user-dashboard/tab-listings.php:866",
+      "where": "templates/blocks/user-dashboard/tab-listings.php:875",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -2313,7 +2313,7 @@
       "args_signature": [
         "mixed($grid_block_attributes) $grid_block_attributes"
       ],
-      "where": "blocks/listing-grid/render.php:301",
+      "where": "blocks/listing-grid/render.php:306",
       "purpose": "Post-action hook for extension",
       "consumed_by": []
     },
@@ -3177,7 +3177,7 @@
       "args_signature": [
         "mixed($grid_block_attributes) $grid_block_attributes"
       ],
-      "where": "blocks/listing-grid/render.php:294",
+      "where": "blocks/listing-grid/render.php:299",
       "purpose": "Pre-action hook for modification",
       "consumed_by": []
     },
@@ -6595,7 +6595,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:270",
+      "where": "blocks/listing-search/render.php:273",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },
@@ -6636,7 +6636,7 @@
         "mixed $search_url_type",
         "mixed $search_url_location"
       ],
-      "where": "blocks/listing-search/render.php:250",
+      "where": "blocks/listing-search/render.php:253",
       "purpose": "Hook for extension (auto-added via manifest refresh 2026-05-21)",
       "consumed_by": []
     },

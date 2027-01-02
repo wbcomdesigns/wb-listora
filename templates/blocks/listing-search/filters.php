@@ -93,6 +93,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 		</select>
 	</div>
 
+	<?php if ( wb_listora_feature_enabled( 'reviews' ) ) : ?>
 	<div class="listora-search__filter-group">
 		<span class="listora-search__filter-label" id="<?php echo esc_attr( $id_prefix . 'filter-rating-label' ); ?>">
 			<?php esc_html_e( 'Minimum Rating', 'wb-listora' ); ?>
@@ -110,6 +111,7 @@ $id_prefix = isset( $id_prefix ) ? (string) $id_prefix : 'listora-';
 			<option value="2"<?php selected( $url_min, 2 ); ?>><?php /* translators: %s: star symbols. */ printf( esc_html__( '%s & up', 'wb-listora' ), '&#9733;&#9733;' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal star entities. ?></option>
 		</select>
 	</div>
+	<?php endif; ?>
 
 	<?php
 	/*

@@ -131,6 +131,12 @@ if ( ! function_exists( 'wb_listora_render_submission_field' ) ) :
 
 		$input_id = 'listora-field-' . esc_attr( $key );
 
+		// Imports before 2.3.4 stored an option's label: without this the form shows nothing chosen and saving erases the answer.
+		if ( $has_value && $options && in_array( $type, array( 'select', 'radio', 'multiselect' ), true ) ) {
+			$matched        = $field->match_options( $existing_value )[0];
+			$existing_value = 'multiselect' === $type ? $matched : ( $matched[0] ?? '' );
+		}
+
 		switch ( $type ) {
 			case 'text':
 			case 'phone':

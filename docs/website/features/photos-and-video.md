@@ -37,7 +37,7 @@ From the submission form or **Dashboard > Listings > Edit**:
 1. Set the featured image - click to choose a file, or drag a file onto the box. Once a photo is there, **Replace** and **Remove** appear under it.
 2. Add gallery images with **Add Photos**. The cap is set by the site owner, 20 by default.
 3. Put the gallery in order with the **Move photo earlier** and **Move photo later** arrows on each photo.
-4. Optionally paste a video URL.
+4. Optionally paste a video URL. The box is there only when the listing type has a Video field.
 
 ### As a site owner - set the gallery limit
 
@@ -51,7 +51,7 @@ The limit is enforced **on the server as well as in the browser**, so it holds f
 |---|---|---|
 | Max gallery images | Settings > Submission | 20 |
 
-Video has no setting - the field is part of the listing form, and what a site can embed is whatever WordPress can embed.
+Video has no setting of its own. The form asks for it when the listing type has a Video field: delete that field in the [type editor](type-editor.md) and members of that type are no longer asked. What a site can embed is whatever WordPress can embed.
 
 ## Good to know
 

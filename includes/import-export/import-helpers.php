@@ -329,7 +329,8 @@ function wb_listora_import_incomplete_message( string $where, array $missing ): 
 
 /**
  * Before an import saves a row: the fields whose value cannot be read. A value that is lost whole is taken
- * out of the row, so it neither looks filled in nor clears what a listing already has.
+ * out of the row, so it neither looks filled in nor clears what a listing already has. An option written as
+ * its label becomes the stored option value, so the editor and the filters know it.
  *
  * @since 2.3.1
  *
@@ -369,6 +370,19 @@ function wb_listora_import_unread( array &$fields, string $type_slug = '', strin
 			}
 		}
 		if ( ! $field || 'checkbox' === $field->get_type() ) {
+			continue;
+		}
+
+		if ( in_array( $field->get_type(), array( 'select', 'radio', 'multiselect' ), true ) ) {
+			list( $found, $others ) = $field->match_options( $value );
+			if ( $found ) {
+				$fields[ $key ] = 'multiselect' === $field->get_type() ? $found : $found[0];
+			} else {
+				unset( $fields[ $key ] );
+			}
+			if ( $others ) {
+				$unread[] = $field->get_label();
+			}
 			continue;
 		}
 

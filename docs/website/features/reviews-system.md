@@ -69,7 +69,7 @@ An owner with a published listing sees a **Get more reviews** card on **Dashboar
 
 Nothing is emailed on the owner's behalf, and the usual review rules apply: one review per member, your moderation setting, and no reviewing your own listing.
 
-A listing type with **Reviews enabled** off shows no ratings.
+A listing type with **Reviews enabled** off shows no ratings. With **Reviews** off in **Settings > Features**, the directory also drops the **Minimum Rating** filter and the **Highest Rated** and **Most Reviewed** sort choices.
 
 ## Tips
 

@@ -45,6 +45,11 @@ Requirements: WordPress 6.9+, PHP 8.1+.
 * Fix      - Reign in dark mode: listing cards, the results bar and fields have the theme's own dark color; they were plain black.
 * Fix      - Listing Grid: the view in use, grid or list, is clearly marked in light and dark mode.
 * Fix      - Two Listing Map blocks on one page each draw their own map. Only the first one did.
+* Fix      - Import: dropdown, radio and multi-select columns are read by the choice's name, such as "High chair, Gluten free choices". A choice the field does not have is named in the import result.
+* Fix      - An imported choice stays when the listing is saved again, also for listings imported with an earlier version.
+* Fix      - With Reviews off, the directory has no Minimum Rating filter and no Highest Rated or Most Reviewed sorting.
+* Fix      - With Saved listings off, the cards under Related Listings have no heart button.
+* Fix      - Add Listing no longer asks for a Video URL when the listing type has no Video field.
 * Dev      - New filter `wb_listora_paused_plan_cost` ( cost, listing ID, plan ID ) for the price shown on a paused listing.
 * Compat   - Released together with WB Listora Pro 2.3.4. Install both updates together.
 

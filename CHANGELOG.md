@@ -6,6 +6,11 @@ All notable changes to WB Listora will be documented in this file.
 
 - Fix      - On a map popup, the Featured label sits on its own line above the title when the listing has no photo.
 - Fix      - A paused listing in My Listings shows the credits it will really cost, with its coupon taken off.
+- Fix      - Import: dropdown, radio and multi-select columns are read by the choice's name, such as "High chair, Gluten free choices". A choice the field does not have is named in the import result.
+- Fix      - An imported choice stays when the listing is saved again, also for listings imported with an earlier version.
+- Fix      - With Reviews off, the directory has no Minimum Rating filter and no Highest Rated or Most Reviewed sorting.
+- Fix      - With Saved listings off, the cards under Related Listings have no heart button.
+- Fix      - Add Listing no longer asks for a Video URL when the listing type has no Video field.
 - Dev      - New filter `wb_listora_paused_plan_cost` ( cost, listing ID, plan ID ) for the price shown on a paused listing.
 - Compat   - Released together with WB Listora Pro 2.3.4. Install both updates together.
 

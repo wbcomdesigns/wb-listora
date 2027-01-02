@@ -1795,6 +1795,12 @@ function updateCreditBanner( form ) {
  * @param {string}      slug      Listing type slug.
  */
 function mountTypeFields( container, slug ) {
+	const video = container.querySelector( '[data-listora-video-types]' );
+	if ( video && slug ) {
+		video.hidden = ! video.dataset.listoraVideoTypes.split( ' ' ).includes( slug );
+		if ( video.hidden ) video.querySelector( 'input' ).value = '';
+	}
+
 	const wrap = container.querySelector( '.listora-submission__type-fields-wrap' );
 	if ( ! wrap || ! slug ) return;
 

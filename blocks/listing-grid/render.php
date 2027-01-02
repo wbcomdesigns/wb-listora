@@ -231,6 +231,10 @@ $sort_options = array(
 	'alphabetical'  => __( 'A to Z', 'wb-listora' ),
 );
 
+if ( ! wb_listora_feature_enabled( 'reviews' ) ) {
+	unset( $sort_options['rating'], $sort_options['most_reviewed'] );
+}
+
 if ( ! empty( $result['distances'] ) ) {
 	$sort_options = array( 'distance' => __( 'Nearest', 'wb-listora' ) ) + $sort_options;
 }
